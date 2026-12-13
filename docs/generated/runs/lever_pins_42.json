@@ -15,71 +15,71 @@
      "label": "Commercial parcels per 1,000 homes, Pennsylvania counties",
      "evidence": "derived",
      "low_value": 37.4499,
-     "result_at_low": 7140,
-     "run_id_low": "dc0a1a9d1304",
+     "result_at_low": 6274,
+     "run_id_low": "354a77e760ee",
      "high_value": 76.4258,
-     "result_at_high": 14571,
-     "run_id_high": "d888385e7fcc",
-     "swing": 7431
+     "result_at_high": 12803,
+     "run_id_high": "7dc90aba6d90",
+     "swing": 6529
     },
     {
      "id": "cbr_fl_units_started",
      "label": "Live Local homes under construction in Florida, first 2.75 years",
      "evidence": "derived",
      "low_value": 8231.65,
-     "result_at_low": 8487,
-     "run_id_low": "12a3bdc35c7e",
+     "result_at_low": 7503,
+     "run_id_low": "a2eec31d3a56",
      "high_value": 12192.7,
-     "result_at_high": 12572,
-     "run_id_high": "da45c189a3cb",
-     "swing": 4085
+     "result_at_high": 11113,
+     "run_id_high": "bde593c6bdaf",
+     "swing": 3610
     },
     {
      "id": "cbr_substitution_share",
      "label": "Share of homes on commercial land that would have been built anyway (rezoning, PUD, variance)",
      "evidence": "judgment",
      "low_value": 0.17746,
-     "result_at_low": 11855,
-     "run_id_low": "58a97ea4cb5d",
+     "result_at_low": 10571,
+     "run_id_low": "cbc1da0f9b08",
      "high_value": 0.4,
-     "result_at_high": 8648,
-     "run_id_high": "da4d491d369b",
-     "swing": 3207
+     "result_at_high": 7711,
+     "run_id_high": "8c4a49585cc4",
+     "swing": 2860
     },
     {
      "id": "cbr_ramp_years",
      "label": "Years for building on newly eligible commercial land to reach its mature rate",
      "evidence": "judgment",
      "low_value": 2.54772,
-     "result_at_low": 9178,
-     "run_id_low": "7044fa98603b",
+     "result_at_low": 8063,
+     "run_id_low": "4d4c11a3c44a",
      "high_value": 4.2254,
-     "result_at_high": 11475,
-     "run_id_high": "4aee2fb87ab4",
-     "swing": 2297
+     "result_at_high": 10080,
+     "run_id_high": "7597e0272fbc",
+     "swing": 2017
     },
     {
      "id": "cbr_anchor_pencil_share",
      "label": "Share of mid-rise projects on commercial land that pencil in Florida under Live Local terms",
      "evidence": "judgment",
      "low_value": 0.38,
-     "result_at_low": 9532,
-     "run_id_low": "0dbe93612044",
+     "result_at_low": 8273,
+     "run_id_low": "a3a36cde0ad6",
      "high_value": 0.62,
-     "result_at_high": 10905,
-     "run_id_high": "e10ccc2d2b67",
-     "swing": 1373
+     "result_at_high": 9703,
+     "run_id_high": "03fc8bd76ab6",
+     "swing": 1430
     },
     {
      "id": "cbr_commercial_parcels_per_1000_homes_other",
      "label": "Commercial parcels per 1,000 homes, states without a measured count (e.g. New Hampshire)",
      "evidence": "judgment",
      "low_value": 27.6491,
-     "result_at_low": 10162,
-     "run_id_low": "240ebab147d5",
+     "result_at_low": 9020,
+     "run_id_low": "debd8e3cd4d8",
      "high_value": 73.0911,
-     "result_at_high": 10162,
-     "run_id_high": "1cacbdace124",
+     "result_at_high": 9020,
+     "run_id_high": "ac5876946099",
      "swing": 0
     },
     {
@@ -87,11 +87,11 @@
      "label": "Months to administrative approval for a by-right project on commercial land",
      "evidence": "judgment",
      "low_value": 1.54772,
-     "result_at_low": 10162,
-     "run_id_low": "26cfbca73b6c",
+     "result_at_low": 9020,
+     "run_id_low": "e840e7ed19fe",
      "high_value": 3.2254,
-     "result_at_high": 10162,
-     "run_id_high": "efe3a16c0783",
+     "result_at_high": 9020,
+     "run_id_high": "38f9dcc3ebe2",
      "swing": 0
     },
     {
@@ -99,18 +99,18 @@
      "label": "Rent on set-aside homes (≤ 120% AMI) as a share of the market rent of a new mid-rise home",
      "evidence": "judgment",
      "low_value": 0.854772,
-     "result_at_low": 10162,
-     "run_id_low": "d430f675b663",
+     "result_at_low": 9020,
+     "run_id_low": "4007359486d2",
      "high_value": 0.968377,
-     "result_at_high": 10162,
-     "run_id_high": "7622ce5a2d7e",
+     "result_at_high": 9020,
+     "run_id_high": "bc946cde924a",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "f97187bfba11",
+    "run_id": "da2f7ee299cb",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --commercial-by-right fl --sensitivity skip",
-    "value": 10162
+    "value": 9020
    }
   },
   "lot_size_cap_scenario": {
@@ -125,144 +125,144 @@
      "label": "Standard normal draw of the pooled split rate (shared by every county in a draw; E-099, E-102)",
      "evidence": "derived",
      "low_value": -1.28155,
-     "result_at_low": 573,
-     "run_id_low": "7fda5988d5cf",
+     "result_at_low": 702,
+     "run_id_low": "763da7385ed6",
      "high_value": 1.28155,
-     "result_at_high": 7781,
-     "run_id_high": "30db735a1164",
-     "swing": 7208
+     "result_at_high": 7695,
+     "run_id_high": "b60168da8a89",
+     "swing": 6993
     },
     {
      "id": "lsc_lot_shrink_take",
      "label": "Share of the possible lot shrink builders take in covered new subdivisions (market demand for small lots)",
      "evidence": "judgment",
      "low_value": 0.195,
-     "result_at_low": 1062,
-     "run_id_low": "1c9448249622",
+     "result_at_low": 1189,
+     "run_id_low": "8769819fef5f",
      "high_value": 0.555,
-     "result_at_high": 1824,
-     "run_id_high": "305805159a13",
-     "swing": 762
+     "result_at_high": 2237,
+     "run_id_high": "9edbdf3de7e2",
+     "swing": 1048
     },
     {
      "id": "lsc_ramp_years",
      "label": "Years for building under the cap to reach its mature rate (both channels)",
      "evidence": "judgment",
      "low_value": 2.4,
-     "result_at_low": 1762,
-     "run_id_low": "31ae83620adb",
+     "result_at_low": 2063,
+     "run_id_low": "2554a1d5c22c",
      "high_value": 5.6,
-     "result_at_high": 1113,
-     "run_id_high": "08e3797f7dba",
-     "swing": 649
+     "result_at_high": 1298,
+     "run_id_high": "e05475480b40",
+     "swing": 765
     },
     {
      "id": "lsc_binding_share",
      "label": "Share of large-enough sewered lots where the cap newly allows a split (local minimum above the cap; no deed restriction or HOA barring it)",
      "evidence": "judgment",
      "low_value": 0.3,
-     "result_at_low": 1167,
-     "run_id_low": "1c5bd96f2412",
+     "result_at_low": 1361,
+     "run_id_low": "0a80d903c6a5",
      "high_value": 0.7,
-     "result_at_high": 1768,
-     "run_id_high": "3952d46e3ea3",
-     "swing": 601
-    },
-    {
-     "id": "lsc_homes_per_split_lot",
-     "label": "Homes on one split lot under a statewide cap (rounded per draw)",
-     "evidence": "derived",
-     "low_value": 2.38601,
-     "result_at_low": 1028,
-     "run_id_low": "d699a7a2c52e",
-     "high_value": 3.2198,
-     "result_at_high": 1534,
-     "run_id_high": "a8c384e80b13",
-     "swing": 506
+     "result_at_high": 1991,
+     "run_id_high": "4193c007e3fb",
+     "swing": 630
     },
     {
      "id": "lsc_sewered_share_suburban",
      "label": "Share of single-family lots on public sewer and water, suburban counties",
      "evidence": "judgment",
      "low_value": 0.54,
-     "result_at_low": 1188,
-     "run_id_low": "e02b7ec160c1",
+     "result_at_low": 1351,
+     "run_id_low": "4116f2a6a73a",
      "high_value": 0.86,
-     "result_at_high": 1684,
-     "run_id_high": "64a8f5b5f37c",
-     "swing": 496
+     "result_at_high": 1942,
+     "run_id_high": "fb9e3e5c5fbd",
+     "swing": 591
     },
     {
      "id": "lsc_greenfield_share_of_1unit",
      "label": "Share of new 1-unit homes built in new subdivisions on tracts large enough for the statutes (≥ 4-5 acres)",
      "evidence": "judgment",
      "low_value": 0.34,
-     "result_at_low": 1195,
-     "run_id_low": "5955f623268a",
+     "result_at_low": 1333,
+     "run_id_low": "301b46eeb758",
      "high_value": 0.66,
-     "result_at_high": 1648,
-     "run_id_high": "c6ad4849284b",
-     "swing": 453
+     "result_at_high": 1911,
+     "run_id_high": "75ae5bfa200a",
+     "swing": 578
+    },
+    {
+     "id": "lsc_homes_per_split_lot",
+     "label": "Homes on one split lot under a statewide cap (rounded per draw)",
+     "evidence": "derived",
+     "low_value": 2.38601,
+     "result_at_low": 1187,
+     "run_id_low": "0c46375be6ee",
+     "high_value": 3.2198,
+     "result_at_high": 1750,
+     "run_id_high": "e0c2013148eb",
+     "swing": 563
     },
     {
      "id": "lsc_ks_share_under_2500",
      "label": "Share of new single-family homes under 2,500 sq ft of livable floor area (Kansas variant's size condition)",
      "evidence": "judgment",
      "low_value": 0.43,
-     "result_at_low": 1260,
-     "run_id_low": "74be9175ce76",
+     "result_at_low": 1436,
+     "run_id_low": "7d282f888521",
      "high_value": 0.67,
-     "result_at_high": 1583,
-     "run_id_high": "b4c4002d085a",
-     "swing": 323
+     "result_at_high": 1823,
+     "run_id_high": "7ce63c4c832a",
+     "swing": 387
     },
     {
      "id": "lsc_new_lot_sqft_now",
      "label": "Typical lot of a new single-family home in a new subdivision today (before a cap)",
      "evidence": "judgment",
      "low_value": 7643.17,
-     "result_at_low": 1324,
-     "run_id_low": "d8db91d05af6",
+     "result_at_low": 1553,
+     "run_id_low": "6e6857502b4d",
      "high_value": 12676.2,
-     "result_at_high": 1508,
-     "run_id_high": "77276803e261",
-     "swing": 184
+     "result_at_high": 1742,
+     "run_id_high": "67ab6a60bacb",
+     "swing": 189
     },
     {
      "id": "lsc_substitution_share",
      "label": "Share of split-lot homes that would have been built under the old rules anyway (variances, cluster options)",
      "evidence": "judgment",
      "low_value": 0.104772,
-     "result_at_low": 1506,
-     "run_id_low": "0e3b04dbfcea",
+     "result_at_low": 1719,
+     "run_id_low": "70be10d7f920",
      "high_value": 0.27254,
-     "result_at_high": 1366,
-     "run_id_high": "81d18b336645",
-     "swing": 140
+     "result_at_high": 1541,
+     "run_id_high": "6f350804fac7",
+     "swing": 178
     },
     {
      "id": "lsc_sewered_share_rural",
      "label": "Share of single-family lots on public sewer and water, rural counties",
      "evidence": "judgment",
      "low_value": 0.08,
-     "result_at_low": 1370,
-     "run_id_low": "a53c8944477e",
+     "result_at_low": 1579,
+     "run_id_low": "5a43706b6bc3",
      "high_value": 0.32,
-     "result_at_high": 1493,
-     "run_id_high": "803348861cd8",
-     "swing": 123
+     "result_at_high": 1721,
+     "run_id_high": "9d994295101a",
+     "swing": 142
     },
     {
      "id": "lsc_houston_homes_per_split_lot",
      "label": "Homes on one split lot in Houston (the rate's lot yield; rounded per draw, at most 4; E-093)",
      "evidence": "derived",
      "low_value": 3.35588,
-     "result_at_low": 1514,
-     "run_id_low": "c9e16d741999",
+     "result_at_low": 1754,
+     "run_id_low": "f88e10f3bb5c",
      "high_value": 4.1812,
-     "result_at_high": 1426,
-     "run_id_high": "60f666847bf2",
-     "swing": 88
+     "result_at_high": 1622,
+     "run_id_high": "0e397eaa4124",
+     "swing": 132
     },
     {
      "id": "lsc_share_ge_all_suburban",
@@ -274,65 +274,65 @@
       "lsc_share_ge_10000_suburban": 0.578274,
       "lsc_share_ge_20000_suburban": 0.389644
      },
-     "result_at_low": 1406,
-     "run_id_low": "ca4e110d2f82",
+     "result_at_low": 1604,
+     "run_id_low": "0f7c25f5174b",
      "high_value": 0.915498,
      "high_values": {
       "lsc_share_ge_6000_suburban": 0.915498,
       "lsc_share_ge_10000_suburban": 0.787729,
       "lsc_share_ge_20000_suburban": 0.60304
      },
-     "result_at_high": 1465,
-     "run_id_high": "89efce05cfea",
-     "swing": 59
+     "result_at_high": 1680,
+     "run_id_high": "dae89986d57d",
+     "swing": 76
     },
     {
      "id": "lsc_share_penciling_split",
      "label": "Share of eligible lots where a split pencils at Houston's homes per lot (anchor for the M2 shift; judgment)",
      "evidence": "judgment",
      "low_value": 0.038,
-     "result_at_low": 1412,
-     "run_id_low": "4bc46bef16a5",
+     "result_at_low": 1617,
+     "run_id_low": "104729317aa1",
      "high_value": 0.182,
-     "result_at_high": 1447,
-     "run_id_high": "9c4ebf495b15",
-     "swing": 35
-    },
-    {
-     "id": "lsc_land_to_median_value",
-     "label": "Price of the house bought for a split relative to the county median home value (M2 pro forma)",
-     "evidence": "judgment",
-     "low_value": 0.85,
-     "result_at_low": 1448,
-     "run_id_low": "4e9d2642a108",
-     "high_value": 1.25,
-     "result_at_high": 1414,
-     "run_id_high": "aab5575481a8",
-     "swing": 34
-    },
-    {
-     "id": "lsc_sewered_share_urban",
-     "label": "Share of single-family lots on public sewer and water, urban counties",
-     "evidence": "judgment",
-     "low_value": 0.865,
-     "result_at_low": 1422,
-     "run_id_low": "c5b60e0eb41f",
-     "high_value": 0.985,
-     "result_at_high": 1448,
-     "run_id_high": "e3b09727100f",
-     "swing": 26
+     "result_at_high": 1663,
+     "run_id_high": "c0358c365eec",
+     "swing": 46
     },
     {
      "id": "lsc_hard_cost_per_home",
      "label": "Hard cost of one small-lot home (M2 pro forma; 1,400-2,000 sq ft townhouse or small detached home)",
      "evidence": "judgment",
      "low_value": 208983.0,
-     "result_at_low": 1417,
-     "run_id_low": "cbd78d4f6d4c",
+     "result_at_low": 1616,
+     "run_id_low": "b526cdaad4c6",
      "high_value": 286534.0,
-     "result_at_high": 1441,
-     "run_id_high": "6978668ebac7",
-     "swing": 24
+     "result_at_high": 1659,
+     "run_id_high": "24b3d9ecc3a2",
+     "swing": 43
+    },
+    {
+     "id": "lsc_land_to_median_value",
+     "label": "Price of the house bought for a split relative to the county median home value (M2 pro forma)",
+     "evidence": "judgment",
+     "low_value": 0.85,
+     "result_at_low": 1664,
+     "run_id_low": "cc56dc9e5a67",
+     "high_value": 1.25,
+     "result_at_high": 1626,
+     "run_id_high": "812ce570b5df",
+     "swing": 38
+    },
+    {
+     "id": "lsc_sewered_share_urban",
+     "label": "Share of single-family lots on public sewer and water, urban counties",
+     "evidence": "judgment",
+     "low_value": 0.865,
+     "result_at_low": 1625,
+     "run_id_low": "9bb0aeadf4e1",
+     "high_value": 0.985,
+     "result_at_high": 1657,
+     "run_id_high": "6960bec42085",
+     "swing": 32
     },
     {
      "id": "lsc_share_ge_all_urban",
@@ -344,17 +344,17 @@
       "lsc_share_ge_10000_urban": 0.588304,
       "lsc_share_ge_20000_urban": 0.398589
      },
-     "result_at_low": 1424,
-     "run_id_low": "aa8631d8e712",
+     "result_at_low": 1626,
+     "run_id_low": "5cb48cc3b0ca",
      "high_value": 0.921534,
      "high_values": {
       "lsc_share_ge_6000_urban": 0.921534,
       "lsc_share_ge_10000_urban": 0.803554,
       "lsc_share_ge_20000_urban": 0.618804
      },
-     "result_at_high": 1435,
-     "run_id_high": "589efc6cd269",
-     "swing": 11
+     "result_at_high": 1648,
+     "run_id_high": "2075775d4561",
+     "swing": 22
     },
     {
      "id": "lsc_share_ge_all_rural",
@@ -366,16 +366,16 @@
       "lsc_share_ge_10000_rural": 0.611173,
       "lsc_share_ge_20000_rural": 0.441078
      },
-     "result_at_low": 1429,
-     "run_id_low": "70fb8dc73aac",
+     "result_at_low": 1634,
+     "run_id_low": "d2491de0a1db",
      "high_value": 0.927975,
      "high_values": {
       "lsc_share_ge_6000_rural": 0.927975,
       "lsc_share_ge_10000_rural": 0.826151,
       "lsc_share_ge_20000_rural": 0.658007
      },
-     "result_at_high": 1435,
-     "run_id_high": "d841ecc27814",
+     "result_at_high": 1640,
+     "run_id_high": "0be3e001b826",
      "swing": 6
     },
     {
@@ -383,11 +383,11 @@
      "label": "Share of a rural county's single-family building inside cities of more than 10,000 people (Idaho variant)",
      "evidence": "judgment",
      "low_value": 0.025,
-     "result_at_low": 1433,
-     "run_id_low": "56e031c769a4",
+     "result_at_low": 1637,
+     "run_id_low": "ea564039d8ef",
      "high_value": 0.225,
-     "result_at_high": 1433,
-     "run_id_high": "340f53bc33de",
+     "result_at_high": 1637,
+     "run_id_high": "512191db92d3",
      "swing": 0
     },
     {
@@ -395,11 +395,11 @@
      "label": "Share of a suburban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
      "evidence": "judgment",
      "low_value": 0.35,
-     "result_at_low": 1433,
-     "run_id_low": "2e48c256e522",
+     "result_at_low": 1637,
+     "run_id_low": "b13d64aa21c7",
      "high_value": 0.75,
-     "result_at_high": 1433,
-     "run_id_high": "b71656d8be01",
+     "result_at_high": 1637,
+     "run_id_high": "d46876219cee",
      "swing": 0
     },
     {
@@ -407,11 +407,11 @@
      "label": "Share of an urban county's single-family building inside cities of more than 10,000 people (Idaho variant)",
      "evidence": "judgment",
      "low_value": 0.865,
-     "result_at_low": 1433,
-     "run_id_low": "ba149b6a9f65",
+     "result_at_low": 1637,
+     "run_id_low": "641a650ccb26",
      "high_value": 0.985,
-     "result_at_high": 1433,
-     "run_id_high": "8a4bb439ad58",
+     "result_at_high": 1637,
+     "run_id_high": "7232ad7661bb",
      "swing": 0
     },
     {
@@ -419,18 +419,18 @@
      "label": "Share of sewered single-family lots inside a designated growth area (Maine variant)",
      "evidence": "judgment",
      "low_value": 0.45,
-     "result_at_low": 1433,
-     "run_id_low": "088599bedf27",
+     "result_at_low": 1637,
+     "run_id_low": "5dacee6125ac",
      "high_value": 0.85,
-     "result_at_high": 1433,
-     "run_id_high": "d39fb6628ee6",
+     "result_at_high": 1637,
+     "run_id_high": "4239f5518693",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "a36593624104",
+    "run_id": "526dcfd953b4",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --lot-size-cap ks_sb418 --sensitivity skip",
-    "value": 1433
+    "value": 1637
    }
   },
   "approval_clock_scenario": {
@@ -445,83 +445,83 @@
      "label": "Share of the small-builder risk premium (risk_premium_small_builder) due to permit-stage timing uncertainty",
      "evidence": "judgment",
      "low_value": 0.015,
-     "result_at_low": 339,
-     "run_id_low": "f9e5fc6add9e",
+     "result_at_low": 452,
+     "run_id_low": "5f94e1c82f02",
      "high_value": 0.135,
-     "result_at_high": 1817,
-     "run_id_high": "9e71bd727619",
-     "swing": 1478
+     "result_at_high": 2469,
+     "run_id_high": "5555af20b89a",
+     "swing": 2017
     },
     {
      "id": "ac_certainty_deemed",
      "label": "Share of permit-timing risk a deemed-approval remedy removes",
      "evidence": "judgment",
      "low_value": 0.45,
-     "result_at_low": 742,
-     "run_id_low": "de2174783ef0",
+     "result_at_low": 925,
+     "run_id_low": "ab653aa4a81b",
      "high_value": 0.85,
-     "result_at_high": 1272,
-     "run_id_high": "e3f1078f72ba",
-     "swing": 530
+     "result_at_high": 1517,
+     "run_id_high": "d51da371b468",
+     "swing": 592
     },
     {
      "id": "ac_permit_months_now",
      "label": "Mean months from building-permit application to issuance for a new single-family home, with no clock",
      "evidence": "derived",
      "low_value": 1.86603,
-     "result_at_low": 811,
-     "run_id_low": "0ee4c50d3e35",
+     "result_at_low": 958,
+     "run_id_low": "10e4c2792f9a",
      "high_value": 4.67712,
-     "result_at_high": 1172,
-     "run_id_high": "6feb38c599e7",
-     "swing": 361
+     "result_at_high": 1462,
+     "run_id_high": "a2d9c256aea9",
+     "swing": 504
     },
     {
      "id": "ac_share_under_3000_sqft",
      "label": "Share of new single-family homes with under 3,000 sq ft of floor area (WY variant's size limit)",
      "evidence": "derived",
      "low_value": 0.71062,
-     "result_at_low": 931,
-     "run_id_low": "65f52d39e525",
+     "result_at_low": 1108,
+     "run_id_low": "e1f5e1b5f8ba",
      "high_value": 0.795505,
-     "result_at_high": 1042,
-     "run_id_high": "946061448b46",
-     "swing": 111
+     "result_at_high": 1241,
+     "run_id_high": "ba4f58ac8869",
+     "swing": 133
     },
     {
      "id": "ac_permit_months_log_sd",
      "label": "Spread of permit durations across applications (standard deviation of log months)",
      "evidence": "derived",
      "low_value": 1.45652,
-     "result_at_low": 935,
-     "run_id_low": "eafecbee556d",
+     "result_at_low": 1114,
+     "run_id_low": "fabd5fe44a99",
      "high_value": 1.84348,
-     "result_at_high": 1040,
-     "run_id_high": "1f5d49585c62",
-     "swing": 105
+     "result_at_high": 1241,
+     "run_id_high": "333fdea0977c",
+     "swing": 127
     },
     {
      "id": "ac_time_cut_deemed",
      "label": "Share of the expected time beyond the clock that a deemed-approval remedy removes",
      "evidence": "judgment",
      "low_value": 0.622474,
-     "result_at_low": 946,
-     "run_id_low": "34d58b28d865",
+     "result_at_low": 1136,
+     "run_id_low": "62e2e055c4df",
      "high_value": 0.9,
-     "result_at_high": 1008,
-     "run_id_high": "2c36b1a28cc9",
-     "swing": 62
+     "result_at_high": 1228,
+     "run_id_high": "a3728e7d6a70",
+     "swing": 92
     },
     {
      "id": "ac_az_scope_share_rural",
      "label": "As above, rural county (AZ variant)",
      "evidence": "judgment",
      "low_value": 0.015,
-     "result_at_low": 979,
-     "run_id_low": "621df65c361e",
+     "result_at_low": 1184,
+     "run_id_low": "d5674049f19e",
      "high_value": 0.135,
-     "result_at_high": 979,
-     "run_id_high": "b44775c82649",
+     "result_at_high": 1184,
+     "run_id_high": "fa7aed586e8f",
      "swing": 0
     },
     {
@@ -529,11 +529,11 @@
      "label": "As above, suburban county (AZ variant)",
      "evidence": "judgment",
      "low_value": 0.195,
-     "result_at_low": 979,
-     "run_id_low": "e9b12b7e3633",
+     "result_at_low": 1184,
+     "run_id_low": "e27d113b29b0",
      "high_value": 0.555,
-     "result_at_high": 979,
-     "run_id_high": "051301458bb9",
+     "result_at_high": 1184,
+     "run_id_high": "ff86249c1063",
      "swing": 0
     },
     {
@@ -541,11 +541,11 @@
      "label": "Share of an urban county's new 1-unit homes that are lot permits in cities of 30,000+ with approved subdivision construction documents (AZ variant)",
      "evidence": "judgment",
      "low_value": 0.445,
-     "result_at_low": 979,
-     "run_id_low": "acd7def9e0ee",
+     "result_at_low": 1184,
+     "run_id_low": "009658636e52",
      "high_value": 0.805,
-     "result_at_high": 979,
-     "run_id_high": "ac07f98fe28c",
+     "result_at_high": 1184,
+     "run_id_high": "723f50502df9",
      "swing": 0
     },
     {
@@ -553,11 +553,11 @@
      "label": "Share of permit-timing risk a fee refund (with mandamus) removes",
      "evidence": "judgment",
      "low_value": 0.03,
-     "result_at_low": 979,
-     "run_id_low": "7032500d7785",
+     "result_at_low": 1184,
+     "run_id_low": "53d9178ebc85",
      "high_value": 0.27,
-     "result_at_high": 979,
-     "run_id_high": "044097889685",
+     "result_at_high": 1184,
+     "run_id_high": "b537fb2dfb58",
      "swing": 0
     },
     {
@@ -565,11 +565,11 @@
      "label": "Share of permit-timing risk a third-party-review remedy removes",
      "evidence": "judgment",
      "low_value": 0.24,
-     "result_at_low": 979,
-     "run_id_low": "5cd6eb563e81",
+     "result_at_low": 1184,
+     "run_id_low": "cf62c85c54d3",
      "high_value": 0.56,
-     "result_at_high": 979,
-     "run_id_high": "00b251497d8a",
+     "result_at_high": 1184,
+     "run_id_high": "8776f92c30f4",
      "swing": 0
     },
     {
@@ -577,11 +577,11 @@
      "label": "Share of new 1-unit homes whose project needs its own land-disturbance permit (GA variant)",
      "evidence": "judgment",
      "low_value": 0.35,
-     "result_at_low": 979,
-     "run_id_low": "f6b961787398",
+     "result_at_low": 1184,
+     "run_id_low": "c62607607cc2",
      "high_value": 0.75,
-     "result_at_high": 979,
-     "run_id_high": "e576c5096960",
+     "result_at_high": 1184,
+     "run_id_high": "515b6a8c4559",
      "swing": 0
     },
     {
@@ -589,11 +589,11 @@
      "label": "Share of new 1-unit homes in Kansas that the by-right definition's exclusions A-E remove from the deemed approval (KS variant, New Sec. 1(b)(2))",
      "evidence": "judgment",
      "low_value": 0.36,
-     "result_at_low": 979,
-     "run_id_low": "bdc7eea10027",
+     "result_at_low": 1184,
+     "run_id_low": "a182ef7f9c6a",
      "high_value": 0.84,
-     "result_at_high": 979,
-     "run_id_high": "a81c5844ad6e",
+     "result_at_high": 1184,
+     "run_id_high": "0c1c1628f1ce",
      "swing": 0
     },
     {
@@ -601,11 +601,11 @@
      "label": "Share of building-permit-stage review that Kansas's deemed approval reaches (KS variant; which approval stage the clock covers)",
      "evidence": "judgment",
      "low_value": 0.1,
-     "result_at_low": 979,
-     "run_id_low": "a8584cd83036",
+     "result_at_low": 1184,
+     "run_id_low": "0d759fbd2f09",
      "high_value": 0.9,
-     "result_at_high": 979,
-     "run_id_high": "f658dd3c82ae",
+     "result_at_high": 1184,
+     "run_id_high": "80d70bcf865f",
      "swing": 0
     },
     {
@@ -613,11 +613,11 @@
      "label": "Share of new 1-unit homes in political subdivisions that opt in to third-party review (KS variant)",
      "evidence": "judgment",
      "low_value": 0.085,
-     "result_at_low": 979,
-     "run_id_low": "d5a9f107052f",
+     "result_at_low": 1184,
+     "run_id_low": "b6d01c3e2697",
      "high_value": 0.365,
-     "result_at_high": 979,
-     "run_id_high": "3f2482bf0c5a",
+     "result_at_high": 1184,
+     "run_id_high": "fd35ac423f8f",
      "swing": 0
     },
     {
@@ -625,11 +625,11 @@
      "label": "Mean months to a land-disturbance (erosion and sediment) permit for a residential site, with no fee-refund clock (GA variant)",
      "evidence": "judgment",
      "low_value": 1.54772,
-     "result_at_low": 979,
-     "run_id_low": "973131805979",
+     "result_at_low": 1184,
+     "run_id_low": "b3096b229d83",
      "high_value": 3.2254,
-     "result_at_high": 979,
-     "run_id_high": "2645bf32314c",
+     "result_at_high": 1184,
+     "run_id_high": "e90b66f9c7a7",
      "swing": 0
     },
     {
@@ -637,11 +637,11 @@
      "label": "Months a third-party reviewer takes once the clock runs out (AZ variant; Kansas's statute gives 15 days)",
      "evidence": "judgment",
      "low_value": 0.325,
-     "result_at_low": 979,
-     "run_id_low": "40c321289119",
+     "result_at_low": 1184,
+     "run_id_low": "c7edd88c2129",
      "high_value": 0.925,
-     "result_at_high": 979,
-     "run_id_high": "cf5711068be2",
+     "result_at_high": 1184,
+     "run_id_high": "161273b810b6",
      "swing": 0
     },
     {
@@ -649,11 +649,11 @@
      "label": "Share of the expected time beyond the clock that a fee refund (with mandamus) removes",
      "evidence": "judgment",
      "low_value": 0.04,
-     "result_at_low": 979,
-     "run_id_low": "43a14492afbd",
+     "result_at_low": 1184,
+     "run_id_low": "a3bdd714ec36",
      "high_value": 0.36,
-     "result_at_high": 979,
-     "run_id_high": "e7410d8d580b",
+     "result_at_high": 1184,
+     "run_id_high": "bb346f37c27c",
      "swing": 0
     },
     {
@@ -661,18 +661,18 @@
      "label": "Share of the expected time beyond the clock that a third-party-review remedy removes",
      "evidence": "judgment",
      "low_value": 0.334164,
-     "result_at_low": 979,
-     "run_id_low": "181589ee3b0e",
+     "result_at_low": 1184,
+     "run_id_low": "1e65da23d536",
      "high_value": 0.665836,
-     "result_at_high": 979,
-     "run_id_high": "d8a0ec587b5d",
+     "result_at_high": 1184,
+     "run_id_high": "ee93d3173745",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "6b619573183e",
+    "run_id": "b17d415ada32",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --approval-clock wy_hb2 --sensitivity skip",
-    "value": 979
+    "value": 1184
    }
   },
   "single_stair_scenario": {
@@ -687,59 +687,59 @@
      "label": "Share of today's small-apartment flow on lots and in markets where a 4-6 story building is the form that pencils (cost channel; disjoint from the small-lot channel)",
      "evidence": "judgment",
      "low_value": 0.3,
-     "result_at_low": 132,
-     "run_id_low": "6197bbff971e",
+     "result_at_low": 170,
+     "run_id_low": "6dc1506f828d",
      "high_value": 0.577526,
-     "result_at_high": 254,
-     "run_id_high": "252aac33dc81",
-     "swing": 122
+     "result_at_high": 328,
+     "run_id_high": "880a0c3d33a3",
+     "swing": 158
     },
     {
      "id": "ss_cost_saving_share",
      "label": "Cost of a second stair and the corridor joining the two, as a share of construction cost, in a 4-6 story building on a small lot",
      "evidence": "sourced",
      "low_value": 0.067,
-     "result_at_low": 130,
-     "run_id_low": "6f2f5afe0f9e",
+     "result_at_low": 173,
+     "run_id_low": "49b5c3492b59",
      "high_value": 0.123,
-     "result_at_high": 244,
-     "run_id_high": "50e198953af3",
-     "swing": 114
+     "result_at_high": 324,
+     "run_id_high": "ac8332eddef3",
+     "swing": 151
     },
     {
      "id": "ss_small_building_share",
      "label": "Share of new homes in 2+ unit buildings that are in small apartment buildings (10-29 homes)",
      "evidence": "derived",
      "low_value": 0.110432,
-     "result_at_low": 140,
-     "run_id_low": "7cfe639b63a4",
+     "result_at_low": 179,
+     "run_id_low": "546c5ab7d628",
      "high_value": 0.19186,
-     "result_at_high": 244,
-     "run_id_high": "efc2d4ec4377",
-     "swing": 104
+     "result_at_high": 312,
+     "run_id_high": "ce8839660890",
+     "swing": 133
     },
     {
      "id": "ss_ramp_years",
      "label": "Years for builders to respond fully to a single-stair rule",
      "evidence": "judgment",
      "low_value": 2.54772,
-     "result_at_low": 203,
-     "run_id_low": "72d996ba667d",
+     "result_at_low": 267,
+     "run_id_low": "adcd1918958d",
      "high_value": 4.2254,
-     "result_at_high": 164,
-     "run_id_high": "4a615bd1ee3b",
-     "swing": 39
+     "result_at_high": 215,
+     "run_id_high": "56a71b86803d",
+     "swing": 52
     },
     {
      "id": "ss_co_scope_share_suburban",
      "label": "CO variant: the same share for a suburban county",
      "evidence": "judgment",
      "low_value": 0.02,
-     "result_at_low": 189,
-     "run_id_low": "877837186f15",
+     "result_at_low": 246,
+     "run_id_low": "361df55ee854",
      "high_value": 0.18,
-     "result_at_high": 189,
-     "run_id_high": "df6d7bc9f5ec",
+     "result_at_high": 246,
+     "run_id_high": "e49db6b2e4dd",
      "swing": 0
     },
     {
@@ -747,11 +747,11 @@
      "label": "CO variant: share of an urban county's small-apartment building in municipalities of 100,000+ with an accredited fire department",
      "evidence": "judgment",
      "low_value": 0.35,
-     "result_at_low": 189,
-     "run_id_low": "ec9e5d14efa9",
+     "result_at_low": 246,
+     "run_id_low": "2ddd6a2cbf7c",
      "high_value": 0.75,
-     "result_at_high": 189,
-     "run_id_high": "dc40dcccef20",
+     "result_at_high": 246,
+     "run_id_high": "0fb3ecb15c30",
      "swing": 0
     },
     {
@@ -759,11 +759,11 @@
      "label": "Share of small-apartment building in places that adopt a local-option single-stair rule (TN, TX, ID variants)",
      "evidence": "judgment",
      "low_value": 0.154881,
-     "result_at_low": 189,
-     "run_id_low": "0c37cdf186c8",
+     "result_at_low": 246,
+     "run_id_low": "292a7f398b39",
      "high_value": 0.461256,
-     "result_at_high": 189,
-     "run_id_high": "39acc9e7744e",
+     "result_at_high": 246,
+     "run_id_high": "2e0160d13d46",
      "swing": 0
     },
     {
@@ -771,11 +771,11 @@
      "label": "CO variant: share of small 4-5 story apartment projects built in Type I, II or IV construction",
      "evidence": "judgment",
      "low_value": 0.13,
-     "result_at_low": 189,
-     "run_id_low": "006a069e000c",
+     "result_at_low": 246,
+     "run_id_low": "e9ca74c305a7",
      "high_value": 0.37,
-     "result_at_high": 189,
-     "run_id_high": "9b6569c2f8c2",
+     "result_at_high": 246,
+     "run_id_high": "6c9794eea1b9",
      "swing": 0
     },
     {
@@ -783,11 +783,11 @@
      "label": "Share of the 4-6 story single-stair flow at 4 stories (reached by a 4-floor limit, NH)",
      "evidence": "judgment",
      "low_value": 0.375,
-     "result_at_low": 189,
-     "run_id_low": "c0491f32d57b",
+     "result_at_low": 246,
+     "run_id_low": "0b2eeeef9d13",
      "high_value": 0.575,
-     "result_at_high": 189,
-     "run_id_high": "c1a4c7eebe3d",
+     "result_at_high": 246,
+     "run_id_high": "f9cb90c2a438",
      "swing": 0
     },
     {
@@ -795,11 +795,11 @@
      "label": "Share of the 4-6 story single-stair flow at 5 stories (added by a 5-story limit, CO and TN as read)",
      "evidence": "judgment",
      "low_value": 0.215,
-     "result_at_low": 189,
-     "run_id_low": "1bb91188d42f",
+     "result_at_low": 246,
+     "run_id_low": "67d3969497d7",
      "high_value": 0.335,
-     "result_at_high": 189,
-     "run_id_high": "f5e27c148bbb",
+     "result_at_high": 246,
+     "run_id_high": "cf8368439bfd",
      "swing": 0
     },
     {
@@ -807,18 +807,18 @@
      "label": "Extra homes on lots too small for a two-stair building, per home now built in small apartment buildings, at maturity, with a 6-story limit",
      "evidence": "judgment",
      "low_value": 0.0447214,
-     "result_at_low": 189,
-     "run_id_low": "b6f493d375f3",
+     "result_at_low": 246,
+     "run_id_low": "a35a06708c65",
      "high_value": 0.184808,
-     "result_at_high": 189,
-     "run_id_high": "57fec3c0133b",
+     "result_at_high": 246,
+     "run_id_high": "d1f56eb2dd71",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "e51e5b1b01f6",
+    "run_id": "a7528a3c4745",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --single-stair mt_sb213 --sensitivity skip",
-    "value": 189
+    "value": 246
    }
   },
   "manufactured_housing_scenario": {
@@ -833,71 +833,71 @@
      "label": "Share of manufactured-home shipments that take the chassis-free option once HUD's standards allow it (and so get the saving)",
      "evidence": "judgment",
      "low_value": 0.14083,
-     "result_at_low": 6,
-     "run_id_low": "814737f87444",
+     "result_at_low": 8,
+     "run_id_low": "45f02af895ee",
      "high_value": 0.451676,
-     "result_at_high": 21,
-     "run_id_high": "6ca9c8225238",
-     "swing": 15
+     "result_at_high": 26,
+     "run_id_high": "d71c31f0271d",
+     "swing": 18
     },
     {
      "id": "mh_chassis_saving_usd",
      "label": "Net cost saved per manufactured home built without a permanent chassis",
      "evidence": "judgment",
      "low_value": 2236.07,
-     "result_at_low": 6,
-     "run_id_low": "5659c37e6802",
+     "result_at_low": 7,
+     "run_id_low": "8554d70ee387",
      "high_value": 7763.93,
-     "result_at_high": 20,
-     "run_id_high": "7c4f0d5044b9",
-     "swing": 14
+     "result_at_high": 25,
+     "run_id_high": "85e4f8fc59c1",
+     "swing": 18
     },
     {
      "id": "mh_chassis_delay_years",
      "label": "Years after the start of 2027 before chassis-free HUD-code homes are sold (HUD standards under 42 U.S.C. 5403(a)(7))",
      "evidence": "judgment",
      "low_value": 1.54772,
-     "result_at_low": 18,
-     "run_id_low": "070ce0d2014b",
+     "result_at_low": 24,
+     "run_id_low": "d91482cdf4a4",
      "high_value": 3.2254,
-     "result_at_high": 6,
-     "run_id_high": "524dfd636f23",
-     "swing": 12
+     "result_at_high": 8,
+     "run_id_high": "4ce2b37e644a",
+     "swing": 16
     },
     {
      "id": "mh_buyer_response_factor",
      "label": "Chassis channel: buyers' response to a lower manufactured-home price as a share of the builders' pencil response used as its stand-in",
      "evidence": "judgment",
      "low_value": 0.412019,
-     "result_at_low": 8,
-     "run_id_low": "0c0cee18fc4e",
+     "result_at_low": 10,
+     "run_id_low": "7c16f5393e3c",
      "high_value": 0.826795,
-     "result_at_high": 16,
-     "run_id_high": "161da315d8c0",
-     "swing": 8
+     "result_at_high": 21,
+     "run_id_high": "407b39d3063d",
+     "swing": 11
     },
     {
      "id": "mh_ramp_years",
      "label": "Years for the response to reach its full level (dealers, lenders and local permit practice adjust)",
      "evidence": "judgment",
      "low_value": 2.54772,
-     "result_at_low": 15,
-     "run_id_low": "98997d7e07bb",
+     "result_at_low": 18,
+     "run_id_low": "74dc4406cb89",
      "high_value": 4.2254,
-     "result_at_high": 9,
-     "run_id_high": "203b884e6070",
-     "swing": 6
+     "result_at_high": 11,
+     "run_id_high": "b65ff70fc389",
+     "swing": 7
     },
     {
      "id": "mh_barred_share_rural",
      "label": "Rural counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today",
      "evidence": "judgment",
      "low_value": 0.132158,
-     "result_at_low": 12,
-     "run_id_low": "c08fb0ccdf7b",
+     "result_at_low": 14,
+     "run_id_low": "3289c9b79fec",
      "high_value": 0.38381,
-     "result_at_high": 12,
-     "run_id_high": "399348f024cb",
+     "result_at_high": 14,
+     "run_id_high": "298c21107d76",
      "swing": 0
     },
     {
@@ -905,11 +905,11 @@
      "label": "Suburban counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today",
      "evidence": "judgment",
      "low_value": 0.334164,
-     "result_at_low": 12,
-     "run_id_low": "8a58dcdc2fe1",
+     "result_at_low": 14,
+     "run_id_low": "8235afdd05aa",
      "high_value": 0.665836,
-     "result_at_high": 12,
-     "run_id_high": "bde9d776e234",
+     "result_at_high": 14,
+     "run_id_high": "510fcf9a25a4",
      "swing": 0
     },
     {
@@ -917,11 +917,11 @@
      "label": "Urban counties: share of single-family lots where a manufactured home on its own lot is barred or effectively barred today",
      "evidence": "judgment",
      "low_value": 0.334164,
-     "result_at_low": 12,
-     "run_id_low": "5447182dc573",
+     "result_at_low": 14,
+     "run_id_low": "87d1606b29fa",
      "high_value": 0.665836,
-     "result_at_high": 12,
-     "run_id_high": "1a3ff019a799",
+     "result_at_high": 14,
+     "run_id_high": "7ca42fb16436",
      "swing": 0
     },
     {
@@ -929,11 +929,11 @@
      "label": "Price per square foot of a new manufactured home ÷ that of a new site-built single-family home, land excluded",
      "evidence": "derived",
      "low_value": 0.486733,
-     "result_at_low": 12,
-     "run_id_low": "fab367ce9162",
+     "result_at_low": 14,
+     "run_id_low": "95d5af990ac9",
      "high_value": 0.513267,
-     "result_at_high": 12,
-     "run_id_high": "ef5ea6a803b7",
+     "result_at_high": 14,
+     "run_id_high": "3ee217075321",
      "swing": 0
     },
     {
@@ -941,11 +941,11 @@
      "label": "Idaho variant: cost of local placement standards for manufactured homes (foundation skirting, roof pitch up to 3:12, siding, garage parity), as a share of the site-built structure price",
      "evidence": "judgment",
      "low_value": 0.0173205,
-     "result_at_low": 12,
-     "run_id_low": "ae9d302608ff",
+     "result_at_low": 14,
+     "run_id_low": "a1881c5238cc",
      "high_value": 0.0735425,
-     "result_at_high": 12,
-     "run_id_high": "1e0948dceef1",
+     "result_at_high": 14,
+     "run_id_high": "99da2f742c1a",
      "swing": 0
     },
     {
@@ -953,11 +953,11 @@
      "label": "Share of single-family lots in historic districts (carved out by both parity laws)",
      "evidence": "judgment",
      "low_value": 0.0173205,
-     "result_at_low": 12,
-     "run_id_low": "0860a36be692",
+     "result_at_low": 14,
+     "run_id_low": "a25040df7c21",
      "high_value": 0.0735425,
-     "result_at_high": 12,
-     "run_id_high": "8cfa4928d22e",
+     "result_at_high": 14,
+     "run_id_high": "07fe4e1608a7",
      "swing": 0
     },
     {
@@ -965,11 +965,11 @@
      "label": "Average sales price of a new manufactured home (home and dealer set-up, no land)",
      "evidence": "derived",
      "low_value": 123932.0,
-     "result_at_low": 12,
-     "run_id_low": "94b73d044099",
+     "result_at_low": 14,
+     "run_id_low": "254f696b6a33",
      "high_value": 126205.0,
-     "result_at_high": 12,
-     "run_id_high": "83f5ff17edaf",
+     "result_at_high": 14,
+     "run_id_high": "b3a2d011aa23",
      "swing": 0
     },
     {
@@ -977,11 +977,11 @@
      "label": "Site work the survey price leaves out (permanent foundation, utility connections, site preparation, transport beyond dealer set-up, permits), as a share of the site-built structure price",
      "evidence": "judgment",
      "low_value": 0.15,
-     "result_at_low": 12,
-     "run_id_low": "3fa50a49159a",
+     "result_at_low": 14,
+     "run_id_low": "ae262583d28e",
      "high_value": 0.288763,
-     "result_at_high": 12,
-     "run_id_high": "3b5af97c8ba5",
+     "result_at_high": 14,
+     "run_id_high": "2f4368591005",
      "swing": 0
     },
     {
@@ -989,11 +989,11 @@
      "label": "Rural counties: share of newly penciling single-family homes buyers, lenders and appraisers take up as manufactured homes",
      "evidence": "judgment",
      "low_value": 0.334164,
-     "result_at_low": 12,
-     "run_id_low": "a1bd570560da",
+     "result_at_low": 14,
+     "run_id_low": "a0a77f21bb38",
      "high_value": 0.665836,
-     "result_at_high": 12,
-     "run_id_high": "185fe9e378da",
+     "result_at_high": 14,
+     "run_id_high": "df11568e0fb2",
      "swing": 0
     },
     {
@@ -1001,11 +1001,11 @@
      "label": "Suburban counties: share of newly penciling single-family homes taken up as manufactured homes",
      "evidence": "judgment",
      "low_value": 0.17746,
-     "result_at_low": 12,
-     "run_id_low": "090b3c89eb74",
+     "result_at_low": 14,
+     "run_id_low": "1db02ccf6cf5",
      "high_value": 0.4,
-     "result_at_high": 12,
-     "run_id_high": "7735ccb48855",
+     "result_at_high": 14,
+     "run_id_high": "17cb583eb389",
      "swing": 0
     },
     {
@@ -1013,11 +1013,11 @@
      "label": "Urban counties: share of newly penciling single-family homes taken up as manufactured homes",
      "evidence": "judgment",
      "low_value": 0.0547723,
-     "result_at_low": 12,
-     "run_id_low": "9e8332a5b97d",
+     "result_at_low": 14,
+     "run_id_low": "34ce4481dc1f",
      "high_value": 0.22254,
-     "result_at_high": 12,
-     "run_id_high": "cf3f94c06166",
+     "result_at_high": 14,
+     "run_id_high": "ebb50fd77c6f",
      "swing": 0
     },
     {
@@ -1025,11 +1025,11 @@
      "label": "Value of a manufactured home on its own lot below a site-built home of the same size (appraisal, financing, buyer preference)",
      "evidence": "judgment",
      "low_value": 0.1,
-     "result_at_low": 12,
-     "run_id_low": "f1b7121b779d",
+     "result_at_low": 14,
+     "run_id_low": "17c17ad300ee",
      "high_value": 0.238763,
-     "result_at_high": 12,
-     "run_id_high": "d4a0dfb6b0e0",
+     "result_at_high": 14,
+     "run_id_high": "9b31667744ae",
      "swing": 0
     },
     {
@@ -1037,11 +1037,11 @@
      "label": "Cost saved on a modular home's structure by one statewide code with state approval and third-party inspection",
      "evidence": "judgment",
      "low_value": 0.01,
-     "result_at_low": 12,
-     "run_id_low": "7dc9023f33f8",
+     "result_at_low": 14,
+     "run_id_low": "ec2538f8fce9",
      "high_value": 0.0377526,
-     "result_at_high": 12,
-     "run_id_high": "4b786ddb176a",
+     "result_at_high": 14,
+     "run_id_high": "0a80a1211c70",
      "swing": 0
     },
     {
@@ -1049,11 +1049,11 @@
      "label": "Northeast: modular share of new single-family homes completed",
      "evidence": "derived",
      "low_value": 0.0344721,
-     "result_at_low": 12,
-     "run_id_low": "259eca9f8e12",
+     "result_at_low": 14,
+     "run_id_low": "1d1a54c610b0",
      "high_value": 0.0455279,
-     "result_at_high": 12,
-     "run_id_high": "2d4f522c6837",
+     "result_at_high": 14,
+     "run_id_high": "f5fd03982efe",
      "swing": 0
     },
     {
@@ -1061,18 +1061,18 @@
      "label": "Other regions: modular share of new single-family homes completed",
      "evidence": "derived",
      "low_value": 0.00954772,
-     "result_at_low": 12,
-     "run_id_low": "6a039b30035e",
+     "result_at_low": 14,
+     "run_id_low": "6646be96610a",
      "high_value": 0.0112254,
-     "result_at_high": 12,
-     "run_id_high": "7126ab27ac2b",
+     "result_at_high": 14,
+     "run_id_high": "e1212c52f9f9",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "7be44e02408d",
+    "run_id": "66bab20f2722",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --manufactured road301 --sensitivity skip",
-    "value": 12
+    "value": 14
    }
   },
   "office_conversion_scenario": {
@@ -1088,10 +1088,10 @@
      "evidence": "derived",
      "low_value": 1816.48,
      "result_at_low": 0,
-     "run_id_low": "6dc7356d8898",
+     "run_id_low": "f1f23aa06e50",
      "high_value": 2311.1,
      "result_at_high": 208,
-     "run_id_high": "3585f2c70c2d",
+     "run_id_high": "13eb36745c20",
      "swing": 208
     },
     {
@@ -1100,10 +1100,10 @@
      "evidence": "judgment",
      "low_value": 0.002,
      "result_at_low": 206,
-     "run_id_low": "56cc25be27d0",
+     "run_id_low": "338de8d23757",
      "high_value": 0.018,
      "result_at_high": 0,
-     "run_id_high": "c2387506753f",
+     "run_id_high": "dc7447dc2eed",
      "swing": 206
     },
     {
@@ -1112,10 +1112,10 @@
      "evidence": "derived",
      "low_value": 1017.08,
      "result_at_low": 203,
-     "run_id_low": "f0db93a833df",
+     "run_id_low": "e45e36ed2f51",
      "high_value": 1182.92,
      "result_at_high": 0,
-     "run_id_high": "5958731a5150",
+     "run_id_high": "d1113d029c9b",
      "swing": 203
     },
     {
@@ -1124,10 +1124,10 @@
      "evidence": "judgment",
      "low_value": 52.7,
      "result_at_low": 201,
-     "run_id_low": "c131dcbaf169",
+     "run_id_low": "93af56e0d7a6",
      "high_value": 90.3,
      "result_at_high": 0,
-     "run_id_high": "e3f81eb27723",
+     "run_id_high": "089c9322d488",
      "swing": 201
     },
     {
@@ -1136,10 +1136,10 @@
      "evidence": "judgment",
      "low_value": 0.057,
      "result_at_low": 117,
-     "run_id_low": "5f85832f61c2",
+     "run_id_low": "1a09dfe8822b",
      "high_value": 0.113,
      "result_at_high": 28,
-     "run_id_high": "539cf337908c",
+     "run_id_high": "b56df0afdff8",
      "swing": 89
     },
     {
@@ -1148,10 +1148,10 @@
      "evidence": "judgment",
      "low_value": 0.27746,
      "result_at_low": 51,
-     "run_id_low": "c6b392da6eec",
+     "run_id_low": "21fc9a42ae51",
      "high_value": 0.5,
      "result_at_high": 92,
-     "run_id_high": "5ffbb880b176",
+     "run_id_high": "e2c53e82c796",
      "swing": 41
     },
     {
@@ -1160,10 +1160,10 @@
      "evidence": "judgment",
      "low_value": 188.0,
      "result_at_low": 93,
-     "run_id_low": "5844da3253ff",
+     "run_id_low": "8fbc2fb7faf6",
      "high_value": 212.0,
      "result_at_high": 53,
-     "run_id_high": "3697026bebea",
+     "run_id_high": "b41aa5f55641",
      "swing": 40
     },
     {
@@ -1172,10 +1172,10 @@
      "evidence": "derived",
      "low_value": 47288.1,
      "result_at_low": 55,
-     "run_id_low": "4ee0b70c6989",
+     "run_id_low": "cbc24bc32319",
      "high_value": 51939.8,
      "result_at_high": 82,
-     "run_id_high": "f224879d6c3c",
+     "run_id_high": "4ce211bf3cd4",
      "swing": 27
     },
     {
@@ -1184,10 +1184,10 @@
      "evidence": "judgment",
      "low_value": 0.125,
      "result_at_low": 82,
-     "run_id_low": "34f7b6d35e5e",
+     "run_id_low": "0ea2aaf922b9",
      "high_value": 0.325,
      "result_at_high": 63,
-     "run_id_high": "355758a7d6c0",
+     "run_id_high": "98baeda0e1ad",
      "swing": 19
     },
     {
@@ -1196,10 +1196,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "6f2e580217f3",
+     "run_id_low": "c208cbbec5fa",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "8bd46a5cf294",
+     "run_id_high": "bf2fc3d2d11b",
      "swing": 0
     },
     {
@@ -1208,10 +1208,10 @@
      "evidence": "judgment",
      "low_value": 0.34,
      "result_at_low": 70,
-     "run_id_low": "afe2a43d28d5",
+     "run_id_low": "4086cb68a30f",
      "high_value": 0.66,
      "result_at_high": 70,
-     "run_id_high": "8549cf804710",
+     "run_id_high": "41b2b5d922dc",
      "swing": 0
     },
     {
@@ -1220,10 +1220,10 @@
      "evidence": "derived",
      "low_value": 99.641,
      "result_at_low": 70,
-     "run_id_low": "abef0a803791",
+     "run_id_low": "a113caa2d801",
      "high_value": 188.122,
      "result_at_high": 70,
-     "run_id_high": "f4ffec2fe90d",
+     "run_id_high": "104f39ccf811",
      "swing": 0
     },
     {
@@ -1232,10 +1232,10 @@
      "evidence": "judgment",
      "low_value": 0.64,
      "result_at_low": 70,
-     "run_id_low": "c41830c7372e",
+     "run_id_low": "4c96e29c0441",
      "high_value": 0.96,
      "result_at_high": 70,
-     "run_id_high": "4b2c8d7e2381",
+     "run_id_high": "553bb8cc44f1",
      "swing": 0
     },
     {
@@ -1244,10 +1244,10 @@
      "evidence": "derived",
      "low_value": 26.446,
      "result_at_low": 70,
-     "run_id_low": "340f41bb17df",
+     "run_id_low": "88d1ad9714c4",
      "high_value": 27.214,
      "result_at_high": 70,
-     "run_id_high": "64caefb58235",
+     "run_id_high": "411095bf9339",
      "swing": 0
     },
     {
@@ -1256,10 +1256,10 @@
      "evidence": "judgment",
      "low_value": 1.03,
      "result_at_low": 70,
-     "run_id_low": "1049b8dd1d1a",
+     "run_id_low": "6c5b2a72f47d",
      "high_value": 1.27,
      "result_at_high": 70,
-     "run_id_high": "0954f80a71be",
+     "run_id_high": "303ad2805e28",
      "swing": 0
     },
     {
@@ -1268,10 +1268,10 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "d3656473f8b8",
+     "run_id_low": "67436cd1465d",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "51790e5c9281",
+     "run_id_high": "70cdc2955867",
      "swing": 0
     },
     {
@@ -1280,10 +1280,10 @@
      "evidence": "judgment",
      "low_value": 0.22,
      "result_at_low": 70,
-     "run_id_low": "5147c1a1b2e0",
+     "run_id_low": "13518e9ce8ff",
      "high_value": 0.38,
      "result_at_high": 70,
-     "run_id_high": "c7c01fd4db14",
+     "run_id_high": "00e308e2aaa7",
      "swing": 0
     },
     {
@@ -1292,10 +1292,10 @@
      "evidence": "judgment",
      "low_value": 0.01,
      "result_at_low": 70,
-     "run_id_low": "859f1b90b590",
+     "run_id_low": "15ca7c19687f",
      "high_value": 0.09,
      "result_at_high": 70,
-     "run_id_high": "bd00b8abe3e5",
+     "run_id_high": "7457050554be",
      "swing": 0
     },
     {
@@ -1304,10 +1304,10 @@
      "evidence": "judgment",
      "low_value": 0.12,
      "result_at_low": 70,
-     "run_id_low": "03e21b962994",
+     "run_id_low": "07b633d08aa3",
      "high_value": 0.28,
      "result_at_high": 70,
-     "run_id_high": "83c0be114803",
+     "run_id_high": "f470409a056b",
      "swing": 0
     },
     {
@@ -1316,10 +1316,10 @@
      "evidence": "judgment",
      "low_value": 0.72,
      "result_at_low": 70,
-     "run_id_low": "f8eb4239a8bb",
+     "run_id_low": "326cad697739",
      "high_value": 0.88,
      "result_at_high": 70,
-     "run_id_high": "c7e11e9c08ad",
+     "run_id_high": "cb45316e05b7",
      "swing": 0
     },
     {
@@ -1328,10 +1328,10 @@
      "evidence": "judgment",
      "low_value": 0.048,
      "result_at_low": 70,
-     "run_id_low": "888b2bb17d32",
+     "run_id_low": "cd563dd6fdfb",
      "high_value": 0.112,
      "result_at_high": 70,
-     "run_id_high": "500289fd3f4f",
+     "run_id_high": "ef1b9190e53f",
      "swing": 0
     },
     {
@@ -1340,10 +1340,10 @@
      "evidence": "derived",
      "low_value": 119.904,
      "result_at_low": 70,
-     "run_id_low": "be8d701db854",
+     "run_id_low": "86aedf394558",
      "high_value": 184.652,
      "result_at_high": 70,
-     "run_id_high": "878ee6dd8b7c",
+     "run_id_high": "87e8d6314aa8",
      "swing": 0
     },
     {
@@ -1352,15 +1352,15 @@
      "evidence": "judgment",
      "low_value": 0.815,
      "result_at_low": 70,
-     "run_id_low": "c84ef830597a",
+     "run_id_low": "983dc69dc0f0",
      "high_value": 0.935,
      "result_at_high": 70,
-     "run_id_high": "ceff9b892a6f",
+     "run_id_high": "60ab0aefc9d5",
      "swing": 0
     }
    ],
    "reference": {
-    "run_id": "726f664ee41b",
+    "run_id": "6e91799b2ad4",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --draws 1000 --office-conversion cap_pdcp --sensitivity skip",
     "value": 70
    }

@@ -187,6 +187,12 @@ const fig = (c: FCite | null, why = NA): Cell => (c ? { fig: c } : { text: why }
 export const ratesMissing = (b: FiscalBundle): string | null => b.not_available.find((s) => /published tax rates/.test(s)) ?? null;
 
 export const districtFile = (abbr: string, key: string) => `app/public/bundles/${abbr}/fiscal_districts/${key}.json`;
+/** D-545: the bundle folder of a state's fiscal files from its FIPS code (every covered state; Montana, 30, is sealed). */
+const ABBR: Record<string, string> = Object.fromEntries((
+  "01al 02ak 04az 05ar 06ca 08co 09ct 10de 11dc 12fl 13ga 15hi 16id 17il 18in 19ia 20ks 21ky 22la 23me 24md 25ma 26mi 27mn " +
+  "28ms 29mo 31ne 32nv 33nh 34nj 35nm 36ny 37nc 38nd 39oh 40ok 41or 42pa 44ri 45sc 46sd 47tn 48tx 49ut 50vt 51va 53wa 54wv 55wi 56wy"
+).split(" ").map((x) => [x.slice(0, 2), x.slice(2)]));
+export const fiscalAbbr = (fips: string): string => ABBR[fips] ?? fips;
 export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: string; id: string | null }, stateName: string, areaName?: string, districts?: unknown): FiscalPick {
   if (!b) return { ok: false, why: `not worked out for ${stateName}: no public budget inputs are built for it` };
   const pick = scenarioFor(b, policy);
@@ -206,7 +212,7 @@ export function fiscalView(b: FiscalBundle | null, policy: string, geo: { kind: 
   if (geo.kind === "county" && (!county || !(county in s.counties))) return { ok: false, why: `${NA} for this county` };
   const local = county ? `${sp}/counties/${esc(county)}` : chamber ? `/${chamber}/${esc(geo.id!)}` : null;
   const base = local ?? `${sp}/state`;
-  const dfile = chamber ? districtFile(b.state_fips === "42" ? "pa" : b.state_fips, pick.key) : null;
+  const dfile = chamber ? districtFile(fiscalAbbr(b.state_fips), pick.key) : null;
   /** a figure of this area: from the district file for a district, else the bundle */
   const C = (ptr: string): FCite | null => {
     if (!chamber || !ptr.startsWith(base)) return cite(b, ptr);

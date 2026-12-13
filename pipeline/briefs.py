@@ -36,6 +36,7 @@ import hashlib
 import html
 import functools
 import json
+import decimal
 import math
 import os
 import re
@@ -65,6 +66,7 @@ REACH = f"{RUNS}/pa_hb2185_reach_uncertain.json"  # D-228: HB 2185 paired run (p
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
 E166 = "validation/experiments/e166/headlines.json"  # D-226: sigma-shape sensitivity (E-166 alternative, not adopted)
+E167 = "validation/experiments/e167/sigma_shape_panel_d486.json"  # D-486: the sigma-shape rows of the current sensitivity panel (Pennsylvania)
 # Brief -> the (run, scenario) rows of E-166's headline table it reports (Pennsylvania first, New Hampshire where it was run).
 SIGMA_SHAPE_ROWS = {
     "pa-adu": [("pa", "adu_benchmark"), ("nh", "adu_benchmark")], "pa-fee": [("pa", "fee_benchmark"), ("nh", "fee_benchmark")],
@@ -83,28 +85,26 @@ SHAPE_WHAT = {"adu_benchmark": "detached ADUs", "fee_benchmark": "the fee cut", 
 STATE_OF_RUN = lambda run: "New Hampshire" if run.startswith("nh") else "Pennsylvania"
 
 
-def shape_change(c: Ctx, run: str, scenario: str) -> list[Seg]:
-    rows = c.s["e166"].v("/rows")
-    i = next(j for j, x in enumerate(rows) if x["run"] == run and x["scenario"] == scenario)
-    v = rows[i]["p50_change_pct"]
-    return (["+"] if v > 0 else []) + [c.n("e166", f"/rows/{i}/p50_change_pct", "dp1"), "%"]
+# D-486: the brief's scenario in the Pennsylvania sensitivity panel's sigma-shape rows (validation/experiments/e167)
+SHAPE_PANEL_ROW = {"pa-adu": "adu", "pa-fee": "fees", "pa-parking": "parking", "pa-missing-middle": "middle", "pa-tod": "tod"}
 
 
 def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
-    """D-226 (Paul, 2026-10-19): sigma's shape, not only its centre, moves the medians; E-166's alternative as a sensitivity."""
-    parts: list[Seg] = []
-    for k, (run, scen) in enumerate(SIGMA_SHAPE_ROWS[brief_id]):
-        parts += ([", " if k else ""] + shape_change(c, run, scen) + [" (", SHAPE_WHAT[scen], ", ", STATE_OF_RUN(run), ")"])
-    return ["Sensitivity: alternative σ shape (", Lit("ref", "E-166"), ", not adopted). Where σ's draws sit, not only its stated centre, moves "
-            "this result: with σ drawn from the lognormal tested in ", Lit("ref", "E-166"), " instead of the production triangle, the statewide "
-            "median moves by ", *parts, ". ", *sigma_middle(c), " A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
-
-
-def sigma_middle(c: Ctx) -> list[Seg]:
-    """D-230: the lognormal's median is the triangle's mode, not the middle of the triangle's draws."""
+    """D-226 (Paul, 2026-10-19), D-486: sigma's shape as a sensitivity. Since D-486 sigma's draws centre on the fitted value,
+    as the lognormal tested in E-166 does, so the two differ in shape only; the move is read from this version's
+    Pennsylvania sensitivity panel (E-166's own figures were measured against the earlier draws and are not quoted)."""
     b = f"/parameters/{c.s['med'].v('/index')['yield_dispersion']}"
-    return ["The lognormal's median is the triangle's mode, ", c.n("med", b + "/stated_central", "sig2"), "; the triangle's draws have a median of ",
-            c.n("med", b + "/draw_median", "sig2"), ", so much of the move is where σ's draws sit."]
+    out: list[Seg] = ["Sensitivity: σ's shape. σ's draws centre on the fitted ", c.n("med", b + "/stated_central", "sig2"),
+                      " (median of the draws ", c.n("med", b + "/draw_median", "sig2"), ": half the draws lie below the centre and "
+                      "half above, where the range is wider). The lognormal tested in ", Lit("ref", "E-166"), " has the same centre and a shorter upper tail."]
+    row = SHAPE_PANEL_ROW.get(brief_id)
+    rows = c.s["e167"].v("/rows") if "e167" in c.s else []
+    i = next((j for j, x in enumerate(rows) if x["scenario"] == row), None)
+    if i is not None:
+        v = rows[i]["change_pct"]
+        out += [" With σ drawn from it instead, Pennsylvania's statewide median moves by ", *(["+"] if v > 0 else []),
+                c.n("e167", f"/rows/{i}/change_pct", "dp1"), "% on the sensitivity draws."]
+    return out + [" A sensitivity result, not a forecast (Model and Assumptions ", Lit("ref", "limit 43"), ")."]
 
 
 # Five Lenses review (D-237, step V6): the lens results published as a document for each state (strip, bottleneck,
@@ -244,6 +244,12 @@ class Link:
     href: str
 
 
+def _round_half_up(v: float, places: int) -> float:
+    """D-486 (sigma lane): halves round away from zero, as the app's display figures do (Math.round in
+    app/scripts/build-display-figures.ts sig2); Python's round() sends a whole-number half to the even side (145 -> 140)."""
+    return float(decimal.Decimal(repr(v)).quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP))
+
+
 def fmt_sig(v: float, n: int = 2) -> str:
     if v == 0:
         return "0"
@@ -251,10 +257,10 @@ def fmt_sig(v: float, n: int = 2) -> str:
         return f"{int(v):,}".replace("-", "−")  # whole numbers already within n figures are shown as they are
     e = math.floor(math.log10(abs(v)))
     places = -(e - n + 1)
-    r = round(v, places)
+    r = _round_half_up(v, places)
     if r and abs(r) >= 10 ** (e + 1):  # rounding carried to the next power of ten (0.996 -> 1.0, not 1.00; D-363)
         places -= 1
-        r = round(v, places)
+        r = _round_half_up(v, places)
     if places <= 0:
         s = f"{int(round(r)):,}"
     else:
@@ -1352,15 +1358,16 @@ def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
         return ["Long-run studies put the response of construction to cost higher: a median of ", c.n("k1", g + "/result/median", "dp2"),
                 " percent more homes per percent of cost removed, against the model's ", *model_fee_response(c),
                 " (only ", c.n("k1", g + "/result/n", "int"), " estimates, of the response to price; fees partly fall back on land). σ, the "
-                "decisive input here, fails this check; disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 54"), ")."]
+                "decisive input here, fails this check; disclosed, its centre kept at the California fit (Model and Assumptions ", Lit("ref", "limit 54"), ")."]
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
             "model's: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
             "removed, against the model's ", *model_fee_response(c, rng=True), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
             " estimates, by different methods, one with standard errors; they measure the response to price, not to development cost; "
             "fees partly fall back on land prices (", Lit("ref", "K7"), "). "
-            "σ, the spread of project returns, is the decisive input here and fails this check: its central value and the middle "
-            "nine-tenths of the model's responses lie below the lowest published estimate; σ is fitted across California counties, not "
-            "estimated as a cause; disclosed, not re-centred (Model and Assumptions ", Lit("ref", "limit 54"), ", ", Lit("ref", "D-273"), ")."]
+            "σ, the spread of project returns, is the decisive input here and fails this check: the response at its central value and "
+            "the median of the model's responses lie below the lowest published estimate, and only the top of the model's range reaches "
+            "it; σ is fitted across California counties, not estimated as a cause; disclosed, its centre kept at the California fit "
+            "(Model and Assumptions ", Lit("ref", "limit 54"), ", ", Lit("ref", "D-273"), ")."]
 
 
 def parking_cost_note(c: Ctx) -> list[Seg]:
@@ -2553,7 +2560,7 @@ def adu_high(c: Ctx) -> list[Seg]:
     return ["Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ",
             c.n("fa", "/adu_uptake/pooled/observed_over_estimated", "sig2"), " times the estimate, inside the band registered "
             "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"),
-            "). " + REFORM_TEST_LINE]
+            "). " + REFORM_TEST_LINE + " This check was scored once on an earlier model version; the current figures were not rescored."]
 
 
 def is_adu_spec(spec: Spec) -> bool:
@@ -3004,7 +3011,8 @@ def source_rels(spec: Spec) -> dict[str, str]:
     if spec.kind == "state":
         rels["hum"] = HUMMING
     if spec.id in SIGMA_SHAPE_ROWS:
-        rels["e166"] = E166
+        rels["e167"] = E167
+        rels["med"] = MED
     if spec.scenario == "missing_middle_benchmark":
         rels["card"] = CARD
         rels["power"] = POWER

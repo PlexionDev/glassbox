@@ -228,35 +228,35 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "35dcbca3837d",
+ "run_id": "e9118815ff6d",
  "scenarios": [
   null,
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 750,
-     "p50": 1468,
-     "p90": 2457,
+     "p10": 504,
+     "p50": 1292,
+     "p90": 2375,
      "quantiles": {
-      "p05": 585,
-      "p10": 750,
-      "p15": 875,
-      "p20": 966,
-      "p25": 1052,
-      "p30": 1134,
-      "p35": 1216,
-      "p40": 1305,
-      "p45": 1384,
-      "p50": 1468,
-      "p55": 1554,
-      "p60": 1654,
-      "p65": 1751,
-      "p70": 1858,
-      "p75": 1973,
-      "p80": 2095,
-      "p85": 2255,
-      "p90": 2457,
-      "p95": 2782
+      "p05": 367,
+      "p10": 504,
+      "p15": 624,
+      "p20": 729,
+      "p25": 822,
+      "p30": 918,
+      "p35": 1008,
+      "p40": 1102,
+      "p45": 1195,
+      "p50": 1292,
+      "p55": 1380,
+      "p60": 1475,
+      "p65": 1585,
+      "p70": 1697,
+      "p75": 1831,
+      "p80": 1988,
+      "p85": 2157,
+      "p90": 2375,
+      "p95": 2790
      }
     }
    },
@@ -266,8 +266,8 @@
  "state_fips": "42",
  "_extract": {
   "what": "fields of the full run that the documents read (pipeline/e074_rerun.py); same JSON Pointers as the full run",
-  "full_run_bytes": 12464209,
-  "full_run_sha256": "cfe1ae07e602ff10abfc908113bc8780d3e9b6435477c69f5ad96ed70d8dded3",
+  "full_run_bytes": 12464625,
+  "full_run_sha256": "37effbe57fd95adf1d037b788d97351d9f8234a02f56627c2ae55aca24f67367",
   "remake": "uv run --frozen python -m pipeline.e074_rerun"
  }
 }
