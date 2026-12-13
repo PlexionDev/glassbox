@@ -210,10 +210,10 @@ def _pinned_run(root: Path, fips: str, pid: str, value: float, out: Path) -> dic
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"run_{fips}.json"
     if not f.exists():
-        cmd = ["node", "cli/run.ts", "--state", fips, "--economy", "typical", "--sensitivity", "skip", "--set", f"{pid}={value:.6g}", "--out-dir", str(out)]
-        r = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        r = subprocess.run(["node", "cli/run.ts", "--state", fips, "--economy", "typical", "--sensitivity", "skip",
+                            "--set", f"{pid}={value:.6g}", "--out-dir", str(out)], cwd=root, capture_output=True, text=True)
         if r.returncode != 0:
-            raise SystemExit(f"{' '.join(cmd)}: {r.stderr[-800:]}")
+            raise SystemExit(f"node cli/run.ts --state {fips} --set {pid}={value:.6g}: {r.stderr[-800:]}")
     d = json.loads(f.read_text())
     return {s["scenario"]: s["increment_vs_baseline"]["five_year_total"] for s in d["scenarios"]}
 
