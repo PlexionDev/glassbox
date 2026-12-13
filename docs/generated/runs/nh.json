@@ -11,38 +11,38 @@
  "baseline": {
   "by_year": [
    {
-    "p10": 4346,
-    "p50": 5543,
-    "p90": 7698
+    "p10": 4315,
+    "p50": 5514,
+    "p90": 7663
    },
    {
-    "p10": 4390,
-    "p50": 5607,
-    "p90": 7755
+    "p10": 4356,
+    "p50": 5564,
+    "p90": 7705
    },
    {
-    "p10": 4431,
-    "p50": 5637,
-    "p90": 7947
+    "p10": 4384,
+    "p50": 5590,
+    "p90": 7876
    },
    {
-    "p10": 4442,
-    "p50": 5657,
-    "p90": 7875
+    "p10": 4400,
+    "p50": 5599,
+    "p90": 7835
    },
    {
-    "p10": 4435,
-    "p50": 5655,
-    "p90": 7915
+    "p10": 4397,
+    "p50": 5608,
+    "p90": 7885
    }
   ],
   "five_year_total": {
-   "p10": 22543,
-   "p50": 28052,
-   "p90": 38574,
+   "p10": 22354,
+   "p50": 27889,
+   "p90": 38389,
    "quantiles": {
-    "p05": 21267,
-    "p95": 46606
+    "p05": 21040,
+    "p95": 46169
    }
   },
   "recent_annual_mean": 4850
@@ -69,7 +69,7 @@
   2025
  ],
  "napkin_check": {
-  "ratio_to_recent_pace": 1.1
+  "ratio_to_recent_pace": 1.096
  },
  "outcome": "housing units authorized by building permits for new construction (Census BPS); scenarios are relative to current law; the all-ADU-types figures also count garage and interior conversions and junior ADUs, which BPS does not",
  "persistence": {
@@ -285,14 +285,14 @@
   },
   "note": "Live downloads can change when publishers revise data; the table checksums show whether yours match."
  },
- "run_id": "34b316278dd0",
+ "run_id": "d3142160b6ad",
  "scenarios": [
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 11,
-     "p50": 21,
-     "p90": 43
+     "p10": 9,
+     "p50": 20,
+     "p90": 41
     }
    },
    "scenario": "adu_benchmark"
@@ -300,9 +300,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 319,
-     "p50": 715,
-     "p90": 1331
+     "p10": 187,
+     "p50": 580,
+     "p90": 1277
     }
    },
    "scenario": "missing_middle_benchmark"
@@ -310,9 +310,9 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 68,
-     "p50": 212,
-     "p90": 865
+     "p10": 70,
+     "p50": 270,
+     "p90": 1201
     }
    },
    "scenario": "parking_benchmark"
@@ -320,19 +320,24 @@
   {
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 19,
-     "p50": 60,
-     "p90": 115
+     "p10": 7,
+     "p50": 39,
+     "p90": 116
     }
    },
    "scenario": "tod_benchmark"
   },
   {
+   "implied_output_response_per_1pct_cost_cut": {
+    "p10": 0.53,
+    "p50": 1.41,
+    "p90": 2.76
+   },
    "increment_vs_baseline": {
     "five_year_total": {
-     "p10": 651,
-     "p50": 1229,
-     "p90": 2508
+     "p10": 597,
+     "p50": 1678,
+     "p90": 3557
     }
    },
    "scenario": "fee_benchmark"
@@ -342,50 +347,50 @@
   "baseline": [
    {
     "assumption": "fit window 10 years",
-    "p50": 26789
+    "p50": 26687
    },
    {
     "assumption": "fit window 20 years",
-    "p50": 26718
+    "p50": 26652
    },
    {
     "assumption": "shock cap 0.6",
-    "p50": 26672
+    "p50": 26609
    },
    {
     "assumption": "no shock cap",
-    "p50": 26633
+    "p50": 26587
    },
    {
     "assumption": "trend persistence φ = 0",
-    "p50": 26633
+    "p50": 26587
    },
    {
     "assumption": "trend persistence φ = 1",
-    "p50": 35576
+    "p50": 35465
    },
    {
     "assumption": "10-year Treasury −1 point",
-    "p50": 28738
+    "p50": 29231
    },
    {
     "assumption": "10-year Treasury +1 point",
-    "p50": 24811
+    "p50": 24092
    },
    {
     "assumption": "costs vs home values −2%/yr",
-    "p50": 29698
+    "p50": 30808
    },
    {
     "assumption": "costs vs home values +2%/yr",
-    "p50": 23746
+    "p50": 22757
    },
    {
     "assumption": "as configured",
-    "p50": 26633
+    "p50": 26587
    }
   ],
-  "cache": "outputs/cache/sensitivity_33_d5f996ad309994ef.json",
+  "cache": "outputs/cache/sensitivity_33_d0f5a8203f010a23.json",
   "computed_for": "[[\"allow-rail-only-tod\",false],[\"fresh-without-adu\",false],[\"lihtc-line\",false],[\"middle-parking\",\"required\"],[\"overlay\",\"overlay.yaml\"],[\"place-components\",\"missing_middle,parking\"],[\"sobol-n\",\"1024\"],[\"sobol-n-max\",\"16384\"],[\"state\",\"33\"],[\"without-placements-line\",false]]"
  },
  "state_fips": "33",
@@ -403,13 +408,13 @@
     }
    },
    "new_permitted": {
-    "p10": 22543,
-    "p90": 38574
+    "p10": 22354,
+    "p90": 38389
    },
    "total": {
-    "p10": 21800,
-    "p50": 27306,
-    "p90": 37852
+    "p10": 21593,
+    "p50": 27145,
+    "p90": 37627
    },
    "vacant_returned_net": {
     "p10": -811,
@@ -419,8 +424,8 @@
  },
  "_extract": {
   "what": "fields of the full run that the generated briefs read (pipeline/briefs.py --extract); same JSON Pointers as the full run",
-  "full_run_bytes": 6644312,
-  "full_run_sha256": "f2e8c9f7bf289a880c373a746859cc0b6424232608c5cdcf55abd52c9cfc314c",
+  "full_run_bytes": 6643169,
+  "full_run_sha256": "540bea9483a997131b1ed8a8fc1477ec24129a09aefe626696ebd425cfec6451",
   "remake": "make briefs-runs"
  }
 }

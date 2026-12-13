@@ -6,6 +6,7 @@ answer bundles, and the starter-bill appendix's interface file."""
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -150,10 +151,11 @@ def test_alternative_estimate_follows_the_e074_record():
             assert c.get("alternative_estimate") == (alt[fips] if c["mechanism"] == "missing_middle" else None), (st, c["id"])
     law = json.loads((ROOT / "packages/law/model-limits.json").read_text())["missing_middle"]["alternative_estimate"]
     words = {1300: "one thousand three hundred", 1400: "one thousand four hundred", 1500: "one thousand five hundred",
-             160: "one hundred and sixty", 170: "one hundred and seventy", 180: "one hundred and eighty"}
+             150: "one hundred and fifty", 160: "one hundred and sixty", 170: "one hundred and seventy", 180: "one hundred and eighty"}
     for fips, step in (("42", 100), ("33", 10)):
         v = e074_p50(fips)
-        assert f"about {words[int(round(v / step) * step)]} homes on the current model version" in law[fips], fips
+        # D-488 (sigma lane): halves round up, as everywhere else the figure is shown (briefs.fmt_sig, the display figures)
+        assert f"about {words[int(math.floor(v / step + 0.5) * step)]} homes on the current model version" in law[fips], fips
 
 
 def test_alternative_and_census_basis_say_which_model_version():
