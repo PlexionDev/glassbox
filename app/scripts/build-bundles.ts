@@ -352,7 +352,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   steps.push({ label: "Result: added homes over five years, relative to current law", value: rangeText(five), source: `run JSON ${path}.increment_vs_baseline.five_year_total (state draws summed draw by draw)` });
   if (five.quantiles) steps.push({ label: "Full distribution (5th to 95th percentile)", value: Object.entries(five.quantiles).map(([k, v]) => `${k.toUpperCase()} ${fmt(v)}`).join(" · "), source: `${path}.increment_vs_baseline.five_year_total.quantiles` });
   const by = (sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? [];
-  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)}–${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
+  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)} to ${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
   const base = q3(run.baseline?.five_year_total);
   if (base) steps.push({ label: "Current law (baseline): homes likely permitted over the same five years", value: rangeText(base), source: `baseline.five_year_total (${run.method?.baseline ?? "baseline"}; Census BPS county permits)` });
   if (run.treasury_10y_used) steps.push({ label: "10-year Treasury yield used (required return = yield + risk premium)", value: `${run.treasury_10y_used.pct}% (${run.treasury_10y_used.year} average)`, source: "fed_h15 / treasury_yields_annual" });
@@ -379,12 +379,12 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
   if (sc.saving_per_home) steps.push({ label: "Saving per home", value: dollarsPerHome(sc.saving_per_home), source: `${path}.saving_per_home` });
   if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${perHome(sc.spaces_required_per_home)} required; ${perHome(sc.spaces_built_anyway_per_home)} built anyway`, source: `${path}` });
-  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
+  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)} to ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
   if (typeof sc.method === "string") notes.push(`Method: ${sc.method}`);
   if (typeof sc.headline_basis === "string") notes.push(`Headline: ${sc.headline_basis}`);
   if (run.note) notes.push(run.note);
-  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10–29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
+  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10 to 29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
 }
 
 function assumptionsFor(run: AnyRec, key: string | undefined): AssumptionRow[] {
@@ -623,7 +623,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       manufactured_steps: mh ? [
         { label: "This figure: manufactured homes placed over the five years (current law; not in permit counts)", value: rangeText(q3(mh.five_year)!), source: "run JSON value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts.five_year" },
         { label: "Definition", value: String(mh.definition ?? "") },
-        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021–2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
+        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021 to 2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
         ...(mh.placements_to_shipments_ratio ? [{ label: `Placements ÷ shipments, ${mh.region ?? "region"} (min / mode / max)`, value: `${mh.placements_to_shipments_ratio.min} / ${mh.placements_to_shipments_ratio.mode} / ${mh.placements_to_shipments_ratio.max}` }] : []),
       ] : [],
       manufactured_note: mh ? "Manufactured homes placed are not in building-permit counts (Census BPS leaves them out) and are never added to the figures above; Census Manufactured Housing Survey shipments × the region's placement ratio." : null,
@@ -726,7 +726,7 @@ export function districtNote(alloc: { experiment: string; decision?: string } | 
 
 /** D-246: the district shortage balance is shown as "not assessed", never as a figure or a count. */
 export const NOT_ASSESSED_BALANCE = {
-  measure: "District shortage balance 2027–2031 (household growth against new homes)",
+  measure: "District shortage balance 2027 to 2031 (household growth against new homes)",
   reason: "Not assessed: the five-year market balance failed its registered sanity check (D-246), so no district balance and no count of districts short of homes is shown.",
 };
 

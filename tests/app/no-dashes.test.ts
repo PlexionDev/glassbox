@@ -33,8 +33,8 @@ test("the sanitizer rules: figures take 'to', other dashes a comma, joined words
   assert.deepEqual(plainDeep({ k: ["RSA 674:71–73", 5, null] }), { k: ["RSA 674:71 to 73", 5, null] });
 });
 
-test("app source text holds no en or em dash (the sanitizer rules themselves are the only mentions)", () => {
-  const files = [...walk(join(ROOT, "app", "src"), /\.tsx?$/), ...walk(join(ROOT, "app", "lib"), /\.ts$/)];
+test("app source text, the bundle and page scripts included, holds no en or em dash (the sanitizer rules themselves are the only mentions)", () => {
+  const files = [...walk(join(ROOT, "app", "src"), /\.tsx?$/), ...walk(join(ROOT, "app", "lib"), /\.ts$/), ...walk(join(ROOT, "app", "scripts"), /\.ts$/)];
   const bad: string[] = [];
   for (const f of files) {
     readFileSync(f, "utf8").split("\n").forEach((line, i) => {
