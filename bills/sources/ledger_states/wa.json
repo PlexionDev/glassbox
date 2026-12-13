@@ -447,6 +447,300 @@
    "verdict": "read",
    "bytes": 34336,
    "sha256": "c468544411bdabde6aa7c028499077b5280ff5594f5810357dd42da11b651f37"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1638935",
+   "accessed_utc": "2026-12-12T23:28:17Z",
+   "verdict": "read",
+   "bytes": 55182,
+   "sha256": "594f4e24fa6bcc26e5004b38e817c97e904bd889129a5f0702e799db7bbf565f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1657588",
+   "accessed_utc": "2026-12-12T23:28:22Z",
+   "verdict": "read",
+   "bytes": 32606,
+   "sha256": "182eb3724b4b0276667e85dea4ec384939626cdd872ce6d55400dd1429ae065b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1659119",
+   "accessed_utc": "2026-12-12T23:28:26Z",
+   "verdict": "read",
+   "bytes": 42726,
+   "sha256": "c3bd4106dc14a15be5630850acd03c7f2df012257bac57c821c5ab0117c0336b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1651406",
+   "accessed_utc": "2026-12-12T23:28:30Z",
+   "verdict": "read",
+   "bytes": 37145,
+   "sha256": "c6065c0522a039477b8cdfe47cd1468cdc13aef1db335f817be7cb2952d3d667"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1789722",
+   "accessed_utc": "2026-12-12T23:28:34Z",
+   "verdict": "read",
+   "bytes": 19830,
+   "sha256": "9b9c8c612442781a35f22b0aa623b34f6478b7e90472f0a2453437d36e262395"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1791480",
+   "accessed_utc": "2026-12-12T23:28:37Z",
+   "verdict": "read",
+   "bytes": 23876,
+   "sha256": "632ebd44be3a26ee59f2bf6c25e02dbbacd3ffa138a8cca25da5f603a2119fae"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1808123",
+   "accessed_utc": "2026-12-12T23:28:42Z",
+   "verdict": "read",
+   "bytes": 25101,
+   "sha256": "b27bf9f5a2043dad36dfa964bbfa14cf028dac7e292c7ee0cb4963aeb5d5a81d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1808030",
+   "accessed_utc": "2026-12-12T23:28:46Z",
+   "verdict": "read",
+   "bytes": 19697,
+   "sha256": "3ccdec0670fc4eb155a849a1e277f2447b701e61660d2c1213345ddd78077b3e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1810282",
+   "accessed_utc": "2026-12-12T23:28:51Z",
+   "verdict": "read",
+   "bytes": 26819,
+   "sha256": "880f1abfb31c4c7e1616da9062601116d2b968cd073d76133e9a6e1e34931ccb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1670286",
+   "accessed_utc": "2026-12-12T23:28:55Z",
+   "verdict": "read",
+   "bytes": 25200,
+   "sha256": "80e931843dc6080c17191dcc8c0dbf07b9ecf6c413a0363ad1adec4c3bb1d322"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1678352",
+   "accessed_utc": "2026-12-12T23:28:59Z",
+   "verdict": "read",
+   "bytes": 23981,
+   "sha256": "97054cbc78418ea5a9be5e0ab90dc01189f724ffbaa8642ba10324b8eb50c42c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1667304",
+   "accessed_utc": "2026-12-12T23:29:03Z",
+   "verdict": "read",
+   "bytes": 19951,
+   "sha256": "d1f2003722492b16ad711510d1aa31cb7afb6e691c241add3e07cb478bad41dd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1789735",
+   "accessed_utc": "2026-12-12T23:29:10Z",
+   "verdict": "read",
+   "bytes": 50112,
+   "sha256": "55cbbcc26abfda8c8eed6241075031a74b02e4650858bdc02e3da066d3e719fb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1636246",
+   "accessed_utc": "2026-12-12T23:29:15Z",
+   "verdict": "read",
+   "bytes": 20106,
+   "sha256": "6d5c0a5b6cab3505e57a5526b1a10eef0b03de8330700a93df8e8456e571fe72"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1645053",
+   "accessed_utc": "2026-12-12T23:29:19Z",
+   "verdict": "read",
+   "bytes": 85114,
+   "sha256": "b3593a6bd1edd7141689143c255e2b896263bc37d9888fe28b206ef64a82ee8e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1808587",
+   "accessed_utc": "2026-12-12T23:29:23Z",
+   "verdict": "read",
+   "bytes": 20486,
+   "sha256": "cb6ff0ff0c4720653ebaed39cb5646e3e0ca00b0af755eaf069b64a0070a2966"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1896764",
+   "accessed_utc": "2026-12-12T23:29:31Z",
+   "verdict": "read",
+   "bytes": 17718,
+   "sha256": "f64a18ec92145654673dd22bbfa9c9ea9b66ee09087eb04732ffa79c8112c772"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1899674",
+   "accessed_utc": "2026-12-12T23:29:36Z",
+   "verdict": "read",
+   "bytes": 37205,
+   "sha256": "84d0af56a5a1ae002e6d81fb155a9de869ca2b63b962eeb20b8cf7b056509b4a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1919040",
+   "accessed_utc": "2026-12-12T23:29:40Z",
+   "verdict": "read",
+   "bytes": 28910,
+   "sha256": "fd33cf60cf95c6a21128751aba2a20ce0ab098740a6b6f287c8e1841dd3b4d8b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1928605",
+   "accessed_utc": "2026-12-12T23:29:43Z",
+   "verdict": "read",
+   "bytes": 41652,
+   "sha256": "23c233c86349a0beb3148e50e3ebc048536871fee31b46e050a672f7515045ac"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1938131",
+   "accessed_utc": "2026-12-12T23:29:48Z",
+   "verdict": "read",
+   "bytes": 23260,
+   "sha256": "8a26379ee19fa2b23c1fbadca0d0ff7707dda9df902425508ff54977b4f73ddb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1949323",
+   "accessed_utc": "2026-12-12T23:29:51Z",
+   "verdict": "read",
+   "bytes": 24252,
+   "sha256": "f5109f5ed778cf5ef0362b9949db16f7545c036b6a3bc6287316c8698dda0230"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1951075",
+   "accessed_utc": "2026-12-12T23:29:55Z",
+   "verdict": "read",
+   "bytes": 27459,
+   "sha256": "962f590d5f22f55925891a69d5d2760a32895aafd635568f3101f451deab0c66"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1964320",
+   "accessed_utc": "2026-12-12T23:30:01Z",
+   "verdict": "read",
+   "bytes": 17683,
+   "sha256": "c8b0680444f435a678fda150320685bed864b234ba1ec2af4169d9ebcc1eb39e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1970108",
+   "accessed_utc": "2026-12-12T23:30:04Z",
+   "verdict": "read",
+   "bytes": 43356,
+   "sha256": "1e543170b11bdf41aa053820f5f6ff6138672b21a891baedf7ad5f49754d380e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1935745",
+   "accessed_utc": "2026-12-12T23:30:07Z",
+   "verdict": "read",
+   "bytes": 28382,
+   "sha256": "5d7736d1c8d715f15af6d01c7c514b6f79543f8f35cf8a31e8a68c35d2ab7308"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2067127",
+   "accessed_utc": "2026-12-12T23:30:11Z",
+   "verdict": "read",
+   "bytes": 40937,
+   "sha256": "528d4c67b2f706215a468c03afc5fb2e3e9f9c8f6b1841ac4b928794b31ce852"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2071971",
+   "accessed_utc": "2026-12-12T23:30:16Z",
+   "verdict": "read",
+   "bytes": 32688,
+   "sha256": "19f0aa5693f6092c1bdcd419f335352e9cc8c94180aeb0fbb789e6585e2b2d53"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1904640",
+   "accessed_utc": "2026-12-12T23:30:20Z",
+   "verdict": "read",
+   "bytes": 34495,
+   "sha256": "de3aa35e140d43f1b193f288e73b506ee54aaa431bd6b83b0807a0bb2efb6180"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1943376",
+   "accessed_utc": "2026-12-12T23:30:24Z",
+   "verdict": "read",
+   "bytes": 26401,
+   "sha256": "dbe31abcc387182a2e663b04ec5d2afcac5b335c567fc908e3a39b1157bd6afa"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1944838",
+   "accessed_utc": "2026-12-12T23:30:27Z",
+   "verdict": "read",
+   "bytes": 22175,
+   "sha256": "75ef4ab32d0e0412241d7dfbca0654c18fceda1f6e6a10537164a3f2f7f6a3d6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1955302",
+   "accessed_utc": "2026-12-12T23:30:30Z",
+   "verdict": "read",
+   "bytes": 21039,
+   "sha256": "d082bd9163e7ee673dfe06a1732b36436f7fedf3c5bded039f0a53a0e62bbea2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1943227",
+   "accessed_utc": "2026-12-12T23:30:33Z",
+   "verdict": "read",
+   "bytes": 34347,
+   "sha256": "6e783a6e8939746c2594901696fa9816b978042bfb38acc07a0b2c101a04bd2f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2071957",
+   "accessed_utc": "2026-12-12T23:30:37Z",
+   "verdict": "read",
+   "bytes": 54952,
+   "sha256": "4178805ee3621b372c723f1eb9d3174a861b22dee43ac89c5528a47d843b00cb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2069755",
+   "accessed_utc": "2026-12-12T23:30:41Z",
+   "verdict": "read",
+   "bytes": 19806,
+   "sha256": "f1de80372812efc357011a73f82cc5f0f1a3c3530c82cc4e955d88927fb094ec"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1901078",
+   "accessed_utc": "2026-12-12T23:30:45Z",
+   "verdict": "read",
+   "bytes": 22724,
+   "sha256": "e944e059ca4cfaa936db6db8acc1ab6a1d61e625783c8f679ed609e03714324c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1645468",
+   "accessed_utc": "2026-12-12T23:49:27Z",
+   "verdict": "read",
+   "bytes": 52263,
+   "sha256": "fa186ac94e2ae9dc760184b324f97016853906ecd9679a18a633e784a9bae7e4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1907826",
+   "accessed_utc": "2026-12-12T23:50:40Z",
+   "verdict": "read",
+   "bytes": 46458,
+   "sha256": "c6bf615c73ba3c8d7c1cfd5029465bbfb7becb137ff5e082874fbe1b02e1f9e3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2073894",
+   "accessed_utc": "2026-12-12T23:58:27Z",
+   "verdict": "read",
+   "bytes": 21316,
+   "sha256": "621ac94def1d9a61e78b900eca2d3c408e2a48939c30fe2d8f9a9962d46c1dd8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2071948",
+   "accessed_utc": "2026-12-12T23:58:32Z",
+   "verdict": "read",
+   "bytes": 30688,
+   "sha256": "8b3c5f70dc7770a23098e1972d30a25e90a3662c40037e322beb81ae3e505f06"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2080508",
+   "accessed_utc": "2026-12-12T23:58:35Z",
+   "verdict": "read",
+   "bytes": 55274,
+   "sha256": "44b003eb0897a94a9f0f936c6a896367d5505997b5038e7a4e0fc9cd7722eab1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1685934",
+   "accessed_utc": "2026-12-12T23:58:39Z",
+   "verdict": "read",
+   "bytes": 24478,
+   "sha256": "da7716588c2aad8c5a93134aa3bb72713b847c973a188d746e3741cd27a859c5"
   }
  ],
  "sessions": [
@@ -16972,7 +17266,2967 @@
    "text_sha256": "4df9ca4d5c4748171b987eaba29553e1366e394c8c6e4cf396825edb2159275c",
    "lines": 277,
    "pages": 8
+  },
+  "2023-HB1042": {
+   "number": "HB 1042",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning the use of existing buildings for residential purposes.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-04",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1042/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1042&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-19",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Chapter 285, 2023 Laws."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1042.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1042-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1042-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/1042-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1042-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1042-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:18Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "fd7c3577346af17dfdff56ceac3eceee80fb7939daa4ebed9a86b97016f77d15",
+   "bytes": 84896,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB1042.txt",
+   "text_sha256": "66dcb7ab50833ed49f4486d8c2e043b0a6f74e9d5e29145c4968f2c07134aa3f",
+   "lines": 252,
+   "pages": 7
+  },
+  "2023-HB1293": {
+   "number": "HB 1293",
+   "session": "2023-2024 Regular Session",
+   "title": "Streamlining development regulations.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-08",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1293/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1293&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-19",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Chapter 333, 2023 Laws."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1293.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1293-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1293-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/1293-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1293-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1293-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "61cd8c0a6a556c7ddd08cac168fdef9bbdfc1fcaee75b3ffd364cd1d453d72d2",
+   "bytes": 87961,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB1293.txt",
+   "text_sha256": "b861485ba48677977a84c913f0d553a98c94f0acf3f08914e92b93923eaf9773",
+   "lines": 126,
+   "pages": 4
+  },
+  "2023-HB1326": {
+   "number": "HB 1326",
+   "session": "2023-2024 Regular Session",
+   "title": "Waiving municipal utility connection charges for certain properties.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-04",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1326/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1326&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-18",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Chapter 249, 2023 Laws."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1326.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1326-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/1326-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1326-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1326-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:27Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "f8325e01916d2f9dff846ace920c2b21adca55e52bc3f2ed6c6becf43129137a",
+   "bytes": 84308,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB1326.txt",
+   "text_sha256": "518363ee958f2f20ff18526bc3c8b61d8baab75cde6713898ede11ef07cdb4ca",
+   "lines": 106,
+   "pages": 4
+  },
+  "2023-SB5290": {
+   "number": "SB 5290",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning consolidating local permit review processes.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-08",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5290/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5290&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-20",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Chapter 338, 2023 Laws."
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Effective date 7/23/2023*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5290.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5290-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5290-S2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5290-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5290-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5290-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "0c2832f2f024df54502d74c6d33ca9d8e6157d77514fa5909b58f40d48bf796c",
+   "bytes": 188176,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5290.txt",
+   "text_sha256": "c335dc33d8d113d00daf897f577b3cdc8e5d4e2b1f07b72c1bbaa069b8168852",
+   "lines": 760,
+   "pages": 20
+  },
+  "2023-SB5792": {
+   "number": "SB 5792",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning the definition of multiunit residential buildings.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-15",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5792/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5792&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Chapter 122, 2024 Laws."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5792.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5792.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5792.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-20",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5792.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:35Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "8d994da290a33cb95ef150413df62e7c5449f5ecb2932f398216d87175f2d1fa",
+   "bytes": 91686,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5792.txt",
+   "text_sha256": "70feb3df9fdebf49f233d8cc49d2c3e30016e5f41edc502c1a1deea6aaa94431",
+   "lines": 173,
+   "pages": 5
+  },
+  "2023-SB5834": {
+   "number": "SB 5834",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning urban growth areas.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-13",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5834/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5834&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-13",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-13",
+     "action": "Chapter 26, 2024 Laws."
+    },
+    {
+     "date": "2024-03-13",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5834.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5834-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5834-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-19",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5834-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-19",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5834-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "4e13e7a4c2d4c93ce0374ade1c202c4aafb7fc4fe504262e07c6b91601a87076",
+   "bytes": 104959,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5834.txt",
+   "text_sha256": "d1321bc5bbba8a797e1ef27618167e5f6394d7ebef368726078c9a3514e4eff8",
+   "lines": 268,
+   "pages": 8
+  },
+  "2023-SB6120": {
+   "number": "SB 6120",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning the Wildland Urban Interface Code.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-15",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB6120/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=6120&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-08",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Chapter 133, 2024 Laws."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Effective date 3/15/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/6120.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/6120.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/6120.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6120.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-20",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6120.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:43Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "474e4c1428ad7d9e3fe8e9a5ff88893c52779c9574582f7c2d6092c132fbf898",
+   "bytes": 97725,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB6120.txt",
+   "text_sha256": "1d87edbaddaaecb90e2c727b35a966f8443a89041bc6d81e1f6a929889f53045",
+   "lines": 288,
+   "pages": 8
+  },
+  "2023-SB6140": {
+   "number": "SB 6140",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning limited areas of more intensive rural development.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-15",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB6140/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=6140&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Chapter 135, 2024 Laws."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/6140.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/6140-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/6140-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6140-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-20",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6140-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "15c8a46ab4fccefa01998c1b537682d6c310b3fee294467cac45b257225c1678",
+   "bytes": 136019,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB6140.txt",
+   "text_sha256": "52e6227b17674cd621c8d3a25d27e8bbca664ad299d82336f01d22b12fd2e412",
+   "lines": 626,
+   "pages": 16
+  },
+  "2023-SB6173": {
+   "number": "SB 6173",
+   "session": "2023-2024 Regular Session",
+   "title": "Encouraging investments in affordable homeownership unit development.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-15",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB6173/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=6173&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Chapter 136, 2024 Laws."
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-10",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/6173.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/6173.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6173.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-20",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6173.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "49f552fe62d087ff3dfefe89b52dd9b3192aff5f202f0c36f937a26c5f5bffa2",
+   "bytes": 94411,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB6173.txt",
+   "text_sha256": "022708d365c15cdaebcbf0967b2ab62fcc5d4bae22342cf92043756b91c8e97d",
+   "lines": 211,
+   "pages": 6
+  },
+  "2023-SB5491": {
+   "number": "SB 5491",
+   "session": "2023-2024 Regular Session",
+   "title": "Revised for Passed Legislature: Concerning a technical advisory group to study single stairway residential buildings.Revised for 1st Substitute: Allowing for residential buildings of a certain height to be served by a single exit under certain conditions.Original: Allowing for residential buildings of a certain height to be served by a single exit under certain conditions.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-09",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5491/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5491&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-20",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-09",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-09",
+     "action": "Chapter 372, 2023 Laws."
+    },
+    {
+     "date": "2023-05-09",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5491.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5491-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5491-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5491-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5491-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:28:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "ad1482501b3cb21244d3e9c6a599700a998115b50e05a735865bcd85f5166483",
+   "bytes": 80958,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5491.txt",
+   "text_sha256": "cc56a74686d89b891422d326579295f13cd5cb69903e19c4ab540ec02db97ad1",
+   "lines": 67,
+   "pages": 3
+  },
+  "2023-SB5553": {
+   "number": "SB 5553",
+   "session": "2023-2024 Regular Session",
+   "title": "Authorizing standards for temporary emergency shelters for local adoption.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-04-06",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5553/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5553&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-03-31",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-04-06",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-04-06",
+     "action": "Chapter 47, 2023 Laws."
+    },
+    {
+     "date": "2023-04-06",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5553.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5553.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5553.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5553.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "788109a1a38f8686cbd0af66803f2a3aa567eed90146394d2cb93805941f101c",
+   "bytes": 80514,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5553.txt",
+   "text_sha256": "1e28bd3e33bb88d47ab8df5087f9119bcf07ebf54515bdee3860d7047d4fe5ef",
+   "lines": 74,
+   "pages": 3
+  },
+  "2023-SB5457": {
+   "number": "SB 5457",
+   "session": "2023-2024 Regular Session",
+   "title": "Implementing growth management task force legislative recommendations regarding small cities.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-04",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5457/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5457&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-18",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Chapter 280, 2023 Laws."
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5457.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5457.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5457.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5457.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "4456f2cbaf082d68a90f2059cfdd066ddb65156bca1e6fe6c94b938a9567bef0",
+   "bytes": 116140,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5457.txt",
+   "text_sha256": "c4e95a9ac65013286afefe9e3a31aa74726392ed6139ce29dce909904d5cb739",
+   "lines": 355,
+   "pages": 10
+  },
+  "2023-HB1899": {
+   "number": "HB 1899",
+   "session": "2023-2024 Regular Session",
+   "title": "Facilitating reconstruction of communities damaged or destroyed by wildfires.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-18",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1899/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1899&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Chapter 143, 2024 Laws."
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Effective date 3/18/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1899.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1899-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1899-S2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-13",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1899-S2.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/1899-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1899-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-26",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1899-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "3d450596f52ab777c2bffb75ba395b977908dc06782be9eae75066646e1f2da0",
+   "bytes": 88961,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB1899.txt",
+   "text_sha256": "35d67332697699611dafb2c8681f87c727d4f73bfd615ff71d7f23ecce30369e",
+   "lines": 146,
+   "pages": 5
+  },
+  "2023-SB5005": {
+   "number": "SB 5005",
+   "session": "2023-2024 Regular Session",
+   "title": "Concerning real property.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-03-30",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5005/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5005&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-03-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Chapter 6, 2023 Laws."
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5005.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5005-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5005-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5005-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5005-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:16Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "17fa717cc9c2b0595a774148e9ec4c85f1f189011047ed75247714b78f1c14b3",
+   "bytes": 158832,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5005.txt",
+   "text_sha256": "b5a18346e3239d8f67bb74ff4fa84bbcb997ab7f670523aaf3e4177cd083dac9",
+   "lines": 714,
+   "pages": 19
+  },
+  "2023-HB1181": {
+   "number": "HB 1181",
+   "session": "2023-2024 Regular Session",
+   "title": "Improving the state's response to climate change by updating the state's planning framework.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2023-05-03",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1181/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1181&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-18",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-03",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2023-05-03",
+     "action": "Chapter 228, 2023 Laws."
+    },
+    {
+     "date": "2023-05-03",
+     "action": "Effective date 7/23/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1181.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1181-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1181-S2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/1181-S2.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/1181-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1181-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1181-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:20Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "ca0c4eb881940284b97d97dd63991cd27db10b9a19ca6570ce8f426686501aad",
+   "bytes": 317292,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB1181.txt",
+   "text_sha256": "7e5644ec22a0e620812618976a39e25357de42d7c59a20e013d641575eabd0e9",
+   "lines": 1974,
+   "pages": 50
+  },
+  "2023-HB2296": {
+   "number": "HB 2296",
+   "session": "2023-2024 Regular Session",
+   "title": "Extending the comprehensive plan revision schedule for select local governments.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+   "bill_record": "read",
+   "status_date": "2024-03-07",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2296/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2296&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-01",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Chapter 17, 2024 Laws."
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-10",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/2296.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-28",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Bills/2296-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/House%20Passed%20Legislature/2296-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-15",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2296-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-15",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2296-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:24Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6ec29dac628185783764acdd62179077718aad6b9563ce85b414785e5af48d54",
+   "bytes": 110883,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_HB2296.txt",
+   "text_sha256": "d6e4ff6c1b713cdee8a98175b28a7194368e3fb404628a51c6f17801c1cf6a7d",
+   "lines": 365,
+   "pages": 10
+  },
+  "2025-HB1061": {
+   "number": "HB 1061",
+   "session": "2025-2026 Regular Session",
+   "title": "Providing additional parking flexibility in residential neighborhoods.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-22",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1061/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1061&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-17",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Chapter 137, 2025 Laws."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-12-13",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1061.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1061-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1061-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1061-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1061-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "f683a279a6efc9a0c09c37591a240750fafa8a83d5cb4a612bcd3438c4cf5c72",
+   "bytes": 85549,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1061.txt",
+   "text_sha256": "71b6d66693fea2388b85e15145bde3a35dc2d2dd38fb47efeec9e83c79a5ef89",
+   "lines": 112,
+   "pages": 4
+  },
+  "2025-HB1135": {
+   "number": "HB 1135",
+   "session": "2025-2026 Regular Session",
+   "title": "Ensuring that local government planning complies with the growth management act.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-07",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1135/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1135&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-02",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-07",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-07",
+     "action": "Chapter 17, 2025 Laws."
+    },
+    {
+     "date": "2025-04-07",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-12-26",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1135.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1135-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1135-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1135-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1135-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1135-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:37Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "3227e0d600814b1db2631b8bf6fffaeab6088b98a9f8b9f270e5c6b9e51c4b3f",
+   "bytes": 83211,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1135.txt",
+   "text_sha256": "729c6b36a02ea705a1694dd4d73cdf847acb735332c2d96d8a8f2f8695cda94d",
+   "lines": 96,
+   "pages": 3
+  },
+  "2025-HB1302": {
+   "number": "HB 1302",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning utility connection charge waivers.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-23",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1302/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1302&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Chapter 127, 2026 Laws."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1302.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1302-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1302-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1302-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1302-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "69ce60632b373b4a4d6a93ff3f435fbdc3df447f20259f361d0771e5259d9269",
+   "bytes": 89279,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1302.txt",
+   "text_sha256": "537b9cba511a7205391150a2790f6607846ebaf757cd697fa911c0a6305abbdd",
+   "lines": 136,
+   "pages": 4
+  },
+  "2025-HB1403": {
+   "number": "HB 1403",
+   "session": "2025-2026 Regular Session",
+   "title": "Simplifying condominium construction statutes.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-07",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1403/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1403&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-22",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Chapter 201, 2025 Laws."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Effective date 7/27/2025*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1403.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1403.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1403.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1403.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1403.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "e287038fbfd5db10692068ec988e0bf1eb19ed614d3734ee58d81800af3a58d0",
+   "bytes": 140053,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1403.txt",
+   "text_sha256": "ec5c098f1e2af8a529ee6cafaf1b44052bb2311b6246a85346fff1ff8b9e76e5",
+   "lines": 526,
+   "pages": 14
+  },
+  "2025-HB1576": {
+   "number": "HB 1576",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning the designation of historic landmarks by cities.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-12",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1576/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1576&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-12",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-12",
+     "action": "Chapter 241, 2025 Laws."
+    },
+    {
+     "date": "2025-05-12",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1576.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1576-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1576-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1576-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1576-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "a5be1183f2d78512be10d468843041e8b1838bb60b22a7c83a181dae0ab60f13",
+   "bytes": 89416,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1576.txt",
+   "text_sha256": "4c9da5dad6f232b7b15d75fe7360a19ccfb26f0f78b291e92dea371dda263942",
+   "lines": 153,
+   "pages": 5
+  },
+  "2025-HB1757": {
+   "number": "HB 1757",
+   "session": "2025-2026 Regular Session",
+   "title": "Modifying regulations for existing buildings used for residential purposes.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-07",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1757/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1757&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Chapter 203, 2025 Laws."
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1757.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1757.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1757.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1757.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "752e8afd26f0780ba9e129366dd81d752eef17045e2ee757a8d1c5a77aa03b4d",
+   "bytes": 100600,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1757.txt",
+   "text_sha256": "e24871634928dd75ade0743c202cb9a7e4c2eb1e20ac9b6e2b83ac63be965b72",
+   "lines": 228,
+   "pages": 7
+  },
+  "2025-HB1791": {
+   "number": "HB 1791",
+   "session": "2025-2026 Regular Session",
+   "title": "Increasing the flexibility of existing funding sources to fund public safety and other facilities by modifying the local real estate excise tax.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-24",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1791/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1791&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-21",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Chapter 159, 2025 Laws."
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Effective date 7/27/2025*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1791.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1791-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1791-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1791-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1791-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:29:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "c4519d44bc36b2de4406e3482a811b9fe6834c2633cf6902abf1b5f18292c4df",
+   "bytes": 208306,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1791.txt",
+   "text_sha256": "9906a2324eaf0591ae3f8d8fb351d27ecfe84b1e2ad43ec61c058e907f113856",
+   "lines": 976,
+   "pages": 25
+  },
+  "2025-HB1935": {
+   "number": "HB 1935",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning the definition of project permit and project permit application.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-21",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1935/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1935&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-16",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-21",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-21",
+     "action": "Chapter 102, 2025 Laws."
+    },
+    {
+     "date": "2025-04-21",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1935.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1935-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1935-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1935-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1935-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:02Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "23c8a108387ab6df15404f07b9205ca91b5139cd2126deaf4c79bd322d57a152",
+   "bytes": 87103,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1935.txt",
+   "text_sha256": "d7d1c64f4a9e158fb67998c958d0dfd1d30a328ca2eb07d06c47df91af0dfedd",
+   "lines": 129,
+   "pages": 4
+  },
+  "2025-HB1974": {
+   "number": "HB 1974",
+   "session": "2025-2026 Regular Session",
+   "title": "Establishing land banking authorities.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-27",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1974/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1974&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Chapter 233, 2026 Laws."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1974.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1974-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1974-S2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1974-S2.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1974-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1974-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1974-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "911910e50100b8de78f4d1602d97f1635c4874b3bfa6983ee17e2c461c43d4b7",
+   "bytes": 104525,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1974.txt",
+   "text_sha256": "4499c1316ef8238739b7b53747511f78df74159db78c01c4f61ff809aad45191",
+   "lines": 354,
+   "pages": 10
+  },
+  "2025-HB1539": {
+   "number": "HB 1539",
+   "session": "2025-2026 Regular Session",
+   "title": "Addressing wildfire protection and mitigation.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-17",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB1539/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=1539&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-22",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-17",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-17",
+     "action": "Chapter 324, 2025 Laws."
+    },
+    {
+     "date": "2025-05-17",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1539.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1539-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/1539-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1539-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1539-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:08Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "76cb55c03e96b3d7fa590ee2fedb42fba37c12e8a2b7e34ba25e6415ed260ff4",
+   "bytes": 70599,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB1539.txt",
+   "text_sha256": "450e9462799062f09e1c0964a63268077283f74f817d60d14c380ee4cc947483",
+   "lines": 125,
+   "pages": 4
+  },
+  "2025-HB2304": {
+   "number": "HB 2304",
+   "session": "2025-2026 Regular Session",
+   "title": "Increasing the supply of condominiums by expanding the types of condominium buildings that may be subject to an express warranty of quality and express warranty insurance coverage.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-09",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2304/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2304&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-03",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-09",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-09",
+     "action": "Chapter 7, 2026 Laws."
+    },
+    {
+     "date": "2026-03-09",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2304.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/2304.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2304.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2304.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:13Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "68305a5b4444f0804259d81bb532644f508b22cf6b5f6f410392d839d366de90",
+   "bytes": 89492,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB2304.txt",
+   "text_sha256": "20b25f6b3c284b6e1d94dd28d6783c86845e7f208ee4d60272d2320d46f96674",
+   "lines": 130,
+   "pages": 4
+  },
+  "2025-HB2418": {
+   "number": "HB 2418",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning permit review processes.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-27",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2418/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2418&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Chapter 235, 2026 Laws."
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2418.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2418-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2418-S2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2418-S2.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/2418-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2418-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2418-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:17Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "65ded7f0ae7a9443b87fc39047676e58aaa5b4bfd4482eba40036a2922a8a18a",
+   "bytes": 178971,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB2418.txt",
+   "text_sha256": "87879813b054461004983d32bbd10bf7afc034b7813e16549508838f1c904a26",
+   "lines": 779,
+   "pages": 20
+  },
+  "2025-SB5156": {
+   "number": "SB 5156",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning elevator standards in smaller apartment buildings.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-23",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5156/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5156&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Chapter 145, 2026 Laws."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-07",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5156.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5156-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5156-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5156-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5156-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5156-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:21Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "fa59ad7b38b6dcc3f1b2fc611472eeeb0be1497cf5de8867d9e6090a91935d0d",
+   "bytes": 82136,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5156.txt",
+   "text_sha256": "93bc25f72d386eeac3456cc8ebc9372afe65c2aac58d5a723ec179ab59426e0f",
+   "lines": 80,
+   "pages": 3
+  },
+  "2025-SB5559": {
+   "number": "SB 5559",
+   "session": "2025-2026 Regular Session",
+   "title": "Streamlining the subdivision process inside urban growth areas.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-13",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5559/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5559&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Chapter 271, 2025 Laws."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5559.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5559.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5559.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5559.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5559.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:25Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "752ec5d69f6c257890c158fbe8a5527e8151168cb0073e6b9dff4a2e360a3732",
+   "bytes": 106377,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5559.txt",
+   "text_sha256": "9a3dab49f9c1253fbbd6bfbe5f4a4b71e565aa16bdc9ab2f7550fe61f24eb6f6",
+   "lines": 258,
+   "pages": 7
+  },
+  "2025-SB5571": {
+   "number": "SB 5571",
+   "session": "2025-2026 Regular Session",
+   "title": "Regulating exterior cladding materials.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-13",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5571/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5571&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-27",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Chapter 270, 2025 Laws."
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5571.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5571.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5571.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5571.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "c688b3b7e38e8147424128d63531b3b506bee684c2410b49096c35af4d8fafae",
+   "bytes": 84954,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5571.txt",
+   "text_sha256": "ce8414916e407b8667e9e6255c3114cbf6774e2c3f5b279b8cd3c6f678ae6437",
+   "lines": 108,
+   "pages": 4
+  },
+  "2025-SB5662": {
+   "number": "SB 5662",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning the waiver of municipal utility connection charges for certain properties.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-05-19",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5662/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5662&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-19",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-05-19",
+     "action": "Chapter 351, 2025 Laws."
+    },
+    {
+     "date": "2025-05-19",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5662.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5662.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5662.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5662.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5662.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "7f4576e54984880a562c85cac834561f863dc57ad62b4893b42e93da9d41dc07",
+   "bytes": 83405,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5662.txt",
+   "text_sha256": "d536e81bf533ffb61869f7e2395a9a0874dbf827204e2b6098b793e6938e0127",
+   "lines": 100,
+   "pages": 3
+  },
+  "2025-SB5558": {
+   "number": "SB 5558",
+   "session": "2025-2026 Regular Session",
+   "title": "Revised for 1st substitute: Concerning timelines for growth management comprehensive plan and development regulation updates.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-22",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5558/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5558&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-17",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Chapter 148, 2025 Laws."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Effective date 7/27/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5558.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5558-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5558-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5558-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5558-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:34Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "21d61534a2b5d3e0dc60e1cb9911f2aa4833a729f0004d311dcb3a58960073f9",
+   "bytes": 142648,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5558.txt",
+   "text_sha256": "80c39c4cc582bbf05acd7ecd1f455625155a48ea30483dc78ca489964bb45e22",
+   "lines": 657,
+   "pages": 17
+  },
+  "2025-HB2442": {
+   "number": "HB 2442",
+   "session": "2025-2026 Regular Session",
+   "title": "Providing local governments tax resources and fund flexibility.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-25",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2442/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2442&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-25",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-25",
+     "action": "Chapter 221, 2026 Laws."
+    },
+    {
+     "date": "2026-03-25",
+     "action": "Effective date 7/1/2026*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2442.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2442-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2442-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/2442-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2442-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2442-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:37Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "7a77b3d308f784f6a0ba3fd41317e6e3ed13282d9f278b869fa1bfebe7fd897c",
+   "bytes": 296227,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB2442.txt",
+   "text_sha256": "16cf3b8ceea5a640769d8ea39428c1a5a1b83ace927dffde57b3d6973c7f3cb4",
+   "lines": 1599,
+   "pages": 41
+  },
+  "2025-HB2354": {
+   "number": "HB 2354",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning common interest communities.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2026-03-18",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2354/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2354&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-10",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-18",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-18",
+     "action": "Chapter 96, 2026 Laws."
+    },
+    {
+     "date": "2026-03-18",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2354.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2354-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/2354-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2354-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2354-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "0d33cc9b5e224dd60053b9b704423dc1c1b57ca73cdcebf54ec5103020d39322",
+   "bytes": 147775,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB2354.txt",
+   "text_sha256": "cb9bee922166331135f1bd683ca3f4c43c964ab1469747496c29a87251f5c035",
+   "lines": 552,
+   "pages": 15
+  },
+  "2025-SB5129": {
+   "number": "SB 5129",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning common interest communities.",
+   "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+   "bill_record": "read",
+   "status_date": "2025-04-22",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5129/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5129&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-17",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Chapter 119, 2025 Laws."
+    },
+    {
+     "date": "2025-04-22",
+     "action": "Effective date 7/27/2025*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-02",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5129.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5129-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5129-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5129-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5129-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5129-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:30:46Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "b2693b7b0e25f25a8452f5797c5deef8c862469bb3d0516bb2764fb62675d238",
+   "bytes": 489014,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5129.txt",
+   "text_sha256": "e27fb2c058993b0db5043cc4af5c247b8a8ba94a72091651d13e81f10ec1e300",
+   "lines": 3298,
+   "pages": 83
+  },
+  "2023-SB5187": {
+   "number": "SB 5187",
+   "session": "2023-2024 Regular Session",
+   "title": "Revised for 1st Substitute: Making 2023-2025 fiscal biennium operating appropriations and 2021-2023 fiscal biennium second supplemental operating appropriations.Original: Making 2023-2025 fiscal biennium operating appropriations.",
+   "screened_by": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act",
+   "bill_record": "read",
+   "status_date": "2023-05-16",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5187/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5187&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2023-04-24",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2023-05-16",
+     "action": "Governor partially vetoed."
+    },
+    {
+     "date": "2023-05-16",
+     "action": "Chapter 475, 2023 Laws PV."
+    },
+    {
+     "date": "2023-05-16",
+     "action": "Effective date 5/16/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5187.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5187-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5187-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5187-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5187-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5187-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:49:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "49ecc2494409abdecfc39dc9f0bff4ff5e41682dd6c64660baefa147062fdd13",
+   "bytes": 6504680,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5187.txt",
+   "text_sha256": "c517950cbcf13b7fa09155729bbd52e9b8130ed95456c078ccb8db3f252dd8cd",
+   "lines": 55549,
+   "pages": 1409
+  },
+  "2025-SB5167": {
+   "number": "SB 5167",
+   "session": "2025-2026 Regular Session",
+   "title": "Revised for 1st substitute: Making 2025-2027 fiscal biennium operating appropriations and 2023-2025 fiscal biennium second supplemental operating appropriations.",
+   "screened_by": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act",
+   "bill_record": "read",
+   "status_date": "2025-05-20",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5167/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5167&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2025-04-28",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2025-05-20",
+     "action": "Governor partially vetoed."
+    },
+    {
+     "date": "2025-05-20",
+     "action": "Chapter 424, 2025 Laws PV."
+    },
+    {
+     "date": "2025-05-20",
+     "action": "Effective date 5/20/2025*."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-08",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5167.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5167-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/5167-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/5167-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:50:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "a96cd9da3eb33d653494dd01085fd50348c1ac15167b710c65e2ce8010efa752",
+   "bytes": 6529322,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB5167.txt",
+   "text_sha256": "89432d13e1819d0f39e12a25ad14c92b57f58dfdfaa4ba4490afa8252df16431",
+   "lines": 54650,
+   "pages": 1381
+  },
+  "2025-SB6149": {
+   "number": "SB 6149",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning the definition of \"rural county\" for purposes of public facilities funding.",
+   "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+   "bill_record": "read",
+   "status_date": "2026-03-14",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB6149/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=6149&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-10",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-14",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-14",
+     "action": "Chapter 42, 2026 Laws."
+    },
+    {
+     "date": "2026-03-14",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/6149.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/6149-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6149-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6149-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6149-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:58:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "1701a7dfaed31c7fbea7fc25863f62cac3a2de3015015b71fcdcf76b0999bd70",
+   "bytes": 98865,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB6149.txt",
+   "text_sha256": "a2e395ff8189c85eaeeb4d6ce0befcabcf88c5a8af75c6a801f0660a13529665",
+   "lines": 209,
+   "pages": 6
+  },
+  "2025-HB2451": {
+   "number": "HB 2451",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning local tax increment financing.",
+   "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+   "bill_record": "read",
+   "status_date": "2026-03-23",
+   "legiscan_url": "https://legiscan.com/WA/bill/HB2451/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=2451&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-10",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Chapter 141, 2026 Laws."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Effective date 6/2/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2451.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2451-S.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2451-S2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2451-S2.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Passed%20Legislature/2451-S2.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2451-S2.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2451-S2.SL.pdf",
+   "accessed_utc": "2026-12-12T23:58:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6cf5d62cf3a94c039438e2b24541f3c528aea419b707e0c7214494545619a215",
+   "bytes": 190904,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_HB2451.txt",
+   "text_sha256": "d4d54862b44b87a7f50ed9f42291c42895f206a537c28e06e8daf48b8d9be7ad",
+   "lines": 919,
+   "pages": 24
+  },
+  "2025-SB6162": {
+   "number": "SB 6162",
+   "session": "2025-2026 Regular Session",
+   "title": "Concerning property tax reform.",
+   "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+   "bill_record": "read",
+   "status_date": "2026-03-23",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB6162/2025",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=6162&Year=2025&Initiative=false",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Chapter 163, 2026 Laws."
+    },
+    {
+     "date": "2026-03-23",
+     "action": "Effective date 6/11/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/6162.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/6162-S.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Bills/6162-S.E.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6162-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6162-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6162-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:58:36Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6fe295fe02ae0e7128b28426d6f32eb27fd631990bb08e0d3224a86cc9a92518",
+   "bytes": 182017,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2025_SB6162.txt",
+   "text_sha256": "bc6ec8d25d50f652d8076186290b554ee48b0a5151a8e670d27a81f8a5839441",
+   "lines": 803,
+   "pages": 21
+  },
+  "2023-SB5649": {
+   "number": "SB 5649",
+   "session": "2023-2024 Regular Session",
+   "title": "Revised for Passed Legislature: Concerning improvements to residential structures to reduce the risk of flood damage.Revised for 1st Substitute: Concerning floodproofing improvements to residential structures undertaken in accordance with the Chehalis basin strategy.Original: Concerning floodproofing improvements to residential structures undertaken in accordance with the Chehalis basin strategy.",
+   "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+   "bill_record": "read",
+   "status_date": "2024-03-19",
+   "legiscan_url": "https://legiscan.com/WA/bill/SB5649/2023",
+   "state_url": "https://app.leg.wa.gov/billsummary?BillNumber=5649&Year=2023&Initiative=false",
+   "history_last": [
+    {
+     "date": "2024-03-08",
+     "action": "Delivered to Governor."
+    },
+    {
+     "date": "2024-03-19",
+     "action": "Governor signed."
+    },
+    {
+     "date": "2024-03-19",
+     "action": "Chapter 187, 2024 Laws."
+    },
+    {
+     "date": "2024-03-19",
+     "action": "Effective date 6/6/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5649.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Bills/5649-S.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Senate%20Passed%20Legislature/5649-S.PL.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5649-S.SL.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-26",
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5649-S.SL.pdf",
+   "accessed_utc": "2026-12-12T23:58:40Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6a85038ff892821c8ba5bdcdd5d47abc2be38a00058cb0c488bb5c3db913037c",
+   "bytes": 92376,
+   "raw_text": "data/raw/bills/ledger/wa/WA_2023_SB5649.txt",
+   "text_sha256": "6521137090c29051a5fef23926916fca9176ab9f339db1c444e2f24f5c8c8fa0",
+   "lines": 162,
+   "pages": 5
   }
  },
- "finished_utc": "2026-12-12T22:36:03Z"
+ "finished_utc": "2026-12-12T22:36:03Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-12T23:29:27Z",
+   "bills": [
+    "2023-HB1042",
+    "2023-HB1293",
+    "2023-HB1326",
+    "2023-SB5290",
+    "2023-SB5792",
+    "2023-SB5834",
+    "2023-SB6120",
+    "2023-SB6140",
+    "2023-SB6173",
+    "2023-SB5491",
+    "2023-SB5553",
+    "2023-SB5457",
+    "2023-HB1899",
+    "2023-SB5005",
+    "2023-HB1181",
+    "2023-HB2296"
+   ],
+   "why": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)"
+  },
+  {
+   "utc": "2026-12-12T23:30:51Z",
+   "bills": [
+    "2025-HB1061",
+    "2025-HB1135",
+    "2025-HB1302",
+    "2025-HB1403",
+    "2025-HB1576",
+    "2025-HB1757",
+    "2025-HB1791",
+    "2025-HB1935",
+    "2025-HB1974",
+    "2025-HB1539",
+    "2025-HB2304",
+    "2025-HB2418",
+    "2025-SB5156",
+    "2025-SB5559",
+    "2025-SB5571",
+    "2025-SB5662",
+    "2025-SB5558",
+    "2025-HB2442",
+    "2025-HB2354",
+    "2025-SB5129"
+   ],
+   "why": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)"
+  },
+  {
+   "utc": "2026-12-12T23:51:47Z",
+   "bills": [
+    "2023-SB5187",
+    "2025-SB5167"
+   ],
+   "why": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act"
+  },
+  {
+   "utc": "2026-12-12T23:58:42Z",
+   "bills": [
+    "2025-SB6149",
+    "2025-HB2451",
+    "2025-SB6162",
+    "2023-SB5649"
+   ],
+   "why": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules"
+  }
+ ]
 }
