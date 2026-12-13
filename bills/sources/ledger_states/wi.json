@@ -125,6 +125,104 @@
    "verdict": "read",
    "bytes": 2598,
    "sha256": "9c56c53f92934b63ac4284db732afe821c8ba652250bb197d0b8e264b4dce1e9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1761076",
+   "accessed_utc": "2026-12-13T01:31:49Z",
+   "verdict": "read",
+   "bytes": 114743,
+   "sha256": "84f645150ea345e2734c0f536b20781d2df618db90a5a1fa4ab50136eab9381b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1777500",
+   "accessed_utc": "2026-12-13T01:33:12Z",
+   "verdict": "read",
+   "bytes": 24460,
+   "sha256": "ad635a46429bda545f39676e4900dcd81a82d89367b42b2f3c260d5329640f2c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1818230",
+   "accessed_utc": "2026-12-13T01:33:19Z",
+   "verdict": "read",
+   "bytes": 31020,
+   "sha256": "5bcc4906dc33af59bece8c2acfebb0d15fb803f0b1d38eafb541217de61fe872"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1783233",
+   "accessed_utc": "2026-12-13T01:33:26Z",
+   "verdict": "read",
+   "bytes": 32595,
+   "sha256": "3da2796cdc7190f51729c1f6a8c658316e62d8f15c468be00fc7d6317b60093c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2042457",
+   "accessed_utc": "2026-12-13T01:33:32Z",
+   "verdict": "read",
+   "bytes": 12988,
+   "sha256": "11cd237684556676481308af35fc6d696588c729717eb546f73690161f8bdcc4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2045050",
+   "accessed_utc": "2026-12-13T01:33:36Z",
+   "verdict": "read",
+   "bytes": 26044,
+   "sha256": "78347a020ec018be8231a565500eef92a6d659b3e7c2ce70b926c21789b545c1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2045044",
+   "accessed_utc": "2026-12-13T01:33:42Z",
+   "verdict": "read",
+   "bytes": 53502,
+   "sha256": "0d8bd2b6c36332f4ff114e247aa67ca3abcaef0892019814c6498b01858b23a4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2045643",
+   "accessed_utc": "2026-12-13T01:33:47Z",
+   "verdict": "read",
+   "bytes": 42475,
+   "sha256": "4180b6f099d77e37b84d20a28012cc07d5d6ff86ce2b15dd15884e9309599787"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2039747",
+   "accessed_utc": "2026-12-13T01:33:53Z",
+   "verdict": "read",
+   "bytes": 35333,
+   "sha256": "b93fe9a5d9beae39ab6dd63d4c31957eeb05b9e20d4cd251983d00ce937b6e30"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2056252",
+   "accessed_utc": "2026-12-13T01:33:57Z",
+   "verdict": "read",
+   "bytes": 21013,
+   "sha256": "df207133af02d526c6e751b3b516cc273f89640f919d1af3f1d2c4e6fea208c9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2053178",
+   "accessed_utc": "2026-12-13T01:34:02Z",
+   "verdict": "read",
+   "bytes": 24192,
+   "sha256": "fc5347002de3858bd678dc437ebb0696e80b8ea51b8fd509ca291bd97c66e49f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2064708",
+   "accessed_utc": "2026-12-13T01:34:08Z",
+   "verdict": "read",
+   "bytes": 32368,
+   "sha256": "db4da89d2d8333e6af431f5cebc4f2ea8c4f7184c2eea7573345fbbb628a747b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1764992",
+   "accessed_utc": "2026-12-13T01:40:15Z",
+   "verdict": "read",
+   "bytes": 60201,
+   "sha256": "160517ad2ecc4fbc0a20148cef49f584e82911e93747007ffab9e7cf3dbcfbde"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2007914",
+   "accessed_utc": "2026-12-13T01:45:03Z",
+   "verdict": "read",
+   "bytes": 24548,
+   "sha256": "93cd88470b980d9d7611e94b0887ad531c992f26531554116dd67051e97dbf7c"
   }
  ],
  "sessions": [
@@ -5095,7 +5193,901 @@
    "text_sha256": "6efc94ae7efdabee44b805f25080ed8c1925c55a42fb80bbeadda2bd93c61835",
    "lines": 373,
    "pages": 4
+  },
+  "2023-AB245": {
+   "number": "AB 245",
+   "session": "2023-2024 Regular Session",
+   "title": "County and municipal aid; imposing a city sales tax and an additional county sales tax to pay the unfunded actuarial accrued liability of city and county retirement systems; requiring newly hired city and county employees of certain city agencies and counties to be enrolled in the Wisconsin Retirement System; fire and police commissions of first class cities; eliminating the personal property tax; reporting certain crimes and other incidents that occur on school property or school transportation; advisory referenda; local health officers; local public protection services; exceptions to local levy limits; local regulation of certain quarry operations; emergency services; local approval of projects and activities under the Warren Knowles-Gaylord Nelson Stewardship 2000 Program; requiring a referendum; and granting rule-making authority. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2023-06-21",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB245/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab245",
+   "history_last": [
+    {
+     "date": "2023-06-15",
+     "action": "Presented to the Governor on 6-15-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-21",
+     "action": "Report approved by the Governor on 6-20-2023. 2023 Wisconsin Act 12"
+    },
+    {
+     "date": "2023-06-21",
+     "action": "Published 6-21-2023"
+    },
+    {
+     "date": "2023-09-14",
+     "action": "Fiscal estimate received"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-03",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB245.pdf"
+    },
+    {
+     "type": "Introduced",
+     "date": "2023-05-03",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB245-engrossed.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-15",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB245.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-21",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/12.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-21",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/12.pdf",
+   "accessed_utc": "2026-12-13T01:31:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4fe837dce6b360a820f3d08529fa724b198b28cc84128dbfd5d6a673ea7a9dd9",
+   "bytes": 323880,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB245.txt",
+   "text_sha256": "7bbd0ce933e410db74945faf7482cd298482091ebbf47336a3509d6f4973343a",
+   "lines": 4932,
+   "pages": 45
+  },
+  "2023-SB413": {
+   "number": "SB 413",
+   "session": "2023-2024 Regular Session",
+   "title": "Highway setback areas and the Department of Transportation's authority to approve subdivision plats. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2024-03-22",
+   "legiscan_url": "https://legiscan.com/WI/bill/SB413/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/sen/bill/sb413",
+   "history_last": [
+    {
+     "date": "2024-02-27",
+     "action": "Report correctly enrolled"
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Presented to the Governor on 3-18-2024"
+    },
+    {
+     "date": "2024-03-22",
+     "action": "Report approved by the Governor on 3-21-2024. 2023 Wisconsin Act 157"
+    },
+    {
+     "date": "2024-03-22",
+     "action": "Published 3-22-2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-09-08",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/SB413.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/SB413.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-22",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/157.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-22",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/157.pdf",
+   "accessed_utc": "2026-12-13T01:33:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ac0682e0bf2307330a23c1a7a85bec5068b2c067e9cd8d86f9d94cf6faced072",
+   "bytes": 42592,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_SB413.txt",
+   "text_sha256": "ebfa40da9ce5d76b9e0f3971b2b6fde87b9cc97b259a41a43546122db37778f5",
+   "lines": 153,
+   "pages": 2
+  },
+  "2023-AB969": {
+   "number": "AB 969",
+   "session": "2023-2024 Regular Session",
+   "title": "The county sale of tax-deeded lands. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2024-03-25",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB969/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab969",
+   "history_last": [
+    {
+     "date": "2024-03-15",
+     "action": "Report correctly enrolled on 3-15-2024"
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Presented to the Governor on 3-18-2024"
+    },
+    {
+     "date": "2024-03-25",
+     "action": "Report approved by the Governor on 3-22-2024. 2023 Wisconsin Act 207"
+    },
+    {
+     "date": "2024-03-25",
+     "action": "Published 3-23-2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-17",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB969.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB969.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/207.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/207.pdf",
+   "accessed_utc": "2026-12-13T01:33:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "87ff1f4a397950f2bc7efb3bf8c5b75e73c01d4294b436a4abd9ef1197f59f74",
+   "bytes": 54137,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB969.txt",
+   "text_sha256": "b540eb11e90b069d93540d7ad5952a403ed64dae7ce801721bddad1881550c9a",
+   "lines": 294,
+   "pages": 4
+  },
+  "2023-AB627": {
+   "number": "AB 627",
+   "session": "2023-2024 Regular Session",
+   "title": "Various changes to the business development tax credit. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2024-03-21",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB627/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab627",
+   "history_last": [
+    {
+     "date": "2024-03-15",
+     "action": "Report correctly enrolled on 3-15-2024"
+    },
+    {
+     "date": "2024-03-18",
+     "action": "Presented to the Governor on 3-18-2024"
+    },
+    {
+     "date": "2024-03-21",
+     "action": "Report approved by the Governor on 3-21-2024. 2023 Wisconsin Act 143"
+    },
+    {
+     "date": "2024-03-21",
+     "action": "Published 3-22-2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-11-08",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB627.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB627.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-21",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/143.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-21",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/143.pdf",
+   "accessed_utc": "2026-12-13T01:33:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "cb87fa675807622e1649efe4996fce78339d8f5575a0271d57941c2a3e74998e",
+   "bytes": 51058,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB627.txt",
+   "text_sha256": "18e019e6ca5e8830f6c19c9f0ae9af47d59b66d2d20365f4389520ea845657a1",
+   "lines": 311,
+   "pages": 4
+  },
+  "2025-AB387": {
+   "number": "AB 387",
+   "session": "2025-2026 Regular Session",
+   "title": "Correction bill for 2025 Wisconsin Act 15 and making an appropriation.",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-03",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB387/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab387",
+   "history_last": [
+    {
+     "date": "2026-03-24",
+     "action": "Report correctly enrolled on 3-24-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-03",
+     "action": "Report approved by the Governor on 4-3-2026. 2025 Wisconsin Act 181"
+    },
+    {
+     "date": "2026-04-03",
+     "action": "Published 4-4-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-08-21",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB387.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB387.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/181.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/181.pdf",
+   "accessed_utc": "2026-12-13T01:33:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9b0009d2e70d6796469fce20e3ca1358bf15eecfba21cad5b85695a9dbb9e7fd",
+   "bytes": 53769,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB387.txt",
+   "text_sha256": "f4e10fd21b1ff0e75f7807b834fbba862fcb9b860df9f7065770f3bbc190c84d",
+   "lines": 106,
+   "pages": 2
+  },
+  "2025-AB452": {
+   "number": "AB 452",
+   "session": "2025-2026 Regular Session",
+   "title": "Subdivision plat approvals. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2025-12-10",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB452/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab452",
+   "history_last": [
+    {
+     "date": "2025-12-10",
+     "action": "Report approved by the Governor on 12-9-2025. 2025 Wisconsin Act 68"
+    },
+    {
+     "date": "2025-12-10",
+     "action": "Published 12-10-2025"
+    },
+    {
+     "date": "2026-03-06",
+     "action": "Representative Brown added as a coauthor"
+    },
+    {
+     "date": "2026-03-19",
+     "action": "Representative Emerson added as a coauthor"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-25",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB452.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB452.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-12-10",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/68.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-12-10",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/68.pdf",
+   "accessed_utc": "2026-12-13T01:33:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "193350274718b2faf1ff8fdff1a7c85492034a9fab84c8bce76b0e462e1823c4",
+   "bytes": 54250,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB452.txt",
+   "text_sha256": "8f9104a6ad88b60777b15b10fab22011bb3866703ea5883721d3bf02af0c7572",
+   "lines": 155,
+   "pages": 2
+  },
+  "2025-AB454": {
+   "number": "AB 454",
+   "session": "2025-2026 Regular Session",
+   "title": "A workforce home loan program. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-09",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB454/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab454",
+   "history_last": [
+    {
+     "date": "2026-03-24",
+     "action": "Report correctly enrolled on 3-24-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Report approved by the Governor on 4-8-2026. 2025 Wisconsin Act 239"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Published 4-9-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-09-25",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB454.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB454.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/239.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/239.pdf",
+   "accessed_utc": "2026-12-13T01:33:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "540a05910d457de016e44d98c602b6b44a5972568761e20f694a3e0b1f16e6ed",
+   "bytes": 63346,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB454.txt",
+   "text_sha256": "a439d20924f3829f53a5e4795386b3a6eb22721375c10c6e10cd245b64a644b1",
+   "lines": 323,
+   "pages": 4
+  },
+  "2025-SB480": {
+   "number": "SB 480",
+   "session": "2025-2026 Regular Session",
+   "title": "Residential tax incremental districts. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-09",
+   "legiscan_url": "https://legiscan.com/WI/bill/SB480/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb480",
+   "history_last": [
+    {
+     "date": "2026-03-20",
+     "action": "Report correctly enrolled"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Report approved by the Governor on 4-8-2026. 2025 Wisconsin Act 235"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Published 4-9-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-10-02",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB480.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/SB480.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/235.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/235.pdf",
+   "accessed_utc": "2026-12-13T01:33:49Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b63420064b75c7ee928c3215e119aeb58aa55aacefe16fbb60b97d858ba29133",
+   "bytes": 56317,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_SB480.txt",
+   "text_sha256": "95349a78f4640b9c4812493770288ef5ca094673b0eb968f4849d870d299f5c1",
+   "lines": 215,
+   "pages": 3
+  },
+  "2025-AB375": {
+   "number": "AB 375",
+   "session": "2025-2026 Regular Session",
+   "title": "Modifications to the historic rehabilitation tax credit. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-09",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB375/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab375",
+   "history_last": [
+    {
+     "date": "2026-03-26",
+     "action": "Report correctly enrolled on 3-26-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Report approved by the Governor on 4-8-2026. 2025 Wisconsin Act 238"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Published 4-9-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-07-17",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB375.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB375.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/238.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/238.pdf",
+   "accessed_utc": "2026-12-13T01:33:54Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "262bd58e88c538cff5f13579d42c64c02b35156f2649a07d7ba256ba7254bc7e",
+   "bytes": 70666,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB375.txt",
+   "text_sha256": "b524538fe3a8264d3d8823f2dd05556a2242b2dd08bdd49eedb9aa6e75f645e7",
+   "lines": 454,
+   "pages": 5
+  },
+  "2025-AB737": {
+   "number": "AB 737",
+   "session": "2025-2026 Regular Session",
+   "title": "Financing certain infrastructure by special charge approved by a neighborhood improvement district.",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-03-27",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB737/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab737",
+   "history_last": [
+    {
+     "date": "2026-02-23",
+     "action": "Report correctly enrolled on 2-23-2026"
+    },
+    {
+     "date": "2026-03-26",
+     "action": "Presented to the Governor on 3-26-2026"
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Report approved by the Governor on 3-27-2026. 2025 Wisconsin Act 120"
+    },
+    {
+     "date": "2026-03-27",
+     "action": "Published 3-28-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-03",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB737.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB737.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/120.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-03-27",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/120.pdf",
+   "accessed_utc": "2026-12-13T01:33:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "79fd972fc46bc1d3fd9d07f37f21662d9dfdc970232420b59f7afd922fd4b551",
+   "bytes": 50523,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB737.txt",
+   "text_sha256": "611185278417046901164667cec68de5aa9bf775976b02b4ac6e3e65a4974a33",
+   "lines": 124,
+   "pages": 2
+  },
+  "2025-AB676": {
+   "number": "AB 676",
+   "session": "2025-2026 Regular Session",
+   "title": "Creating a tax credit for insurers for certain investments in community development entities. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-03",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB676/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab676",
+   "history_last": [
+    {
+     "date": "2026-03-26",
+     "action": "Report correctly enrolled on 3-26-2026"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-03",
+     "action": "Report approved by the Governor on 4-3-2026. 2025 Wisconsin Act 191"
+    },
+    {
+     "date": "2026-04-03",
+     "action": "Published 4-4-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-11-19",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB676.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/AB676.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/191.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/191.pdf",
+   "accessed_utc": "2026-12-13T01:34:04Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9107ce1cee172fd07cff7ab881a656c3ae83b912e0b82ec44fc909d253ecd15b",
+   "bytes": 82478,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_AB676.txt",
+   "text_sha256": "4a6800376f554908003fa9f68c447861b65ca34acbadbe250db0eee28762b490",
+   "lines": 610,
+   "pages": 7
+  },
+  "2025-SB798": {
+   "number": "SB 798",
+   "session": "2025-2026 Regular Session",
+   "title": "A wetland assured delineation program, extending the time limit for emergency rule procedures, providing an exemption from emergency rule procedures, and granting rule-making authority. (FE)",
+   "screened_by": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply",
+   "bill_record": "read",
+   "status_date": "2026-04-06",
+   "legiscan_url": "https://legiscan.com/WI/bill/SB798/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb798",
+   "history_last": [
+    {
+     "date": "2026-03-23",
+     "action": "Report correctly enrolled"
+    },
+    {
+     "date": "2026-04-02",
+     "action": "Presented to the Governor on 4-2-2026"
+    },
+    {
+     "date": "2026-04-06",
+     "action": "Report approved by the Governor on 4-2-2026. 2025 Wisconsin Act 172"
+    },
+    {
+     "date": "2026-04-06",
+     "action": "Published 4-3-2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-22",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB798.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/SB798.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/172.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/172.pdf",
+   "accessed_utc": "2026-12-13T01:34:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b73baf16c28f7c60aed9c8fc219940e56234dfb15c8b34f32a7f1d817e93905a",
+   "bytes": 62481,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_SB798.txt",
+   "text_sha256": "555857ae8c008808255766af401dce16ae78b73892939ae57a17a2d7c3234196",
+   "lines": 243,
+   "pages": 3
+  },
+  "2023-AB268": {
+   "number": "AB 268",
+   "session": "2023-2024 Regular Session",
+   "title": "Commercial-to-housing conversion revolving loan fund and loan program. (FE)",
+   "screened_by": "law ledger: 2023 Act 18 commercial to housing conversion loan fund",
+   "bill_record": "read",
+   "status_date": "2023-06-23",
+   "legiscan_url": "https://legiscan.com/WI/bill/AB268/2023",
+   "state_url": "https://docs.legis.wisconsin.gov/2023/proposals/reg/asm/bill/ab268",
+   "history_last": [
+    {
+     "date": "2023-06-16",
+     "action": "Report correctly enrolled on 6-16-2023"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Presented to the Governor on 6-16-2023 by directive of the Speaker"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Report approved by the Governor on 6-22-2023. 2023 Wisconsin Act 18"
+    },
+    {
+     "date": "2023-06-23",
+     "action": "Published 6-23-2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2023/REG/AB268.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2023/REG/AB268.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2023/18.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2023/18.pdf",
+   "accessed_utc": "2026-12-13T01:40:16Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8c99f66a76a9a11693611f0a035ca5711a3cab3619a061270e2b0892b61beab4",
+   "bytes": 53447,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2023_AB268.txt",
+   "text_sha256": "38063eda1b60cdb9a087208903d66611f050c858a4aa1a5a32ab9579e3b95bb1",
+   "lines": 338,
+   "pages": 4
+  },
+  "2025-SB126": {
+   "number": "SB 126",
+   "session": "2025-2026 Regular Session",
+   "title": "The effective date of certain provisions contained in 2023 Wisconsin Act 126.",
+   "screened_by": "review: title names the effective date of 2023 Wisconsin Act 126, whose subject is not shown",
+   "bill_record": "read",
+   "status_date": "2025-06-10",
+   "legiscan_url": "https://legiscan.com/WI/bill/SB126/2025",
+   "state_url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb126",
+   "history_last": [
+    {
+     "date": "2025-06-04",
+     "action": "Attempted to present to the Governor on 6-4-2025 by directive of the Majority Leader"
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Presented to the Governor on 6-5-2025 by directive of the Majority Leader"
+    },
+    {
+     "date": "2025-06-10",
+     "action": "Report approved by the Governor on 6-9-2025. 2025 Wisconsin Act 7"
+    },
+    {
+     "date": "2025-06-10",
+     "action": "Published 6-10-2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB126.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/enrolledbills/2025/REG/SB126.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://docs.legis.wisconsin.gov/document/acts/2025/7.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://docs.legis.wisconsin.gov/document/acts/2025/7.pdf",
+   "accessed_utc": "2026-12-13T01:45:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e5fd21edb27ab4affff0f85e548ef0f2e4e18d6b219eb37b33d29d367d0fe995",
+   "bytes": 47595,
+   "raw_text": "data/raw/bills/ledger/wi/WI_2025_SB126.txt",
+   "text_sha256": "87044b26ea23cd287bf073f82c1914c328216d2647183e7d56ce2959521bdea3",
+   "lines": 47,
+   "pages": 1
   }
  },
- "finished_utc": "2026-12-12T22:27:59Z"
+ "finished_utc": "2026-12-12T22:27:59Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T01:34:16Z",
+   "bills": [
+    "2023-AB245",
+    "2023-SB413",
+    "2023-AB969",
+    "2023-AB627",
+    "2025-AB387",
+    "2025-AB452",
+    "2025-AB454",
+    "2025-SB480",
+    "2025-AB375",
+    "2025-AB737",
+    "2025-AB676",
+    "2025-SB798"
+   ],
+   "why": "law ledger: subdivision plats, workforce home loans, residential TIDs, budget correction and other passed titles that may touch housing supply"
+  },
+  {
+   "utc": "2026-12-13T01:40:20Z",
+   "bills": [
+    "2023-AB268"
+   ],
+   "why": "law ledger: 2023 Act 18 commercial to housing conversion loan fund"
+  },
+  {
+   "utc": "2026-12-13T01:45:08Z",
+   "bills": [
+    "2025-SB126"
+   ],
+   "why": "review: title names the effective date of 2023 Wisconsin Act 126, whose subject is not shown"
+  }
+ ]
 }

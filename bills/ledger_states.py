@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import html
 import json
@@ -47,6 +48,11 @@ STATES = ("ak", "az", "co", "de", "fl", "hi", "ia", "ky", "la", "ma", "md", "me"
 # official texts by hand. Their records go to bills/sources/ledger_states/screen_only/.
 SCREEN_ONLY = ("al", "ar", "ca", "ct", "dc", "ga", "id", "il", "in", "ms", "mo", "nj", "nm", "ny", "ok", "sc", "tn", "tx", "ut", "va")
 SCREEN_DIR = STATE_MANIFESTS / "screen_only"
+# Official texts Paul saved by hand in his own browser for the refused states, one folder per state, named as the
+# download list gives them (<ST>_<ref>.<ext>). Only read from there; never fetched.
+SAVED_BY_HAND = Path.home() / "Downloads" / "glassbox-law-texts"
+# A refused state joins the states this module serves once a hand-saved text has been taken in (its manifest moves up).
+STATES = STATES + tuple(x for x in SCREEN_ONLY if (STATE_MANIFESTS / f"{x}.json").exists())
 
 
 def _now() -> str:
@@ -69,7 +75,10 @@ def html_lines(body: bytes) -> str:
 
 
 def text_lines(body: bytes, dest_pdf: Path) -> tuple[str, str]:
-    """(numbered lines, format) of a fetched text: a PDF by its magic bytes, else HTML."""
+    """(numbered lines, format) of a fetched text: a PDF by its magic bytes, else HTML. A body a site serves
+    gzip-compressed without saying so (South Dakota's older acts) is opened first."""
+    if body[:2] == b"\x1f\x8b":
+        body = gzip.decompress(body)
     if body[:5] == b"%PDF-":
         from bills.law_ledger import pdf_lines
         dest_pdf.write_bytes(body)
@@ -257,6 +266,72 @@ def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str, link_only: 
                              "pages": len({r.split()[0] for r in lines.splitlines()})}
 
 
+def rebuild_stored(abbr: str) -> list[str]:
+    """Re-make the numbered lines of texts already fetched whose stored body was gzip-compressed (kept as .html and
+    read as HTML before text_lines opened it). Reads only the stored bytes: no network."""
+    rec, done = manifest(abbr), []
+    for ref, t in rec["texts"].items():
+        rt = t.get("raw_text")
+        if t.get("format") != "html" or not rt:
+            continue
+        stored = ROOT / rt.replace(".txt", ".html")
+        if not stored.exists() or stored.read_bytes()[:2] != b"\x1f\x8b":
+            continue
+        body = stored.read_bytes()
+        if hashlib.sha256(body).hexdigest() != t.get("body_sha256"):
+            raise SystemExit(f"{abbr} {ref}: the stored body does not match its recorded hash; not rebuilt")
+        lines, fmt = text_lines(body, stored.with_suffix(".pdf"))
+        tp = ROOT / rt
+        tp.write_text(lines)
+        t |= {"format": fmt, "text_sha256": sha256_text(lines), "lines": lines.count("\n"), "pages": lines.count("\n") and len({l.split(" ")[0] for l in lines.splitlines() if l.startswith("p")}),
+              "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"}
+        stored.unlink()
+        done.append(ref)
+        print(ref, fmt, t["lines"], flush=True)
+    save(abbr, rec)
+    return done
+
+
+def ingest_saved(abbr: str, saved_on: str | None = None) -> list[str]:
+    """Take in the official texts Paul saved by hand for a refused state: each file's SHA-256 on the bytes as saved,
+    numbered lines made as for a fetched text, and the guard's earlier refusal kept beside it. No network."""
+    folder = SAVED_BY_HAND / abbr.upper()
+    src = STATE_MANIFESTS / f"{abbr}.json"
+    rec = json.loads((src if src.exists() else SCREEN_DIR / f"{abbr}.json").read_text())
+    (RAW / abbr).mkdir(parents=True, exist_ok=True)
+    done = []
+    for f in sorted(folder.glob(f"{abbr.upper()}_*")):
+        ref = f.stem[len(abbr) + 1:]
+        t = rec["texts"].get(ref)
+        if t is None:
+            print(f.name, "not a bill on the list; not taken in", flush=True)
+            continue
+        body = f.read_bytes()
+        sha = hashlib.sha256(body).hexdigest()
+        if t.get("saved_file") == f.name and t.get("body_sha256") == sha:
+            continue
+        day = saved_on or dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).date().isoformat()
+        stem = f"{abbr.upper()}_{ref.replace('-', '_')}"
+        lines, fmt = text_lines(body, RAW / abbr / f"{stem}.pdf")
+        if not lines.strip():
+            print(f.name, "no text layer (an image-only file); not taken in", flush=True)
+            continue
+        tp = RAW / abbr / f"{stem}.txt"
+        tp.write_text(lines)
+        refusal = {k: t[k] for k in ("verdict", "reason", "accessed_utc") if k in t}
+        t |= {"source": f"official text, saved by hand by Paul on {day}", "saved_file": f.name, "format": fmt, "retrieved": day,
+              "body_sha256": sha, "bytes": len(body), "raw_text": str(tp.relative_to(ROOT)), "text_sha256": sha256_text(lines),
+              "lines": lines.count("\n"), "pages": len({x.split()[0] for x in lines.splitlines()}), "verdict": "read (saved by hand)",
+              "guard_refusal": t.get("guard_refusal") or refusal}
+        t.pop("reason", None)
+        done.append(ref)
+        print(ref, "read (saved by hand)", tp.relative_to(ROOT), flush=True)
+    if done:
+        rec.setdefault("extra_reads", []).append({"utc": _now(), "bills": done, "why": "official texts saved by hand by Paul (the state's site refuses this reader)"})
+        src.write_text(json.dumps(clean(rec), indent=1) + "\n")
+    return done
+
+
 def fetch_extra(abbr: str, numbers: list[str], why: str) -> None:
     """Read passed bills the hand reading named from the kept passed titles ("2025-HB2" form), the same way."""
     from bills.keys import get_key
@@ -358,6 +433,11 @@ def main() -> int:
     x.add_argument("state")
     x.add_argument("bills", nargs="+")
     x.add_argument("--why", required=True)
+    ig = sub.add_parser("ingest-saved")
+    ig.add_argument("state")
+    ig.add_argument("--saved-on")
+    rs = sub.add_parser("rebuild-stored")
+    rs.add_argument("state")
     rf = sub.add_parser("refetch-final")
     rf.add_argument("state")
     fu = sub.add_parser("fetch-url")
@@ -370,6 +450,11 @@ def main() -> int:
     t.add_argument("--all", action="store_true")
     a = ap.parse_args()
     abbr = a.state.lower()
+    if a.cmd == "ingest-saved":
+        if abbr not in SCREEN_ONLY + ("ak", "az", "de", "hi"):
+            raise SystemExit(f"{abbr}: texts saved by hand are taken in only for the refused states")
+        ingest_saved(abbr, a.saved_on)
+        return 0
     if a.cmd == "screen":
         if abbr not in SCREEN_ONLY:
             raise SystemExit(f"{abbr}: screen is for the refused states only ({', '.join(SCREEN_ONLY)})")
@@ -380,6 +465,9 @@ def main() -> int:
     if a.cmd == "fetch":
         y0, y1 = (int(x) for x in a.years.split("-"))
         fetch(abbr, (y0, y1))
+        return 0
+    if a.cmd == "rebuild-stored":
+        rebuild_stored(abbr)
         return 0
     if a.cmd == "refetch-final":
         refetch_final(abbr)

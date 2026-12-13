@@ -1639,27 +1639,27 @@
   },
   "WI": {
    "fips": "55",
-   "ledger": null,
+   "ledger": "bills/ledger/wi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. AB 453 (2025 Act 173) sets density ranges and a rezoning clock from 2028; it does not allow middle housing types by right."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 480 (2025 Act 235) makes a city cap development fees only inside its own residential tax incremental districts."
     }
    },
    "applied_laws": []
