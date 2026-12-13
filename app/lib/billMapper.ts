@@ -55,7 +55,7 @@ const num = (s: string | undefined): number | null => {
 /**
  * Bill reader lane: formatting a pasted bill carries that is not wording: the source files' page and line tags ("p1 l7:"),
  * a PDF's margin line numbers (a line that is only a number), a page header ("Req. No. 10331 Page 2") and a printed
- * page footer ("SENATE BILL No. 418—page 8"). Words are never changed.
+ * page footer ("SENATE BILL No. 418", an em dash, then "page 8"). Words are never changed.
  */
 export function cleanPaste(text: string): string {
   return text.replace(/\r/g, "").split("\n")

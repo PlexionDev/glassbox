@@ -175,7 +175,7 @@ test("the screens: other states get the clause reading and never a figure; Penns
   // the page is built, and the front door links every other state to it
   assert.match(SRC("vite.config.ts"), /bill: resolve\(root, "bill\/index\.html"\)/);
   assert.match(SRC("src", "components", "hero", "FrontDoor.tsx"), /href=\{`\$\{BASE\}bill\/\?state=\$\{sel\}`\}/);
-  for (const s of [page, SRC("bill", "index.html")]) assert.doesNotMatch(s, /[–—]/);
+  for (const s of [page, SRC("bill", "index.html")]) assert.doesNotMatch(s, /[\u2013\u2014]/);
 });
 
 test("the population lever's label names HB 2185's tiers only in Pennsylvania; every other state reads a state-neutral label", () => {
