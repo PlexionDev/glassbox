@@ -309,8 +309,26 @@ def where_words(name: str, v: dict) -> str:
         base += " That is at the low edge: most reasonable ways of running it give a higher figure."
     elif p["edge"] == "high":
         base += " That is at the high edge: most reasonable ways of running it give a lower figure."
+    elif p["percentile"] < 0.2:
+        base += (" That is just inside the registered low edge (10%), not at it, but most reasonable ways of running it "
+                 "give a higher figure; the published figure is near the bottom of the spread.")
+    elif p["percentile"] > 0.8:
+        base += (" That is just inside the registered high edge (90%), not at it, but most reasonable ways of running it "
+                 "give a lower figure; the published figure is near the top of the spread.")
     else:
         base += " That is inside the spread, not at an edge."
+    if v["runs"]["failed"]:
+        fc: dict = {}
+        for r in v.get("rows", []):
+            if r.get("failed"):
+                for c, o in r["choices"].items():
+                    fc.setdefault((c, o), 0)
+                    fc[(c, o)] += 1
+        common = [f"{c.replace('_', ' ')} = {o.replace('_', ' ')}" for (c, o), k in fc.items() if k == v["runs"]["failed"]
+                  and not all(r["choices"].get(c) == o for r in v.get("rows", []))]
+        base += (f" {v['runs']['failed']} of the {v['runs']['planned']} planned runs could not run"
+                 + (f" (every one has {', '.join(common)}: the shipped command line refuses that setting)" if common else "")
+                 + "; they are listed with their error in the result file and are not in the spread.")
     if p["lowest_of_all"]:
         base += " No run gave a lower median."
     if p["highest_of_all"]:

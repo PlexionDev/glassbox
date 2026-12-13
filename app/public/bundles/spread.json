@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "source": "validation/spread/result.json",
+ "source_sha256": "341e6c573dbb088ab1151246acd9a244e126ab05bbe00606be8a099ed102178a",
+ "chart": "spread/spread.svg",
+ "page": "docs/SPREAD.md",
+ "headlines": [
+  {
+   "id": "hb2186",
+   "name": "HB 2186",
+   "label": "likely high",
+   "published_p50": 7501,
+   "min": 7194,
+   "max": 10756,
+   "percentile": 0.1094,
+   "edge": null,
+   "representative": 32,
+   "done": 42,
+   "planned": 42,
+   "failed": 0
+  },
+  {
+   "id": "sb1346",
+   "name": "SB 1346",
+   "label": "likely high",
+   "published_p50": 7269,
+   "min": 7080,
+   "max": 9717,
+   "percentile": 0.1562,
+   "edge": null,
+   "representative": 16,
+   "done": 25,
+   "planned": 42,
+   "failed": 17
+  },
+  {
+   "id": "hb2185",
+   "name": "HB 2185",
+   "label": "tests show the model runs high for this kind of reform; treat the figure as an upper end",
+   "published_p50": 4381,
+   "min": 1096,
+   "max": 5141,
+   "percentile": 0.5417,
+   "edge": null,
+   "representative": 12,
+   "done": 14,
+   "planned": 14,
+   "failed": 0
+  },
+  {
+   "id": "hb2155",
+   "name": "HB 2155",
+   "label": "a scenario: no past reform to test against",
+   "published_p50": 1923,
+   "min": 1766,
+   "max": 2449,
+   "percentile": 0.5,
+   "edge": null,
+   "representative": 37,
+   "done": 50,
+   "planned": 50,
+   "failed": 0
+  },
+  {
+   "id": "pa_baseline",
+   "name": "Pennsylvania, current law",
+   "label": null,
+   "published_p50": 138064,
+   "min": 131745,
+   "max": 151967,
+   "percentile": 0.3919,
+   "edge": null,
+   "representative": 37,
+   "done": 50,
+   "planned": 50,
+   "failed": 0
+  }
+ ],
+ "states": {
+  "count": 49,
+  "with_runs": 4,
+  "edges": {},
+  "runs_done": 4,
+  "runs_planned": 392
+ },
+ "disclosures": [
+  "County-to-county ADU variation: the form written down before results were seen (median 1) gives about 20% more for HB 2186 and 20% more for SB 1346 than the form adopted after (mean 1), which the published figures keep.",
+  "Rowhouse and twin lots: HB 2186 reaches them, but the published run counts single-family detached lots only; counting them gives about 10% more. Not adopted; shown here only."
+ ]
+}

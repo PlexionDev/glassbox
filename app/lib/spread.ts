@@ -53,6 +53,8 @@ export function spreadSentence(h: SpreadHeadline): string {
   const pc = Math.round(100 * h.percentile);
   const where = h.edge === "low" ? "at the low edge: most reasonable ways of running it give more"
     : h.edge === "high" ? "at the high edge: most reasonable ways of running it give less"
+    : h.percentile < 0.2 ? "just inside the low edge: most reasonable ways of running it give more, so it sits near the bottom of the spread"
+    : h.percentile > 0.8 ? "just inside the high edge: most reasonable ways of running it give less, so it sits near the top of the spread"
     : "inside the spread, not at an edge";
   const done = h.done < h.planned ? ` (${h.done} of ${h.planned} planned runs finished${h.failed ? `, ${h.failed} could not run` : ""})` : h.failed ? ` (${h.failed} could not run)` : "";
   return `${lead} Medians across the ways of running it go from ${n(h.min)} to ${n(h.max)}; the published figure is above about ${pc}% of them, ${where}${done}.`;

@@ -25,6 +25,7 @@ test("a sentence says plainly where the figure sits, edges included", () => {
   assert.match(spreadSentence(h({})), /HB 2186 \(likely high\): published median 7,501\. .*from 7,000 to 9,000; .*inside the spread, not at an edge\.$/);
   assert.match(spreadSentence(h({ edge: "low", percentile: 0.05 })), /at the low edge: most reasonable ways of running it give more/);
   assert.match(spreadSentence(h({ edge: "high", percentile: 0.95 })), /at the high edge/);
+  assert.match(spreadSentence(h({ percentile: 0.11 })), /just inside the low edge: most reasonable ways of running it give more/);
   assert.match(spreadSentence(h({ done: 10, failed: 2 })), /\(10 of 40 planned runs finished, 2 could not run\)/);
   plain("sentence", spreadSentence(h({ edge: "low", percentile: 0.05, done: 10, failed: 2 })));
 });
