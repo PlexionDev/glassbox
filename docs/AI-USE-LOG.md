@@ -2016,3 +2016,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: shortened overview sections 7.8 and 7.9 to fit the word cap | overview length test passes | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/evidence; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Merged f7/evidence into f5/build; make test gated by merge5b | Branch reviewed; tests and golden green on the merge |
+| 2026-12-13 | Claude Code / Claude Opus 5.5 | Datagaps lane: limit 106, limit 60 update, next-steps section, Indiana, Kansas and Oklahoma zoning bullet, ledger status note (D-547) | Facts checked against cli/run.ts, model/src/valueGap.ts, validation/zoning_siblings.json and eligible_lots_truth.json by an independent review; doc tests pass |
