@@ -1370,27 +1370,27 @@
   },
   "SD": {
    "fips": "46",
-   "ledger": null,
+   "ledger": "bills/ledger/sd.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []

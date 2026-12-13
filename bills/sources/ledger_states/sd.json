@@ -111,6 +111,202 @@
    "verdict": "read",
    "bytes": 16268,
    "sha256": "f2a3357e185331ab27335575a871812918516086bfbdce2c157d7d2b216c0501"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1685723",
+   "accessed_utc": "2026-12-13T01:27:15Z",
+   "verdict": "read",
+   "bytes": 19556,
+   "sha256": "afa17fff87a4c560209c9ed918eed37d1f08cccf778fdd286522171741bff0ae"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1690516",
+   "accessed_utc": "2026-12-13T01:27:31Z",
+   "verdict": "read",
+   "bytes": 28645,
+   "sha256": "aa42b873ce76d9fe2954840b53374132860ffadf7ccf1e0e0ed8712ce71f6453"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1645328",
+   "accessed_utc": "2026-12-13T01:27:46Z",
+   "verdict": "read",
+   "bytes": 7629,
+   "sha256": "18a418468b2f2c4b4f2f288658478553334d67cb052002e25c1e5d11159751fe"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1732730",
+   "accessed_utc": "2026-12-13T01:27:58Z",
+   "verdict": "read",
+   "bytes": 4339,
+   "sha256": "5aa5cd319ba65992816ded93e86aa85b4522b73c9e280341ef6062757087211f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1823640",
+   "accessed_utc": "2026-12-13T01:28:03Z",
+   "verdict": "read",
+   "bytes": 13834,
+   "sha256": "a25ca76580aa02b6c18edccd488c520459fa94134198ba24d0434b93c2b4f6e6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1829891",
+   "accessed_utc": "2026-12-13T01:28:11Z",
+   "verdict": "read",
+   "bytes": 15030,
+   "sha256": "5193b73cafa3b08a09ef5c8ec7e3a2b42b251b0a3a15c249ac32b65c9c7cc077"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1833176",
+   "accessed_utc": "2026-12-13T01:28:20Z",
+   "verdict": "read",
+   "bytes": 18429,
+   "sha256": "fbba4f60bb4d59774336b51439f16f196fb928af0e59731eebc134d989d8bb38"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1812265",
+   "accessed_utc": "2026-12-13T01:28:27Z",
+   "verdict": "read",
+   "bytes": 31343,
+   "sha256": "64d678e73b3ac9ad1bf952012b72386765454173371c3ffd12bc69e6c88e4f07"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1860948",
+   "accessed_utc": "2026-12-13T01:28:33Z",
+   "verdict": "read",
+   "bytes": 4397,
+   "sha256": "d648bf7fd8fbaec5a26698b998ce55998ea3581a1696cf96a7b8098f696818ab"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1799361",
+   "accessed_utc": "2026-12-13T01:28:37Z",
+   "verdict": "read",
+   "bytes": 7676,
+   "sha256": "74867a47f210433bc9014b60e51624030990031841a1555cf655d5a31f35e46e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1912073",
+   "accessed_utc": "2026-12-13T01:28:42Z",
+   "verdict": "read",
+   "bytes": 7326,
+   "sha256": "1271e46aa5fa29a3688db628868c535a7d200300cb834744c68356596e79144e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1901565",
+   "accessed_utc": "2026-12-13T01:28:47Z",
+   "verdict": "read",
+   "bytes": 13878,
+   "sha256": "881ce14ff3c793a3180c513ae8980aec0c77089f558798584394d1242680ee4f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1901632",
+   "accessed_utc": "2026-12-13T01:28:53Z",
+   "verdict": "read",
+   "bytes": 8798,
+   "sha256": "5d9fd6b019195b56dab90205787c77f64298f357da0f6b527cc29994713f0f6f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1947934",
+   "accessed_utc": "2026-12-13T01:28:59Z",
+   "verdict": "read",
+   "bytes": 10111,
+   "sha256": "30b5964fb18dcae33efbfacf7e9d0921ff27c9ab8be76a578d974f8503d92b4c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2000048",
+   "accessed_utc": "2026-12-13T01:29:06Z",
+   "verdict": "read",
+   "bytes": 4341,
+   "sha256": "adb8bbc493cf84ecf6a9c566e48055376ba213636a7b554d3b1470da4ef1fdb6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1947928",
+   "accessed_utc": "2026-12-13T01:29:13Z",
+   "verdict": "read",
+   "bytes": 15241,
+   "sha256": "35fd3938a5f22effa7dbcc2f16e46c459e9a91cac7025ca6ba817dd2d735218d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2060591",
+   "accessed_utc": "2026-12-13T01:29:16Z",
+   "verdict": "read",
+   "bytes": 26631,
+   "sha256": "e2b36d773a69a3003ec1de2633739135285baf96a102f3fbf6fac248d2b4e64c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2103023",
+   "accessed_utc": "2026-12-13T01:29:20Z",
+   "verdict": "read",
+   "bytes": 11870,
+   "sha256": "e962c63ff3f6ce4c75a6f4f9843aecb20c709effeaf7bf057f57a0317a5bb052"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2101141",
+   "accessed_utc": "2026-12-13T01:29:26Z",
+   "verdict": "read",
+   "bytes": 8286,
+   "sha256": "c9c140ff43d8e245c43b73cce024a9789e49319f5328b49bb0221827ce768c68"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2107369",
+   "accessed_utc": "2026-12-13T01:29:33Z",
+   "verdict": "read",
+   "bytes": 14804,
+   "sha256": "3129b639d19b5402c9ff08c8c6338c9b7d9889a729305b084e7ce4eae46bedff"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2107724",
+   "accessed_utc": "2026-12-13T01:29:36Z",
+   "verdict": "read",
+   "bytes": 12032,
+   "sha256": "cd150dc75a51134f204d9cae7bc0b97c0b5bfc28b65523034ba2d2e89fff5a82"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2132403",
+   "accessed_utc": "2026-12-13T01:29:42Z",
+   "verdict": "read",
+   "bytes": 5006,
+   "sha256": "560255cffc3a3d6ecc8a91dddb80796185b5931aa1415b56f3f414ec77935180"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2070031",
+   "accessed_utc": "2026-12-13T01:29:58Z",
+   "verdict": "read",
+   "bytes": 7974,
+   "sha256": "b2f1804a3c379937ab81f3b0ac3e640aed57d1fd588a6b5992add6c03a0a9c39"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2107236",
+   "accessed_utc": "2026-12-13T01:30:05Z",
+   "verdict": "read",
+   "bytes": 17038,
+   "sha256": "5fcac9da29facfcfb25a00a2f03b96b5a935e36e4385148fab26084d5f158ca9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2104807",
+   "accessed_utc": "2026-12-13T01:44:19Z",
+   "verdict": "read",
+   "bytes": 6282,
+   "sha256": "d6189b68e1e4267552d59af3d3ca83b7221ca5958b4c396d0e7a6440d070a9ea"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2088689",
+   "accessed_utc": "2026-12-13T01:44:26Z",
+   "verdict": "read",
+   "bytes": 12745,
+   "sha256": "7e4be3f64c0bb017957189823e0ced85b0c256f0770b8a13b03045ae7d4a13b7"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1901531",
+   "accessed_utc": "2026-12-13T02:11:14Z",
+   "verdict": "read",
+   "bytes": 8400,
+   "sha256": "d3b07809afcf6225346da091e9d61a407ff4751b8fefa2b202fe6483376b05a1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1823351",
+   "accessed_utc": "2026-12-13T02:24:18Z",
+   "verdict": "read",
+   "bytes": 27245,
+   "sha256": "b28423e94110fb0ce6fd1ed6f078e07c2671410c0e94502c02d8836a270f35a8"
   }
  ],
  "sessions": [
@@ -6067,14 +6263,15 @@
    "url": "https://mylrc.sdlegislature.gov/api/Documents/250085.pdf",
    "accessed_utc": "2026-12-12T22:18:06Z",
    "verdict": "read",
-   "format": "html",
+   "format": "pdf",
    "retrieved": "2026-12-12",
    "body_sha256": "38865ee5eddd49b463fa91ff10574974e45c7630c70bc1a4f451da5196e869df",
    "bytes": 91688,
    "raw_text": "data/raw/bills/ledger/sd/SD_2023_HB1029.txt",
-   "text_sha256": "6c8865b164a10aa7924d4cf5898a61fd33eff1e47a73afab1f118665f7999d7b",
-   "lines": 1283,
-   "pages": 1
+   "text_sha256": "b64a9cbc9f39d838acef03840e048bac458d9ef5409215f67a02a7384e80e9cc",
+   "lines": 74,
+   "pages": 3,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
   },
   "2023-HB1108": {
    "number": "HB 1108",
@@ -6134,14 +6331,15 @@
    "url": "https://mylrc.sdlegislature.gov/api/Documents/250817.pdf",
    "accessed_utc": "2026-12-12T22:18:41Z",
    "verdict": "read",
-   "format": "html",
+   "format": "pdf",
    "retrieved": "2026-12-12",
    "body_sha256": "073fc7889dba306079ef50f880cf6b72a8c417263fb3193804741af6711a6b10",
    "bytes": 99339,
    "raw_text": "data/raw/bills/ledger/sd/SD_2023_HB1108.txt",
-   "text_sha256": "1424a8879df4846ab1ca5015fd83ebd1f5e44edff4768eb7e4b5f281a77ceea4",
-   "lines": 1275,
-   "pages": 1
+   "text_sha256": "46ff72eb7b25b30c9e3cbfb745c0668e8773a4443af908023e11e7a383bbbca0",
+   "lines": 91,
+   "pages": 3,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
   },
   "2023-SB41": {
    "number": "SB 41",
@@ -6189,14 +6387,15 @@
    "url": "https://mylrc.sdlegislature.gov/api/Documents/245611.pdf",
    "accessed_utc": "2026-12-12T22:19:06Z",
    "verdict": "read",
-   "format": "html",
+   "format": "pdf",
    "retrieved": "2026-12-12",
    "body_sha256": "ad9b1cb8d028e10207794400bf515ea288a6ecf1759be9d3dcd00149aaeab361",
    "bytes": 104901,
    "raw_text": "data/raw/bills/ledger/sd/SD_2023_SB41.txt",
-   "text_sha256": "08416ab2031f975941015d3dc3c7b06b7c9b2aa50e9bb9c5abd185a2043cb6c4",
-   "lines": 1286,
-   "pages": 1
+   "text_sha256": "b268d6376c7ec86e28939ef84b8ae95b0d9e2b61582edf36951c34721e6e6947",
+   "lines": 138,
+   "pages": 5,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
   },
   "2024-HB1041": {
    "number": "HB 1041",
@@ -6244,14 +6443,15 @@
    "url": "https://mylrc.sdlegislature.gov/api/Documents/262675.pdf",
    "accessed_utc": "2026-12-12T22:19:51Z",
    "verdict": "read",
-   "format": "html",
+   "format": "pdf",
    "retrieved": "2026-12-12",
    "body_sha256": "8fdcc3b60e98fb76d26ad0f5a0ae761ddc0b89eeb49f9d3164fa7cfc3499029d",
    "bytes": 89522,
    "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1041.txt",
-   "text_sha256": "bb306f8037f469a5fc8707fd98cf93f0a97395edc70521ae6e0dafadda3e1dcf",
-   "lines": 1176,
-   "pages": 1
+   "text_sha256": "e0dacefbe238405765e98c6016a7f06d74ed9902eb304108bca022b6f23f4c33",
+   "lines": 58,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
   },
   "2025-SB6": {
    "number": "SB 6",
@@ -6317,14 +6517,15 @@
    "url": "https://mylrc.sdlegislature.gov/api/Documents/284464.pdf",
    "accessed_utc": "2026-12-12T22:20:32Z",
    "verdict": "read",
-   "format": "html",
+   "format": "pdf",
    "retrieved": "2026-12-12",
    "body_sha256": "318aaf158d91fbf4b12cff32e665f86d50c32ae622c06623acea4bdc4560daa1",
    "bytes": 97235,
    "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB6.txt",
-   "text_sha256": "97a7ae798b82652c3eb5e0e836bda63a0e498503813195cc007ecb90c67726b3",
-   "lines": 1235,
-   "pages": 1
+   "text_sha256": "ecc42a5f14296e894112a1d1bb8b4a5e7827a85f9449f9e4d3b7a1fa1698e621",
+   "lines": 74,
+   "pages": 3,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
   },
   "2026-SB76": {
    "number": "SB 76",
@@ -6569,7 +6770,1761 @@
    "text_sha256": "1272016888c8440e338738178caa5450cca3ca6f5cf458aa207eff63398b4b32",
    "lines": 59,
    "pages": 2
+  },
+  "2023-SB174": {
+   "number": "SB 174",
+   "session": "2023 Regular Session",
+   "title": "Prohibit the enactment or implementation of an ordinance, resolution, or policy that prohibits the use of an energy utility service.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2023-03-27",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB174/2023",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24109",
+   "history_last": [
+    {
+     "date": "2023-03-08",
+     "action": "Signed by the President S.J. 458"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Signed by the Speaker H.J. 517"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Delivered to the Governor on March 08, 2023 S.J. 467"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Signed by the Governor on March 27, 2023 S.J. 494"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/247174.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-15",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/249540.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-02",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/250791.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-08",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251244.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-08",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/251244.pdf",
+   "accessed_utc": "2026-12-13T01:27:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "abde59a0a63f1bb6e05ac7b51c890294e92f0800262982253f817871e5bcac91",
+   "bytes": 88155,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2023_SB174.txt",
+   "text_sha256": "919a9a5eeb27dbcb9fd43919f7ceca60db1e7b917ae147f851afeff05edf9632",
+   "lines": 50,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2023-HB1239": {
+   "number": "HB 1239",
+   "session": "2023 Regular Session",
+   "title": "Prohibit a ban of fuel gas appliances used by consumers.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2023-03-27",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1239/2023",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24208",
+   "history_last": [
+    {
+     "date": "2023-03-07",
+     "action": "Signed by the Speaker H.J. 506"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Signed by the President S.J. 461"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Delivered to the Governor on March 08, 2023 H.J. 510"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Signed by the Governor on March 27, 2023 H.J. 544"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-01",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/248107.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-13",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/249268.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-02",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/250951.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251168.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251211.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-07",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/251211.pdf",
+   "accessed_utc": "2026-12-13T01:27:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d5f55d590ff880812253a9fe7b0c66898c91d41427ae38b8809e83daf551daeb",
+   "bytes": 86897,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2023_HB1239.txt",
+   "text_sha256": "ff599b07fa709a28a88f9b8cbff89da78dc0a013eddce7b6525f446d0791e504",
+   "lines": 47,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2023-HB1049": {
+   "number": "HB 1049",
+   "session": "2023 Regular Session",
+   "title": "Revise the General Appropriations Act for fiscal year 2023.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2023-03-27",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1049/2023",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/23980",
+   "history_last": [
+    {
+     "date": "2023-03-09",
+     "action": "Signed by the Speaker H.J. 542"
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Signed by the President S.J. 491"
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Delivered to the Governor on March 09, 2023 H.J. 541"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Signed by the Governor on March 27, 2023 H.J. 544"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-06",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/242590.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251408.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251411.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-09",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/251411.pdf",
+   "accessed_utc": "2026-12-13T01:27:51Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "268ba8a914a014595cb501876301d511fe5455b26311a8db1ca8ad060537f849",
+   "bytes": 118205,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2023_HB1049.txt",
+   "text_sha256": "5eed11bbb554a660a249c2e68660e8e68a5a7eff87889a06ef007565d88839cb",
+   "lines": 275,
+   "pages": 12,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2023-SB210": {
+   "number": "SB 210",
+   "session": "2023 Regular Session",
+   "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and for common schools.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2023-03-27",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB210/2023",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24379",
+   "history_last": [
+    {
+     "date": "2023-03-09",
+     "action": "Signed by the President S.J. 491"
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Signed by the Speaker H.J. 544"
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Delivered to the Governor on March 09, 2023 S.J. 491"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Signed by the Governor on March 27, 2023 S.J. 494"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251406.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/251413.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-09",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/251413.pdf",
+   "accessed_utc": "2026-12-13T01:27:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a2e1c6e41c2b0b46bd4f718b2ebe3c6244cc3f994aaae1bf32cabbe0a30356b0",
+   "bytes": 629029,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2023_SB210.txt",
+   "text_sha256": "adf98f33977f1c034b4a96f63eacf935b65fa3ef1028957076c23dc6f82134ef",
+   "lines": 1314,
+   "pages": 33,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-HB1132": {
+   "number": "HB 1132",
+   "session": "2024 Regular Session",
+   "title": "Revise certain provisions pertaining to municipal government.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-07",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1132/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25045",
+   "history_last": [
+    {
+     "date": "2024-02-27",
+     "action": "Signed by the Speaker H.J. 417"
+    },
+    {
+     "date": "2024-02-28",
+     "action": "Signed by the President S.J. 448"
+    },
+    {
+     "date": "2024-02-29",
+     "action": "Delivered to the Governor on February 29, 2024 H.J. 436"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the Governor on March 07, 2024 H.J. 498"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/261410.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/263615.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/266603.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-27",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/266603.pdf",
+   "accessed_utc": "2026-12-13T01:28:06Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c3c79cd2e129e5c00cafa261d4ae2f64bb2c869577e61442f85c32dbd84867a1",
+   "bytes": 139921,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1132.txt",
+   "text_sha256": "dfc956ed0d52773e288d228e0e5f13d21dcddbc0961efee07d86247e2a0ca5d8",
+   "lines": 335,
+   "pages": 12,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-HB1194": {
+   "number": "HB 1194",
+   "session": "2024 Regular Session",
+   "title": "Clarify provisions pertaining to tax increment finance districts.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-07",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1194/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24617",
+   "history_last": [
+    {
+     "date": "2024-02-27",
+     "action": "Signed by the Speaker H.J. 417"
+    },
+    {
+     "date": "2024-02-28",
+     "action": "Signed by the President S.J. 448"
+    },
+    {
+     "date": "2024-02-29",
+     "action": "Delivered to the Governor on February 29, 2024 H.J. 436"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the Governor on March 07, 2024 H.J. 498"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-27",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/263013.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-01",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/264297.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/266619.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-27",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/266619.pdf",
+   "accessed_utc": "2026-12-13T01:28:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a34d39c5014e969fcf4434f2cb8a0591089ca777a5e1339856f69ccbaa7fed8f",
+   "bytes": 130176,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1194.txt",
+   "text_sha256": "46219de68405f1a407f13e038bdff27d3697ae44c05f6c658c505c97662e6a98",
+   "lines": 280,
+   "pages": 9,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-HB1240": {
+   "number": "HB 1240",
+   "session": "2024 Regular Session",
+   "title": "Permit a homeowner's association, development, or incorporated community to modify a restrictive covenant.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-26",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1240/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25251",
+   "history_last": [
+    {
+     "date": "2024-03-05",
+     "action": "Signed by the President S.J. 488"
+    },
+    {
+     "date": "2024-03-05",
+     "action": "Signed by the Speaker H.J. 480"
+    },
+    {
+     "date": "2024-03-06",
+     "action": "Delivered to the Governor on March 06, 2024 H.J. 484"
+    },
+    {
+     "date": "2024-03-26",
+     "action": "Signed by the Governor on March 26, 2024 H.J. 514"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-31",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/264044.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/267140.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-05",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/267140.pdf",
+   "accessed_utc": "2026-12-13T01:28:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e7bee75afd8589f879dffb7d9cc967a9f7533c7773cb39117a256a704a19eebb",
+   "bytes": 87338,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1240.txt",
+   "text_sha256": "6c6471f12b0999e125c7bce22a26248302a7f179ad07cfb1d4f4835dfe9120bd",
+   "lines": 47,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-SB81": {
+   "number": "SB 81",
+   "session": "2024 Regular Session",
+   "title": "Expand permission on installing electric wiring in a residence.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-05",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB81/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24576",
+   "history_last": [
+    {
+     "date": "2024-02-23",
+     "action": "Signed by the President S.J. 405"
+    },
+    {
+     "date": "2024-02-26",
+     "action": "Signed by the Speaker H.J. 407"
+    },
+    {
+     "date": "2024-02-27",
+     "action": "Delivered to the Governor on February 27, 2024 S.J. 422"
+    },
+    {
+     "date": "2024-03-05",
+     "action": "Signed by the Governor on March 05, 2024 S.J. 482"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/259483.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/262890.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/266262.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-23",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/266262.pdf",
+   "accessed_utc": "2026-12-13T01:28:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "79a73f97f4c0306dfbc8ec1ebc94a207d02630b95844af7d1526b1d2a513bce2",
+   "bytes": 90357,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_SB81.txt",
+   "text_sha256": "584a3e57645d4b238f16ad3385613cb0c4f9d7f7ec1fde53d4dfee44c184b709",
+   "lines": 58,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-HB1259": {
+   "number": "HB 1259",
+   "session": "2024 Regular Session",
+   "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and for common schools.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-26",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1259/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25342",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the Speaker H.J. 511"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the President S.J. 526"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to the Governor on March 07, 2024 H.J. 512"
+    },
+    {
+     "date": "2024-03-26",
+     "action": "Signed by the Governor on March 26, 2024 H.J. 514"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/267359.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/267379.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-07",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/267379.pdf",
+   "accessed_utc": "2026-12-13T01:28:34Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "23ac3b549002659a808c4b5015ac0f3764092ebe964612beedabce82608b24d0",
+   "bytes": 724136,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1259.txt",
+   "text_sha256": "e6eabf4dd5122127258cd930f907ff5555429e7875ed5bb9b03d70a145c82a1d",
+   "lines": 1508,
+   "pages": 37,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2024-SB52": {
+   "number": "SB 52",
+   "session": "2024 Regular Session",
+   "title": "Revise the General Appropriations Act for fiscal year 2024.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2024-03-26",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB52/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/24978",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the President S.J. 523"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the Speaker H.J. 510"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Delivered to the Governor on March 07, 2024 S.J. 525"
+    },
+    {
+     "date": "2024-03-26",
+     "action": "Signed by the Governor on March 26, 2024 S.J. 528"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/258461.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/267365.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/267374.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-07",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/267374.pdf",
+   "accessed_utc": "2026-12-13T01:28:39Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "dc62172b32fe1581e39011b0c21383b47ee34d54213491217cb1046d14223b75",
+   "bytes": 115781,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_SB52.txt",
+   "text_sha256": "15efcc433a1e4fe0e0844649a5cf5c12be14d8cbad73fceb052888fdd5b4cd2d",
+   "lines": 256,
+   "pages": 11,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-HB1046": {
+   "number": "HB 1046",
+   "session": "2025 Regular Session",
+   "title": "Revise the General Appropriations Act for fiscal year 2025.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-31",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1046/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25773",
+   "history_last": [
+    {
+     "date": "2025-03-13",
+     "action": "Senate Do Pass Amended, Passed, YEAS 31, NAYS 3. S.J. 534"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Signed by the President S.J. 535"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Delivered to the Governor on March 13, 2025 H.J. 549"
+    },
+    {
+     "date": "2025-03-31",
+     "action": "Signed by the Governor on March 31, 2025 H.J. 554"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-10",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/274663.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/284495.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/284537.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-13",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/284537.pdf",
+   "accessed_utc": "2026-12-13T01:28:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "39f0b49ba10874ac918cdd36394dcc402f1aadf1233477e1c87233f3e4fc80ba",
+   "bytes": 116735,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_HB1046.txt",
+   "text_sha256": "2a4400e25094b71313f820a2fdea3e9647c3841309886f52ec76c0431ebdcba3",
+   "lines": 260,
+   "pages": 11,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-SB25": {
+   "number": "SB 25",
+   "session": "2025 Regular Session",
+   "title": "Clarify the adoption and use of the plumbing code.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-13",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB25/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25547",
+   "history_last": [
+    {
+     "date": "2025-03-04",
+     "action": "Signed by the President S.J. 443"
+    },
+    {
+     "date": "2025-03-05",
+     "action": "Signed by the Speaker H.J. 470"
+    },
+    {
+     "date": "2025-03-06",
+     "action": "Delivered to the Governor on March 06, 2025 S.J. 465"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Signed by the Governor on March 13, 2025 S.J. 529"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/273302.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-01-23",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/276793.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/281903.pdf"
+    },
+    {
+     "type": "Conference Sub",
+     "date": "2025-03-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/283630.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/283635.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-04",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/283635.pdf",
+   "accessed_utc": "2026-12-13T01:28:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9e6a66a05bcbde5a3ac8a0421c75b771770a64c48508b455639ed9f19878d17a",
+   "bytes": 87907,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB25.txt",
+   "text_sha256": "b34be8d2a6e2f0b5c6f548f55b79d81d14c31837eae66eb87d47683b9dc45544",
+   "lines": 50,
+   "pages": 2,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-SB31": {
+   "number": "SB 31",
+   "session": "2025 Regular Session",
+   "title": "Revise amounts for inspection fees for electrical installations.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-31",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB31/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25676",
+   "history_last": [
+    {
+     "date": "2025-03-05",
+     "action": "Signed by the President S.J. 455"
+    },
+    {
+     "date": "2025-03-06",
+     "action": "Signed by the Speaker H.J. 488"
+    },
+    {
+     "date": "2025-03-10",
+     "action": "Delivered to the Governor on March 10, 2025 S.J. 478"
+    },
+    {
+     "date": "2025-03-31",
+     "action": "Signed by the Governor on March 31, 2025 S.J. 538"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/273308.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/283818.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-05",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/283818.pdf",
+   "accessed_utc": "2026-12-13T01:28:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "641ac2ead6454dd5fa0e49ae38ae652b626474d99e11df193ebbaa9575b050a2",
+   "bytes": 91251,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB31.txt",
+   "text_sha256": "86fa960cac09aebea5bb393a4f1bd3faa1aead49dda88a3f4792b674d94b2199",
+   "lines": 70,
+   "pages": 3,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-SB167": {
+   "number": "SB 167",
+   "session": "2025 Regular Session",
+   "title": "Revise certain provisions pertaining to municipal government.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-13",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB167/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25944",
+   "history_last": [
+    {
+     "date": "2025-03-03",
+     "action": "Signed by the President S.J. 425"
+    },
+    {
+     "date": "2025-03-04",
+     "action": "Signed by the Speaker H.J. 455"
+    },
+    {
+     "date": "2025-03-05",
+     "action": "Delivered to the Governor on March 05, 2025 S.J. 450"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Signed by the Governor on March 13, 2025 S.J. 528"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/279205.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/281887.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/283278.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-03",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/283278.pdf",
+   "accessed_utc": "2026-12-13T01:29:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1ac9cb659359add06e13fb69d305a7ed56486347df57d7ba78e4a2d4ec90cc8f",
+   "bytes": 193884,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB167.txt",
+   "text_sha256": "5581d83703528ae9ff5b8e4d4559bfe098925c5e8f93701657d9f49360a9a4cf",
+   "lines": 656,
+   "pages": 21,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-SB220": {
+   "number": "SB 220",
+   "session": "2025 Regular Session",
+   "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and common schools.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-31",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB220/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26286",
+   "history_last": [
+    {
+     "date": "2025-03-13",
+     "action": "Signed by the Speaker H.J. 549"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Signed by the President S.J. 535"
+    },
+    {
+     "date": "2025-03-13",
+     "action": "Delivered to the Governor on March 13, 2025 S.J. 535"
+    },
+    {
+     "date": "2025-03-31",
+     "action": "Signed by the Governor on March 31, 2025 S.J. 539"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/284491.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/284540.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-13",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/284540.pdf",
+   "accessed_utc": "2026-12-13T01:29:08Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a121b11f4505b7645c4a3ef0aba777f85930425575a782c4542723670f885e08",
+   "bytes": 634111,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB220.txt",
+   "text_sha256": "b9934f101520f70f4c0e9e31a0481a960f7e59d88389c98394c8f2e3084ea6d9",
+   "lines": 1308,
+   "pages": 33,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2025-HB1173": {
+   "number": "HB 1173",
+   "session": "2025 Regular Session",
+   "title": "Eliminate the cap on assessment amounts for road improvements.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2025-03-05",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1173/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26027",
+   "history_last": [
+    {
+     "date": "2025-02-25",
+     "action": "Signed by the Speaker H.J. 401"
+    },
+    {
+     "date": "2025-02-26",
+     "action": "Signed by the President S.J. 397"
+    },
+    {
+     "date": "2025-02-27",
+     "action": "Delivered to the Governor on February 27, 2025 H.J. 418"
+    },
+    {
+     "date": "2025-03-05",
+     "action": "Signed by the Governor on March 05, 2025 H.J. 458"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/279158.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-02-25",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/282984.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-02-25",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/282984.pdf",
+   "accessed_utc": "2026-12-13T01:29:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "eedab45512158b3abf462a5dcc4bc00eeb84155168d8ace8b434a6cd1c9c6f9e",
+   "bytes": 90414,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_HB1173.txt",
+   "text_sha256": "28348d7562718432da906c8a9e2bbfcb6c0601b5abd564863fd9fcdf7dc6c8cc",
+   "lines": 67,
+   "pages": 3,
+   "stored_compressed": "the body was served gzip-compressed; opened from the stored bytes"
+  },
+  "2026-SB3": {
+   "number": "SB 3",
+   "session": "2026 Regular Session",
+   "title": "Limit the types of residential improvements for which counties, municipalities, and townships may require a permit.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-30",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB3/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26320",
+   "history_last": [
+    {
+     "date": "2026-03-09",
+     "action": "Signed by the President S.J. 505"
+    },
+    {
+     "date": "2026-03-10",
+     "action": "Signed by the Speaker H.J. 553"
+    },
+    {
+     "date": "2026-03-11",
+     "action": "Delivered to the Governor on March 11, 2026 S.J. 520"
+    },
+    {
+     "date": "2026-03-30",
+     "action": "Signed by the Governor on March 30, 2026 S.J. 548"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-19",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/291293.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/301306.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/303197.pdf"
+    },
+    {
+     "type": "Conference Sub",
+     "date": "2026-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306342.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306508.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-09",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/306508.pdf",
+   "accessed_utc": "2026-12-13T01:29:18Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "07fdb9d0bb64511698d2e72cda882140d56dc512b0c5e4f62c2b5a47422c1e8b",
+   "bytes": 100314,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB3.txt",
+   "text_sha256": "7b734b2de31d8fbea99d06196b625bfd0f11b2f7fac28bfb49de8295b95302f2",
+   "lines": 61,
+   "pages": 2
+  },
+  "2026-HB1245": {
+   "number": "HB 1245",
+   "session": "2026 Regular Session",
+   "title": "Authorize municipalities to establish a local funding mechanism for capital improvement projects.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-30",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1245/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/27099",
+   "history_last": [
+    {
+     "date": "2026-03-09",
+     "action": "Signed by the Speaker H.J. 542"
+    },
+    {
+     "date": "2026-03-10",
+     "action": "Signed by the President S.J. 512"
+    },
+    {
+     "date": "2026-03-11",
+     "action": "Delivered to the Governor on March 11, 2026 H.J. 556"
+    },
+    {
+     "date": "2026-03-30",
+     "action": "Signed by the Governor on March 30, 2026 H.J. 578"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/299758.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/301669.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-10",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/302589.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306449.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-09",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/306449.pdf",
+   "accessed_utc": "2026-12-13T01:29:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4e70ff6d8cc5cfd2487e3a73e1995b401788c5387fac3d09d6eeb25d544c0dec",
+   "bytes": 117794,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_HB1245.txt",
+   "text_sha256": "7e34709ee357d11edccdf68e0d2a1df61a4594db4201e102a72948684f002cec",
+   "lines": 111,
+   "pages": 4
+  },
+  "2026-SB165": {
+   "number": "SB 165",
+   "session": "2026 Regular Session",
+   "title": "Revise certain provisions pertaining to municipal government.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-04",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB165/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26935",
+   "history_last": [
+    {
+     "date": "2026-02-23",
+     "action": "Signed by the President S.J. 365"
+    },
+    {
+     "date": "2026-02-24",
+     "action": "Signed by the Speaker H.J. 435"
+    },
+    {
+     "date": "2026-02-25",
+     "action": "Delivered to the Governor on February 25, 2026 S.J. 395"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the Governor on March 04, 2026 S.J. 452"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/299243.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/304398.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-02-23",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/304398.pdf",
+   "accessed_utc": "2026-12-13T01:29:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "33a149c90b08e87117f5963c60649d7910b2bb0a52ad5cd84928ca29ef7516e8",
+   "bytes": 248576,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB165.txt",
+   "text_sha256": "ed88551b7d86b9fb633f0365a0f7096107b1fc386f01de0d1bc1ad375fd02385",
+   "lines": 605,
+   "pages": 19
+  },
+  "2026-SB228": {
+   "number": "SB 228",
+   "session": "2026 Regular Session",
+   "title": "Modify provisions for a tax increment financing district.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-12",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB228/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/27291",
+   "history_last": [
+    {
+     "date": "2026-03-05",
+     "action": "Signed by the President S.J. 485"
+    },
+    {
+     "date": "2026-03-09",
+     "action": "Signed by the Speaker H.J. 543"
+    },
+    {
+     "date": "2026-03-10",
+     "action": "Delivered to the Governor on March 10, 2026 S.J. 510"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the Governor on March 12, 2026 S.J. 541"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/301160.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-20",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/304323.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306314.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-05",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/306314.pdf",
+   "accessed_utc": "2026-12-13T01:29:34Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7d654791dfdc6325748dcef904eb82864f4889f0ecddbb39121c0c3f717da7e7",
+   "bytes": 169873,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB228.txt",
+   "text_sha256": "cbf9e6c7194637c1409106f7ae1a386a5dbc4b11298b694cb539197e27c840b1",
+   "lines": 351,
+   "pages": 11
+  },
+  "2026-SB237": {
+   "number": "SB 237",
+   "session": "2026 Regular Session",
+   "title": "Require that counties provide written notice to township supervisors of conditional use applications and appeals.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-12",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB237/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/27218",
+   "history_last": [
+    {
+     "date": "2026-03-03",
+     "action": "Signed by the President S.J. 448"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the Speaker H.J. 516"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Delivered to the Governor on March 05, 2026 S.J. 477"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the Governor on March 12, 2026 S.J. 529"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/301296.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/303795.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/305651.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-03",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/305651.pdf",
+   "accessed_utc": "2026-12-13T01:29:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d0778812c15bfb1d13746e509ddc106aa3c0627b42762b8bf937461c4ad5dfb1",
+   "bytes": 98566,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB237.txt",
+   "text_sha256": "e39fbce9faddb168b80e1e57587342f816bca7555507d5899aaa19288d25017c",
+   "lines": 48,
+   "pages": 2
+  },
+  "2026-HB1326": {
+   "number": "HB 1326",
+   "session": "2026 Regular Session",
+   "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and common schools.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-30",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1326/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/27361",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the Speaker H.J. 574"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the President S.J. 545"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to the Governor on March 12, 2026 H.J. 574"
+    },
+    {
+     "date": "2026-03-30",
+     "action": "Signed by the Governor on March 30, 2026 H.J. 578"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306722.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306741.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-12",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/306741.pdf",
+   "accessed_utc": "2026-12-13T01:29:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8c5ded22ea1872f8b966c9fa16f9e4d47fbe2e4324e08c2891e5032c73f39535",
+   "bytes": 1189369,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_HB1326.txt",
+   "text_sha256": "19ea1be7fe8a2065b18a965f40519f4e6cd3430d54530ee3e18dca36febd32c1",
+   "lines": 2597,
+   "pages": 61
+  },
+  "2026-SB78": {
+   "number": "SB 78",
+   "session": "2026 Regular Session",
+   "title": "Revise the General Appropriations Act for fiscal year 2026.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-30",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB78/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26950",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the President S.J. 545"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the Speaker H.J. 574"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Delivered to the Governor on March 12, 2026 S.J. 545"
+    },
+    {
+     "date": "2026-03-30",
+     "action": "Signed by the Governor on March 30, 2026 S.J. 548"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/293474.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306725.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/306732.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-12",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/306732.pdf",
+   "accessed_utc": "2026-12-13T01:30:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "21bcdd1140d6e7dc9cf021f41e47625f1860441c4fe6b4680000386bb56201c0",
+   "bytes": 153067,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB78.txt",
+   "text_sha256": "b0cd16675893046b866412d0947b321ecc6faae53cae58a580ebedd11ae9f950",
+   "lines": 361,
+   "pages": 15
+  },
+  "2026-SB231": {
+   "number": "SB 231",
+   "session": "2026 Regular Session",
+   "title": "Create the water infrastructure development fund, to provide an appropriation, to provide for the awarding of grants and loans from the fund for certain rural water projects and to declare an emergency.",
+   "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+   "bill_record": "read",
+   "status_date": "2026-03-30",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB231/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/27265",
+   "history_last": [
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the President S.J. 470"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Signed by the Speaker H.J. 530"
+    },
+    {
+     "date": "2026-03-09",
+     "action": "Delivered to the Governor on March 09, 2026 S.J. 488"
+    },
+    {
+     "date": "2026-03-30",
+     "action": "Signed by the Governor on March 30, 2026 S.J. 550"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/301225.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/305995.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-04",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/305995.pdf",
+   "accessed_utc": "2026-12-13T01:30:07Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "3e067abf36b6842a4c039d7463e215fccb539d29ca841a7f81a71ee4379e753f",
+   "bytes": 100553,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_SB231.txt",
+   "text_sha256": "7aade169981fc1ff3134b543080c7343fd4ce368c44f3bb482716b0399be4ffc",
+   "lines": 63,
+   "pages": 2
+  },
+  "2026-HB1260": {
+   "number": "HB 1260",
+   "session": "2026 Regular Session",
+   "title": "Authorize the establishment of municipal property tax rebate programs.",
+   "screened_by": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)",
+   "bill_record": "read",
+   "status_date": "2026-03-04",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1260/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26526",
+   "history_last": [
+    {
+     "date": "2026-02-26",
+     "action": "Signed by the Speaker H.J. 462"
+    },
+    {
+     "date": "2026-03-02",
+     "action": "Signed by the President S.J. 434"
+    },
+    {
+     "date": "2026-03-03",
+     "action": "Delivered to the Governor on March 03, 2026 H.J. 480"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the Governor on March 04, 2026 H.J. 496"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/300527.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/305095.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-02-26",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/305095.pdf",
+   "accessed_utc": "2026-12-13T01:44:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f7fb7947867733717227b2e8109aa32d556bf14c412b2a65c84a5b4999781314",
+   "bytes": 96469,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_HB1260.txt",
+   "text_sha256": "f93a15cd3e5e8b2bb969caa8025fd21987794e02c2d00daf4c8257cbc4cbbc0c",
+   "lines": 49,
+   "pages": 2
+  },
+  "2026-HB1107": {
+   "number": "HB 1107",
+   "session": "2026 Regular Session",
+   "title": "Modify restrictions on lands for certain public purposes.",
+   "screened_by": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)",
+   "bill_record": "read",
+   "status_date": "2026-03-12",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1107/2026",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/26913",
+   "history_last": [
+    {
+     "date": "2026-03-03",
+     "action": "Signed by the Speaker H.J. 492"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the President S.J. 470"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Delivered to the Governor on March 05, 2026 H.J. 520"
+    },
+    {
+     "date": "2026-03-12",
+     "action": "Signed by the Governor on March 12, 2026 H.J. 562"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-21",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/295959.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/305665.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-03",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/305665.pdf",
+   "accessed_utc": "2026-12-13T01:44:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c9bfd10fb280cdcc1e06250ab6898d4668bedc4ad8033654c31401ab7dd6461a",
+   "bytes": 101694,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2026_HB1107.txt",
+   "text_sha256": "7390a6d6090b0ba6a52618861e1497ddcc805864393dd214ad900a11fd6dbff6",
+   "lines": 55,
+   "pages": 2
+  },
+  "2025-SB24": {
+   "number": "SB 24",
+   "session": "2025 Regular Session",
+   "title": "Revise provisions relating to the promulgation of rules to set licensing and inspection fees for plumbers and related professions.",
+   "screened_by": "law ledger: SB 24 of 2025 sets rules for plumbing inspection fees, a possible permit fee lever on new homes",
+   "bill_record": "read",
+   "status_date": "2025-03-31",
+   "legiscan_url": "https://legiscan.com/SD/bill/SB24/2025",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25546",
+   "history_last": [
+    {
+     "date": "2025-03-05",
+     "action": "Signed by the President S.J. 455"
+    },
+    {
+     "date": "2025-03-06",
+     "action": "Signed by the Speaker H.J. 488"
+    },
+    {
+     "date": "2025-03-10",
+     "action": "Delivered to the Governor on March 10, 2025 S.J. 478"
+    },
+    {
+     "date": "2025-03-31",
+     "action": "Signed by the Governor on March 31, 2025 S.J. 538"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-03",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/273301.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/283816.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-05",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/283816.pdf",
+   "accessed_utc": "2026-12-13T02:11:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "fdffed8ba23c4a5ea244df07d70d13ad029aa13ec27b32bdb6726c26847b8c96",
+   "bytes": 99242,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2025_SB24.txt",
+   "text_sha256": "6b83c6e8da48e78f84d21ecf54fb57f9e25d387cf61cc20633100e593e79699c",
+   "lines": 107,
+   "pages": 4
+  },
+  "2024-HB1128": {
+   "number": "HB 1128",
+   "session": "2024 Regular Session",
+   "title": "Require a zoning authority to determine that a well is an established well that has not been abandoned in making a permitting decision.",
+   "screened_by": "review: zoning permit decision on established wells may touch land use rules",
+   "bill_record": "read",
+   "status_date": "2024-02-21",
+   "legiscan_url": "https://legiscan.com/SD/bill/HB1128/2024",
+   "state_url": "https://sdlegislature.gov/#/Session/Bill/25018",
+   "history_last": [
+    {
+     "date": "2024-02-08",
+     "action": "Signed by the Speaker H.J. 300"
+    },
+    {
+     "date": "2024-02-12",
+     "action": "Signed by the President S.J. 301"
+    },
+    {
+     "date": "2024-02-13",
+     "action": "Delivered to the Governor on February 13, 2024 H.J. 314"
+    },
+    {
+     "date": "2024-02-21",
+     "action": "Signed by the Governor on February 21, 2024 H.J. 364"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-21",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/261081.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-25",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/262825.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://mylrc.sdlegislature.gov/api/Documents/265041.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-08",
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/265041.pdf",
+   "accessed_utc": "2026-12-13T02:24:19Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "435a29bc8e197e9359f9ef8635dcc8ca6393675a2d3bafbdea99c599b34c0705",
+   "bytes": 88991,
+   "raw_text": "data/raw/bills/ledger/sd/SD_2024_HB1128.txt",
+   "text_sha256": "53a03035b25cd3cc1ff663a6694ed8900c777297780a43e2583d0619e73b82f2",
+   "lines": 64,
+   "pages": 2
   }
  },
- "finished_utc": "2026-12-12T22:23:11Z"
+ "finished_utc": "2026-12-12T22:23:11Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T01:30:10Z",
+   "bills": [
+    "2023-SB174",
+    "2023-HB1239",
+    "2023-HB1049",
+    "2023-SB210",
+    "2024-HB1132",
+    "2024-HB1194",
+    "2024-HB1240",
+    "2024-SB81",
+    "2024-HB1259",
+    "2024-SB52",
+    "2025-HB1046",
+    "2025-SB25",
+    "2025-SB31",
+    "2025-SB167",
+    "2025-SB220",
+    "2025-HB1173",
+    "2026-SB3",
+    "2026-HB1245",
+    "2026-SB165",
+    "2026-SB228",
+    "2026-SB237",
+    "2026-HB1326",
+    "2026-SB78",
+    "2026-SB231"
+   ],
+   "why": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money"
+  },
+  {
+   "utc": "2026-12-13T01:44:31Z",
+   "bills": [
+    "2026-HB1260",
+    "2026-HB1107"
+   ],
+   "why": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)"
+  },
+  {
+   "utc": "2026-12-13T02:11:18Z",
+   "bills": [
+    "2025-SB24"
+   ],
+   "why": "law ledger: SB 24 of 2025 sets rules for plumbing inspection fees, a possible permit fee lever on new homes"
+  },
+  {
+   "utc": "2026-12-13T02:24:22Z",
+   "bills": [
+    "2024-HB1128"
+   ],
+   "why": "review: zoning permit decision on established wells may touch land use rules"
+  }
+ ]
 }
