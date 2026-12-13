@@ -49,6 +49,8 @@ import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
 import { parseMunis, type Muni } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
+import { ShareCard } from "../ShareCard.tsx";
+import { ReporterQuestions } from "../ReporterQuestions.tsx";
 import { diedLine, leadFirst } from "./rulings.ts";
 import { leadChoice } from "../../../lib/resultLabels.ts";
 import { backtests } from "../../../lib/displayFigures.ts";
@@ -371,6 +373,15 @@ export function FrontDoor() {
   // a11y lane (docs/ACCESSIBILITY-CHECK.md): the member(s) for a picked House or Senate district, from the committed Open States record
   // the District of Columbia has no district map, so its council is listed for the whole District
   const membersRec = useMembersRecord((pages && level !== "counties") || NO_DISTRICTS.has(sel) ? sel : null);
+  // lane f7/handon: the share buttons on the answer card and the district card (same figures, label and members as shown)
+  const shareState = choice && answers && sel !== "US" ? { answers, choice, economy: econ, adu: lockedAdu, billStatus: died, modelVersion: FREEZE.tag } : null;
+  const pickedMembers = picked && level !== "counties" && membersRec && membersRec !== "failed" ? membersFor(membersRec, level, picked) : [];
+  const shareArea = shareState && picked && pickedName && pickedFig ? {
+    name: pickedName, level, q: pickedFig.q,
+    members: pickedMembers.map((m) => m.name).filter((n): n is string => !!n),
+    membersAsOf: membersRec && membersRec !== "failed" ? membersRec.as_of : null,
+    runId: /\brun ([0-9a-f]{12})\b/.exec(areas?.source ?? "")?.[1] ?? null,
+  } : null;
 
   // ---------------------------------------------------------------- map creation (3D only)
   useEffect(() => {
@@ -822,6 +833,8 @@ export function FrontDoor() {
           {/* judging panel: the bill-text check, one tap from the front page; the upload lane's mount point: Pennsylvania
               (and the national view) links to the upload, other states say it is Pennsylvania only */}
           {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
+          {/* bill reader lane: every other state reads a bill's clauses and levers, with no figure (Paul's ruling) */}
+          {sel !== "US" && sel !== "PA" && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}bill/?state=${sel}`} data-clause-link={sel}>Read your bill's clauses</a>}
           {sel !== "US" && sel !== "PA" && <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div>}
           <MoreLinks onOpen={endHold} />
         </div>
@@ -833,7 +846,7 @@ export function FrontDoor() {
           <div className="hero-flat-cards">
             {card}
             {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} />
+            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
           </div>
           <div className="hero-flat-map">
             <NationalMap key={sel} />
@@ -854,7 +867,7 @@ export function FrontDoor() {
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} />
+          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
@@ -874,6 +887,8 @@ export function FrontDoor() {
                 <p className="hero-area-src">The main answer card stays statewide ({stateName}); the figures above are for {pickedName}.</p>
                 {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
                 {ctx && <Budgets state={sel} fiscalFolder={ctx.fiscalFolder} stateName={stateName} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} economy={econ} />}
+                {shareArea && shareState && <ReporterQuestions input={{ ...shareState, area: shareArea }} />}
+                {shareArea && shareState && <ShareCard input={{ ...shareState, area: shareArea }} className="share-card-area" />}
                 <div className="hero-area-actions">
                   <button type="button" className="hero-btn hero-btn-cobalt" onClick={() => setHow(true)}>How was this made?</button>
                   <button type="button" className="hero-btn hero-btn-ghost" onClick={() => setPicked(null)}>Close</button>

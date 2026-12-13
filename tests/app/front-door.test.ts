@@ -13,6 +13,7 @@ import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 import { ONE_SIGNED, areaSet, coverageLine, fullResult, heroAnswer, levelsFor, sharedScaleText, type HeroBundle } from "../../app/lib/hero.ts";
 import { STATES_WITH_PAGES, nationalRows } from "../../app/lib/national.ts";
 import { PLANNING } from "../../app/lib/plain.ts";
+import { formatCount } from "../../app/lib/stats.ts"; // D-537: home counts shown to people are rounded
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const APP = join(ROOT, "app");
@@ -41,9 +42,9 @@ test("every state with results: each bill and reform's card, more section and ar
       if (!c.conditions[e]) { assert.equal(h, null); continue; }
       const q = c.conditions[e]!.five_year;
       // the headline figures are the bundle's, unchanged
-      assert.equal(h!.median, `${q.p50.toLocaleString("en-US")} homes`, `${abbr} ${c.id} ${e}`);
-      assert.equal(h!.low, q.p10.toLocaleString("en-US"));
-      assert.equal(h!.high, q.p90.toLocaleString("en-US"));
+      assert.equal(h!.median, `${formatCount(q.p50)} homes`, `${abbr} ${c.id} ${e}`);
+      assert.equal(h!.low, formatCount(q.p10));
+      assert.equal(h!.high, formatCount(q.p90));
       const where = `${abbr} ${c.id} ${e}`;
       for (const t of [h!.context, h!.lead, h!.tail, h!.compared, h!.economy, h!.driver ?? "", ...h!.caveats, h!.more.lenses ?? "", h!.more.bottleneck ?? "", h!.more.literature?.text ?? "",
         ...h!.more.lines.flatMap((l) => [l.label, l.range, l.note])]) clean(t, where);
@@ -60,7 +61,7 @@ test("rents and values: the literature caveat is the guided answer's own sentenc
   const h = heroAnswer(a, a.choices.find((c) => c.id === "hb2185")!, "typical")!;
   assert.equal(h.more.literature?.oneSigned, true);
   const mh = a.context.manufactured_placed_five_year;
-  if (mh) assert.ok(h.more.lines.some((l) => /Manufactured homes/.test(l.label) && !l.inHeadline && l.range.includes(mh.p50.toLocaleString("en-US"))));
+  if (mh) assert.ok(h.more.lines.some((l) => /Manufactured homes/.test(l.label) && !l.inHeadline && l.range.includes(formatCount(mh.p50))));
 });
 
 test("the state readings are hero.json's baselines, each copied from its run file (R14 checks the same extract)", () => {

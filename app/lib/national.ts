@@ -12,7 +12,7 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import type { HeroBundle } from "./hero.ts";
-import { formatCount } from "./stats.ts";
+import { formatCount, formatWhole } from "./stats.ts";
 import type { Coverage, CoverageIndex, DataGrade } from "./coverage.ts";
 
 /** Lower bounds of classes 1 to 4 (class 0 is everything below the first). Fixed: they do not follow the data. */
@@ -20,11 +20,11 @@ export const NATIONAL_BREAKS = [25_000, 50_000, 100_000, 250_000] as const;
 
 export interface NationalClass { index: number; label: string }
 export const NATIONAL_CLASSES: NationalClass[] = [
-  { index: 0, label: `Under ${formatCount(NATIONAL_BREAKS[0])}` },
-  { index: 1, label: `${formatCount(NATIONAL_BREAKS[0])} to ${formatCount(NATIONAL_BREAKS[1] - 1)}` },
-  { index: 2, label: `${formatCount(NATIONAL_BREAKS[1])} to ${formatCount(NATIONAL_BREAKS[2] - 1)}` },
-  { index: 3, label: `${formatCount(NATIONAL_BREAKS[2])} to ${formatCount(NATIONAL_BREAKS[3] - 1)}` },
-  { index: 4, label: `${formatCount(NATIONAL_BREAKS[3])} or more` },
+  { index: 0, label: `Under ${formatWhole(NATIONAL_BREAKS[0])}` },
+  { index: 1, label: `${formatWhole(NATIONAL_BREAKS[0])} to ${formatWhole(NATIONAL_BREAKS[1] - 1)}` },
+  { index: 2, label: `${formatWhole(NATIONAL_BREAKS[1])} to ${formatWhole(NATIONAL_BREAKS[2] - 1)}` },
+  { index: 3, label: `${formatWhole(NATIONAL_BREAKS[2])} to ${formatWhole(NATIONAL_BREAKS[3] - 1)}` },
+  { index: 4, label: `${formatWhole(NATIONAL_BREAKS[3])} or more` },
 ];
 
 export function classOf(median: number): number {

@@ -6,10 +6,10 @@
 import { plainCodes } from "../../lib/plain.ts";
 import { useState } from "react";
 import { sensitivityMeasure, type AssumptionRow, type Choice, type MathStep, type RunRef } from "../../lib/answers.ts";
-import { formatCount } from "../../lib/stats.ts";
+import { formatCount, formatWhole } from "../../lib/stats.ts";
 
 type End = "low" | "central" | "high";
-const sig = (v: number): string => (Math.abs(v) >= 100 ? formatCount(v) : Number(v.toPrecision(3)).toString());
+const sig = (v: number): string => (Math.abs(v) >= 100 ? formatWhole(Number(v.toPrecision(3))) : Number(v.toPrecision(3)).toString());
 
 export function Assumptions({ choice, run, onShowMath }: { choice: Choice; run: RunRef; onShowMath: (label: string, value: string, extra?: { title: string; steps: MathStep[] }) => void }) {
   const [pinned, setPinned] = useState<{ id: string; end: End } | null>(null);

@@ -15,7 +15,7 @@ import type { HeroBundle } from "../../lib/hero.ts";
 import { FREEZE } from "../../lib/freeze.ts";
 import { recordName } from "../../lib/provenance.ts";
 import { FigureSources } from "./Provenance.tsx";
-import { formatCount } from "../../lib/stats.ts";
+import { formatCount, formatWhole } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
@@ -196,7 +196,7 @@ export function NationalMap() {
           </tbody>
         </table>
       </div>
-      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatCount(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and range (the result falls inside the range {RANGE_CHANCE}; one in ten of those futures falls below the low end and one in ten above the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
+      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatWhole(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and range (the result falls inside the range {RANGE_CHANCE}; one in ten of those futures falls below the low end and one in ten above the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
       <p className="text-note">Every figure is copied from its run file, through the figures file bundles/hero.json, which records each run file's SHA-256. Boundaries: Census Bureau cartographic boundary files, 1:500,000 (public domain).</p>
     </>
   );

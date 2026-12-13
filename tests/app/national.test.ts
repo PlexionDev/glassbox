@@ -50,7 +50,7 @@ test("fixed colour classes: five classes, fixed breaks, plain labels", () => {
   assert.deepEqual([0, 24_999, 25_000, 49_999, 50_000, 99_999, 100_000, 249_999, 250_000, 5_000_000].map(classOf), [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
   for (const c of NATIONAL_CLASSES) { assert.doesNotMatch(c.label, /[–—]/); assert.ok(!hasCode(c.label)); }
   // the app's range wording, and a zero reads 0
-  assert.equal(rangeWords({ p10: 120694, p50: 138620, p90: 169533 }), "120,694 to 169,533 (median 138,620)");
+  assert.equal(rangeWords({ p10: 120694, p50: 138620, p90: 169533 }), "121,000 to 170,000 (median 139,000)");
   assert.equal(rangeWords({ p10: 0, p50: 0, p90: 0 }), "0 to 0 (median 0)");
 });
 

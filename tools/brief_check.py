@@ -15,7 +15,7 @@ Output: a list of problems (empty = pass) and counts; exit 1 on any problem.
 
 Anchor markup (the same inline HTML in Markdown and HTML files):
   <span class="n" data-src="run" data-path="/scenarios/0/increment_vs_baseline/five_year_total/p10" data-rule="sig2">2,100</span>
-  rules: exact | int | sig2 | sig3 | dp1 | dp2 | pct (value is a share; shown ×100, data-dp decimals) |
+  rules: exact | int | homes (D-537: a home count rounded for people; see round_homes) | sig2 | sig3 | dp1 | dp2 | pct (value is a share; shown ×100, data-dp decimals) |
          pct_of (100 × path ÷ path2, data-dp decimals) | str (text = string value) | prefix (text starts the string,
          at least 8 characters) | keynum (number = the last number in the pointer's final token) |
          odds_q (shown "a in b" = 1 − NN/100 for a pointer ending in pNN) | odds_qle (shown "a in b" = NN/100) |
@@ -316,6 +316,25 @@ def decimals(text: str) -> int:
     return len(t.split(".", 1)[1]) if "." in t else 0
 
 
+def homes_step(v: float) -> int:
+    """D-537: the rounding step for a home count shown to people (the same rule as app/lib/stats.ts homesStep)."""
+    a = math.floor(abs(v) + 0.5)
+    if a < 100:
+        return 1
+    if a < 1000:
+        return 10
+    if a < 100000:
+        return 100
+    return 10 ** (math.floor(math.log10(a)) - 2)
+
+
+def round_homes(v: float) -> int:
+    """D-537: a home count as shown to people (app/lib/stats.ts roundHomes): half away from zero at the step."""
+    step = homes_step(v)
+    r = int(math.copysign(math.floor(abs(v) / step + 0.5) * step, v))
+    return 0 if r == 0 else r
+
+
 def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: int = 0) -> str | None:
     """None if `text` shows `value` under `rule`, else the reason it does not."""
     def need_number(v):
@@ -382,6 +401,13 @@ def check_rule(rule: str, text: str, value, value2=None, pointer: str = "", dp: 
         if rule == "int":
             v = need_number(value)
             return None if abs(d - v) <= 0.5 and "." not in t else f"text {text!r} is not {v!r} to the nearest whole number"
+        if rule == "homes":
+            # D-537: a modelled home count rounded for people (app/lib/stats.ts roundHomes): under 100 the whole number,
+            # under 1,000 the nearest 10, under 100,000 the nearest 100, from 100,000 three significant figures. The shown
+            # text must be exactly the source value under that rule: no finer, no coarser.
+            v = need_number(value)
+            want = round_homes(v)
+            return None if "." not in t and d == want else f"text {text!r} is not {v!r} rounded for display (want {want:,.0f})"
         if rule in ("sig2", "sig3"):
             n = int(rule[-1])
             v = need_number(value)

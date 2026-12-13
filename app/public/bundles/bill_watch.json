@@ -1372,7 +1372,7 @@
      "mapping": {
       "printers_number": "2025-HIB-5073",
       "clause_count": 367,
-      "not_modelled_total": 83,
+      "not_modelled_total": 82,
       "proposals": [
        {
         "id": "reach_population-217",
@@ -1382,7 +1382,7 @@
         "value": "600000",
         "quote": "and that has a population of not less than 600,000, $500,000,000.00.",
         "note": null,
-        "said": "towns of 600,000 people or more"
+        "said": "towns of 600,000, people or more"
        },
        {
         "id": "reach_population-218",
@@ -1432,7 +1432,7 @@
         "value": "225000",
         "quote": "in a city with a population greater than 225,000, at least an equal number",
         "note": null,
-        "said": "towns of 225,000 people or more"
+        "said": "towns of 225,000, people or more"
        }
       ],
       "not_modelled": [
@@ -1490,11 +1490,6 @@
         "clause": 121,
         "quote": "The Michigan strategic fund shall establish the safe harbor amount for an eligible property",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 128,
-        "quote": "(ff) \"Infrastructure improvements\" means a street, road, sidewalk, parking facility, pedestrian mall, alley, bridge,",
-        "why": "parking rules for one area (near transit or within a distance): the parking levers apply statewide, and the transit lever is homes near stops, not parking alone"
        },
        {
         "clause": 130,
@@ -1559,6 +1554,11 @@
        {
         "clause": 233,
         "quote": "(A) That the owner or developer of the eligible property shall require each employer",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 236,
+        "quote": "Under this safe harbor method, the Michigan strategic fund shall establish a safe harbor",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -2440,12 +2440,21 @@
       "not_modelled_total": 5,
       "proposals": [
        {
-        "id": "adu_any-3",
+        "id": "adu_any-33",
         "rule": "adu_any",
         "base": "adu",
         "lever": null,
         "value": null,
-        "quote": "(a) \"Accessory dwelling unit\" or \"ADU\" means a secondary dwelling unit, whether constructed on-site",
+        "quote": "of the following apply, an accessory dwelling unit is a permitted use of property",
+        "note": null
+       },
+       {
+        "id": "hearing-38",
+        "rule": "hearing",
+        "base": "adu",
+        "lever": "by_right",
+        "value": "hearing",
+        "quote": "to a special land use or conditional use permit.",
         "note": null
        }
       ],
@@ -4795,18 +4804,8 @@
      "mapping": {
       "printers_number": "2026-HIB-6486",
       "clause_count": 71,
-      "not_modelled_total": 20,
-      "proposals": [
-       {
-        "id": "fee_waive-70",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "state land use agency shall not charge a fee to process a change of",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 21,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 3,
@@ -4907,6 +4906,11 @@
         "clause": 61,
         "quote": "(6) Except as otherwise provided in this subsection, the owner of land subject to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 70,
+        "quote": "(8) (7) The state land use agency shall not charge a fee to process",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        }
       ]
      }
@@ -4927,18 +4931,8 @@
      "mapping": {
       "printers_number": "2025-SIB-0016",
       "clause_count": 75,
-      "not_modelled_total": 35,
-      "proposals": [
-       {
-        "id": "fee_waive-30",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "state land use agency shall not charge a fee to process a change of",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 36,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 2,
@@ -4994,6 +4988,11 @@
         "clause": 25,
         "quote": "When a division of a development rights agreement is made under this subsection and",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 30,
+        "quote": "(7) (6) The state land use agency shall not charge a fee to process",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 34,
@@ -5058,11 +5057,6 @@
        {
         "clause": 57,
         "quote": "If the lien amount is paid before 30 days after the owner is notified,",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 58,
-        "quote": "The lien may be paid and discharged at any time and is payable to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -5386,132 +5380,132 @@
      "text": "read",
      "mapping": {
       "printers_number": "2025-SIB-0315",
-      "clause_count": 91,
+      "clause_count": 86,
       "not_modelled_total": 28,
       "proposals": [],
       "not_modelled": [
        {
-        "clause": 2,
+        "clause": 1,
         "quote": "(1) Beginning on July 1, 1996, each school district formerly organized as a primary",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 4,
+        "clause": 2,
         "quote": "(2) Beginning on July 1, 1996, a school district operating under a special or",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 5,
+        "clause": 3,
         "quote": "Upon repeal of a special or local act that governs a school district, that",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 20,
+        "clause": 17,
         "quote": "(5) A general powers school district is a body corporate and shall be is",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 22,
+        "clause": 19,
         "quote": "(6) The board of a general powers school district shall adopt bylaws.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 24,
+        "clause": 21,
         "quote": "Regular meetings of the board shall must be held at least once each month,",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 26,
+        "clause": 23,
         "quote": "Board procedures, bylaws, and policies in effect on the effective date of this section",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 27,
+        "clause": 24,
         "quote": "(7) The board of a school district shall must be elected as provided under",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 28,
+        "clause": 25,
         "quote": "The number of members of the board of a general powers school district shall",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 30,
+        "clause": 27,
         "quote": "(8) Members of the board of a general powers school district shall must be",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 31,
+        "clause": 28,
         "quote": "At each regular school election, members of the board shall must be elected to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 33,
+        "clause": 30,
         "quote": "(9) Except as provided under part 5b, a community district shall must be organized",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 35,
+        "clause": 32,
         "quote": "The members of the board of a community district shall be are elected by",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 37,
+        "clause": 34,
         "quote": "Upon the adoption of a question by the board, the board shall submit the",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 43,
+        "clause": 39,
         "quote": "A school district that establishes a scholarship program funded under this subsection shall ensure",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 47,
+        "clause": 43,
         "quote": "(b) That the amount of a scholarship awarded to a student or graduate who",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 50,
+        "clause": 46,
         "quote": "(2) School property not being utilized primarily for public school purposes and from which",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 51,
+        "clause": 47,
         "quote": "The property shall continue continues to be liable for the special assessment for a",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 59,
+        "clause": 55,
         "quote": "(b) For a sinking fund tax authorized before March 29, 2017, the sinking fund",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 60,
+        "clause": 56,
         "quote": "For a sinking fund tax authorized on or after March 29, 2017, the sinking",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 66,
+        "clause": 61,
         "quote": "(2) A school district that levies a sinking fund tax under this section must",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 67,
+        "clause": 62,
         "quote": "If the department of treasury determines from the audit report that the sinking fund",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 68,
+        "clause": 63,
         "quote": "(3) A school district shall submit the proposition of levying a sinking fund tax",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 69,
+        "clause": 64,
         "quote": "(4) The question of levying taxes for the purpose of creating a sinking fund",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 76,
+        "clause": 71,
         "quote": "(1) Beginning with bonds issued after May 1, 1994, a school district, including, but",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
@@ -5931,7 +5925,7 @@
      "mapping": {
       "printers_number": "2025-SIB-0654",
       "clause_count": 89,
-      "not_modelled_total": 21,
+      "not_modelled_total": 20,
       "proposals": [
        {
         "id": "reach_population-19",
@@ -5945,11 +5939,6 @@
        }
       ],
       "not_modelled": [
-       {
-        "clause": 4,
-        "quote": "(c) \"Casino\" means a casino regulated by this state under the Michigan Gaming Control",
-        "why": "a parking clause the written rules cannot classify as a requirement, a cap or a repeal"
-       },
        {
         "clause": 14,
         "quote": "Beginning on the effective date of the economic development fair competition and free enterprise",
@@ -7997,7 +7986,7 @@
      "mapping": {
       "printers_number": "H404v1",
       "clause_count": 130,
-      "not_modelled_total": 35,
+      "not_modelled_total": 34,
       "proposals": [],
       "not_modelled": [
        {
@@ -8018,11 +8007,6 @@
        {
         "clause": 15,
         "quote": "SECTION 1.(b) The LRC shall report its findings, together with any proposed legislation, to",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 17,
-        "quote": "This Chapter shall be known and may be cited as the State Fair Housing",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -8124,6 +8108,11 @@
        {
         "clause": 110,
         "quote": "(1) The failure to pay the fee shall not be cause for termination of",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 111,
+        "quote": "(2) The landlord shall not deduct the unpaid fee from the tenant 's security",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -8476,17 +8465,8 @@
      "mapping": {
       "printers_number": "H626v1",
       "clause_count": 69,
-      "not_modelled_total": 10,
+      "not_modelled_total": 12,
       "proposals": [
-       {
-        "id": "fee_waive-6",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "other sources of revenue to waive construction-related fees for the construction of low- or",
-        "note": null
-       },
        {
         "id": "adu_any-8",
         "rule": "adu_any",
@@ -8504,9 +8484,19 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 6,
+        "quote": "(2) Identify and utilize local funding subsidies or other sources of revenue to waive",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
+       },
+       {
         "clause": 14,
         "quote": "(3) Prohibit parking requirements.",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 19,
+        "quote": "(8) Identify and utilize local funding subsidies or other sources of revenue to waive",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 27,
@@ -10300,18 +10290,8 @@
      "mapping": {
       "printers_number": "S518v1",
       "clause_count": 623,
-      "not_modelled_total": 224,
-      "proposals": [
-       {
-        "id": "fee_waive-150",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "home park management shall not charge homeowners or residents a fee to meet in",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 225,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 3,
@@ -12791,24 +12771,19 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 15,
-      "not_modelled_total": 7,
+      "not_modelled_total": 6,
       "proposals": [
        {
-        "id": "adu_any-1",
+        "id": "adu_any-3",
         "rule": "adu_any",
         "base": "adu",
         "lever": null,
         "value": null,
-        "quote": "Chapter 121F Accessory Dwelling Unit Fund Section 1.",
+        "quote": "There shall be an Accessory Dwelling Unit Trust Fund to support low- and moderate-income",
         "note": null
        }
       ],
       "not_modelled": [
-       {
-        "clause": 2,
-        "quote": "As used in this section, the following words shall have the following meanings unless",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 3,
         "quote": "There shall be an Accessory Dwelling Unit Trust Fund to support low- and moderate-income",
@@ -12858,7 +12833,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 4,
-      "not_modelled_total": 3,
+      "not_modelled_total": 2,
       "proposals": [
        {
         "id": "adu_any-1",
@@ -12867,6 +12842,15 @@
         "lever": null,
         "value": null,
         "quote": "owner occupancy of either the accessory dwelling unit or the principal dwelling unit under",
+        "note": null
+       },
+       {
+        "id": "hearing-2",
+        "rule": "hearing",
+        "base": "adu",
+        "lever": "by_right",
+        "value": "hearing",
+        "quote": "zoning district there shall be a special permit for the use of land or",
         "note": null
        }
       ],
@@ -12880,11 +12864,6 @@
        {
         "clause": 1,
         "quote": "Any city or town may, by local option, require owner occupancy of either the",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 2,
-        "quote": "For more than 1 accessory dwelling unit, or rental thereof, in a single-family residential",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -13574,14 +13553,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 12,
-      "not_modelled_total": 11,
+      "not_modelled_total": 10,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 1,
-        "quote": "As used in this section, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 2,
         "quote": "(a) The executive office working closely with municipalities and the continuums of care shall",
@@ -14589,18 +14563,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 23,
-      "not_modelled_total": 10,
-      "proposals": [
-       {
-        "id": "fee_waive-13",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "lessor, or agent thereof shall not assess any fee or other charge for a",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 12,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 4,
@@ -14638,6 +14602,11 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
+        "clause": 13,
+        "quote": "An owner, lessor, or agent thereof shall not assess any fee or other charge",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
+       },
+       {
         "clause": 14,
         "quote": "(7F) Any rental agreement provision that provides that fees and costs may be considered",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -14651,6 +14620,11 @@
         "clause": 21,
         "quote": "(10) Lessors or other persons in violation of this section shall pay damages to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 22,
+        "quote": "Section 20 of chapter 186 of the General Laws, as appearing in the 2022",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        }
       ]
      }
@@ -15006,17 +14980,12 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 17,
-      "not_modelled_total": 10,
+      "not_modelled_total": 9,
       "proposals": [],
       "not_modelled": [
        {
         "clause": 1,
         "quote": null,
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 2,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -15742,15 +15711,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 3,
-      "not_modelled_total": 1,
+      "not_modelled_total": 0,
       "proposals": [],
-      "not_modelled": [
-       {
-        "clause": 2,
-        "quote": "As used in this paragraph the term “inclusionary zoning” shall refer to zoning ordinances",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       }
-      ]
+      "not_modelled": []
      }
     },
     {
@@ -16626,18 +16589,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 48,
-      "not_modelled_total": 22,
-      "proposals": [
-       {
-        "id": "fee_waive-10",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "1A of chapter 40A shall not impose a transfer fee pursuant to this section",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 23,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 2,
@@ -16653,6 +16606,11 @@
         "clause": 9,
         "quote": "(v) the fair market value, at the time of transfer, of any other consideration",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 10,
+        "quote": "(b) (1) A city or town that has established a municipal affordable housing trust",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 11,
@@ -16946,14 +16904,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 49,
-      "not_modelled_total": 24,
+      "not_modelled_total": 23,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 2,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 6,
         "quote": "The application shall include a plan that shall include a description of the activities,",
@@ -18921,7 +18874,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 4,
-      "not_modelled_total": 2,
+      "not_modelled_total": 1,
       "proposals": [
        {
         "id": "adu_owner-1",
@@ -18940,6 +18893,15 @@
         "value": null,
         "quote": "land or structures for an accessory dwelling unit under this paragraph shall not require",
         "note": null
+       },
+       {
+        "id": "hearing-2",
+        "rule": "hearing",
+        "base": "adu",
+        "lever": "by_right",
+        "value": "hearing",
+        "quote": "zoning district there shall be a special permit for the use of land or",
+        "note": null
        }
       ],
       "not_modelled": [
@@ -18948,11 +18910,6 @@
         "quote": "Section 3 of chapter 40A of the General Laws, as amended by section 8",
         "why": "a ban or a limit on ADUs: the model's levers only widen what is allowed, so this clause is not modelled",
         "conflicts": "adu"
-       },
-       {
-        "clause": 2,
-        "quote": "For more than 1 accessory dwelling unit, or rental thereof, in a single-family residential",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
      }
@@ -19115,18 +19072,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 25,
-      "not_modelled_total": 20,
-      "proposals": [
-       {
-        "id": "fee_waive-14",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "Landlords shall not charge legal fees to tenants without court approval.",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 21,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 1,
@@ -19192,6 +19139,11 @@
         "clause": 13,
         "quote": "(f) A tenant shall have access to free legal assistance and full representation for",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 14,
+        "quote": "Landlords shall not charge legal fees to tenants without court approval.",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 15,
@@ -20762,14 +20714,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 16,
-      "not_modelled_total": 9,
+      "not_modelled_total": 8,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 1,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 4,
         "quote": "(iii) recommending of rental prices, lease terms, occupancy levels, or other commercial term to",
@@ -20829,18 +20776,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 36,
-      "not_modelled_total": 15,
-      "proposals": [
-       {
-        "id": "fee_waive-14",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "of attorney’s fees, an owner, lessor, or agent thereof shall be prohibited from assessing",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 16,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 6,
@@ -20866,6 +20803,11 @@
         "clause": 13,
         "quote": "(10) Lessors or other persons in violation of this section shall pay damages to",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 14,
+        "quote": "Section 20 of Chapter 186 of the General Laws, as appearing in the 2022",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 17,
@@ -22539,12 +22481,12 @@
       "not_modelled_total": 6,
       "proposals": [
        {
-        "id": "adu_any-1",
+        "id": "adu_any-2",
         "rule": "adu_any",
         "base": "adu",
         "lever": null,
         "value": null,
-        "quote": "Chapter 121H Accessory Dwelling Unit Fund Section 1.",
+        "quote": "Definitions \"Accessory Dwelling Unit,\" as defined in MGL Chapter 40a Section 1a \"Eligible Participant,\"",
         "note": null
        }
       ],
@@ -22981,14 +22923,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 12,
-      "not_modelled_total": 11,
+      "not_modelled_total": 10,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 1,
-        "quote": "As used in this section, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 2,
         "quote": "(a) The executive office working closely with municipalities and the continuums of care shall",
@@ -23374,14 +23311,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 37,
-      "not_modelled_total": 19,
+      "not_modelled_total": 18,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 1,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 3,
         "quote": "Homesharing occupancy shall be a legally permissible residential use of a homesharing property.",
@@ -23785,14 +23717,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 91,
-      "not_modelled_total": 50,
+      "not_modelled_total": 49,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 2,
-        "quote": "As used in this section and sections 17B to 17G, inclusive, the following words",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 6,
         "quote": "(iv) upon disposition, convey a fee interest in the statutory housing premises only to",
@@ -23911,6 +23838,11 @@
        {
         "clause": 58,
         "quote": "(ii) only an owner entitled to occupy the statutory housing premises shall have the",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 59,
+        "quote": "(iii) commencement of foreclosure or other legal proceedings by the holder of a conforming",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -24052,17 +23984,12 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 17,
-      "not_modelled_total": 10,
+      "not_modelled_total": 9,
       "proposals": [],
       "not_modelled": [
        {
         "clause": 1,
         "quote": null,
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
-        "clause": 2,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
@@ -25060,18 +24987,8 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 48,
-      "not_modelled_total": 22,
-      "proposals": [
-       {
-        "id": "fee_waive-10",
-        "rule": "fee_waive",
-        "base": "fees",
-        "lever": "fee_cut",
-        "value": 1,
-        "quote": "1A of chapter 40A shall not impose a transfer fee pursuant to this section",
-        "note": null
-       }
-      ],
+      "not_modelled_total": 23,
+      "proposals": [],
       "not_modelled": [
        {
         "clause": 2,
@@ -25087,6 +25004,11 @@
         "clause": 9,
         "quote": "(v) the fair market value, at the time of transfer, of any other consideration",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 10,
+        "quote": "(b) (1) A city or town that has established a municipal affordable housing trust",
+        "why": "a ban on one narrower charge, not on the fees for building new homes that the fee lever cuts"
        },
        {
         "clause": 11,
@@ -26390,14 +26312,9 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 36,
-      "not_modelled_total": 19,
+      "not_modelled_total": 18,
       "proposals": [],
       "not_modelled": [
-       {
-        "clause": 1,
-        "quote": "As used in this chapter, the following words shall, unless the context clearly requires",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 3,
         "quote": "Homesharing occupancy shall be a legally permissible residential use of a homesharing property.",
@@ -26507,7 +26424,7 @@
      "mapping": {
       "printers_number": "record",
       "clause_count": 116,
-      "not_modelled_total": 77,
+      "not_modelled_total": 76,
       "proposals": [],
       "not_modelled": [
        {
@@ -26591,11 +26508,6 @@
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        },
        {
-        "clause": 27,
-        "quote": "As used in this section, the following words shall have the following meanings: “Designated",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
-       {
         "clause": 28,
         "quote": "(b) Substantive provisions of site plan review, including content of submittal requirements and applicable",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
@@ -26633,6 +26545,11 @@
        {
         "clause": 40,
         "quote": "(d) Site plan review may impose only those conditions that are necessary to ensure",
+        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
+       },
+       {
+        "clause": 43,
+        "quote": "(f) The designated authority shall cause to be made a detailed record of its",
         "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
        }
       ]
@@ -27041,7 +26958,7 @@
      "mapping": {
       "printers_number": "text",
       "clause_count": 72,
-      "not_modelled_total": 16,
+      "not_modelled_total": 15,
       "proposals": [
        {
         "id": "adu_setback-18",
@@ -27055,11 +26972,6 @@
        }
       ],
       "not_modelled": [
-       {
-        "clause": 9,
-        "quote": "This bill eliminates a provision under current law that prohibits a county shoreland zoning",
-        "why": "no written rule matches this clause; the model has no lever for it, or the rules do not read it"
-       },
        {
         "clause": 10,
         "quote": "The bill also eliminates a provision under current law that prohibits a county shoreland",

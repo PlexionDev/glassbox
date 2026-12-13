@@ -20,7 +20,7 @@
 import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
-import { formatCount } from "./stats.ts";
+import { formatCount, formatWhole } from "./stats.ts";
 import type { Cite, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
 import { triple } from "./workspace.ts";
 import type { Reach } from "./results.ts";
@@ -267,7 +267,8 @@ export function fixedBreaks(state: StateAbbr, level: MapLevel, measure: Measure)
 
 /** The legend's five lines for fixed breaks, in plain words ("under 10", "10 to 49", ..., "1,000 or more"). */
 export function breakLabels(b: Breaks): string[] {
-  const f = (v: number) => (b.share ? formatShare(v) : formatCount(v));
+  // class boundaries are fixed numbers, not modelled home counts: shown exactly (D-537)
+  const f = (v: number) => (b.share ? formatShare(v) : formatWhole(v));
   const [c1, c2, c3, c4] = b.cuts;
   const mid = (lo: number, hi: number) => (b.share ? `${f(lo)} to under ${f(hi)}` : hi - 1 <= lo ? f(lo) : `${f(lo)} to ${f(hi - 1)}`);
   return [`under ${f(c1)}`, mid(c1, c2), mid(c2, c3), mid(c3, c4), `${f(c4)} or more`];

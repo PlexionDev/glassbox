@@ -9,6 +9,7 @@ import { parseAnswers, type AnswersFile } from "../../app/lib/answers.ts";
 import { loadBundle } from "../../app/lib/loader.ts";
 import { areaSet, heroAnswer, housingType, labelPoint, levelMax, plain, type HeroBundle } from "../../app/lib/hero.ts";
 import { buildHero } from "../../app/scripts/build-hero-bundles.ts";
+import { formatCount } from "../../app/lib/stats.ts"; // D-537: home counts shown to people are rounded
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PA = join(ROOT, "app", "public", "bundles", "pa");
@@ -28,13 +29,13 @@ test("plain() removes en and em dashes", () => {
 test("the answer card reads the bundle's figures for each bill and economy", () => {
   for (const id of ["hb2186", "sb1346", "hb2185"]) for (const e of ["typical", "expansion", "downturn"] as const) {
     const c = choice(id), q = c.conditions[e]!.five_year, h = heroAnswer(a, c, e)!;
-    assert.equal(h.median, `${q.p50.toLocaleString("en-US")} homes`);
-    assert.equal(h.low, q.p10.toLocaleString("en-US"));
-    assert.equal(h.high, q.p90.toLocaleString("en-US"));
+    assert.equal(h.median, `${formatCount(q.p50)} homes`);
+    assert.equal(h.low, formatCount(q.p10));
+    assert.equal(h.high, formatCount(q.p90));
     assert.match(h.compared, /^Compared with current law · 2027 to 2031$/);
     for (const t of [h.context, h.lead, h.tail, h.compared, h.economy, h.driver ?? "", ...h.caveats]) assert.doesNotMatch(t, /[–—]/, t);
   }
-  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,501 homes"); // D-488: σ drawn around its fitted value (was 8,232); model version 6 (D-452: D-440's ADU change; 8,248 from D-406, Westmoreland's flood share; 8,234 from D-363, 8,296 from D-342, 7,153 from D-334, 7,084 from D-292)
+  assert.equal(heroAnswer(a, choice("hb2186"), "typical")!.median, "7,500 homes"); // D-537: shown rounded (7,501 in the run); D-488: σ drawn around its fitted value (was 8,232); model version 6 (D-452: D-440's ADU change; 8,248 from D-406, Westmoreland's flood share; 8,234 from D-363, 8,296 from D-342, 7,153 from D-334, 7,084 from D-292)
 });
 
 test("D-287: the sensitivity note is beside HB 2185 as committed, its record code removed on screen; the ADU bills show their own caveat", () => {
