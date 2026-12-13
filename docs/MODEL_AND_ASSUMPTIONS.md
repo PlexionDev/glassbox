@@ -22,6 +22,8 @@ The datasets, their licences and how each was prepared are summarized in the Ove
 
 The method, from inputs to outputs, with its equations, is in the Overview, section 4 (the baseline, the added homes from a reform, each benchmark, the bills, uncertainty and the levers).
 
+**How figures are rounded (D-537).** Home counts are rounded before they are shown, because the model is not precise to the last home: under 1,000 to the nearest 10, under 100,000 to the nearest 100, and above that to three significant figures (8,232 is shown as 8,200; 138,620 as 139,000). Both ends of a range are rounded the same way. Very small counts, under 100, are shown as whole numbers. Counts already recorded, such as past permits and past test results, are shown as recorded. The run files, the data files and the replication outputs keep every figure at full precision, and the number check (R14, `tools/brief_check.py`, rule `homes`) re-reads each shown figure from its file and re-applies this rule. The same sentence is printed in the app's "About these labels" panel (`app/lib/stats.ts` ROUNDING_RULE).
+
 # Limitations and Known Edge Cases
 
 This section says what Glassbox does not estimate, where its method is simpler than the real world, and how each Pennsylvania bill compares with what the model runs. Each item names the record it rests on: a decision (D-), an experiment (E-), or an assumption (file:id). Items marked "[pending: …]" are being tested now; their results will be added when that work closes. How each Pennsylvania and New Hampshire headline compares with published state projections, and why they differ, is in docs/EXTERNAL-BENCHMARKS.md ("Glassbox vs published projections", D-108).

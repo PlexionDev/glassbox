@@ -4,6 +4,7 @@
  * high, medium or low label), with, for the chosen result, its three lines and what they rest on.
  */
 import { plainCodes } from "../../lib/plain.ts";
+import { ROUNDING_RULE } from "../../lib/stats.ts";
 import { showsOdds, thresholdText, type AnswersFile, type Choice, type Economy } from "../../lib/answers.ts";
 import { FACT_LABELS, KNOWN_PLAIN, WORDING_RULES, knownFacts, plainReason } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
@@ -25,6 +26,8 @@ export function AboutLabels({ answers, choice, economy }: { answers: AnswersFile
         <dt>{r.odds.meaningful.label}</dt><dd>The chance of {r.odds.meaningful.plain}.{t && <> For this result: {t}.</>} {r.odds.meaningful.why}</dd>
       </dl>
       <p className="text-note">{r.odds.reading} Odds are shown only for results whose method was back-tested on past reforms; other results show their range alone.</p>
+      <h3>How figures are rounded</h3>
+      <p data-rounding-rule>{ROUNDING_RULE}</p>
       <h3>What is known: range, data and track record</h3>
       <p>{KNOWN_PLAIN}</p>
       <div className="table-wrap">

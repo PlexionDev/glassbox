@@ -17,7 +17,7 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import type { Geo, GeoKind, PolicyId, Q } from "./workspace.ts";
-import { formatCount } from "./stats.ts";
+import { formatCount, formatWhole } from "./stats.ts";
 
 export interface Trio { p10: number; p50: number; p90: number }
 export interface FunnelStep {
@@ -195,11 +195,11 @@ export function commonSetting(want: string, policy: PolicyId, files: { fa: Funne
 
 /** The observed measure's headline (D-395, D-401): office note, not in the survey, an observed zero, or the count. */
 export function observedHeadline(obs: PencilsArea["observed"], yrs: string): string {
-  return obs.covered === false && obs.office_note ? obs.office_note : obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatCount(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatCount(obs.homes)} homes), ${yrs}`;
+  return obs.covered === false && obs.office_note ? obs.office_note : obs.covered === false ? `Not in the Building Permits Survey ${yrs}` : obs.buildings === 0 ? `No building with two to four homes, ${yrs}` : `${formatWhole(obs.buildings)} ${obs.buildings === 1 ? "building" : "buildings"} with two to four homes (${formatWhole(obs.homes)} homes), ${yrs}`;
 }
 /** "N of M municipalities permitted at least one", or nothing where the area is not in the survey. */
 export function observedDetail(obs: PencilsArea["observed"]): string | null {
-  return obs.covered === false ? null : `${formatCount(obs.places_with_any)} of ${formatCount(obs.places_total)} municipalities permitted at least one.`;
+  return obs.covered === false ? null : `${formatWhole(obs.places_with_any)} of ${formatWhole(obs.places_total)} municipalities permitted at least one.`;
 }
 /** D-414 (coordinator ruling 4): shown with a picked municipality when the user's levers resolve to a stored run. */
 export const MUNI_OFFICIAL_NOTE = "This municipality's funnel and lenses use the bill's official settings: lever settings are stored for the state, counties and districts.";
@@ -295,7 +295,7 @@ export function funnelView(o: {
     view: {
       area: o.area.name, bill: meta.name, setting: key, fixture: o.index.fixture || o.pIndex.fixture, stages: [unlocked, fits, pencils, built], notes,
       sources: [
-        `Unlocked, Fits and its steps: bundles/pa/${o.paths.funnel.replace(/^.*funnel_geo/, "funnel_geo")} (run ${o.index.run.run_id}, ${o.index.run.path}, SHA-256 ${o.index.run.sha256}; ${formatCount(o.index.draws)} draws, seed ${o.index.seed}; ${o.index.decision})`,
+        `Unlocked, Fits and its steps: bundles/pa/${o.paths.funnel.replace(/^.*funnel_geo/, "funnel_geo")} (run ${o.index.run.run_id}, ${o.index.run.path}, SHA-256 ${o.index.run.sha256}; ${formatWhole(o.index.draws)} draws, seed ${o.index.seed}; ${o.index.decision})`,
         pm ? `Pencils: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, modelled (${o.pIndex.registration}, tranche ${o.pIndex.tranche}; pass record ${o.pIndex.pass_record!.path}, SHA-256 ${o.pIndex.pass_record!.sha256})`
           : `Pencils stand-in: bundles/pa/${o.paths.pencils.replace(/^.*pencils/, "pencils")}, observed (${o.pIndex.observed.source}); the modelled figures are not read (${o.pIndex.registration}: ${pencilsPassed(o.pIndex) ? "no modelled block for this area and setting" : "not passed"})`,
         `Likely permitted: ${built.src}`,
@@ -332,7 +332,7 @@ function checkValue(c: LensCheck): string {
   const v = c.value;
   if (v === null) return "";
   if (typeof v === "string") return v;
-  const u = /share/.test(c.units) ? pct(v) : Number.isInteger(v) ? formatCount(v) : v.toFixed(2);
+  const u = /share/.test(c.units) ? pct(v) : Number.isInteger(v) ? formatWhole(v) : v.toFixed(2);
   return /share/.test(c.units) ? `${u} (${c.units})` : `${u} ${c.units}`;
 }
 
