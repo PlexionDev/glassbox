@@ -37,7 +37,7 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
   const example = p && (p.family === "fee" || p.family === "parking") ? optOutShareExample(f) : null;
   return (
     <div className="ws-levers">
-      {!available ? <p className="ws-note">Live levers: the stored full runs behind them are made for Pennsylvania only, so New Hampshire shows its published figures.</p>
+      {!available ? <p className="ws-note">Live levers: the stored full runs behind them are made for Pennsylvania only, so this state shows its published figures.</p>
         : !p || !p.family ? <p className="ws-note">{policy === "current" ? "Current law is chosen. Choose a bill or a contest preset in the question bar to move its levers." : `${policyLabel ?? "This policy"} has no live lever yet; its figures are official.`}</p>
         : <>
           <p className={`ws-badge ${changes.length ? "ws-badge-yours" : "ws-badge-official"}`} data-yours={changes.length ? "true" : "false"}>

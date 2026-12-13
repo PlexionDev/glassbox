@@ -366,7 +366,7 @@ export function FrontDoor() {
     : areas?.gap ?? (drawable && !anyAbove
       ? `No ${levelLabel.one}'s median is above 0 homes for ${choiceName(choice)}, so the map stays flat; the statewide answer is in the card and Find a ${levelLabel.one} lists every range.`
       : null);
-  const full = fullResult(BASE, sel, choice, econ);
+  const full = fullResult(BASE, sel, choice, econ, pages);
   const ctx: PanelContext | null = choice && answers ? { state: sel, stateName: answers.state, choice, economy: econ, fiscalFolder: stateIndex ? fiscalFolderOf(sel, stateIndex, FISCAL_STATES) : undefined } : null;
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked ? areas?.figures.get(picked) ?? null : null;
@@ -797,7 +797,7 @@ export function FrontDoor() {
           <select className="hero-select" value={menuState} onChange={(e) => choose(e.target.value)} disabled={!hero}>
             <option value="US">United States</option>
             <optgroup label="With bill and reform results">
-              {withPages.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
+              {withPages.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}{r.grade ? ` (data grade ${r.grade.grade})` : ""}</option>)}
             </optgroup>
             <optgroup label="Current-law path only">
               {pathOnly.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}

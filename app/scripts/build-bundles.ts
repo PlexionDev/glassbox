@@ -33,6 +33,7 @@ import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type Assumptio
 import { type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 import { buildIndex } from "./build-index.ts";
+import { districtCountyShares } from "../../cli/demographics-county.ts";
 import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
 import { range } from "../../model/src/stats.ts";
 import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
@@ -663,6 +664,37 @@ export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Recor
 
 export const SHARE_GAP_LIMIT = 0.05;
 
+/** D-461 (states lane): the split the run used, read from the run when it says (district_increments.share_source),
+ *  otherwise the ACS district estimates (the split in cli/demographics-county.ts districtCountyShares before version 6). */
+export const SPLIT_ACS = "ACS 5-year district population estimates";
+export const SPLIT_BLOCKS = "2020 census block crosswalk";
+export type ShareCheck = {
+  split: string;
+  cross_check: { sources: string; max_points: number; at: string; pairs: number; over_limit: boolean } | null;
+  figures_vs_shapes: { max_points: number; at: string; over_limit: boolean } | null;
+  limit_points: number;
+};
+const pts = (x: number) => Math.round(1000 * x) / 10;
+export function acsAsRunDistricts(a: Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>): Record<"upper" | "lower", RunDistrict[]> {
+  const conv = (xs: { district: string; parts: { county: string; share: number }[] }[]) => xs.map((d) => ({ district: d.district, counties: d.parts.map((p) => ({ geoid: p.county, share_of_county: p.share })), variants: {}, panel_note: null, panel_note_with_reform: null }));
+  return { upper: conv(a.upper), lower: conv(a.lower) };
+}
+export function shareCheck(run: AnyRec, lr: Record<"upper" | "lower", RunDistrict[]>, crosswalk: Record<Chamber, Record<string, Record<string, number>>> | null,
+  acs: Record<"upper" | "lower", RunDistrict[]> | null): ShareCheck {
+  const src = (run.district_increments as AnyRec | undefined)?.share_source;
+  const split = typeof src === "string" && src ? src : SPLIT_ACS;
+  // the ACS rows: read from the data directory when given, else the run's own shares when the run split by them
+  const acsRows = acs ?? (split === SPLIT_ACS ? lr : null);
+  const c = crosswalk && acsRows ? shareGap(acsRows, crosswalk) : null;
+  const f = crosswalk ? shareGap(lr, crosswalk) : null;
+  return {
+    split,
+    cross_check: c ? { sources: `${SPLIT_ACS} and the ${SPLIT_BLOCKS}`, max_points: pts(c.max), at: c.at, pairs: c.pairs, over_limit: c.max > SHARE_GAP_LIMIT } : null,
+    figures_vs_shapes: f ? { max_points: pts(f.max), at: f.at, over_limit: f.max > SHARE_GAP_LIMIT } : null,
+    limit_points: 100 * SHARE_GAP_LIMIT,
+  };
+}
+
 /** D-205: the run file's per-district increments (cli/district-increments.ts). */
 type RunDistrictInc = { district: string; homes_added_five_year: Record<string, { reached: boolean; homes_added_five_year: Summary | null }>;
   balance_2027_2031?: Record<string, Summary> };
@@ -784,7 +816,7 @@ export function shareWords(run: AnyRec): string {
 }
 
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null,
-  drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null) {
+  drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null, acs: Record<"upper" | "lower", RunDistrict[]> | null = null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
   const lr = geo.long_range_context?.districts as Record<"upper" | "lower", RunDistrict[]> | undefined;
@@ -829,11 +861,14 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   if (ids.size > 1) throw new Error(`${s.abbr} districts: the runs behind the bundle carry different district splits (${[...ids].map((x) => x || "none").join(", ")})`);
   const alloc = allocs[0] ?? null;
   const differences = (d.differences ?? []).map((x) => pairedDifference(s, x, runs, answers, drawsFor));
+  // D-461 (states lane; lead decision 2026-12-10): the share gap is a disclosed cross-check, never a refusal. The model
+  // splits counties to districts inside the run (cli/run.ts); the split it used is recorded, with two comparisons: the
+  // ACS district estimates against the 2020 census block crosswalk (the districts lane's county_shares.json), and the
+  // run's own shares against the shapes' crosswalk. Over SHARE_GAP_LIMIT either one is shown in the coverage note.
+  const share_check = shareCheck(geo, lr, shapes?.countyShares ?? null, acs);
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;
-  // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
-  if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
   const shapeNote = shapes
-    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${shareWords(geo)}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
+    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${share_check.split === SPLIT_ACS ? "ACS, by legislative district" : share_check.split}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
     : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
@@ -846,6 +881,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     ...(answers.ranges ? { ranges: answers.ranges } : {}), // D-336, D-341 (none since D-345)
     // D-246: measures shown as "not assessed", never as a value
     not_assessed: [NOT_ASSESSED_BALANCE],
+    share_check,
     ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
   };
   // D-460 (states lane): a one-chamber legislature (Nebraska) has no districts in the run's other chamber; that chamber is
@@ -859,7 +895,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
 }
 
 // ------------------------------------------------------------------ main
-function main(): void {
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const cfg = JSON.parse(readFileSync(join(ROOT, "app", "bundles.config.json"), "utf8")) as BundlesConfig;
   const oi = args.indexOf("--only");
@@ -946,19 +982,14 @@ function main(): void {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
       const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));
       if (sd && !haveShapes) console.warn(`${s.abbr}: no district shapes in ${s.districts.shapes} (make districts, then uv run python -m districts.app_shapes --state ${s.abbr}); the map page will say so`);
-      let shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
-      // D-460 (states lane): with --drop-mismatched-shapes, shapes whose crosswalk is over the limit are left out (the state
-      // reads partial: no district shapes) instead of stopping the whole rollout; they are never published.
-      if (shapes && args.includes("--drop-mismatched-shapes")) {
-        const lr = (runs[s.districts.run]!.run.long_range_context?.districts) as Record<"upper" | "lower", RunDistrict[]> | undefined;
-        const g = lr ? shareGap(lr, shapes.countyShares) : null;
-        if (g && g.max > SHARE_GAP_LIMIT) { console.warn(`${s.abbr}: district shapes left out: the crosswalk differs from the run's shares by ${(100 * g.max).toFixed(1)} share points (${g.at})`); shapes = null; }
-      }
+      const shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
+      // D-461 (states lane): the ACS district rows for the cross-check, read from the data directory when it is there
+      const acs = shapes && existsSync(join(ROOT, "data/processed/acs5_households_age.parquet")) ? acsAsRunDistricts(await districtCountyShares(join(ROOT, "data/processed"), s.fips)) : null;
       const drawsFor = (key: string): DistrictDrawsDoc | null => {
         const f = join(runFolder(cfg, s, key), `district_draws_${s.fips}.json`);
         return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as DistrictDrawsDoc : null;
       };
-      const b = buildDistricts(s, runs, answers, created, shapes, drawsFor);
+      const b = buildDistricts(s, runs, answers, created, shapes, drawsFor, acs);
       mkdirSync(join(dir, "districts"), { recursive: true });
       if (shapes) for (const f of ["shapes.json", "districts.json"]) copyFileSync(join(shapes.dir, f), join(dir, "districts", f));
       writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(stripPlanningDeep(b.manifest)) + "\n");
@@ -979,4 +1010,4 @@ function main(): void {
   writeFileSync(join(outRoot, "index.json"), JSON.stringify(buildIndex(ROOT)) + "\n");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();
