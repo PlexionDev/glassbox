@@ -92,10 +92,13 @@ test("the cards' caution label, the range wording and the died line go with the 
   assert.ok(view(PHILA, "sb1346", "en").sections.find((s) => s.id === "card")!.lines.some((l) => l.kind === "label"));
   // rounded on screen, said so; the stored figures are in the sources
   assert.equal(roundFigure(8232), 8200);
+  assert.equal(roundFigure(7501), 7500);
   assert.equal(roundFigure(14143), 14000);
   assert.equal(roundFigure(7), 7);
-  assert.match(all(null, "hb2186", "en"), /about 8,200[\s\S]*Between 4,600 and 14,000/);
-  assert.ok(view(ABINGTON, "hb2186", "en").sources.some((s) => s.includes("48, 120, 297")));
+  const sw = statewideOf(answers, "hb2186")!.five_year!;
+  const r = (n: number) => roundFigure(n).toLocaleString("en-US");
+  assert.ok(all(null, "hb2186", "en").includes(`about ${r(sw.p50)}`) && all(null, "hb2186", "en").includes(`Between ${r(sw.p10)} and ${r(sw.p90)}`));
+  assert.ok(view(ABINGTON, "hb2186", "en").sources.some((s) => s.includes(`${town(ABINGTON).b.hb2186!.homes!.join(", ")}`)));
 });
 
 test("the Spanish says it is not yet reviewed, in Spanish and English, on the page, handout and card", () => {
