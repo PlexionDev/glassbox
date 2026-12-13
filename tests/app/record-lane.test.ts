@@ -113,6 +113,11 @@ test("promise: the committed bundle is the builder's output; one page per enacte
     const dates = read(l.ledger).split("\n").filter((x) => x.includes(`"docs/generated/runs/${l.state.toLowerCase()}.json"`)).map((x) => (JSON.parse(x) as { date: string }).date).sort();
     assert.equal(l.fixed, dates.at(-1), `${l.id}: the day fixed is the forecast ledger's latest date for the state's run`);
     assert.equal(l.first_fixed, dates[0]);
+    const runDoc = json(l.ledger_run_file) as { run_id: string; baseline: { five_year_total: { p10: number; p50: number; p90: number } } };
+    assert.equal(runDoc.run_id, l.ledger_run_id, `${l.id}: the ledger run named is the state's run file`);
+    const t = runDoc.baseline.five_year_total;
+    assert.deepEqual([t.p10, t.p50, t.p90], l.path.q, `${l.id}: both named runs carry the same current-law path`);
+    assert.equal((json(l.run_src) as { runs: { current: { run_id: string } } }).runs.current.run_id, l.run_id);
   }
   screenClean("promise", prom.laws.map(({ law, reading, reach, not_validated }) => ({ law, reading, reach, not_validated })));
 });

@@ -48,7 +48,8 @@ export function deliveryFor(rows: ScoreRow[], state: string): ScoreRow[] {
 export interface PromiseLaw {
   id: string; state: string; state_name: string; law: string; citation: string; enacted: string | null; effective: string;
   reach: string; reading: string; source_url: string | null; lever: string;
-  run_id: string; fixed: string; first_fixed: string; ledger: string; years: number[];
+  run_id: string; run_command: string; run_src: string; ledger_run_id: string; ledger_run_file: string; ledger_command: string | null;
+  fixed: string; first_fixed: string; ledger: string; years: number[];
   part: { q: Q3; src: string; ptr: string };
   path: { q: Q3; src: string; ptr: string };
   not_validated: string;

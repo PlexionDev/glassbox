@@ -41,9 +41,19 @@ export function buildPromise(root = ROOT): PromiseFile {
     const rowsSt = deliveryFor(rows, st);
     // the day fixed: the forecast ledger's dates for this state's published run (append-only; every version kept)
     const runFile = `docs/generated/runs/${st.toLowerCase()}.json`;
-    const dates = readFileSync(join(root, LEDGER), "utf8").split("\n").filter((x) => x.includes(`"${runFile}"`))
-      .map((x) => (JSON.parse(x) as { date: string }).date).sort();
+    const ledgerRows = readFileSync(join(root, LEDGER), "utf8").split("\n").filter((x) => x.includes(`"${runFile}"`))
+      .map((x) => JSON.parse(x) as { date: string; run_id: string });
+    const dates = ledgerRows.map((r) => r.date).sort();
     if (!dates.length) throw new Error(`${st}: no ${runFile} row in ${LEDGER}`);
+    // Two runs of the same model version, named apart on the page: the app's state run (this bundle; it carries each
+    // law's part) and the state's published run on the forecast ledger (the run file the briefs read). Their current-law
+    // paths must be the same figures, or the page would set two different forecasts side by side.
+    const latest = ledgerRows.filter((r) => r.date === dates.at(-1)).at(-1)!;
+    const runDoc = json(root, runFile);
+    if (runDoc.run_id !== latest.run_id) throw new Error(`${st}: ${runFile} is not the run the ledger's latest row records`);
+    const rp = runDoc.baseline.five_year_total;
+    const pq = bl.path.five_year.q as Q3;
+    if (rp.p10 !== pq[0] || rp.p50 !== pq[1] || rp.p90 !== pq[2]) throw new Error(`${st}: the ledger run's current-law path differs from the app run's`);
     for (const [i, l] of (bl.laws as { id: string; treatment: string; part: { ptr: string; q: Q3 } | null }[]).entries()) {
       if (l.treatment !== "applied" || !l.part) continue;
       const full = (ledger.laws as Record<string, unknown>[]).find((x) => x.id === l.id);
@@ -53,7 +63,9 @@ export function buildPromise(root = ROOT): PromiseFile {
         id: l.id, state: bl.state, state_name: ans.state, law: plainCodes(law.law), citation: law.citation,
         enacted: (full.enacted as string | undefined) ?? null, effective: law.effective, reach: plainCodes(law.reach), reading: plainCodes(law.reading),
         source_url: law.source_url, lever: (full.model_lever as string | undefined) ?? (full.levers as string[])[0]!,
-        run_id: runId, fixed: dates.at(-1)!, first_fixed: dates[0]!, ledger: LEDGER, years: ans.forecast_years,
+        run_id: runId, run_command: ans.runs.current.command, run_src: `app/public/bundles/${st}/answers.json`,
+        ledger_run_id: latest.run_id, ledger_run_file: runFile, ledger_command: runDoc.reproduce?.command ?? null,
+        fixed: dates.at(-1)!, first_fixed: dates[0]!, ledger: LEDGER, years: ans.forecast_years,
         part: { q: l.part.q, src: blPath, ptr: `/laws/${i}/part/q` },
         path: { q: bl.path.five_year.q, src: blPath, ptr: "/path/five_year/q" },
         not_validated: plainCodes(bl.not_validated),
