@@ -153,6 +153,279 @@
    "verdict": "read",
    "bytes": 23794,
    "sha256": "b7db18a0905d4d4614838ef9ef4ad9a3fe44a33e14c3b26e7abaa7b5f349f527"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1769369",
+   "accessed_utc": "2026-12-13T00:56:10Z",
+   "verdict": "read",
+   "bytes": 9670,
+   "sha256": "eb38d0c57fe7bb846e0682e6f41c89324b750bead7bfad1793ec875d6b004ad6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1769982",
+   "accessed_utc": "2026-12-13T00:56:17Z",
+   "verdict": "read",
+   "bytes": 5612,
+   "sha256": "026a67cce21ac301f7536d98c3ed847a7d7a4af495efbd0152bd097426df5e09"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1767408",
+   "accessed_utc": "2026-12-13T00:56:22Z",
+   "verdict": "read",
+   "bytes": 5663,
+   "sha256": "411ca5dc257e07f0f32586f76daa98d8b380c15afc9cf92d254dd2f6b2764751"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1748633",
+   "accessed_utc": "2026-12-13T00:56:26Z",
+   "verdict": "read",
+   "bytes": 12495,
+   "sha256": "ddcd2ee3c387ff032ec3b4412a836c3d2f031c3336e9df7a9ff679fc06fef36e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1633488",
+   "accessed_utc": "2026-12-13T00:56:29Z",
+   "verdict": "read",
+   "bytes": 10721,
+   "sha256": "e14c4157f10cd26dce281572f201b3aa07850fdaaa4352d993b65564bb04f128"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1731897",
+   "accessed_utc": "2026-12-13T00:56:33Z",
+   "verdict": "read",
+   "bytes": 7199,
+   "sha256": "caa853dd04bf99e27242e56927dec6e9c08717d431661bc3e5c98a38a1e4928d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1633495",
+   "accessed_utc": "2026-12-13T00:56:36Z",
+   "verdict": "read",
+   "bytes": 8464,
+   "sha256": "8a341864fd8e42e8e010ac5eba4069624faf03c1d2cbe5d6c6163676a2f4e565"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1729165",
+   "accessed_utc": "2026-12-13T00:56:39Z",
+   "verdict": "read",
+   "bytes": 7269,
+   "sha256": "9eca8bf30cbe2f1b5fcc40ab5ede9dc67a7bf629ab7796e28aa3f56993f08029"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1746453",
+   "accessed_utc": "2026-12-13T00:56:43Z",
+   "verdict": "read",
+   "bytes": 29497,
+   "sha256": "32e3df930a95ec84add734403e20c5b002bce0cfcdad9885a60e8095b21260c9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1633626",
+   "accessed_utc": "2026-12-13T00:56:46Z",
+   "verdict": "read",
+   "bytes": 9013,
+   "sha256": "1b6dcedd1afc02acc47920119bc680d0c7e8513f47ed3f7a547c7d0fa1ec4e42"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1702388",
+   "accessed_utc": "2026-12-13T00:56:51Z",
+   "verdict": "read",
+   "bytes": 10032,
+   "sha256": "fd8faa8147fb4cfde03f7ba783d35fa0a03b7bdb380911c071600de71e561e24"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1737762",
+   "accessed_utc": "2026-12-13T00:56:55Z",
+   "verdict": "read",
+   "bytes": 10955,
+   "sha256": "79a5704f5342834f107e0f499a663084af554629ea2723c2c63b0138ad5a616b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1633471",
+   "accessed_utc": "2026-12-13T00:56:58Z",
+   "verdict": "read",
+   "bytes": 6404,
+   "sha256": "c99a1f75c11a4dfa0cafee6c886e2f45eac2b335f5f17f02eec7492e4febfb9f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1715301",
+   "accessed_utc": "2026-12-13T00:57:01Z",
+   "verdict": "read",
+   "bytes": 8774,
+   "sha256": "ab516f1c712996e927e9fe596401cde2ed86a3b6789aef4078965bbaf4d2a6e0"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1889861",
+   "accessed_utc": "2026-12-13T00:57:04Z",
+   "verdict": "read",
+   "bytes": 6019,
+   "sha256": "42079052ab47133ac5337ceef1fece7ea66eebcef4d86bd60dee9d799626ae43"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1889873",
+   "accessed_utc": "2026-12-13T00:57:07Z",
+   "verdict": "read",
+   "bytes": 6056,
+   "sha256": "e6d5a1f6fa529bfb4051e8db538123d1c099872f825121bd22ada43de940cac5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1916326",
+   "accessed_utc": "2026-12-13T00:57:10Z",
+   "verdict": "read",
+   "bytes": 8849,
+   "sha256": "32ee95c0a8e58327ae80075c9a89a2f5e56f0887ca4c1bc44ccff7a08f8bd921"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1952873",
+   "accessed_utc": "2026-12-13T00:57:14Z",
+   "verdict": "read",
+   "bytes": 9018,
+   "sha256": "6e21fca8d4921c7029f4d3a19dcbbdb83a2b84408b4adee4df7282e558cc9f90"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1987334",
+   "accessed_utc": "2026-12-13T00:57:18Z",
+   "verdict": "read",
+   "bytes": 13564,
+   "sha256": "d7ed4241424ad381cd6dd659a2b84f793bc97962920f25570182cb4d07d3127d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1996278",
+   "accessed_utc": "2026-12-13T00:57:21Z",
+   "verdict": "read",
+   "bytes": 26196,
+   "sha256": "03ba1f16472c89ea0964d2a51aa04cd42fc188778f83551be68c2bf0b0c02d65"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2033914",
+   "accessed_utc": "2026-12-13T00:57:25Z",
+   "verdict": "read",
+   "bytes": 8643,
+   "sha256": "ec2ebd8dae9c4d682ae5a4bc4edab9ebdf1c24de47aeebf097faa0630af68ec1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2032531",
+   "accessed_utc": "2026-12-13T00:57:28Z",
+   "verdict": "read",
+   "bytes": 6648,
+   "sha256": "1313d3bd22601a0bf69a06cc5704dabf3c522f831c4088e8a6747e60719406d1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2033002",
+   "accessed_utc": "2026-12-13T00:57:31Z",
+   "verdict": "read",
+   "bytes": 9554,
+   "sha256": "f75effef20d51f34c302ed7eb71f14de57a20fdf325351454bac79855ef0a2dc"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1891850",
+   "accessed_utc": "2026-12-13T00:57:34Z",
+   "verdict": "read",
+   "bytes": 6929,
+   "sha256": "46a3fb8351324399c5f7351d7ab2b9d047f0379fc844d9610c432b16e325a5d8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1892551",
+   "accessed_utc": "2026-12-13T00:57:38Z",
+   "verdict": "read",
+   "bytes": 9459,
+   "sha256": "9974420e24ded04163f421e485e0acef350fd0eb29cf4475ae185f52abb1f76d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1954042",
+   "accessed_utc": "2026-12-13T00:57:41Z",
+   "verdict": "read",
+   "bytes": 11510,
+   "sha256": "5b9760dddef58f36978e3148288361a43badf747234e7c96a4b7a6e403705d25"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2005304",
+   "accessed_utc": "2026-12-13T00:57:45Z",
+   "verdict": "read",
+   "bytes": 7396,
+   "sha256": "a5235bdf687c54d2f11878ba99b9d65bf4dfe4be9091c13443c9d10cbbddc40b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2013749",
+   "accessed_utc": "2026-12-13T00:57:49Z",
+   "verdict": "read",
+   "bytes": 13279,
+   "sha256": "9d5bdb71f62686253110dc77cecd2e490b75f2dd91caa71b03bde66c62878d75"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2011051",
+   "accessed_utc": "2026-12-13T00:57:52Z",
+   "verdict": "read",
+   "bytes": 10433,
+   "sha256": "14e702c18712f73734b815f29409b040429b0118d2845d454151f7755e8b6220"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2032541",
+   "accessed_utc": "2026-12-13T00:57:55Z",
+   "verdict": "read",
+   "bytes": 5969,
+   "sha256": "ace6fa9cde078d50339b2f4195ad04b67bbf3551edc4d7dd7abd739169c40ed8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2032540",
+   "accessed_utc": "2026-12-13T00:57:59Z",
+   "verdict": "read",
+   "bytes": 12157,
+   "sha256": "b1e794e4b79a96f19d9112bde5a74bbcf833018827433d6a2ea964d6dd9ee57d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1973606",
+   "accessed_utc": "2026-12-13T01:12:10Z",
+   "verdict": "read",
+   "bytes": 11634,
+   "sha256": "4ae7d9cc9d7044994e9c76bc040060a6a6a2208b96e15e07760beafb87bb681d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1999751",
+   "accessed_utc": "2026-12-13T01:12:16Z",
+   "verdict": "read",
+   "bytes": 13091,
+   "sha256": "9dadfa8bfb23d77731315504206a4f6411edfd7602e477f34f33f5ec342e9971"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1991195",
+   "accessed_utc": "2026-12-13T01:12:20Z",
+   "verdict": "read",
+   "bytes": 8506,
+   "sha256": "4f306094940c69d9c0d88a8d3c462b69abc70b7986f855f8dc0f69750b58eb73"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1699944",
+   "accessed_utc": "2026-12-13T01:12:24Z",
+   "verdict": "read",
+   "bytes": 9163,
+   "sha256": "c07361db683d2d5ce2a62f92c4e642ddc7addc397bd47e2d0561391c18831fb0"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1633499",
+   "accessed_utc": "2026-12-13T01:12:28Z",
+   "verdict": "read",
+   "bytes": 7733,
+   "sha256": "211cbf726e8a46cbcf1674d65cdc86eaa70108141237f4a4199e920baeb943f6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1769971",
+   "accessed_utc": "2026-12-13T01:12:35Z",
+   "verdict": "read",
+   "bytes": 8657,
+   "sha256": "3a52966bcabb8939caeae76a2efd0c9dd5e5a335b0287048989aba7592960822"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1993978",
+   "accessed_utc": "2026-12-13T01:12:39Z",
+   "verdict": "read",
+   "bytes": 6352,
+   "sha256": "d4f0cdba4b24f4f2ac0cbfef5dfda8270bd56f267df84a986b06752d33120f6e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2017382",
+   "accessed_utc": "2026-12-13T01:12:42Z",
+   "verdict": "read",
+   "bytes": 7862,
+   "sha256": "8158e8b62439792f6e9888e822d68e52bd397d8ec001088012f10a250d6cf741"
   }
  ],
  "sessions": [
@@ -7959,7 +8232,2511 @@
    "text_sha256": "1543ade1ee970d9ee3d8c615f66c9fd083b8fbbe9dd02fc3e176943d74cfbe30",
    "lines": 168,
    "pages": 4
+  },
+  "2023-AB525": {
+   "number": "AB 525",
+   "session": "82nd Legislature (2023)",
+   "title": "Makes appropriations for various purposes relating to health, education, employment and other community services. (BDR S-1225)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB525/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10624/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "Senate Amendment No. 988 concurred in. To enrollment."
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter 500. (Effective June 15, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB525.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB525_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB525_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB525_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB525_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:12Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1822c986e35ce0e529c269562e024f6974be1f7ef70c32ac68524017c3756dd9",
+   "bytes": 146003,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB525.txt",
+   "text_sha256": "b873d58b5a570e494f89e8d5548f40a579b4c5cbd50b67c9dc59385468fbdb3f",
+   "lines": 248,
+   "pages": 6
+  },
+  "2023-SB511": {
+   "number": "SB 511",
+   "session": "82nd Legislature (2023)",
+   "title": "Makes various changes regarding state financial administration and makes appropriations for the support of the civil government of the State. (BDR S-1230)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-05",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB511/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10631/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "Read third time. Passed. Title approved. (Yeas: 28, Nays: 14.) To Senate."
+    },
+    {
+     "date": "2023-06-05",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-06-05",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-05",
+     "action": "Approved by the Governor. Chapter 209."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB511.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB511_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB511_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:18Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8114d509a8cc2f033b358d0d0eb7a3d035154a3cb23e63f0a9e755685704bbf0",
+   "bytes": 261457,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB511.txt",
+   "text_sha256": "9b54aeb6482c5ff09b12a38c74d025c0efce3247017552220b04d314e20a8f68",
+   "lines": 1529,
+   "pages": 35
+  },
+  "2023-SB504": {
+   "number": "SB 504",
+   "session": "82nd Legislature (2023)",
+   "title": "Authorizes expenditures by agencies of the State Government for the 2023-2025 biennium. (BDR S-1207)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB504/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10614/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-25",
+     "action": "Read third time. Passed. Title approved. (Yeas: 42, Nays: None.) To Senate."
+    },
+    {
+     "date": "2023-05-25",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Approved by the Governor. Chapter 148."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB504.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB504_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-25",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB504_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "dd3b3e39721fdeb930fae5b8986e2c038d091c89204985d9a51b89ce3d119e38",
+   "bytes": 221928,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB504.txt",
+   "text_sha256": "56f6379b47830fcaae9028d68e76ceddb7567d9f27a2fd6272ec46cae8d07376",
+   "lines": 1121,
+   "pages": 26
+  },
+  "2023-AB448": {
+   "number": "AB 448",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions governing the real property transfer tax. (BDR 32-938)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-15",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB448/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10448/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "Read third time. Passed. Title approved. (Yeas: 21, Nays: None.) To Assembly."
+    },
+    {
+     "date": "2023-06-05",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Approved by the Governor. Chapter 460. (Effective June 15, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB448.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB448_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB448_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:27Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "123910f0356878775cb1ddb56497462350b71b3fe5a1f64e45af41d44d95055c",
+   "bytes": 220316,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB448.txt",
+   "text_sha256": "8c251b99839ffbff330c47fd4f2308096195e28b9f4a445ac9d3b3d3954e01c4",
+   "lines": 81,
+   "pages": 2
+  },
+  "2023-SB10": {
+   "number": "SB 10",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions related to the Nevada State Infrastructure Bank. (BDR 35-358)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB10/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9514/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "Assembly Amendment No. 991 concurred in. To enrollment."
+    },
+    {
+     "date": "2023-06-08",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-13",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter 463. (Effective July 1, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10_R3.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB10_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "19fa644528d4ae0e48318896f69b8595ce66dcfb34eda05976ee0b3c2bc15e5f",
+   "bytes": 400224,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB10.txt",
+   "text_sha256": "1710d44b45be78dd76d6e370a9b26b7d37192c365903f003569ffd618c3f402c",
+   "lines": 908,
+   "pages": 21
+  },
+  "2023-SB247": {
+   "number": "SB 247",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to regional planning. (BDR 22-684)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB247/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10072/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-23",
+     "action": "Read third time. Passed. Title approved. (Yeas: 35, Nays: 7.) To Senate."
+    },
+    {
+     "date": "2023-05-24",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Approved by the Governor. Chapter 120. (Effective October 1, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB247.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB247_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-24",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB247_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "057a1b68fb5e6d805053c87c6651a1ef7b6c38ec2b6aeee3624ff303d446712f",
+   "bytes": 350028,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB247.txt",
+   "text_sha256": "636061d816360c474b9bcc84d61fbfca5312df83b0b9dd36f6f74241b8918150",
+   "lines": 573,
+   "pages": 13
+  },
+  "2023-SB23": {
+   "number": "SB 23",
+   "session": "82nd Legislature (2023)",
+   "title": "Authorizes certain legislative bodies to amend a redevelopment plan to remove an area from a redevelopment area under certain circumstances. (BDR 22-367)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-29",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB23/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9530/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-22",
+     "action": "Read third time. Passed. Title approved. (Yeas: 41, Nays: None, Excused: 1.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-29",
+     "action": "Approved by the Governor. Chapter 57. (Effective May 29, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB23.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB23_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB23_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB23_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB23_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:37Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "314e7a5470968f57cfde32dc01853c89d4fedcddea20f68072e38465f27e7c4e",
+   "bytes": 214467,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB23.txt",
+   "text_sha256": "21a4068f1fe5f604fb693d227e610ad730a0459402c4d0ad3fc05d79be9aad06",
+   "lines": 125,
+   "pages": 3
+  },
+  "2023-SB223": {
+   "number": "SB 223",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to real property. (BDR 2-657)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB223/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10025/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-23",
+     "action": "Read third time. Passed. Title approved. (Yeas: 42, Nays: None.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Approved by the Governor. Chapter 118. (Effective July 1, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB223.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB223_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB223_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:40Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a916e1e31664f0453a8fbd8d519545161982c58c3ee2031b662f112855a4e12b",
+   "bytes": 462682,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB223.txt",
+   "text_sha256": "7904180ae2b77f5d71863328937f9a438fe0b27a0ebf0b30dcd90ab3237f4b1a",
+   "lines": 1410,
+   "pages": 32
+  },
+  "2023-SB368": {
+   "number": "SB 368",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to real property. (BDR 10-989)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-15",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB368/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10321/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "Assembly Amendment Nos. 662 and 951 concurred in. To enrollment."
+    },
+    {
+     "date": "2023-06-08",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-14",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Chapter 457."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368_R3.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB368_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "40d72986180aa7c4ac88210194496e569eb22e59ee59e8a6141a995a896b38bf",
+   "bytes": 347574,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB368.txt",
+   "text_sha256": "f2f49128a166bbdc48e761ea41c0d7dc6ebe35f20ebb0c5a4ad316cd2b4b33b6",
+   "lines": 379,
+   "pages": 9
+  },
+  "2023-AB60": {
+   "number": "AB 60",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions governing local improvements. (BDR 22-372)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-02",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB60/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9616/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-25",
+     "action": "In Assembly."
+    },
+    {
+     "date": "2023-05-30",
+     "action": "Senate Amendment No. 576 concurred in. To enrollment."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-02",
+     "action": "Approved by the Governor. Chapter 181. (Effective June 2, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB60.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB60_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB60_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB60_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-30",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB60_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a07df1d3877bc2651d3dd063caca91b3a622987d80a41382c72c11026ede8d89",
+   "bytes": 216727,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB60.txt",
+   "text_sha256": "15352192692fe602e6fa837ccb018ae18d03673b83199d68b16f6a0cb91c31c5",
+   "lines": 126,
+   "pages": 3
+  },
+  "2023-AB143": {
+   "number": "AB 143",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions governing counties. (BDR 20-460)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-06-05",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB143/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9794/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-29",
+     "action": "In Assembly."
+    },
+    {
+     "date": "2023-05-30",
+     "action": "Senate Amendment No. 688 concurred in. To enrollment."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-05",
+     "action": "Approved by the Governor. Chapter 195. (Effective October 1, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB143.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB143_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB143_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB143_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-30",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB143_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4563dcd701aeea8d58fc73388d49ac4e7cf49d0abe366f8b77084b4e4a25064f",
+   "bytes": 254266,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB143.txt",
+   "text_sha256": "bb4527af5f8cde1a88dba3445def299c13d7b95faf8766668a95a5cbab83c34d",
+   "lines": 396,
+   "pages": 9
+  },
+  "2023-SB261": {
+   "number": "SB 261",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to local governments. (BDR 19-793)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB261/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10095/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-23",
+     "action": "Read third time. Passed. Title approved. (Yeas: 42, Nays: None.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Approved by the Governor. Chapter 124. (Effective October 1, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB261.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB261_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB261_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB261_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB261_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "13081c0117cffde03b97aa044fda9a5fbaa1717acc0a32cf7f5a19c47c3bae9c",
+   "bytes": 325747,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB261.txt",
+   "text_sha256": "1bd6ad74b2dee3765d434cb7f32eb9f42c10e9d8dd0a2fca893c307c2c781348",
+   "lines": 203,
+   "pages": 5
+  },
+  "2023-SB19": {
+   "number": "SB 19",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to local governments. (BDR 21-397)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-29",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB19/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9523/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-22",
+     "action": "Read third time. Passed. Title approved. (Yeas: 41, Nays: None, Excused: 1.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-29",
+     "action": "Approved by the Governor. Chapter 54. (Effective May 29, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB19.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB19_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB19_EN.pdf",
+   "accessed_utc": "2026-12-13T00:56:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "838a396a76e2cd13762d87be80562c9075510a36e6dac6842acbd3f2684e0ddb",
+   "bytes": 272539,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB19.txt",
+   "text_sha256": "5099e0a8a373bafda782d8e9c77b780b59e2370fc6cddedeefcc9c18044265f8",
+   "lines": 593,
+   "pages": 14
+  },
+  "2023-AB189": {
+   "number": "AB 189",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions governing construction start times in certain counties and cities. (BDR 20-232)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2023-05-30",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB189/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9898/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-23",
+     "action": "Read third time. Passed. Title approved. (Yeas: 19, Nays: 1, Excused: 1.) To Assembly."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-30",
+     "action": "Approved by the Governor. Chapter 91. (Effective May 30, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB189.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB189_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB189_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB189_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:02Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "403ade3d6dc58e78d8f76ceff3a21f665581519e69d197b7e95d79ba7e5ad351",
+   "bytes": 308636,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB189.txt",
+   "text_sha256": "2a988d468588e52f0c738736e036305ff483fa9be2e23cca4d6d6a9af0ffe4ca",
+   "lines": 155,
+   "pages": 4
+  },
+  "2025-AB1": {
+   "number": "AB 1",
+   "session": "83rd Legislature (2025)",
+   "title": "Voids certain regulations relating to the development and disposal of land in the Fort Mohave Valley. (BDR S-299)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB1/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11742/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 60. (Effective May 28, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-10-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB1_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-22",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB1_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d56d9c809399f198553b744f991e20b67f4c88be4316c8a06fa0f7abb39ed1a7",
+   "bytes": 201347,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB1.txt",
+   "text_sha256": "48afa96ed562cdb5cad7011f94dba0508ac35faf6687a2807a85bdf2f5ad108d",
+   "lines": 34,
+   "pages": 1
+  },
+  "2025-AB10": {
+   "number": "AB 10",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to local improvement projects. (BDR 22-407)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB10/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11760/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 62. (Effective May 28, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB10.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB10_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-22",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB10_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:08Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c86a42643cafbdf79ef9181231441bc1ff4fdda98dfa4a43cb604b58f81f0b34",
+   "bytes": 252886,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB10.txt",
+   "text_sha256": "ab4ec9b3c1c2427150fcf39ab5b36e714eff707231626d71481033f932be81e0",
+   "lines": 360,
+   "pages": 8
+  },
+  "2025-AB96": {
+   "number": "AB 96",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to master plans. (BDR 22-397)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-03",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB96/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11978/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-26",
+     "action": "Senate Amendment No. 601 concurred in. To enrollment."
+    },
+    {
+     "date": "2025-05-29",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Chapter 225. (Effective July 1, 2026)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB96.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB96_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB96_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB96_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-26",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB96_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "30c86c23a4dde1d52f1590bbe68514f1ce0326be77b8b0f24a9cf68c231a4b68",
+   "bytes": 234151,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB96.txt",
+   "text_sha256": "40ddccbbe0f8433c22169eef2a04635c66168e624f4ce5bdf6ee2a7690da429b",
+   "lines": 288,
+   "pages": 7
+  },
+  "2025-AB192": {
+   "number": "AB 192",
+   "session": "83rd Legislature (2025)",
+   "title": "Makes various changes relating to real property. (BDR 10-971)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-29",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB192/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12162/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-26",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-29",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-29",
+     "action": "Chapter 112. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB192.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB192_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB192_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-26",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB192_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6fd18dab54c5dc1ff01f533367af3fa3b8fc068155ee376bd5f2e76b7e94a15a",
+   "bytes": 375538,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB192.txt",
+   "text_sha256": "98a08adc7ed1f8b9af9146e4b2d90f6d398bc165365bc194f4e6dae1d9fa23a2",
+   "lines": 615,
+   "pages": 14
+  },
+  "2025-AB301": {
+   "number": "AB 301",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to community development. (BDR 25-1047)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-11",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB301/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12374/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-03",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-10",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Chapter 467."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301_R3.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-03",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB301_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:19Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b065c9a079baf9505bc458dee0e78f1ba5cc5588e86e2a783b5b162b4c7d7177",
+   "bytes": 352648,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB301.txt",
+   "text_sha256": "1eb3e35c228442677ef1e8d081ff93d35db9bd7390f03d7b60d86f9a07e84da7",
+   "lines": 508,
+   "pages": 12
+  },
+  "2025-AB377": {
+   "number": "AB 377",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to real property. (BDR 32-923)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB377/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12519/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-26",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-31",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-31",
+     "action": "Chapter 175."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB377.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB377_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB377_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-26",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB377_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ff5f1e1e273149f0a4d5ef49d0ca7bbc0b4eb1cea4f28bec121a078c50229cb0",
+   "bytes": 240778,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB377.txt",
+   "text_sha256": "cffb92a0574836bf48754766def66801754af3e3bf6d4b4f129c1c3077d45305",
+   "lines": 241,
+   "pages": 6
+  },
+  "2025-AB598": {
+   "number": "AB 598",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to the development of certain parcels of state land. (BDR S-1248)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-09",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB598/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12964/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-02",
+     "action": "Senate Amendment No. 950 concurred in. To enrollment."
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Chapter 430. (Effective June 9, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB598.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB598_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB598_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-02",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB598_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:25Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f34c4f921ec23787139da09c5440ada158d6c6b93156e1fe11acf809392c3074",
+   "bytes": 208427,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB598.txt",
+   "text_sha256": "89518364762aa9de30c5e5156afee2730d883c2806b961b6a68e124d2b4b4d4c",
+   "lines": 63,
+   "pages": 2
+  },
+  "2025-AB591": {
+   "number": "AB 591",
+   "session": "83rd Legislature (2025)",
+   "title": "Makes various changes regarding state financial administration and makes appropriations for the support of the civil government of the State. (BDR S-1228)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB591/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12954/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-23",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 58."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB591.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB591_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-23",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB591_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a99b74ff98073ff141ba847367d006e68dce2dbee49b79451a23efd98d3218c0",
+   "bytes": 273117,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB591.txt",
+   "text_sha256": "f5997d926aec640808606a2547dcead94e02f05ebfd2846ed59aaf8d3ab26fed",
+   "lines": 1406,
+   "pages": 32
+  },
+  "2025-AB594": {
+   "number": "AB 594",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to taxation. (BDR 32-1130)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-11",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB594/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12957/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-02",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-10",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Chapter 508."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB594.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB594_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB594_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB594_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-02",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB594_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:32Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "972e925c8a2b830a325a6b90b19f12f315eb87b59abe05d1489d40cbad06b086",
+   "bytes": 359429,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB594.txt",
+   "text_sha256": "9abbd93b883b7effbdc4327781cb547eb216554e67ceebaa637018e3fbe3d9fb",
+   "lines": 413,
+   "pages": 10
+  },
+  "2025-SB28": {
+   "number": "SB 28",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to municipalities. (BDR 22-411)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB28/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11794/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-19",
+     "action": "Read third time. Passed. Title approved. (Yeas: 36, Nays: 6.) To Senate."
+    },
+    {
+     "date": "2025-05-19",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor. Chapter 54. (Effective July 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB28.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB28_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB28_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-19",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB28_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:35Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9ce02ff7750adb5ff10fa70c3998acf710c30e3f5f84106807af024729d1e52e",
+   "bytes": 314934,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB28.txt",
+   "text_sha256": "a6445cc918e1a01416a16b5aac79d45fadd0411a0ff2366de484ae3fcbbef5c4",
+   "lines": 174,
+   "pages": 4
+  },
+  "2025-SB69": {
+   "number": "SB 69",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to economic development. (BDR 32-369)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-06",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB69/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/11869/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-30",
+     "action": "Assembly Amendment No. 693 concurred in. To enrollment."
+    },
+    {
+     "date": "2025-06-01",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Chapter 334."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB69.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB69_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB69_R2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB69_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-30",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB69_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "65ea3a8a9adbcfa3caf87d2e072224636083b929a4fcc7c8aee9e1862ed3c2b0",
+   "bytes": 439079,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB69.txt",
+   "text_sha256": "32a937bbe25ad7cc911acb8f48f711e9273ae3a03ee0bcda6f82f076d6ec04af",
+   "lines": 1210,
+   "pages": 27
+  },
+  "2025-SB162": {
+   "number": "SB 162",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to state financing. (BDR 31-789)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-30",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB162/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12180/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "In Senate."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-30",
+     "action": "Approved by the Governor. Chapter 169. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB162.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB162_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB162_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-22",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB162_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:43Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1056e2659654da9aaa54ee236bc11aaa7c03008186918b731283006457c4b3a1",
+   "bytes": 294642,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB162.txt",
+   "text_sha256": "f545a7d48f57c71d3eca1909f471fee4f56bf075a57ebb50111549a8445e5a67",
+   "lines": 46,
+   "pages": 2
+  },
+  "2025-SB343": {
+   "number": "SB 343",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to governmental administration. (BDR 49-972)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB343/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12601/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 88. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB343.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB343_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-21",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB343_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:45Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "511c2c9de00683e74bced08e93d058e8952dd11d8e914f1e3f2c4ff01bd0da21",
+   "bytes": 443827,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB343.txt",
+   "text_sha256": "a8f07868b986b1a6cf836728e1217a6183c744aa787e9dd4f173b8173b198b16",
+   "lines": 2007,
+   "pages": 45
+  },
+  "2025-SB443": {
+   "number": "SB 443",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to public works. (BDR 28-1112)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-06",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB443/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12796/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-02",
+     "action": "Assembly Amendment Nos. 649 and 774 concurred in. To enrollment."
+    },
+    {
+     "date": "2025-06-04",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Chapter 392. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_R3.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_R4.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-02",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB443_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:49Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6f226b47d7512b415df66827f87f23b0f1351e54c186f7d24d548e4e7d96abf8",
+   "bytes": 299744,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB443.txt",
+   "text_sha256": "9ca25ac38bce234987c1321da00c56a5eacd793ae1754db3a13c758b255e6102",
+   "lines": 78,
+   "pages": 2
+  },
+  "2025-AB478": {
+   "number": "AB 478",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions governing construction times in counties and cities. (BDR 20-1091)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-06",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB478/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12735/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-27",
+     "action": "Senate Amendment No. 605 and 736 concurred in. To enrollment."
+    },
+    {
+     "date": "2025-05-29",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Chapter 311. (Effective June 5, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478_R3.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-27",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB478_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f6ebcdd17bf6f7d3972bb0782c63887d2c915ec311e5d594107968c628911cf0",
+   "bytes": 302675,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB478.txt",
+   "text_sha256": "c84ea577648c726f78fe946274fe6362183dad656f45fcc356432bca1c459951",
+   "lines": 139,
+   "pages": 4
+  },
+  "2025-SB501": {
+   "number": "SB 501",
+   "session": "83rd Legislature (2025)",
+   "title": "Authorizes expenditures by agencies of the State Government for the 2025-2027 biennium. (BDR S-1231)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB501/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12952/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 56. (Effective July 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB501.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB501_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-23",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB501_EN.pdf",
+   "accessed_utc": "2026-12-13T00:57:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4c4cba2f16cbea7857675a834f843e0ed15b933821179ce045fe2951a5d1e8f2",
+   "bytes": 244855,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB501.txt",
+   "text_sha256": "317dae69be6a37f4ee0f480ea151bf3c28bb4fcc432377a5a498fd86d36a1ae3",
+   "lines": 1061,
+   "pages": 24
+  },
+  "2025-SB502": {
+   "number": "SB 502",
+   "session": "83rd Legislature (2025)",
+   "title": "Authorizes and provides funding for certain projects of capital improvement. (BDR S-1233)",
+   "screened_by": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money",
+   "bill_record": "read",
+   "status_date": "2025-06-11",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB502/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12953/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-04",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-10",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Chapter 515."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_R3.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_R4.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-04",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB502_EN.pdf",
+   "accessed_utc": "2026-12-13T00:58:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "66091bc95e6e72ed5a368698bf9f2c3e02bf0740137cb7a1a1a972f9ef4def2c",
+   "bytes": 229840,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB502.txt",
+   "text_sha256": "8cc0fb8e72de3d1c8ba91ba51502e12cf4aa053089ccc20909b39ca4792603e2",
+   "lines": 914,
+   "pages": 21
+  },
+  "2025-SB208": {
+   "number": "SB 208",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions governing certain surcharges imposed by a county. (BDR 20-677)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2025-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB208/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12266/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "In Senate."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-31",
+     "action": "Approved by the Governor. Chapter 182."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB208.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB208_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB208_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-22",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB208_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e8c9ce0f26378c229bc8e4b03789d9b67375c9cdbad020e3f518f868420324c1",
+   "bytes": 233450,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB208.txt",
+   "text_sha256": "150bc7598ea4bb45bbb9ec4cedcc3678cc7f7653069f3c6887113c7b22fc7072",
+   "lines": 249,
+   "pages": 6
+  },
+  "2025-SB319": {
+   "number": "SB 319",
+   "session": "83rd Legislature (2025)",
+   "title": "Requires the Washoe County Board of County Commissioners, Reno City Council and Sparks City Council to establish a board to study the creation of a county fire protection district within certain territory. (BDR S-1018)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2025-06-09",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB319/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12548/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-02",
+     "action": "Assembly Amendment No. 586 concurred in."
+    },
+    {
+     "date": "2025-06-04",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Approved by the Governor. Chapter 447."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319_R1.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319_R2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319_R3.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-03",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB319_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:17Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "884ad39aec749dc525004b97375560e9e2628df5a73fd5503c8f871d6d235ebf",
+   "bytes": 213450,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB319.txt",
+   "text_sha256": "877e506e52e69051b1f1be5dae22c8f4b14213b588b8db9885d5722ffec0bde6",
+   "lines": 94,
+   "pages": 3
+  },
+  "2025-AB361": {
+   "number": "AB 361",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to public mass transportation. (BDR 22-1066)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2025-05-27",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB361/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12470/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-20",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-26",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Chapter 26. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB361.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB361_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB361_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-20",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB361_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:21Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "787085b314203bd58c7eb8b5c0183d5d1ee2621c21be72e56e11bcd279a24a6e",
+   "bytes": 294624,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB361.txt",
+   "text_sha256": "7ed471d0a53acda8dd6d783253f21fded236d8dec45fffca0ff4c1db3c73e56c",
+   "lines": 60,
+   "pages": 2
+  },
+  "2023-SB115": {
+   "number": "SB 115",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises provisions relating to the mitigation of certain projects. (BDR 20-679)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2023-05-31",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB115/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9761/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-23",
+     "action": "Read third time. Passed. Title approved. (Yeas: 42, Nays: None.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-31",
+     "action": "Approved by the Governor. Chapter 111. (Effective May 31, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB115.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB115_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB115_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB115_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:25Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d6040a43db01c1982893ea6db70239cbf8c7ee8c4d3b3c3e5d9f0cbed32e5054",
+   "bytes": 219832,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB115.txt",
+   "text_sha256": "ffa0e0e0d99306f8dda374f058afc790f5bf88e867a5cead471d1eaec6644c94",
+   "lines": 147,
+   "pages": 4
+  },
+  "2023-SB21": {
+   "number": "SB 21",
+   "session": "82nd Legislature (2023)",
+   "title": "Revises certain classifications based on populations. (BDR 20-391)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2023-05-29",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB21/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/9526/Overview",
+   "history_last": [
+    {
+     "date": "2023-05-22",
+     "action": "Read third time. Passed. Title approved. (Yeas: 41, Nays: None, Excused: 1.) To Senate."
+    },
+    {
+     "date": "2023-05-23",
+     "action": "In Senate. To enrollment."
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-05-29",
+     "action": "Approved by the Governor. Chapter 55. (Effective May 29, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB21.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB21_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB21_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-23",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/SB/SB21_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ad9af2b19e650c2e74ad95b1736448f30cfae563598c5b6af2eeb627694a1caa",
+   "bytes": 369773,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_SB21.txt",
+   "text_sha256": "f79a9656227bf874c9a234cd88eaf5c4790a91b166d378f68373c2b4bc3079de",
+   "lines": 1423,
+   "pages": 32
+  },
+  "2023-AB528": {
+   "number": "AB 528",
+   "session": "82nd Legislature (2023)",
+   "title": "Establishes a program to provide matching funds to certain qualified projects related to the prevention of homelessness and provision of assistance to persons who are experiencing homelessness. (BDR 18-1226)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB528/2023",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/82nd2023/Bill/10628/Overview",
+   "history_last": [
+    {
+     "date": "2023-06-05",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter 501. (Effective June 15, 2023)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB528.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB528_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB528_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-06-05",
+   "url": "https://www.leg.state.nv.us/Session/82nd2023/Bills/AB/AB528_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:36Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d3f245acc8e5b2cdcba08e824b37f71dad1a0c352fb8677d2e02a6b0c1166473",
+   "bytes": 361647,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2023_AB528.txt",
+   "text_sha256": "9557013fde5e06c24d3192eb126f3b900072ffa82e091a8e7550f623b0693b0e",
+   "lines": 519,
+   "pages": 12
+  },
+  "2025-SB290": {
+   "number": "SB 290",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to regional transportation commissions. (BDR 22-743)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/NV/bill/SB290/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12494/Overview",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "To enrollment."
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Chapter 84. (Effective October 1, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB290.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB290_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-21",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/SB/SB290_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:40Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f267a428a3d3918ca98ef502a294550459e27dbcbfd7655294f57451af3ec962",
+   "bytes": 216786,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_SB290.txt",
+   "text_sha256": "4899459afee0b8938100851d411835dff77abf1e8cb891843cba3278100ee8ef",
+   "lines": 74,
+   "pages": 2
+  },
+  "2025-AB543": {
+   "number": "AB 543",
+   "session": "83rd Legislature (2025)",
+   "title": "Revises provisions relating to the lease of certain state real property for certain purposes and the sale of agricultural products produced on such real property. (BDR 26-1133)",
+   "screened_by": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws",
+   "bill_record": "read",
+   "status_date": "2025-06-09",
+   "legiscan_url": "https://legiscan.com/NV/bill/AB543/2025",
+   "state_url": "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/Bill/12843/Overview",
+   "history_last": [
+    {
+     "date": "2025-06-04",
+     "action": "In Assembly. To enrollment."
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Enrolled and delivered to Governor."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Approved by the Governor."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Chapter 397. (Effective June 9, 2025)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB543.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB543_R1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB543_EN.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-04",
+   "url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB543_EN.pdf",
+   "accessed_utc": "2026-12-13T01:12:43Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "72a7837746bc354ca92226302b47e6c600c2f706e3b6cce7bef7131ade1099e3",
+   "bytes": 227457,
+   "raw_text": "data/raw/bills/ledger/nv/NV_2025_AB543.txt",
+   "text_sha256": "d2fe1f809ed2dcd7376da00b5f118a4e0aa51b7684c70789633bfc878346f9a3",
+   "lines": 197,
+   "pages": 5
   }
  },
- "finished_utc": "2026-12-12T22:39:49Z"
+ "finished_utc": "2026-12-12T22:39:49Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T00:58:02Z",
+   "bills": [
+    "2023-AB525",
+    "2023-SB511",
+    "2023-SB504",
+    "2023-AB448",
+    "2023-SB10",
+    "2023-SB247",
+    "2023-SB23",
+    "2023-SB223",
+    "2023-SB368",
+    "2023-AB60",
+    "2023-AB143",
+    "2023-SB261",
+    "2023-SB19",
+    "2023-AB189",
+    "2025-AB1",
+    "2025-AB10",
+    "2025-AB96",
+    "2025-AB192",
+    "2025-AB301",
+    "2025-AB377",
+    "2025-AB598",
+    "2025-AB591",
+    "2025-AB594",
+    "2025-SB28",
+    "2025-SB69",
+    "2025-SB162",
+    "2025-SB343",
+    "2025-SB443",
+    "2025-AB478",
+    "2025-SB501",
+    "2025-SB502"
+   ],
+   "why": "hand reading of every passed title: Nevada titles are generic, so acts on planning, real property, community development, local governments, state land, construction times, transfer tax and the budget and appropriation acts were read for housing levers and housing supply money"
+  },
+  {
+   "utc": "2026-12-13T01:12:46Z",
+   "bills": [
+    "2025-SB208",
+    "2025-SB319",
+    "2025-AB361",
+    "2023-SB115",
+    "2023-SB21",
+    "2023-AB528",
+    "2025-SB290",
+    "2025-AB543"
+   ],
+   "why": "independent review: titles that may touch county fees, regional housing boards, transit or population classes for housing laws"
+  }
+ ]
 }
