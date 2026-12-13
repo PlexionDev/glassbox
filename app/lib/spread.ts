@@ -10,6 +10,10 @@ export const SPREAD_LEAD =
   "Each choice was written down, with its source, before any run; the model was then run every reasonable way (or a random sample of them), exactly as it ships. " +
   "Each dot in the chart is one way of running it; the dark line is the published figure.";
 export const SPREAD_STATUS = "Each of the four bills died at the end of the 2025 to 2026 session; analyzed as a proposal.";
+/** Coordinator's ruling (2026-12-12): shown under the two ADU bills; the result cards keep "likely high" unchanged. */
+export const ADU_RECORD_SENTENCE =
+  "The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.";
+export const ADU_BILLS = ["hb2186", "sb1346"];
 export const SPREAD_PAGE = "docs/SPREAD.md";
 
 export interface SpreadHeadline {

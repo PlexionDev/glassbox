@@ -12,6 +12,8 @@ The list of choices, each with its source or reason, was written down and commit
 
 HB 2186: the published median, 7,501, is above about 11% of the 32 representative ways of running it (medians from 7,194 to 10,756). That is just inside the registered low edge (10%), not at it, but most reasonable ways of running it give a higher figure; the published figure is near the bottom of the spread.
 
+The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.
+
 Moved one at a time, the choices that shift it most: County-to-county ADU variation centred on mean 1 or median 1: median 1 (+20%, median 9,027); Rowhouse and twin lots counted for HB 2186: on (+10%, median 8,286); Eligible-lot counts pooled with a between-state term: off (+3%, median 7,737).
 
 Simulation alone (the same command with other random seeds) moves the median between 7,500 and 7,501.
@@ -19,6 +21,8 @@ Simulation alone (the same command with other random seeds) moves the median bet
 **SB 1346 (Senate ADU bill).** Label: likely high. Died at the end of the 2025 to 2026 session; analyzed as a proposal.
 
 SB 1346: the published median, 7,269, is above about 16% of the 16 representative ways of running it (medians from 7,080 to 9,717). That is just inside the registered low edge (10%), not at it, but most reasonable ways of running it give a higher figure; the published figure is near the bottom of the spread. 17 of the 42 planned runs could not run (every one has sb1346 big cities = included: the shipped command line refuses that setting); they are listed with their error in the result file and are not in the spread.
+
+The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.
 
 Moved one at a time, the choices that shift it most: County-to-county ADU variation centred on mean 1 or median 1: median 1 (+20%, median 8,748); Eligible-lot counts pooled with a between-state term: off (+4%, median 7,530); SB 1346's half-the-house size limit applied: sb1346 (-3%, median 7,080).
 

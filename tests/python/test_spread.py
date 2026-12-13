@@ -100,7 +100,9 @@ def test_side_analysis_feeds_nothing_published():
     app's bundle builder for the Methods and evidence page section (coordinator, 2026-12-12)."""
     hits = subprocess.run(["git", "grep", "-l", "validation/spread", "--", "app", "pipeline", "model", "cli", "packages"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
-    assert [h for h in hits if h not in ("app/scripts/build-spread.ts", "app/lib/spread.ts")] == []
+    assert [h for h in hits if h not in ("app/scripts/build-spread.ts", "app/lib/spread.ts",
+                                     # its outputs name their source; they are not readers
+                                     "app/public/bundles/spread.json", "app/public/spread/spread.svg")] == []
 
 
 @pytest.mark.skipif(not (ROOT / "app/public/bundles/spread.json").exists(), reason="spread bundle not built yet")
@@ -155,3 +157,18 @@ def test_page_wording():
     assert "died at the end of the 2025 to 2026 session; analyzed as a proposal." in text.replace("Died", "died")
     svg = spread.SVG.read_text()
     assert "#ffffff" in svg and "—" not in svg and "–" not in svg
+
+
+ADU_SENTENCE = "The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed."
+
+
+def test_adu_record_sentence_pinned():
+    assert spread.ADU_RECORD_SENTENCE == ADU_SENTENCE
+    ts = (ROOT / "app/lib/spread.ts").read_text()
+    assert ADU_SENTENCE in ts, "page and app carry the same sentence"
+
+
+@pytest.mark.skipif(not spread.PAGE.exists(), reason="page not built yet")
+def test_adu_record_sentence_on_page_under_both_bills():
+    t = spread.PAGE.read_text()
+    assert t.count(ADU_SENTENCE) == 2

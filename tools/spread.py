@@ -19,7 +19,9 @@ import hashlib
 import itertools
 import json
 import random
+import os
 import subprocess
+import threading
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -144,6 +146,38 @@ def figures_of(reg: dict, hid: str, run: dict) -> dict:
             raise ValueError(f"{extra['id']}: {extra['scenario_check'][0]} is not {extra['scenario_check'][1]}")
         out[extra["id"]] = q(pointer(run, extra["run_pointer"]))
     return out
+
+
+_GATE = threading.Condition()
+_ACTIVE = [0]
+
+
+def _merge_gate_running() -> bool:
+    return subprocess.run(["pgrep", "-f", r"^(/bin/)?bash .*merge5b\.sh"], capture_output=True).returncode == 0
+
+
+def _allowed(cap: int, active: int) -> int:
+    """Coordinator's load rule (2026-12-12): up to `cap` at once while the 1-minute load is under 40; back to 1 above 60
+    or while a merge gate (merge5b.sh) runs; between 40 and 60, start nothing new beyond what is running."""
+    load = os.getloadavg()[0]
+    if load > 60 or _merge_gate_running():
+        return 1
+    if load < 40:
+        return cap
+    return max(1, active)
+
+
+def run_gated(reg: dict, r: dict, cap: int) -> tuple[str, str]:
+    with _GATE:
+        while _ACTIVE[0] >= _allowed(cap, _ACTIVE[0]):
+            _GATE.wait(30)
+        _ACTIVE[0] += 1
+    try:
+        return run_one(reg, r)
+    finally:
+        with _GATE:
+            _ACTIVE[0] -= 1
+            _GATE.notify_all()
 
 
 def run_one(reg: dict, r: dict) -> tuple[str, str]:
@@ -420,6 +454,8 @@ def page(reg: dict, res: dict) -> str:
         L.append("")
         L.append(where_words(heads[h]["label"].split(" (")[0] if h != "pa_baseline" else "Pennsylvania's current-law baseline", v))
         L.append("")
+        if h in ("hb2186", "sb1346"):
+            L += [ADU_RECORD_SENTENCE, ""]
         moved = _biggest_moves(res, h)
         if moved:
             L.append("Moved one at a time, the choices that shift it most: " + "; ".join(moved) + ".")
@@ -468,6 +504,11 @@ def _oat(res: dict, hid: str, choice: str, option: str) -> float | None:
         if r["kind"] == "one_at_a_time" and r.get("figures") and r["choices"].get(choice) == option:
             return r["figures"][hid]["p50"]
     return None
+
+
+# Coordinator's ruling (2026-12-12): one plain sentence under each ADU bill; the result cards keep "likely high" unchanged.
+ADU_RECORD_SENTENCE = ("The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, "
+                       "but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.")
 
 
 def disclosures(res: dict) -> list[str]:
@@ -550,7 +591,7 @@ def main() -> None:
         todo = [r for r in priority(runs) if not (Path(r["dir"]) / "fig.json").exists()]
         print(f"{len(todo)} of {len(runs)} runs to make", flush=True)
         with ThreadPoolExecutor(a.j) as ex:
-            futs = [ex.submit(run_one, reg, r) for r in todo]
+            futs = [ex.submit(run_gated, reg, r, a.j) for r in todo]
             for i, f in enumerate(as_completed(futs), 1):
                 d, s = f.result()
                 print(f"[{i}/{len(todo)}] {s} {Path(d).relative_to(RUNS)}", flush=True)

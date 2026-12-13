@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { SPREAD_LEAD, SPREAD_PAGE, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadFile } from "../../lib/spread.ts";
+import { ADU_BILLS, ADU_RECORD_SENTENCE, SPREAD_LEAD, SPREAD_PAGE, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadFile } from "../../lib/spread.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const reader = fetchReader(`${BASE}bundles`);
@@ -23,6 +23,7 @@ export function SpreadSection() {
       {f && (
         <>
           <ul>{f.headlines.map((h) => <li key={h.id}>{spreadSentence(h)}</li>)}</ul>
+          {f.headlines.some((h) => ADU_BILLS.includes(h.id)) && <p>HB 2186 and SB 1346: {ADU_RECORD_SENTENCE}</p>}
           <p>{SPREAD_STATUS}</p>
           {f.disclosures.length > 0 && <ul>{f.disclosures.map((d) => <li key={d}>{d}</li>)}</ul>}
           {f.states && f.states.with_runs > 0 && (

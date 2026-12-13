@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { SPREAD_LEAD, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadHeadline } from "../../app/lib/spread.ts";
+import { ADU_RECORD_SENTENCE, SPREAD_LEAD, SPREAD_STATUS, SPREAD_TITLE, parseSpread, spreadSentence, type SpreadHeadline } from "../../app/lib/spread.ts";
 import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -35,4 +35,11 @@ test("the shipped bundle, when built, reads as plain words", { skip: !existsSync
   for (const x of f.headlines) plain(x.id, spreadSentence(x));
   for (const d of f.disclosures) plain("disclosure", d);
   assert.ok(f.headlines.some((x) => x.id === "hb2186" && x.label === "likely high"));
+});
+
+test("the ADU record sentence is pinned word for word and is plain", () => {
+  assert.equal(ADU_RECORD_SENTENCE, "The spread shows how the figure moves under other reasonable modelling choices; most of them give more homes, but the test record shows past ADU estimates already ran high against what was built, so those choices would move further from what was observed.");
+  plain("adu sentence", ADU_RECORD_SENTENCE);
+  const src = readFileSync(join(ROOT, "app/src/components/SpreadSection.tsx"), "utf8");
+  assert.ok(src.includes("ADU_RECORD_SENTENCE"), "the section shows the sentence");
 });
