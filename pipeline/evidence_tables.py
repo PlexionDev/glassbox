@@ -401,7 +401,7 @@ def build_calibration(src: Sources) -> dict:
         "about": "Every reform forecast already scored and on record, pooled in one table: the forecast range, the actual count, the actual divided by the middle estimate, whether the actual fell inside the range, and whether the case was held out of tuning. Copied from the approved calibration card; nothing was scored, rescored or read anew (pipeline/evidence_tables.py).",
         "decision": "D-532",
         "ratio_rule": "actual divided by the forecast's middle estimate (above 1: the model ran low; below 1: it ran high); arithmetic on the two recorded figures",
-        "range_rule": "the forecast range holds the middle 80% of the model's simulated futures",
+        "range_rule": "the forecast range is where the outcome falls in four of every five of the model's simulated futures",
         "important": "Most of these cases score all homes permitted in the area, most of which would have been built without the reform, so a hit mostly tests the no-reform baseline. The column comparing the reform range with the model's own no-reform range shows whether the reform part added anything.",
         "rows": rows, "groups": groups, "families": fams, "locked_adu": locked,
     }
