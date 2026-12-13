@@ -26,6 +26,8 @@ export interface Coverage {
   /** Chambers with district figures; districts_note says why a chamber is absent (DC, Nebraska). */
   chambers: string[];
   districts_note: string | null;
+  /** D-461 (states lane): a share cross-check over the limit, in plain words; shown in the coverage text. */
+  share_note?: string | null;
   /** Each missing piece in plain words (empty when complete). */
   missing: string[];
 }
@@ -33,6 +35,103 @@ export interface Coverage {
 export interface IndexState {
   abbr: string; name: string; fips: string; folder: string; districts: boolean;
   coverage?: Coverage;
+  /** The A, B or C data grade (dataGradeOf below), worked out from the same folder. */
+  grade?: DataGrade;
+}
+
+// ---------------------------------------------------------------- data grade (D-535)
+
+export type Grade = "A" | "B" | "C";
+/**
+ * One kind of local data and whether it sits under the state's figures: "n/a" where it cannot apply, "held" where the
+ * records it needs include permit outcomes held back for future tests of the model (not shown before those tests run).
+ */
+export interface GradeLayer { id: string; label: string; status: "yes" | "no" | "held" | "n/a"; detail: string }
+export interface DataGrade { grade: Grade; missing: number; layers: GradeLayer[] }
+
+/**
+ * The grading rule in plain words, shown with every grade. Decided before any state was graded; it counts files and
+ * records, never a figure's size, so it says how much local data sits under a state, never anything about the state.
+ */
+export const GRADE_RULE =
+  "The data grade counts seven kinds of local data that can sit under a state's figures: each county's own permit history, for all but at most one county in twenty; " +
+  "eligible lots counted from county parcel records, in at least one county; a list of the state's housing laws already in force; " +
+  "House and Senate district figures with district maps; figures for all five contest benchmarks; the state's year-by-year permit history in the workspace; " +
+  "and figures for towns, below the county. A: all but at most one are shown. B: all but two or three are shown. C: four or more are not shown. " +
+  "Outside Pennsylvania, the permit history by year and the town figures are not shown because the permit records they come from include outcomes " +
+  "held back for future tests of the model; they count as not shown. " +
+  "A kind that cannot apply (the District of Columbia has no legislative districts) is not counted. " +
+  "The grade describes the data under the figures, not the state, its laws or its housing market.";
+
+export const GRADE_WORDS: Record<Grade, string> = {
+  A: "most local data sits under its figures",
+  B: "some local data; some inputs are national or statewide averages",
+  C: "little local data; most inputs are national or statewide averages",
+};
+
+/** What the grade reads from a state's bundle folder (build-index.ts collects it; no figure is read). */
+export interface GradeFacts {
+  abbr: string;
+  coverage: Coverage;
+  /** Counties whose current-law path is fitted from their own permit history, of all the state's counties. */
+  counties: { fitted: number; of: number } | null;
+  /** Counties whose eligible lots come from county parcel records (null when the bundle does not say). */
+  parcelCounties: number | null;
+  /** bundles/<st>/baseline_laws.json: the state's housing laws already in force. */
+  lawLedger: boolean;
+  /** bundles/<st>/history.json: year-by-year permit history in the workspace. */
+  history: boolean;
+  /** Town-level files (pencils/municipality or places/municipality). */
+  towns: number;
+}
+
+/** Why a held kind is not shown (D-535; coordinator ruling): never called missing data. */
+export const HELD_DETAIL = "not shown: the permit records it comes from include outcomes held back for future tests of the model";
+
+/** On every state page but Pennsylvania's (D-535; coordinator ruling): what stays Pennsylvania only, and why. */
+export function paOnlyNote(name: string): string {
+  return `Live levers and figures for specific bills are made for Pennsylvania only, so ${name} shows its published figures for the five benchmarks. ` +
+    `Permit history by year and town figures are also shown for Pennsylvania only: elsewhere the permit records they come from include outcomes held back for future tests of the model.`;
+}
+
+export function gradeFromMissing(missing: number): Grade {
+  return missing <= 1 ? "A" : missing <= 3 ? "B" : "C";
+}
+
+export function dataGradeOf(f: GradeFacts): DataGrade {
+  const need = CHAMBER_NOTES[f.abbr]?.chambers ?? ["house", "senate"];
+  const c = f.coverage;
+  const layers: GradeLayer[] = [];
+  const yes = (b: boolean): "yes" | "no" => (b ? "yes" : "no");
+  const share = f.counties && f.counties.of > 0 ? f.counties.fitted / f.counties.of : 0;
+  layers.push({ id: "county_permits", label: "Each county's own permit history", status: yes(!!f.counties && share >= 0.95),
+    detail: f.counties ? `${f.counties.fitted} of ${f.counties.of} counties fitted from their own Census permit history` : "not recorded in the bundle" });
+  layers.push({ id: "parcel_lots", label: "Eligible lots from county parcel records", status: yes((f.parcelCounties ?? 0) > 0),
+    detail: f.parcelCounties === null ? "not recorded in the bundle" : f.parcelCounties > 0 ? `${f.parcelCounties} ${f.parcelCounties === 1 ? "county" : "counties"} counted from parcel records; the rest estimated from Census housing counts` : "no county counted from parcel records; lots estimated from Census housing counts" });
+  layers.push({ id: "law_ledger", label: "The state's housing laws already in force", status: yes(f.lawLedger),
+    detail: f.lawLedger ? "listed, with what each adds to the current-law path where a stored run exists" : "no list of the state's laws yet; the path carries them only through its permit trend" });
+  const districtsApply = need.length > 0;
+  const districtsMet = districtsApply && need.every((ch) => c.chambers.includes(ch)) && !c.missing.some((m) => /district shapes/.test(m));
+  layers.push({ id: "districts", label: need.length === 1 ? "Senate district figures with district maps" : "House and Senate district figures with district maps",
+    status: districtsApply ? yes(districtsMet) : "n/a", detail: districtsApply ? (districtsMet ? "every district, with its map" : "missing for at least one chamber") : (c.districts_note ?? "no legislative districts") });
+  layers.push({ id: "benchmarks", label: "Figures for all five contest benchmarks", status: yes(c.scenarios.with_figures.length === BENCHMARKS.length),
+    detail: `${c.scenarios.with_figures.length} of ${BENCHMARKS.length} benchmarks with figures` });
+  // Pennsylvania is the development state: its permit rows were already seen. Elsewhere the yearly and town-level permit
+  // rows include outcomes held back for future tests (sealed, locked and masked rows), so they are held, not built.
+  const held = f.abbr !== "PA";
+  layers.push({ id: "history", label: "Year-by-year permit history in the workspace", status: f.history ? "yes" : held ? "held" : "no",
+    detail: f.history ? "every year since 1990, by building type, for the state, its counties and districts"
+      : held ? HELD_DETAIL : "the workspace shows five-year figures only" });
+  layers.push({ id: "towns", label: "Figures for towns, below the county", status: f.towns > 0 ? "yes" : held ? "held" : "no",
+    detail: f.towns > 0 ? `${f.towns.toLocaleString("en-US")} towns and places` : held ? HELD_DETAIL : "county and district figures only" });
+  const missing = layers.filter((l) => l.status === "no" || l.status === "held").length;
+  return { grade: gradeFromMissing(missing), missing, layers };
+}
+
+/** "Data grade B: 4 of 7 kinds of local data". */
+export function gradeShort(g: DataGrade): string {
+  const applies = g.layers.filter((l) => l.status !== "n/a").length;
+  return `Data grade ${g.grade}: ${applies - g.missing} of ${applies} kinds of local data`;
 }
 
 /** A state with no bundle: held back (Montana) or not built yet. */
@@ -72,6 +171,30 @@ export interface FolderFacts {
   shapes: boolean;
   fiscal: boolean;
   statePanel: boolean;
+  /** D-461 (states lane): the district manifest's share_check (absent in bundles published before it). */
+  shareCheck?: ShareCheckFacts | null;
+}
+
+/** The district manifest's record of how counties were split to districts and the two cross-checks (build-bundles.ts). */
+export interface ShareCheckFacts {
+  split: string;
+  cross_check: { sources: string; max_points: number; at: string; over_limit: boolean } | null;
+  figures_vs_shapes: { max_points: number; at: string; over_limit: boolean } | null;
+  limit_points: number;
+}
+
+/**
+ * D-461 (states lane; lead decision 2026-12-10): how district figures were split, and any cross-check gap over the
+ * limit, in plain words. A district bundle published before the share check says it was split by the ACS district
+ * estimates, the method before the 2020 census block split. Never a refusal: the gap is shown, not hidden.
+ */
+export function districtMethodNote(districts: boolean, sc: ShareCheckFacts | null | undefined): string | null {
+  if (!districts) return null;
+  if (!sc) return "District figures here were split from counties by the ACS district population estimates, the method used when this state was published; a split by the 2020 census blocks replaces it when the state is next rebuilt.";
+  const out: string[] = [];
+  if (sc.cross_check?.over_limit) out.push(`Cross-check: the ACS district estimates and the 2020 census blocks place each county's people in districts differently, by up to ${sc.cross_check.max_points} share points (${sc.cross_check.at}); the figures use the ${sc.split}.`);
+  if (sc.figures_vs_shapes?.over_limit) out.push(`The district figures (split by the ${sc.split}) and the drawn district shapes differ by up to ${sc.figures_vs_shapes.max_points} share points (${sc.figures_vs_shapes.at}).`);
+  return out.length ? out.join(" ") : null;
 }
 
 export function coverageOf(f: FolderFacts): Coverage {
@@ -101,13 +224,17 @@ export function coverageOf(f: FolderFacts): Coverage {
   // A missing benchmark alone (three or more present) keeps a state complete only when every other piece is there.
   const blocking = missing.filter((m) => !/ benchmark: no figure /.test(m));
   const level: CoverageLevel = blocking.length ? "partial" : "complete";
-  return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: note, missing };
+  const method = districtMethodNote(have.length > 0, f.shareCheck);
+  const districtsNote = [note, method].filter(Boolean).join(" ") || null;
+  const shareNote = f.shareCheck && method ? method : null;
+  return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: districtsNote, ...(shareNote ? { share_note: shareNote } : {}), missing };
 }
 
 /** "Complete", or "Partial: no public budgets panel; ..." for a hover or a reading panel. */
 export function coverageText(c: Coverage | undefined | null): string {
   if (!c) return LEVEL_LABEL["not yet"];
-  return c.missing.length ? `${c.label}: ${c.missing.map((m) => m.replace(/\.$/, "")).join("; ")}.` : `${c.label}: current-law path, ${c.scenarios.with_figures.length} of 5 benchmarks, district figures${c.chambers.length ? "" : " (none: see the note)"}, public budgets and state data.`;
+  const base = c.missing.length ? `${c.label}: ${c.missing.map((m) => m.replace(/\.$/, "")).join("; ")}.` : `${c.label}: current-law path, ${c.scenarios.with_figures.length} of 5 benchmarks, district figures${c.chambers.length ? "" : " (none: see the note)"}, public budgets and state data.`;
+  return c.share_note ? `${base} ${c.share_note}` : base;
 }
 
 /** The abbreviations of states with their own pages (an answer bundle), from the index. */
@@ -125,9 +252,10 @@ export function fiscalFolderOf(abbr: string, index: CoverageIndex | null | undef
   const s = index?.states.find((x) => x.abbr === abbr);
   return s?.coverage && !s.coverage.missing.some((m) => /public budgets/.test(m)) ? s.folder : null;
 }
-/** The menu text for a state: its name and coverage label ("Georgia (complete)"). */
+/** The menu text for a state: its name, coverage label and data grade ("Georgia (complete, data grade B)"). */
 export function menuName(s: IndexState): string {
-  return s.coverage ? `${s.name} (${s.coverage.label.toLowerCase()})` : s.name;
+  const g = s.grade ? `, data grade ${s.grade.grade}` : "";
+  return s.coverage ? `${s.name} (${s.coverage.label.toLowerCase()}${g})` : s.name;
 }
 /** "49 states and the District of Columbia", from a list of abbreviations. */
 export function statesCount(abbrs: string[]): string {

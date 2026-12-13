@@ -24,6 +24,7 @@ import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
 import { STATE_SPREAD_WHY, SPREAD_TITLE, parseSpread, stateSpreadParts, type SpreadState } from "../../lib/spread.ts";
+import { DataGradeCard, DataGradeTable, RangeHoldTable } from "./DataGrade.tsx";
 
 /** D-542 follow-up: where this state's current-law figure sits among other reasonable ways of running it. X and Y
  * carry their pointer into bundles/spread.json, the copy of the committed spread record. */
@@ -107,6 +108,7 @@ export function StatePanels() {
         </select>
       </label>
       {entry?.coverage && <p className="step-note" data-coverage={entry.coverage.level}>Coverage: {coverageText(entry.coverage)}</p>}
+      {!away && entry?.grade && <DataGradeCard name={entry.name} abbr={entry.abbr} grade={entry.grade} />}
       {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false}>{index?.not_covered?.find((x) => x.abbr === away) && <p data-coverage="not yet">{index.not_covered.find((x) => x.abbr === away)!.reason}</p>}</NotCovered>}
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
@@ -117,11 +119,12 @@ export function StatePanels() {
         <section className="panel" aria-labelledby="bp-title" id="baseline-panel">
           <h2 id="bp-title">Baseline panel: {p.state} under current law</h2>
           <p>If nothing changes, about <strong><Fig p={p} c={p.baseline.state.five_year} /></strong> are likely to be permitted in {p.state} over {years[0]} to {years[years.length - 1]} (typical economy). The figure falls inside its range {RANGE_CHANCE}; how often such ranges held the real count is below.</p>
-          {spread?.state_lines?.[p.abbr] && p.abbr !== "PA" && p.abbr !== "MT" && <SpreadLine abbr={p.abbr} s={spread.state_lines[p.abbr]} />}
+          {spread?.state_lines?.[p.abbr] && p.abbr !== "PA" && p.abbr !== "MT" && <SpreadLine abbr={p.abbr} s={spread.state_lines[p.abbr]!} />}
           {/* D-480: what the back-tests measured for state ranges, beside the range */}
           {backtests(figs) && <p className="step-note">{FACT_LABELS.track}: {trackFact({ kind: "baseline", level: "state" }, { backtests: backtests(figs) })}</p>}
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
           <BustCoverage line={stateCoverage(figs)} className="step-note" />
+          {figs && <p className="step-note"><a href="#range-hold">How the ranges held in calm and bust years</a>, in a table below.</p>}
           <FigureSources label="Show sources" meta={{
             id: "baseline", topic: "baseline",
             title: `${p.state}: homes likely permitted under current law`,
@@ -213,6 +216,8 @@ export function StatePanels() {
           }} />
         </section>
       </>}
+      <RangeHoldTable figs={figs} />
+      {index && <DataGradeTable index={index} base={BASE} />}
     </div>
   );
 }

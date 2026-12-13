@@ -12,6 +12,7 @@ Inputs: production runs in outputs/ (make app, plus the two bill runs below); th
 Output: validation/external_benchmarks.json and docs/EXTERNAL-BENCHMARKS.md (the table section).
 
 Usage:
+  uv run python -m pipeline.external_benchmarks --lead-with-extracts   (no model run: bill rows led by their extracts)
   node cli/run.ts --state 42 && node cli/run.ts --state 33
   node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --out-dir outputs/bill_sb1346
       (needs data/processed/acs5_place_housing.parquet, D-093; pass --data-dir to a folder that has it)
@@ -303,6 +304,7 @@ def build() -> dict:
         rows.append(_noproj("NH-" + name, "33", name, None, gb(nh, label, "additional homes permitted vs the no-reform baseline, 2027-2031", inc),
                             SEARCHED_NH_REFORM, LIMIT23_INCREMENT if name in INHERITS_LOW_BIAS else None, None))
 
+    lead_with_extracts(rows)
     for r in rows:
         summary = json.loads((ROOT / f"validation/golden/live/run_{r['state']}.json").read_text())["summary"]
         r["golden_live_p50_at_build"] = summary[_golden_key(r["headline"])]
@@ -320,6 +322,40 @@ def build() -> dict:
         "not_used": NOT_USED,
         "rows": rows,
     }
+
+
+# Coordinator's ruling (2026-12-12, D-532 follow-up): each bill row leads with the figure the app shows, read from the
+# bill's published run extract (docs/generated/runs/<name>.json, read by name only), with that extract's run ID and
+# command. Where the row's own run counts detached ADUs only, that figure stays as a second, labelled like-for-like
+# line with its own run ID and exact command, never the headline. The statewide HB 2185 what-if has no extract.
+EXTRACT_HEADLINE = {  # bill: (extract name, where its headline sits in the extract, label)
+    "HB 2186": ("pa_hb2186", ("adu_all_types_scenario", "increment_vs_baseline", "five_year_total"),
+                "HB 2186 (ADU by right, all municipalities): all ADU types, the bill's headline"),
+    "SB 1346": ("pa_sb1346", ("adu_all_types_scenario", "increment_vs_baseline", "five_year_total"),
+                SB1346_LABEL + ": all ADU types, the bill's headline"),
+}
+LIKE_FOR_LIKE_LABEL = "detached ADUs only, to match the outside study"
+WHAT_IF_LABEL = "no published extract; a what-if"
+
+
+def lead_with_extracts(rows: list[dict]) -> list[dict]:
+    """Idempotent: a row already led by its extract keeps its like-for-like line and refreshes the headline."""
+    for r in rows:
+        if r.get("bill") in EXTRACT_HEADLINE:
+            name, path, label = EXTRACT_HEADLINE[r["bill"]]
+            ex = json.loads((ROOT / f"docs/generated/runs/{name}.json").read_text())
+            node = ex
+            for k in path:
+                node = node[k]
+            if "like_for_like" not in r:
+                lfl = dict(r["glassbox"])
+                lfl["label"] = f"{r['bill']}, {LIKE_FOR_LIKE_LABEL}"
+                r["like_for_like"] = lfl
+            r["glassbox"] = {"label": label, "measure": r["glassbox"]["measure"], **_p(node), "run_id": ex["run_id"],
+                             "command": ex["reproduce"]["command"], "source": f"docs/generated/runs/{name}.json"}
+        elif r["id"] == "PA-HB2185statewide" and WHAT_IF_LABEL not in r["glassbox"]["label"]:
+            r["glassbox"]["label"] += f"; {WHAT_IF_LABEL}"
+    return rows
 
 
 def _golden_key(headline: str) -> str:
@@ -363,6 +399,9 @@ def render_table(doc: dict) -> str:
             lead = first and i == 0
             note = c["gap_explanation"] + (f" {r['limit_23']}" if (r["limit_23"] and lead) else "")
             lines.append(f"| {head if lead else '″'} | {gbtxt if lead else '″'} | {src['publisher'].split(';')[0].split(' (')[0]}, {src['date']}: {c['published_figure']} | {comp} | {ratio} | {note} |")
+        if r.get("like_for_like"):
+            x = r["like_for_like"]
+            lines.append(f"| {state}: {x['label']} (not the headline) | {x['p50']:,} ({x['p10']:,}–{x['p90']:,}), `{x['run_id']}` | Like-for-like line for studies that count detached ADUs only | n/a | n/a | Reproduce: `{x['command']}` |")
     return plain_dashes("\n".join(lines))  # D-366: no en or em dash in the document
 
 
@@ -382,8 +421,14 @@ BEGIN, END = "<!-- BEGIN TABLE (pipeline/external_benchmarks.py) -->", "<!-- END
 BEGIN_S, END_S = "<!-- BEGIN SEARCHED (pipeline/external_benchmarks.py) -->", "<!-- END SEARCHED -->"
 
 
-def main() -> None:
-    doc = build()
+def main(argv: list[str] | None = None) -> None:
+    import sys
+    args = sys.argv[1:] if argv is None else argv
+    if "--lead-with-extracts" in args:  # no model run: apply the ruling to the committed panel
+        doc = json.loads(OUT_JSON.read_text())
+        lead_with_extracts(doc["rows"])
+    else:
+        doc = build()
     OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     md = OUT_MD.read_text()
     a, b = md.index(BEGIN) + len(BEGIN), md.index(END)

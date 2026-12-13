@@ -1,0 +1,53 @@
+/**
+ * Read a bill's clauses, for any state the site covers (bill reader lane; Paul's ruling: uploads give figures only in
+ * Pennsylvania). In Pennsylvania the page points to the workspace's "Test your bill text", where the full lever set
+ * gives a figure for the clauses modelled. In every other state the same written rules (lib/billMapper.ts) show which
+ * clauses were found and which levers they would set, with every clause not modelled, every value outside what the model
+ * holds and every contradiction flagged, and never a figure: no stored run, benchmark or nearest run stands in.
+ * The pasted text stays in this browser.
+ */
+import { useState } from "react";
+import { readParam } from "./url.ts";
+import { useStateIndex } from "./useAnswers.ts";
+import { ClauseReading, PA_ONLY_LINE, paUploadHref } from "./BillUpload.tsx";
+import { NotCovered } from "./NotCovered.tsx";
+
+const BASE = import.meta.env.BASE_URL;
+
+export function BillReaderPage() {
+  const { index, error } = useStateIndex();
+  const [abbr, setAbbr] = useState(() => (readParam("state") ?? "PA").toUpperCase());
+  const st = index?.states.find((s) => s.abbr === abbr) ?? null;
+  const pick = (a: string) => {
+    setAbbr(a);
+    window.history.replaceState(null, "", `${window.location.pathname}?state=${a}`);
+  };
+  return (
+    <div className="bill-reader" data-bill-reader={abbr}>
+      <h1>Read a bill's clauses</h1>
+      <p>Paste a bill's text to see, clause by clause, which of the model's levers it would set and what the written rules could not read. The text stays in this browser and is never sent anywhere.</p>
+      {error && <p role="alert" className="panel panel-error">{error}</p>}
+      <div className="controls">
+        <label>State{" "}
+          <select value={st ? abbr : ""} onChange={(e) => pick(e.target.value)} data-bill-state="1">
+            {!st && <option value="" disabled>Pick a state</option>}
+            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          </select>
+        </label>
+      </div>
+      {index && !st && <NotCovered abbr={abbr} page="Reading a bill's clauses" covered={index.states} hrefFor={(a) => `${BASE}bill/?state=${a}`} />}
+      {st && st.abbr === "PA" && (
+        <p className="ws-note" data-pa-upload="1">
+          {PA_ONLY_LINE} There the clauses the model reads give a figure, with every clause not counted listed under it. <a href={paUploadHref(BASE)}>Test your bill text in Pennsylvania</a>
+        </p>
+      )}
+      {st && st.abbr !== "PA" && (
+        <section className="ws-card" aria-labelledby="bill-reader-title">
+          <h2 id="bill-reader-title" className="ws-h2">{st.name}: clauses and levers, no figure</h2>
+          <p className="ws-note" data-upload-elsewhere={st.abbr}>{PA_ONLY_LINE} <a href={paUploadHref(BASE)}>Map a bill's text in Pennsylvania</a></p>
+          <ClauseReading key={st.abbr} stateName={st.name} />
+        </section>
+      )}
+    </div>
+  );
+}

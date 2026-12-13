@@ -14,6 +14,11 @@ export function SpreadSection() {
   const [f, setF] = useState<SpreadFile | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => { reader.json("spread.json").then((x) => setF(parseSpread(x))).catch(() => setErr(true)); }, []);
+  return <SpreadView f={f} err={err} base={BASE} />;
+}
+
+/** The section itself, from a loaded spread file (rendered by tests/app/spread.test.ts). */
+export function SpreadView({ f, err, base }: { f: SpreadFile | null; err: boolean; base: string }) {
   return (
     <section aria-labelledby="ev-spread" id="choices">
       <h2 id="ev-spread">{SPREAD_TITLE}</h2>
@@ -32,7 +37,7 @@ export function SpreadSection() {
               : "no state's published figure sits at an edge of its spread."}</p>
           )}
           <figure>
-            <img src={`${BASE}${f.chart}`} alt="Dot chart: for each headline, each reasonable way of running the model, placed by how far its median is from the published median; the published figure is a dark line." style={{ maxWidth: "100%" }} />
+            <img src={`${base}${f.chart}`} alt="Dot chart: for each headline, each reasonable way of running the model, placed by how far its median is from the published median; the published figure is a dark line." className="ev-chart" />
           </figure>
           <p>Every choice with its source, every run with its command, and the choices that could not be run: <code>{SPREAD_PAGE}</code>. A side analysis: no published figure is taken from it.</p>
         </>

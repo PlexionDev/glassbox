@@ -65,9 +65,11 @@ test("every page, for an uncovered state (NJ): the availability panel, not an er
   assert.match(read("app/src/entries/chamber.tsx"), /<BundleGate page="The chamber view">/);
   // workspace: the State menu and the panel, instead of silently opening Pennsylvania
   const ws = read("app/src/components/workspace/Workspace.tsx");
-  assert.match(ws, /return a && !WORKSPACE_STATES\.some\(\(s\) => s\.abbr === a\) \? a : null;/);
+  // D-535: the workspace's states are the site index's (workspaceStates), so "covered" is read from that list
+  assert.match(ws, /const list = workspaceStates\(index\);/);
+  assert.match(ws, /const away = asked && !list\.some\(\(s\) => s\.abbr === asked\) \? asked : null;/);
   assert.match(ws, /<NotCovered abbr=\{away\} page="The workspace"/);
-  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*\{WORKSPACE_STATES\.map/);
+  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*\{list\.map/);
   // compare and guided answer: the panel replaces the red "No results" box; their State menus stay
   for (const f of ["Compare.tsx", "GuidedAnswer.tsx"]) {
     const s = read(`app/src/components/${f}`);
