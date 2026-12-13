@@ -153,30 +153,62 @@
   },
   "CO": {
    "fips": "08",
-   "ledger": null,
+   "ledger": "bills/ledger/co.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1152-2024",
+     "differs": "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB26-1001 allows housing by right only on qualifying institutional and nonprofit land, and HB24-1313 sets transit area density goals; neither allows two to four units on residential lots generally."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1313-2024",
+     "differs": "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants.",
+     "note": "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit.",
+     "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
+     "effective_date": "2027-12-31",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1304-2024",
+     "differs": "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB24-1463 and HB25-1211 set disclosure and proportionality rules for special district tap fees but do not cut impact fees generally."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "CO-HB25-1273-2025",
+     "lever": "single_stair",
+     "lever_flag": {
+      "flag": "single-stair",
+      "value": "co_hb1273"
+     },
+     "status": "state_law",
+     "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+     "effective_date": "2027-12-01",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf"
+    }
+   ]
   },
   "CT": {
    "fips": "09",
@@ -542,27 +574,27 @@
   },
   "LA": {
    "fips": "22",
-   "ledger": null,
+   "ledger": "bills/ledger/la.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -697,27 +729,27 @@
   },
   "MI": {
    "fips": "26",
-   "ledger": null,
+   "ledger": "bills/ledger/mi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 23 (2025) widens unplatted land divisions but sets no homes per lot; the missing middle housing program funded by SB 7 (2023), HB 4437 (2023) and SB 747 (2024) is a grant to developers, not a rule allowing more homes on a lot."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1209,27 +1241,66 @@
   },
   "RI": {
    "fips": "44",
-   "ledger": null,
+   "ledger": "bills/ledger/ri.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S2998-2024",
+     "differs": [
+      "One ADU per lot is by right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities on an owner occupied lot; elsewhere it is not by right",
+      "Towns may cap size, but not below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less)",
+      "Up to one parking space per ADU bedroom may be required",
+      "Short-term rental of an ADU is barred"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74",
+     "effective_date": "2024-06-25",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-H5798-2025",
+     "differs": [
+      "Allows attached single-family homes only in residential districts that already allow two or more units, at the same density; it adds no homes to single-family lots",
+      "H 5796 (2025) also requires towns in the urban services boundary to provide for homes other than single-family detached where water and sewer exist, without a set number"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37",
+     "effective_date": "2026-01-01",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps parking near existing transit at one space per multifamily unit; it sets no density near transit",
+      "S 1052 (2023) and H 5794 (2025) add only a voluntary transit oriented pilot fund"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps at one space per unit only for multifamily within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop",
+      "Other caps reach only certain projects: adaptive reuse (S 1035 of 2023, then H 5794 of 2025), comprehensive permit units up to two bedrooms (S 1037 of 2023), ADUs (one space per bedroom, S 2998 of 2024) and attached single-family homes (two spaces per unit)",
+      "Parking minimums elsewhere are not removed or capped"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. S 2998 (2024) only bars ADU fees above those for a new single-family home; it does not cut fees."
     }
    },
    "applied_laws": []

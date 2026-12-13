@@ -384,6 +384,181 @@
    "verdict": "read",
    "bytes": 30814,
    "sha256": "450ac0783cdcb96048aa53b62d5b976d217aa350b82794bbed674b1203d00d00"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1810805",
+   "accessed_utc": "2026-12-12T23:46:41Z",
+   "verdict": "read",
+   "bytes": 81718,
+   "sha256": "dd387a71d9555b30a483ec04a974a208e34a82fc8f0e63ae46702ec705406677"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1874189",
+   "accessed_utc": "2026-12-12T23:46:47Z",
+   "verdict": "read",
+   "bytes": 25760,
+   "sha256": "cf179a93d173ad1f7e27c27fea975aab349051dd878806a846adf585ed125386"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1965840",
+   "accessed_utc": "2026-12-12T23:46:50Z",
+   "verdict": "read",
+   "bytes": 33936,
+   "sha256": "815e06d256c6cdeb6b27411102cf83e742d57e39cbbee5d5b7a93380e60d1eb0"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1714842",
+   "accessed_utc": "2026-12-12T23:46:54Z",
+   "verdict": "read",
+   "bytes": 83921,
+   "sha256": "edc688519a885d7d49ad36c08b4f108afb8cc06548cf9108f1fcd37e2d4f5e1b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1958143",
+   "accessed_utc": "2026-12-12T23:46:57Z",
+   "verdict": "read",
+   "bytes": 47689,
+   "sha256": "03436fabc77505b55e20d0f8f0b478317a99341618ef810b8562fc3692ac76ea"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1981422",
+   "accessed_utc": "2026-12-12T23:47:00Z",
+   "verdict": "read",
+   "bytes": 46174,
+   "sha256": "73d8b7a3a46cdce625845c6606a41d3344fd66d7afff40938037b5e11ea744a4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1974029",
+   "accessed_utc": "2026-12-12T23:47:03Z",
+   "verdict": "read",
+   "bytes": 80395,
+   "sha256": "bef17e11d8009ed185cb920873b6d25d018ef9faceebde3ffec53269a9dc0a88"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1985721",
+   "accessed_utc": "2026-12-12T23:47:06Z",
+   "verdict": "read",
+   "bytes": 39704,
+   "sha256": "f94f5a2503d8c7cd3c4fc3385b2045515835377c46261e7d882c6020f8525b77"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2026453",
+   "accessed_utc": "2026-12-12T23:47:09Z",
+   "verdict": "read",
+   "bytes": 20549,
+   "sha256": "95351428cdda351866529595582f5d7ae6221e1d4827ca7e7fce809f2ea29131"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2094763",
+   "accessed_utc": "2026-12-12T23:47:13Z",
+   "verdict": "read",
+   "bytes": 92458,
+   "sha256": "39ec47e4eaa95966e73097d598ec1a536b079e8f904e6ad7f3afb3f4373a505d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2120988",
+   "accessed_utc": "2026-12-12T23:47:15Z",
+   "verdict": "read",
+   "bytes": 46863,
+   "sha256": "10cb83f1976e8f1b351629b87d45966152a6c694a8832ee6bf91345d9e394ec9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1824172",
+   "accessed_utc": "2026-12-12T23:47:19Z",
+   "verdict": "read",
+   "bytes": 64756,
+   "sha256": "8f6893c10b4b61f4fdf0c4dc2722880d52dd9aec1765f9b87808620b45299c7e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1834094",
+   "accessed_utc": "2026-12-12T23:47:23Z",
+   "verdict": "read",
+   "bytes": 34511,
+   "sha256": "3794b58e2e094ffcbf409b380b6da7cb054a115a6072ee480647ad2b4e0181a1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1907825",
+   "accessed_utc": "2026-12-12T23:47:27Z",
+   "verdict": "read",
+   "bytes": 26429,
+   "sha256": "687435754a67cbf2d3e838cb30b52f4e85b6f90c9d3546ec7efee61ac6c38896"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2132441",
+   "accessed_utc": "2026-12-12T23:47:30Z",
+   "verdict": "read",
+   "bytes": 48536,
+   "sha256": "5c0b91d20f3034d7cae04cffdc8a22c5ae93d82d2171de8c6c35f5f9c0ef6568"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1810778",
+   "accessed_utc": "2026-12-12T23:47:34Z",
+   "verdict": "read",
+   "bytes": 80387,
+   "sha256": "67f8d44379a4c4e2365e4c6aed9f1f392ab08360a3e6862d826c68fe5a806b95"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1964239",
+   "accessed_utc": "2026-12-12T23:47:38Z",
+   "verdict": "read",
+   "bytes": 40879,
+   "sha256": "aff850c514b5c2e72cb0b0641f9e6e408febfdc04290c3bc9ee96d91abd2476c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1861082",
+   "accessed_utc": "2026-12-12T23:47:41Z",
+   "verdict": "read",
+   "bytes": 57877,
+   "sha256": "3f4c27f4a5f90baee59f6610842c5f1e77b3c838a42beb30f55d5019f4dc89da"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2089045",
+   "accessed_utc": "2026-12-13T00:04:38Z",
+   "verdict": "read",
+   "bytes": 79768,
+   "sha256": "4c04a95b4ae07eab764403486a7fcd8e01f95b96063b1519746174fd52a62378"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2108071",
+   "accessed_utc": "2026-12-13T00:04:48Z",
+   "verdict": "read",
+   "bytes": 78309,
+   "sha256": "7ad7eda9ce47847d9d1de3222320fa7f029a1dc19daf3a7d1704eb4f008bd189"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2119976",
+   "accessed_utc": "2026-12-13T00:04:54Z",
+   "verdict": "read",
+   "bytes": 71437,
+   "sha256": "569994042bd3c62ecc4b2b9a21ec700cfc404de602bbb3acbcf84ee2db887cab"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2127827",
+   "accessed_utc": "2026-12-13T00:05:01Z",
+   "verdict": "read",
+   "bytes": 67498,
+   "sha256": "44999307edbed15bf1eb11d57bddd252899deb2150783a53d8420ed3d27a87f8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2095477",
+   "accessed_utc": "2026-12-13T00:05:10Z",
+   "verdict": "read",
+   "bytes": 47296,
+   "sha256": "849d9468c67eb9a8142a4c5d60f16e8fb502e85af845c7bb3800956c899125be"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2094763",
+   "accessed_utc": "2026-12-13T00:05:17Z",
+   "verdict": "read",
+   "bytes": 92458,
+   "sha256": "39ec47e4eaa95966e73097d598ec1a536b079e8f904e6ad7f3afb3f4373a505d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2120988",
+   "accessed_utc": "2026-12-13T00:05:26Z",
+   "verdict": "read",
+   "bytes": 46863,
+   "sha256": "10cb83f1976e8f1b351629b87d45966152a6c694a8832ee6bf91345d9e394ec9"
   }
  ],
  "sessions": [
@@ -15712,7 +15887,7 @@
    "number": "HB 1065",
    "session": "2026 Regular Session",
    "title": "Transit and Housing Investment Zones",
-   "screened_by": "title screen",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
    "bill_record": "read",
    "status_date": "2026-05-27",
    "legiscan_url": "https://legiscan.com/CO/bill/HB1065/2026",
@@ -15779,11 +15954,23 @@
      "state_link": "https://leg.colorado.gov/bill_files/116742/download"
     }
    ],
-   "text_type": "Chaptered",
+   "text_type": "Enrolled",
    "text_date": "1969-12-31",
-   "url": "https://leg.colorado.gov/bill_files/116742/download",
-   "accessed_utc": "2026-12-12T22:41:54Z",
-   "verdict": "no text layer (an image-only file)"
+   "url": "https://leg.colorado.gov/bill_files/116490/download",
+   "accessed_utc": "2026-12-13T00:04:45Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/116742/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c6d73fe0a4b7952ab2102809b7d63d195caec8c0409ab9ca2e870ddc6c1de07e",
+   "bytes": 329101,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_HB1065.txt",
+   "text_sha256": "1ca25dd4a04529a0af8c732a005c262ab629bfbd2c51f20601731fdb480b60cd",
+   "lines": 1906,
+   "pages": 58
   },
   "2026-HB1120": {
    "number": "HB 1120",
@@ -15874,7 +16061,7 @@
    "number": "HB 1145",
    "session": "2026 Regular Session",
    "title": "Mobile Home Park Water Quality",
-   "screened_by": "title screen",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
    "bill_record": "read",
    "status_date": "2026-05-04",
    "legiscan_url": "https://legiscan.com/CO/bill/HB1145/2026",
@@ -15941,17 +16128,29 @@
      "state_link": "https://leg.colorado.gov/bill_files/115771/download"
     }
    ],
-   "text_type": "Chaptered",
+   "text_type": "Enrolled",
    "text_date": "1969-12-31",
-   "url": "https://leg.colorado.gov/bill_files/115771/download",
-   "accessed_utc": "2026-12-12T22:42:08Z",
-   "verdict": "no text layer (an image-only file)"
+   "url": "https://leg.colorado.gov/bill_files/114919/download",
+   "accessed_utc": "2026-12-13T00:04:52Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/115771/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "73fb4e9f96e8c8b287d6cae4642602e1af76e5a568db0fffbd7a72f9ba1de81a",
+   "bytes": 130417,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_HB1145.txt",
+   "text_sha256": "acfe5114b55f20fd1a51add9193d60ac323a93415cf6fc3dc36f79f95a9c99a5",
+   "lines": 114,
+   "pages": 5
   },
   "2026-HB1224": {
    "number": "HB 1224",
    "session": "2026 Regular Session",
    "title": "Protections for Mobile Home Park Residents",
-   "screened_by": "title screen",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
    "bill_record": "read",
    "status_date": "2026-06-02",
    "legiscan_url": "https://legiscan.com/CO/bill/HB1224/2026",
@@ -16018,17 +16217,29 @@
      "state_link": "https://leg.colorado.gov/bill_files/116999/download"
     }
    ],
-   "text_type": "Chaptered",
+   "text_type": "Enrolled",
    "text_date": "1969-12-31",
-   "url": "https://leg.colorado.gov/bill_files/116999/download",
-   "accessed_utc": "2026-12-12T22:42:11Z",
-   "verdict": "no text layer (an image-only file)"
+   "url": "https://leg.colorado.gov/bill_files/116535/download",
+   "accessed_utc": "2026-12-13T00:04:59Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/116999/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "bbe9a15095aefa34ab26623e12cf99302b65dba5c6f91bf06d83dc986e76174d",
+   "bytes": 153508,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_HB1224.txt",
+   "text_sha256": "18024618373d4afcadeaf181e5727d7b46068a748936dd939d13b4818cd2ac11",
+   "lines": 322,
+   "pages": 11
   },
   "2026-HB1313": {
    "number": "HB 1313",
    "session": "2026 Regular Session",
    "title": "Adjust Requirements Statewide Affordable Housing Fund",
-   "screened_by": "title screen",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
    "bill_record": "read",
    "status_date": "2026-05-26",
    "legiscan_url": "https://legiscan.com/CO/bill/HB1313/2026",
@@ -16095,11 +16306,23 @@
      "state_link": "https://leg.colorado.gov/bill_files/116713/download"
     }
    ],
-   "text_type": "Chaptered",
+   "text_type": "Enrolled",
    "text_date": "1969-12-31",
-   "url": "https://leg.colorado.gov/bill_files/116713/download",
-   "accessed_utc": "2026-12-12T22:42:15Z",
-   "verdict": "no text layer (an image-only file)"
+   "url": "https://leg.colorado.gov/bill_files/116491/download",
+   "accessed_utc": "2026-12-13T00:05:07Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/116713/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "244929f2b03224ea825972ba5c14780c94c7925d9142e01edb38f5fdda5ff7d3",
+   "bytes": 166515,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_HB1313.txt",
+   "text_sha256": "57a69d40c172a1e78ac88806d9e9411635ffaf45e2ad99ff147998887b1d2c19",
+   "lines": 441,
+   "pages": 14
   },
   "2026-HB1360": {
    "number": "HB 1360",
@@ -16275,7 +16498,7 @@
    "number": "SB 53",
    "session": "2026 Regular Session",
    "title": "Colorado Housing and Finance Authority Mortgage POST Officers First Responders",
-   "screened_by": "title screen",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
    "bill_record": "read",
    "status_date": "2026-04-17",
    "legiscan_url": "https://legiscan.com/CO/bill/SB053/2026",
@@ -16342,11 +16565,23 @@
      "state_link": "https://leg.colorado.gov/bill_files/114867/download"
     }
    ],
-   "text_type": "Chaptered",
+   "text_type": "Enrolled",
    "text_date": "1969-12-31",
-   "url": "https://leg.colorado.gov/bill_files/114867/download",
-   "accessed_utc": "2026-12-12T22:42:33Z",
-   "verdict": "no text layer (an image-only file)"
+   "url": "https://leg.colorado.gov/bill_files/114184/download",
+   "accessed_utc": "2026-12-13T00:05:14Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/114867/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d7a1e29476474bf4f97d1705e947f9ebb846a93e387334cdce0df52efdbde9a1",
+   "bytes": 128801,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_SB53.txt",
+   "text_sha256": "6b54483344bdb88a531ed9a41bc0f80ce1ff3612e98e853cbe6df9684abe38e3",
+   "lines": 94,
+   "pages": 4
   },
   "2026-SB109": {
    "number": "SB 109",
@@ -16432,7 +16667,1500 @@
    "text_sha256": "6e9904b71e82264956c9b16ada89d8bc8655b83c02c790e8c412508f184486c2",
    "lines": 203,
    "pages": 7
+  },
+  "2024-HB1007": {
+   "number": "HB 1007",
+   "session": "2024 Regular Session",
+   "title": "Prohibit Residential Occupancy Limits",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-04-15",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1007/2024",
+   "state_url": "https://leg.colorado.gov/bills/hb24-1007",
+   "history_last": [
+    {
+     "date": "2024-04-08",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-04-09",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-04-10",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-04-15",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-10",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_en2.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-03-18",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-03-19",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-04-04",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_enr.pdf",
+   "accessed_utc": "2026-12-12T23:46:42Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "9c70cd8fbb2e411709605863166112cf04d720c54e3ae3602294924523c02ff6",
+   "bytes": 122468,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_HB1007.txt",
+   "text_sha256": "e1243434f568f0e4055efb89386bc5b905f60b260cd5f01a20610e5809b9cfff",
+   "lines": 61,
+   "pages": 3
+  },
+  "2024-HB1463": {
+   "number": "HB 1463",
+   "session": "2024 Regular Session",
+   "title": "Restrictions on Tap Fees",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-06-05",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1463/2024",
+   "state_url": "https://leg.colorado.gov/bills/hb24-1463",
+   "history_last": [
+    {
+     "date": "2024-05-21",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-06-05",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-23",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-03",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_rr2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-05-20",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_enr.pdf",
+   "accessed_utc": "2026-12-12T23:46:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "567c7149af297ebbe1e194171229ca007925b9f8de3a4e3b84005eaf81ae07a3",
+   "bytes": 120284,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_HB1463.txt",
+   "text_sha256": "2b2fb1ab4e43673977fc66530d058ac9dc715c55b87768a5b5e0c61730800c28",
+   "lines": 55,
+   "pages": 3
+  },
+  "2025-HB1211": {
+   "number": "HB 1211",
+   "session": "2025 Regular Session",
+   "title": "Tap Fees Imposed by Special Districts",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-05-09",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1211/2025",
+   "state_url": "https://leg.colorado.gov/bills/hb25-1211",
+   "history_last": [
+    {
+     "date": "2025-05-06",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-05-06",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-06",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-05-09",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-11",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-14",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-02",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_enr.pdf",
+   "accessed_utc": "2026-12-12T23:46:51Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "19e8bd7ab3de163e49f9640c1bb2eb341a667ae285075a44b3c56b8510865250",
+   "bytes": 129861,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_HB1211.txt",
+   "text_sha256": "a0a232d521270dfba360aeb5888e1cea71f5ddb62d2b674fdb68805c6fea4c09",
+   "lines": 109,
+   "pages": 4
+  },
+  "2023-SB166": {
+   "number": "SB 166",
+   "session": "2023 Regular Session",
+   "title": "Establishment Of A Wildfire Resiliency Code Board",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB166/2023",
+   "state_url": "https://leg.colorado.gov/bills/sb23-166",
+   "history_last": [
+    {
+     "date": "2023-05-03",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-14",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-04-26",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-04-26",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-02",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_enr.pdf",
+   "accessed_utc": "2026-12-12T23:46:54Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "1bda77ecf7fd2de73e62b041a9e4285bf03fcc73bc4fa078d93dc08ab7601277",
+   "bytes": 176717,
+   "raw_text": "data/raw/bills/ledger/co/CO_2023_SB166.txt",
+   "text_sha256": "ec171f87a0d9a41770fb13c9c18b9a7ec144a053d488dd13f9518f426fed2c04",
+   "lines": 492,
+   "pages": 16
+  },
+  "2025-SB142": {
+   "number": "SB 142",
+   "session": "2025 Regular Session",
+   "title": "Changes to Wildfire Resiliency Code Board",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-06-03",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB142/2025",
+   "state_url": "https://leg.colorado.gov/bills/sb25-142",
+   "history_last": [
+    {
+     "date": "2025-05-13",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-05",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-28",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-03",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-12",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-12",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_enr.pdf",
+   "accessed_utc": "2026-12-12T23:46:58Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "b91a780bc79edacba413b7a4d43c2ab7403d3234c8760108c08c96a13d3f9f18",
+   "bytes": 124919,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_SB142.txt",
+   "text_sha256": "b2420ca86c923bba09ea20f5c86954a33c0ae77c671591cd2b00f12e197e9680",
+   "lines": 98,
+   "pages": 4
+  },
+  "2025-SB180": {
+   "number": "SB 180",
+   "session": "2025 Regular Session",
+   "title": "Population Growth Calculation",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-03-31",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB180/2025",
+   "state_url": "https://leg.colorado.gov/bills/sb25-180",
+   "history_last": [
+    {
+     "date": "2025-03-28",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-03-28",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-03-28",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-03-31",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-24",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-03",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_rn4.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-20",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "1e17d2c8f73ac5c91ab39f4a693154672e9cd01ed61c029c3ed6edbab18d720b",
+   "bytes": 131806,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_SB180.txt",
+   "text_sha256": "c7504a2f9e9f83905e2dee960b7540c1fa936ca0897984bb704171d2d371b10d",
+   "lines": 143,
+   "pages": 5
+  },
+  "2025-HB1269": {
+   "number": "HB 1269",
+   "session": "2025 Regular Session",
+   "title": "Building Decarbonization Measures",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-05-20",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1269/2025",
+   "state_url": "https://leg.colorado.gov/bills/hb25-1269",
+   "history_last": [
+    {
+     "date": "2025-05-16",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-16",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-05-16",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-05-20",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-22",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-23",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_rer.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_rr2.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-16",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:04Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "e68c7f503c5dbde3959c92b6aaa2e2a3f2138f8deccfc4860de0fe9779492d58",
+   "bytes": 224756,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_HB1269.txt",
+   "text_sha256": "c95d099e07f2e35759ff9e07c9204db400668822941f90563e1d94a25c56c3ea",
+   "lines": 740,
+   "pages": 24
+  },
+  "2025-SB182": {
+   "number": "SB 182",
+   "session": "2025 Regular Session",
+   "title": "Embodied Carbon Reduction",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB182/2025",
+   "state_url": "https://leg.colorado.gov/bills/sb25-182",
+   "history_last": [
+    {
+     "date": "2025-05-01",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-02",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-05-02",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-16",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-17",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-01",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-01",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:07Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "127fcff5acad2b9834a77b4af15124fd42d7b6529dd8d3a4f5bfbcf7977aee97",
+   "bytes": 126945,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_SB182.txt",
+   "text_sha256": "b00a489bd9ad5d4d64f634558813cff90986d8f4b9cb25aa4f202df37200bf11",
+   "lines": 89,
+   "pages": 4
+  },
+  "2025-SB313": {
+   "number": "SB 313",
+   "session": "2025 Regular Session",
+   "title": "Proposition 123 Revenue Uses",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-05-30",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB313/2025",
+   "state_url": "https://leg.colorado.gov/bills/sb25-313",
+   "history_last": [
+    {
+     "date": "2025-05-13",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-05-30",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-29",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-30",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-01",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-12",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-12",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:10Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "029b96ddaeca45ad790f9d2653e8d7a168ecc31c02bf7f7563c696ab28e9814c",
+   "bytes": 142688,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_SB313.txt",
+   "text_sha256": "9bab509b41b462b5c9f2c51a55a3c8b7b0c5496a1b6ae26a6c95bbb2a82b56a0",
+   "lines": 227,
+   "pages": 7
+  },
+  "2026-SB40": {
+   "number": "SB 40",
+   "session": "2026 Regular Session",
+   "title": "Affordable Home Ownership Program",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+   "bill_record": "read",
+   "status_date": "2026-05-06",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB040/2026",
+   "state_url": "https://leg.colorado.gov/bills/SB26-040",
+   "history_last": [
+    {
+     "date": "2026-04-27",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2026-04-27",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2026-04-27",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2026-05-06",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/110962/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/113857/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/113889/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/114917/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/115002/download"
+    },
+    {
+     "type": "Enrolled",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/115256/download"
+    },
+    {
+     "type": "Chaptered",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116002/download"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "1969-12-31",
+   "url": "https://leg.colorado.gov/bill_files/115256/download",
+   "accessed_utc": "2026-12-13T00:05:22Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/116002/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "66845592cc13f42dc79bcb83cec567dc99d1615df88accec1161bb937744461f",
+   "bytes": 148614,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_SB40.txt",
+   "text_sha256": "7ce2bdca9d878b095a8c947675f4b5746d854c6718e7fc6a1c66f40c1b97142a",
+   "lines": 297,
+   "pages": 9
+  },
+  "2026-HB1269": {
+   "number": "HB 1269",
+   "session": "2026 Regular Session",
+   "title": "Transit Access",
+   "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1269/2026",
+   "state_url": "https://leg.colorado.gov/bills/HB26-1269",
+   "history_last": [
+    {
+     "date": "2026-05-21",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2026-05-21",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2026-05-21",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/112351/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/113669/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/113695/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116033/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116118/download"
+    },
+    {
+     "type": "Enrolled",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116604/download"
+    },
+    {
+     "type": "Chaptered",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116745/download"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "1969-12-31",
+   "url": "https://leg.colorado.gov/bill_files/116604/download",
+   "accessed_utc": "2026-12-13T00:05:30Z",
+   "verdict": "read",
+   "image_only": {
+    "type": "Chaptered",
+    "url": "https://leg.colorado.gov/bill_files/116745/download"
+   },
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4742c93dc717c859cd60bb30e50ce3c3e12283948008e196b646d441d1fbc27b",
+   "bytes": 153206,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_HB1269.txt",
+   "text_sha256": "2401b366e91174f8313f667fb3bb8098741c8dbf65beba24cf3f862f7774c503",
+   "lines": 323,
+   "pages": 11
+  },
+  "2024-HB1091": {
+   "number": "HB 1091",
+   "session": "2024 Regular Session",
+   "title": "Fire-Hardened Building Materials in Real Property",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-03-12",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1091/2024",
+   "state_url": "https://leg.colorado.gov/bills/hb24-1091",
+   "history_last": [
+    {
+     "date": "2024-03-04",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-03-04",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-03-05",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-03-12",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-05",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-02-22",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-29",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-29",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:20Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "1fef331a96f9a58f87fbbeadb4ee1fb2e5be1843c1ceaaea709047ac964eb4c7",
+   "bytes": 135761,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_HB1091.txt",
+   "text_sha256": "9b6fcbb219f9a2e4b80ceb74a6bedcd023976ee039a972d9ccee8619efbb63d7",
+   "lines": 148,
+   "pages": 6
+  },
+  "2024-HB1172": {
+   "number": "HB 1172",
+   "session": "2024 Regular Session",
+   "title": "County Revitalization Authorities",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-06-04",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1172/2024",
+   "state_url": "https://leg.colorado.gov/bills/hb24-1172",
+   "history_last": [
+    {
+     "date": "2024-05-23",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-05-23",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-05-23",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-06-04",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-08",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-04-16",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-04-17",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-21",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-05-21",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "969a47370d67b35753fd5ec226c8819111e5a19bc206ccb0e681c394eb4acd86",
+   "bytes": 381312,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_HB1172.txt",
+   "text_sha256": "73e4442bccd3d3950db77ba5941f5b6ea3bd562b8cd137ba292533d27cf305b5",
+   "lines": 2208,
+   "pages": 65
+  },
+  "2025-HB1029": {
+   "number": "HB 1029",
+   "session": "2025 Regular Session",
+   "title": "Municipal Authority over Certain Land",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-03-26",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1029/2025",
+   "state_url": "https://leg.colorado.gov/bills/hb25-1029",
+   "history_last": [
+    {
+     "date": "2025-03-19",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-03-20",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-03-20",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-03-26",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-08",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-01-24",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-01-27",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-17",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "0f003a06eba72b8a9f59620dc0f870d3f601b0c3e4c851be5d1a0691307a2e5d",
+   "bytes": 122023,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_HB1029.txt",
+   "text_sha256": "e9e867bb29245f3bcc2c71ce05d323fcb2d0edf440a2ef136a8f669ba57b13da",
+   "lines": 68,
+   "pages": 3
+  },
+  "2026-SB137": {
+   "number": "SB 137",
+   "session": "2026 Regular Session",
+   "title": "Measures to Reduce Administrative Burdens",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2026-05-14",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB137/2026",
+   "state_url": "https://leg.colorado.gov/bills/SB26-137",
+   "history_last": [
+    {
+     "date": "2026-05-04",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2026-05-05",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2026-05-05",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2026-05-14",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/113170/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/114368/download"
+    },
+    {
+     "type": "Engrossed",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/114473/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/115279/download"
+    },
+    {
+     "type": "Amended",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/115371/download"
+    },
+    {
+     "type": "Enrolled",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/115663/download"
+    },
+    {
+     "type": "Chaptered",
+     "date": "1969-12-31",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/bill_files/116488/download"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "1969-12-31",
+   "url": "https://leg.colorado.gov/bill_files/116488/download",
+   "accessed_utc": "2026-12-12T23:47:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "49dae76eb41b91162bb2897e438bca7297a70904bca02b6d3a40b77b2507c55b",
+   "bytes": 2070323,
+   "raw_text": "data/raw/bills/ledger/co/CO_2026_SB137.txt",
+   "text_sha256": "be1bb2ed12841ddcdd133b48e3b548766f59f17f518bb3a79da12635ef122f86",
+   "lines": 113,
+   "pages": 4
+  },
+  "2024-SB32": {
+   "number": "SB 32",
+   "session": "2024 Regular Session",
+   "title": "Methods to Increase the Use of Transit",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-05-17",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB032/2024",
+   "state_url": "https://leg.colorado.gov/bills/sb24-032",
+   "history_last": [
+    {
+     "date": "2024-05-09",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-10",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-23",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_rv2.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-09",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-05-09",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:35Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "14142a8c2663619e20ab721f61ed7dfa1e4c7668e3916568c5bbac9259b4790c",
+   "bytes": 189012,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_SB32.txt",
+   "text_sha256": "e03494115ea4aebd6258e059b852975f041f167cb8c018e18dc88c60eadb4b4a",
+   "lines": 610,
+   "pages": 19
+  },
+  "2025-HB1198": {
+   "number": "HB 1198",
+   "session": "2025 Regular Session",
+   "title": "Regional Planning Roundtable Commission",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2025-06-03",
+   "legiscan_url": "https://legiscan.com/CO/bill/HB1198/2025",
+   "state_url": "https://leg.colorado.gov/bills/hb25-1198",
+   "history_last": [
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-13",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-10",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-17",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-21",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-01",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-13",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-13",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:39Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "33c1aab25f95b1e9c30e6fa4bf959bd68ca73d33f5200a7c223e923bd2a0ce1e",
+   "bytes": 144799,
+   "raw_text": "data/raw/bills/ledger/co/CO_2025_HB1198.txt",
+   "text_sha256": "2d06f2187df679a5ecf9938cf2e762cf4bdce922042722cb039517b5b6fb2008",
+   "lines": 239,
+   "pages": 9
+  },
+  "2024-SB179": {
+   "number": "SB 179",
+   "session": "2024 Regular Session",
+   "title": "Floodplain Management Program",
+   "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+   "bill_record": "read",
+   "status_date": "2024-06-06",
+   "legiscan_url": "https://legiscan.com/CO/bill/SB179/2024",
+   "state_url": "https://leg.colorado.gov/bills/sb24-179",
+   "history_last": [
+    {
+     "date": "2024-05-08",
+     "action": "Signed by the Speaker of the House"
+    },
+    {
+     "date": "2024-05-08",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-05-08",
+     "action": "Sent to the Governor"
+    },
+    {
+     "date": "2024-06-06",
+     "action": "Governor Signed"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_01.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-12",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_eng.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-15",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_ren.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-04-27",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_rev.pdf"
+    },
+    {
+     "type": "Amended",
+     "date": "2024-04-29",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_rer.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_enr.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-05-06",
+   "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_enr.pdf",
+   "accessed_utc": "2026-12-12T23:47:42Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "4df5260b3f2a155ae6ee1e7b27a3c091fdc21bcddcaf6439cd5b82c207d04eec",
+   "bytes": 124429,
+   "raw_text": "data/raw/bills/ledger/co/CO_2024_SB179.txt",
+   "text_sha256": "902ab62ce5180d26aaed9e8f64fcdc87a5288aff3b3e0a4799712f3ada783aa7",
+   "lines": 71,
+   "pages": 3
   }
  },
- "finished_utc": "2026-12-12T22:42:44Z"
+ "finished_utc": "2026-12-12T22:42:44Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-12T23:47:44Z",
+   "bills": [
+    "2024-HB1007",
+    "2024-HB1463",
+    "2025-HB1211",
+    "2023-SB166",
+    "2025-SB142",
+    "2025-SB180",
+    "2025-HB1269",
+    "2025-SB182",
+    "2025-SB313",
+    "2026-SB40",
+    "2026-HB1269",
+    "2024-HB1091",
+    "2024-HB1172",
+    "2025-HB1029",
+    "2026-SB137",
+    "2024-SB32",
+    "2025-HB1198",
+    "2024-SB179"
+   ],
+   "why": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)"
+  },
+  {
+   "utc": "2026-12-13T00:05:32Z",
+   "bills": [
+    "2026-HB1065",
+    "2026-HB1145",
+    "2026-HB1224",
+    "2026-HB1313",
+    "2026-SB53",
+    "2026-SB40",
+    "2026-HB1269"
+   ],
+   "why": "the signed copy is an image only; the enrolled text from the same site"
+  }
+ ]
 }
