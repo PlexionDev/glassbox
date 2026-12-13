@@ -121,7 +121,9 @@ export function gazetteerCounties(fips: string, text?: string): { geoid: string;
  */
 export interface CountyCoverage { state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string }
 export function countyCoverage(run: J, all: { geoid: string; name: string }[]): CountyCoverage {
-  const fitted = (run.baseline.counties as J[]).map((c) => String(c.geoid));
+  // D-488 (sigma lane, found by the regeneration): a statewide pseudo-county (geoid <state>000: permits the Census files
+  // keep outside any county, as in Maine, Michigan, New Mexico and Oregon) is fitted but is not a county, so it is not counted
+  const fitted = (run.baseline.counties as J[]).map((c) => String(c.geoid)).filter((g) => !g.endsWith("000"));
   const excluded = run.excluded_counties as J[];
   const inRun = new Set([...fitted, ...excluded.map((c) => String(c.geoid))]);
   if (all.length && !fitted.every((g) => all.some((c) => c.geoid === g))) throw new Error("a fitted county is not in the Gazetteer");
@@ -150,7 +152,8 @@ export function coverageSentence(cc: CountyCoverage, name: string): string {
 export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[], cc?: CountyCoverage): J[] {
   const nCounties = (run.baseline.counties as J[]).length;
   const cov = cc ?? countyCoverage(run, []);
-  if ((run.eligible_lots.counties as J[]).length !== cov.fitted) throw new Error(`${def.abbr}: the eligible-lot table does not cover exactly the fitted counties`);
+  // the statewide pseudo-county is left out here as in countyCoverage (D-488 (sigma lane))
+  if ((run.eligible_lots.counties as J[]).filter((c) => !String(c.geoid).endsWith("000")).length !== cov.fitted) throw new Error(`${def.abbr}: the eligible-lot table does not cover exactly the fitted counties`);
   const lots = count(run, "/eligible_lots/counties", "basis", ["parcel count"]);
   const lotsNat = count(run, "/eligible_lots/counties", "basis", ["national estimate"]);
   const room = count(run, "/eligible_lots/counties", "lot_room_basis", ["county parcel lot areas"]);
@@ -160,7 +163,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
   const zSib = count(run, "/zoning_single_family_only_share/counties", "basis", zVals.filter((v) => /sibling/.test(v) && !/no sibling/.test(v)));
   const zNone = count(run, "/zoning_single_family_only_share/counties", "basis", zVals.filter((v) => /no sibling/.test(v)));
   const excluded = (run.excluded_counties as J[]).map((c) => String(c.name));
-  const feesMissing = (run.not_estimated_outputs as J[]).some((x) => x.output === "fee_companion_documented_fees");
+  const feesMissing = ((run.not_estimated_outputs ?? []) as J[]).some((x) => x.output === "fee_companion_documented_fees");
   const demand = (run.demand_absorption.counties as J[]).length;
   const tax = (run.value_gap.counties as J[]);
   const own = state(catalog, def.abbr);
