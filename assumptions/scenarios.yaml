@@ -264,7 +264,7 @@ parameters:
     value: 0.57
     distribution: { type: two_piece_uniform, min: 0.29, median: 0.57, max: 2.0 }
     units: standard deviation of log(yield on cost)
-    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json); upper range widened by D-057 and E-037; lower end widened toward the long-run construction literature by E-072 (W1 K1, D-113); D-488 (fitted central and draw median made to agree)
+    source: Fitted to California county ADU permits, tuning split (validation/sigma_calibration.json); upper range widened by D-057 and E-037; lower end widened toward the long-run construction literature by E-072 (W1 K1, D-113); D-486 (fitted central and draw median made to agree)
     citation: California HCD Annual Progress Reports via data.ca.gov; D-051; long-run flow price elasticities of construction in validation/evidence/k01_output_response.json (Topel and Rosen 1988; Malpezzi and Maclennan 2001; Aastveit, Albuquerque and Anundsen 2019/2023)
     rationale: >-
       Lots, owners and designs differ, so some projects pay and others do not
@@ -285,7 +285,7 @@ parameters:
       W1 K1), and at 0.29 it reaches about 3.0. Larger σ means output
       responds less to cost changes — σ is named as the decisive assumption
       in the fee and parking results; at σ = 0.29 those increments are about
-      double their value at 0.57. The draws are a two-piece uniform (D-488):
+      double their value at 0.57. The draws are a two-piece uniform (D-486):
       half between 0.29 and 0.57, half between 0.57 and 2.0, so the median
       of the draws is the fitted 0.57. The earlier triangle with these ends
       had a draw median of about 0.89, which no part of the fit supports (the
@@ -345,12 +345,12 @@ parameters:
     value: 5000
     distribution: { type: two_piece_uniform, min: 2500, median: 5000, max: 10000 }
     units: USD per space
-    source: BAE Urban Economics for the Portland Housing Bureau (2024); D-488 (stated central and draw median made to agree)
+    source: BAE Urban Economics for the Portland Housing Bureau (2024); D-486 (stated central and draw median made to agree)
     citation: "BAE 2024: surface ≈ $5,000/space"
     rationale: >-
       An extra driveway or pad on the owner's lot; no land cost. The space
       also takes yard area, which this cost does not count. Half the draws
-      lie on each side of the sourced $5,000 (two-piece uniform, D-488); the
+      lie on each side of the sourced $5,000 (two-piece uniform, D-486); the
       earlier triangle's draws had a median of about $5,670.
     evidence: derived
     evidence_table: validation/evidence/k02_parking_cost.json
