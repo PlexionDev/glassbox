@@ -18,8 +18,7 @@ export const OFF_HEADLINE_MECHANISMS = ["missing_middle", "fees", "parking", "to
 export const REQUIRED_LABEL_PHRASES: Record<(typeof OFF_HEADLINE_MECHANISMS)[number], string> = {
   missing_middle: "Treat the figure as an upper end",
   fees: "fails its check against published studies",
-  // Lead correction (2026-12-10): the one direct US study is about transit; parking wording is not yet confirmed by Paul.
-  parking: "no past reform to test against",
+  parking: "no past reform to test against", // D-488 (sigma lane): Paul's parking label; the study clause is transit's alone (app/lib/resultLabels.ts)
   tod: "no past reform to test against; the one direct US study found no effect",
 };
 

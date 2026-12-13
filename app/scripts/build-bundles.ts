@@ -284,7 +284,7 @@ export function readFirst(mechanism: string): string | null {
   if (mechanism === "adu") {
     const fa = (JSON.parse(readFileSync(join(ROOT, "validation", "final_accuracy.json"), "utf8")) as { adu_uptake: { pooled: { observed_over_estimated: number }; rule: { band: [number, number] } } }).adu_uptake;
     const g = (x: number) => String(Number(x.toPrecision(2)));
-    return `Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). ${REFORM_TEST_LINE}`;
+    return `Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
   }
   return READ_FIRST[mechanism] ?? null;
 }
@@ -811,6 +811,9 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   for (const sd of d.scenarios) {
     const ch = answers.choices.find((c) => c.id === sd.choice);
     if (!ch) throw new Error(`${s.abbr} districts: no choice ${sd.choice}`);
+    // D-488 (sigma lane, found by the regeneration): a result the run publishes no figure for (for example transit where the
+    // state's rail stations have no coordinates, D-448) has no district figures either, so it is left out of the district bundle
+    if (!ch.conditions.typical) continue;
     const run = runs[ch.run]!.run;
     const ref = answers.runs[ch.run]!;
     runIds.add(ref.run_id);

@@ -4,39 +4,46 @@
  "total": 7,
  "states": {
   "12": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 15.9
+   "changed": {},
+   "seconds": 11.8
   },
   "33": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 11.7
+   "changed": {},
+   "seconds": 8
   },
   "39": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 16.9
+   "changed": {},
+   "seconds": 12.4
   },
   "42": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 17.6
+   "changed": {},
+   "seconds": 12.9
   },
   "48": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 28.8
+   "changed": {},
+   "seconds": 22.1
   },
   "53": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 13.3
+   "changed": {},
+   "seconds": 9.7
   },
   "06": {
-   "status": "match",
+   "status": "accepted (D-488 (sigma lane))",
    "report": "match",
-   "seconds": 15.3
+   "changed": {},
+   "seconds": 11.4
   }
  }
 }

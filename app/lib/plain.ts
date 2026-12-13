@@ -233,6 +233,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
   "D-458": d("bust-year widening left out of model version 6"),
+  "D-488": d("the spread of project returns drawn around its fitted value"),
   "D-455": d("older accuracy confirmation labelled a historical record"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
@@ -420,7 +421,7 @@ export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust year
 
 /**
  * Why a state's current-law median sits above the stated rule (lane f6/headline, second judging round: Pennsylvania's
- * 138,620 is about a tenth above five times its 2023 to 2025 average and above the sum of its county medians). Said
+ * 138,064 (138,620 before the σ correction) is about a tenth above five times its 2023 to 2025 average and above the sum of its county medians). Said
  * beside the state figure and in the Model and Assumptions Overview. No figure is computed here; the Pennsylvania clause
  * is a rounded statement of the economist's check, which tests/app/headline-honesty.test.ts recomputes from the bundles.
  */
