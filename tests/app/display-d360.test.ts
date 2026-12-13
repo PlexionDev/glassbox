@@ -28,9 +28,10 @@ const BANNED = /engine|predict|algorithm|smart|proprietary|guarantee|magic|black
 test("the answer sentence names its range and says what it is, without promising a hit rate (D-480)", () => {
   const base = { area: "Pennsylvania", period: "2027 to 2031", economy: "typical" as const, kind: "official" as const };
   const a = answerLine({ ...base, policy: "HB 2185", q: [3530, 6364, 10398], current: null });
-  assert.match(a, /about 6,364 homes .* relative to current law, with a range of 3,530 to 10,398 \(the result falls inside it in four of every five of the model's simulated futures\)\.$/);
+  // D-537: home counts shown to people are rounded by the display rule (6,364 shows as 6,400; 169,533 as 170,000)
+  assert.match(a, /about 6,400 homes .* relative to current law, with a range of 3,500 to 10,400 \(the result falls inside it in four of every five of the model's simulated futures\)\.$/);
   const c = answerLine({ ...base, policy: null, q: null, current: [120694, 138620, 169533] });
-  assert.match(c, /a range of 120,694 to 169,533/);
+  assert.match(c, /a range of 121,000 to 170,000/);
   assert.ok(a.includes(OUTSIDE_RANGE) && c.includes(OUTSIDE_RANGE));
   // a place the bill does not reach has no zero-width range; an uncertain reading says so
   assert.doesNotMatch(answerLine({ ...base, policy: "Transit", q: [0, 0, 0], current: null, reach: "not_reached" }), /between|range of/);

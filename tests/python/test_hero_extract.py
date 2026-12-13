@@ -78,7 +78,7 @@ def test_pa_and_nh_show_their_published_baselines(tmp_path, monkeypatch):
     monkeypatch.delenv("GLASSBOX_FREEZE3_OUTPUTS", raising=False)
     d = json.loads((ROOT / FILES[0]).read_text())
     pa = next(b for b in d["baselines"] if b["abbr"] == "PA")
-    # D-486 (sigma lane): the published PA baseline moved through the rate multipliers (was 138620)
+    # D-488 (sigma lane): the published PA baseline moved through the rate multipliers (was 138620)
     assert pa["p50"] == 138064 and d["runs"][pa["run"]]["committed"] and d["runs"][pa["run"]]["draws"] == 5000
     root = _tree(tmp_path)
     _edit(root, lambda x: next(b for b in x["baselines"] if b["abbr"] == "PA").__setitem__("p50", 138036))

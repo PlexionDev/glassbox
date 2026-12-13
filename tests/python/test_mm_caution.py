@@ -154,7 +154,7 @@ def test_alternative_estimate_follows_the_e074_record():
              150: "one hundred and fifty", 160: "one hundred and sixty", 170: "one hundred and seventy", 180: "one hundred and eighty"}
     for fips, step in (("42", 100), ("33", 10)):
         v = e074_p50(fips)
-        # D-486 (sigma lane): halves round up, as everywhere else the figure is shown (briefs.fmt_sig, the display figures)
+        # D-488 (sigma lane): halves round up, as everywhere else the figure is shown (briefs.fmt_sig, the display figures)
         assert f"about {words[int(math.floor(v / step + 0.5) * step)]} homes on the current model version" in law[fips], fips
 
 

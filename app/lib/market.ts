@@ -59,25 +59,27 @@ export function paTurnRows(w: WorkspaceFile, geo: Geo, policy: PolicyId, chosen:
 }
 
 /** New Hampshire: the state from its answer bundle; districts from its district bundle (typical economy only). */
-export function nhTurnRows(a: AnswersFile, b: Bundle, geo: Geo, choice: Choice | null, chosen: Economy): TurnRow[] {
+export function nhTurnRows(a: AnswersFile, b: Bundle | null, geo: Geo, choice: Choice | null, chosen: Economy, st: { abbr: string; name: string } = { abbr: "NH", name: "New Hampshire" }): TurnRow[] {
+  // New Hampshire first; D-535: any state but Pennsylvania, from its answer and district bundles
   const district = geo.kind === "house" || geo.kind === "senate";
+  const f = st.abbr.toLowerCase();
   return TURN_ECONOMIES.map((e) => {
     let current: TurnCell;
     let added: TurnCell | null = null;
     if (district) {
-      current = cell(null, "", "the New Hampshire district bundle has no current-law path by district");
+      current = cell(null, "", `the ${st.name} district bundle has no current-law path by district`);
       if (choice) {
-        const has = e === "typical" && b.draws.districts[geo.kind as Chamber]?.[geo.id!]?.[choice.id] !== undefined;
-        const s = has ? statFor(b, geo.kind as Chamber, geo.id!, choice.id) : null;
-        added = cell(s ? [s.p10, s.p50, s.p90] : null, "bundles/nh/districts/draws.json",
-          e === "typical" ? "the district bundle covers the ADU and missing-middle benchmarks only" : "districts are stored under the typical economy only");
+        const has = e === "typical" && !!b && b.draws.districts[geo.kind as Chamber]?.[geo.id!]?.[choice.id] !== undefined;
+        const s = has ? statFor(b!, geo.kind as Chamber, geo.id!, choice.id) : null;
+        added = cell(s ? [s.p10, s.p50, s.p90] : null, `bundles/${f}/districts/draws.json`,
+          e === "typical" ? "the district bundle has no figure for this choice" : "districts are stored under the typical economy only");
       }
     } else {
       const base = e === "typical" ? a.context.baseline_five_year : a.choices.find((c) => c.conditions[e]?.baseline_five_year)?.conditions[e]?.baseline_five_year ?? null;
-      current = cell(base ? [base.p10, base.p50, base.p90] : null, `bundles/nh/answers.json (${e} current-law path)`, "no stored current-law path for this economy");
+      current = cell(base ? [base.p10, base.p50, base.p90] : null, `bundles/${f}/answers.json (${e} current-law path)`, "no stored current-law path for this economy");
       if (choice) {
         const c = choice.conditions[e]?.five_year;
-        added = cell(c ? [c.p10, c.p50, c.p90] : null, `bundles/nh/answers.json (${choice.id}, ${e})`, "not in the run for this economy");
+        added = cell(c ? [c.p10, c.p50, c.p90] : null, `bundles/${f}/answers.json (${choice.id}, ${e})`, "not in the run for this economy");
       }
     }
     return { economy: e, chosen: e === chosen, current, added, note: noteFor(e, choice?.mechanism, added) };
