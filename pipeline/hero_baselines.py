@@ -55,6 +55,23 @@ def se_median(q: dict, n: int) -> float:
     return (g["p55"] - g["p45"]) / (0.2 * math.sqrt(n))
 
 
+HELD_BACK = "MT"  # Montana: held back and sealed; never run, read or written here in any mode (D-535)
+
+
+def state_codes(only: str | None) -> dict[str, str]:
+    """The states this run covers: every state and DC but Montana, or the --only list. Montana is refused outright, and a
+    default call leaves it out, so no call of this script runs, reads or writes Montana's run file or extract."""
+    if only is None:
+        return {k: v for k, v in CODE.items() if k != HELD_BACK}
+    want = [s.strip().upper() for s in only.split(",") if s.strip()]
+    if HELD_BACK in want:
+        raise SystemExit("--only: Montana is held back and sealed; its run file is never read or written here")
+    bad = [s for s in want if s not in CODE]
+    if bad:
+        raise SystemExit(f"--only: unknown states {bad}")
+    return {s: CODE[s] for s in want}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="outputs/hero_baselines", help="folder with the 5,000-draw run_<code>.json files")
@@ -71,15 +88,7 @@ def main() -> None:
     ap.add_argument("--same-or-stop", action="store_true", help="with --write: an extract that already exists must come out "
                     "byte for byte the same; any difference stops the run before anything is written (D-535)")
     a = ap.parse_args()
-    codes = dict(CODE)
-    if a.only is not None:
-        want = [s.strip().upper() for s in a.only.split(",") if s.strip()]
-        if "MT" in want:
-            raise SystemExit("--only: Montana is held back and sealed; its run file is never read or written here")
-        bad = [s for s in want if s not in CODE]
-        if bad:
-            raise SystemExit(f"--only: unknown states {bad}")
-        codes = {s: CODE[s] for s in want}
+    codes = state_codes(a.only)
     runs_dir = Path(a.runs) if Path(a.runs).is_absolute() else ROOT / a.runs
     check_dir = Path(a.check) if Path(a.check).is_absolute() else ROOT / a.check
     if a.run:
