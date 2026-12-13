@@ -1,0 +1,137 @@
+{
+ "about": "The no-reform baseline against the naive rule (the last three years' average times five), copied from back-test results already on file; no back-test was rerun (pipeline/evidence_tables.py).",
+ "decision": "D-532",
+ "naive_rule": "the county's (or state's) average yearly permits over the last three years before the start year, times five",
+ "rows": [
+  {
+   "level": "County",
+   "window": "start years 2010 to 2014, 2016, 2018, 2019 (revised history)",
+   "forecasts": 23732,
+   "metric": "typical miss of the middle estimate (mean absolute log error)",
+   "model": 0.533,
+   "naive": 0.534,
+   "gain": 0.001,
+   "verdict": "tie",
+   "source": "validation/baseline_benchmarks.json#/all",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 2010 to 2014, 2016, 2018, 2019 (revised history)",
+   "forecasts": 23732,
+   "metric": "range score (lower is better)",
+   "model": 2.903,
+   "naive": 2.974,
+   "gain": 0.071,
+   "verdict": "model better",
+   "source": "validation/baseline_benchmarks.json#/all",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 2016, 2018, 2019, ranges set only from earlier outcomes",
+   "forecasts": 8900,
+   "metric": "typical miss of the middle estimate (mean absolute log error)",
+   "model": 0.514,
+   "naive": 0.516,
+   "gain": 0.002,
+   "verdict": "model better",
+   "source": "validation/baseline_benchmarks_rolling.json#/all",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 2016, 2018, 2019, ranges set only from earlier outcomes",
+   "forecasts": 8900,
+   "metric": "range score (lower is better)",
+   "model": 2.791,
+   "naive": 2.88,
+   "gain": 0.089,
+   "verdict": "model better",
+   "source": "validation/baseline_benchmarks_rolling.json#/all",
+   "note": ""
+  },
+  {
+   "level": "State",
+   "window": "start years 2016, 2018, 2019",
+   "forecasts": 149,
+   "metric": "typical miss of the state total (mean absolute log error)",
+   "model": 0.125,
+   "naive": 0.187,
+   "gain": 0.062,
+   "verdict": "model better",
+   "source": "validation/humming.json#/criteria/2/parts/0/every_benchmark/last3",
+   "note": ""
+  },
+  {
+   "level": "State",
+   "window": "start years 2010 to 2014, 2016, 2018, 2019 (revised history)",
+   "forecasts": 395,
+   "metric": "middle miss of the state total (median absolute log error)",
+   "model": 0.156,
+   "naive": 0.254,
+   "gain": 0.098,
+   "verdict": "model better",
+   "source": "validation/baseline_benchmarks.json#/statewide",
+   "note": "no standard error recorded for this comparison"
+  },
+  {
+   "level": "County",
+   "window": "start years 1995 to 2004, years one to five, scored once as a confirmation test",
+   "forecasts": 15962,
+   "metric": "typical miss of the middle estimate (mean absolute log error)",
+   "model": 0.433,
+   "naive": 0.435,
+   "gain": 0.002,
+   "verdict": "model better",
+   "source": "validation/accuracy/e188_result.json#/humming_criteria/y1_5/freeze3/3_skill/county",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 1995 to 2004, years one to five, scored once as a confirmation test",
+   "forecasts": 15962,
+   "metric": "range score, weighted (lower is better)",
+   "model": 0.346,
+   "naive": 0.343,
+   "gain": -0.003,
+   "verdict": "naive rule better",
+   "source": "validation/accuracy/e188_result.json#/humming_criteria/y1_5/freeze3/2_sharpness",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 1995 to 2004, years two to six, scored once as a confirmation test",
+   "forecasts": 13300,
+   "metric": "typical miss of the middle estimate (mean absolute log error)",
+   "model": 0.489,
+   "naive": 0.491,
+   "gain": 0.002,
+   "verdict": "model better",
+   "source": "validation/accuracy/e188_result.json#/humming_criteria/y2_6/freeze3/3_skill/county",
+   "note": ""
+  },
+  {
+   "level": "County",
+   "window": "start years 1995 to 2004, years two to six, scored once as a confirmation test",
+   "forecasts": 13300,
+   "metric": "range score, weighted (lower is better)",
+   "model": 0.398,
+   "naive": 0.395,
+   "gain": -0.003,
+   "verdict": "naive rule better",
+   "source": "validation/accuracy/e188_result.json#/humming_criteria/y2_6/freeze3/2_sharpness",
+   "note": ""
+  }
+ ],
+ "headline_check": {
+  "state": "Pennsylvania",
+  "p50": 138064,
+  "run_id": "a1c908a4dc5d",
+  "recent_per_year": 25280,
+  "above_recent_pct": 10,
+  "plain": "Pennsylvania's no-reform middle estimate sits about 10% above five times its recent yearly permits. Each county's middle is set on its own recent level; the state figure is the middle of the summed county futures, and because each county's futures lean upward, the middle of the sum sits above the sum of the recent levels.",
+  "source": "validation/external_benchmarks.json#/rows/0/comparisons/0/gap_explanation"
+ },
+ "reading": "At the county level the model ties the naive rule: its typical miss is smaller by about 0.002, far below the 0.02 a judge would call a real gain, and on the older confirmation start years the naive rule's ranges scored slightly better. At the state level the model's middle estimate beats the naive rule clearly on the later start years. The no-reform baseline is mostly the recent level carried forward."
+}

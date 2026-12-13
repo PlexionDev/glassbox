@@ -87,6 +87,8 @@ export default defineConfig({
         // D-537: check a number against a published result; presenter mode for a committee room
         check: resolve(root, "check/index.html"),
         present: resolve(root, "present/index.html"),
+        methods: resolve(root, "methods/index.html"),
+        billcheck: resolve(root, "bill-check/index.html"),
       },
     },
   },

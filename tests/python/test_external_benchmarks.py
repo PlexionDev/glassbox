@@ -114,3 +114,26 @@ def test_panel_is_current_with_the_golden_runs():
         summary = json.loads((ROOT / f"validation/golden/live/run_{r['state']}.json").read_text())["summary"]
         assert r["golden_live_p50_at_build"] == summary[_golden_key(r["headline"])], (
             f"{r['id']}: golden run moved since the panel was built; rerun pipeline.external_benchmarks")
+
+
+def test_bill_rows_lead_with_their_published_extract():
+    """Coordinator's ruling (D-532 follow-up): each ADU bill row leads with the figure the app shows, read from the bill's
+    published extract with its run ID and command; the detached-only figure stays as a labelled like-for-like line with
+    its own run ID and command; the statewide HB 2185 what-if says it has no published extract."""
+    from pipeline.external_benchmarks import EXTRACT_HEADLINE, LIKE_FOR_LIKE_LABEL, WHAT_IF_LABEL
+    by_bill = {r["bill"]: r for r in ROWS if r["bill"]}
+    for bill, (name, path, _) in EXTRACT_HEADLINE.items():
+        ex = json.loads((ROOT / f"docs/generated/runs/{name}.json").read_text())  # by name only
+        node = ex
+        for k in path:
+            node = node[k]
+        g = by_bill[bill]["glassbox"]
+        assert {k: g[k] for k in ("p10", "p50", "p90")} == {k: node[k] for k in ("p10", "p50", "p90")}, bill
+        assert g["run_id"] == ex["run_id"] and g["command"] == ex["reproduce"]["command"], bill
+        lfl = by_bill[bill]["like_for_like"]
+        assert LIKE_FOR_LIKE_LABEL in lfl["label"] and lfl["run_id"] and lfl["command"].startswith("make setup"), bill
+        assert lfl["p10"] <= lfl["p50"] <= lfl["p90"] and lfl["p50"] != g["p50"], bill
+    statewide = next(r for r in ROWS if r["id"] == "PA-HB2185statewide")
+    assert WHAT_IF_LABEL in statewide["glassbox"]["label"]
+    md = (ROOT / "docs/EXTERNAL-BENCHMARKS.md").read_text()
+    assert md.count(LIKE_FOR_LIKE_LABEL) == len(EXTRACT_HEADLINE)

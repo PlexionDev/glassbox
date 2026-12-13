@@ -12,6 +12,8 @@ import { namedCodes } from "../../lib/plain.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { FigureSources } from "./Provenance.tsx";
+import { parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
+import { BaselineSection, CalibrationSection } from "./EvidenceTables.tsx";
 
 const reader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
 
@@ -87,6 +89,9 @@ export function Scorecard() {
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
   const stateCov = stateCoverage(figs);
+  // D-532: the pooled reform calibration and the baseline against the simple rule (left out if not loaded)
+  const [ev, setEv] = useState<EvidenceFile | null>(null);
+  useEffect(() => { reader.json("evidence.json").then((x) => setEv(parseEvidence(x))).catch(() => setEv(null)); }, []);
 
   if (err) return <div role="alert" className="panel panel-error"><h1>Test record</h1><p>The test record could not be loaded, so nothing is shown.</p></div>;
   if (!f) return <p aria-live="polite">Loading the test record.</p>;
@@ -119,6 +124,7 @@ export function Scorecard() {
         <h2 id="sc-waiting">Waiting to be scored</h2>
         {waiting.map((t) => <TestCard key={t.key} f={f} t={t} />)}
       </section>}
+      {ev && <div data-evidence="1"><CalibrationSection f={ev} /><BaselineSection f={ev} /><p>The studies behind each reform and the headlines beside outside estimates are on the <a href={`${import.meta.env.BASE_URL}methods/`}>Methods and evidence</a> page.</p></div>}
       {(f.registered ?? []).length > 0 && <section aria-labelledby="sc-registered" data-registered="1">
         <h2 id="sc-registered">Registered, not yet scored</h2>
         <p>Tests that were written down in advance but have no score: each is still waiting on something it needs, or was retired without one. None of them is counted above, and none will be scored more than once.</p>
