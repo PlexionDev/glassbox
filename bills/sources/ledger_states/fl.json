@@ -223,6 +223,405 @@
    "verdict": "read",
    "bytes": 3641,
    "sha256": "9bd787c5a4842f9508144c218df0803bab6aaf221cd88af14269168d5afb9310"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1641452",
+   "accessed_utc": "2026-12-13T00:35:37Z",
+   "verdict": "read",
+   "bytes": 24805,
+   "sha256": "403e6000123c61a42fa788710b52a5ee752f45665ab7ec931f8ff644dd18d96e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1674872",
+   "accessed_utc": "2026-12-13T00:35:41Z",
+   "verdict": "read",
+   "bytes": 21424,
+   "sha256": "19be47727834d1efa5383e24652d309e605cf2b3fc97f94c39e22c558cfc6bd2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1755277",
+   "accessed_utc": "2026-12-13T00:35:44Z",
+   "verdict": "read",
+   "bytes": 27403,
+   "sha256": "757ebf65d2a0ed0dcee54e8338dc68c65fd31a0976e69862dd84b61c54b64ed1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1677593",
+   "accessed_utc": "2026-12-13T00:35:51Z",
+   "verdict": "read",
+   "bytes": 20923,
+   "sha256": "896e92937e2887d078cb509d5cbd576665937a3ef791e9729bbdf3b2fa17d9a7"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1696728",
+   "accessed_utc": "2026-12-13T00:35:54Z",
+   "verdict": "read",
+   "bytes": 17260,
+   "sha256": "e97550898572dd64a47e0af307345b58ff60a4c30c12149dc571fbeff57928b4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1704676",
+   "accessed_utc": "2026-12-13T00:35:56Z",
+   "verdict": "read",
+   "bytes": 17560,
+   "sha256": "1f046cbaca28532a2f7be210cb67f66867deeb0271b88c983741adf0f559fcab"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1677970",
+   "accessed_utc": "2026-12-13T00:35:59Z",
+   "verdict": "read",
+   "bytes": 14958,
+   "sha256": "5982ca9a33eb07390f8ae1352e982cdef794eaf0a0ac808f03cba733d9b46d87"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1746199",
+   "accessed_utc": "2026-12-13T00:36:02Z",
+   "verdict": "read",
+   "bytes": 16645,
+   "sha256": "fd17ffe23c30c0fe5860a6ecbeeeb77b7d531b4a87636a75ab5ff7b9a557714e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1725863",
+   "accessed_utc": "2026-12-13T00:36:06Z",
+   "verdict": "read",
+   "bytes": 48647,
+   "sha256": "7ae1778e8e07d2a1df48c062d4c40ab66f24c0ec0d4f02790363a6b96693d9e2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1721434",
+   "accessed_utc": "2026-12-13T00:36:11Z",
+   "verdict": "read",
+   "bytes": 31442,
+   "sha256": "00dd4ad68ccc46a90c8a94913da9539db4da9133f7c4329ab41193ac637d0633"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1781561",
+   "accessed_utc": "2026-12-13T00:36:14Z",
+   "verdict": "read",
+   "bytes": 33139,
+   "sha256": "8c08a10af0af42aeefa91bf0d278e111698e241db1b4f7e22b0d82e728608c46"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1784049",
+   "accessed_utc": "2026-12-13T00:36:18Z",
+   "verdict": "read",
+   "bytes": 19324,
+   "sha256": "6b26eaf49bcf8b6612fb6da62fda533e011e7efb9b5c43ba1c978f2ec2904002"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1784598",
+   "accessed_utc": "2026-12-13T00:36:21Z",
+   "verdict": "read",
+   "bytes": 20843,
+   "sha256": "dec61f1807258a95edc8342e1ab0cc23a1b274ac7defc8f5b80d3bdf7e478642"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1848014",
+   "accessed_utc": "2026-12-13T00:36:24Z",
+   "verdict": "read",
+   "bytes": 31744,
+   "sha256": "8537483714fef106b114fd552cfa174e77c21605186e80c48fd07672be20c1a8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1798653",
+   "accessed_utc": "2026-12-13T00:36:32Z",
+   "verdict": "read",
+   "bytes": 18327,
+   "sha256": "2452743e2439ea1a3a0c6952f1a3a4cfbe7ef222eb081149d876c06db1c7d5fa"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1799105",
+   "accessed_utc": "2026-12-13T00:36:44Z",
+   "verdict": "read",
+   "bytes": 15922,
+   "sha256": "ca57c4a2efcbeb1ac7ebed6cf6a6edd0e94d47ae512289d548d82a4e60451351"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1835265",
+   "accessed_utc": "2026-12-13T00:36:47Z",
+   "verdict": "read",
+   "bytes": 12263,
+   "sha256": "ee40bfe1c930a8036efaf52fce61b20853fe228679cfc028c2f72081ee53be65"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1834675",
+   "accessed_utc": "2026-12-13T00:36:50Z",
+   "verdict": "read",
+   "bytes": 19757,
+   "sha256": "63f255b697570c870e52f37594debe5cd312ec87a136c73fe798aff0f8495be8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1789625",
+   "accessed_utc": "2026-12-13T00:36:56Z",
+   "verdict": "read",
+   "bytes": 18608,
+   "sha256": "2b294625d2ff5972241ab4a694502a5abad02552de636f0fb5b13da92153d2b2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1783718",
+   "accessed_utc": "2026-12-13T00:36:58Z",
+   "verdict": "read",
+   "bytes": 16334,
+   "sha256": "345a944b89c0952cbdbe5507a24f5b89ef38f60cee91e7a0081db867af3c2ed5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1973157",
+   "accessed_utc": "2026-12-13T00:37:05Z",
+   "verdict": "read",
+   "bytes": 25940,
+   "sha256": "548b6248e4a9731d5d2b609735c1b1a19e01a11fdbd0df3f976b8a3ad7e93e37"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1974923",
+   "accessed_utc": "2026-12-13T00:37:10Z",
+   "verdict": "read",
+   "bytes": 24078,
+   "sha256": "e4f4789d6e80bb80fa61bd412cbe61fbbf9c33333214332a93be6ab5762c1f16"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1984274",
+   "accessed_utc": "2026-12-13T00:37:13Z",
+   "verdict": "read",
+   "bytes": 20250,
+   "sha256": "d540bfcbf91319e1e16b62d99e0fde657850709d7eb7c9034747fbd75731e18c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2018625",
+   "accessed_utc": "2026-12-13T00:37:16Z",
+   "verdict": "read",
+   "bytes": 21984,
+   "sha256": "02709f1d75e7e267b49ac153d785083f31aeb440e9c0738c38d02790509238e7"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1984625",
+   "accessed_utc": "2026-12-13T00:37:23Z",
+   "verdict": "read",
+   "bytes": 29609,
+   "sha256": "2124294476bbc8d798781872e49d8a30f70be3e259021e50136a19aa23e79385"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1987737",
+   "accessed_utc": "2026-12-13T00:37:27Z",
+   "verdict": "read",
+   "bytes": 21929,
+   "sha256": "7870bffde34489ca34de42fd0cf05781a0fd86853e1a77fdc1449fbae9791be5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1972281",
+   "accessed_utc": "2026-12-13T00:37:30Z",
+   "verdict": "read",
+   "bytes": 17383,
+   "sha256": "56f93996e30359fce341ccd465589b3c263c9f9e9bad60e2d45238f68bd76625"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1981821",
+   "accessed_utc": "2026-12-13T00:37:33Z",
+   "verdict": "read",
+   "bytes": 23943,
+   "sha256": "1b3c981c9ac49c306aff51f7b3e09b49daa7f96acd8f28d4e646c544ec990c5e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1973249",
+   "accessed_utc": "2026-12-13T00:37:36Z",
+   "verdict": "read",
+   "bytes": 14058,
+   "sha256": "47ef79bfa4fe51504cdd24f24cb0c5c7f39ccd85baf0c2f5c10164ee76c43eb5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1963657",
+   "accessed_utc": "2026-12-13T00:37:40Z",
+   "verdict": "read",
+   "bytes": 13187,
+   "sha256": "967ec38cd3259c775796ba75f2b0f730512bc2d48fda79e247e35a616756adcf"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2016571",
+   "accessed_utc": "2026-12-13T00:37:43Z",
+   "verdict": "read",
+   "bytes": 16972,
+   "sha256": "51192361f90e7d6055987b94c1df1d2d5191bde5cee2986b94a6ac1bafc02897"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1988942",
+   "accessed_utc": "2026-12-13T00:37:47Z",
+   "verdict": "read",
+   "bytes": 18668,
+   "sha256": "a62fad60602eb8bb8a91c7adfd93881fca849f0de2dc8a99a460d3a74ece7d0f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2047558",
+   "accessed_utc": "2026-12-13T00:37:50Z",
+   "verdict": "read",
+   "bytes": 18696,
+   "sha256": "345fb732cb2ab4552b24ce50e6f24bb476f087fa9e5272c7da516b586e8d5017"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2055987",
+   "accessed_utc": "2026-12-13T00:37:53Z",
+   "verdict": "read",
+   "bytes": 26855,
+   "sha256": "1e89cf3dc2593ecb9b8d72b9bb3a8b495d61d2fa19b01b32b7c6c6b902987d08"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2061161",
+   "accessed_utc": "2026-12-13T00:37:57Z",
+   "verdict": "read",
+   "bytes": 21074,
+   "sha256": "51f4289d3e44e5d56bc4e1b13002cc1b90c96829b9a7bdf0233cdc10d27359ba"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2061115",
+   "accessed_utc": "2026-12-13T00:38:00Z",
+   "verdict": "read",
+   "bytes": 22233,
+   "sha256": "56b5b1e32e3cc1a89f689dce75f4c634b87fd13c466570274d6739fc93fe6b9d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2069406",
+   "accessed_utc": "2026-12-13T00:38:03Z",
+   "verdict": "read",
+   "bytes": 29163,
+   "sha256": "fede084819a71ab516516d556835f59e3d43c5d2f30959e114da1f6ad2b23c0a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2055240",
+   "accessed_utc": "2026-12-13T00:38:07Z",
+   "verdict": "read",
+   "bytes": 17013,
+   "sha256": "10035212b4a242e9c58bd228ac6313db4c05619e8b0f294aec3ab91a9f72a9a6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2057685",
+   "accessed_utc": "2026-12-13T00:38:10Z",
+   "verdict": "read",
+   "bytes": 15079,
+   "sha256": "caec53758572cce149b6c2d0bfdfb9acc7c0e6a7b7a3b5afc535a8bf7722f42c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2065596",
+   "accessed_utc": "2026-12-13T00:38:12Z",
+   "verdict": "read",
+   "bytes": 24031,
+   "sha256": "36fb41c40f87127595e1677966244a0a958163272d4b1dcbf34a67458586924c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2065835",
+   "accessed_utc": "2026-12-13T00:38:16Z",
+   "verdict": "read",
+   "bytes": 16647,
+   "sha256": "2018c226c7c1598c2268e909010c5ae5079be1d6353a8fd7f538907da1d769f4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2148561",
+   "accessed_utc": "2026-12-13T00:38:19Z",
+   "verdict": "read",
+   "bytes": 15570,
+   "sha256": "02bb062323ff6f7b4002feca1aaea16f6f42fc87859bc59b4140263c46848742"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2125312",
+   "accessed_utc": "2026-12-13T00:38:24Z",
+   "verdict": "read",
+   "bytes": 14862,
+   "sha256": "cf16115dc0fb9df4c45f363bcbeed46ccf074b0f060da0630f10bcd31b5457a2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2047552",
+   "accessed_utc": "2026-12-13T00:38:27Z",
+   "verdict": "read",
+   "bytes": 21462,
+   "sha256": "1703d3c5e4655f77acc7d0f98245d06fe490c38bfc538fc5ee211dd5fb62f5b9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2057982",
+   "accessed_utc": "2026-12-13T00:38:30Z",
+   "verdict": "read",
+   "bytes": 18189,
+   "sha256": "de43e60c9458fd04467988e51d2ef5f7f889d4374f50b2281286b994b109307e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1636703",
+   "accessed_utc": "2026-12-13T00:38:33Z",
+   "verdict": "read",
+   "bytes": 89944,
+   "sha256": "122eccee897149ce441a4eed702900c78f595d5dc0b400fb4add449816750118"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1630916",
+   "accessed_utc": "2026-12-13T00:38:38Z",
+   "verdict": "read",
+   "bytes": 13874,
+   "sha256": "9351fc347d648aa68dc6be5021afe7bde306c72d89df9383b9706880cfc85a31"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2058705",
+   "accessed_utc": "2026-12-13T00:55:50Z",
+   "verdict": "read",
+   "bytes": 26278,
+   "sha256": "24bfe4204b4a6c11c8cf5ff1d43563ef3999443b0439d41c35bde93b28aca598"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2046311",
+   "accessed_utc": "2026-12-13T00:55:54Z",
+   "verdict": "read",
+   "bytes": 15094,
+   "sha256": "d3416edc5f05d1defd607e09b8f65e4507b2f6a267adf6aa9ae49ab3ffcb3161"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1798572",
+   "accessed_utc": "2026-12-13T00:55:57Z",
+   "verdict": "read",
+   "bytes": 16283,
+   "sha256": "b3d4a07149a9afcb99908b576032cd9af5933433065c62903b28dfdb6c4ec34a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1965049",
+   "accessed_utc": "2026-12-13T00:56:00Z",
+   "verdict": "read",
+   "bytes": 23272,
+   "sha256": "4f456ce6693955caf4556b0255ed834b980bc12e2b154fa576b9522459394167"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1703195",
+   "accessed_utc": "2026-12-13T00:56:04Z",
+   "verdict": "read",
+   "bytes": 11826,
+   "sha256": "fc281b2036930b61645bcb278666295cf4469961aac021834804efc2dfe6e56a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1930979",
+   "accessed_utc": "2026-12-13T00:56:07Z",
+   "verdict": "read",
+   "bytes": 17284,
+   "sha256": "979eef6bb5752692a892d773f2a2b4e3e78c718fb23341172ad08171a8eb0917"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1746175",
+   "accessed_utc": "2026-12-13T00:56:09Z",
+   "verdict": "read",
+   "bytes": 124238,
+   "sha256": "ec0074714c8558fa119b21cda60ab3acb213f3ce07625b7d5f902b946d1ffc91"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1834738",
+   "accessed_utc": "2026-12-13T00:56:16Z",
+   "verdict": "read",
+   "bytes": 24979,
+   "sha256": "b5c1b27371aa23c144aee034c5b4ab188f10632e822f054933961ef5f38cacdb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2016312",
+   "accessed_utc": "2026-12-13T00:56:22Z",
+   "verdict": "read",
+   "bytes": 107123,
+   "sha256": "42d833ae9d0e108c6c4fc9b9d159a1af823767b48619aa9a77b7b036a19abec9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2148556",
+   "accessed_utc": "2026-12-13T00:56:30Z",
+   "verdict": "read",
+   "bytes": 17628,
+   "sha256": "51d08bae85844a184a95d3d58505911e2177d5b71996d1b27395104f639f770f"
   }
  ],
  "sessions": [
@@ -10484,7 +10883,7 @@
    "number": "S 1730",
    "session": "2025 Regular Session",
    "title": "Affordable Housing",
-   "screened_by": "title screen",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
    "bill_record": "read",
    "status_date": "2025-06-24",
    "legiscan_url": "https://legiscan.com/FL/bill/S1730/2025",
@@ -10548,11 +10947,11 @@
    "text_type": "Enrolled",
    "text_date": "2025-05-01",
    "url": "https://www.flsenate.gov/Session/Bill/2025/1730/BillText/er/HTML",
-   "accessed_utc": "2026-12-12T22:02:01Z",
+   "accessed_utc": "2026-12-13T00:37:48Z",
    "verdict": "read",
    "format": "html",
-   "retrieved": "2026-12-12",
-   "body_sha256": "4f88c81071ea895b2f09e1e4ea239ab373f8484777ae8cb7052037b8134c0b43",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e2cd9713276963dac0c635433bee9e54e34fe8fee68fdd053334c1781ced7eec",
    "bytes": 64289,
    "raw_text": "data/raw/bills/ledger/fl/FL_2025_S1730.txt",
    "text_sha256": "b17741818217cdc3513e24b132c29ff5d1de2441ae95fb6a5bf98a4116f45531",
@@ -11246,7 +11645,3926 @@
    "text_sha256": "f38905ccbc8cbcc6a9807974f9ffb92674c20082b7fbcdafb2730b5187e1293f",
    "lines": 102,
    "pages": 1
+  },
+  "2023-H89": {
+   "number": "H 89",
+   "session": "2023 Regular Session",
+   "title": "Building Construction",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0089/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/89",
+   "history_last": [
+    {
+     "date": "2023-05-03",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-13",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter No. 2023-229"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/c2/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-05",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/89/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:35:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9ee1293e4074a63e4ce6e077511c21403f933d26b06f9650c2d236cedbb5daa2",
+   "bytes": 112550,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H89.txt",
+   "text_sha256": "a5995c6f93273e76d570db6eb50375115dc598704f4bcb5afccb7dc873fe30d3",
+   "lines": 176,
+   "pages": 6
+  },
+  "2023-H327": {
+   "number": "H 327",
+   "session": "2023 Regular Session",
+   "title": "Fire Sprinkler System Projects",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0327/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/327",
+   "history_last": [
+    {
+     "date": "2023-04-12",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-06-05",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-12",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter No. 2023-224"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/c2/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-12",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/327/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:35:42Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c2745091922ce8bc09713016bc3b934c940ab87ab9495a9044c07f4dfca4ab79",
+   "bytes": 117601,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H327.txt",
+   "text_sha256": "2edb12b675b6720125ae33503126d023c626ae0c815bbcdfc754cef47a7625f9",
+   "lines": 203,
+   "pages": 7
+  },
+  "2023-H7063": {
+   "number": "H 7063",
+   "session": "2023 Regular Session",
+   "title": "Taxation",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-05-26",
+   "legiscan_url": "https://legiscan.com/FL/bill/H7063/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/7063",
+   "history_last": [
+    {
+     "date": "2023-05-05",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-05-23",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-05-26",
+     "action": "Chapter No. 2023-157"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/7063/BillText/Filed/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/7063/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/7063/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-09",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/7063/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:35:45Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "5ce0adcc38bdb9a3551f1f2326272ecd7aa5ec8900d65043215cbcb8c7525023",
+   "bytes": 581547,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H7063.txt",
+   "text_sha256": "e495a88c9981f4e2f7b87e62e81c27876d85f4fcb943bfd2072ea9e0fc7709f5",
+   "lines": 3479,
+   "pages": 113
+  },
+  "2023-S170": {
+   "number": "S 170",
+   "session": "2023 Regular Session",
+   "title": "Local Ordinances",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-07-05",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0170/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/170",
+   "history_last": [
+    {
+     "date": "2023-05-03",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-06-26",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-29",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-07-05",
+     "action": "Chapter No. 2023-309"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-08",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/e1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-03",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/e2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-04",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-04",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/170/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:35:51Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a06fa89c4397308c2a0045385ce30c4472e1148c656c19b3e8ecfce15e862b81",
+   "bytes": 52810,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S170.txt",
+   "text_sha256": "5c7aecd5a85eaa32522e563ab62243c5cd7f6b4f511748e55304ffea9b20b6df",
+   "lines": 624,
+   "pages": 1
+  },
+  "2023-S540": {
+   "number": "S 540",
+   "session": "2023 Regular Session",
+   "title": "Local Government Comprehensive Plans",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-05-25",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0540/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/540",
+   "history_last": [
+    {
+     "date": "2023-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-05-09",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Chapter No. 2023-115"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/540/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-31",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/540/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-12",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/540/BillText/c2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-02",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/540/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/540/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:35:54Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c4e3415da15fc5ca965de38d261374216ca4bded60477eee33531d5f5fa3f0b1",
+   "bytes": 14997,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S540.txt",
+   "text_sha256": "9ae970ea5f20f77aae6a948b8380602db5ad5039bb036594afeaa738d5bd10ea",
+   "lines": 177,
+   "pages": 1
+  },
+  "2023-S718": {
+   "number": "S 718",
+   "session": "2023 Regular Session",
+   "title": "Local Government",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-29",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0718/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/718",
+   "history_last": [
+    {
+     "date": "2023-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-06-14",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-28",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-29",
+     "action": "Chapter No. 2023-305"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-13",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/718/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/718/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-25",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/718/BillText/c2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-02",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/718/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/718/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:35:57Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c236927f3333fb3df446073570faa8f9ab041ab76c6ded3ad40b67f70f2e5088",
+   "bytes": 23493,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S718.txt",
+   "text_sha256": "3dd3098645bf6ccc74bbd615b83171af98257211ed62fa2bda185c763cee5c95",
+   "lines": 276,
+   "pages": 1
+  },
+  "2023-S360": {
+   "number": "S 360",
+   "session": "2023 Regular Session",
+   "title": "Causes of Action Based on Improvements to Real Property",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-04-14",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0360/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/360",
+   "history_last": [
+    {
+     "date": "2023-03-29",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-04-13",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-04-13",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-04-14",
+     "action": "Chapter No. 2023-22"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/360/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-22",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/360/BillText/c1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-29",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/360/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-30",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/360/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-30",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/360/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:00Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d5d54161ccd286d9e7b6d39c866cab500ab11b5bafaebbcb371aab2f2b12229b",
+   "bytes": 11438,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S360.txt",
+   "text_sha256": "f9e48ef2e01e5c890d74e82d8a7aeb9ae2b6c1a2ce9f425ac24ef3df8217483e",
+   "lines": 108,
+   "pages": 1
+  },
+  "2023-S2502": {
+   "number": "S 2502",
+   "session": "2023 Regular Session",
+   "title": "Implementing the 2023-2024 General Appropriations Act",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/S2502/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/2502",
+   "history_last": [
+    {
+     "date": "2023-05-05",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter No. 2023-240, companion bill(s) passed, see CS/CS/CS/HB 799 (Ch. 2023-175), CS/CS/SB 240 (Ch. 2023-81), SB 2500 (Ch. 2023-239)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Prefiled",
+     "date": "2023-03-23",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2502/BillText/pb/HTML"
+    },
+    {
+     "type": "Introduced",
+     "date": "2023-03-29",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2502/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2502/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2502/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-09",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/2502/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:03Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a0eb76270b4293486308a822db044a3b64c2793e752b23578c0f37604044e988",
+   "bytes": 234161,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S2502.txt",
+   "text_sha256": "5184fc09196f49e6695919aed72af3c833ad7c07619278b63d12e98b4e553dc2",
+   "lines": 2909,
+   "pages": 1
+  },
+  "2023-H1379": {
+   "number": "H 1379",
+   "session": "2023 Regular Session",
+   "title": "Environmental Protection",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-01",
+   "legiscan_url": "https://legiscan.com/FL/bill/H1379/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/1379",
+   "history_last": [
+    {
+     "date": "2023-05-03",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-05-16",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-05-30",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Chapter No. 2023-169"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/c2/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-04",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/1379/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:06Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c73c20c8dd837f220166adf0486e31b5a4a2e5237526ef252c460e9de0f1c2a4",
+   "bytes": 516925,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H1379.txt",
+   "text_sha256": "5c5cee749a447f2f9f0a1ccc2b2c60f09a68b634b7872792ab922ea18c803cc6",
+   "lines": 2942,
+   "pages": 95
+  },
+  "2023-H1209": {
+   "number": "H 1209",
+   "session": "2023 Regular Session",
+   "title": "Rural Development",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-06-07",
+   "legiscan_url": "https://legiscan.com/FL/bill/H1209/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/1209",
+   "history_last": [
+    {
+     "date": "2023-05-04",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2023-05-23",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-06",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-07",
+     "action": "Chapter No. 2023-202"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/c3/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/e1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/e2/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-05",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/1209/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d3eb89de0c6b0404e093c2d97457c9a56795824242f28a77f932547bb0c971e0",
+   "bytes": 117854,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H1209.txt",
+   "text_sha256": "755d94f64081757bbabddf58719baf87bc7cfcb86e4262b529aa95f9f940e6a9",
+   "lines": 197,
+   "pages": 7
+  },
+  "2024-H267": {
+   "number": "H 267",
+   "session": "2024 Regular Session",
+   "title": "Building Regulations",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-05-17",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0267/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/267",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2024-05-07",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-16",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Chapter No. 2024-191"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-10-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-12-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/c3/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/e1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/e2/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-12",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/267/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "752cfc7e5c369a03bcf8435d42dea31285b388789d9e1569eef8ecca665cdd19",
+   "bytes": 213369,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H267.txt",
+   "text_sha256": "909ac7779e97e3952696f42def45fb7fbdd4eb499b8de3f01ac3a55c1471d539",
+   "lines": 957,
+   "pages": 31
+  },
+  "2024-H481": {
+   "number": "H 481",
+   "session": "2024 Regular Session",
+   "title": "Building Construction Regulations and System Warranties",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-05-29",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0481/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/481",
+   "history_last": [
+    {
+     "date": "2024-03-04",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-28",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-05-29",
+     "action": "Chapter No. 2024-206"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-11-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/481/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/481/BillText/c1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/481/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-04",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/481/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:19Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ceb17010979debbe388b919fdf5a0c393e59ae9f5fa6faa6ede12264ba19c77c",
+   "bytes": 125764,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H481.txt",
+   "text_sha256": "12b3b915925586f7d7f6cbca9a76164710c4764c1f147e5d209f266c447d7c42",
+   "lines": 271,
+   "pages": 9
+  },
+  "2024-H623": {
+   "number": "H 623",
+   "session": "2024 Regular Session",
+   "title": "Builder Warranties",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-04-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0623/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/623",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2024-04-02",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-04-15",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-04-16",
+     "action": "Chapter No. 2024-95"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-11-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-12-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/c2/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-11",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/623/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:22Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c6eebf9d89da661fc3b651cedcba3c4d8e407a031bbfea5b3f4ac1e840c276ee",
+   "bytes": 108086,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H623.txt",
+   "text_sha256": "8ecd921003b76d395e3abc869dcf652348f584b19dcecb3a961a57aaf052a198",
+   "lines": 131,
+   "pages": 5
+  },
+  "2024-H7073": {
+   "number": "H 7073",
+   "session": "2024 Regular Session",
+   "title": "Taxation",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-05-08",
+   "legiscan_url": "https://legiscan.com/FL/bill/H7073/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/7073",
+   "history_last": [
+    {
+     "date": "2024-03-08",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2024-05-07",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-07",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-05-08",
+     "action": "Chapter No. 2024-158; companion bill(s) passed, see CS/CS/SB 328 (Ch. 2024-188)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7073/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7073/BillText/c1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7073/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7073/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-14",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/7073/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:25Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "13abff3065579e67c084f417294a7146a1faa3407419704ba0bb8cbf63527167",
+   "bytes": 678764,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H7073.txt",
+   "text_sha256": "d5c3f2e49c42ca9ba843ad27db3a3f97da8dfbfaa5a3960f08342f63fe9fd3af",
+   "lines": 4553,
+   "pages": 147
+  },
+  "2024-S1526": {
+   "number": "S 1526",
+   "session": "2024 Regular Session",
+   "title": "Local Regulation of Nonconforming and Unsafe Structures",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-03-22",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1526/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/1526",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-03-19",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-03-22",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-03-22",
+     "action": "Chapter No. 2024-21"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1526/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-31",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1526/BillText/c1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1526/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-06",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/1526/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:32Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6234c0cfe1b1499824b86ab4b7fe0f4c71949322a34c4a34c8af7bf5e4b58f0e",
+   "bytes": 14670,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_S1526.txt",
+   "text_sha256": "2057b8d4a733eda109faad7692e36d08cf775ffe0066378f84091e6903f1fc7a",
+   "lines": 131,
+   "pages": 1
+  },
+  "2024-S1628": {
+   "number": "S 1628",
+   "session": "2024 Regular Session",
+   "title": "Local Government Actions",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-05-07",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1628/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/1628",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-04-22",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-06",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-05-07",
+     "action": "Chapter No. 2024-145"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-08",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-23",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-06",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/1628/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:44Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "53f4012aaa78c898662cd12ff6a960fde38a1973b997c608bebae325283ae1b2",
+   "bytes": 9726,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_S1628.txt",
+   "text_sha256": "cc2b080008b990b26f5299694b9ee9912eaae052ba123e7c6dfddd79011928e9",
+   "lines": 103,
+   "pages": 1
+  },
+  "2024-S7054": {
+   "number": "S 7054",
+   "session": "2024 Regular Session",
+   "title": "Private Activity Bonds",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-06-03",
+   "legiscan_url": "https://legiscan.com/FL/bill/S7054/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/7054",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-31",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-06-03",
+     "action": "Chapter No. 2024-220"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Prefiled",
+     "date": "2024-02-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7054/BillText/pb/HTML"
+    },
+    {
+     "type": "Introduced",
+     "date": "2024-02-08",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7054/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-26",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7054/BillText/c1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/7054/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-06",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/7054/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:47Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "92177c423f558d094f02418987e8c3b38c1e459dbf2e20c03237d4a4f623c445",
+   "bytes": 96432,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_S7054.txt",
+   "text_sha256": "65fe24ffade45705bab5c2d5754f485c733b435ec1a0d4390e54afce71cd564d",
+   "lines": 998,
+   "pages": 1
+  },
+  "2024-H5003": {
+   "number": "H 5003",
+   "session": "2024 Regular Session",
+   "title": "Implementing the 2024-2025 General Appropriations Act",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-06-13",
+   "legiscan_url": "https://legiscan.com/FL/bill/H5003/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/5003",
+   "history_last": [
+    {
+     "date": "2024-03-08",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-06-12",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-06-12",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-06-13",
+     "action": "Chapter No. 2024-228; companion bill(s) passed, see HB 5001 (Ch. 2024-231)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5003/BillText/Filed/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5003/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5003/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-14",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/5003/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:50Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "dade6b49c3cb4722d4534fe5998da4cc22019fd92c989186970e6d8679641f79",
+   "bytes": 632649,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H5003.txt",
+   "text_sha256": "30719af7cc40b474e4486d94eb217ede46f3680bb61bd98176eb706791beb8f6",
+   "lines": 4200,
+   "pages": 136
+  },
+  "2024-S770": {
+   "number": "S 770",
+   "session": "2024 Regular Session",
+   "title": "Improvements to Real Property",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-07-01",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0770/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/770",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-06-28",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-07-01",
+     "action": "Chapter No. 2024-273"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-12-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-07",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/e1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-07",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/e2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-07",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-07",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/770/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:36:56Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "22f5dd1b9c639b76ff8db10a498289e393436f9e4013244675aaadae051402e8",
+   "bytes": 95021,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_S770.txt",
+   "text_sha256": "4a16ccd114ba009f0105396575861f82da6ddafb6d3494b90b3c7dd33a1c9468",
+   "lines": 1122,
+   "pages": 1
+  },
+  "2024-H429": {
+   "number": "H 429",
+   "session": "2024 Regular Session",
+   "title": "Real Property",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2024-06-24",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0429/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/429",
+   "history_last": [
+    {
+     "date": "2024-02-21",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-06-07",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-06-21",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-06-24",
+     "action": "Chapter No. 2024-259"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-11-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/429/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/429/BillText/c1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/429/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-22",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/429/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:36:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0132ea1d9075aba53ae2665da26da83ae57e3fb8120d94cc32cbfda9a323448a",
+   "bytes": 119265,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H429.txt",
+   "text_sha256": "f64a004edfd577de13ad7d738edd4b578cdc7bca559f647315525962c56b98ba",
+   "lines": 215,
+   "pages": 7
+  },
+  "2025-H683": {
+   "number": "H 683",
+   "session": "2025 Regular Session",
+   "title": "Construction Regulations",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0683/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/683",
+   "history_last": [
+    {
+     "date": "2025-04-30",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-12",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-16",
+     "action": "Chapter No. 2025-140"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/c3/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-30",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/683/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:06Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "78f1afbe2506e09a98e8a9a2b16490760ee6d9696d416b3acebe339247138106",
+   "bytes": 142052,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H683.txt",
+   "text_sha256": "93988e79da786eeb12f2e946457b8011a14e2245ea9090cd2405033a1d293e4b",
+   "lines": 463,
+   "pages": 15
+  },
+  "2025-H733": {
+   "number": "H 733",
+   "session": "2025 Regular Session",
+   "title": "Brownfields",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-04",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0733/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/733",
+   "history_last": [
+    {
+     "date": "2025-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-02",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-04",
+     "action": "Chapter No. 2025-116"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/733/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/733/BillText/c1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/733/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/733/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:10Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "cdf21eb5c838cbfd8eb4d96737492414c124d8c6ab2221fd4e4a52febcd256ef",
+   "bytes": 159832,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H733.txt",
+   "text_sha256": "5c65a387833c4db2c26c06e30345d719c0e747d2c0441c6834181f5e3cc3aa9f",
+   "lines": 620,
+   "pages": 20
+  },
+  "2025-H1123": {
+   "number": "H 1123",
+   "session": "2025 Regular Session",
+   "title": "Sewer Collection Systems",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-04",
+   "legiscan_url": "https://legiscan.com/FL/bill/H1123/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/1123",
+   "history_last": [
+    {
+     "date": "2025-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-02",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-04",
+     "action": "Chapter No. 2025-117"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1123/BillText/Filed/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1123/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/1123/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d7f235fa16cf3566cc3443372d61e95d1a77c86b9b3b5c3b10263a2b152c3ca7",
+   "bytes": 93904,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H1123.txt",
+   "text_sha256": "064d4fdc14807f06f88b4650d064f2ea7aac23d066277e0148bcbe12d88434bc",
+   "lines": 23,
+   "pages": 1
+  },
+  "2025-H7031": {
+   "number": "H 7031",
+   "session": "2025 Regular Session",
+   "title": "Taxation",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-07-03",
+   "legiscan_url": "https://legiscan.com/FL/bill/H7031/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/7031",
+   "history_last": [
+    {
+     "date": "2025-06-27",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Governor vetoed specific Line Item(s)"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-07-03",
+     "action": "Chapter No. 2025-208"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/7031/BillText/Filed/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/7031/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/7031/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/7031/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:17Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6aaccdd7993542af75c16bbe1dbd911476e93f06ea603b4656c1d65808d4abf5",
+   "bytes": 728236,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H7031.txt",
+   "text_sha256": "7eb481094bed5b50b1e8111543ac5bf2330a6fb58f582cfb241b3d74e47a27f5",
+   "lines": 6217,
+   "pages": 201
+  },
+  "2025-H1215": {
+   "number": "H 1215",
+   "session": "2025 Regular Session",
+   "title": "Ad Valorem Tax Exemption",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-18",
+   "legiscan_url": "https://legiscan.com/FL/bill/H1215/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/1215",
+   "history_last": [
+    {
+     "date": "2025-05-02",
+     "action": "CS passed; YEAS 37 NAYS 0"
+    },
+    {
+     "date": "2025-05-02",
+     "action": "In Messages"
+    },
+    {
+     "date": "2025-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-18",
+     "action": "Signed by Officers and filed with Secretary of State"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1215/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1215/BillText/c1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1215/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/1215/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:24Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "409e605920570ef510c180926dd2e5c741d562fa36a1aaa6039fd5801149a0ae",
+   "bytes": 111435,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H1215.txt",
+   "text_sha256": "0c9fab4a86dcd4b709b653c146dc79e43efe607cb6235e54a54eb9cc227d1122",
+   "lines": 163,
+   "pages": 6
+  },
+  "2025-S180": {
+   "number": "S 180",
+   "session": "2025 Regular Session",
+   "title": "Emergencies",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-30",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0180/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/180",
+   "history_last": [
+    {
+     "date": "2025-05-02",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2025-06-18",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-26",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Chapter No. 2025-190"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-27",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-13",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-04",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/e1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/e2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-05",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/180/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:27Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1536c39ec62e94547e96fd6a047c028bfacf0dd11180fd516fbe4c1cd344bd12",
+   "bytes": 113814,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S180.txt",
+   "text_sha256": "c56046ed9080c2b1c4c24cfcca9a433b4e3e5f0e3fc4d5b2b2b459efd70a32e3",
+   "lines": 1381,
+   "pages": 1
+  },
+  "2025-S784": {
+   "number": "S 784",
+   "session": "2025 Regular Session",
+   "title": "Platting",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-23",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0784/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/784",
+   "history_last": [
+    {
+     "date": "2025-04-29",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-18",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-20",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-23",
+     "action": "Chapter No. 2025-164"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-17",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-02",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/c2/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/c3/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-29",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-29",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/784/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:31Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "93855e2fc3f12546bad4651db9751d98d26601f72cd4a8bbf6c7d9788637ff8e",
+   "bytes": 13574,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S784.txt",
+   "text_sha256": "e71662b4a00aa699508ad2c0ad9933cc4f95578910557d66b7d3816de56f3010",
+   "lines": 127,
+   "pages": 1
+  },
+  "2025-S1080": {
+   "number": "S 1080",
+   "session": "2025 Regular Session",
+   "title": "Local Government Land Regulation",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-25",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1080/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/1080",
+   "history_last": [
+    {
+     "date": "2025-05-01",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2025-06-18",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-24",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-25",
+     "action": "Chapter No. 2025-177"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/c1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-28",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/e1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/e2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-01",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/1080/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:34Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7a5be443032e02e58fd956964e97c997f1fee6741173d95a0ba25992285f049f",
+   "bytes": 47184,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S1080.txt",
+   "text_sha256": "0f0889cdd777beda8000f25beb2a50ad67d8cb855279457ae66923375a572158",
+   "lines": 613,
+   "pages": 1
+  },
+  "2025-S796": {
+   "number": "S 796",
+   "session": "2025 Regular Session",
+   "title": "General Permits for Distributed Wastewater Treatment Systems",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-06-23",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0796/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/796",
+   "history_last": [
+    {
+     "date": "2025-04-29",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-18",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-20",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-23",
+     "action": "Chapter No. 2025-165"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/796/BillText/Filed/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-30",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/796/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-30",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/796/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:38Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7a9985d5892e60543281ef09b6813d3cf243b00b38dc1164330906fd7ea85d9f",
+   "bytes": 10583,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S796.txt",
+   "text_sha256": "011cc93c55be4677214935458684f3ef0fadb0e46881e053daf96554692fe715",
+   "lines": 82,
+   "pages": 1
+  },
+  "2025-S582": {
+   "number": "S 582",
+   "session": "2025 Regular Session",
+   "title": "Unlawful Demolition of Historical Buildings and Structures",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-05-27",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0582/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/582",
+   "history_last": [
+    {
+     "date": "2025-04-29",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-05-16",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-05-27",
+     "action": "Chapter No. 2025-87"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-10",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/582/BillText/Filed/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-30",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/582/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-30",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/582/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:41Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f9511ded2c574012fe8ea00bb82f9a7218808308b583098038c6231aaaa3f0d7",
+   "bytes": 5267,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S582.txt",
+   "text_sha256": "50ecfc0927332f4abf49fdf0756a236b9a46163963d6988f66173090d1c1c6f4",
+   "lines": 34,
+   "pages": 1
+  },
+  "2025-S2502": {
+   "number": "S 2502",
+   "session": "2025 Regular Session",
+   "title": "Implementing the 2025-2026 General Appropriations Act",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2025-07-03",
+   "legiscan_url": "https://legiscan.com/FL/bill/S2502/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/2502",
+   "history_last": [
+    {
+     "date": "2025-06-16",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2025-06-27",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-07-03",
+     "action": "Chapter No. 2025-199, companion bill(s) passed, see SB 2500 (Ch. 2025-198), SB 2514 (Ch. 2025-204)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Prefiled",
+     "date": "2025-03-28",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2502/BillText/pb/HTML"
+    },
+    {
+     "type": "Introduced",
+     "date": "2025-04-03",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2502/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2502/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2502/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/2502/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:37:44Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ff2f6c4205ce8eddee8ec6c06824ec482799efdad3a43cba50ac4dd1ff0fed3b",
+   "bytes": 346911,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S2502.txt",
+   "text_sha256": "2c0c88c406d3e2c050ad6adcd8a980ed3913962789789d61e5c08fc3a64786ce",
+   "lines": 4455,
+   "pages": 1
+  },
+  "2026-H273": {
+   "number": "H 273",
+   "session": "2026 Regular Session",
+   "title": "Special District Funding",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-06-26",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0273/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/273",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-25",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-06-26",
+     "action": "Chapter No. 2026-167"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-10-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/273/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/273/BillText/c1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/273/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/273/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-13",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/273/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:51Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0123a84c5c00cb0d650682bfef422fae29a0104dd416610aa428021fed6db8b5",
+   "bytes": 103874,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H273.txt",
+   "text_sha256": "8f9de58550f859cc8cc0bffa00ee7b301bf1ad7c254825187b6246dbd71c2de6",
+   "lines": 105,
+   "pages": 4
+  },
+  "2026-H589": {
+   "number": "H 589",
+   "session": "2026 Regular Session",
+   "title": "Onsite Sewage Treatment and Disposal System Permits",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-05-07",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0589/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/589",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-04-30",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-05-06",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-05-07",
+     "action": "Chapter No. 2026-62"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/c3/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-13",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/589/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:54Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "14bd6d3326e85ca75efbe71009ce0cc31a953d4dd1a12b99a996ee2a3e1fc36a",
+   "bytes": 233247,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H589.txt",
+   "text_sha256": "e501d4cd7f8b20ad62c18a4bd45c3c6b368544e808a1efea8818290e27633c54",
+   "lines": 1010,
+   "pages": 33
+  },
+  "2026-H927": {
+   "number": "H 927",
+   "session": "2026 Regular Session",
+   "title": "Local Land Planning and Development",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-05-07",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0927/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/927",
+   "history_last": [
+    {
+     "date": "2026-03-05",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-04-30",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-05-06",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-05-07",
+     "action": "Chapter No. 2026-64"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/c3/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-05",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/927/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:37:58Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "db1045428d753eef1c30e190230f51bac9d25d7def90f25eb2928b45a043ca3d",
+   "bytes": 220642,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H927.txt",
+   "text_sha256": "00231974f160d43b12810df69063ede16cde0080af76f21a7dfbbcd1e869581d",
+   "lines": 1232,
+   "pages": 40
+  },
+  "2026-H929": {
+   "number": "H 929",
+   "session": "2026 Regular Session",
+   "title": "Local Government Regulation of Chickees",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-04-30",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0929/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/929",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-04-21",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-04-29",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-04-30",
+     "action": "Chapter No. 2026-55"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/929/BillText/Filed/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/929/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-12",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/929/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:38:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0e3949fe83352553ba694287b53ed81c1eccb901b9a6eeaffda0be962da40f69",
+   "bytes": 108616,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H929.txt",
+   "text_sha256": "aa339bac613f03013ae440f7363ef6dfddcd7339e8a25a29f870440b7b739f21",
+   "lines": 143,
+   "pages": 5
+  },
+  "2026-H1329": {
+   "number": "H 1329",
+   "session": "2026 Regular Session",
+   "title": "Local Government Finances",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-06-25",
+   "legiscan_url": "https://legiscan.com/FL/bill/H1329/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/1329",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-24",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-06-25",
+     "action": "Chapter No. 2026-161"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/c2/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/e1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/e2/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-13",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/1329/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:38:04Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "bbed4dc9b2cd26841bd682a2f449283e9a937644c0cabb673d6b10e8d5320665",
+   "bytes": 194521,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H1329.txt",
+   "text_sha256": "cb8212d978462937f7fd751a04b6b3d0b57ac87939ab24c980fa510ca7801e29",
+   "lines": 970,
+   "pages": 32
+  },
+  "2026-S686": {
+   "number": "S 686",
+   "session": "2026 Regular Session",
+   "title": "Agricultural Enclaves",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-04-21",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0686/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/686",
+   "history_last": [
+    {
+     "date": "2026-03-17",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-04-09",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-04-20",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-04-21",
+     "action": "Chapter No. 2026-34"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-22",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/c2/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-25",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/c3/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/686/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:08Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d24578c3b017e150a3bbee97b1543e378be8aeeb0d7e56ac56a2e6d7e42c23d6",
+   "bytes": 27952,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S686.txt",
+   "text_sha256": "39f57137114a57b2e473d04a3457e5c5387a93790eabb813e343e652e47b6193",
+   "lines": 252,
+   "pages": 1
+  },
+  "2026-S824": {
+   "number": "S 824",
+   "session": "2026 Regular Session",
+   "title": "School District Unimproved Real Property",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-06-12",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0824/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/824",
+   "history_last": [
+    {
+     "date": "2026-03-11",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-09",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-11",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-06-12",
+     "action": "Chapter No. 2026-122"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/824/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/824/BillText/c1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/824/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/824/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-11",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/824/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:10Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "15b2a859e2ad1e8cf11c8c5657768adc1faffec5547c88fcd2d2bd6fd8a945d1",
+   "bytes": 7659,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S824.txt",
+   "text_sha256": "11cc339cb399299dc8fc1b5519610c314e97dfab10769e704fc84490244d563b",
+   "lines": 67,
+   "pages": 1
+  },
+  "2026-S1134": {
+   "number": "S 1134",
+   "session": "2026 Regular Session",
+   "title": "Official Actions of Local Governments",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-04-23",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1134/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/1134",
+   "history_last": [
+    {
+     "date": "2026-03-17",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-04-21",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-04-22",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-04-23",
+     "action": "Chapter No. 2026-43"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-04",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/1134/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:13Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "02d1b2dcb1af13cb2a33883c2d76b3418a611c6a4dc8c51639db2ca5e6845e09",
+   "bytes": 31984,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S1134.txt",
+   "text_sha256": "41310fbad472e2299604c98663f5881f635630daa00ceffaeedfef31f8d4270c",
+   "lines": 296,
+   "pages": 1
+  },
+  "2026-S1180": {
+   "number": "S 1180",
+   "session": "2026 Regular Session",
+   "title": "Community Development Districts",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-06-26",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1180/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/1180",
+   "history_last": [
+    {
+     "date": "2026-03-17",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-25",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-06-26",
+     "action": "Chapter No. 2026-164"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1180/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-29",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1180/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-24",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1180/BillText/c2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/1180/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/1180/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:16Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b0a667961056285960bf808055610c6f3c7304b49bd725aa7960ab68b78b5ffa",
+   "bytes": 41299,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S1180.txt",
+   "text_sha256": "2924b64162f31f2acd49aa825494a6715efc872448aed3c07e3eabc9c736fb4b",
+   "lines": 425,
+   "pages": 1
+  },
+  "2026-H5003": {
+   "number": "H 5003",
+   "session": "2026 Fifth Special Session",
+   "title": "Implementing the 2026-2027 General Appropriations Act",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-07-01",
+   "legiscan_url": "https://legiscan.com/FL/bill/H5003/2026/X5",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026E/5003E",
+   "history_last": [
+    {
+     "date": "2026-05-29",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-23",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-29",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-07-01",
+     "action": "Chapter No. 2026-233; Companion bill(s) passed, see HB 5001E (Ch. 2026-232)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-05-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5003E/BillText/Filed/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-06-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5003E/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5003E/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-06-01",
+   "url": "https://www.flsenate.gov/Session/Bill/2026E/5003E/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:38:19Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "feb6867bb5776f028e48f8e7cfb33585c7e28d76df0893c8d30b83468bcd8024",
+   "bytes": 785477,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H5003.txt",
+   "text_sha256": "ab4d2da5259f550136aa5b8e0ce6f7c7791fbb706e97afcab5b41615afb14a2b",
+   "lines": 6354,
+   "pages": 205
+  },
+  "2026-H7031": {
+   "number": "H 7031",
+   "session": "2026 Regular Session",
+   "title": "Internal Revenue Code",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-06-12",
+   "legiscan_url": "https://legiscan.com/FL/bill/H7031/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/7031",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-09",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-11",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-06-12",
+     "action": "Chapter No. 2026-137"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/7031/BillText/Filed/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/7031/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/7031/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-13",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/7031/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:38:24Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f3849890f2a1cfe1906be5e04b2c00cd3b6b3fa751bf5e1b3f7f760e001d2621",
+   "bytes": 111588,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H7031.txt",
+   "text_sha256": "8bb8e1c2160bef7fd88472979d45deebd85867e1b68eb30ccaf0a63db1403eb9",
+   "lines": 182,
+   "pages": 6
+  },
+  "2026-S302": {
+   "number": "S 302",
+   "session": "2026 Regular Session",
+   "title": "Coastal Resiliency",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-03-20",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0302/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/302",
+   "history_last": [
+    {
+     "date": "2026-03-17",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-03-18",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-03-19",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-03-20",
+     "action": "Chapter No. 2026-1"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-10-28",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-12-04",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-06",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-19",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/302/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:27Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "3f4f3c21bc8803f6ec1027bf06f605f1d59bea090731720625b92a493242f93c",
+   "bytes": 25453,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S302.txt",
+   "text_sha256": "862c8dae590c0e971a5c819f6e2c3ad4bf7cdaf9e717a03856375e1ae43adf07",
+   "lines": 294,
+   "pages": 1
+  },
+  "2026-S848": {
+   "number": "S 848",
+   "session": "2026 Regular Session",
+   "title": "Stormwater Treatment",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2026-05-07",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0848/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/848",
+   "history_last": [
+    {
+     "date": "2026-03-17",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-04-30",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-05-06",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-05-07",
+     "action": "Chapter No. 2026-60"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-10",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-14",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-19",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/c2/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-26",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-18",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-18",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/848/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:30Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "40b3b1a8df220ccd13e2adf04d9d0eaa29323359bb5231e8e128dc7d4d19db4c",
+   "bytes": 34838,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_S848.txt",
+   "text_sha256": "55df2a8810fe9be8472c47744a2ceaee4616f8f17c0971a2bd2e77ba9a7be1f4",
+   "lines": 421,
+   "pages": 1
+  },
+  "2023-H1": {
+   "number": "H 1",
+   "session": "2023 Regular Session",
+   "title": "Education",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-03-28",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0001/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/1",
+   "history_last": [
+    {
+     "date": "2023-03-24",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-03-27",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-03-28",
+     "action": "Chapter No. 2023-16; companion bill(s) passed, see HB 5101 (Ch. 2023-245)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2022-12-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-01-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-02-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/c2/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/c3/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/c4/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-24",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/1/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:38:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7a5eee3fe88ca0a30d3576919e2053880cef46c3d84c873b9de21facc46248f9",
+   "bytes": 551601,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_H1.txt",
+   "text_sha256": "a515d7256e78ef9fe8d332af3606e7993bbaa0d18bbd38ebaffc0db6407c2813",
+   "lines": 3521,
+   "pages": 114
+  },
+  "2023-S2": {
+   "number": "S 2",
+   "session": "2023 Regular Session",
+   "title": "Relief of the Estate of Molly Parker/Department of Transportation",
+   "screened_by": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)",
+   "bill_record": "read",
+   "status_date": "2023-07-10",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0002/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/2",
+   "history_last": [
+    {
+     "date": "2023-04-28",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-06-05",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-07-10",
+     "action": "Chapter No. 2023-318"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2022-08-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-26",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-01",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/2/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:38:39Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f03df42564072a0d01a6c361b53734e84b511a8ab15c73a2580e15f86bacc482",
+   "bytes": 11275,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S2.txt",
+   "text_sha256": "6f5421790c4763aae7906efda0be032af96b029cff8d9dbde325be0a2f32ba0e",
+   "lines": 115,
+   "pages": 1
+  },
+  "2026-H755": {
+   "number": "H 755",
+   "session": "2026 Regular Session",
+   "title": "Areas of Critical State Concern",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2026-07-01",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0755/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/755",
+   "history_last": [
+    {
+     "date": "2026-03-12",
+     "action": "Ordered engrossed, then enrolled"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-30",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-07-01",
+     "action": "Chapter No. 2026-181"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/755/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/755/BillText/c1/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/755/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/755/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-13",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/755/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:55:51Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4f6901ac2c678b98ac9b3ed844a205e427ee5465cc5b0e9d5c533b5a948f30e6",
+   "bytes": 105793,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H755.txt",
+   "text_sha256": "a6272404f7fc623f686b838a2d3ea696d8dc6ca19a7f87a2ef9780cca70f5337",
+   "lines": 111,
+   "pages": 4
+  },
+  "2026-H167": {
+   "number": "H 167",
+   "session": "2026 Regular Session",
+   "title": "Former Phosphate Mining Lands",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2026-05-26",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0167/2026",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026/167",
+   "history_last": [
+    {
+     "date": "2026-03-11",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-05-22",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-05-26",
+     "action": "Chapter No. 2026-103"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-10-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/167/BillText/Filed/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026/167/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-11",
+   "url": "https://www.flsenate.gov/Session/Bill/2026/167/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:55:55Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6d21173c24f32ad4137e637b86f82dfc090e30927b517153c96cd9ecddc61b12",
+   "bytes": 105940,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H167.txt",
+   "text_sha256": "da321177360ae2588d86ae0cfd3225e6a6eaff75aa2b85196355f918b788dea1",
+   "lines": 122,
+   "pages": 4
+  },
+  "2024-S1456": {
+   "number": "S 1456",
+   "session": "2024 Regular Session",
+   "title": "Counties Designated as Areas of Critical State Concern",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2024-06-03",
+   "legiscan_url": "https://legiscan.com/FL/bill/S1456/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/1456",
+   "history_last": [
+    {
+     "date": "2024-03-05",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2024-05-31",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-06-03",
+     "action": "Chapter No. 2024-219"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1456/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-08",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1456/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-21",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1456/BillText/c2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/1456/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-05",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/1456/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:55:58Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "402e251234443c57f664f64f94070dfd9eb46e43dd653a066482db7224ef3fff",
+   "bytes": 13581,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_S1456.txt",
+   "text_sha256": "356ea69f9446e1eb70a07d492765c9e4efe258642e75f5a4ff1f0cf790d92f32",
+   "lines": 139,
+   "pages": 1
+  },
+  "2025-H551": {
+   "number": "H 551",
+   "session": "2025 Regular Session",
+   "title": "Fire Prevention",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2025-06-04",
+   "legiscan_url": "https://legiscan.com/FL/bill/H0551/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/551",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-02",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-04",
+     "action": "Chapter No. 2025-115"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/551/BillText/Filed/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/551/BillText/c1/PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-04-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/551/BillText/c2/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/551/BillText/er/PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-24",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/551/BillText/er/PDF",
+   "accessed_utc": "2026-12-13T00:56:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9069f2a53d0d8d31ac4fc813e8631ca907d495be67b9f899feec926fcfd1ec05",
+   "bytes": 111295,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_H551.txt",
+   "text_sha256": "bfc92da9285430dddc66cc1fb132b9766b6c137cffc6611a9fd0e3fa6633297c",
+   "lines": 186,
+   "pages": 6
+  },
+  "2023-S678": {
+   "number": "S 678",
+   "session": "2023 Regular Session",
+   "title": "Disposal of Property",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2023-05-25",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0678/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/678",
+   "history_last": [
+    {
+     "date": "2023-05-02",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2023-05-16",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-05-25",
+     "action": "Chapter No. 2023-116"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-10",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/678/BillText/Filed/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-02",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/678/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-02",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/678/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:05Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "2b57889518a45cad6f4c415418b1c00e1b26d40b6915d9f3b7f3f6680faa1c30",
+   "bytes": 6316,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S678.txt",
+   "text_sha256": "a3ba97de4e3eb1a5e56eb80c97599527cff65ceed72397dbac4dadf5ade77093",
+   "lines": 55,
+   "pages": 1
+  },
+  "2025-S322": {
+   "number": "S 322",
+   "session": "2025 Regular Session",
+   "title": "Property Rights",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2025-06-03",
+   "legiscan_url": "https://legiscan.com/FL/bill/S0322/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/322",
+   "history_last": [
+    {
+     "date": "2025-04-29",
+     "action": "Ordered enrolled"
+    },
+    {
+     "date": "2025-06-02",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-02",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-06-03",
+     "action": "Chapter No. 2025-112"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-21",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/322/BillText/Filed/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-20",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/322/BillText/c1/HTML"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-12",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/322/BillText/c2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-29",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/322/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-29",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/322/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:07Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f23df9e4070afa2e8ff7c0c6365aabf9be8f04f907d63d4ef14c173d9585e1a1",
+   "bytes": 35274,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S322.txt",
+   "text_sha256": "0e5a92fcf96da2506c4132decaec030f9a7982be658e4431e95d2588e3df1417",
+   "lines": 403,
+   "pages": 1
+  },
+  "2023-S2500": {
+   "number": "S 2500",
+   "session": "2023 Regular Session",
+   "title": "Appropriations",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2023-06-16",
+   "legiscan_url": "https://legiscan.com/FL/bill/S2500/2023",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2023/2500",
+   "history_last": [
+    {
+     "date": "2023-06-15",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Governor vetoed specific Line Item(s)"
+    },
+    {
+     "date": "2023-06-15",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2023-06-16",
+     "action": "Chapter No. 2023-239, companion bill(s) passed, see CS/CS/HB 1285 (Ch. 2023-167), HB 5101 (Ch. 2023-245), HB 5303 (Ch. 2023-246), SB 2502 (Ch. 2023-240), SB 2504 (Ch. 2023-241), SB 2506 (Ch. 2023-242), SB 2510 (Ch. 2023-243), SB 7018 (Ch. 2023-244), CS/SB 7024 (Ch. 2023-193), SB 7030 (Ch. 2023-265)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Prefiled",
+     "date": "2023-03-23",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/pb/HTML"
+    },
+    {
+     "type": "Introduced",
+     "date": "2023-03-30",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-03",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/e1/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/e2/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-09",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-05-09",
+   "url": "https://www.flsenate.gov/Session/Bill/2023/2500/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:10Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "78c511b99d6fc20743e41ef7f70a9207b247b908b38b6efb255f27f9cbf6738e",
+   "bytes": 1957684,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2023_S2500.txt",
+   "text_sha256": "ca4458e1da95818fee9cac4fdc148ab98cd84414098779d34ef15351132fab45",
+   "lines": 32652,
+   "pages": 1
+  },
+  "2024-H5001": {
+   "number": "H 5001",
+   "session": "2024 Regular Session",
+   "title": "General Appropriations Act",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2024-06-14",
+   "legiscan_url": "https://legiscan.com/FL/bill/H5001/2024",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2024/5001",
+   "history_last": [
+    {
+     "date": "2024-06-12",
+     "action": "Governor vetoed specific Line Item(s)"
+    },
+    {
+     "date": "2024-06-12",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2024-06-14",
+     "action": "Chapter No. 2024-231; companion bill(s) passed, see HB 83 (Ch. 2024-26), CS/HB 151 (Ch. 2024-92), HB 5003 (Ch. 2024-228), HB 5005 (Ch. 2024-229), HB 5101 (Ch. 2024-230), HB 5201 (Ch. 2024-37), HB 5203 (Ch. 2024-55), HB 5401 (Ch. 2024-194), SB 2518 (Ch. 2024-227)"
+    },
+    {
+     "date": "2024-07-10",
+     "action": "Line Item Veto Message received"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/Filed/PDF"
+    },
+    {
+     "type": "Introduced",
+     "date": "2024-02-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/er/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-11",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-11",
+   "url": "https://www.flsenate.gov/Session/Bill/2024/5001/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:17Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "924364f833b19d51007c4387045855a6aa66f3895ceb46b53b59e722d81ca1e1",
+   "bytes": 1994887,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2024_H5001.txt",
+   "text_sha256": "461c3174923ddf8c009a80d98d74c74c28fa1abc25895428a6ed08fcab2642c2",
+   "lines": 33327,
+   "pages": 1
+  },
+  "2025-S2500": {
+   "number": "S 2500",
+   "session": "2025 Regular Session",
+   "title": "Appropriations",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2025-07-02",
+   "legiscan_url": "https://legiscan.com/FL/bill/S2500/2025",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2025/2500",
+   "history_last": [
+    {
+     "date": "2025-06-27",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Governor vetoed specific Line Item(s)"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2025-07-02",
+     "action": "Chapter No. 2025-198, companion bill(s) passed, see HB 5013 (Ch. 2025-206), SB 2502 (Ch. 2025-199), SB 2504 (Ch. 2025-200), SB 2506 (Ch. 2025-201), SB 2508 (Ch. 2025-202), SB 2510 (Ch. 2025-203), SB 2514 (Ch. 2025-204), SB 7022 (Ch. 2025-205)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Prefiled",
+     "date": "2025-03-28",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/pb/HTML"
+    },
+    {
+     "type": "Introduced",
+     "date": "2025-04-03",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-17",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-17",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-17",
+   "url": "https://www.flsenate.gov/Session/Bill/2025/2500/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:24Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "06e98baf4df4875f396c0c26d4d1cf169cd47ad5c93bc1487ed9bf4f14124dfc",
+   "bytes": 2095263,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2025_S2500.txt",
+   "text_sha256": "1e161b94aa3cbc232784ac8150d46af8cf7eec88a103e5ecf9f68ce110b11f3c",
+   "lines": 34838,
+   "pages": 1
+  },
+  "2026-H5001": {
+   "number": "H 5001",
+   "session": "2026 Fifth Special Session",
+   "title": "General Appropriations Act",
+   "screened_by": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs",
+   "bill_record": "read",
+   "status_date": "2026-07-01",
+   "legiscan_url": "https://legiscan.com/FL/bill/H5001/2026/X5",
+   "state_url": "https://www.flsenate.gov/Session/Bill/2026E/5001E",
+   "history_last": [
+    {
+     "date": "2026-06-23",
+     "action": "Signed by Officers and presented to Governor"
+    },
+    {
+     "date": "2026-06-29",
+     "action": "Governor vetoed specific Line Item(s)"
+    },
+    {
+     "date": "2026-06-29",
+     "action": "Approved by Governor"
+    },
+    {
+     "date": "2026-07-01",
+     "action": "Chapter No. 2026-232; Companion bill(s) passed, see HB 5003E (Ch. 2026-233), HB 5201E (Ch. 2026-234), HB 5205E (Ch. 2026-235), HB 5301E (Ch. 2026-236), HB 5601E (Ch. 2026-237), HB 5701E (Ch. 2026-238), SB 2506-E (Ch. 2026-230), SB 2508-E (Ch. 2026-231)"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-05-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/Filed/PDF"
+    },
+    {
+     "type": "Introduced",
+     "date": "2026-05-05",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/Filed/HTML"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-06-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/e1/PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/er/PDF"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-06-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/e1/HTML"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-01",
+     "mime": "text/html",
+     "state_link": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/er/HTML"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-06-01",
+   "url": "https://www.flsenate.gov/Session/Bill/2026E/5001E/BillText/er/HTML",
+   "accessed_utc": "2026-12-13T00:56:31Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f8101daf0b48dc535196dc4d243874ffac1a2762cbcd879048454cdf010468f7",
+   "bytes": 2124697,
+   "raw_text": "data/raw/bills/ledger/fl/FL_2026_H5001.txt",
+   "text_sha256": "0aeff845ea7f9e8aba0cfac19eb22943780244aa4866946ff3e3c7db766ba32d",
+   "lines": 35160,
+   "pages": 1
   }
  },
- "finished_utc": "2026-12-12T22:12:39Z"
+ "finished_utc": "2026-12-12T22:12:39Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T00:37:02Z",
+   "bills": [
+    "2023-H89",
+    "2023-H327",
+    "2023-H7063",
+    "2023-S170",
+    "2023-S540",
+    "2023-S718",
+    "2023-S360",
+    "2023-S2502",
+    "2023-H1379",
+    "2023-H1209",
+    "2024-H267",
+    "2024-H481",
+    "2024-H623",
+    "2024-H7073",
+    "2024-S1526",
+    "2024-S1628",
+    "2024-S7054",
+    "2024-H5003",
+    "2024-S770",
+    "2024-H429"
+   ],
+   "why": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)"
+  },
+  {
+   "utc": "2026-12-13T00:38:41Z",
+   "bills": [
+    "2025-H683",
+    "2025-H733",
+    "2025-H1123",
+    "2025-H7031",
+    "2025-H1215",
+    "2025-S180",
+    "2025-S784",
+    "2025-S1080",
+    "2025-S796",
+    "2025-S582",
+    "2025-S2502",
+    "2025-S1730",
+    "2026-H273",
+    "2026-H589",
+    "2026-H927",
+    "2026-H929",
+    "2026-H1329",
+    "2026-S686",
+    "2026-S824",
+    "2026-S1134",
+    "2026-S1180",
+    "2026-H5003",
+    "2026-H7031",
+    "2026-S302",
+    "2026-S848",
+    "2023-H1",
+    "2023-S2"
+   ],
+   "why": "passed titles that may touch housing supply (building permits, codes, land use, taxes for housing, local regulation)"
+  },
+  {
+   "utc": "2026-12-13T00:56:35Z",
+   "bills": [
+    "2026-H755",
+    "2026-H167",
+    "2024-S1456",
+    "2025-H551",
+    "2023-S678",
+    "2025-S322",
+    "2023-S2500",
+    "2024-H5001",
+    "2025-S2500",
+    "2026-H5001"
+   ],
+   "why": "review: titles that may touch housing supply (critical state concern areas, mining land, fire code, property disposal) and the general appropriations acts, read for housing programs"
+  }
+ ]
 }

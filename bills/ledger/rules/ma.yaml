@@ -1,0 +1,110 @@
+state: Massachusetts
+state_fips: "25"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 193rd General Court, 2023 to 2024, and the 194th General Court, 2025 to 2026): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (868: 489 in the 193rd and 379 in the 194th General Court) read by hand for housing laws the rule missed. LegiScan links only introduced texts, which are not the law, so each passed match's chapter number was taken from LegiScan's history and its enacted session law read on the Legislature's own page (malegislature.gov/Laws/SessionLaws/Acts/<year>/Chapter<N>); no entry rests on an introduced text."
+  result: "No enacted act touches a lever the model runs for Massachusetts. Enacted acts that touch a housing lever the model does not run: H 4977 (Chapter 150 of the Acts of 2024, the Affordable Homes Act: ADUs by right in single family districts, lot merger relief, appeal standing and bonds, seasonal community bylaws, surplus state land for housing by right, conversion and homeownership credits, housing bonds); H 4104 (Chapter 50 of the Acts of 2023: larger housing credit caps and a local option tax exemption for affordable rentals); H 5077 (Chapter 248 of the Acts of 2024: the chapter 40V program opened to new construction and unused housing credits carried forward); H 5555 (Chapter 137 of the Acts of 2026, the fiscal 2027 budget: zoning changes to chapter 40A on nonconforming homes, permit protection and variances). Enacted but change no lever: the economic development act H 5100 (Chapter 238 of the Acts of 2024; capital items only, MassWorks grants limited to section 3A compliant towns); the climate act S 2967 (Chapter 239 of the Acts of 2024; energy facility siting, no housing rule); S 2954 (Chapter 214 of the Acts of 2024, a federal matching fund); H 62 (Chapter 2 of the Acts of 2025, extended pandemic measures); H 5005 (Chapter 285 of the Acts of 2026, a nature fund); H 43 (Chapter 7 of the Acts of 2023, the reorganization creating the housing executive office); H 4761 (Chapter 73 of the Acts of 2025; its section 68 rewrites the governance of the former South Weymouth air station, one site in three towns); the supplemental budgets H 58 (Chapter 2 of 2023), H 4033 (Chapter 26 of 2023), H 4204 (Chapter 77 of 2023), H 4582 (Chapter 88 of 2024), H 4799 (Chapter 206 of 2024), H 58 (Chapter 1 of 2025), H 4100 (Chapter 3 of 2025), H 4227 (Chapter 7 of 2025), H 4530 (Chapter 33 of 2025), S 2521 (Chapter 4 of 2025), S 2575 (Chapter 14 of 2025), H 5348 (Chapter 55 of 2026) and H 5470 (Chapter 101 of 2026), read with no housing rule found; and local acts for one city or town: H 2740 (Chapter 378 of 2024, a Lexington commercial linkage fee), H 4252 (Chapter 58 of 2025, Medford linkage), S 2714 (Chapter 315 of 2024, a Rochester liquor license matter despite its title), H 4679 (Chapter 370 of 2024), H 4076 (Chapter 126 of 2024), H 4439 (Chapter 85 of 2025), S 2141 (Chapter 72 of 2025), H 5552 (Chapter 272 of 2026), H 3722 (Chapter 228 of 2024, a Salem condominium conversion rule), H 1341 (Chapter 11 of 2024), H 3775 (Chapter 192 of 2024), H 4842 (Chapter 84 of 2026), H 3810 (Chapter 34 of 2024), H 3827 (Chapter 95 of 2024), H 3862 (Chapter 13 of 2023), H 3971 (Chapter 121 of 2024), H 4042 (Chapter 142 of 2024), H 4234 (Chapter 287 of 2024), H 4683 (Chapter 301 of 2024), H 4880 (Chapter 368 of 2024), H 4532 (Chapter 40 of 2025), H 5442 (Chapter 110 of 2026), H 4646 (Chapter 160 of 2024), H 5639 (Chapter 181 of 2026), H 3909 (Chapter 251 of 2026), H 4139 (Chapter 24 of 2025), H 4186 and H 4378 (Chapters 223 and 224 of 2026), S 2652 (Chapter 80 of 2026). Gap: the general appropriation acts for fiscal 2024, 2025 and 2026 (H 4040, Chapter 28 of 2023; H 4800, Chapter 140 of 2024; H 4000, Chapter 9 of 2025, chapter numbers from the reviewer's knowledge, not from a record) are not among LegiScan's passed bills for the window, so the guard refused them: fetch-extra (not a passed bill in the kept master lists) and fetch-url on their session law pages (no bill record). Their outside sections were not read, a refusal recorded as final; the fiscal 2027 act was read."
+access_reading: "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the enacted session laws on malegislature.gov; no site refused a read. On 2026-12-13 the guard itself refused three reads asked by the reviewer (the fiscal 2024 to 2026 general appropriation acts, which have no bill record in the kept lists)."
+laws:
+  - id: MA-H4977-2024
+    reach: "every city and town for the ADU rule (zoning in single family residential districts statewide); seasonal communities designated under the act for the undersized lot and tiny house bylaws; cities and towns where the state conveys surplus land for housing; the credits and programs are statewide by application"
+    mandate: mandate
+    law: "H 4977 (2024), the Affordable Homes Act"
+    citation: "Chapter 150 of the Acts of 2024 (H 4977); the ADU rule is added to section 3 of chapter 40A by section 8 and the ADU definition to section 1A by section 7"
+    session_law: "Chapter 150 of the Acts of 2024"
+    status: enacted
+    enacted: "2024-08-06"
+    effective_date: "2025-02-02"
+    effective_basis: "Signed August 6, 2024 (LegiScan history and the session law's approval line), an emergency law in force on approval under its preamble. Section 143 puts section 8, the ADU rule, in force 180 days after the act's effective date, which is February 2, 2025, the date used here. The conversion and homeownership credits apply to tax years from January 1, 2025 (section 140)."
+    levers: [adu, parking, land_use, approval_process, housing_tax_credit, office_conversion, public_land, public_funding]
+    treatment: not_modelled
+    reason: "The model has no ADU lever for Massachusetts, and the act's other parts (lot merger relief, appeal standing and bonds, seasonal community bylaws, surplus state land by right, conversion and homeownership credits, bond funded programs) match no lever the model runs. Likely bias: down (one ADU allowed by right on single family lots statewide from February 2025, which the trend shows only in part)."
+    bias: down
+    text: "2023-H4977"
+    reading: "From February 2, 2025 no zoning ordinance or bylaw may prohibit, unreasonably restrict or require a special permit for one ADU (no larger than half the main home or 900 square feet) in a single family district; towns may apply reasonable rules on site plans, setbacks, bulk, height and short term rentals, may not require owner occupancy, and may require at most one parking space, none within half a mile of a rail, subway, ferry or bus station. The act also protects some adjacent lots from merger, tightens standing for appeals of permits with an optional bond, requires designated seasonal communities to allow undersized lots and tiny houses, allows housing by right on surplus state land it conveys, and creates conversion and homeownership credits and housing programs."
+    quotes:
+      - {what: "ADU by right", quote: "No zoning ordinance or by-law shall prohibit, unreasonably restrict or require a special permit"}
+      - {what: "no owner occupancy", quote: "shall not require owner occupancy of either the accessory dwelling unit"}
+      - {what: "parking cap", quote: "not more than 1 additional parking space shall be required"}
+      - {what: "ADU rule start", quote: "Sections 8, 46, 48 and 49 shall take effect 180 days"}
+  - id: MA-H4104-2023
+    reach: "housing projects awarded state credits (statewide, by application); the property tax exemption only in cities and towns that accept it"
+    mandate: opt-in
+    law: "H 4104 (2023), the tax relief act"
+    citation: "Chapter 50 of the Acts of 2023 (H 4104); amends section 6 (subsection (q)) and section 6I of chapter 62, sections 31H and 38BB of chapter 63, and adds section 5O to chapter 59"
+    session_law: "Chapter 50 of the Acts of 2023"
+    status: enacted
+    enacted: "2023-10-04"
+    effective_date: "2024-01-01"
+    effective_basis: "Signed October 4, 2023 (LegiScan history and the session law's approval line). Section 49 applies the act to taxable years from January 1, 2023 except as otherwise specified, and section 45 puts the new credit cap of section 19 in force on January 1, 2024, the date used here; section 42 sets the 2023 amount."
+    levers: [housing_tax_credit, tax_abatement]
+    treatment: not_modelled
+    reason: "State housing credits the model's housing tax credit line does not include (that line is built but not adopted), and a local option tax exemption; the model has no tax abatement lever. Likely bias: down (small: larger yearly credit caps)."
+    bias: down
+    text: "2023-H4104"
+    reading: "Raises the yearly cap of the housing development credit under subsection (q) of section 6 of chapter 62 and section 38BB of chapter 63 to $30 million from 2024 ($57 million in 2023) and the yearly figure of the credit in section 6I of chapter 62 and section 31H of chapter 63 from $40 million to $60 million. It also lets a city or town that accepts it exempt from property tax homes rented year round at affordable rates to households at or below 200 percent of area median income."
+    quotes:
+      - {what: "credit cap", quote: "(5) EOHLC may authorize not more than $30,000,000 in credits annually under this subsection"}
+      - {what: "local option exemption", quote: "may establish a property tax exemption for real property classified as Class One"}
+      - {what: "cap start", quote: "SECTION 45. Sections 19, 22 and 33 shall take effect on January 1, 2024."}
+  - id: MA-H5077-2024
+    reach: "housing projects in the chapter 40V program and those awarded the housing development credit (statewide, by application)"
+    mandate: opt-in
+    law: "H 5077 (2024), fiscal 2024 closeout supplemental budget"
+    citation: "Chapter 248 of the Acts of 2024 (H 5077); sections 11 and 12 amend sections 1 and 4 of chapter 40V, sections 13 and 16 amend section 6 (q)(5) of chapter 62 and section 38BB (5) of chapter 63"
+    session_law: "Chapter 248 of the Acts of 2024"
+    status: enacted
+    enacted: "2024-12-04"
+    effective_date: "2024-12-04"
+    effective_basis: "Signed December 4, 2024 (LegiScan history and the session law's approval line), an emergency law in force on approval under its preamble."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    reason: "A wider set of projects for the chapter 40V program and a carryover of unused housing credits; the model's housing tax credit line does not include them (that line is built but not adopted). Likely bias: down (small)."
+    bias: down
+    text: "2023-H5077"
+    reading: "Opens the chapter 40V housing program to residential new construction as well as rehabilitation, and lets housing development credits not authorized in one year be added to the amount the housing office may authorize in later years."
+    quotes:
+      - {what: "40V new construction", quote: "SECTION 11. Section 1 of chapter 40V of the General Laws"}
+      - {what: "credit carryover", quote: "SECTION 13. Paragraph (5) of subsection (q) of section 6 of chapter 62"}
+      - {what: "approval", quote: "Approved, December 4, 2024."}
+  - id: MA-H5555-2026
+    reach: "every city and town's zoning under chapter 40A (statewide)"
+    mandate: mandate
+    law: "H 5555 (2026), fiscal 2027 general appropriation act, outside sections 40 to 49"
+    citation: "Chapter 137 of the Acts of 2026 (H 5555); sections 40 to 49 amend sections 5, 6, 10 and 11 of chapter 40A"
+    session_law: "Chapter 137 of the Acts of 2026"
+    status: enacted
+    enacted: "2026-07-09"
+    effective_date: "2026-07-01"
+    effective_basis: "Signed July 9, 2026 (LegiScan history and the session law's approval line), an emergency law; section 135 makes the act take effect on July 1, 2026 except as otherwise provided, the date used here. No veto of sections 40 to 49 shows on the Legislature's page."
+    levers: [land_use, approval_process]
+    treatment: not_modelled
+    reason: "Zoning procedure changes (nonconforming homes altered as of right, a longer and tolled permit protection period, a variance standard that weighs housing and allows residential use variances, wider protection of older lots) the model has no lever for. Likely bias: down (small, in force after the trend years)."
+    bias: down
+    text: "2025-H5555"
+    reading: "Homes that do not conform to zoning only because of lot size or shape, frontage, lot coverage or floor area ratio may be extended or altered as of right if the work meets current height, story and setback rules, and building permits are protected from later zoning changes if work starts within 24 months of the last permit, tolled while other permits are sought. A variance may now be granted for a practical difficulty, weighing the interest in housing production, and a use variance for residential use no longer needs a local bylaw that allows use variances. Older lots protected from later increases in lot area and frontage rules are no longer limited to single and two family use, and notices may be sent electronically."
+    quotes:
+      - {what: "nonconforming homes", quote: "may be extended or altered as of right, without the need for a finding"}
+      - {what: "permit protection", quote: "commenced not more than 24 months after the issuance of the last permit"}
+      - {what: "variance standard", quote: "including the interest in supporting the production of housing"}
+      - {what: "effective date", quote: "Except as otherwise provided, this act shall take effect on July 1, 2026."}
+benchmark_register:
+  adu:
+    status: state_law
+    ledger_id: MA-H4977-2024
+    differs: "One ADU by right in single family residential districts statewide from February 2, 2025, no larger than half the main home or 900 square feet; towns may still apply reasonable site plan, setback, bulk, height and short term rental rules, and a second ADU needs a special permit."
+    note: "Screen: every session from 2023 to 2026."
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. Chapter 150 of 2024 protects some adjacent lots from merger for single family homes and asks designated seasonal communities to allow undersized lots; neither allows two to four units on residential lots generally."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. Chapter 150 of 2024 caps parking for ADUs only (one space, none within half a mile of a station)."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-13"
+  checked: "Every passed title of the window (868) read again by hand; every enacted session law text searched for amendments to chapters 40A, 40B, 40R, 40V and 40Y, accessory dwelling units, section 3A and the housing credits, and each hit read. Every entry rests on the enacted session law on malegislature.gov, not an introduced text (the only introduced text kept, H 320 of 2023, is a liquor license act and no entry). Each reading and quote checked against its session law: Chapter 150 of 2024 sections 7, 8, 140 and 143 (ADU size half the home or 900 square feet, no owner occupancy, one parking space at most and none within 0.5 miles of a station, in force 180 days after August 6, 2024, which is February 2, 2025); Chapter 50 of 2023 sections 3, 19, 23, 30, 33, 42 and 45 ($30 million cap from 2024, $57 million in 2023, $40 million to $60 million, the 200 percent of median income limit); Chapter 248 of 2024 sections 11 to 16; Chapter 137 of 2026 sections 40 to 49 and 135. The ADU benchmark stays state_law: the rule binds every city and town's single family districts, wider than Washington's HB 1337 (urban growth areas only), which its review also kept as state_law, while Colorado and Rhode Island used partial for laws limited to some places or lots. The fiscal 2024, 2025 and 2026 general appropriation acts were tried through fetch-extra and fetch-url and refused by the guard (no bill record)."
+  corrections:
+    - "MA-H5555-2026: the reading left out that the new section 10 allows use variances for residential use without a local bylaw allowing them, and that section 46 widens the protection of older lots beyond single and two family use; both added, with electronic notice."
+    - "Screen result and access_reading: recorded that the fiscal 2024 to 2026 general appropriation acts were refused by the guard (fetch-extra: not a passed bill in the kept master lists; fetch-url: no bill record), so their outside sections remain unread."
+    - "Checked and left as drafted: MA-H4977-2024, MA-H4104-2023 and MA-H5077-2024 readings, dates and quotes match their session laws; Chapter 88 of 2024 (H 4582) adds only outdoor dining approvals to chapter 40A and stays in the no lever list."
+  verdict: passed

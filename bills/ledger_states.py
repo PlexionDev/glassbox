@@ -42,6 +42,11 @@ SAME_SITE_HOSTS = {"www.leg.state.nv.us": ["archive.leg.state.nv.us"]}
 # The states this module serves: working states with no final source refusal (STATES-GAP.md step 3).
 STATES = ("ak", "az", "co", "de", "fl", "hi", "ia", "ky", "la", "ma", "md", "me", "mi", "mn", "nc", "nd", "ne", "nv", "oh", "or",
           "ri", "sd", "vt", "wa", "wi", "wv", "wy")
+# States whose own sites refuse this reader (robots or 403, final). `screen` reads only LegiScan's API for them (session
+# list, master list, bill records with each official link) and touches no state site; the list is for Paul to save the
+# official texts by hand. Their records go to bills/sources/ledger_states/screen_only/.
+SCREEN_ONLY = ("al", "ar", "ca", "ct", "dc", "ga", "id", "il", "in", "ms", "mo", "nj", "nm", "ny", "ok", "sc", "tn", "tx", "ut", "va")
+SCREEN_DIR = STATE_MANIFESTS / "screen_only"
 
 
 def _now() -> str:
@@ -180,7 +185,7 @@ def screen_masterlist(d: dict, abbr: str, rule: dict) -> tuple[int, list[dict], 
     return n, out, passed
 
 
-def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str) -> None:
+def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str, link_only: bool = False) -> None:
     """One passed bill: its LegiScan record and the state's own final text, into rec["texts"]."""
     from bills.keys import redact
     from bills.law_ledger import _read, robots_verdict
@@ -200,6 +205,10 @@ def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str) -> None:
     pick = pick_text(b.get("texts") or [])
     if pick is None:
         rec["texts"][ref] = t | {"verdict": "no text linked on the state's site"}
+        return
+    if link_only:  # the official link only; the state's site is not touched
+        rec["texts"][ref] = t | {"text_type": pick.get("type"), "text_date": pick.get("date"), "mime": pick.get("mime"), "url": pick["state_link"],
+                                 "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"}
         return
     url = pick["state_link"]
     if url.startswith("http://"):  # the guard reads https only; the same address on https (no other copy)
@@ -266,7 +275,7 @@ def fetch_extra(abbr: str, numbers: list[str], why: str) -> None:
     save(abbr, rec)
 
 
-def fetch(abbr: str, years: tuple[int, int] = WINDOW) -> dict:
+def fetch(abbr: str, years: tuple[int, int] = WINDOW, link_only: bool = False) -> dict:
     from bills.keys import get_key
     from bills.legiscan import ls_get
     from bills.watch import load_rule
@@ -275,6 +284,7 @@ def fetch(abbr: str, years: tuple[int, int] = WINDOW) -> dict:
         raise SystemExit("legiscan: no key in the Keychain (glassbox-legiscan); nothing read")
     rule = load_rule()
     (RAW / abbr).mkdir(parents=True, exist_ok=True)
+    SCREEN_DIR.mkdir(parents=True, exist_ok=True)
     STATE_MANIFESTS.mkdir(parents=True, exist_ok=True)
     rec: dict = {"state": abbr.upper(), "window": list(years), "fetched_utc": _now(), "rule_sha256": rule["_sha256"], "reads": [], "sessions": [],
                  "robots": {}, "texts": {}}
@@ -299,10 +309,10 @@ def fetch(abbr: str, years: tuple[int, int] = WINDOW) -> dict:
         print(abbr, s.get("session_name"), n, "bills,", len(matches), "matches,", srec["passed_matches"], "passed", flush=True)
         for m in matches:
             if m["passed"]:
-                read_bill(abbr, rec, key, m, s, "title screen")
-        save(abbr, rec)  # kept after each session
+                read_bill(abbr, rec, key, m, s, "title screen", link_only)
+        save(abbr, rec, link_only)  # kept after each session
     rec["finished_utc"] = _now()
-    save(abbr, rec)
+    save(abbr, rec, link_only)
     return rec
 
 
@@ -328,8 +338,8 @@ def clean(x):
     return go(x)
 
 
-def save(abbr: str, rec: dict) -> None:
-    (STATE_MANIFESTS / f"{abbr}.json").write_text(json.dumps(clean(rec), indent=1) + "\n")
+def save(abbr: str, rec: dict, screen_only: bool = False) -> None:
+    ((SCREEN_DIR if screen_only else STATE_MANIFESTS) / f"{abbr}.json").write_text(json.dumps(clean(rec), indent=1) + "\n")
 
 
 def manifest(abbr: str) -> dict:
@@ -339,6 +349,8 @@ def manifest(abbr: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sc = sub.add_parser("screen")
+    sc.add_argument("state")
     f = sub.add_parser("fetch")
     f.add_argument("state")
     f.add_argument("--years", default=f"{WINDOW[0]}-{WINDOW[1]}")
@@ -358,6 +370,11 @@ def main() -> int:
     t.add_argument("--all", action="store_true")
     a = ap.parse_args()
     abbr = a.state.lower()
+    if a.cmd == "screen":
+        if abbr not in SCREEN_ONLY:
+            raise SystemExit(f"{abbr}: screen is for the refused states only ({', '.join(SCREEN_ONLY)})")
+        fetch(abbr, WINDOW, link_only=True)
+        return 0
     if abbr not in STATES:
         raise SystemExit(f"{abbr}: not a state this module serves ({', '.join(STATES)})")
     if a.cmd == "fetch":
