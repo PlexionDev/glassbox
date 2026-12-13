@@ -1,0 +1,1931 @@
+{
+ "schema_version": 1,
+ "state": "Colorado",
+ "state_fips": "08",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions and the extraordinary sessions of 2023, 2024 and 2025): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (1,916) read by hand for housing laws the rule missed; each passed match's enrolled or chaptered text read by hand, quoting only words in capitals (new material), since words struck through with dashes are deleted and cannot be told apart from existing law in the text layer",
+  "result": "One enacted act touches a model lever: HB25-1273 (2025, single exit stairs), which binds municipalities of 100,000 or more served by an accredited fire agency, with codes due by December 1, 2027. Enacted acts that touch a housing lever the model does not run: HB24-1152 (2024, ADUs), HB24-1304 (2024, parking minimums near transit), HB24-1313 (2024, transit-oriented communities), HB24-1007 (2024, occupancy limits), HB23-1255 (2023) and HB25-1093 (2025) on local growth caps, HB24-1107 (2024, judicial review of land use decisions), HB26-1001 (2026, housing on qualifying properties), HB26-1065 (2026, transit and housing investment zones and a new affordable housing credit), HB26-1313 (2026, Proposition 123 commitment targets and fund transfers), HB24-1463 (2024) and HB25-1211 (2025) on special district tap fees, HB25-1272 (2025, construction defect claims), SB25-002 (2025, factory-built structures), HB23-1233 (2023, EV power for multifamily buildings), SB23-166 (2023, wildfire codes, as amended by SB25-142, read inside its entry), HB25-1030 (2025) and SB26-109 (2026) on accessibility codes, HB25-1113 (2025, turf in new multifamily projects), SB24-174 (2024, housing needs assessments), HB23-1304 (2023, Proposition 123 programs), HB24-1316 (2024) and SB26-001 (2026) on the middle income housing credit, and HB24-1434 (2024, the affordable housing credit). Enacted but change no lever: HB23-1068 and HB25-1207 (pets in housing); HB23-1184 and HB26-1120 (property tax); HB23-1232 (spending window of housing grant funds); HB23-1253 (a study task force); HB23-1257 and the mobile home park acts HB24-1294, SB24-183; SB23-001 (state land deals of the collaboration unit); SB23-035 (a middle income housing financing authority); HB24-1052 (senior housing income tax credit); HB24-1091 (owners may use fire hardened materials despite covenants); HB24-1172 (county revitalization authorities); HB24-1175 (a local right of first refusal on multifamily sales); HB24-1308 (affordable housing program administration and reports); HB24-1322 (Medicaid housing services); HB24-1431 and HB25-1168 (housing for survivors of abuse); SB24-179 (floodplain program); SB24-032 (transit use measures); HB25-1019, SB25-245, SB25-313, SB25-006 and HB26-1360 (housing fund administration and investment); HB25-1029 (city park land outside city limits); HB25-1198 (a regional planning roundtable); HB25-1269 (energy rules and a fee for large existing buildings); SB25-180 (state spending limit population count); SB25-182 (embodied carbon incentives); HB26-1045 (disability housing protections); SB26-137 (state rule review); HB26-1269 (transit agency maps and language access); SB26-040 (affordable home ownership program rules); HB26-1145 and HB26-1224 (mobile home park water quality and resident protections); SB26-053 (housing finance authority loans for first responders). The seven 2026 texts first published without a text layer (HB26-1065, HB26-1269, HB26-1313, SB26-040, HB26-1145, HB26-1224, SB26-053) were read in full in review."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "leg.colorado.gov": {
+    "host": "leg.colorado.gov",
+    "robots_url": "https://leg.colorado.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:37:54Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 79,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Regular Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 617,
+    "passed_bills": 473,
+    "title_screen_matches": 14,
+    "passed_matches": 10
+   },
+   {
+    "name": "2023 First Special Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": true,
+    "verdict": "read",
+    "bills": 14,
+    "passed_bills": 0,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2024 Regular Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 705,
+    "passed_bills": 519,
+    "title_screen_matches": 17,
+    "passed_matches": 14
+   },
+   {
+    "name": "2024 First Special Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": true,
+    "verdict": "read",
+    "bills": 9,
+    "passed_bills": 2,
+    "title_screen_matches": 1,
+    "passed_matches": 0
+   },
+   {
+    "name": "2025 Regular Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 657,
+    "passed_bills": 476,
+    "title_screen_matches": 14,
+    "passed_matches": 11
+   },
+   {
+    "name": "2025 First Special Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": true,
+    "verdict": "read",
+    "bills": 30,
+    "passed_bills": 11,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 Regular Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 626,
+    "passed_bills": 435,
+    "title_screen_matches": 17,
+    "passed_matches": 11
+   }
+  ],
+  "texts_read": {
+   "2023-HB1068": {
+    "number": "HB 1068",
+    "title": "Pet Animal Ownership In Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1068_enr.pdf"
+   },
+   "2023-HB1184": {
+    "number": "HB 1184",
+    "title": "Low-income Housing Property Tax Exemptions",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1184_enr.pdf"
+   },
+   "2023-HB1232": {
+    "number": "HB 1232",
+    "title": "Extend Housing Toolkit Time Frame",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1232_enr.pdf"
+   },
+   "2023-HB1233": {
+    "number": "HB 1233",
+    "title": "Electric Vehicle Charging And Parking Requirements",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1233_enr.pdf"
+   },
+   "2023-HB1253": {
+    "number": "HB 1253",
+    "title": "Task Force To Study Corporate Housing Ownership",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1253_enr.pdf"
+   },
+   "2023-HB1255": {
+    "number": "HB 1255",
+    "title": "Regulating Local Housing Growth Restrictions",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1255_enr.pdf"
+   },
+   "2023-HB1257": {
+    "number": "HB 1257",
+    "title": "Mobile Home Park Water Quality",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1257_enr.pdf"
+   },
+   "2023-HB1304": {
+    "number": "HB 1304",
+    "title": "Proposition 123 Affordable Housing Programs",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1304_enr.pdf"
+   },
+   "2023-SB1": {
+    "number": "SB 1",
+    "title": "Authority Of Public-private Collaboration Unit For Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_001_enr.pdf"
+   },
+   "2023-SB166": {
+    "number": "SB 166",
+    "title": "Establishment Of A Wildfire Resiliency Code Board",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_enr.pdf"
+   },
+   "2023-SB35": {
+    "number": "SB 35",
+    "title": "Middle-income Housing Authority Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_035_enr.pdf"
+   },
+   "2024-HB1007": {
+    "number": "HB 1007",
+    "title": "Prohibit Residential Occupancy Limits",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_enr.pdf"
+   },
+   "2024-HB1052": {
+    "number": "HB 1052",
+    "title": "Senior Housing Income Tax Credit",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1052_enr.pdf"
+   },
+   "2024-HB1091": {
+    "number": "HB 1091",
+    "title": "Fire-Hardened Building Materials in Real Property",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1091_enr.pdf"
+   },
+   "2024-HB1107": {
+    "number": "HB 1107",
+    "title": "Judicial Review of Local Land Use Decision",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1107_enr.pdf"
+   },
+   "2024-HB1152": {
+    "number": "HB 1152",
+    "title": "Accessory Dwelling Units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
+   },
+   "2024-HB1172": {
+    "number": "HB 1172",
+    "title": "County Revitalization Authorities",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1172_enr.pdf"
+   },
+   "2024-HB1175": {
+    "number": "HB 1175",
+    "title": "Local Goverments Rights to Property for Affordable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1175_enr.pdf"
+   },
+   "2024-HB1294": {
+    "number": "HB 1294",
+    "title": "Mobile Homes in Mobile Home Parks",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1294_enr.pdf"
+   },
+   "2024-HB1304": {
+    "number": "HB 1304",
+    "title": "Minimum Parking Requirements",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf"
+   },
+   "2024-HB1308": {
+    "number": "HB 1308",
+    "title": "Effective Implementation of Affordable Housing Programs",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1308_enr.pdf"
+   },
+   "2024-HB1313": {
+    "number": "HB 1313",
+    "title": "Housing in Transit-Oriented Communities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
+   },
+   "2024-HB1316": {
+    "number": "HB 1316",
+    "title": "Middle-Income Housing Tax Credit",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1316_enr.pdf"
+   },
+   "2024-HB1322": {
+    "number": "HB 1322",
+    "title": "Medicaid Coverage Housing &amp; Nutrition Services",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1322_enr.pdf"
+   },
+   "2024-HB1431": {
+    "number": "HB 1431",
+    "title": "Stable Housing for Survivors of Abuse Program",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1431_enr.pdf"
+   },
+   "2024-HB1434": {
+    "number": "HB 1434",
+    "title": "Expand Affordable Housing Tax Credit",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1434_enr.pdf"
+   },
+   "2024-HB1463": {
+    "number": "HB 1463",
+    "title": "Restrictions on Tap Fees",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_enr.pdf"
+   },
+   "2024-SB174": {
+    "number": "SB 174",
+    "title": "Sustainable Affordable Housing Assistance",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_174_enr.pdf"
+   },
+   "2024-SB179": {
+    "number": "SB 179",
+    "title": "Floodplain Management Program",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_179_enr.pdf"
+   },
+   "2024-SB183": {
+    "number": "SB 183",
+    "title": "Mobile Home Taxation Task Force",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_183_enr.pdf"
+   },
+   "2024-SB32": {
+    "number": "SB 32",
+    "title": "Methods to Increase the Use of Transit",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_032_enr.pdf"
+   },
+   "2025-HB1019": {
+    "number": "HB 1019",
+    "title": "Third-Party Administration of Division of Housing Programs",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1019_enr.pdf"
+   },
+   "2025-HB1029": {
+    "number": "HB 1029",
+    "title": "Municipal Authority over Certain Land",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1029_enr.pdf"
+   },
+   "2025-HB1030": {
+    "number": "HB 1030",
+    "title": "Accessibility Standards in Building Codes",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1030_enr.pdf"
+   },
+   "2025-HB1093": {
+    "number": "HB 1093",
+    "title": "Limitations on Local Anti-Growth Land Use Policies",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1093_enr.pdf"
+   },
+   "2025-HB1113": {
+    "number": "HB 1113",
+    "title": "Limit Turf in New Residential Development",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1113_enr.pdf"
+   },
+   "2025-HB1168": {
+    "number": "HB 1168",
+    "title": "Housing Protections for Victim-Survivors",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1168_enr.pdf"
+   },
+   "2025-HB1198": {
+    "number": "HB 1198",
+    "title": "Regional Planning Roundtable Commission",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1198_enr.pdf"
+   },
+   "2025-HB1207": {
+    "number": "HB 1207",
+    "title": "Pet Ownership Residential Housing Structures",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1207_enr.pdf"
+   },
+   "2025-HB1211": {
+    "number": "HB 1211",
+    "title": "Tap Fees Imposed by Special Districts",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_enr.pdf"
+   },
+   "2025-HB1269": {
+    "number": "HB 1269",
+    "title": "Building Decarbonization Measures",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1269_enr.pdf"
+   },
+   "2025-HB1272": {
+    "number": "HB 1272",
+    "title": "Construction Defects &amp; Middle Market Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1272_enr.pdf"
+   },
+   "2025-HB1273": {
+    "number": "HB 1273",
+    "title": "Residential Building Stair Modernization",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf"
+   },
+   "2025-SB142": {
+    "number": "SB 142",
+    "title": "Changes to Wildfire Resiliency Code Board",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_142_enr.pdf"
+   },
+   "2025-SB180": {
+    "number": "SB 180",
+    "title": "Population Growth Calculation",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_180_enr.pdf"
+   },
+   "2025-SB182": {
+    "number": "SB 182",
+    "title": "Embodied Carbon Reduction",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_182_enr.pdf"
+   },
+   "2025-SB2": {
+    "number": "SB 2",
+    "title": "Regional Building Codes for Factory-Built Structures",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_002_enr.pdf"
+   },
+   "2025-SB245": {
+    "number": "SB 245",
+    "title": "Housing Development Grant Fund Administrative Costs",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_245_enr.pdf"
+   },
+   "2025-SB313": {
+    "number": "SB 313",
+    "title": "Proposition 123 Revenue Uses",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_313_enr.pdf"
+   },
+   "2025-SB6": {
+    "number": "SB 6",
+    "title": "Investment Authority of State Treasurer for Affordable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_006_enr.pdf"
+   },
+   "2026-HB1001": {
+    "number": "HB 1001",
+    "title": "Housing Developments on Qualifying Properties",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/113728/download"
+   },
+   "2026-HB1045": {
+    "number": "HB 1045",
+    "title": "Disabilities Housing Protections",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116808/download"
+   },
+   "2026-HB1065": {
+    "number": "HB 1065",
+    "title": "Transit and Housing Investment Zones",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116490/download"
+   },
+   "2026-HB1120": {
+    "number": "HB 1120",
+    "title": "Mobile Home Property Taxation",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116991/download"
+   },
+   "2026-HB1145": {
+    "number": "HB 1145",
+    "title": "Mobile Home Park Water Quality",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/114919/download"
+   },
+   "2026-HB1224": {
+    "number": "HB 1224",
+    "title": "Protections for Mobile Home Park Residents",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116535/download"
+   },
+   "2026-HB1269": {
+    "number": "HB 1269",
+    "title": "Transit Access",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116604/download"
+   },
+   "2026-HB1313": {
+    "number": "HB 1313",
+    "title": "Adjust Requirements Statewide Affordable Housing Fund",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116491/download"
+   },
+   "2026-HB1360": {
+    "number": "HB 1360",
+    "title": "Affordable Housing Financing Fund",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116799/download"
+   },
+   "2026-SB1": {
+    "number": "SB 1",
+    "title": "Workforce Housing &amp; Housing Tax Credit",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/113727/download"
+   },
+   "2026-SB109": {
+    "number": "SB 109",
+    "title": "Building Code Accessibility",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/115906/download"
+   },
+   "2026-SB137": {
+    "number": "SB 137",
+    "title": "Measures to Reduce Administrative Burdens",
+    "screened_by": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/116488/download"
+   },
+   "2026-SB40": {
+    "number": "SB 40",
+    "title": "Affordable Home Ownership Program",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/115256/download"
+   },
+   "2026-SB53": {
+    "number": "SB 53",
+    "title": "Colorado Housing and Finance Authority Mortgage POST Officers First Responders",
+    "screened_by": "the signed copy is an image only; the enrolled text from the same site",
+    "verdict": "read",
+    "url": "https://leg.colorado.gov/bill_files/114184/download"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T23:47:44Z",
+    "bills": [
+     "2024-HB1007",
+     "2024-HB1463",
+     "2025-HB1211",
+     "2023-SB166",
+     "2025-SB142",
+     "2025-SB180",
+     "2025-HB1269",
+     "2025-SB182",
+     "2025-SB313",
+     "2026-SB40",
+     "2026-HB1269",
+     "2024-HB1091",
+     "2024-HB1172",
+     "2025-HB1029",
+     "2026-SB137",
+     "2024-SB32",
+     "2025-HB1198",
+     "2024-SB179"
+    ],
+    "why": "law ledger hand reading: passed titles that may change a housing supply lever (occupancy limits, tap fees, building and wildfire codes, growth caps, housing funds, transit and land rules)"
+   },
+   {
+    "utc": "2026-12-13T00:05:32Z",
+    "bills": [
+     "2026-HB1065",
+     "2026-HB1145",
+     "2026-HB1224",
+     "2026-HB1313",
+     "2026-SB53",
+     "2026-SB40",
+     "2026-HB1269"
+    ],
+    "why": "the signed copy is an image only; the enrolled text from the same site"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the General Assembly's enrolled and chaptered texts on leg.colorado.gov and content.leg.colorado.gov."
+ },
+ "laws": [
+  {
+   "id": "CO-HB25-1273-2025",
+   "law": "HB25-1273 (2025), Residential Building Stair Modernization",
+   "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+   "session_law": "HB25-1273 (2025), Session Laws 2025 ch. 188",
+   "status": "enacted",
+   "enacted": "2025-05-13",
+   "effective_date": "2027-12-01",
+   "effective_basis": "Signed 2025-05-13 (LegiScan history) and in force on signature under its safety clause. New section 31-15-605 (1) requires each subject jurisdiction to adopt the single exit code by December 1, 2027, the date the duty binds and the date used here; the section is repealed July 1, 2037. The chapter number is from the statute register, not the enrolled text.",
+   "reach": "each municipality that both has a population of 100,000 or more and is served by a fire protection district, fire department or fire authority accredited by the Commission on Fire Accreditation International that meets the aerial apparatus requirements of its Insurance Services Office rating (the act's subject jurisdiction); the act does not bind other municipalities or counties",
+   "mandate": "mandate",
+   "levers": [
+    "single_stair"
+   ],
+   "treatment": "applied",
+   "reading": "By December 1, 2027 the governing body of each subject jurisdiction must adopt a building code that allows a single exit to serve no more than five stories, counting any occupiable roof, in a Group R-2 building of Type I, II or IV construction with no more than one story below grade, no more than four dwelling units per story, sprinklers, limited travel distance and floor area, and a two-hour rated stair. No zoning change is required. A subject jurisdiction is a municipality of 100,000 or more served by an accredited fire agency that meets its aerial apparatus requirements.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "b8095b78c26f65c421b5a3fc2ffc4b0709a6f8f9feb7fbaaecd0e395ce7296e3",
+    "text_path": "bills/sources/CO_2025_HB1273.txt",
+    "text_sha256": "1cb484e514ed9ff75d130fad013473b748a52ca35666abe348fab1af200b1fb3",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "deadline",
+     "citation": {
+      "page": 3,
+      "line": 28,
+      "page_end": 3,
+      "line_end": 28,
+      "quote": "ANY OTHER PROVISION OF LAW , ON OR BEFORE DECEMBER 1, 2027, THE"
+     }
+    },
+    {
+     "what": "duty to adopt",
+     "citation": {
+      "page": 3,
+      "line": 29,
+      "page_end": 3,
+      "line_end": 29,
+      "quote": "GOVERNING BODY OF A SUBJECT JURISDICTION SHALL ADOPT A BUILDING"
+     }
+    },
+    {
+     "what": "units per story",
+     "citation": {
+      "page": 4,
+      "line": 20,
+      "page_end": 4,
+      "line_end": 20,
+      "quote": "(g) HAS NO MORE THAN FOUR DWELLING UNITS PER STORY;"
+     }
+    },
+    {
+     "what": "population threshold",
+     "citation": {
+      "page": 10,
+      "line": 9,
+      "page_end": 10,
+      "line_end": 9,
+      "quote": "(I) WITH A POPULATION OF ONE HUNDRED THOUSAND OR GREATER;"
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "single-stair",
+    "value": "co_hb1273"
+   },
+   "model_lever": "single_stair",
+   "register_id": "CO-HB25-1273-2025",
+   "also_counts": "The variant runs the rule only in the covered share of jurisdictions it assumes. Conditions the act adds (Type I, II or IV construction, no more than four units per story, sprinklers, two-hour rated stairs) are carried by the variant's noncombustible share."
+  },
+  {
+   "id": "CO-HB24-1152-2024",
+   "law": "HB24-1152 (2024), Accessory Dwelling Units",
+   "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
+   "session_law": "HB24-1152 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-13",
+   "effective_date": "2025-06-30",
+   "effective_basis": "Signed 2024-05-13 (LegiScan history) and in force on signature under its safety clause; the ADU rule of section 29-35-103 applies on or after June 30, 2025, the date used here.",
+   "reach": "each subject jurisdiction: a municipality with a population of 1,000 or more within a metropolitan planning organization, or the part of a county within both a census designated place of 40,000 or more and a metropolitan planning organization",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From June 30, 2025 a subject jurisdiction must allow, through administrative approval, one ADU as an accessory use to a single-unit detached home wherever such homes are allowed, without new off-street parking (with narrow exceptions), owner residence rules or design and size standards more restrictive than those for the main home; parcels without water and sewer service, some historic properties and floodplain parcels are excepted. It also creates a fee reduction grant and loan programs for ADUs.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8fcfd41b883fef5d8b9f8936025a82de7043dd5bedd4b4cfd398a4cef41d4ae8",
+    "text_path": "bills/sources/CO_2024_HB1152.txt",
+    "text_sha256": "f6d90c1cab7512c4e6945be173876343033fcdff1c1c05a736a45802243aac6a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "ADU allowed",
+     "citation": {
+      "page": 11,
+      "line": 17,
+      "page_end": 11,
+      "line_end": 17,
+      "quote": "SHALL ALLOW, SUBJECT TO AN ADMINISTRATIVE APPROVAL PROCESS , ONE"
+     }
+    },
+    {
+     "what": "accessory use",
+     "citation": {
+      "page": 11,
+      "line": 18,
+      "page_end": 11,
+      "line_end": 18,
+      "quote": "ACCESSORY DWELLING UNIT AS AN ACCESSORY USE TO A SINGLE -UNIT"
+     }
+    }
+   ],
+   "reason": "The model has no ADU lever for Colorado. Likely bias: down (more ADUs allowed by right in the covered jurisdictions than the trend shows).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1304-2024",
+   "law": "HB24-1304 (2024), Minimum Parking Requirements",
+   "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
+   "session_law": "HB24-1304 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-10",
+   "effective_date": "2025-06-30",
+   "effective_basis": "Signed 2024-05-10 (LegiScan history); the act takes effect 90 days after the 2024 session adjourned (petition clause, the day is not stated in the text). The parking rule of section 29-36-103 applies on or after June 30, 2025, the date used here.",
+   "reach": "each municipality, and each county for its unincorporated area, for land within a metropolitan planning organization and at least partly within an applicable transit service area",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From June 30, 2025 a municipality or county may neither enact nor enforce a minimum parking requirement for multifamily housing, or for adaptive reuse that is at least half residential, within a metropolitan planning organization and at least partly within an applicable transit service area. For projects of 20 or more units or with regulated affordable housing it may require up to one space per unit only after written findings.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "3ab8d68af9231cb5372dd18098503c2faf298cf460677dacb077aef12e9c96e8",
+    "text_path": "bills/sources/CO_2024_HB1304.txt",
+    "text_sha256": "e363171549299f6f801b8499dedcb5eba89de21d6e2e9a18dd276bedc5de5548",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "parking minimums barred",
+     "citation": {
+      "page": 9,
+      "line": 17,
+      "page_end": 9,
+      "line_end": 17,
+      "quote": "(1) ON OR AFTER JUNE 30, 2025, A MUNICIPALITY SHALL NEITHER ENACT"
+     }
+    },
+    {
+     "what": "one space cap",
+     "citation": {
+      "page": 11,
+      "line": 4,
+      "page_end": 11,
+      "line_end": 4,
+      "quote": "REQUIRING NO MORE THAN ONE PARKING SPACE PER DWELLING UNIT IN THE"
+     }
+    }
+   ],
+   "reason": "The model has no parking lever for Colorado. Likely bias: down (fewer required spaces near transit than the trend shows).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1313-2024",
+   "law": "HB24-1313 (2024), Housing in Transit-Oriented Communities",
+   "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
+   "session_law": "HB24-1313 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-13",
+   "effective_date": "2027-12-31",
+   "effective_basis": "Signed 2024-05-13 (LegiScan history) and in force on signature under its safety clause; section 29-37-204 (4) requires the housing opportunity goal to be met on or before December 31, 2027, the date used here.",
+   "reach": "each transit-oriented community: a local government entirely or partly within a metropolitan planning organization, with a population of 4,000 or more and at least 75 acres of transit area (a county also needs part of a rail station area or a transit corridor area surrounded by municipalities)",
+   "mandate": "mandate",
+   "levers": [
+    "tod"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Each transit-oriented community must compute a housing opportunity goal of 40 units per acre over its transit areas (less exempt parcels) and, by December 31, 2027, zone transit centers whose total zoning capacity meets it. Districts counted toward the goal must uniformly allow at least 15 units per acre and allow multifamily housing through administrative approval on parcels of five acres or less. A community that fails is not certified and loses eligibility for some state grants.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "da314c58bb991c4d0494c8e4a4a9db0fa8a4caf982fd2f02446cef135eb787af",
+    "text_path": "bills/sources/CO_2024_HB1313.txt",
+    "text_sha256": "a9bc8d9975d957455c78da175af09064f724dbcea7a6148874d65e9fabc4710a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "goal of 40 units per acre",
+     "citation": {
+      "page": 22,
+      "line": 13,
+      "page_end": 22,
+      "line_end": 13,
+      "quote": "PARCELS IN THOSE TRANSIT AREAS, BY FORTY DWELLING UNITS PER ACRE."
+     }
+    },
+    {
+     "what": "deadline",
+     "citation": {
+      "page": 23,
+      "line": 3,
+      "page_end": 23,
+      "line_end": 3,
+      "quote": "DECEMBER 31, 2027, A TRANSIT-ORIENTED COMMUNITY SHALL SATISFY THE"
+     }
+    },
+    {
+     "what": "minimum density",
+     "citation": {
+      "page": 29,
+      "line": 3,
+      "page_end": 29,
+      "line_end": 3,
+      "quote": "DISTRICTS THAT UNIFORMLY ALLOW A NET HOUSING DENSITY OF AT LEAST"
+     }
+    }
+   ],
+   "reason": "The model has no transit area zoning lever for Colorado; the act's sanction is loss of certification and of some state grants, not a direct override. Likely bias: down (more zoned capacity near transit than the trend shows).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1007-2024",
+   "law": "HB24-1007 (2024), Prohibit Residential Occupancy Limits",
+   "citation": "HB24-1007 (2024); adds C.R.S. 29-20-111",
+   "session_law": "HB24-1007 (2024)",
+   "status": "enacted",
+   "enacted": "2024-04-15",
+   "effective_date": "2024-07-01",
+   "effective_basis": "Signed 2024-04-15 (LegiScan history); Section 2 states the act takes effect July 1, 2024.",
+   "reach": "every home rule or statutory city, county, town, territorial charter city and city and county (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government may not limit the number of people who may live together in a home based on family relationship; it may still set occupancy limits based only on shown health and safety standards or affordable housing program rules.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1007_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9c70cd8fbb2e411709605863166112cf04d720c54e3ae3602294924523c02ff6",
+    "text_path": "bills/sources/CO_2024_HB1007.txt",
+    "text_sha256": "e1243434f568f0e4055efb89386bc5b905f60b260cd5f01a20610e5809b9cfff",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rule",
+     "citation": {
+      "page": 2,
+      "line": 2,
+      "page_end": 2,
+      "line_end": 2,
+      "quote": "(3) A LOCAL GOVERNMENT SHALL NOT LIMIT THE NUMBER OF PEOPLE"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 15,
+      "page_end": 2,
+      "line_end": 15,
+      "quote": "This act takes effect July 1, 2024."
+     }
+    }
+   ],
+   "reason": "Occupancy rules govern who may live in a home, not how many homes are built. Likely bias: none (no clear effect on permits).",
+   "bias": "none"
+  },
+  {
+   "id": "CO-HB23-1255-2023",
+   "law": "HB23-1255 (2023), Regulating Local Housing Growth Restrictions",
+   "citation": "HB23-1255 (2023); adds C.R.S. 29-20-104.2",
+   "session_law": "HB23-1255 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-07",
+   "effective_date": "2023",
+   "effective_basis": "Signed 2023-06-07 (LegiScan history); under its petition clause the act takes effect 90 days after the 2023 session adjourned. The day is not stated in the text, so the year only is given.",
+   "reach": "every county, city and county and municipality, and their special districts and agencies (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government may not enact or enforce a law that explicitly limits population growth or the number of residential permits issued in a year, except a temporary, nonrenewable limit of up to 24 months in any five years after a disaster, while planning, or to extend infrastructure or water.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1255_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "d01a0e7f610283eff811855fa36b0dd69da289955b1c03c9178df0579049e92c",
+    "text_path": "bills/sources/CO_2023_HB1255.txt",
+    "text_sha256": "8005f439b51a24d5dc2f094d95fc10e43c2ed38c2ccbab565f69a2d2ea8b3080",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rule",
+     "citation": {
+      "page": 3,
+      "line": 24,
+      "page_end": 3,
+      "line_end": 24,
+      "quote": "THE CONTRARY, A GOVERNMENTAL ENTITY SHALL NOT ENACT OR ENFORCE"
+     }
+    },
+    {
+     "what": "temporary limit",
+     "citation": {
+      "page": 4,
+      "line": 9,
+      "page_end": 4,
+      "line_end": 9,
+      "quote": "EFFECTIVE FOR NO MORE THAN TWENTY -FOUR MONTHS IN ANY FIVE -YEAR"
+     }
+    }
+   ],
+   "reason": "The model has no growth cap lever. Likely bias: down (small: few places had permit caps).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB25-1093-2025",
+   "law": "HB25-1093 (2025), Limitations on Local Anti-Growth Land Use Policies",
+   "citation": "HB25-1093 (2025); amends C.R.S. 29-20-104.2 and 29-20-203",
+   "session_law": "HB25-1093 (2025)",
+   "status": "enacted",
+   "enacted": "2025-03-31",
+   "effective_date": "2025",
+   "effective_basis": "Signed 2025-03-31 (LegiScan history); under its petition clause the act takes effect 90 days after the 2025 session adjourned. The day is not stated in the text, so the year only is given.",
+   "reach": "every county, city and county and municipality (statewide); the new density rule reaches only census urban areas, and land at a mapped wildlife crossing is excepted",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds to the barred growth laws any generally applicable land use law that, in census urban areas, cuts allowed residential density or uses below what the zoning allowed on July 1, 2025 without a matching increase elsewhere in the jurisdiction; lets a municipality ask a court whether a proposed initiated land use ordinance is lawful before an election.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1093_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "4a497e06131b161133bd8bfd89d4dd674b2a6cfcc800efbebad34c25174beea2",
+    "text_path": "bills/sources/CO_2025_HB1093.txt",
+    "text_sha256": "62fc87925d262f9d89d4d517eeb984163ae4a7eb2129778c3b6cae44b367b6f6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "density cut barred",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "CENSUS BUREAU , EXPLICITLY DECREASES THE PERMITTED RESIDENTIAL"
+     }
+    },
+    {
+     "what": "baseline date",
+     "citation": {
+      "page": 2,
+      "line": 12,
+      "page_end": 2,
+      "line_end": 12,
+      "quote": "AND ZONING AS OF JULY 1, 2025, WITHOUT ENSURING A CORRESPONDING"
+     }
+    }
+   ],
+   "reason": "The model has no downzoning lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1107-2024",
+   "law": "HB24-1107 (2024), Judicial Review of Local Land Use Decision",
+   "citation": "HB24-1107 (2024); adds C.R.S. 13-51.5-104",
+   "session_law": "HB24-1107 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-30",
+   "effective_date": "2024-05-30",
+   "effective_basis": "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause.",
+   "reach": "every court action for review of a local land use decision on residential use of five or more units per acre (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A court must award attorney fees to a local government that wins a suit, brought by anyone other than the applicant, against its land use decision on a residential project of five or more units per acre; filing such a suit does not suspend the decision.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1107_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6d19041983d8ae84639b7d902d369aa422fdaf81871161efea870e293f5d2f34",
+    "text_path": "bills/sources/CO_2024_HB1107.txt",
+    "text_sha256": "7740c74800a17e48035c5b3314e69a1512466d1fc4f99b711cd0c8731b0a0848",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "fee award",
+     "citation": {
+      "page": 2,
+      "line": 1,
+      "page_end": 2,
+      "line_end": 1,
+      "quote": "(1) (a) T HE COURT SHALL AWARD REASONABLE ATTORNEY FEES TO A"
+     }
+    },
+    {
+     "what": "density threshold",
+     "citation": {
+      "page": 2,
+      "line": 4,
+      "page_end": 2,
+      "line_end": 4,
+      "quote": "PROJECT DENSITY OF FIVE DWELLING UNITS PER ACRE OR MORE BROUGHT"
+     }
+    }
+   ],
+   "reason": "The model has no appeal or litigation lever. Likely bias: down (small: fewer suits against approved denser projects).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB26-1001-2026",
+   "law": "HB26-1001 (2026), Housing Developments on Qualifying Properties",
+   "citation": "HB26-1001 (2026); adds C.R.S. 29-35-501 to 29-35-506",
+   "session_law": "HB26-1001 (2026)",
+   "status": "enacted",
+   "enacted": "2026-03-25",
+   "effective_date": "2027-12-31",
+   "effective_basis": "Signed 2026-03-25 (LegiScan history) and in force on signature under its safety clause; section 29-35-503 (1) applies the rule on or after December 31, 2027, the date used here, with a later date in 2028 for a jurisdiction then updating its code.",
+   "reach": "each subject jurisdiction (a local government of more than 2,000 people at the last census), for qualifying property of five acres or less owned by a school district, state college, board of cooperative services, housing authority, transit district or authority, or a qualifying affordable housing nonprofit, inside a municipality or a nearby census designated place of 5,000 or more",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From December 31, 2027 a subject jurisdiction must allow, through administrative approval, a residential development on a qualifying property, and may not reject it for height up to three stories or 38 feet, for unit count beyond set standards, or by site standards stricter than those for similar housing; income restriction rules apply to the homes.",
+   "source": {
+    "url": "https://leg.colorado.gov/bill_files/113728/download",
+    "retrieved": "2026-12-12",
+    "sha256": "af6d1c83ebf6ba73b648ec06a0824689d3ec6c4262dfa87b989a1ae4a6be26d3",
+    "text_path": "bills/sources/CO_2026_HB1001.txt",
+    "text_sha256": "d0a70ab16d04c9faa7215c9a3758d814d161614aac0424983933a3c93037462d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "by right rule",
+     "citation": {
+      "page": 11,
+      "line": 15,
+      "page_end": 11,
+      "line_end": 15,
+      "quote": "ACCORDANCE WITH THIS PART 5, A SUBJECT JURISDICTION SHALL ALLOW A"
+     }
+    },
+    {
+     "what": "subject jurisdiction",
+     "citation": {
+      "page": 11,
+      "line": 4,
+      "page_end": 11,
+      "line_end": 4,
+      "quote": "HAD A POPULATION GREATER THAN TWO THOUSAND PEOPLE AS OF THE LAST"
+     }
+    },
+    {
+     "what": "height",
+     "citation": {
+      "page": 14,
+      "line": 11,
+      "page_end": 14,
+      "line_end": 11,
+      "quote": "STRUCTURE IN THE RESIDENTIAL DEVELOPMENT IS NO MORE THAN THREE"
+     }
+    }
+   ],
+   "reason": "The model has no lever for housing on institutional land. Likely bias: down (homes allowed by right on these sites).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1463-2024",
+   "law": "HB24-1463 (2024), Restrictions on Tap Fees",
+   "citation": "HB24-1463 (2024); adds C.R.S. 32-1-1001 (4)",
+   "session_law": "HB24-1463 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-05",
+   "effective_date": "2024",
+   "effective_basis": "Signed 2024-06-05 (LegiScan history); under its petition clause the act takes effect 90 days after the 2024 session adjourned. The day is not stated in the text, so the year only is given.",
+   "reach": "every special district board, on written request of a county, city and county or municipality in which it operates (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Within 30 days of a written request from a local government, a special district must provide its tap fee and system development fee schedule and, on request, the analyses and written justification of how the fees are set.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1463_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "567c7149af297ebbe1e194171229ca007925b9f8de3a4e3b84005eaf81ae07a3",
+    "text_path": "bills/sources/CO_2024_HB1463.txt",
+    "text_sha256": "2b2fb1ab4e43673977fc66530d058ac9dc715c55b87768a5b5e0c61730800c28",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "disclosure",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "THE RATE SCHEDULE FOR TAP FEES, SYSTEM DEVELOPMENT FEES, OR OTHER"
+     }
+    }
+   ],
+   "reason": "A disclosure duty that does not change fee amounts. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "CO-HB25-1211-2025",
+   "law": "HB25-1211 (2025), Tap Fees Imposed by Special Districts",
+   "citation": "HB25-1211 (2025); amends C.R.S. 32-1-1006",
+   "session_law": "HB25-1211 (2025)",
+   "status": "enacted",
+   "enacted": "2025-05-09",
+   "effective_date": "2025",
+   "effective_basis": "Signed 2025-05-09 (LegiScan history); under its petition clause the act takes effect 90 days after the 2025 session adjourned. The day is not stated in the text, so the year only is given.",
+   "reach": "every water, or water and sanitation, special district (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A water or water and sanitation district must keep a tap fee reasonably related to its capital and water rights costs and must apply at least one factor (expected water use, unit size or bedrooms, lot size, low water appliances, fixture counts, graywater) in setting proportional or reduced fees; it has a duty to serve within its boundaries when it has capacity.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1211_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "19e8bd7ab3de163e49f9640c1bb2eb341a667ae285075a44b3c56b8510865250",
+    "text_path": "bills/sources/CO_2025_HB1211.txt",
+    "text_sha256": "a0a232d521270dfba360aeb5888e1cea71f5ddb62d2b674fdb68805c6fea4c09",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "reasonable relation",
+     "citation": {
+      "page": 2,
+      "line": 20,
+      "page_end": 2,
+      "line_end": 20,
+      "quote": "(I) E NSURE THAT THE AMOUNT OF THE TAP FEE IS REASONABLY"
+     }
+    },
+    {
+     "what": "proportional fees",
+     "citation": {
+      "page": 2,
+      "line": 34,
+      "page_end": 2,
+      "line_end": 34,
+      "quote": "CALCULATION AND SETTING OF PROPORTIONAL OR REDUCED FEES:"
+     }
+    }
+   ],
+   "reason": "The model has no fee lever for Colorado. Likely bias: down (small: proportional tap fees for smaller homes).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB25-1272-2025",
+   "law": "HB25-1272 (2025), Construction Defects and Middle Market Housing (Colorado American Dream Act)",
+   "citation": "HB25-1272 (2025); adds C.R.S. 13-20-803.3 and amends 13-20-802.5, 38-33.3-303.5 and 29-32-105",
+   "session_law": "HB25-1272 (2025)",
+   "status": "enacted",
+   "enacted": "2025-05-12",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Signed 2025-05-12 (LegiScan history); the act takes effect 90 days after the 2025 session adjourned (petition clause) and the program is open on and after January 1, 2026, the date used here.",
+   "reach": "builders of attached multifamily housing of two or more units who elect the program, and construction defect claims (statewide)",
+   "mandate": "opt-in",
+   "levers": [
+    "construction_liability"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2026 a builder of attached homes of two or more units may join a program by giving set warranties, using third-party inspection and recording notice, which narrows later defect claims; an owners association now needs 65% of votes to sue over defects; for-sale condominium projects join the Proposition 123 fast-track rule.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1272_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "02c9ec09b09c47f45d8d50e73add90adbabcfab2be2cf6f0abc3e293c32b5bb9",
+    "text_path": "bills/sources/CO_2025_HB1272.txt",
+    "text_sha256": "8d47e5cb605d960645da4d276f90b17167be9c16b1b1ebe89ff765df0dfdb20e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "program",
+     "citation": {
+      "page": 6,
+      "line": 17,
+      "page_end": 6,
+      "line_end": 17,
+      "quote": "1, 2026, A BUILDER OF MULTIFAMILY, ATTACHED HOUSING OF TWO OR MORE"
+     }
+    },
+    {
+     "what": "condominium fast track",
+     "citation": {
+      "page": 19,
+      "line": 7,
+      "page_end": 19,
+      "line_end": 7,
+      "quote": "other development permit, INCLUDING A FOR -SALE MULTIFAMILY"
+     }
+    }
+   ],
+   "reason": "The model has no construction liability lever. Likely bias: down (small: lower defect risk for condominium builders).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-SB25-002-2025",
+   "law": "SB25-002 (2025), Regional Building Codes for Factory-Built Structures",
+   "citation": "SB25-002 (2025); amends C.R.S. 24-32-3301 and following, 30-28-115 and 31-23-301",
+   "session_law": "SB25-002 (2025)",
+   "status": "enacted",
+   "enacted": "2025-05-08",
+   "effective_date": "2025-05-08",
+   "effective_basis": "Signed 2025-05-08 (LegiScan history); Section 18 says the act takes effect upon passage except as it provides, and it carries a safety clause.",
+   "reach": "every county and municipality, for factory-built structures in residential zones (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "modular_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Directs the state to develop regional building codes for factory-built homes and buildings that fit local climate and terrain, and bars counties and municipalities from imposing more restrictive zoning, subdivision or other development standards on factory-built structures than on site-built homes in the same residential zones.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_002_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "bb6e3d2f6c55e4ef273e0a106a92eb5d9d1191e1ce46edcc5f3856405fc7cc60",
+    "text_path": "bills/sources/CO_2025_SB2_excerpt_CO-SB25-002-2025.txt",
+    "text_sha256": "d171f6d6269c0ec021b13be21a87e125e371d99b0ac2a441f7725836fd2056ca",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 32 of 558 lines",
+    "full_text_sha256": "7df2c947cb3707e68ad04e22fa25a479657c54f6939e8042752cb66a7c150edb"
+   },
+   "quotes": [
+    {
+     "what": "county parity",
+     "citation": {
+      "page": 10,
+      "line": 3,
+      "page_end": 10,
+      "line_end": 3,
+      "quote": "(I.5) A COUNTY SHALL NOT IMPOSE MORE RESTRICTIVE STANDARDS"
+     }
+    },
+    {
+     "what": "site-built comparison",
+     "citation": {
+      "page": 10,
+      "line": 5,
+      "page_end": 10,
+      "line_end": 5,
+      "quote": "SITE-BUILT HOMES IN THE SAME RESIDENTIAL ZONES . AS USED IN THIS"
+     }
+    }
+   ],
+   "reason": "The model has no factory-built housing lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB23-1233-2023",
+   "law": "HB23-1233 (2023), Electric Vehicle Charging and Parking Requirements",
+   "citation": "HB23-1233 (2023); adds C.R.S. 12-115-107 (3) and (4) and amends other sections",
+   "session_law": "HB23-1233 (2023)",
+   "status": "enacted",
+   "enacted": "2023-05-23",
+   "effective_date": "2024-03-01",
+   "effective_basis": "Signed 2023-05-23 (LegiScan history) and in force on signature under its safety clause; the rules apply to electrical permits on or after March 1, 2024, the date used here.",
+   "reach": "electrical permits for new construction or major renovation of multifamily buildings (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Multifamily buildings that need an electrical permit from March 1, 2024 must meet the EV power transfer rules of the state's model electric ready and solar ready code; these rules prevail over conflicting local building or zoning codes, and local bodies may not bar EV chargers or restrict parking by vehicle type.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1233_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "854be4b34cd8be8ef25adc9d4c5bf7f64774939d189174db3635ddf27b832efe",
+    "text_path": "bills/sources/CO_2023_HB1233.txt",
+    "text_sha256": "aa2a280b3f8ace2a1e01a53409155631669266cb3a1c1553ef194723dab886b0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "permit rule",
+     "citation": {
+      "page": 3,
+      "line": 16,
+      "page_end": 3,
+      "line_end": 16,
+      "quote": "UNDER THIS ARTICLE 115 ON OR AFTER MARCH 1, 2024, A PERMIT APPLICANT"
+     }
+    },
+    {
+     "what": "multifamily",
+     "citation": {
+      "page": 3,
+      "line": 18,
+      "page_end": 3,
+      "line_end": 18,
+      "quote": "REQUIREMENTS FOR MULTIFAMILY BUILDINGS IN THE MODEL ELECTRIC"
+     }
+    }
+   ],
+   "reason": "The model has no building code cost lever. Likely bias: up (small: added EV power costs for multifamily buildings).",
+   "bias": "up"
+  },
+  {
+   "id": "CO-SB23-166-2023",
+   "law": "SB23-166 (2023), Establishment of a Wildfire Resiliency Code Board, as amended by SB25-142 (2025)",
+   "citation": "SB23-166 (2023); adds C.R.S. 24-33.5-1236 and 24-33.5-1237; amended by SB25-142 (2025)",
+   "session_law": "SB23-166 (2023)",
+   "status": "enacted",
+   "enacted": "2023-05-12",
+   "effective_date": "2023-05-12",
+   "effective_basis": "Signed 2023-05-12 (LegiScan history) and in force on signature under its safety clause. The board's model codes were due by July 1, 2025; local codes follow within a set number of months of the board's adoption, which SB25-142 (signed 2025-06-03) lengthened.",
+   "reach": "each governing body with authority to adopt building or fire codes in an area within the wildland-urban interface",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a state wildfire resiliency code board to adopt minimum codes for building in the wildland-urban interface; each governing body there with code authority must adopt a code that meets or exceeds them within months of the board's adoption (three months as enacted, nine months under SB25-142).",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_166_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "1bda77ecf7fd2de73e62b041a9e4285bf03fcc73bc4fa078d93dc08ab7601277",
+    "text_path": "bills/sources/CO_2023_SB166.txt",
+    "text_sha256": "ec171f87a0d9a41770fb13c9c18b9a7ec144a053d488dd13f9518f426fed2c04",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "duty to adopt",
+     "citation": {
+      "page": 12,
+      "line": 29,
+      "page_end": 12,
+      "line_end": 29,
+      "quote": "BUILDING CODES OR FIRE CODES S HALL ADOPT A CODE THAT MEETS OR"
+     }
+    },
+    {
+     "what": "model code date",
+     "citation": {
+      "page": 8,
+      "line": 7,
+      "page_end": 8,
+      "line_end": 7,
+      "quote": "(D) BE INITIALLY ADOPTED BY THE BOARD NO LATER THAN JULY 1,"
+     }
+    }
+   ],
+   "reason": "The model has no building code cost lever. Likely bias: up (small: added wildfire construction costs in the interface).",
+   "bias": "up"
+  },
+  {
+   "id": "CO-HB25-1030-2025",
+   "law": "HB25-1030 (2025), Accessibility Standards in Building Codes",
+   "citation": "HB25-1030 (2025); amends C.R.S. 30-28-201, 31-15-601, 24-32-707 and other sections",
+   "session_law": "HB25-1030 (2025)",
+   "status": "enacted",
+   "enacted": "2025-03-11",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Signed 2025-03-11 (LegiScan history); Section 6 states the act takes effect January 1, 2026.",
+   "reach": "every county, municipality and regional building department that adopts or updates a building code, and the state's own codes (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "When a local government or regional building department adopts or updates a building code, it must meet or exceed the accessibility standards of one of the two most recent versions of the International Building Code.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1030_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "1767df5c2018ca2ba5c86a3d12d2f3371c0bbf6a03de44af46dba4981ca45a68",
+    "text_path": "bills/sources/CO_2025_HB1030.txt",
+    "text_sha256": "e5c1edbe4a1770f631eb52f39410b9cd5c67713b5ad4bb0df5a025be07c5ebf5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county rule",
+     "citation": {
+      "page": 3,
+      "line": 11,
+      "page_end": 3,
+      "line_end": 11,
+      "quote": "INTERNATIONAL BUILDING CODE , THE BOARD OR REGIONAL BUILDING"
+     }
+    }
+   ],
+   "reason": "The model has no building code cost lever. Likely bias: none (most local codes already follow the IBC accessibility chapter).",
+   "bias": "none"
+  },
+  {
+   "id": "CO-SB26-109-2026",
+   "law": "SB26-109 (2026), Building Code Accessibility",
+   "citation": "SB26-109 (2026); amends C.R.S. 9-5-101 to 9-5-106",
+   "session_law": "SB26-109 (2026)",
+   "status": "enacted",
+   "enacted": "2026-05-05",
+   "effective_date": "2026-05-05",
+   "effective_basis": "Signed 2026-05-05 (LegiScan history) and in force on signature under its safety clause.",
+   "reach": "housing projects supported by public money that fall under the state's accessible housing rules (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Rewrites the accessibility point rules for housing supported by public money; in a project of 50 or more units at least 2% must be accessible units, including at least one Type A, Type B or Type C visitable unit.",
+   "source": {
+    "url": "https://leg.colorado.gov/bill_files/115906/download",
+    "retrieved": "2026-12-12",
+    "sha256": "823100e64719d4171ceb5bbce1c400e7ec10c5bb7ce9240edc244a4563e54871",
+    "text_path": "bills/sources/CO_2026_SB109.txt",
+    "text_sha256": "6e9904b71e82264956c9b16ada89d8bc8655b83c02c790e8c412508f184486c2",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "share of accessible units",
+     "citation": {
+      "page": 5,
+      "line": 30,
+      "page_end": 5,
+      "line_end": 30,
+      "quote": "(II) AT LEAST TWO PERCENT OF UNITS IN A PROJECT WITH FIFTY OR"
+     }
+    }
+   ],
+   "reason": "The model has no building code cost lever. Likely bias: up (small).",
+   "bias": "up"
+  },
+  {
+   "id": "CO-HB25-1113-2025",
+   "law": "HB25-1113 (2025), Limit Turf in New Residential Development",
+   "citation": "HB25-1113 (2025); amends C.R.S. 37-60-135",
+   "session_law": "HB25-1113 (2025)",
+   "status": "enacted",
+   "enacted": "2025-05-20",
+   "effective_date": "2028-01-01",
+   "effective_basis": "Signed 2025-05-20 (LegiScan history); the act takes effect 90 days after the 2025 session adjourned (petition clause), and the rule applies on and after January 1, 2028, the date used here.",
+   "reach": "every local entity, for new development or redevelopment that includes multifamily residential property (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2028 no nonfunctional turf, artificial turf or invasive plants may be installed, or allowed, on the multifamily residential parts of new development or redevelopment.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1113_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e9a2cd2476499bc2cc47e233bd25ae1afb3c55d92b8e56ab49a82241ee63f657",
+    "text_path": "bills/sources/CO_2025_HB1113.txt",
+    "text_sha256": "5368a52908ffa911a091338be4da21971665f88714b7358b13549abdc6fe1ce8",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rule",
+     "citation": {
+      "page": 5,
+      "line": 19,
+      "page_end": 5,
+      "line_end": 19,
+      "quote": "(5) (a) ON AND AFTER JANUARY 1, 2028, A LOCAL ENTITY SHALL NOT"
+     }
+    }
+   ],
+   "reason": "A landscaping rule with little effect on cost. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "CO-SB24-174-2024",
+   "law": "SB24-174 (2024), Sustainable Affordable Housing Assistance",
+   "citation": "SB24-174 (2024); adds C.R.S. 24-32-3701 and following",
+   "session_law": "SB24-174 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-31",
+   "effective_date": "2024-05-31",
+   "effective_basis": "Signed 2024-05-31 (LegiScan history) and in force on signature under its safety clause; local assessments are due by December 31, 2026.",
+   "reach": "every local government (statewide), with exemptions the act sets",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Each local government must publish a housing needs assessment by December 31, 2026 that follows the state method, update it at least every six years, and make a housing action plan responsive to it.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_174_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6fc88ce20de236682606ad122687b9bb49238a11e512658b2e4723b702f0a292",
+    "text_path": "bills/sources/CO_2024_SB174_excerpt_pp11.txt",
+    "text_sha256": "c8f24db52529fb6195861e6b52516af2befafefd344b209399c98e970ac6aee5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     11
+    ],
+    "excerpt_label": "pages 11 of 45",
+    "full_text_sha256": "23d70e04e171718f2c5ee6450de0c322ecfacdd074548d0234c38fa87108f2d6"
+   },
+   "quotes": [
+    {
+     "what": "assessment duty",
+     "citation": {
+      "page": 11,
+      "line": 4,
+      "page_end": 11,
+      "line_end": 4,
+      "quote": "EACH LOCAL GOVERNMENT SHALL CONDUCT AND PUBLISH A LOCAL HOUSING"
+     }
+    },
+    {
+     "what": "update cycle",
+     "citation": {
+      "page": 11,
+      "line": 21,
+      "page_end": 11,
+      "line_end": 21,
+      "quote": "SHALL COMPLETE A HOUSING NEEDS ASSESSMENT NO LESS OFTEN THAN"
+     }
+    }
+   ],
+   "reason": "Planning duties with no direct zoning change. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "CO-HB23-1304-2023",
+   "law": "HB23-1304 (2023), Proposition 123 Affordable Housing Programs",
+   "citation": "HB23-1304 (2023); amends C.R.S. 29-32-101 to 29-32-105",
+   "session_law": "HB23-1304 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-05",
+   "effective_date": "2023-06-05",
+   "effective_basis": "Signed 2023-06-05 (LegiScan history) and in force on signature under its safety clause.",
+   "reach": "local and tribal governments that file Proposition 123 commitments, and projects funded by the Proposition 123 funds (statewide, by choice)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Amends the voter-approved Proposition 123 programs: adds tribal governments, sets income and rent limits for the land banking, equity and concessionary debt programs, caps administrative costs and adds yearly reports; local commitments to raise affordable units 3% a year remain voluntary conditions for funding.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2023A/bills/2023a_1304_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9ddc08b88f5a4d2f8bdcc46c236fc8697849b2d02be885fbc7abc38d2fa482b0",
+    "text_path": "bills/sources/CO_2023_HB1304.txt",
+    "text_sha256": "194c24e0134520b1b1721751e96ca9504074b088a22a407d35c39fceefca0b81",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "reports",
+     "citation": {
+      "page": 9,
+      "line": 18,
+      "page_end": 9,
+      "line_end": 18,
+      "quote": "(4) ON OR BEFORE OCTOBER 1, 2024, AND OCTOBER 1 OF THE NEXT"
+     }
+    },
+    {
+     "what": "tribal governments",
+     "citation": {
+      "page": 2,
+      "line": 20,
+      "page_end": 2,
+      "line_end": 20,
+      "quote": "(11) \"T RIBAL GOVERNMENT \" MEANS A FEDERALLY RECOGNIZED"
+     }
+    }
+   ],
+   "reason": "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1316-2024",
+   "law": "HB24-1316 (2024), Middle-Income Housing Tax Credit",
+   "citation": "HB24-1316 (2024); adds C.R.S. 39-22-5401 and following",
+   "session_law": "HB24-1316 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-30",
+   "effective_date": "2024-05-30",
+   "effective_basis": "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause; credits are allocated from calendar year 2025.",
+   "reach": "qualified middle income rental developments awarded credits by the state housing finance authority (statewide, by application)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a pilot state income tax credit for middle income rental housing, with credit allocations capped at $5 million for 2025 and 2026 and $10 million a year for 2027 to 2029.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1316_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6bc6c5c56e7e75f81289373417a9cb0515084594bb40f544d90bc385af029a9c",
+    "text_path": "bills/sources/CO_2024_HB1316.txt",
+    "text_sha256": "4e1f21c058ceb6f109da94e1b831ae1158d36068d70b8a96b38b78a4152bbfee",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "cap",
+     "citation": {
+      "page": 6,
+      "line": 1,
+      "page_end": 6,
+      "line_end": 1,
+      "quote": "(A) FOR CALENDAR YEAR 2025, FIVE MILLION DOLLARS;"
+     }
+    }
+   ],
+   "reason": "The model has no tax credit lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB24-1434-2024",
+   "law": "HB24-1434 (2024), Expand Affordable Housing Tax Credit",
+   "citation": "HB24-1434 (2024); amends C.R.S. 39-22-2102",
+   "session_law": "HB24-1434 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-30",
+   "effective_date": "2024-05-30",
+   "effective_basis": "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause.",
+   "reach": "low income housing developments awarded state credits (statewide, by application)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds state affordable housing credit allocations above the existing amounts, starting with $20 million for 2024 and $16 million for 2025.",
+   "source": {
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1434_enr.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "7d93d4e170db6af122f31584bc0e835ba3bd9dcc2e7aee3faebe1205220a2a96",
+    "text_path": "bills/sources/CO_2024_HB1434.txt",
+    "text_sha256": "5096aaafac653675bac6d385aa8e50cd9b99fea91a13e6c66c94fe9cb34c9b88",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "added 2024 amount",
+     "citation": {
+      "page": 2,
+      "line": 13,
+      "page_end": 2,
+      "line_end": 13,
+      "quote": "(I) T WENTY MILLION DOLLARS FOR CREDITS ALLOCATED IN"
+     }
+    }
+   ],
+   "reason": "The model has no tax credit lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-SB26-001-2026",
+   "law": "SB26-001 (2026), Workforce Housing and Housing Tax Credit",
+   "citation": "SB26-001 (2026); amends C.R.S. 30-35-202, 31-15-713, 31-15-801, 39-22-5404 and other sections",
+   "session_law": "SB26-001 (2026)",
+   "status": "enacted",
+   "enacted": "2026-03-25",
+   "effective_date": "2026",
+   "effective_basis": "Signed 2026-03-25 (LegiScan history); the credit change takes effect January 1, 2027 and the rest 90 days after the 2026 session adjourned (petition clause, the day is not stated), so the year only is given.",
+   "reach": "counties and municipalities that choose to use the new powers, and transferees of the middle income housing credit (statewide, by choice)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Lets counties and municipalities sell public land by ordinance for affordable housing or housing named in a needs assessment, lets counties spend money on such housing, and makes the middle income housing credit available to transferees.",
+   "source": {
+    "url": "https://leg.colorado.gov/bill_files/113727/download",
+    "retrieved": "2026-12-12",
+    "sha256": "c8bd8e73b5f3ff92da2d3c95420936398d218502a147a93de0c12576b58f3480",
+    "text_path": "bills/sources/CO_2026_SB1.txt",
+    "text_sha256": "d014d79ff0cba9320578bb846c2a20a2574eef66b8b116357f1e4f9a4633d6cf",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county land sale",
+     "citation": {
+      "page": 2,
+      "line": 3,
+      "page_end": 2,
+      "line_end": 3,
+      "quote": "REAL PROPERTY OWNED BY A COUNTY THAT IS HELD FOR GOVERNMENT"
+     }
+    }
+   ],
+   "reason": "Optional local powers and a credit transfer rule. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB26-1065-2026",
+   "law": "HB26-1065 (2026), Transit and Housing Investment Zones",
+   "citation": "HB26-1065 (2026); adds C.R.S. 24-46-401 to 24-46-409, 24-48.5-136 and 39-22-5701 to 39-22-5708",
+   "session_law": "HB26-1065 (2026)",
+   "status": "enacted",
+   "enacted": "2026-05-27",
+   "effective_date": "2026-05-27",
+   "effective_basis": "Signed 2026-05-27 (LegiScan history) and in force on signature under its safety clause; applications open January 1, 2027 and credits are allocated for 2027 to 2033.",
+   "reach": "local governments that choose to apply for a transit investment project, and qualified developments in transit and housing investment zones that seek the new credit (statewide, by choice)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2027 a local government may apply for state sales tax increment financing of infrastructure in a transit investment area, with yearly and total limits on projects. The state maps transit and housing investment zones within two miles of a transportation facility, and a new state affordable housing credit of up to about $8.3 million a year for 2027 to 2033 goes to qualified developments in those zones.",
+   "source": {
+    "url": "https://leg.colorado.gov/bill_files/116490/download",
+    "retrieved": "2026-12-13",
+    "sha256": "c6d73fe0a4b7952ab2102809b7d63d195caec8c0409ab9ca2e870ddc6c1de07e",
+    "text_path": "bills/sources/CO_2026_HB1065.txt",
+    "text_sha256": "1ca25dd4a04529a0af8c732a005c262ab629bfbd2c51f20601731fdb480b60cd",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "opt-in application",
+     "citation": {
+      "page": 12,
+      "line": 19,
+      "page_end": 12,
+      "line_end": 19,
+      "quote": "(1) BEGINNING JANUARY 1, 2027, A LOCAL GOVERNMENT, EITHER"
+     }
+    },
+    {
+     "what": "zone area",
+     "citation": {
+      "page": 43,
+      "line": 27,
+      "page_end": 43,
+      "line_end": 27,
+      "quote": "WITHIN TWO MILES OF A TRANSPORTATION FACILITY AS IDENTIFIED BY THE"
+     }
+    },
+    {
+     "what": "credit cap",
+     "citation": {
+      "page": 51,
+      "line": 22,
+      "page_end": 51,
+      "line_end": 22,
+      "quote": "AUTHORITY SHALL NOT EXCEED EIGHT MILLION THREE HUNDRED"
+     }
+    }
+   ],
+   "reason": "Optional state financing and a new tax credit; the act sets no zoning, density or parking rule. The model has no public funding or tax credit lever. Likely bias: down (small: subsidized units near transit not in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "CO-HB26-1313-2026",
+   "law": "HB26-1313 (2026), Statewide Affordable Housing Fund",
+   "citation": "HB26-1313 (2026); amends C.R.S. 29-32-102, 29-32-104 and 29-32-105",
+   "session_law": "HB26-1313 (2026)",
+   "status": "enacted",
+   "enacted": "2026-05-26",
+   "effective_date": "2026-05-26",
+   "effective_basis": "Signed 2026-05-26 (LegiScan history) and in force on signature under its safety clause; the new commitment target applies from the cycle beginning January 1, 2027.",
+   "reach": "local and tribal governments that file Proposition 123 commitments, and the Proposition 123 funds (statewide, by choice)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Replaces the 3% a year Proposition 123 commitment with a target equal to average yearly housing permits over the past three years times the years of the cycle times 0.10, 0.15 or 0.20 by county job growth, counts units with affordability of at least fifteen years, adds waivers and unit credits, and moves $80 million in 2026-27 and $40 million in 2027-28 to the financing fund.",
+   "source": {
+    "url": "https://leg.colorado.gov/bill_files/116491/download",
+    "retrieved": "2026-12-13",
+    "sha256": "244929f2b03224ea825972ba5c14780c94c7925d9142e01edb38f5fdda5ff7d3",
+    "text_path": "bills/sources/CO_2026_HB1313.txt",
+    "text_sha256": "57a69d40c172a1e78ac88806d9e9411635ffaf45e2ad99ff147998887b1d2c19",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "permit based target",
+     "citation": {
+      "page": 4,
+      "line": 14,
+      "page_end": 4,
+      "line_end": 14,
+      "quote": "NUMBER EQUALS THE AVERAGE ANNUAL NUMBER OF PERMITS FOR NEW"
+     }
+    },
+    {
+     "what": "low growth share",
+     "citation": {
+      "page": 4,
+      "line": 20,
+      "page_end": 4,
+      "line_end": 20,
+      "quote": "(I) TEN ONE-HUNDREDTHS IF THE AVERAGE ANNUAL JOB GROWTH"
+     }
+    },
+    {
+     "what": "fund transfer",
+     "citation": {
+      "page": 2,
+      "line": 17,
+      "page_end": 2,
+      "line_end": 17,
+      "quote": "SHALL TRANSFER THE FIRST EIGHTY MILLION DOLLARS THAT THE TREASURER"
+     }
+    }
+   ],
+   "reason": "A change to a voluntary funding condition and fund transfers. The model has no public funding lever. Likely bias: unknown (targets tied to recent permits may rise or fall by place).",
+   "bias": "unknown"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 1,916 passed titles, every ledger law against its enrolled text, the seven 2026 texts first unreadable, HB25-1273 against the statute register and the single stair lever file, and every quote against the strike marks in the PDFs (none struck).",
+  "verdict": "passed",
+  "corrections": [
+   "HB25-1273: duty to adopt is in subsection (1), not (2); reading no longer says above grade and adds the below grade, travel and floor limits and no zoning change",
+   "Added HB26-1065 and HB26-1313 as not_modelled; moved HB26-1269, SB26-040, HB26-1145, HB26-1224 and SB26-053 to the no lever list; rewrote the unreadable texts sentence",
+   "TOD row notes HB26-1065 sets no zoning"
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [
+  "CO-HB25-1273-2025"
+ ],
+ "benchmark_register": {
+  "adu": {
+   "status": "partial_state_law",
+   "ledger_id": "CO-HB24-1152-2024",
+   "differs": "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted.",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
+   "effective_date": "2025-06-30",
+   "fetched": true,
+   "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. HB26-1001 allows housing by right only on qualifying institutional and nonprofit land, and HB24-1313 sets transit area density goals; neither allows two to four units on residential lots generally."
+  },
+  "tod": {
+   "status": "partial_state_law",
+   "ledger_id": "CO-HB24-1313-2024",
+   "differs": "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants.",
+   "note": "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit.",
+   "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
+   "effective_date": "2027-12-31",
+   "fetched": true,
+   "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "CO-HB24-1304-2024",
+   "differs": "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings.",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
+   "effective_date": "2025-06-30",
+   "fetched": true,
+   "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. HB24-1463 and HB25-1211 set disclosure and proportionality rules for special district tap fees but do not cut impact fees generally."
+  },
+  "applied_laws": [
+   {
+    "id": "CO-HB25-1273-2025",
+    "lever": "single_stair",
+    "lever_flag": {
+     "flag": "single-stair",
+     "value": "co_hb1273"
+    },
+    "status": "state_law",
+    "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+    "effective_date": "2027-12-01",
+    "fetched": true,
+    "source_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf"
+   }
+  ]
+ }
+}

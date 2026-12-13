@@ -345,9 +345,14 @@ def lines_excerpt(full: str, windows: list[tuple[int, int, int]]) -> str:
     return "".join(rows)
 
 
+EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
 def _strategy_words(text: str) -> list[str]:
+    """Words the repository rules keep out of committed files: the strategy terms (R13) and email addresses (R5), such
+    as a revisor's contact address printed in an act."""
     cfg = yaml.safe_load((ROOT / "tools" / "rules" / "config.yaml").read_text())
-    return [m.group(0) for p in cfg["strategy_patterns"] for m in re.finditer(p, text, re.I)]
+    return [m.group(0) for p in cfg["strategy_patterns"] for m in re.finditer(p, text, re.I)] + EMAIL_RX.findall(text)
 
 
 def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: list[str] | None = None, law_id: str | None = None) -> dict:
@@ -362,23 +367,28 @@ def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: lis
     stem = f"{abbr.upper()}_{ref.replace('-', '_')}"
     raw = ROOT / t["raw_text"]
     long_text = (t.get("lines") or 0) > LONG_TEXT_LINES
-    if not pages and long_text and quotes and law_id:
+    # A text holding a word the repository rules keep out is excerpted the same way, with those lines left out; its
+    # file name says so (_w), so a clean checkout without the fetched copy reads the same label.
+    withheld = SOURCES / f"{stem}_excerpt_{law_id}_w.txt"
+    has_words = not pages and raw.exists() and bool(_strategy_words(raw.read_text()))
+    drop = withheld.exists() or bool(has_words and quotes and _strategy_words(lines_excerpt(raw.read_text(), quote_windows(raw.read_text(), quotes))))
+    if not pages and (long_text or has_words or drop) and quotes and law_id:
         # The lines around the quotes, numbered as in the full text; rebuilt from the fetched copy wherever present.
-        dest = SOURCES / f"{stem}_excerpt_{law_id}.txt"
+        dest = withheld if drop else SOURCES / f"{stem}_excerpt_{law_id}.txt"
         if raw.exists():
             full = raw.read_text()
             if sha256_text(full) != t["text_sha256"]:
                 raise ValueError(f"{t['raw_text']}: SHA-256 differs from bills/sources/ledger_states/{abbr}.json; rerun fetch")
-            ex = lines_excerpt(full, quote_windows(full, quotes))
-            if bad := _strategy_words(ex):
-                raise ValueError(f"{dest.relative_to(ROOT)}: the excerpt holds {bad}, which the repository rules keep out; quote elsewhere")
+            ex = "".join(r + "\n" for r in lines_excerpt(full, quote_windows(full, quotes)).splitlines() if not (drop and _strategy_words(r)))
+            if any(_strategy_words(q) for q in quotes):
+                raise ValueError(f"{dest.relative_to(ROOT)}: a quote holds a word the repository rules keep out; quote elsewhere")
             if dest.exists() and dest.read_text() != ex:
                 raise ValueError(f"{dest.relative_to(ROOT)}: not the lines around the quotes in the full text (rebuild after deleting it)")
             if not dest.exists():
                 dest.write_text(ex)
         body = dest.read_text()
         wins = sorted({(int(r.split()[0][1:]), int(r.split()[1][1:-1])) for r in body.splitlines()})
-        return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_label": f"lines around the quotes, {len(wins)} of {t['lines']} lines",
+        return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_label": f"lines around the quotes, {len(wins)} of {t['lines']} lines" + (" (any line holding a word the repository rules keep out is left out)" if drop else ""),
                        "full_text_sha256": t["text_sha256"]}
     if not pages:
         dest = SOURCES / f"{stem}.txt"

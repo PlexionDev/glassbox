@@ -265,6 +265,104 @@
    "verdict": "read",
    "bytes": 11227,
    "sha256": "0bca2536bb06da62f34815fc87da02fbdc864560bcf246a0a3cbcc26f3705a7b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1749801",
+   "accessed_utc": "2026-12-12T23:55:18Z",
+   "verdict": "read",
+   "bytes": 12889,
+   "sha256": "811de3fce5653187bf603bcf3ff0cd866857e0d1728d4bf125b3629e5fac4ef8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1869680",
+   "accessed_utc": "2026-12-12T23:55:22Z",
+   "verdict": "read",
+   "bytes": 20172,
+   "sha256": "5f6ded43e9364e31ec82be48c6360ddf4fecac4852039de252dd79d0f56ec44c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2011606",
+   "accessed_utc": "2026-12-12T23:55:25Z",
+   "verdict": "read",
+   "bytes": 15074,
+   "sha256": "984118894cde1d19c78ca322651eb1285a149c9f0151b4fadda923e48932f16d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2125909",
+   "accessed_utc": "2026-12-12T23:55:28Z",
+   "verdict": "read",
+   "bytes": 12637,
+   "sha256": "ceb395b870458d3f0a052792f98126dbc3232f5d0a64aeaf5e14e03876a11751"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1855326",
+   "accessed_utc": "2026-12-12T23:55:30Z",
+   "verdict": "read",
+   "bytes": 13609,
+   "sha256": "0301abf189126b0b58740df44ea75abaf070b000da8026f616a0381f5f162aea"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2139663",
+   "accessed_utc": "2026-12-12T23:55:34Z",
+   "verdict": "read",
+   "bytes": 9693,
+   "sha256": "a4152df22a5a029b657b8bbf3c1f6da8f4ae71cd2e14b617e0d87de6356650cf"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2126739",
+   "accessed_utc": "2026-12-12T23:55:37Z",
+   "verdict": "read",
+   "bytes": 17786,
+   "sha256": "35fb34a32280e046aeb57341d9ec8875f433fcf2309b2e992146e0e7fde66aa5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2123992",
+   "accessed_utc": "2026-12-12T23:55:40Z",
+   "verdict": "read",
+   "bytes": 9619,
+   "sha256": "6d0100434a9037c639552d7377ee399240be5effa771e0e916ac2d54add30a8b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2020830",
+   "accessed_utc": "2026-12-12T23:55:43Z",
+   "verdict": "read",
+   "bytes": 17529,
+   "sha256": "a5eee2202f79edfcc8bd4b836e3e4dd7f8d13c5f1b770cc8376c203e5ae774d5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1856367",
+   "accessed_utc": "2026-12-13T00:11:02Z",
+   "verdict": "read",
+   "bytes": 12792,
+   "sha256": "c34bb35a1ad91abca6339f0762f2ac74c5532e1213acaf7f69ba465da9b1eaec"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1869541",
+   "accessed_utc": "2026-12-13T00:11:06Z",
+   "verdict": "read",
+   "bytes": 31637,
+   "sha256": "0c556edf4522dcbacfed19949f9a0e2fbe14690e6482703c69140e21d7177b04"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2124967",
+   "accessed_utc": "2026-12-13T00:11:09Z",
+   "verdict": "read",
+   "bytes": 12377,
+   "sha256": "3b2e2f4a6f7dfcf2a6e44293edfc5334ba0fd2c15815d23f260c2eadf156e484"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2123476",
+   "accessed_utc": "2026-12-13T00:11:12Z",
+   "verdict": "read",
+   "bytes": 16626,
+   "sha256": "edecb7b7f01894c5fd61106d14140a9b755db13e97bfb7eb8356b4bdbc4fa43d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2125525",
+   "accessed_utc": "2026-12-13T00:11:15Z",
+   "verdict": "read",
+   "bytes": 19974,
+   "sha256": "58a8376e0db62e84d7489f663101c82c6c748c64eeb115ed00665f9e1110a627"
   }
  ],
  "sessions": [
@@ -19597,7 +19695,1015 @@
    "text_sha256": "e79224aa9f0a136967ddf85797167caaa5da024f00738de3bccbeb376e6810be",
    "lines": 51,
    "pages": 2
+  },
+  "2023-HB344": {
+   "number": "HB 344",
+   "session": "2023 Regular Session",
+   "title": "Provides with respect to certain permits required by parishes and municipalities",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2023-06-13",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB344/2023",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=23rs&b=HB344&sbi=y",
+   "history_last": [
+    {
+     "date": "2023-06-08",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2023-06-09",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2023-06-13",
+     "action": "Signed by the Governor. Becomes Act No. 307."
+    },
+    {
+     "date": "2023-06-13",
+     "action": "Effective date: 08/01/2023."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1307859"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1318517"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1330975"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1332460"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1332460",
+   "accessed_utc": "2026-12-12T23:55:19Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "f4bd04bd9bd21141ba16b54b9b156258c45b65881a62ebf4d1396ae02480966f",
+   "bytes": 40099,
+   "raw_text": "data/raw/bills/ledger/la/LA_2023_HB344.txt",
+   "text_sha256": "18389dc75cec8db7772e385c32887aef9b62093a619452f741a988ce3f524405",
+   "lines": 29,
+   "pages": 1
+  },
+  "2024-HB927": {
+   "number": "HB 927",
+   "session": "2024 Regular Session",
+   "title": "Provides with respect to certain permits required by parishes and municipalities",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2024-06-03",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB927/2024",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=24rs&b=HB927&sbi=y",
+   "history_last": [
+    {
+     "date": "2024-05-24",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2024-05-28",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2024-06-03",
+     "action": "Becomes Act No. 477 without the Governor's signature."
+    },
+    {
+     "date": "2024-06-03",
+     "action": "Effective date: 08/01/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1361302"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1367047"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1370058"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1378173"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1381957"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1381957",
+   "accessed_utc": "2026-12-12T23:55:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "556f21100361484d76ac0580b34555cf7d5d8213f8ce77cbd80818621e291104",
+   "bytes": 41779,
+   "raw_text": "data/raw/bills/ledger/la/LA_2024_HB927.txt",
+   "text_sha256": "a0b080e3fff7bfbdaa45ccb70120e03d2f57d9cd11497a727b7a520580ced217",
+   "lines": 40,
+   "pages": 2
+  },
+  "2025-HB85": {
+   "number": "HB 85",
+   "session": "2025 Regular Session",
+   "title": "Provides relative to permits for construction (EN SEE FISC NOTE LF EX)",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2025-06-11",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB85/2025",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=25rs&b=HB85&sbi=y",
+   "history_last": [
+    {
+     "date": "2025-06-09",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2025-06-09",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Signed by the Governor. Becomes Act No. 239."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Effective date: 08/01/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1397529"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1414237"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1415970"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1422812"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1425546"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1425546",
+   "accessed_utc": "2026-12-12T23:55:26Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "495310e6fc79b0818176c1a3625193b5a74e02930f94b8c44e2b80463c6a9ec9",
+   "bytes": 40522,
+   "raw_text": "data/raw/bills/ledger/la/LA_2025_HB85.txt",
+   "text_sha256": "eb4d3dd420c2814a6a5be1a479046697e6a953fd8602bda5dd4695807f39667e",
+   "lines": 29,
+   "pages": 1
+  },
+  "2026-HB595": {
+   "number": "HB 595",
+   "session": "2026 Regular Session",
+   "title": "Provides relative to permits required by local governments that impede the development of the state's natural resources",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-06-01",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB595/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB595&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-05-28",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Signed by the Governor. Becomes Act No. 656."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Effective date: 08/01/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1445963"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1467802"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1469775"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1478008"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480581"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480581",
+   "accessed_utc": "2026-12-12T23:55:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "d5b417f1d648f70968b2e3fd02ca39e369a99b0950aa5448f963cc04a513224c",
+   "bytes": 40184,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_HB595.txt",
+   "text_sha256": "7b92b29e5dea32ff9cb7d1d60cb92f9b5cf8b3c4e8f5de8092bc4da0a1f8789e",
+   "lines": 28,
+   "pages": 1
+  },
+  "2024-SB63": {
+   "number": "SB 63",
+   "session": "2024 Regular Session",
+   "title": "Provides for the classification of factory-built homes. (8/1/24)",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2024-05-28",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB63/2024",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=24rs&b=SB63&sbi=y",
+   "history_last": [
+    {
+     "date": "2024-05-22",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2024-05-23",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2024-05-28",
+     "action": "Signed by the Governor. Becomes Act No. 287."
+    },
+    {
+     "date": "2024-05-28",
+     "action": "Effective date 8/1/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1347986"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1354311"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1376458"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1380735"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1380735",
+   "accessed_utc": "2026-12-12T23:55:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "de5096d86f1de864575011d7bc97259923ece04ab86367e3f85d1d8411446e2d",
+   "bytes": 236916,
+   "raw_text": "data/raw/bills/ledger/la/LA_2024_SB63.txt",
+   "text_sha256": "d9c6d57146893e95d02f1161f07c55a9352d1ccd0343dd29fd652a535e51bd4b",
+   "lines": 1408,
+   "pages": 41
+  },
+  "2026-HB1103": {
+   "number": "HB 1103",
+   "session": "2026 Regular Session",
+   "title": "Provides with respect to the regulation of construction or improvement of industrial facilities",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB1103/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB1103&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-05-26",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by the Governor. Becomes Act No. 583."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Effective date: 06/01/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1456971"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1461333"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1476288"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480358"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480358",
+   "accessed_utc": "2026-12-12T23:55:35Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "2ced28a3d35d9769e14e3a60ea8ac53c5687455eb1685e0f079b28933cd3f0a2",
+   "bytes": 43054,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_HB1103.txt",
+   "text_sha256": "168b034758973ee34989427f3cb19bbde716dcea82eed85d7f5a617c36ed1857",
+   "lines": 46,
+   "pages": 2
+  },
+  "2026-HB864": {
+   "number": "HB 864",
+   "session": "2026 Regular Session",
+   "title": "Authorizes municipalities to establish fire limits and to prohibit the storage, placement, accumulation, abandonment, or use of certain materials within the right-of-way of certain public structures",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-06-08",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB864/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB864&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-06-01",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2026-06-08",
+     "action": "Signed by the Governor. Becomes Act No. 849."
+    },
+    {
+     "date": "2026-06-08",
+     "action": "Effective date: 08/01/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1447327"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1460545"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1467167"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1479091"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1481480"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1481480",
+   "accessed_utc": "2026-12-12T23:55:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "233a2704cbb28fd4bcc769a3823d482c376677bd141e51dd1afed159be1ed367",
+   "bytes": 44904,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_HB864.txt",
+   "text_sha256": "eee0ddc94dbe9a10dd6732252e1e8ce85e857751b00a9986517e49fedb0bce61",
+   "lines": 55,
+   "pages": 2
+  },
+  "2026-SB172": {
+   "number": "SB 172",
+   "session": "2026 Regular Session",
+   "title": "Provides relative to planning commissions. (8/1/26)",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-05-22",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB172/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=SB172&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-05-19",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2026-05-20",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2026-05-22",
+     "action": "Signed by the Governor. Becomes Act No. 359."
+    },
+    {
+     "date": "2026-05-22",
+     "action": "Effective date 8/1/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1444033"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1449288"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1473559"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1478333"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1478333",
+   "accessed_utc": "2026-12-12T23:55:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6e5c7f7eb3b8f90cea100ca52ca61b85ac8c01c61710f5e91c53d19f8d1d7d4b",
+   "bytes": 49982,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_SB172.txt",
+   "text_sha256": "1c702eb895fd21215dc9d2bc54f03de40c51b8a95d4623f041a39be5f10d86a0",
+   "lines": 57,
+   "pages": 2
+  },
+  "2025-SB189": {
+   "number": "SB 189",
+   "session": "2025 Regular Session",
+   "title": "Provides for creation of the State Land Banking Authority Act. (8/1/25)",
+   "screened_by": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2025-06-20",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB189/2025",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=25rs&b=SB189&sbi=y",
+   "history_last": [
+    {
+     "date": "2025-06-11",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2025-06-20",
+     "action": "Signed by the Governor. Becomes Act No. 443."
+    },
+    {
+     "date": "2025-06-20",
+     "action": "Effective date 8/1/2025."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1404522"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1414871"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1416702"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1424195"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1426051"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1426051",
+   "accessed_utc": "2026-12-12T23:55:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "046cf8160d36e712b0c4980630bc4a41b628364f06db2d1ca3619a5c2bb50e4f",
+   "bytes": 136717,
+   "raw_text": "data/raw/bills/ledger/la/LA_2025_SB189.txt",
+   "text_sha256": "6cd151a983301c3f490f6edaee047854cfec60b4f3fe444a101cb058bc0bba5b",
+   "lines": 741,
+   "pages": 22
+  },
+  "2024-SB94": {
+   "number": "SB 94",
+   "session": "2024 Regular Session",
+   "title": "Provides for the administrative procedures for approving or certifying certain plats in Lafayette Parish. (gov sig)",
+   "screened_by": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2024-06-10",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB94/2024",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=24rs&b=SB94&sbi=y",
+   "history_last": [
+    {
+     "date": "2024-05-30",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2024-05-31",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2024-06-10",
+     "action": "Signed by the Governor. Becomes Act No. 503."
+    },
+    {
+     "date": "2024-06-10",
+     "action": "Effective date 6/10/2024."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1349248"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1356410"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1358424"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1378464"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1382208"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1382208",
+   "accessed_utc": "2026-12-13T00:11:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0f9641375c9abdcee8544703ddd8d5a685e44e59cc1c40d34f6749538831d458",
+   "bytes": 48928,
+   "raw_text": "data/raw/bills/ledger/la/LA_2024_SB94.txt",
+   "text_sha256": "475078d5239b1e2c68ca52c2e4cdf7a9fffe59e25750d2f3842ac2ad745464a3",
+   "lines": 37,
+   "pages": 2
+  },
+  "2024-SB489": {
+   "number": "SB 489",
+   "session": "2024 Regular Session",
+   "title": "Provides for duties of the State Fire Marshal. (1/1/26)",
+   "screened_by": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2024-06-10",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB489/2024",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=24rs&b=SB489&sbi=y",
+   "history_last": [
+    {
+     "date": "2024-05-31",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2024-05-31",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2024-06-10",
+     "action": "Signed by the Governor. Becomes Act No. 534."
+    },
+    {
+     "date": "2024-06-10",
+     "action": "Effective date 7/1/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1361492"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1369107"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1374033"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1380522"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1382239"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1382239",
+   "accessed_utc": "2026-12-13T00:11:07Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7933a8691b71029693c3fb2f5d5aff5ef780d809c5773166483933698b8cfcc8",
+   "bytes": 86323,
+   "raw_text": "data/raw/bills/ledger/la/LA_2024_SB489.txt",
+   "text_sha256": "3a43b487d00b92dcb0f730fa41484a4ee3e360eab342318481870be9dee8f975",
+   "lines": 280,
+   "pages": 9
+  },
+  "2026-SB198": {
+   "number": "SB 198",
+   "session": "2026 Regular Session",
+   "title": "Provides relative to historic district commission powers. (8/1/26)",
+   "screened_by": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-06-01",
+   "legiscan_url": "https://legiscan.com/LA/bill/SB198/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=SB198&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-05-19",
+     "action": "Signed by the Speaker of the House."
+    },
+    {
+     "date": "2026-05-20",
+     "action": "Sent to the Governor by the Secretary of the Senate."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Becomes Act No. 593 without the Governor's signature."
+    },
+    {
+     "date": "2026-06-01",
+     "action": "Effective date 8/1/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1444731"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1451436"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1473549"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480155"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1480155",
+   "accessed_utc": "2026-12-13T00:11:10Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c4be00cff5aa1e6a3e16894248dfbb08f2b24244609dbf46ed29f07e9e6b1892",
+   "bytes": 51772,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_SB198.txt",
+   "text_sha256": "bbd8d8b2af36fc6db6dcb9082d07481e240a8cf33cb8afcf6a8dfb18ab04edfb",
+   "lines": 48,
+   "pages": 2
+  },
+  "2026-HB368": {
+   "number": "HB 368",
+   "session": "2026 Regular Session",
+   "title": "Provides relative to historic preservation districts and landmarks commissions in the city of New Orleans",
+   "screened_by": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-06-23",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB368/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB368&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-06-01",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2026-06-02",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2026-06-23",
+     "action": "Becomes Act No. 959 without the Governor's signature."
+    },
+    {
+     "date": "2026-06-23",
+     "action": "Effective date: 08/01/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1443123"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1463230"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1479442"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1481866"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1481866",
+   "accessed_utc": "2026-12-13T00:11:12Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a0867cbd75ea709704f98de78708422af9178d7f10ec3668c5b9b0e6d04625f1",
+   "bytes": 47263,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_HB368.txt",
+   "text_sha256": "b9f576a8a88384492730272a7968c26ee3ac586825f65ed3cfc36ddb4c66c600",
+   "lines": 70,
+   "pages": 3
+  },
+  "2026-HB515": {
+   "number": "HB 515",
+   "session": "2026 Regular Session",
+   "title": "Authorizes a political subdivision to sell certain adjudicated property directly to a buyer (EN SEE FISC NOTE LF RV See Note)",
+   "screened_by": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/LA/bill/HB515/2026",
+   "state_url": "https://www.legis.la.gov/legis/BillInfo.aspx?s=26rs&b=HB515&sbi=y",
+   "history_last": [
+    {
+     "date": "2026-05-13",
+     "action": "Signed by the President of the Senate."
+    },
+    {
+     "date": "2026-05-13",
+     "action": "Sent to the Governor for executive approval."
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Becomes Act No. 401 without the Governor's signature."
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Effective date: 08/01/2026."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1445390"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1459405"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1471458"
+    },
+    {
+     "type": "Chaptered",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1479658"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "0000-00-00",
+   "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1479658",
+   "accessed_utc": "2026-12-13T00:11:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "028c9a65e100a7abc3fe2f2851f639d2483aa5a87923ff91f163b07044ad0af5",
+   "bytes": 43527,
+   "raw_text": "data/raw/bills/ledger/la/LA_2026_HB515.txt",
+   "text_sha256": "6dd693ad7faa29322aab3781bc2d6131d6bd04389264a2324ade6ba0fb526e4f",
+   "lines": 44,
+   "pages": 2
   }
  },
- "finished_utc": "2026-12-12T22:17:06Z"
+ "finished_utc": "2026-12-12T22:17:06Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-12T23:55:46Z",
+   "bills": [
+    "2023-HB344",
+    "2024-HB927",
+    "2025-HB85",
+    "2026-HB595",
+    "2024-SB63",
+    "2026-HB1103",
+    "2026-HB864",
+    "2026-SB172",
+    "2025-SB189"
+   ],
+   "why": "hand title read: local permits, construction permits, factory-built homes, planning commissions, fire limits and land bank acts may touch housing levers"
+  },
+  {
+   "utc": "2026-12-13T00:11:18Z",
+   "bills": [
+    "2024-SB94",
+    "2024-SB489",
+    "2026-SB198",
+    "2026-HB368",
+    "2026-HB515"
+   ],
+   "why": "review hand title read: plat approval, fire marshal duties, historic district powers and adjudicated property sales may touch housing levers"
+  }
+ ]
 }

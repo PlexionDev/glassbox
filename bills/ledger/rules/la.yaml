@@ -1,0 +1,153 @@
+state: Louisiana
+state_fips: "22"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the regular sessions of 2023, 2024, 2025 and 2026 and the extraordinary sessions of 2023, 2024 and 2025): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (2,794) read by hand for housing laws the rule missed; each passed match's enrolled text read by hand, with the strike and underline marks of the enrolled PDF read line by line so that no quoted line holds struck words"
+  result: "No enacted act touches a model lever: no passed bill in the window sets a statewide rule on ADUs, lot sizes, units per lot, transit areas, parking minimums, impact fees or single exit stairs. Enacted acts that touch a housing lever the model does not run: HB1186 (2026, a new Uniform Construction Code Commission and a ban on local rules stricter than the state code without its approval), SB398 (2026, manufactured and modular housing rules moved under the contractors board from January 1, 2027), HB446 (2025, judicial review of subdivision decisions), SB189 (2025, local land banks), HB85 (2025, roof permits and inspections), HB318 (2025, freeboard rules for manufactured and modular homes in flood areas) and SB63 (2024, the Factory-Built Home Property Act). Enacted but change no lever: SB228 (2025, transfer of the construction code council to the contractors board, superseded by HB1186); HB393 (2023, photo and video roof inspections); HB385 (2023) and SB240 (2024), manufactured housing licensing, bonds and model homes; SB183 (2023) and HB145 (2025), the income tax deduction for retrofitting existing homes; HB1103 (2026, a building code exemption for certain industrial plants); the civil service status and board acts of housing authorities HB105, SB37 and SB222 (2023), HB183, HB563, HB643, SB128, SB139 and SB386 (2024); HB276 (2023, building code fines in New Orleans); HB344 (2023) and HB927 (2024), no permit to transfer an electric account; SB63 (2025, a municipal privilege for unpaid water and sewer charges on multifamily property); SB172 (2026, wording of the plat approval statute); SB334 (2026, administrative hearings on ordinance violations); HB864 (2026, fire limits under bridges); HB595 (2026, local road permits for natural resource work); HB457 (2026, standards for homeless shelters); HB741 (2026, housing for trafficking victims); SB437 (2026, treatment services in housing facilities); HB65 (2023, burglary of a dwelling); HB737 (2024, picketing at a residence); SB94 (2024, no acreage limit on lot line shifts in Lafayette Parish); SB489 (2024, the fire marshal's life safety and accessibility rules folded into the state construction code, later superseded by HB1186); SB198 (2026, historic district approval of public construction projects); HB368 (2026, fines for demolition without approval in New Orleans historic districts); HB515 (2026, direct sales of adjudicated property)."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the Legislature's enrolled texts on www.legis.la.gov."
+laws:
+  - id: LA-HB1186-2026
+    reach: "every municipality and parish (statewide), except where a home rule charter conflicts with the chapter, in which case the charter prevails"
+    mandate: mandate
+    law: "HB1186 (2026), Louisiana Uniform Construction Code Commission"
+    citation: "Act No. 881 of 2026 (HB1186); enacts R.S. 37:3727 to 3750 and repeals R.S. 40:1730.21 to 1730.40.2"
+    session_law: "HB1186 (2026), Act No. 881"
+    status: enacted
+    enacted: "2026-06-09"
+    effective_date: "2026-08-01"
+    effective_basis: "Signed 2026-06-09 (LegiScan history, effective date: see act). The act sets no general date, so the constitution's general August 1 date for acts of a regular session applies; Section 7 starts the commission's power to contract and use the contractors board's funds (R.S. 37:3730(C)(1)) on January 1, 2027."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "The model has no building code lever for Louisiana; the state code already applied statewide before 2023. Likely bias: down (small: fewer local rules stricter than the state code)."
+    bias: down
+    text: "2026-HB1186"
+    excerpt_pages: [20, 39]
+    reading: "Replaces the construction code council with a Uniform Construction Code Commission that also licenses code inspectors; every municipality and parish must enforce only the state code, through inspectors the commission licenses, and may not avoid or amend its mandatory provisions; enforcing a requirement more stringently than the code is a violation of the commission's authority. A conflicting home rule charter prevails."
+    quotes:
+      - {what: "only the state code", quote: "state shall enforce only the Uniform Construction Code provided in this Chapter and"}
+      - {what: "stricter enforcement a violation", quote: "Enforcing a requirement in a manner that is more stringent than or"}
+      - {what: "no local amendment", quote: "allows any local government to avoid enforcement, or to otherwise amend"}
+  - id: LA-SB398-2026
+    reach: "manufactured and modular housing sold, built or installed in Louisiana (statewide)"
+    mandate: mandate
+    law: "SB398 (2026), Regulation of Manufactured Housing"
+    citation: "Act No. 765 of 2026 (SB398); enacts R.S. 37:2176.1 to 2177.53, amends R.S. 37:2150.1 and 2155(A) and 40:1730.23(B), and repeals R.S. 51:911.21 to 911.47 and 912.1 to 912.53"
+    session_law: "SB398 (2026), Act No. 765"
+    status: enacted
+    enacted: "2026-06-02"
+    effective_date: "2027-01-01"
+    effective_basis: "Signed 2026-06-02 (LegiScan history); Section 4 states the act becomes effective on January 1, 2027."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    reason: "A transfer of the existing manufactured housing standards code to the contractors board, with no change in where such homes are allowed. Likely bias: none."
+    bias: none
+    text: "2026-SB398"
+    reading: "Moves the Uniform Standards Code for Manufactured and Modular Housing and the licensing of retailers, developers, installers and factory-built housing contractors from the Manufactured Housing Commission to a subcommittee of the State Licensing Board for Contractors, with warranties, fees and penalties."
+    quotes:
+      - {what: "subject", quote: "relative to the Uniform Standards Code for Manufactured and"}
+      - {what: "subcommittee", quote: "Modular Housing; to provide for the Residential Contractors Subcommittee; to"}
+  - id: LA-HB446-2025
+    reach: "every parish and municipality, for subdivision ordinances and decisions (statewide)"
+    mandate: mandate
+    law: "HB446 (2025), Judicial Review of Land Use"
+    citation: "Act No. 277 of 2025 (HB446); amends R.S. 33:101.1"
+    session_law: "HB446 (2025), Act No. 277"
+    status: enacted
+    enacted: "2025-06-11"
+    effective_date: "2025-06-11"
+    effective_basis: "Signed 2025-06-11 (LegiScan history); Section 2 makes the act effective on the governor's signature."
+    levers: [approval_process]
+    treatment: not_modelled
+    reason: "The model has no appeal or litigation lever. Likely bias: none (it narrows challenges on both sides)."
+    bias: none
+    text: "2025-HB446"
+    reading: "Subdivision ordinances and the acts of a governing authority, planning commission or planning administrator may be overturned in court only if arbitrary and capricious, and review is confined to the record made before the body whose decision is appealed."
+    quotes:
+      - {what: "subject", quote: "local subdivision ordinances and certain acts of a governing authority, planning"}
+      - {what: "review on the record", quote: "judicial review shall be confined to the record established before the governing"}
+  - id: LA-SB189-2025
+    reach: "local governments that choose to establish a land bank (statewide, by choice)"
+    mandate: opt-in
+    law: "SB189 (2025), State Land Banking Authority Act"
+    citation: "Act No. 443 of 2025 (SB189); enacts R.S. 40:599.1 to 599.32"
+    session_law: "SB189 (2025), Act No. 443"
+    status: enacted
+    enacted: "2025-06-20"
+    effective_date: "2025-08-01"
+    effective_basis: "Signed 2025-06-20 (LegiScan history, effective 8/1/2025); the act sets no date, so the constitution's general August 1 date for acts of a regular session applies."
+    levers: [public_land]
+    treatment: not_modelled
+    reason: "The model has no land bank lever. Likely bias: down (small: vacant and tax adjudicated lots returned to use)."
+    bias: down
+    text: "2025-SB189"
+    reading: "Lets the governing body of a local government, alone or with others by agreement, establish a land bank authority to acquire, hold and dispose of vacant, abandoned and tax adjudicated property."
+    quotes:
+      - {what: "local option", quote: "A. The governing body of a local government may establish a land bank"}
+  - id: LA-HB85-2025
+    reach: "every municipality and parish that issues construction permits (statewide)"
+    mandate: mandate
+    law: "HB85 (2025), Permits for Construction"
+    citation: "Act No. 239 of 2025 (HB85); enacts R.S. 40:1730.23(K)"
+    session_law: "HB85 (2025), Act No. 239"
+    status: enacted
+    enacted: "2025-06-11"
+    effective_date: "2025-08-01"
+    effective_basis: "Signed 2025-06-11 (LegiScan history, effective 08/01/2025); the act sets no date, so the constitution's general August 1 date for acts of a regular session applies."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "A permit and inspection duty for roofs under the existing code. Likely bias: none."
+    bias: none
+    text: "2025-HB85"
+    reading: "A municipality or parish that issues construction permits must permit and inspect roof construction and reroofing, under the International Residential Code for one and two family homes and the International Building Code for other buildings."
+    quotes:
+      - {what: "homes", quote: "(2) Permit and inspect one- and two-family dwellings for roof construction"}
+  - id: LA-HB318-2025
+    reach: "manufactured and modular home installations, and the state and political subdivisions that regulate them (statewide)"
+    mandate: mandate
+    law: "HB318 (2025), Manufactured and Modular Housing in Flood-Prone Areas"
+    citation: "Act No. 265 of 2025 (HB318); amends R.S. 51:912.22(8)"
+    session_law: "HB318 (2025), Act No. 265"
+    status: enacted
+    enacted: "2025-06-11"
+    effective_date: "2025-08-01"
+    effective_basis: "Signed 2025-06-11 (LegiScan history, effective 08/01/2025); the act sets no date, so the constitution's general August 1 date for acts of a regular session applies."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    reason: "A rule on how local freeboard rules are applied. Likely bias: none."
+    bias: none
+    text: "2025-HB318"
+    reading: "The state and local governments may require freeboard above the flood insurance program minimum for manufactured and modular homes, but it must be applied uniformly from the base flood elevation of the currently adopted flood map; permits must show the base flood and required floor elevations."
+    quotes:
+      - {what: "uniform freeboard", quote: "uniformly applied based on the Base Flood Elevation established in the currently"}
+  - id: LA-SB63-2024
+    reach: "factory-built homes in Louisiana (statewide)"
+    mandate: mandate
+    law: "SB63 (2024), Factory-Built Home Property Act"
+    citation: "Act No. 287 of 2024 (SB63); enacts R.S. 9:1149.1 to 1149.7 and amends related sections"
+    session_law: "SB63 (2024), Act No. 287"
+    status: enacted
+    enacted: "2024-05-28"
+    effective_date: "2024-08-01"
+    effective_basis: "Signed 2024-05-28 (LegiScan history, effective 8/1/2024); the act sets no date, so the constitution's general August 1 date for acts of a regular session applies."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    reason: "Rules on title and financing of factory-built homes, not on where they may be placed. Likely bias: none."
+    bias: none
+    text: "2024-SB63"
+    reading: "Sets how a factory-built home becomes immovable property with its land (by a recorded statement) and how it is transferred, mortgaged and made movable again."
+    quotes:
+      - {what: "act", quote: "provide for the Factory-Built Home Property Act; to provide definitions; to provide"}
+      - {what: "immobilization", quote: "A factory-built home shall be immovable when"}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 2,794 passed titles, fetched and read five more texts (SB94 and SB489 of 2024, SB198, HB368 and HB515 of 2026), and checked every law's act number, signing date and effective date against LegiScan history and the enrolled text, and every quote against the strike marks (none struck)."
+  corrections: ["HB1186: the clause on stricter local requirements with commission approval concerns licensee standards, not the code; reading and quote now cite the bar on local amendment of the mandatory code, and reach notes that a conflicting home rule charter prevails", "HB1186: Section 7 delays the commission's contracting and funding power (R.S. 37:3730(C)(1)), not a fee provision", "Added SB94, SB489, SB198, HB368 and HB515 to the no lever list"]
+  verdict: passed

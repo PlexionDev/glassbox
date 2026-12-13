@@ -223,9 +223,22 @@ def read_bill(abbr: str, rec: dict, key, m: dict, s: dict, why: str) -> None:
     except Exception as e:  # not a readable PDF: recorded
         rec["texts"][ref] = t | {"verdict": "not a readable text", "reason": f"{type(e).__name__}: {str(e)[:200]}"}
         return
-    if not lines.strip():
-        rec["texts"][ref] = t | {"verdict": "no text layer (an image-only file)"}
-        return
+    if not lines.strip():  # an image-only signed copy: the next final text the record lists (same site), if any
+        others = [x for x in (b.get("texts") or []) if x.get("state_link") and x is not pick and (x.get("type") or "") in FINAL_TYPES + ("Engrossed",)]
+        for alt in sorted(others, key=lambda x: (FINAL_TYPES + ("Engrossed",)).index(x["type"])):
+            ar = _read(alt["state_link"].replace("http://", "https://", 1))
+            ab = ar.pop("_body", None)
+            if ab is None:
+                continue
+            alines, afmt = text_lines(ab, raw / f"{stem}.pdf")
+            if alines.strip():
+                t |= {"image_only": {"type": pick.get("type"), "url": url}, "text_type": alt.get("type"), "text_date": alt.get("date"), "url": alt["state_link"],
+                      "accessed_utc": ar["accessed_utc"], "verdict": ar["verdict"]}
+                lines, fmt, r, body = alines, afmt, ar, ab
+                break
+        else:
+            rec["texts"][ref] = t | {"verdict": "no text layer (an image-only file)"}
+            return
     if fmt == "html":
         (raw / f"{stem}.html").write_bytes(body)
     tp = raw / f"{stem}.txt"
