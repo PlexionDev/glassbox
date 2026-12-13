@@ -7,8 +7,8 @@
  "runs": {
   "current": {
    "path": "outputs/app-runs/ks-current/run_20.json",
-   "run_id": "9ce21cedf42a",
-   "run_json_sha256": "ce7fb12a40a7a1afd9af7c7f4df92daa2082991b133e3d72f7cdc0ddf9fa8ba6"
+   "run_id": "bb92665c1440",
+   "run_json_sha256": "e47e611da22b09c8f02ba97674e48a8bcbd835185f941444339360e62d8fdaf5"
   }
  },
  "ledger": {
@@ -25,9 +25,9 @@
    "run": "current",
    "ptr": "/baseline/five_year_total",
    "q": [
-    45620,
-    56263,
-    75552
+    45683,
+    56330,
+    75660
    ]
   }
  },
@@ -37,9 +37,9 @@
    "run": "current",
    "ptr": "/baseline_laws/trend/five_year_total",
    "q": [
-    44332,
-    54647,
-    73544
+    44200,
+    54454,
+    73260
    ]
   }
  },
@@ -61,9 +61,9 @@
     "run": "current",
     "ptr": "/baseline_laws/laws/0/five_year_total",
     "q": [
-     138,
-     429,
-     1979
+     147,
+     504,
+     2062
     ]
    }
   },
@@ -84,9 +84,9 @@
     "run": "current",
     "ptr": "/baseline_laws/laws/1/five_year_total",
     "q": [
-     144,
-     489,
-     1316
+     155,
+     589,
+     1875
     ]
    }
   },

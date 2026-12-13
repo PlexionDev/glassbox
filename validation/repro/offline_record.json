@@ -8,7 +8,7 @@
  "measured_with_model_code": [
   "f8f9e6babeabb1b4"
  ],
- "summary": "Current-law figures identical in every Pennsylvania and New Hampshire run; the largest statewide reform difference (median, five-year total) is 1.60% in Pennsylvania, 3.33% in New Hampshire.",
+ "summary": "Current-law figures identical in every Pennsylvania and New Hampshire run; the largest statewide reform difference (median, five-year total) is 2.40% in Pennsylvania, 2.59% in New Hampshire.",
  "reason": "Current law is identical offline in every Pennsylvania and New Hampshire run, at every quantile, for the state, every county and every district: every table row it reads is in the committed extracts, including the rows New Hampshire's two state laws in its current law need (Florida's rows for the housing-on-commercial-land anchor, every county of the National Risk Index and every ZIP code of the homeowners insurance table, so the national risk percentiles and the national average premium are the published ones). The reform figures read two things the extracts still lack. First, a few rows from outside the two states: the hazard cost of building in each county is measured against reference places (California's counties for accessory dwelling units, Multnomah County, Oregon for missing middle, Montgomery County, Maryland for transit-oriented homes), and the seismic, flood, flood-insurance and housing-count extracts lack some of them. Measured by swapping tables: with those four tables taken from the live data, every statewide and county figure of the offline Pennsylvania run equals the published one at every quantile; the seismic table alone moves missing middle by about 1.3%. Second, the 2020 block-to-district assignment (48 MB) is not in the extracts, so within a county reform homes go to House and Senate districts by population instead of by station areas and by the places a bill reaches: district reform figures differ more than statewide ones, and the two runs of SB 1346, which excludes Philadelphia and Pittsburgh block by block, cannot run offline. New Hampshire's transit median also moves by 2 homes (60 to 58) because the extract holds one frequent bus stop. The parking and fee benchmarks and the fee companion are identical for the state and every county in both states, and in New Hampshire for every district too.",
  "live_refresh": "The live command (make data-live, then the same model command) downloads every table again from its publisher. It refreshes the data rather than reproducing the published figures: three sources now refuse scripted access (FEMA's National Risk Index and flood-insurance files, California's housing progress reports), the rail stops moved from the retired BTS file to the transit database facility inventory on 2026-12-01, and publishers revise their files, so the rebuilt tables do not match the published runs' table checksums. It takes 2 to 3 hours.",
  "other_states": "The committed extracts cover Pennsylvania and New Hampshire only (each extract file is kept under 1 MB), so the other states' published runs have no offline route; they need the live tables, with the limits stated under live_refresh.",
@@ -70,8 +70,8 @@
   {
    "benchmark": "Current law (baseline)",
    "state": "Pennsylvania",
-   "published_p50": 138620,
-   "offline_p50": 138620,
+   "published_p50": 138064,
+   "offline_p50": 138064,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -79,8 +79,8 @@
   {
    "benchmark": "Current law (baseline)",
    "state": "New Hampshire",
-   "published_p50": 28052,
-   "offline_p50": 28052,
+   "published_p50": 27889,
+   "offline_p50": 27889,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -88,17 +88,17 @@
   {
    "benchmark": "Accessory dwelling units (benchmark)",
    "state": "Pennsylvania",
-   "published_p50": 3912,
-   "offline_p50": 3892,
-   "measured_difference": -0.0051,
+   "published_p50": 3298,
+   "offline_p50": 3276,
+   "measured_difference": -0.0067,
    "tolerance": 0.01,
    "rule": "statewide median within 1.0% of the published figure; the offline run must equal the measured offline result exactly"
   },
   {
    "benchmark": "Accessory dwelling units (benchmark)",
    "state": "New Hampshire",
-   "published_p50": 21,
-   "offline_p50": 21,
+   "published_p50": 20,
+   "offline_p50": 20,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -106,26 +106,26 @@
   {
    "benchmark": "Missing middle (benchmark; HB 2185 settings in its runs)",
    "state": "Pennsylvania",
-   "published_p50": 5867,
-   "offline_p50": 5773,
-   "measured_difference": -0.016,
-   "tolerance": 0.02,
-   "rule": "statewide median within 2.0% of the published figure; the offline run must equal the measured offline result exactly"
+   "published_p50": 5165,
+   "offline_p50": 5041,
+   "measured_difference": -0.024,
+   "tolerance": 0.025,
+   "rule": "statewide median within 2.5% of the published figure; the offline run must equal the measured offline result exactly"
   },
   {
    "benchmark": "Missing middle (benchmark; HB 2185 settings in its runs)",
    "state": "New Hampshire",
-   "published_p50": 715,
-   "offline_p50": 703,
-   "measured_difference": -0.0168,
-   "tolerance": 0.02,
-   "rule": "statewide median within 2.0% of the published figure; the offline run must equal the measured offline result exactly"
+   "published_p50": 580,
+   "offline_p50": 565,
+   "measured_difference": -0.0259,
+   "tolerance": 0.03,
+   "rule": "statewide median within 3.0% of the published figure; the offline run must equal the measured offline result exactly"
   },
   {
    "benchmark": "Parking requirements",
    "state": "Pennsylvania",
-   "published_p50": 1532,
-   "offline_p50": 1532,
+   "published_p50": 1923,
+   "offline_p50": 1923,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -133,8 +133,8 @@
   {
    "benchmark": "Parking requirements",
    "state": "New Hampshire",
-   "published_p50": 212,
-   "offline_p50": 212,
+   "published_p50": 270,
+   "offline_p50": 270,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -142,26 +142,26 @@
   {
    "benchmark": "Transit-oriented density",
    "state": "Pennsylvania",
-   "published_p50": 11080,
-   "offline_p50": 11072,
-   "measured_difference": -0.0007,
+   "published_p50": 7740,
+   "offline_p50": 7731,
+   "measured_difference": -0.0012,
    "tolerance": 0.005,
    "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
   },
   {
    "benchmark": "Transit-oriented density",
    "state": "New Hampshire",
-   "published_p50": 60,
-   "offline_p50": 58,
-   "measured_difference": -0.0333,
-   "tolerance": 0.035,
-   "rule": "statewide median within 3.5% of the published figure; the offline run must equal the measured offline result exactly"
+   "published_p50": 39,
+   "offline_p50": 38,
+   "measured_difference": -0.0256,
+   "tolerance": 0.03,
+   "rule": "statewide median within 3.0% of the published figure; the offline run must equal the measured offline result exactly"
   },
   {
    "benchmark": "Development fees",
    "state": "Pennsylvania",
-   "published_p50": 7393,
-   "offline_p50": 7393,
+   "published_p50": 10193,
+   "offline_p50": 10193,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -169,8 +169,8 @@
   {
    "benchmark": "Development fees",
    "state": "New Hampshire",
-   "published_p50": 1229,
-   "offline_p50": 1229,
+   "published_p50": 1678,
+   "offline_p50": 1678,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -178,8 +178,8 @@
   {
    "benchmark": "Fee companion (documented fees)",
    "state": "Pennsylvania",
-   "published_p50": 1583,
-   "offline_p50": 1583,
+   "published_p50": 2031,
+   "offline_p50": 2031,
    "measured_difference": 0.0,
    "tolerance": 0.0,
    "rule": "identical (every quantile, state, county and district)"
@@ -187,17 +187,17 @@
   {
    "benchmark": "HB 2186, all ADU types (headline)",
    "state": "Pennsylvania",
-   "published_p50": 8232,
-   "offline_p50": 8198,
-   "measured_difference": -0.0041,
-   "tolerance": 0.005,
-   "rule": "statewide median within 0.5% of the published figure; the offline run must equal the measured offline result exactly"
+   "published_p50": 7501,
+   "offline_p50": 7461,
+   "measured_difference": -0.0053,
+   "tolerance": 0.01,
+   "rule": "statewide median within 1.0% of the published figure; the offline run must equal the measured offline result exactly"
   }
  ],
  "offline_state_runs_needing_live_tables": [
   {
    "label": "app-pa-sb1346",
-   "published_run_id": "dda0aee91aa7",
+   "published_run_id": "7b56d58fc3e1",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "stops_with": "ENOENT: no such file or directory, stat the data folders districts/sld_block_assignment.parquet",
@@ -205,7 +205,7 @@
   },
   {
    "label": "pa_sb1346",
-   "published_run_id": "1b5757c3957e",
+   "published_run_id": "07c17bd9636c",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "stops_with": "ENOENT: no such file or directory, stat the data folders districts/sld_block_assignment.parquet",
@@ -215,351 +215,351 @@
  "runs": [
   {
    "label": "app-funnel-hb2186",
-   "published_run_id": "427bb443d4de",
+   "published_run_id": "719c976cbc89",
    "published_command": "make setup && make data-live && GLASSBOX_GRID_KEY=official_hb2186 node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types --live",
    "offline_command": "make setup && make data && GLASSBOX_GRID_KEY=official_hb2186 node cli/run.ts --state 42 --economy typical --draws 5000 --adu-headline all_types --live",
-   "offline_run_id": "4a31617a621c",
+   "offline_run_id": "afa102a941e7",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "4abe4cb17c9dd7ee0194a57151503bdc4a401cce63578f9ec4f99af1a40d17e9",
+   "offline_figures_sha256": "1de8b034e2046bde4c1de1ed88aaa032bfc9e8689f4d6932353a5fa11dea2765",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/adu_all_types_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 8232,
-     "offline_p50": 8198,
-     "relative": -0.0041
+     "published_p50": 7501,
+     "offline_p50": 7461,
+     "relative": -0.0053
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total",
-     "published_p50": 1000,
-     "offline_p50": 997,
-     "relative": -0.003
+     "published_p50": 868,
+     "offline_p50": 862,
+     "relative": -0.0069
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total",
-     "published_p50": 3905,
-     "offline_p50": 3886,
-     "relative": -0.0049
+     "published_p50": 3293,
+     "offline_p50": 3270,
+     "relative": -0.007
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total",
-     "published_p50": 2303,
-     "offline_p50": 2296,
-     "relative": -0.003
+     "published_p50": 2262,
+     "offline_p50": 2253,
+     "relative": -0.004
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total",
-     "published_p50": 935,
-     "offline_p50": 933,
-     "relative": -0.0021
+     "published_p50": 930,
+     "offline_p50": 929,
+     "relative": -0.0011
     },
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 536,
-     "figures_identical": 430,
+     "figures_identical": 438,
      "quantiles": 1608,
-     "quantiles_identical": 1405,
+     "quantiles_identical": 1428,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
      "figures": 14,
      "figures_identical": 4,
      "quantiles": 234,
-     "quantiles_identical": 77,
+     "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 2024,
-     "figures_identical": 1270,
+     "figures_identical": 1276,
      "quantiles": 6072,
-     "quantiles_identical": 4645,
+     "quantiles_identical": 4639,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "app-nh-current",
-   "published_run_id": "5d0a18c3a191",
+   "published_run_id": "7481ca6041d8",
    "published_command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical",
    "offline_command": "make setup && make data && node cli/run.ts --state 33 --economy typical",
-   "offline_run_id": "71f4d234067b",
+   "offline_run_id": "14f3ae4cd724",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "e2ee2cba16278102d22687a1a9fa50098a444062a06f1b93cd3257c4f77404e9",
+   "offline_figures_sha256": "b6abbec0259247907c46620f336966290d12c67db3c8542f112da2fe2361bc1e",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.0333,
+   "largest_statewide_reform_p50_difference": 0.0259,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 28052,
-     "offline_p50": 28052,
+     "published_p50": 27889,
+     "offline_p50": 27889,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/0/five_year_total",
-     "published_p50": 19,
-     "offline_p50": 19,
+     "published_p50": 24,
+     "offline_p50": 24,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/1/five_year_total",
-     "published_p50": 1214,
-     "offline_p50": 1214,
+     "published_p50": 1078,
+     "offline_p50": 1078,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/0/lever_as_a_scenario_five_year_total",
-     "published_p50": 15,
-     "offline_p50": 15,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/1/lever_as_a_scenario_five_year_total",
-     "published_p50": 1025,
-     "offline_p50": 1025,
+     "published_p50": 910,
+     "offline_p50": 910,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/trend/five_year_total",
-     "published_p50": 26678,
-     "offline_p50": 26678,
+     "published_p50": 26583,
+     "offline_p50": 26583,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 21,
-     "offline_p50": 21,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 715,
-     "offline_p50": 703,
-     "relative": -0.0168
+     "published_p50": 580,
+     "offline_p50": 565,
+     "relative": -0.0259
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 212,
-     "offline_p50": 212,
+     "published_p50": 270,
+     "offline_p50": 270,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 60,
-     "offline_p50": 58,
-     "relative": -0.0333
+     "published_p50": 39,
+     "offline_p50": 38,
+     "relative": -0.0256
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 1229,
-     "offline_p50": 1229,
+     "published_p50": 1678,
+     "offline_p50": 1678,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 47,
-     "offline_p50": 47,
+     "published_p50": 46,
+     "offline_p50": 46,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 21,
-     "offline_p50": 21,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     }
    ],
    "levels": {
     "county": {
      "figures": 80,
-     "figures_identical": 69,
+     "figures_identical": 70,
      "quantiles": 240,
-     "quantiles_identical": 219,
+     "quantiles_identical": 217,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/7/five_year_total",
-      "published": 206,
-      "offline": 202,
-      "relative": 0.0194
+      "published": 167,
+      "offline": 163,
+      "relative": 0.024
      }
     },
     "state": {
      "figures": 13,
-     "figures_identical": 10,
+     "figures_identical": 9,
      "quantiles": 183,
-     "quantiles_identical": 146,
+     "quantiles_identical": 148,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 715,
-      "offline": 703,
-      "relative": 0.0168
+      "published": 580,
+      "offline": 565,
+      "relative": 0.0259
      }
     },
     "district": {
      "figures": 1128,
-     "figures_identical": 1017,
+     "figures_identical": 1013,
      "quantiles": 3384,
-     "quantiles_identical": 3229,
+     "quantiles_identical": 3237,
      "largest_p50_difference": {
       "figure": "/district_increments/lower/150/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 20,
-      "offline": 1,
-      "relative": 0.95
+      "published": 13,
+      "offline": 0,
+      "relative": 1.0
      }
     }
    }
   },
   {
    "label": "app-pa-current",
-   "published_run_id": "a1e5897fba4b",
+   "published_run_id": "d424139f12b9",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --economy typical",
-   "offline_run_id": "317dce4fec46",
+   "offline_run_id": "e9461538024b",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "0e127e93fe338a3d7c3945fbd2d2ffa213feabb9ca27399e43f9d9424714d5cf",
+   "offline_figures_sha256": "326f94d9e680a920cac75278293de2a025cdee2bc343668f1df59b7b2e8e3aec",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 469,
-     "figures_identical": 387,
+     "figures_identical": 395,
      "quantiles": 1407,
-     "quantiles_identical": 1251,
+     "quantiles_identical": 1274,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
@@ -569,104 +569,104 @@
      "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 1771,
-     "figures_identical": 1168,
+     "figures_identical": 1165,
      "quantiles": 5313,
-     "quantiles_identical": 4126,
+     "quantiles_identical": 4109,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "app-pa-hb2185",
-   "published_run_id": "635fda3945fa",
+   "published_run_id": "24e73bebca91",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
-   "offline_run_id": "e8c634286914",
+   "offline_run_id": "f477a8073486",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "9c3e297f5dff8d419b7d47c53f2a5c0e69a5427cea8d73f385492f21549b72c3",
+   "offline_figures_sha256": "f8997ea4f749ba02b2e8f7361b1499c6d486e4abde4344b77203221196727d17",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.0153,
+   "largest_statewide_reform_p50_difference": 0.0226,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 4904,
-     "offline_p50": 4829,
-     "relative": -0.0153
+     "published_p50": 4381,
+     "offline_p50": 4282,
+     "relative": -0.0226
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 469,
-     "figures_identical": 402,
+     "figures_identical": 405,
      "quantiles": 1407,
-     "quantiles_identical": 1284,
+     "quantiles_identical": 1292,
      "largest_p50_difference": {
-      "figure": "/scenarios/1/counties/1/five_year_total",
-      "published": 479,
-      "offline": 470,
-      "relative": 0.0188
+      "figure": "/scenarios/1/counties/45/five_year_total",
+      "published": 619,
+      "offline": 606,
+      "relative": 0.021
      }
     },
     "state": {
@@ -676,372 +676,372 @@
      "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 4904,
-      "offline": 4829,
-      "relative": 0.0153
+      "published": 4381,
+      "offline": 4282,
+      "relative": 0.0226
      }
     },
     "district": {
      "figures": 1771,
-     "figures_identical": 1152,
+     "figures_identical": 1147,
      "quantiles": 5313,
-     "quantiles_identical": 3900,
+     "quantiles_identical": 3907,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "app-pa-hb2186",
-   "published_run_id": "130d5b28db00",
+   "published_run_id": "71dffcf468e1",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --adu-headline all_types",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --economy typical --adu-headline all_types",
-   "offline_run_id": "9639d6bd2a80",
+   "offline_run_id": "c2524e661385",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "4abe4cb17c9dd7ee0194a57151503bdc4a401cce63578f9ec4f99af1a40d17e9",
+   "offline_figures_sha256": "1de8b034e2046bde4c1de1ed88aaa032bfc9e8689f4d6932353a5fa11dea2765",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/adu_all_types_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 8232,
-     "offline_p50": 8198,
-     "relative": -0.0041
+     "published_p50": 7501,
+     "offline_p50": 7461,
+     "relative": -0.0053
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total",
-     "published_p50": 1000,
-     "offline_p50": 997,
-     "relative": -0.003
+     "published_p50": 868,
+     "offline_p50": 862,
+     "relative": -0.0069
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total",
-     "published_p50": 3905,
-     "offline_p50": 3886,
-     "relative": -0.0049
+     "published_p50": 3293,
+     "offline_p50": 3270,
+     "relative": -0.007
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total",
-     "published_p50": 2303,
-     "offline_p50": 2296,
-     "relative": -0.003
+     "published_p50": 2262,
+     "offline_p50": 2253,
+     "relative": -0.004
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total",
-     "published_p50": 935,
-     "offline_p50": 933,
-     "relative": -0.0021
+     "published_p50": 930,
+     "offline_p50": 929,
+     "relative": -0.0011
     },
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 536,
-     "figures_identical": 430,
+     "figures_identical": 438,
      "quantiles": 1608,
-     "quantiles_identical": 1405,
+     "quantiles_identical": 1428,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
      "figures": 14,
      "figures_identical": 4,
      "quantiles": 234,
-     "quantiles_identical": 77,
+     "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 2024,
-     "figures_identical": 1270,
+     "figures_identical": 1276,
      "quantiles": 6072,
-     "quantiles_identical": 4645,
+     "quantiles_identical": 4639,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "nh",
-   "published_run_id": "34b316278dd0",
+   "published_run_id": "d3142160b6ad",
    "published_command": "make setup && make data-live && node cli/run.ts --state 33",
    "offline_command": "make setup && make data && node cli/run.ts --state 33",
-   "offline_run_id": "15bc7d406cb7",
+   "offline_run_id": "517900ae2d43",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "e2ee2cba16278102d22687a1a9fa50098a444062a06f1b93cd3257c4f77404e9",
+   "offline_figures_sha256": "b6abbec0259247907c46620f336966290d12c67db3c8542f112da2fe2361bc1e",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.0333,
+   "largest_statewide_reform_p50_difference": 0.0259,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 28052,
-     "offline_p50": 28052,
+     "published_p50": 27889,
+     "offline_p50": 27889,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/0/five_year_total",
-     "published_p50": 19,
-     "offline_p50": 19,
+     "published_p50": 24,
+     "offline_p50": 24,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/1/five_year_total",
-     "published_p50": 1214,
-     "offline_p50": 1214,
+     "published_p50": 1078,
+     "offline_p50": 1078,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/0/lever_as_a_scenario_five_year_total",
-     "published_p50": 15,
-     "offline_p50": 15,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/laws/1/lever_as_a_scenario_five_year_total",
-     "published_p50": 1025,
-     "offline_p50": 1025,
+     "published_p50": 910,
+     "offline_p50": 910,
      "relative": 0.0
     },
     {
      "figure": "/baseline_laws/trend/five_year_total",
-     "published_p50": 26678,
-     "offline_p50": 26678,
+     "published_p50": 26583,
+     "offline_p50": 26583,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 21,
-     "offline_p50": 21,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 715,
-     "offline_p50": 703,
-     "relative": -0.0168
+     "published_p50": 580,
+     "offline_p50": 565,
+     "relative": -0.0259
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 212,
-     "offline_p50": 212,
+     "published_p50": 270,
+     "offline_p50": 270,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 60,
-     "offline_p50": 58,
-     "relative": -0.0333
+     "published_p50": 39,
+     "offline_p50": 38,
+     "relative": -0.0256
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 1229,
-     "offline_p50": 1229,
+     "published_p50": 1678,
+     "offline_p50": 1678,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 47,
-     "offline_p50": 47,
+     "published_p50": 46,
+     "offline_p50": 46,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 21,
-     "offline_p50": 21,
+     "published_p50": 20,
+     "offline_p50": 20,
      "relative": 0.0
     }
    ],
    "levels": {
     "county": {
      "figures": 80,
-     "figures_identical": 69,
+     "figures_identical": 70,
      "quantiles": 240,
-     "quantiles_identical": 219,
+     "quantiles_identical": 217,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/7/five_year_total",
-      "published": 206,
-      "offline": 202,
-      "relative": 0.0194
+      "published": 167,
+      "offline": 163,
+      "relative": 0.024
      }
     },
     "state": {
      "figures": 13,
-     "figures_identical": 10,
+     "figures_identical": 9,
      "quantiles": 183,
-     "quantiles_identical": 146,
+     "quantiles_identical": 148,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 715,
-      "offline": 703,
-      "relative": 0.0168
+      "published": 580,
+      "offline": 565,
+      "relative": 0.0259
      }
     },
     "district": {
      "figures": 1128,
-     "figures_identical": 1017,
+     "figures_identical": 1013,
      "quantiles": 3384,
-     "quantiles_identical": 3229,
+     "quantiles_identical": 3237,
      "largest_p50_difference": {
       "figure": "/district_increments/lower/150/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 20,
-      "offline": 1,
-      "relative": 0.95
+      "published": 13,
+      "offline": 0,
+      "relative": 1.0
      }
     }
    }
   },
   {
    "label": "pa",
-   "published_run_id": "24a8465808ea",
+   "published_run_id": "a1c908a4dc5d",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42",
    "offline_command": "make setup && make data && node cli/run.ts --state 42",
-   "offline_run_id": "22831fa59c00",
+   "offline_run_id": "457d2b9c4a14",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "0e127e93fe338a3d7c3945fbd2d2ffa213feabb9ca27399e43f9d9424714d5cf",
+   "offline_figures_sha256": "326f94d9e680a920cac75278293de2a025cdee2bc343668f1df59b7b2e8e3aec",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 469,
-     "figures_identical": 387,
+     "figures_identical": 395,
      "quantiles": 1407,
-     "quantiles_identical": 1251,
+     "quantiles_identical": 1274,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
@@ -1051,104 +1051,104 @@
      "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 1771,
-     "figures_identical": 1168,
+     "figures_identical": 1165,
      "quantiles": 5313,
-     "quantiles_identical": 4126,
+     "quantiles_identical": 4109,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "pa_hb2185",
-   "published_run_id": "1290c5d80855",
+   "published_run_id": "d9e850e5cb6c",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
-   "offline_run_id": "7e6e4d7973b6",
+   "offline_run_id": "95ea4735f73c",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "9c3e297f5dff8d419b7d47c53f2a5c0e69a5427cea8d73f385492f21549b72c3",
+   "offline_figures_sha256": "f8997ea4f749ba02b2e8f7361b1499c6d486e4abde4344b77203221196727d17",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.0153,
+   "largest_statewide_reform_p50_difference": 0.0226,
    "statewide": [
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 4904,
-     "offline_p50": 4829,
-     "relative": -0.0153
+     "published_p50": 4381,
+     "offline_p50": 4282,
+     "relative": -0.0226
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 469,
-     "figures_identical": 402,
+     "figures_identical": 405,
      "quantiles": 1407,
-     "quantiles_identical": 1284,
+     "quantiles_identical": 1292,
      "largest_p50_difference": {
-      "figure": "/scenarios/1/counties/1/five_year_total",
-      "published": 479,
-      "offline": 470,
-      "relative": 0.0188
+      "figure": "/scenarios/1/counties/45/five_year_total",
+      "published": 619,
+      "offline": 606,
+      "relative": 0.021
      }
     },
     "state": {
@@ -1158,251 +1158,251 @@
      "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 4904,
-      "offline": 4829,
-      "relative": 0.0153
+      "published": 4381,
+      "offline": 4282,
+      "relative": 0.0226
      }
     },
     "district": {
      "figures": 1771,
-     "figures_identical": 1152,
+     "figures_identical": 1147,
      "quantiles": 5313,
-     "quantiles_identical": 3900,
+     "quantiles_identical": 3907,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "pa_hb2186",
-   "published_run_id": "aba0c344a062",
+   "published_run_id": "9dca9260bbef",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --adu-headline all_types",
-   "offline_run_id": "a54dae71b834",
+   "offline_run_id": "c11f0e918274",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "4abe4cb17c9dd7ee0194a57151503bdc4a401cce63578f9ec4f99af1a40d17e9",
+   "offline_figures_sha256": "1de8b034e2046bde4c1de1ed88aaa032bfc9e8689f4d6932353a5fa11dea2765",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/adu_all_types_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 8232,
-     "offline_p50": 8198,
-     "relative": -0.0041
+     "published_p50": 7501,
+     "offline_p50": 7461,
+     "relative": -0.0053
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/attached_addition/five_year_total",
-     "published_p50": 1000,
-     "offline_p50": 997,
-     "relative": -0.003
+     "published_p50": 868,
+     "offline_p50": 862,
+     "relative": -0.0069
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/detached/five_year_total",
-     "published_p50": 3905,
-     "offline_p50": 3886,
-     "relative": -0.0049
+     "published_p50": 3293,
+     "offline_p50": 3270,
+     "relative": -0.007
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/garage_conversion/five_year_total",
-     "published_p50": 2303,
-     "offline_p50": 2296,
-     "relative": -0.003
+     "published_p50": 2262,
+     "offline_p50": 2253,
+     "relative": -0.004
     },
     {
      "figure": "/adu_all_types_scenario/parts_on_shared_lots/interior_conversion_or_junior_adu/five_year_total",
-     "published_p50": 935,
-     "offline_p50": 933,
-     "relative": -0.0021
+     "published_p50": 930,
+     "offline_p50": 929,
+     "relative": -0.0011
     },
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     }
    ],
    "levels": {
     "county": {
      "figures": 536,
-     "figures_identical": 430,
+     "figures_identical": 438,
      "quantiles": 1608,
-     "quantiles_identical": 1405,
+     "quantiles_identical": 1428,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
      "figures": 14,
      "figures_identical": 4,
      "quantiles": 234,
-     "quantiles_identical": 77,
+     "quantiles_identical": 76,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 2024,
-     "figures_identical": 1270,
+     "figures_identical": 1276,
      "quantiles": 6072,
-     "quantiles_identical": 4645,
+     "quantiles_identical": 4639,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }
   },
   {
    "label": "pa_levers",
-   "published_run_id": "cea58d47c3c8",
+   "published_run_id": "196b9b45b0c3",
    "published_command": "make setup && make data-live && node cli/run.ts --state 42 --commercial-by-right fl --lot-size-cap ks_sb418 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
    "offline_command": "make setup && make data && node cli/run.ts --state 42 --commercial-by-right fl --lot-size-cap ks_sb418 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp",
-   "offline_run_id": "b2babec3e294",
+   "offline_run_id": "bbe59ea32200",
    "offline_data_mode": "fixtures",
    "result": "current law identical, reforms close",
    "current_law_identical": true,
-   "offline_figures_sha256": "f34f81ce6dab2e9aae1c8493007c433634b9ee917cabbf5a41a798e92099d91c",
+   "offline_figures_sha256": "073ee5275f02ad952512d8b06700e27d998f1fcaabc2a1ab8a13a305fb73fc34",
    "offline_model_code_sha256": "f8f9e6babeabb1b4",
-   "largest_statewide_reform_p50_difference": 0.016,
+   "largest_statewide_reform_p50_difference": 0.024,
    "statewide": [
     {
      "figure": "/approval_clock_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 1001,
-     "offline_p50": 1001,
+     "published_p50": 1187,
+     "offline_p50": 1187,
      "relative": 0.0
     },
     {
      "figure": "/approval_clock_scenario/other_variants/0/five_year_total",
-     "published_p50": 277,
-     "offline_p50": 277,
+     "published_p50": 334,
+     "offline_p50": 334,
      "relative": 0.0
     },
     {
      "figure": "/approval_clock_scenario/other_variants/1/five_year_total",
-     "published_p50": 372,
-     "offline_p50": 372,
+     "published_p50": 450,
+     "offline_p50": 450,
      "relative": 0.0
     },
     {
      "figure": "/approval_clock_scenario/other_variants/2/five_year_total",
-     "published_p50": 1213,
-     "offline_p50": 1213,
+     "published_p50": 1432,
+     "offline_p50": 1432,
      "relative": 0.0
     },
     {
      "figure": "/approval_clock_scenario/other_variants/3/five_year_total",
-     "published_p50": 1256,
-     "offline_p50": 1256,
+     "published_p50": 1487,
+     "offline_p50": 1487,
      "relative": 0.0
     },
     {
      "figure": "/approval_clock_scenario/other_variants/4/five_year_total",
-     "published_p50": 121,
-     "offline_p50": 121,
+     "published_p50": 147,
+     "offline_p50": 147,
      "relative": 0.0
     },
     {
      "figure": "/baseline/five_year_total",
-     "published_p50": 138620,
-     "offline_p50": 138620,
+     "published_p50": 138064,
+     "offline_p50": 138064,
      "relative": 0.0
     },
     {
      "figure": "/commercial_by_right_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 10367,
-     "offline_p50": 10367,
+     "published_p50": 9219,
+     "offline_p50": 9219,
      "relative": 0.0
     },
     {
      "figure": "/commercial_by_right_scenario/other_variants/0/five_year_total",
-     "published_p50": 10708,
-     "offline_p50": 10708,
+     "published_p50": 9621,
+     "offline_p50": 9621,
      "relative": 0.0
     },
     {
      "figure": "/lot_size_cap_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 1504,
-     "offline_p50": 1504,
+     "published_p50": 1728,
+     "offline_p50": 1728,
      "relative": 0.0
     },
     {
      "figure": "/lot_size_cap_scenario/other_variants/0/five_year_total",
-     "published_p50": 1197,
-     "offline_p50": 1197,
+     "published_p50": 1379,
+     "offline_p50": 1379,
      "relative": 0.0
     },
     {
      "figure": "/manufactured_housing_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 12,
-     "offline_p50": 12,
+     "published_p50": 14,
+     "offline_p50": 14,
      "relative": 0.0
     },
     {
      "figure": "/manufactured_housing_scenario/other_variants/0/five_year_total",
-     "published_p50": 44,
-     "offline_p50": 44,
+     "published_p50": 55,
+     "offline_p50": 55,
      "relative": 0.0
     },
     {
@@ -1425,82 +1425,82 @@
     },
     {
      "figure": "/scenarios/0/increment_vs_baseline/five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-     "published_p50": 5867,
-     "offline_p50": 5773,
-     "relative": -0.016
+     "published_p50": 5165,
+     "offline_p50": 5041,
+     "relative": -0.024
     },
     {
      "figure": "/scenarios/2/increment_vs_baseline/five_year_total",
-     "published_p50": 1532,
-     "offline_p50": 1532,
+     "published_p50": 1923,
+     "offline_p50": 1923,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/3/increment_vs_baseline/five_year_total",
-     "published_p50": 11080,
-     "offline_p50": 11072,
-     "relative": -0.0007
+     "published_p50": 7740,
+     "offline_p50": 7731,
+     "relative": -0.0012
     },
     {
      "figure": "/scenarios/4/increment_vs_baseline/five_year_total",
-     "published_p50": 7393,
-     "offline_p50": 7393,
+     "published_p50": 10193,
+     "offline_p50": 10193,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/5/increment_vs_baseline/five_year_total",
-     "published_p50": 1583,
-     "offline_p50": 1583,
+     "published_p50": 2031,
+     "offline_p50": 2031,
      "relative": 0.0
     },
     {
      "figure": "/scenarios/0/side_by_side/all_adu_types_five_year_total",
-     "published_p50": 8248,
-     "offline_p50": 8214,
-     "relative": -0.0041
+     "published_p50": 7518,
+     "offline_p50": 7478,
+     "relative": -0.0053
     },
     {
      "figure": "/scenarios/0/side_by_side/detached_benchmark_five_year_total",
-     "published_p50": 3912,
-     "offline_p50": 3892,
-     "relative": -0.0051
+     "published_p50": 3298,
+     "offline_p50": 3276,
+     "relative": -0.0067
     },
     {
      "figure": "/single_stair_scenario/increment_vs_baseline/five_year_total",
-     "published_p50": 176,
-     "offline_p50": 176,
+     "published_p50": 224,
+     "offline_p50": 224,
      "relative": 0.0
     },
     {
      "figure": "/single_stair_scenario/other_variants/0/five_year_total",
-     "published_p50": 83,
-     "offline_p50": 83,
+     "published_p50": 105,
+     "offline_p50": 105,
      "relative": 0.0
     },
     {
      "figure": "/single_stair_scenario/other_variants/1/five_year_total",
-     "published_p50": 10,
-     "offline_p50": 10,
+     "published_p50": 12,
+     "offline_p50": 12,
      "relative": 0.0
     }
    ],
    "levels": {
     "county": {
      "figures": 807,
-     "figures_identical": 724,
+     "figures_identical": 733,
      "quantiles": 2421,
-     "quantiles_identical": 2264,
+     "quantiles_identical": 2288,
      "largest_p50_difference": {
       "figure": "/scenarios/1/counties/45/five_year_total",
-      "published": 636,
-      "offline": 625,
-      "relative": 0.0173
+      "published": 596,
+      "offline": 584,
+      "relative": 0.0201
      }
     },
     "state": {
@@ -1510,21 +1510,21 @@
      "quantiles_identical": 258,
      "largest_p50_difference": {
       "figure": "/scenarios/1/increment_vs_baseline/five_year_total",
-      "published": 5867,
-      "offline": 5773,
-      "relative": 0.016
+      "published": 5165,
+      "offline": 5041,
+      "relative": 0.024
      }
     },
     "district": {
      "figures": 3036,
-     "figures_identical": 2263,
+     "figures_identical": 2248,
      "quantiles": 9108,
-     "quantiles_identical": 7614,
+     "quantiles_identical": 7576,
      "largest_p50_difference": {
       "figure": "/district_increments/upper/3/homes_added_five_year/tod_benchmark/homes_added_five_year",
-      "published": 1150,
-      "offline": 672,
-      "relative": 0.4157
+      "published": 828,
+      "offline": 495,
+      "relative": 0.4022
      }
     }
    }

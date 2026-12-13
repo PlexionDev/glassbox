@@ -61,7 +61,7 @@ def test_clause_line_ranks_only_the_bills_parts_from_the_run_file():
         assert all(isinstance(f[k], (int, float)) for k in ("p10", "p50", "p90"))
     tri = [tuple(parts[k]["five_year_total"][x] for x in ("p10", "p50", "p90")) for k, _ in order]
     heavy = [briefs.heavy_overlap(tri[i], tri[i + 1]) for i in range(len(tri) - 1)]
-    assert line.count("(their ranges overlap heavily, so their order is not certain)") == sum(
+    assert line.count("(ranges overlap heavily; order not certain)") == sum(
         1 for i, h in enumerate(heavy) if h and (i == 0 or not heavy[i - 1]))
 
 
@@ -93,6 +93,8 @@ def test_no_sort_across_reforms_and_transit_never_first():
     rows = _rows(t[scen:])
     assert rows[-1][0].startswith("Transit-oriented") and not rows[0][0].startswith("Transit")
     central = [int(re.search(r"about ([\d,]+) more homes", r[2], re.I).group(1).replace(",", "")) for r in rows]
-    assert central[-1] == max(central)  # largest, yet last: the rows are not sorted by figure
+    assert central != sorted(central, reverse=True)  # the rows are in their fixed order, not sorted by figure
+    names = [r[0].split(" (")[0] for r in rows]
+    assert names == ["HB 2185", "Missing-middle benchmark", "Fee benchmark", "HB 2155 and the parking benchmark", "Transit-oriented benchmark"]
     lead = _rows(t[t.index("## The ADU bills lead"):scen])
     assert not any("Transit" in r[0] for r in lead)
