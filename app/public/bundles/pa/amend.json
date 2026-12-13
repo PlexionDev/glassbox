@@ -7,157 +7,157 @@
  "data_date": "2026-12-01",
  "runs": {
   "official_hb2186": {
-   "run_id": "427bb443d4de",
+   "run_id": "719c976cbc89",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types",
    "scenario": "adu_all_types"
   },
   "f5_reach_5000_hb2186": {
-   "run_id": "eaff1a310267",
+   "run_id": "31d6602c6bf8",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 5000",
    "scenario": "adu_all_types"
   },
   "f5_reach_10000_hb2186": {
-   "run_id": "3d8ed7dfce9d",
+   "run_id": "745264d01653",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 10000",
    "scenario": "adu_all_types"
   },
   "f5_reach_20000_hb2186": {
-   "run_id": "24f96dd54d84",
+   "run_id": "7dec37b2b7b1",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --reach-population 20000",
    "scenario": "adu_all_types"
   },
   "f5_owner_may_require_hb2186": {
-   "run_id": "d66d3c875ff2",
+   "run_id": "f5c3fc9da07b",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --owner-occupancy may-require",
    "scenario": "adu_all_types"
   },
   "f5_adu_per_lot_2_hb2186": {
-   "run_id": "2a834a4ec745",
+   "run_id": "18bc213a2a75",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --adu-per-lot 2",
    "scenario": "adu_all_types"
   },
   "f5_setbacks_none_hb2186": {
-   "run_id": "9ea97c8e37ec",
+   "run_id": "1fd57932f2c4",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --setbacks none",
    "scenario": "adu_all_types"
   },
   "adu_reach_out_noclock": {
-   "run_id": "22cd283cee99",
+   "run_id": "2c64e949eaa8",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --adu-headline all_types",
    "scenario": "adu_all_types"
   },
   "adu_min_400": {
-   "run_id": "5b8e48f8af1d",
+   "run_id": "64f1000df8bf",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=400",
    "scenario": "adu_all_types"
   },
   "adu_min_800": {
-   "run_id": "a921e876bd4b",
+   "run_id": "602ec7742159",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=800",
    "scenario": "adu_all_types"
   },
   "adu_min_1000": {
-   "run_id": "20679c451bc9",
+   "run_id": "61d2e1405606",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --adu-headline all_types --set adu_min_size_sqft=1000",
    "scenario": "adu_all_types"
   },
   "official_sb1346": {
-   "run_id": "cecca15c718d",
+   "run_id": "c7ed6949de2a",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
    "scenario": "adu_all_types"
   },
   "f5_reach_5000_sb1346": {
-   "run_id": "641809c6dad7",
+   "run_id": "01d920aa519a",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 5000",
    "scenario": "adu_all_types"
   },
   "f5_reach_10000_sb1346": {
-   "run_id": "00ae47069709",
+   "run_id": "c604f13ffbab",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 10000",
    "scenario": "adu_all_types"
   },
   "f5_reach_20000_sb1346": {
-   "run_id": "b91a2e190c9a",
+   "run_id": "bedda90c586f",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --reach-population 20000",
    "scenario": "adu_all_types"
   },
   "f5_owner_may_require_sb1346": {
-   "run_id": "5033629fbe95",
+   "run_id": "9bcebd1986eb",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --owner-occupancy may-require",
    "scenario": "adu_all_types"
   },
   "f5_adu_per_lot_2_sb1346": {
-   "run_id": "b63ce0551f89",
+   "run_id": "78fd8f8cdf81",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --adu-per-lot 2",
    "scenario": "adu_all_types"
   },
   "f5_setbacks_none_sb1346": {
-   "run_id": "5649c37b4f63",
+   "run_id": "fe5f45b807e5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types --setbacks none",
    "scenario": "adu_all_types"
   },
   "official_hb2185": {
-   "run_id": "8766ba205297",
+   "run_id": "2b57e9ee3d4d",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market",
    "scenario": "missing_middle_benchmark"
   },
   "f5_reach_statewide_hb2185": {
-   "run_id": "0e1656eb5bf2",
+   "run_id": "92f464d79728",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market",
    "scenario": "missing_middle_benchmark"
   },
   "f5_reach_5000_hb2185": {
-   "run_id": "0cc5844ef837",
+   "run_id": "3bed5b403d52",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 5000",
    "scenario": "missing_middle_benchmark"
   },
   "f5_reach_10000_hb2185": {
-   "run_id": "469c3c0c473d",
+   "run_id": "d69cb299617a",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 10000",
    "scenario": "missing_middle_benchmark"
   },
   "f5_reach_20000_hb2185": {
-   "run_id": "5385e382146d",
+   "run_id": "c7e0e8c62288",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --middle-parking market --reach-population 20000",
    "scenario": "missing_middle_benchmark"
   },
   "f5_parking_cap_0p5_hb2185": {
-   "run_id": "a02872c446e6",
+   "run_id": "f460023b6ff2",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 0.5",
    "scenario": "missing_middle_benchmark"
   },
   "f5_parking_cap_1_hb2185": {
-   "run_id": "4c734fbc4d8f",
+   "run_id": "d52e4882ecac",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 1",
    "scenario": "missing_middle_benchmark"
   },
   "f5_parking_cap_2_hb2185": {
-   "run_id": "89b00e08b2c1",
+   "run_id": "10338be9bffe",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --parking-cap 2",
    "scenario": "missing_middle_benchmark"
   },
   "f5_max_stories_1_hb2185": {
-   "run_id": "47acbc2f7afb",
+   "run_id": "c598eaed603c",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 1",
    "scenario": "missing_middle_benchmark"
   },
   "f5_max_stories_2_hb2185": {
-   "run_id": "91ce48101c96",
+   "run_id": "3b36bd5d8ee5",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 2",
    "scenario": "missing_middle_benchmark"
   },
   "f5_max_stories_4_hb2185": {
-   "run_id": "d7b7c9551229",
+   "run_id": "195125629ec6",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --max-stories 4",
    "scenario": "missing_middle_benchmark"
   },
   "f5_hearing_0p8_hb2185": {
-   "run_id": "1e29738c7cf8",
+   "run_id": "2d0d18e40955",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --by-right hearing --relief-odds 0.8",
    "scenario": "missing_middle_benchmark"
   },
   "f5_local_review_0p02_hb2185": {
-   "run_id": "0b4eb9bc137c",
+   "run_id": "49378c413508",
    "command": "node cli/run.ts --state 42 --live --draws 5000 --economy typical --set middle_max_units=4 --reach-population hb2185 --middle-parking market --design-standards local_review --design-premium 0.02",
    "scenario": "missing_middle_benchmark"
   }
