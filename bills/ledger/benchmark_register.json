@@ -1105,27 +1105,47 @@
   },
   "NC": {
    "fips": "37",
-   "ledger": null,
+   "ledger": "bills/ledger/nc.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "NC-S445-2026-ADU",
+     "differs": [
+      "Binds only cities of 50,000 or more people outside the coastal area; smaller cities, counties and coastal cities are not covered",
+      "One ADU per single family detached home where such homes are allowed, with no parking minimum and a size cap set between 800 and 1,000 square feet",
+      "Applies to ADU permit applications from January 15, 2027, with local rules due by July 1, 2027"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+     "effective_date": "2027-01-15",
+     "fetched": true,
+     "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. H 488 (2023) and S 166 (2024) move triplexes and fourplexes into the residential building code, which lowers their building cost but does not change where zoning allows them."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "NC-H162-2026",
+     "differs": [
+      "Local governments in the coastal area as defined in G.S. 113A-103 are exempt except for historic district, listed or study list properties",
+      "Bars a minimum number of off street spaces for any development or structure; it does not bar other parking design rules",
+      "In effect January 1, 2027"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+     "effective_date": "2027-01-01",
+     "fetched": true,
+     "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. S 607 (2024) bars fees as a condition of water and sewer service, H 488 (2023) caps erosion plan review fees at the applicant's option and S 445 (2026) caps ADU fees and requires binding fee estimates; none cuts development fees on homes generally."
     }
    },
    "applied_laws": []
@@ -1159,27 +1179,27 @@
   },
   "OH": {
    "fips": "39",
-   "ledger": null,
+   "ledger": "bills/ledger/oh.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) scores district grants higher for denser projects and smaller lots, but sets no rule."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) waives off street parking rules only for subdivisions funded by its rural loan program, and its district grants reward low parking rules; neither removes parking minimums generally."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) district grants reward lower impact and review fees but do not cap them."
     }
    },
    "applied_laws": []
@@ -1639,27 +1659,37 @@
   },
   "WV": {
    "fips": "54",
-   "ledger": null,
+   "ledger": "bills/ledger/wv.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WV-SB659-2026",
+     "differs": [
+      "Binds municipalities only; counties, which zone much of the state's unincorporated land, are not covered",
+      "One ADU by right on a single family lot, attached, detached or internal, no larger than 75 percent of the home or 1,000 square feet",
+      "In effect June 4, 2026, with conflicting local rules invalid from January 1, 2027; short term rental rules and water and sewer will serve letters may still apply"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Committee Substitute for SB 659, 2026 Regular Session (enrolled); adds W. Va. Code §§ 8-40-1 to 8-40-3",
+     "effective_date": "2026-06-04",
+     "fetched": true,
+     "source_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 659 (2026) bars added parking only for an ADU; it does not remove or cap parking minimums."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 659 (2026) caps impact and review fees only for an ADU, and SB 530 (2024) eases the county prerequisites for impact fees; neither cuts fees on homes generally."
     }
    },
    "applied_laws": []

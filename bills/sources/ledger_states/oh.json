@@ -41,6 +41,97 @@
    "verdict": "read",
    "bytes": 1480062,
    "sha256": "563b82c6db39d08557a20eedd067a46a399aa0167974114e7c6ca1938700b94e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1710984",
+   "accessed_utc": "2026-12-13T02:24:57Z",
+   "verdict": "read",
+   "bytes": 84183,
+   "sha256": "129fbdc57cd35207a6541a73370f1bb9ce3765c191188c638d050576d6ea539f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1711088",
+   "accessed_utc": "2026-12-13T02:26:27Z",
+   "verdict": "read",
+   "bytes": 49676,
+   "sha256": "d37b9ac3cfdb02059a35b8e679acfecc0e1b2d29ffac44bfd76d0595930ac47f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1782508",
+   "accessed_utc": "2026-12-13T02:26:34Z",
+   "verdict": "read",
+   "bytes": 47743,
+   "sha256": "3365fe538338209f8c8d4625382f04f6036f6fb274eedf41fe6f605a4eddc488"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1873652",
+   "accessed_utc": "2026-12-13T02:26:37Z",
+   "verdict": "read",
+   "bytes": 28030,
+   "sha256": "2bf8d724f2455814d7deb1c29b32cae94754252ad6d025ebd9f3c99df630056d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1875784",
+   "accessed_utc": "2026-12-13T02:26:41Z",
+   "verdict": "read",
+   "bytes": 49285,
+   "sha256": "6cb4c5d8887c5c90fd0f2aaa74546f26c3211bdfebaed26be4816c342cd06756"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1966320",
+   "accessed_utc": "2026-12-13T02:26:44Z",
+   "verdict": "read",
+   "bytes": 90102,
+   "sha256": "19bd9cabce02102f6c43201223a9dd4a1aaa9beb147d07992ba6a8e88f8c6642"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1936871",
+   "accessed_utc": "2026-12-13T02:28:10Z",
+   "verdict": "read",
+   "bytes": 110181,
+   "sha256": "12d021719a078511e7a5bda5f45eb6b2b8a2cad456bbca6f1a98a410afeec6c5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2152456",
+   "accessed_utc": "2026-12-13T02:28:15Z",
+   "verdict": "read",
+   "bytes": 156730,
+   "sha256": "6349373e37b131e55413a01c974fd3113cab1479a13979df912016f948d5a84f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2128060",
+   "accessed_utc": "2026-12-13T02:28:28Z",
+   "verdict": "read",
+   "bytes": 36169,
+   "sha256": "729da18f243b716ad12ea3c115b186602ba8affe79e0ac86850c025601d423b5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2010872",
+   "accessed_utc": "2026-12-13T02:28:33Z",
+   "verdict": "read",
+   "bytes": 53609,
+   "sha256": "9576c244820b26d775d40c5b5dbc4e21a0b0ea3db349c4ec1f0083163ccb4ccd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1782508",
+   "accessed_utc": "2026-12-13T02:50:58Z",
+   "verdict": "read",
+   "bytes": 47743,
+   "sha256": "3365fe538338209f8c8d4625382f04f6036f6fb274eedf41fe6f605a4eddc488"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1873652",
+   "accessed_utc": "2026-12-13T02:51:04Z",
+   "verdict": "read",
+   "bytes": 28030,
+   "sha256": "2bf8d724f2455814d7deb1c29b32cae94754252ad6d025ebd9f3c99df630056d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1875784",
+   "accessed_utc": "2026-12-13T02:51:08Z",
+   "verdict": "read",
+   "bytes": 49285,
+   "sha256": "6cb4c5d8887c5c90fd0f2aaa74546f26c3211bdfebaed26be4816c342cd06756"
   }
  ],
  "sessions": [
@@ -1839,7 +1930,800 @@
    "text_sha256": "e90d2daf1c49e6d42b9a099b14563dae08c323fd4427335735fcbda232d67f01",
    "lines": 441,
    "pages": 13
+  },
+  "2023-HB33": {
+   "number": "HB 33",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Establishes operating appropriations for fiscal years 2024-2025",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2023-07-04",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB33/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/hb33",
+   "history_last": [
+    {
+     "date": "2023-07-05",
+     "action": "line item veto receipt"
+    },
+    {
+     "date": "2023-12-13",
+     "action": "Item passed notwithstanding objections of the Governor"
+    },
+    {
+     "date": "2024-01-24",
+     "action": "Item passed notwithstanding objections of the Governor"
+    },
+    {
+     "date": "2023-07-04",
+     "action": "Effective Operating appropriations effective July 4, 2023. Other provisions generally effective October 3, 2023. Some provisions subject to special effective dates."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-04-26",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-27",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/02_PH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-06-15",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/03_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-06-15",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/04_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2023-07-02",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/05_CR/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-07-03",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/06_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-07-03",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/06_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:25:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "cf82dbb8b67a67c38ae1ffab1b73a072d70c2c64ab79db1c9a799b789e6e3280",
+   "bytes": 25006448,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_HB33.txt",
+   "text_sha256": "a977e82aaa8b1c672abb3c68ad49bbe09cb0e6fb9c3df09dc4028232a5d3422f",
+   "lines": 260613,
+   "pages": 6198
+  },
+  "2023-HB2": {
+   "number": "HB 2",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Direct state funds for economic growth and community development",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2024-06-28",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB2/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/hb2",
+   "history_last": [
+    {
+     "date": "2024-06-26",
+     "action": "Passed"
+    },
+    {
+     "date": "2024-06-26",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2024-06-28",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2024-06-28",
+     "action": "Effective Emergency Act"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-07",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-07",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/02_PH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/03_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/04_PS/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb2/05_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:26:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "350ad82dc191f72cdb659f916eb6dd761adebd4e0976863345ae36563d64c49b",
+   "bytes": 680435,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_HB2.txt",
+   "text_sha256": "4284fe6a7494dd760de02e6cdc57d6a0bc6023d31d4e01d3c3d1636ad7772f2e",
+   "lines": 6879,
+   "pages": 254
+  },
+  "2023-HB315": {
+   "number": "HB 315",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Revise the township law",
+   "screened_by": "review: re-read the bill records to find an enrolled or final text for the township, county and homeownership savings acts",
+   "bill_record": "read",
+   "status_date": "2025-04-03",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB315/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/hb315",
+   "history_last": [
+    {
+     "date": "2024-12-18",
+     "action": "Conference report agreed to"
+    },
+    {
+     "date": "2024-12-23",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2025-01-02",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2025-04-03",
+     "action": "Effective Appropriations effective January 2, 2025; Certain provisions effective July 1, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-11-03",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/01_RH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/02_RCH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/03_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/04_PH/pdf/"
+    }
+   ],
+   "text_type": "Comm Sub",
+   "text_date": "2024-05-23",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb315/01_RH/pdf/",
+   "accessed_utc": "2026-12-13T02:50:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "30b08421bb610d5e1cf8371a18314ba8c8b18beed10775129543ab9a85312386",
+   "bytes": 384932,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_HB315.txt",
+   "text_sha256": "718f75f7000fcd15d8e4dc06ecd1f29255bd6e468e4565649414bca4c96cf1de",
+   "lines": 8615,
+   "pages": 144
+  },
+  "2023-HB497": {
+   "number": "HB 497",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Make various changes regarding county law",
+   "screened_by": "review: re-read the bill records to find an enrolled or final text for the township, county and homeownership savings acts",
+   "bill_record": "read",
+   "status_date": "2025-04-09",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB497/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/hb497",
+   "history_last": [
+    {
+     "date": "2024-12-18",
+     "action": "Concurred in Senate amendments"
+    },
+    {
+     "date": "2024-12-30",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2025-01-08",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2025-04-09",
+     "action": "Effective "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-22",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb497/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb497/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb497/02_PH/pdf/"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2024-04-22",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb497/00_IN/pdf/",
+   "accessed_utc": "2026-12-13T02:51:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f25e31cf261ae8f2504d8c1d2eca2804ff423bb883f66126f7b19b174ccf6747",
+   "bytes": 138354,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_HB497.txt",
+   "text_sha256": "71156c008cf9e6cc7c6ec11eb6fde7f72c67e8f82e17acbca2c4e0f7f4c5898c",
+   "lines": 2059,
+   "pages": 36
+  },
+  "2023-SB257": {
+   "number": "SB 257",
+   "session": "135th General Assembly (2023-2024)",
+   "title": "Allow military to participate in homeownership savings program",
+   "screened_by": "review: re-read the bill records to find an enrolled or final text for the township, county and homeownership savings acts",
+   "bill_record": "read",
+   "status_date": "2025-03-20",
+   "legiscan_url": "https://legiscan.com/OH/bill/SB257/2023",
+   "state_url": "https://www.legislature.ohio.gov/legislation/135/sb257",
+   "history_last": [
+    {
+     "date": "2024-12-11",
+     "action": "Concurred in House amendments"
+    },
+    {
+     "date": "2024-12-17",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2024-12-19",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2025-03-20",
+     "action": "Effective "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/sb257/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/sb257/01_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/sb257/02_PS/pdf/"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2024-05-02",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/sb257/00_IN/pdf/",
+   "accessed_utc": "2026-12-13T02:51:08Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b0e518bffb08ee911a927f0969c4e2f7a49798515526aa13cd31997976ab9928",
+   "bytes": 62948,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2023_SB257.txt",
+   "text_sha256": "a8bc9187afa34ffa4e903bf7245e1dea339b99c64017fbf9c6382dd358cd3c5b",
+   "lines": 120,
+   "pages": 3
+  },
+  "2025-HB96": {
+   "number": "HB 96",
+   "session": "136th General Assembly",
+   "title": "Make state operating appropriations for FY 2026-27",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2025-06-30",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB96/2025",
+   "state_url": "https://www.legislature.ohio.gov/legislation/136/hb96",
+   "history_last": [
+    {
+     "date": "2025-07-01",
+     "action": "line item veto receipt"
+    },
+    {
+     "date": "2025-07-21",
+     "action": "Item passed notwithstanding objections of the Governor"
+    },
+    {
+     "date": "2025-10-01",
+     "action": "Item passed notwithstanding objections of the Governor"
+    },
+    {
+     "date": "2025-06-30",
+     "action": "Effective Operating appropriations effective June 30, 2025. Other provisions generally effective September 30, 2025. Some provisions subject to special effective dates."
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/02_PH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/03_PSC/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/04_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/05_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/06_CR/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:26:45Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "017afcd3fef334845f743dbc6ea0c7a64ef5638b1888f7f94ad48d084ea2cacc",
+   "bytes": 13046365,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2025_HB96.txt",
+   "text_sha256": "6723bdc62d93981ff8ce7e556978380f2a015e233f029babd806e9d2818b35d5",
+   "lines": 123288,
+   "pages": 3156
+  },
+  "2025-SB6": {
+   "number": "SB 6",
+   "session": "136th General Assembly",
+   "title": "Revise building inspection law",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2025-09-30",
+   "legiscan_url": "https://legiscan.com/OH/bill/SB6/2025",
+   "state_url": "https://www.legislature.ohio.gov/legislation/136/sb6",
+   "history_last": [
+    {
+     "date": "2025-06-11",
+     "action": "Passed"
+    },
+    {
+     "date": "2025-06-24",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2025-07-01",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2025-09-30",
+     "action": "Effective "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/01_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/02_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/03_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/04_PH/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/05_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:28:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "def46e607ef7ce3232a123974d1139bd2194289a3864468aac83570ba1bfe3aa",
+   "bytes": 87309,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2025_SB6.txt",
+   "text_sha256": "ab20880120b7dbd13a8cfc81d6851ceaeaa43589d793e17f49c419129dca10ab",
+   "lines": 194,
+   "pages": 7
+  },
+  "2025-SB450": {
+   "number": "SB 450",
+   "session": "136th General Assembly",
+   "title": "Make capital appropriations for the biennium ending June 30, 2028",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2026-06-15",
+   "legiscan_url": "https://legiscan.com/OH/bill/SB450/2025",
+   "state_url": "https://www.legislature.ohio.gov/legislation/136/sb450",
+   "history_last": [
+    {
+     "date": "2026-06-10",
+     "action": "Passed"
+    },
+    {
+     "date": "2026-06-12",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2026-06-15",
+     "action": "Effective Emergency Act; Certain sections effective July 1, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/01_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/02_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/03_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/04_PH/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb450/05_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:28:16Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7639aab6a57855fc6204b37090db01f81c832cad514dd5b11ad993d290b98c0f",
+   "bytes": 643676,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2025_SB450.txt",
+   "text_sha256": "67f3b056c7302d5910aab0dd8a8f4c9876854d617f47518b849c2113e451a4ca",
+   "lines": 5787,
+   "pages": 208
+  },
+  "2025-HB730": {
+   "number": "HB 730",
+   "session": "136th General Assembly",
+   "title": "Make capital reappropriations for biennium ending June 30, 2028",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2026-06-30",
+   "legiscan_url": "https://legiscan.com/OH/bill/HB730/2025",
+   "state_url": "https://www.legislature.ohio.gov/legislation/136/hb730",
+   "history_last": [
+    {
+     "date": "2026-03-25",
+     "action": "Passed - Amended"
+    },
+    {
+     "date": "2026-03-26",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2026-03-31",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2026-06-30",
+     "action": "Effective Operating appropriations effective March 31, 2026; Capital appropriations effective June 30, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/01_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/02_PH/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/03_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/04_PS/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb730/05_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:28:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "998a068b67be074322a03cf15c2bf43c442cb718dd5399d8ac683b58ca53f740",
+   "bytes": 476344,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2025_HB730.txt",
+   "text_sha256": "085fa84bdc646c975f636357d0b9e34ca3cbb029bb471d4ca2102b7c657fe774",
+   "lines": 4242,
+   "pages": 158
+  },
+  "2025-SB147": {
+   "number": "SB 147",
+   "session": "136th General Assembly",
+   "title": "Revise solid waste and construction and demolition debris laws",
+   "screened_by": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use",
+   "bill_record": "read",
+   "status_date": "2025-09-30",
+   "legiscan_url": "https://legiscan.com/OH/bill/SB147/2025",
+   "state_url": "https://www.legislature.ohio.gov/legislation/136/sb147",
+   "history_last": [
+    {
+     "date": "2025-06-18",
+     "action": "Concurred in House amendments"
+    },
+    {
+     "date": "2025-06-24",
+     "action": "Sent To The Governor"
+    },
+    {
+     "date": "2025-07-01",
+     "action": "Signed By The Governor"
+    },
+    {
+     "date": "2025-09-30",
+     "action": "Effective "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/00_IN/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/01_RS/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/02_PS/pdf/"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/03_RH/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/04_PH/pdf/"
+    },
+    {
+     "type": "Enrolled",
+     "date": "0000-00-00",
+     "mime": "application/pdf",
+     "state_link": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/05_EN/pdf/"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "0000-00-00",
+   "url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb147/05_EN/pdf/",
+   "accessed_utc": "2026-12-13T02:28:34Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "789132fde21e450698ba08de89d6faf6d5af30648285f471058b707ab14ff37d",
+   "bytes": 339035,
+   "raw_text": "data/raw/bills/ledger/oh/OH_2025_SB147.txt",
+   "text_sha256": "f4d484db328ed1ca10a56509d6f09a2a345f97b21aa28c93f5d020dd029d08ce",
+   "lines": 2464,
+   "pages": 64
   }
  },
- "finished_utc": "2026-12-12T22:16:59Z"
+ "finished_utc": "2026-12-12T22:16:59Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T02:28:38Z",
+   "bills": [
+    "2023-HB33",
+    "2023-HB2",
+    "2023-HB315",
+    "2023-HB497",
+    "2023-SB257",
+    "2025-HB96",
+    "2025-SB6",
+    "2025-SB450",
+    "2025-HB730",
+    "2025-SB147"
+   ],
+   "why": "law ledger hand reading: operating and capital budgets (housing tax credit, Welcome Home Ohio) and passed titles that may touch building code, township or county land use"
+  },
+  {
+   "utc": "2026-12-13T02:51:10Z",
+   "bills": [
+    "2023-HB315",
+    "2023-HB497",
+    "2023-SB257"
+   ],
+   "why": "review: re-read the bill records to find an enrolled or final text for the township, county and homeownership savings acts"
+  }
+ ]
 }
