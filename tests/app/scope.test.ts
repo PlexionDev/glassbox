@@ -136,7 +136,9 @@ test("New Hampshire districts: added homes from the district bundle; current pat
   assert.equal(rows.length, Object.keys(draws.districts.house!).length);
   for (const r of rows) { const s = draws.districts.house![r.id]!.middle!; assert.deepEqual(r.q, [s.p10, s.p50, s.p90]); }
   assert.ok(nhAreaRows(b, "senate", "middle", "typical", "current").every((r) => r.value === null && /no current path/.test(r.note!)));
-  assert.ok(nhAreaRows(b, "senate", "parking", "typical", "added").every((r) => r.value === null));
+  // D-535: the district bundle carries all five benchmarks; a Pennsylvania bill has no New Hampshire district figure
+  assert.ok(nhAreaRows(b, "senate", "parking", "typical", "added").every((r) => r.value !== null));
+  assert.ok(nhAreaRows(b, "senate", "hb2186", "typical", "added").every((r) => r.value === null && /covers the ADU, Missing-middle, Parking, Transit-oriented and Fee benchmarks only/.test(r.note!)));
   assert.ok(nhAreaRows(b, "senate", "adu", "downturn", "added").every((r) => r.value === null));
   // county scope is not offered for New Hampshire
   assert.equal(parseView("?state=NH&geo=county:33011", 2031).geo.kind, "state");

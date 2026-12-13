@@ -14,7 +14,7 @@
  *       every formula and assumption visible with its label (measured, estimated, assumed) and source.
  * Inputs/outputs: plain JSON values; no I/O.
  */
-import { formatCount } from "./stats.ts";
+import { formatWhole } from "./stats.ts";
 
 export type Q3 = [number, number, number];
 export interface Range { p10: number; p50: number; p90: number }
@@ -398,7 +398,7 @@ export function dollars(v: number): string {
   const a = Math.abs(r);
   if (a >= 1e9) return `${sign}$${(a / 1e9).toFixed(a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2)} billion`;
   if (a >= 1e6) return `${sign}$${(a / 1e6).toFixed(a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2)} million`;
-  return `${sign}$${formatCount(a)}`;
+  return `${sign}$${formatWhole(a)}`;
 }
 export const rangeWords = (c: FCite): string => `${dollars(c.q[1])} (${dollars(c.q[0])} to ${dollars(c.q[2])})`;
-export const exactWords = (c: FCite): string => `P10 ${formatCount(c.q[0])}, P50 ${formatCount(c.q[1])}, P90 ${formatCount(c.q[2])} dollars`;
+export const exactWords = (c: FCite): string => `P10 ${formatWhole(c.q[0])}, P50 ${formatWhole(c.q[1])}, P90 ${formatWhole(c.q[2])} dollars`;

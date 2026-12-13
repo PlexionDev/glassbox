@@ -580,7 +580,7 @@ states-runs:
 	  | xargs -P $(STATES_JOBS) -n 2 sh -c 'node cli/run.ts --state $$1 --economy typical --out-dir outputs/app-runs/$$0-current > /dev/null || exit 255'
 
 states-rollout: states-runs
-	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES) --drop-mismatched-shapes
+	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-state-panels.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-maps.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-index.ts

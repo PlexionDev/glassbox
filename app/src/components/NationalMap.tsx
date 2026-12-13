@@ -15,12 +15,12 @@ import type { HeroBundle } from "../../lib/hero.ts";
 import { FREEZE } from "../../lib/freeze.ts";
 import { recordName } from "../../lib/provenance.ts";
 import { FigureSources } from "./Provenance.tsx";
-import { formatCount } from "../../lib/stats.ts";
+import { formatCount, formatWhole } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
-import { coverageText } from "../../lib/coverage.ts";
+import { coverageText, gradeShort } from "../../lib/coverage.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const W = 960, H = 600;
@@ -38,6 +38,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <p>Homes likely to be permitted over five years under current law ({years}): range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
+      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the grade is set</a>.</p>}
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
         : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
@@ -112,7 +113,7 @@ export function NationalMap() {
       <div className="controls">
         <label>State{" "}
           <select value={row.abbr} onChange={(e) => choose(e.target.value)}>
-            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()})` : index ? " (not yet)" : ""}</option>)}
+            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()}${r.grade ? `, data grade ${r.grade.grade}` : ""})` : index ? " (not yet)" : ""}</option>)}
           </select>
         </label>
         <a href="#nat-table">Skip to the table of every state</a>
@@ -195,7 +196,7 @@ export function NationalMap() {
           </tbody>
         </table>
       </div>
-      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatCount(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and range (the result falls inside the range {RANGE_CHANCE}; one in ten of those futures falls below the low end and one in ten above the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
+      <p className="text-note">Current law means no reform: each figure is the number of new homes the state's own published run{draws ? ` (${formatWhole(draws)} simulated futures)` : ""} finds likely to be permitted over the five years without any bill, as its median and range (the result falls inside the range {RANGE_CHANCE}; one in ten of those futures falls below the low end and one in ten above the high end). No national total is shown: each state's range comes from its own run, and ranges do not add up.</p>
       <p className="text-note">Every figure is copied from its run file, through the figures file bundles/hero.json, which records each run file's SHA-256. Boundaries: Census Bureau cartographic boundary files, 1:500,000 (public domain).</p>
     </>
   );
