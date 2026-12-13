@@ -91,6 +91,7 @@ export const NEXT_STEPS = [
   "For missing middle: the Portland rate the figure starts from, the share of lots where such a project pays its way, and the years it takes to ramp up.",
   "The share of the housing stock near transit over five years.",
   "Three inputs whose ranges run only one way by design: local ADU rules already in force that are not known, how the no-reform baseline responds to job growth, and how it responds to tighter lending.",
+  "Record a checksum of the assumption files' full text in each run's reproduce block, so a test can show, without rerunning the model, that a published run still matches the files it was made from.",
 ];
 export const NEXT_STEPS_CHECK = "Each of these inputs would be checked against outside evidence before any change.";
 

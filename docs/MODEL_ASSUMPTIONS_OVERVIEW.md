@@ -466,7 +466,7 @@ docs/EVIDENCE-EFFECTS.md and the app's Methods and evidence page (rebuilt offlin
 
 ## 7.9 Next steps, to be tested before adoption
 
-Ideas only, none in the model: reform effects that move with the economy; county responses that differ for measured reasons; land and rent feedback; central values drawn from the measured-effects table. Inputs to recheck: the centre of the ADU response to home values; the stated ADU substitution share, at the edge of its own range; missing middle's Portland rate, share of lots that pay their way and ramp years; the share of stock near transit over five years; and three inputs whose ranges run one way by design (unknown local ADU rules in force, the baseline's response to job growth and to tighter lending). Each would be checked against outside evidence before any change.
+Ideas only, none in the model: reform effects that move with the economy; county responses that differ for measured reasons; land and rent feedback; central values drawn from the measured-effects table. Inputs to recheck: the centre of the ADU response to home values; the stated ADU substitution share, at the edge of its own range; missing middle's Portland rate, share of lots that pay their way and ramp years; the share of stock near transit over five years; and three inputs whose ranges run one way by design (unknown local ADU rules in force, the baseline's response to job growth and to tighter lending). Each would be checked against outside evidence before any change. Also: record a checksum of the assumption files' full text in each run's reproduce block, so a test can show, without rerunning the model, that a published run still matches the files it was made from.
 
 ---
 
