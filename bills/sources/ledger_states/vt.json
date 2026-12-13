@@ -76,6 +76,272 @@
    "verdict": "read",
    "bytes": 42668,
    "sha256": "e0cbcfc03c2547b937b0401b000d876c46da3c1e992957feee2307d81bbc6922"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1748379",
+   "accessed_utc": "2026-12-13T01:46:46Z",
+   "verdict": "read",
+   "bytes": 28518,
+   "sha256": "c51bf6bdb30413ec0603a30d17bf3b60f61c875579f2bfbd14f0850dae2897fd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1867468",
+   "accessed_utc": "2026-12-13T01:47:37Z",
+   "verdict": "read",
+   "bytes": 27185,
+   "sha256": "f809c91a4e132088a9cfd78bfa13a9515ab6505e381422e90c9a74b3e140d7c8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1686249",
+   "accessed_utc": "2026-12-13T01:48:03Z",
+   "verdict": "read",
+   "bytes": 17468,
+   "sha256": "cf8e2ce8320aacb357dc573ac98186421944813a454d4129311483754f590f7e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1824271",
+   "accessed_utc": "2026-12-13T01:48:31Z",
+   "verdict": "read",
+   "bytes": 22613,
+   "sha256": "bccca8a15109f89ba94aabb4c8f7ca478cf50dd975d62b791d2f62ba827ef325"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1747946",
+   "accessed_utc": "2026-12-13T01:49:07Z",
+   "verdict": "read",
+   "bytes": 16366,
+   "sha256": "1828a29f151ac4ac6c4850650db5e7fe41c47468e1ec0fc6fdb89d25103b38e9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1866970",
+   "accessed_utc": "2026-12-13T01:49:30Z",
+   "verdict": "read",
+   "bytes": 17888,
+   "sha256": "5aac0120d3d685ab83d8dbbe3f830c47142c1fbea5e912ebbe7c1e5c68ea08fb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1795277",
+   "accessed_utc": "2026-12-13T01:49:59Z",
+   "verdict": "read",
+   "bytes": 22327,
+   "sha256": "47a8e0ff1cbfede0c8dd7be8a561aef76b7ca9c0b34574a9cd78951d153e5de2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1742716",
+   "accessed_utc": "2026-12-13T01:50:28Z",
+   "verdict": "read",
+   "bytes": 12881,
+   "sha256": "3236f35ebdbd8a4d2d40b07af98e80f6de829badef17c3fff182d7598d10d480"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1873214",
+   "accessed_utc": "2026-12-13T01:51:05Z",
+   "verdict": "read",
+   "bytes": 36928,
+   "sha256": "b4c1c5dc2bce0c7b38b572cebe1cdac0f1a121a09569add464b2aa637d5a3303"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1811295",
+   "accessed_utc": "2026-12-13T01:51:40Z",
+   "verdict": "read",
+   "bytes": 17819,
+   "sha256": "f1949cdc241ba21b51bc59330ce7b69f2dfad3e4f20e825a40f4af5dadef4395"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1797295",
+   "accessed_utc": "2026-12-13T01:52:00Z",
+   "verdict": "read",
+   "bytes": 39268,
+   "sha256": "ef18b5dff79ff0125dc519dbe83bec3f84056eb0f4253464fa2885a202c3e0d4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1838997",
+   "accessed_utc": "2026-12-13T01:52:40Z",
+   "verdict": "read",
+   "bytes": 25948,
+   "sha256": "8a2ed9326d83a71910e770b74e9313151bd6110cf5b042d007308e5f891a82e1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1795386",
+   "accessed_utc": "2026-12-13T01:53:02Z",
+   "verdict": "read",
+   "bytes": 8056,
+   "sha256": "bf8b088be91d55d276924006fa6690061e50974213bead91d023e8f55ecdede8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1685220",
+   "accessed_utc": "2026-12-13T01:53:28Z",
+   "verdict": "read",
+   "bytes": 82349,
+   "sha256": "63d7f18df3924fed20d90aa6fcd807fef67f344478e9ea6fc97daf20efc04ded"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1706333",
+   "accessed_utc": "2026-12-13T01:53:59Z",
+   "verdict": "read",
+   "bytes": 18339,
+   "sha256": "66bf9a0a5fe9cc914b15ecc0e4e88320403a63f4698ce0e4b2e91529d33ca96d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1744704",
+   "accessed_utc": "2026-12-13T01:54:29Z",
+   "verdict": "read",
+   "bytes": 8608,
+   "sha256": "2be39d57982452c2c3a45a231b93ffcebadc53ae41a9495bf7259e0a94dc2930"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2009863",
+   "accessed_utc": "2026-12-13T01:55:00Z",
+   "verdict": "read",
+   "bytes": 33552,
+   "sha256": "d60aaf7ef9124ee9d44a817e5337132cdd60071287f564332024744dc3bd0064"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2102577",
+   "accessed_utc": "2026-12-13T01:55:29Z",
+   "verdict": "read",
+   "bytes": 42668,
+   "sha256": "e0cbcfc03c2547b937b0401b000d876c46da3c1e992957feee2307d81bbc6922"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2090038",
+   "accessed_utc": "2026-12-13T01:55:58Z",
+   "verdict": "read",
+   "bytes": 20898,
+   "sha256": "15b64bb5195c879481558986ed5c45f2ab89d5e2e551d8e1c1e1c9f5c51c3dab"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2013747",
+   "accessed_utc": "2026-12-13T01:56:27Z",
+   "verdict": "read",
+   "bytes": 31403,
+   "sha256": "2cc95f78fd4ef9ea509f778df4f9f1cbbd3bca39741ba5254fa2da99c0fe7970"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2137340",
+   "accessed_utc": "2026-12-13T01:57:03Z",
+   "verdict": "read",
+   "bytes": 39986,
+   "sha256": "ba75c40af362cfb1d938958993c49e8988bda48454c9b725e888241f6ef6f87a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2093632",
+   "accessed_utc": "2026-12-13T01:57:33Z",
+   "verdict": "read",
+   "bytes": 17402,
+   "sha256": "a7dba7d9e6125fb2999d6572fd028db58ec0ef14a13eb93028316d7bbd81df9d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2014650",
+   "accessed_utc": "2026-12-13T01:58:00Z",
+   "verdict": "read",
+   "bytes": 16592,
+   "sha256": "163cdf62f8702b2a0adceb97ee9d43fe4b7f02c1b6c2605ba99af41cf6b67824"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2139146",
+   "accessed_utc": "2026-12-13T01:58:29Z",
+   "verdict": "read",
+   "bytes": 20650,
+   "sha256": "e4992f0ec61249a55723029d1da4c1deeaa34756f50f4266f1cdebbcc4db5252"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2102549",
+   "accessed_utc": "2026-12-13T01:58:59Z",
+   "verdict": "read",
+   "bytes": 46334,
+   "sha256": "739aac7c8ee833f98f334cdb0a002bdab87af302ce8dcaf1c7e6ff36274b33fe"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1983758",
+   "accessed_utc": "2026-12-13T01:59:29Z",
+   "verdict": "read",
+   "bytes": 119813,
+   "sha256": "2335fe4b8dfb2f6549743ee1138ae8fcc08cb452d5684583678026f762a2c576"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2067067",
+   "accessed_utc": "2026-12-13T01:59:59Z",
+   "verdict": "read",
+   "bytes": 22746,
+   "sha256": "f4777027d799a0cbef4adaccb614f37417e6c18ef7e532f203963e3428260613"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1960015",
+   "accessed_utc": "2026-12-13T02:00:28Z",
+   "verdict": "read",
+   "bytes": 28594,
+   "sha256": "2694ad49f42093a4e7d8cd44187e8bb260ad1d47b4057d540df02b7570a91d5e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2134023",
+   "accessed_utc": "2026-12-13T02:00:59Z",
+   "verdict": "read",
+   "bytes": 28012,
+   "sha256": "9c1590ea94017901496d924ce49b981bd1c604890e1fe057f8d7b6a66a96d9fb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2009795",
+   "accessed_utc": "2026-12-13T02:01:29Z",
+   "verdict": "read",
+   "bytes": 19289,
+   "sha256": "e5e052c8ff41a829862c736a06c51added5049c48a5c75267b5cb3638564d413"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2102643",
+   "accessed_utc": "2026-12-13T02:01:59Z",
+   "verdict": "read",
+   "bytes": 30915,
+   "sha256": "9fb0ea296fc52034a824d70cfd53d860a1ab5fc980160d7e6e38560eb5a24a32"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1928456",
+   "accessed_utc": "2026-12-13T02:02:30Z",
+   "verdict": "read",
+   "bytes": 20418,
+   "sha256": "d4e20d244238a94e32b4c72e666f40f886b3c62314264bac16a9b8407357e0b9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2008758",
+   "accessed_utc": "2026-12-13T02:03:05Z",
+   "verdict": "read",
+   "bytes": 27616,
+   "sha256": "bdbab305b785cf2f5d8247c08808ba7a87ce0111be3aa18c74a901e611342823"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2134234",
+   "accessed_utc": "2026-12-13T02:03:38Z",
+   "verdict": "read",
+   "bytes": 20679,
+   "sha256": "a432c51ac04ba3e5306ae78b7a6c1b064623a05828d89cae54343b480cd0d164"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2065491",
+   "accessed_utc": "2026-12-13T02:04:04Z",
+   "verdict": "read",
+   "bytes": 20075,
+   "sha256": "f38ca1dc18adec57651cee8b14c5473a1a826c7251a7e442ba8462c82e2f8098"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2133498",
+   "accessed_utc": "2026-12-13T02:04:40Z",
+   "verdict": "read",
+   "bytes": 11748,
+   "sha256": "c103c793f36d71de2cd6f0faf5e6838fd0977fe38166916d5ea6d160697ff123"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1983786",
+   "accessed_utc": "2026-12-13T02:19:15Z",
+   "verdict": "read",
+   "bytes": 22859,
+   "sha256": "1fe870df0470eed8f465df3bab231fdf553f948ad5583655b2ce448cc729c55d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1797334",
+   "accessed_utc": "2026-12-13T02:19:37Z",
+   "verdict": "read",
+   "bytes": 25045,
+   "sha256": "6a76ac7906181969c2efec3638d323df0390e9f460abd31f7ae0bc3574d7e821"
   }
  ],
  "sessions": [
@@ -3833,7 +4099,7 @@
    "number": "H 757",
    "session": "2025-2026 Session",
    "title": "An act relating to manufactured homes and limited equity cooperatives",
-   "screened_by": "title screen",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
    "bill_record": "read",
    "status_date": "2026-05-29",
    "legiscan_url": "https://legiscan.com/VT/bill/H0757/2025",
@@ -3885,10 +4151,10 @@
    "text_type": "Chaptered",
    "text_date": "2026-06-19",
    "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT155/ACT155%20As%20Enacted.pdf",
-   "accessed_utc": "2026-12-12T22:25:17Z",
+   "accessed_utc": "2026-12-13T01:55:58Z",
    "verdict": "read",
    "format": "pdf",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "body_sha256": "7efe761494ee72648e5761234e9936ce2c42b1b6f47f9ac48193c549308a0221",
    "bytes": 123912,
    "raw_text": "data/raw/bills/ledger/vt/VT_2025_H757.txt",
@@ -3900,7 +4166,7 @@
    "number": "S 127",
    "session": "2025-2026 Session",
    "title": "An act relating to housing and housing development",
-   "screened_by": "title screen",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
    "bill_record": "read",
    "status_date": "2025-06-13",
    "legiscan_url": "https://legiscan.com/VT/bill/S0127/2025",
@@ -3952,10 +4218,10 @@
    "text_type": "Chaptered",
    "text_date": "2025-06-19",
    "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf",
-   "accessed_utc": "2026-12-12T22:25:56Z",
+   "accessed_utc": "2026-12-13T01:55:01Z",
    "verdict": "read",
    "format": "pdf",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "body_sha256": "c1355fee42fec6444e1bd8eb37014f3837b671bf107f783811cbb332aa3cbe27",
    "bytes": 236690,
    "raw_text": "data/raw/bills/ledger/vt/VT_2025_S127.txt",
@@ -3967,7 +4233,7 @@
    "number": "S 328",
    "session": "2025-2026 Session",
    "title": "An act relating to housing and common interest communities",
-   "screened_by": "title screen",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
    "bill_record": "read",
    "status_date": "2026-05-29",
    "legiscan_url": "https://legiscan.com/VT/bill/S0328/2025",
@@ -4019,17 +4285,2414 @@
    "text_type": "Chaptered",
    "text_date": "2026-06-22",
    "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf",
-   "accessed_utc": "2026-12-12T22:26:54Z",
+   "accessed_utc": "2026-12-13T01:55:31Z",
    "verdict": "read",
    "format": "pdf",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-13",
    "body_sha256": "1ff17fd907c022a2b6db26b7a91ee0a05380218f325311e68e41919b916cda18",
    "bytes": 163105,
    "raw_text": "data/raw/bills/ledger/vt/VT_2025_S328.txt",
    "text_sha256": "69cfd1429b5bb2fa9588f9878ea6f9c6d5b449cea1c6c3bef301a81a8ec85ba4",
    "lines": 637,
    "pages": 26
+  },
+  "2023-H494": {
+   "number": "H 494",
+   "session": "2023-2024 Session",
+   "title": "An act relating to making appropriations for the support of government",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-06-20",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0494/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.494",
+   "history_last": [
+    {
+     "date": "2023-06-20",
+     "action": "Veto of Governor overridden on a roll call Yeas = 25, Nays = 5"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Rules suspended & messaged to House forthwith, on motion of Senator Baruth"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Senate Message:  Governor's veto overridden"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Delivered to Secretary of State on June 23, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0494/H-0494%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0494/H-0494%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0494/H-0494%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT078/ACT078%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-29",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT078/ACT078%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:46:48Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c343adf7a8670eaa6c292340a9b7d49d9add60e7f394f786158060cc29235d28",
+   "bytes": 1005598,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H494.txt",
+   "text_sha256": "a2137d6c83ce7ec67e50b65e11b81272ec72687cf7011a004d8976843b703b9b",
+   "lines": 7879,
+   "pages": 321
+  },
+  "2023-H883": {
+   "number": "H 883",
+   "session": "2023-2024 Session",
+   "title": "An act relating to making appropriations for the support of government",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0883/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.883",
+   "history_last": [
+    {
+     "date": "2024-05-10",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to the Governor on May 17, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by Governor on May 23, 2023"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "House message: Governor approved bill on May 23, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0883/H-0883%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0883/H-0883%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0883/H-0883%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-05-28",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT113/ACT113%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-05-28",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT113/ACT113%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:47:39Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "2468f4873451987da3a4693ce72a13446d4eb7f0ddf5f297a27d901439ed6202",
+   "bytes": 767268,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H883.txt",
+   "text_sha256": "251ff7a56b432180c875889e7719066a1351811389ebe53f3c2dbf68f7cc3c82",
+   "lines": 5815,
+   "pages": 238
+  },
+  "2023-H145": {
+   "number": "H 145",
+   "session": "2023-2024 Session",
+   "title": "An act relating to fiscal year 2023 budget adjustments",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-03-21",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0145/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.145",
+   "history_last": [
+    {
+     "date": "2023-03-14",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2023-03-14",
+     "action": "Delivered to the Governor on March 14, 2023"
+    },
+    {
+     "date": "2023-03-21",
+     "action": "Allowed to become law without the signature of the Governor on March 20, 2023"
+    },
+    {
+     "date": "2023-03-22",
+     "action": "House message: Governor allowed to become law without signature on March 20, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0145/H-0145%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0145/H-0145%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0145/H-0145%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-03-28",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT003/ACT003%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-03-28",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT003/ACT003%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:48:04Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "177d64d2f98eae65030956441521942e1e148958042cfab027680b55d690c37f",
+   "bytes": 330530,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H145.txt",
+   "text_sha256": "d1e1af1526424863bb364aa6528a4dceaf0bf14e688a63c5ef2567ff3dcd3dc5",
+   "lines": 2219,
+   "pages": 91
+  },
+  "2023-H839": {
+   "number": "H 839",
+   "session": "2023-2024 Session",
+   "title": "An act related to fiscal year 2024 budget adjustments",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-03-13",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0839/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.839",
+   "history_last": [
+    {
+     "date": "2024-03-01",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2024-03-01",
+     "action": "Delivered to the Governor on March 7, 2024"
+    },
+    {
+     "date": "2024-03-13",
+     "action": "Signed by Governor on March 13, 2024"
+    },
+    {
+     "date": "2024-03-15",
+     "action": "House message: Governor approved bill on March 13, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0839/H-0839%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0839/H-0839%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0839/H-0839%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-03-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT087/ACT087%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-03-25",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT087/ACT087%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:48:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "a2b7b0ca38c8c03aa3958fb7dad05091445f783b35cdf85d1dcf362097115e54",
+   "bytes": 362481,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H839.txt",
+   "text_sha256": "a3219f976b43fae00b5b0f870cf4a2c9e5dc5f2862c647dc262d1094dd1e284b",
+   "lines": 2376,
+   "pages": 97
+  },
+  "2023-H493": {
+   "number": "H 493",
+   "session": "2023-2024 Session",
+   "title": "An act relating to capital construction and State bonding",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0493/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.493",
+   "history_last": [
+    {
+     "date": "2023-05-12",
+     "action": "Senate Message:  House proposal of amendment to Senate proposal of amendment concurred in"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Delivered to the Governor on June 8, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Signed by Governor on June 14, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "House message: Governor approved bill on June 14, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0493/H-0493%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0493/H-0493%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-24",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0493/H-0493%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-23",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-23",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:49:08Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c66c88a6b71f064c8c7e06c80f22d8df547c7479c3fe3576ab58d0beb893d164",
+   "bytes": 184788,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H493.txt",
+   "text_sha256": "7c97ee14fc434c7f42e379f2cbb5119fc0b80ab168101fc35849609d2225b573",
+   "lines": 974,
+   "pages": 41
+  },
+  "2023-H882": {
+   "number": "H 882",
+   "session": "2023-2024 Session",
+   "title": "An act relating to capital construction and State bonding budget adjustment",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0882/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.882",
+   "history_last": [
+    {
+     "date": "2024-05-10",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to the Governor on May 31, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by Governor on June 6, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "House message: Governor approved bill on June 6, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0882/H-0882%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-09",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0882/H-0882%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-24",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0882/H-0882%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT162/ACT162%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT162/ACT162%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:49:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7c21807c32f642674c7444abc1a9f28f62b1a987982d62ebdd369c1df19f9768",
+   "bytes": 177598,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H882.txt",
+   "text_sha256": "d9bef5ce4b01d01d954065d32f912be03fdba794a1480e7575a9eec9d876c237",
+   "lines": 914,
+   "pages": 38
+  },
+  "2023-H546": {
+   "number": "H 546",
+   "session": "2023-2024 Session",
+   "title": "An act relating to administrative and policy changes to tax laws",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0546/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.546",
+   "history_last": [
+    {
+     "date": "2024-05-10",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to the Governor on May 28, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by Governor on June 3, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "House message: Governor approved bill on June 3, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0546/H-0546%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0546/H-0546%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0546/H-0546%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-07",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT144/ACT144%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-07",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT144/ACT144%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:50:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1b2e5844299db504b5a1f201e7b2e2c7444afacc7bdcb277bd71082f0b78a982",
+   "bytes": 114150,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H546.txt",
+   "text_sha256": "9e11b93a6363cc2bfc172a05d51a489f35c836723f137c76b4120fbd531aff1d",
+   "lines": 390,
+   "pages": 16
+  },
+  "2023-H471": {
+   "number": "H 471",
+   "session": "2023-2024 Session",
+   "title": "An act relating to technical and administrative changes to Vermont\u2019s tax laws",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0471/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.471",
+   "history_last": [
+    {
+     "date": "2023-05-12",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Delivered to the Governor on June 13, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Signed by Governor on June 19, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "House message: Governor approved bill on June 19, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-15",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0471/H-0471%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0471/H-0471%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-01",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0471/H-0471%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-23",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT072/ACT072%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-23",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT072/ACT072%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:50:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "86d413b648cd6fc8c26a584ab2c7284044628414f010339c1e09490c15c33e63",
+   "bytes": 210677,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H471.txt",
+   "text_sha256": "cfed75883dc9722d71bb48c370856963a629f5b5b7d05f9da666b4f2b9676f8e",
+   "lines": 956,
+   "pages": 39
+  },
+  "2023-H887": {
+   "number": "H 887",
+   "session": "2023-2024 Session",
+   "title": "An act relating to homestead property tax yields, nonhomestead rates, and policy changes to education finance and taxation",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-06-17",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0887/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.887",
+   "history_last": [
+    {
+     "date": "2024-06-17",
+     "action": "Veto of Governor overridden on a roll call Yeas = 22, Nays = 7"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Rules suspended & messaged to House forthwith, on motion of Senator Baruth"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Senate Message:  Governor's veto overridden"
+    },
+    {
+     "date": "2024-06-17",
+     "action": "Delivered to Secretary of State on June 25, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0887/H-0887%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0887/H-0887%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-15",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0887/H-0887%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT183/ACT183%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-27",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT183/ACT183%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:51:07Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "55d7a992ee1fbccdb0af4b8abbabaa1ef07bb315ef8a42610c3fb759bb83e26a",
+   "bytes": 176513,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H887.txt",
+   "text_sha256": "041d7d92abe2f0658578313f39deae5fe9221a24c80941e440313143a6025c3c",
+   "lines": 941,
+   "pages": 39
+  },
+  "2023-S253": {
+   "number": "S 253",
+   "session": "2023-2024 Session",
+   "title": "An act relating to building energy codes",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0253/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.253",
+   "history_last": [
+    {
+     "date": "2024-05-10",
+     "action": "Senate Message:  House proposal of amendment concurred in"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to Governor on May 28, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by Governor on June 3, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Senate Message:  Signed by Governor June 3, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-11",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0253/S-0253%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0253/S-0253%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0253/S-0253%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-07",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT151/ACT151%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-07",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT151/ACT151%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:51:42Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "178480f61a9e66c1183850306648b208f67eaff3c6360a384088e4ffb6f1d68c",
+   "bytes": 111785,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S253.txt",
+   "text_sha256": "6431f672ad9d40036f6c43246bde0d8064b4742ab109c73a4073476858ea080a",
+   "lines": 199,
+   "pages": 9
+  },
+  "2023-S213": {
+   "number": "S 213",
+   "session": "2023-2024 Session",
+   "title": "An act relating to the regulation of wetlands, river corridor development, and dam safety",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0213/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.213",
+   "history_last": [
+    {
+     "date": "2024-05-08",
+     "action": "Senate Message:  House proposal of amendment concurred in"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to Governor on May 24, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Allowed to become law without signature of Governor on May 30, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Senate Message:  Allowed to become law without Governor's signature on May 30, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0213/S-0213%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0213/S-0213%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0213/S-0213%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-06",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT121/ACT121%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-06",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT121/ACT121%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:52:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f1e89af8d662c27a1b9c930d8b8b26bff27fd897e32a114b60d5f772cb815ca6",
+   "bytes": 255467,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S213.txt",
+   "text_sha256": "4fef39bd440a1b394106e94ee2e91cfb8fb85326abff83b6cb440752eded94ec",
+   "lines": 1584,
+   "pages": 64
+  },
+  "2023-S310": {
+   "number": "S 310",
+   "session": "2023-2024 Session",
+   "title": "An act relating to natural disaster government response, recovery, and resiliency",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0310/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.310",
+   "history_last": [
+    {
+     "date": "2024-05-09",
+     "action": "As passed by Senate and House"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Delivered to Governor on May 24, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Signed by Governor on May 30, 2024"
+    },
+    {
+     "date": "2024-05-10",
+     "action": "Senate Message:  Signed by Governor May 30, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0310/S-0310%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0310/S-0310%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0310/S-0310%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-06-07",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT143/ACT143%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-06-07",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT143/ACT143%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:52:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "14cbe19cc06cdf85a065bcf6aca50cbd040306bf6ea3d22a5c998c9a6fc6c00c",
+   "bytes": 253755,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S310.txt",
+   "text_sha256": "79a84b73da8ea00150c3b253312b2ea45b416c6161d76538a19621c1b784ea66",
+   "lines": 1498,
+   "pages": 61
+  },
+  "2023-H599": {
+   "number": "H 599",
+   "session": "2023-2024 Session",
+   "title": "An act relating to retroactively reinstating 10 V.S.A. \u00a7\u00c2 6081(b)",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-02-20",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0599/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.599",
+   "history_last": [
+    {
+     "date": "2024-02-09",
+     "action": "Senate Message:  Passed in concurrence"
+    },
+    {
+     "date": "2024-02-14",
+     "action": "Delivered to the Governor on February 14, 2024"
+    },
+    {
+     "date": "2024-02-20",
+     "action": "Signed by Governor on February 20, 2024"
+    },
+    {
+     "date": "2024-02-23",
+     "action": "House message: Governor approved bill on February 20, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0599/H-0599%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-01-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0599/H-0599%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0599/H-0599%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT083/ACT083%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-02-27",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT083/ACT083%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:53:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8d7cbe8bcecdeaac94d0841c8bcc0890d6cfa2b9e656f6b1769ea9fbfe57d209",
+   "bytes": 65428,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H599.txt",
+   "text_sha256": "4b9b1bd03f1cb9401cc2e367ffddd47d87036f1c676125dca5a711541158ee93",
+   "lines": 30,
+   "pages": 2
+  },
+  "2023-H126": {
+   "number": "H 126",
+   "session": "2023-2024 Session",
+   "title": "An act relating to community resilience and biodiversity protection",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0126/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.126",
+   "history_last": [
+    {
+     "date": "2023-05-12",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Delivered to the Governor on June 6, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Allowed to become law without the signature of the Governor on June 12, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "House message: Governor allowed to become law without signature on June 12, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0126/H-0126%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0126/H-0126%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0126/H-0126%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-22",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT059/ACT059%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-22",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT059/ACT059%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:53:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "8e0c7d00187d91bf3cac01402cefecfe8eec51aa47033fa24233848ec600442d",
+   "bytes": 100997,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H126.txt",
+   "text_sha256": "90bd80c1a36513fac5ed91fe624e57a524cbf8c61bf1b764ccdfdb4b9ae78ebd",
+   "lines": 288,
+   "pages": 12
+  },
+  "2023-S80": {
+   "number": "S 80",
+   "session": "2023-2024 Session",
+   "title": "An act relating to miscellaneous environmental conservation subjects",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-06-20",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0080/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.80",
+   "history_last": [
+    {
+     "date": "2023-06-20",
+     "action": "Senate Message:  House proposal of amendment concurred in"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Delivered to Governor on June 22, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Signed by Governor on June 28, 2023"
+    },
+    {
+     "date": "2023-06-20",
+     "action": "Senate Message:  Signed by Governor June 28, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-10",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0080/S-0080%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-12",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0080/S-0080%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-06-21",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0080/S-0080%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT079/ACT079%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-30",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT079/ACT079%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:54:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9404c5defa1823522d62ece3b59f612d400840b86988404f252b324907a74d22",
+   "bytes": 144224,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S80.txt",
+   "text_sha256": "e6cb467a759c1b493077ed9ff80d6158c690f60aacdbec2e9654b552fbbb4b00",
+   "lines": 683,
+   "pages": 28
+  },
+  "2023-S137": {
+   "number": "S 137",
+   "session": "2023-2024 Session",
+   "title": "An act relating to energy efficiency modernization",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-12",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0137/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/S.137",
+   "history_last": [
+    {
+     "date": "2023-05-11",
+     "action": "As passed by Senate and House"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Delivered to Governor on Friday, May 26, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Signed by Governor on Thursday, June 1, 2023"
+    },
+    {
+     "date": "2023-05-12",
+     "action": "Senate Message:  Signed by Governor June 1, 2023"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0137/S-0137%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0137/S-0137%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-05-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/S-0137/S-0137%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2023-06-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT044/ACT044%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2023-06-13",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT044/ACT044%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:54:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "db42f51c88d6c19d283852219e5fe82a4ed38e330d16bd9a62f4a02eb06e5d59",
+   "bytes": 79913,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_S137.txt",
+   "text_sha256": "eab9246d9628a9d3a09671daa3c50e5827318be8685cc81bae9911ead485cad2",
+   "lines": 110,
+   "pages": 5
+  },
+  "2025-H493": {
+   "number": "H 493",
+   "session": "2025-2026 Session",
+   "title": "An act relating to making appropriations for the support of the government",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-21",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0493/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.493",
+   "history_last": [
+    {
+     "date": "2025-05-15",
+     "action": "Delivered to the Governor on May 15, 2025"
+    },
+    {
+     "date": "2025-05-16",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2025-05-21",
+     "action": "Signed by Governor on May 21, 2025"
+    },
+    {
+     "date": "2025-05-22",
+     "action": "House message: Governor approved bill on May 21, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-24",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0493/H-0493%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-31",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0493/H-0493%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-15",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0493/H-0493%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-05-28",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT027/ACT027%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-05-28",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT027/ACT027%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:56:28Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "119f847099926d6be5237de5a5a5106262382c450899938726d52cec3797b10d",
+   "bytes": 819863,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H493.txt",
+   "text_sha256": "e1e4e7d7969cdf7ea897ae9f229983bc00ae685b5ac3df3a3a80b27d20de7a13",
+   "lines": 6772,
+   "pages": 277
+  },
+  "2025-H951": {
+   "number": "H 951",
+   "session": "2025-2026 Session",
+   "title": "An act relating to making appropriations for the support of the government",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0951/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.951",
+   "history_last": [
+    {
+     "date": "2026-05-29",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 10, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 16, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 16, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-23",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0951/H-0951%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-01",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0951/H-0951%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0951/H-0951%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT144/ACT144%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT144/ACT144%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:57:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6a100e93b7ff20f896e6d8d167dca7a1608a8fd11635254152a4714ebe514690",
+   "bytes": 841517,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H951.txt",
+   "text_sha256": "cc8d0606882aa1120e4f951b024471a20316b1754cd4a5f589caa0231b133458",
+   "lines": 6106,
+   "pages": 248
+  },
+  "2025-H790": {
+   "number": "H 790",
+   "session": "2025-2026 Session",
+   "title": "An act relating to fiscal year 2026 budget adjustments",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-03-10",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0790/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.790",
+   "history_last": [
+    {
+     "date": "2026-02-27",
+     "action": "Delivered to the Governor on February 27, 2027"
+    },
+    {
+     "date": "2026-02-27",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2026-03-10",
+     "action": "Signed by Governor on March 5, 2026"
+    },
+    {
+     "date": "2026-03-25",
+     "action": "House message: Governor approved bill on March 5, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0790/H-0790%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0790/H-0790%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0790/H-0790%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-03-09",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT074/ACT074%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-03-09",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT074/ACT074%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:57:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d475bbd175acdd52b7930ef2f2049efd9dc3bfd0f281a8dd2e19206380d48d4e",
+   "bytes": 222474,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H790.txt",
+   "text_sha256": "8e3e6ce336eff732ec97332e24298aab79e018e06b167e32ff6d9a6efc98cc9e",
+   "lines": 1473,
+   "pages": 60
+  },
+  "2025-H494": {
+   "number": "H 494",
+   "session": "2025-2026 Session",
+   "title": "An act relating to capital construction and State bonding",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-22",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0494/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.494",
+   "history_last": [
+    {
+     "date": "2025-05-16",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2025-05-16",
+     "action": "Delivered to the Governor on May 16, 2025"
+    },
+    {
+     "date": "2025-05-22",
+     "action": "Signed by Governor on May 22, 2025"
+    },
+    {
+     "date": "2025-05-22",
+     "action": "House message: Governor approved bill on May 22, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0494/H-0494%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-07",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0494/H-0494%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0494/H-0494%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-05-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT033/ACT033%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-05-29",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT033/ACT033%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:58:01Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d1cb42dcf227ffda133435af143da23a62a9f2982ace07e5056d574fbd6411d4",
+   "bytes": 153337,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H494.txt",
+   "text_sha256": "9494153a7a87b517ac5240e790cb3b1d191376e82a9f7910ecc1fe1fc7540b67",
+   "lines": 721,
+   "pages": 30
+  },
+  "2025-H952": {
+   "number": "H 952",
+   "session": "2025-2026 Session",
+   "title": "An act relating to capital construction and State bonding budget adjustment",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0952/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.952",
+   "history_last": [
+    {
+     "date": "2026-05-29",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 11, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 17, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 17, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0952/H-0952%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0952/H-0952%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0952/H-0952%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT163/ACT163%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT163/ACT163%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:58:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7c2ba93a6da05a8413d4d1551be9f11bca9f861c2f13ed0f271d2f01ffa2f9fc",
+   "bytes": 164185,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H952.txt",
+   "text_sha256": "d7158a6dcc572a010a937b205ba12f97fb17f122a446ed0ae97ca04ad585c80b",
+   "lines": 620,
+   "pages": 26
+  },
+  "2025-S325": {
+   "number": "S 325",
+   "session": "2025-2026 Session",
+   "title": "An act relating to regional planning and Act 250 Tier jurisdiction",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0325/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.325",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "As passed by Senate and House"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to Governor on June 10, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 16, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Senate Message: Signed by Governor June 16, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0325/S-0325%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-31",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0325/S-0325%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0325/S-0325%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT152/ACT152%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT152/ACT152%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:59:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "f79ba680db5252bfc324e6da8025f49f01394d6210f08905d16377d7290be2e5",
+   "bytes": 174937,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S325.txt",
+   "text_sha256": "f4cc020b6bacacbfd37a692a872822b4df26a6d470a7086ac7459df9efad3cf9",
+   "lines": 723,
+   "pages": 30
+  },
+  "2025-H397": {
+   "number": "H 397",
+   "session": "2025-2026 Session",
+   "title": "An act relating to miscellaneous amendments to the statutes governing emergency management and flood response",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-06-11",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0397/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.397",
+   "history_last": [
+    {
+     "date": "2025-05-31",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2025-06-05",
+     "action": "Delivered to the Governor on June 5, 2025"
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Signed by Governor on June 11, 2025"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "House message: Governor approved bill on June 11, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0397/H-0397%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-01",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0397/H-0397%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0397/H-0397%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-06-18",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT057/ACT057%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-06-18",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT057/ACT057%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T01:59:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "84df9e1901ef763f00a23b16c57fd3467f109e9758fb7c9f63e14ccabfae4aa1",
+   "bytes": 123454,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H397.txt",
+   "text_sha256": "d195b9152d50f545d6e4a9b1857a4b23d0d0c8bd73942f4d659aff35c1533665",
+   "lines": 454,
+   "pages": 19
+  },
+  "2025-S212": {
+   "number": "S 212",
+   "session": "2025-2026 Session",
+   "title": "An act relating to potable water supply and wastewater system connections",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0212/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.212",
+   "history_last": [
+    {
+     "date": "2026-05-26",
+     "action": "Senate Message: House proposal of amendment concurred in"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to Governor on June 12, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 18, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Senate Message: Signed by Governor June 18, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-06",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0212/S-0212%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-18",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0212/S-0212%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0212/S-0212%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT174/ACT174%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT174/ACT174%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:00:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "728261c6d26fe28b2441dcfaa607120ad379733bfd742942d4fa3fb2cc1c428d",
+   "bytes": 134269,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S212.txt",
+   "text_sha256": "e7ef69814e4d6e2db8ff2cd4878a6cbf728d83a5b4daeb1d284fd8ab46999257",
+   "lines": 392,
+   "pages": 16
+  },
+  "2025-S51": {
+   "number": "S 51",
+   "session": "2025-2026 Session",
+   "title": "An act relating to Vermont income tax exclusions and tax credits",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-06-16",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0051/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.51",
+   "history_last": [
+    {
+     "date": "2025-06-16",
+     "action": "Senate Message: Report of Committee of Conference adopted"
+    },
+    {
+     "date": "2025-06-16",
+     "action": "Delivered to Governor on June 20, 2025"
+    },
+    {
+     "date": "2025-06-16",
+     "action": "Signed by Governor on June 25, 2025"
+    },
+    {
+     "date": "2025-06-16",
+     "action": "Senate Message: Signed by Governor June 25, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0051/S-0051%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-21",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0051/S-0051%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0051/S-0051%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-07-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT071/ACT071%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-07-02",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT071/ACT071%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:00:29Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c59bb3d33948b38b0572726be5c68e002751619e5e16d0e1aa0895d9e980fd40",
+   "bytes": 93072,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S51.txt",
+   "text_sha256": "f6cc8a6c20f09e9cdad302dfd0317aae0d464a1757295414705307e5ac0fe14c",
+   "lines": 241,
+   "pages": 10
+  },
+  "2025-H933": {
+   "number": "H 933",
+   "session": "2025-2026 Session",
+   "title": "An act relating to miscellaneous administrative and policy changes to the tax laws",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0933/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.933",
+   "history_last": [
+    {
+     "date": "2026-05-29",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 12, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 18, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 18, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0933/H-0933%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-31",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0933/H-0933%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-10",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0933/H-0933%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT164/ACT164%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT164/ACT164%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:01:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b9f43f1b8096f45dc685a7008f646d54b0b830288df8f9a61947f823cf872135",
+   "bytes": 312009,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H933.txt",
+   "text_sha256": "373e0540751577587086c26bf81d7054c8b5b4e452e4d5c1c8e939f2ddd67fb8",
+   "lines": 1672,
+   "pages": 68
+  },
+  "2025-S122": {
+   "number": "S 122",
+   "session": "2025-2026 Session",
+   "title": "An act relating to economic and workforce development",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-06-13",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0122/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.122",
+   "history_last": [
+    {
+     "date": "2025-05-30",
+     "action": "As passed by Senate and House"
+    },
+    {
+     "date": "2025-06-06",
+     "action": "Delivered to Governor on June 6, 2025"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "Signed by Governor on June 12, 2025"
+    },
+    {
+     "date": "2025-06-13",
+     "action": "Senate Message: Signed by Governor June 12, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0122/S-0122%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-28",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0122/S-0122%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0122/S-0122%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT065/ACT065%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT065/ACT065%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:01:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "46be5ef85764f7a6a024c0944eeb034291d23cc1d90b343121996b0e8ab9fce7",
+   "bytes": 113672,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S122.txt",
+   "text_sha256": "936a64f99663782881adc2a7cbe5d6fe926959011dd9bfeb709898009c49a60b",
+   "lines": 387,
+   "pages": 16
+  },
+  "2025-S327": {
+   "number": "S 327",
+   "session": "2025-2026 Session",
+   "title": "An act relating to economic development",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/S0327/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/S.327",
+   "history_last": [
+    {
+     "date": "2026-05-14",
+     "action": "Senate Message: House proposal of amendment concurred in"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to Governor on June 2, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 8, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Senate Message: Signed by Governor June 8, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-29",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0327/S-0327%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0327/S-0327%20As%20passed%20by%20the%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-05-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/S-0327/S-0327%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-12",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT128/ACT128%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-12",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT128/ACT128%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:02:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "59bf9ca799d33251a7dbcc195430663d9d8c6878c1219a505b455290f2c016c6",
+   "bytes": 210429,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_S327.txt",
+   "text_sha256": "116e3b32fa1990e6cc2e748d185cc02f0fd6ee6125987347c1c1c4b09280a158",
+   "lines": 767,
+   "pages": 32
+  },
+  "2025-H50": {
+   "number": "H 50",
+   "session": "2025-2026 Session",
+   "title": "An act relating to identifying underutilized State buildings and land",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-04-07",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0050/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.50",
+   "history_last": [
+    {
+     "date": "2026-03-24",
+     "action": "House message: House adopted Conference Committee report"
+    },
+    {
+     "date": "2026-03-31",
+     "action": "Delivered to the Governor on March 31, 2026"
+    },
+    {
+     "date": "2026-04-07",
+     "action": "Signed by Governor on April 6, 2026"
+    },
+    {
+     "date": "2026-04-08",
+     "action": "House message: Governor approved bill on April 6, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-17",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0050/H-0050%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0050/H-0050%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0050/H-0050%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT079/ACT079%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-04-13",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT079/ACT079%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:02:30Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "4ae12e304869d9bd36ec77908901f4a17ff85ef5f0ae92605029a048c8f1211c",
+   "bytes": 93614,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H50.txt",
+   "text_sha256": "2f914291782698863e62a387cf4f489372ba57ed117bc695914443798264a548",
+   "lines": 58,
+   "pages": 3
+  },
+  "2025-H481": {
+   "number": "H 481",
+   "session": "2025-2026 Session",
+   "title": "An act relating to stormwater management",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-28",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0481/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.481",
+   "history_last": [
+    {
+     "date": "2025-05-20",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2025-05-21",
+     "action": "Delivered to the Governor on May 21, 2025"
+    },
+    {
+     "date": "2025-05-28",
+     "action": "Signed by Governor on May 27, 2025"
+    },
+    {
+     "date": "2025-05-28",
+     "action": "House message: Governor approved bill on May 27, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0481/H-0481%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0481/H-0481%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-21",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0481/H-0481%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT037/ACT037%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-06-03",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT037/ACT037%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:03:06Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "29803477f387cf4e615f826df4f082c4cc3d90f76d395e9987a7fa22c9f30bd8",
+   "bytes": 120500,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H481.txt",
+   "text_sha256": "d0a711d4621d53d0593fb9c08f5ef7bf5147fe0d0496553af557590c496034d4",
+   "lines": 452,
+   "pages": 19
+  },
+  "2025-H938": {
+   "number": "H 938",
+   "session": "2025-2026 Session",
+   "title": "An act relating to establishing the Vermont Homelessness Response Continuum",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0938/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.938",
+   "history_last": [
+    {
+     "date": "2026-05-26",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 10, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 16, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 16, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-16",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0938/H-0938%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0938/H-0938%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0938/H-0938%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-18",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT143/ACT143%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-18",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT143/ACT143%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:03:39Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d37ba7eb16865e6597f8160d1d92465b9d599e3aaa3fc51d5edf547c6ebe3d76",
+   "bytes": 208780,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H938.txt",
+   "text_sha256": "b640b60cc824212af77c270ba46e04e6c8128beb9add497d1cd2e7452e5c4cd2",
+   "lines": 954,
+   "pages": 40
+  },
+  "2025-H567": {
+   "number": "H 567",
+   "session": "2025-2026 Session",
+   "title": "An act relating to unclaimed property, State retirement systems, and capital debt",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0567/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.567",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "Senate Message: Passed in concurrence"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 9, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 15, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 15, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-05",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0567/H-0567%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-01",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0567/H-0567%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0567/H-0567%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-18",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT131/ACT131%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-18",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT131/ACT131%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:04:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e1cdf26b3260dd86686584d53b90a13d680efd08ae96d7ea2e2aac148ed34636",
+   "bytes": 186384,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H567.txt",
+   "text_sha256": "fec9b221b121ec6f52d5872c7646230ec617c84058b56da39f451ef9e314921f",
+   "lines": 832,
+   "pages": 34
+  },
+  "2025-H932": {
+   "number": "H 932",
+   "session": "2025-2026 Session",
+   "title": "An act relating to the regulation of forestry under Act 250",
+   "screened_by": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0932/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.932",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Delivered to the Governor on June 11, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "Signed by Governor on June 17, 2026"
+    },
+    {
+     "date": "2026-05-29",
+     "action": "House message: Governor approved bill on June 17, 2026"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-13",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0932/H-0932%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0932/H-0932%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-06-03",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0932/H-0932%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2026-06-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT161/ACT161%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2026-06-19",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT161/ACT161%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:04:41Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "69b650aea38c6138c9b8c6b565e869169fc87be78f899c0fff51d6e50ed033e8",
+   "bytes": 126858,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H932.txt",
+   "text_sha256": "1b931d7d671d5aaa95c89832199f19c5588821c100f4327fdd9a92faa98c5d75",
+   "lines": 55,
+   "pages": 3
+  },
+  "2025-H398": {
+   "number": "H 398",
+   "session": "2025-2026 Session",
+   "title": "An act relating to the Vermont Economic Development Authority",
+   "screened_by": "review completeness: VEDA act may add housing finance; escrow deposit bonds may touch condo construction",
+   "bill_record": "read",
+   "status_date": "2025-05-21",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0398/2025",
+   "state_url": "https://legislature.vermont.gov/bill/status/2026/H.398",
+   "history_last": [
+    {
+     "date": "2025-05-13",
+     "action": "House message: House concurred in Senate proposal of amendment to House proposal of amendment to Senate proposal of amendment"
+    },
+    {
+     "date": "2025-05-15",
+     "action": "Delivered to the Governor on May 15, 2025"
+    },
+    {
+     "date": "2025-05-21",
+     "action": "Signed by Governor on May 21, 2025"
+    },
+    {
+     "date": "2025-05-22",
+     "action": "House message: Governor approved bill on May 21, 2025"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-25",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0398/H-0398%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0398/H-0398%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-14",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/BILLS/H-0398/H-0398%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2025-05-28",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT026/ACT026%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2025-05-28",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT026/ACT026%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:19:16Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6a8888696bcd64d2921e4cf2e11045b393faa25d4894b8f859a2eb1e5f16c4cf",
+   "bytes": 160181,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2025_H398.txt",
+   "text_sha256": "90e0f9ba03e180f4299b1d0df3859cc1a86edf9f2f72ff709831b46bacba89de",
+   "lines": 788,
+   "pages": 33
+  },
+  "2023-H666": {
+   "number": "H 666",
+   "session": "2023-2024 Session",
+   "title": "An act relating to escrow deposit bonds",
+   "screened_by": "review completeness: VEDA act may add housing finance; escrow deposit bonds may touch condo construction",
+   "bill_record": "read",
+   "status_date": "2024-04-29",
+   "legiscan_url": "https://legiscan.com/VT/bill/H0666/2023",
+   "state_url": "https://legislature.vermont.gov/bill/status/2024/H.666",
+   "history_last": [
+    {
+     "date": "2024-04-19",
+     "action": "House message: House concurred in Senate proposal of amendment"
+    },
+    {
+     "date": "2024-04-23",
+     "action": "Delivered to the Governor on April 23, 2024"
+    },
+    {
+     "date": "2024-04-29",
+     "action": "Signed by Governor on April 29, 2024"
+    },
+    {
+     "date": "2024-05-01",
+     "action": "House message: Governor approved bill on April 29, 2024"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-04",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0666/H-0666%20As%20Introduced.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0666/H-0666%20As%20passed%20by%20the%20House%20Official.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-04-19",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/BILLS/H-0666/H-0666%20As%20Passed%20by%20Both%20House%20and%20Senate%20Official.pdf"
+    },
+    {
+     "type": "Chaptered",
+     "date": "2024-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT096/ACT096%20As%20Enacted.pdf"
+    }
+   ],
+   "text_type": "Chaptered",
+   "text_date": "2024-05-06",
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT096/ACT096%20As%20Enacted.pdf",
+   "accessed_utc": "2026-12-13T02:19:38Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "38c3702d068a5e4573af2c76bd32e470c35520dfd53137578868becf58d09961",
+   "bytes": 68344,
+   "raw_text": "data/raw/bills/ledger/vt/VT_2023_H666.txt",
+   "text_sha256": "35d4c9dfe630a729739db955ba0face5e6a38f35b79f62f545617f6425725fbe",
+   "lines": 45,
+   "pages": 2
   }
  },
- "finished_utc": "2026-12-12T22:27:27Z"
+ "finished_utc": "2026-12-12T22:27:27Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T02:05:00Z",
+   "bills": [
+    "2023-H494",
+    "2023-H883",
+    "2023-H145",
+    "2023-H839",
+    "2023-H493",
+    "2023-H882",
+    "2023-H546",
+    "2023-H471",
+    "2023-H887",
+    "2023-S253",
+    "2023-S213",
+    "2023-S310",
+    "2023-H599",
+    "2023-H126",
+    "2023-S80",
+    "2023-S137",
+    "2025-S127",
+    "2025-S328",
+    "2025-H757",
+    "2025-H493",
+    "2025-H951",
+    "2025-H790",
+    "2025-H494",
+    "2025-H952",
+    "2025-S325",
+    "2025-H397",
+    "2025-S212",
+    "2025-S51",
+    "2025-H933",
+    "2025-S122",
+    "2025-S327",
+    "2025-H50",
+    "2025-H481",
+    "2025-H938",
+    "2025-H567",
+    "2025-H932"
+   ],
+   "why": "budget, capital, tax, Act 250, land use, building code, flood, water and wastewater, economic development and housing titles named in the hand reading of passed titles: to judge whether each changes a housing supply lever"
+  },
+  {
+   "utc": "2026-12-13T02:20:06Z",
+   "bills": [
+    "2025-H398",
+    "2023-H666"
+   ],
+   "why": "review completeness: VEDA act may add housing finance; escrow deposit bonds may touch condo construction"
+  }
+ ]
 }

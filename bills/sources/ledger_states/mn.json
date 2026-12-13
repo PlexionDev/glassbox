@@ -83,6 +83,258 @@
    "verdict": "read",
    "bytes": 20132,
    "sha256": "3c3487d204bc78492a722996f84cf7abf7ae5cdfbfb5a31326e67f50cbfca2ff"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1710874",
+   "accessed_utc": "2026-12-13T01:43:47Z",
+   "verdict": "read",
+   "bytes": 21063,
+   "sha256": "646d1dac6a95d69ba5ab99d8302f48f81abd67324a3184dbe76e6425cc982d09"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1675675",
+   "accessed_utc": "2026-12-13T01:44:20Z",
+   "verdict": "read",
+   "bytes": 20035,
+   "sha256": "05998a891a7989f0cde96a0fef5cbbc84a5d5045a9f2cc53e866b2bb00767d1b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1675756",
+   "accessed_utc": "2026-12-13T01:44:31Z",
+   "verdict": "read",
+   "bytes": 20968,
+   "sha256": "0b591969a1148887d891caac6d90608345b3b5353d96225b804b94cc9048bd1c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1708157",
+   "accessed_utc": "2026-12-13T01:44:38Z",
+   "verdict": "read",
+   "bytes": 25498,
+   "sha256": "24a7e0d84d57512ba2cb831cd03e6c1cfb456bf39a541b074bf4cfad652481be"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1723284",
+   "accessed_utc": "2026-12-13T01:44:58Z",
+   "verdict": "read",
+   "bytes": 26495,
+   "sha256": "54700a660e8409bcbf3c828f476daa2f0dd2c1850e901cfcd9c9cd7b743f9ae1"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1745029",
+   "accessed_utc": "2026-12-13T01:45:27Z",
+   "verdict": "read",
+   "bytes": 24816,
+   "sha256": "64feeecedeeabe532a0f52e9a9fd2a32d05e1a42d47d8aab1ebcd4713c0f0326"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1724662",
+   "accessed_utc": "2026-12-13T01:45:45Z",
+   "verdict": "read",
+   "bytes": 7786,
+   "sha256": "f7c9e60c1343d84e689a97226ec6adc98b2b625b7295d5f622200bfc3724219a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1729619",
+   "accessed_utc": "2026-12-13T01:45:50Z",
+   "verdict": "read",
+   "bytes": 18353,
+   "sha256": "ce036a78bf49f7bafa098e8738e3cce39fa2d8db121994707637e0810e09b7c8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1851979",
+   "accessed_utc": "2026-12-13T01:46:03Z",
+   "verdict": "read",
+   "bytes": 13493,
+   "sha256": "fe57e561aae24ad949b3d448ead373285fb1082f552ab9969f05d137aff921f3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1849048",
+   "accessed_utc": "2026-12-13T01:46:14Z",
+   "verdict": "read",
+   "bytes": 14107,
+   "sha256": "928fdcd449a7c4e61b5a0754290fec24192ad227c59f06f99df839964c941bd8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1870139",
+   "accessed_utc": "2026-12-13T01:46:20Z",
+   "verdict": "read",
+   "bytes": 14149,
+   "sha256": "db9b25f42c548df32cb9326e616559b2c906a67df2673a2dae4e5ed01857a367"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1869492",
+   "accessed_utc": "2026-12-13T01:46:27Z",
+   "verdict": "read",
+   "bytes": 21940,
+   "sha256": "2b2b8fc8c4051e806babdf680cffbe07495f30404498eb744e26971117317b07"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1845630",
+   "accessed_utc": "2026-12-13T01:47:36Z",
+   "verdict": "read",
+   "bytes": 10100,
+   "sha256": "88e169be2f1ee9ccecbd7bb537317df0370932d27ab1417cce5cb428f1363a46"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1863194",
+   "accessed_utc": "2026-12-13T01:47:42Z",
+   "verdict": "read",
+   "bytes": 27469,
+   "sha256": "b0fdd498fa249257f46ebe258331873c145d6a2a83f57cc3261287ff20b8c85f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1741766",
+   "accessed_utc": "2026-12-13T01:48:04Z",
+   "verdict": "read",
+   "bytes": 22467,
+   "sha256": "5df476c7f10857f669294c80d2f334bd0145ae4a9fb32536e177ad0165dc0a4e"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1858774",
+   "accessed_utc": "2026-12-13T01:48:20Z",
+   "verdict": "read",
+   "bytes": 17851,
+   "sha256": "8fedf130f3238f0ea40b1c0fc927647eef6c19fc821048fcafa1d442a083951b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1843807",
+   "accessed_utc": "2026-12-13T01:48:24Z",
+   "verdict": "read",
+   "bytes": 19226,
+   "sha256": "e101e5abda013e3fae7b87ec8b1293cf982a0572c015848842bfcb16bca67032"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1699527",
+   "accessed_utc": "2026-12-13T01:48:29Z",
+   "verdict": "read",
+   "bytes": 29516,
+   "sha256": "9e9cda41dacd63dcb0dc232954856e91107ad236f5af5c7df50d9f245365d470"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1869390",
+   "accessed_utc": "2026-12-13T01:48:33Z",
+   "verdict": "read",
+   "bytes": 17367,
+   "sha256": "c5d112cc600711481224b864b67bd3c8daf529816450a702c1bbf36dcb2f7ab7"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2009032",
+   "accessed_utc": "2026-12-13T01:48:38Z",
+   "verdict": "read",
+   "bytes": 21089,
+   "sha256": "e0274b37df4d3356bd4d5b449525fa077c0dec68d50376329473efa8e8114407"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036208",
+   "accessed_utc": "2026-12-13T01:48:47Z",
+   "verdict": "read",
+   "bytes": 7180,
+   "sha256": "ced8b7574dd8f97c6109225aa1529db5474046e9b806ddad73d4b71ce3891e7b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036279",
+   "accessed_utc": "2026-12-13T01:48:55Z",
+   "verdict": "read",
+   "bytes": 7892,
+   "sha256": "ab4c18987789e03492a185b6c50df66020426f910270a83f315d6da950dd0831"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036267",
+   "accessed_utc": "2026-12-13T01:48:59Z",
+   "verdict": "read",
+   "bytes": 7762,
+   "sha256": "e7547da1386778cdafbec1273147d0408be4fdd8bd29fc1d698ec4d200601eeb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2008993",
+   "accessed_utc": "2026-12-13T01:49:03Z",
+   "verdict": "read",
+   "bytes": 10762,
+   "sha256": "c47e6cb29a067451b7b38569741be7a08a237abd04eaf3d09ae05b53f09390e6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2136989",
+   "accessed_utc": "2026-12-13T01:49:08Z",
+   "verdict": "read",
+   "bytes": 13799,
+   "sha256": "562f0c51e3f354a9e67e463964e1e3abce26b7b989a2d528fbbed866c05afa2c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2015396",
+   "accessed_utc": "2026-12-13T01:49:13Z",
+   "verdict": "read",
+   "bytes": 16579,
+   "sha256": "cfa5ea6faaf1a3e64f97eecb781bb037f823b7e3847a7e9a7e2166e2a07a32be"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036218",
+   "accessed_utc": "2026-12-13T01:49:23Z",
+   "verdict": "read",
+   "bytes": 7557,
+   "sha256": "e617fd4de88af94a3b9b0e085a1c152e4ed58ad98437404143aa5c0e739b751a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2133160",
+   "accessed_utc": "2026-12-13T01:49:33Z",
+   "verdict": "read",
+   "bytes": 11837,
+   "sha256": "5c3ee6aa4dc918e2bdc90e146342807207b69ac650658fa786d5b363a7b93af2"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036225",
+   "accessed_utc": "2026-12-13T01:49:39Z",
+   "verdict": "read",
+   "bytes": 7440,
+   "sha256": "b9a019ab340d233bcec62d42330504b6a691f8e9713d940d555faf2c705f7d23"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1976180",
+   "accessed_utc": "2026-12-13T01:49:46Z",
+   "verdict": "read",
+   "bytes": 39587,
+   "sha256": "9137daf7dc2c36292ef3664fbc3dbfbca5758ec74d04c62e80461f491f768ac8"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2117902",
+   "accessed_utc": "2026-12-13T01:49:51Z",
+   "verdict": "read",
+   "bytes": 9499,
+   "sha256": "9e9bd2d5ced0af9720a7440d0260df8603c827cc3f85550d87d15e076dcc3553"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1975125",
+   "accessed_utc": "2026-12-13T01:49:59Z",
+   "verdict": "read",
+   "bytes": 18278,
+   "sha256": "6799986a97f56c3581e82210a1794da4fdbc628b88bc74621805f66dd7de9ffd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2036183",
+   "accessed_utc": "2026-12-13T01:50:02Z",
+   "verdict": "read",
+   "bytes": 6205,
+   "sha256": "83d664885471fd4c28614c98c59156b4da29e60269c25c869b7b897b3620e071"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1974694",
+   "accessed_utc": "2026-12-13T01:50:06Z",
+   "verdict": "read",
+   "bytes": 23639,
+   "sha256": "2f46b0e4e22f38e2cddc7fbc426fcc8fc04f2bce8a988a03fb414b53bb4fa73a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1957933",
+   "accessed_utc": "2026-12-13T01:50:09Z",
+   "verdict": "read",
+   "bytes": 8198,
+   "sha256": "fb54bbe74591ba1676c900c8d6040f5e0939815c09816465628af2948b9e5a7d"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2129436",
+   "accessed_utc": "2026-12-13T01:50:13Z",
+   "verdict": "read",
+   "bytes": 13023,
+   "sha256": "304a6c39115bd31a7ed0b1dfe0bda0aff57c84a3a30046058ac02e70e653edab"
   }
  ],
  "sessions": [
@@ -8203,7 +8455,7 @@
    "number": "HF 2335",
    "session": "93rd Legislature 2023-2024",
    "title": "Housing finance and policy bill.",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2023-05-15",
    "legiscan_url": "https://legiscan.com/MN/bill/HF2335/2023",
@@ -8264,25 +8516,25 @@
      "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2335&version=5&session=ls93&session_year=2023&session_number=0&format=pdf"
     }
    ],
-   "text_type": "Engrossed",
-   "text_date": "2023-05-09",
-   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF2335&version=5&session=ls93&session_year=2023&session_number=0&format=pdf",
-   "accessed_utc": "2026-12-12T22:06:00Z",
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2023/0/37/",
+   "accessed_utc": "2026-12-13T01:51:24Z",
    "verdict": "read",
-   "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "dfa4983d1da744f7fbe1d724c7816d6850ebe89b2d2fa821aab69908b8f35a67",
-   "bytes": 1221559,
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0b1d5a9864855427ebfa399caf856151d6619bf6a1db37bccb5423af542c768d",
+   "bytes": 448583,
    "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF2335.txt",
-   "text_sha256": "a0c87c0ed64d15eda4088878d42fe5273bc0c10a4bc3a630712574888d0c47e1",
-   "lines": 2369,
-   "pages": 69
+   "text_sha256": "273dc97533a8b7da07450418a98a7d29f78be93ce4b241451ad392586e474b7e",
+   "lines": 2908,
+   "pages": 1
   },
   "2023-HF2757": {
    "number": "HF 2757",
    "session": "93rd Legislature 2023-2024",
    "title": "Taxation; standard deduction calculation and statewide local housing aid definitions modified, and Beltrami County local sales and use tax authorization amended.",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2024-02-26",
    "legiscan_url": "https://legiscan.com/MN/bill/HF2757/2023",
@@ -8319,25 +8571,25 @@
      "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2757&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
     }
    ],
-   "text_type": "Engrossed",
-   "text_date": "2024-02-13",
-   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF2757&version=1&session=ls93&session_year=2023&session_number=0&format=pdf",
-   "accessed_utc": "2026-12-12T22:06:59Z",
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2024/0/76/",
+   "accessed_utc": "2026-12-13T01:51:51Z",
    "verdict": "read",
-   "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "141fcb58fbcb41a61770b51b3d9c5923245427aa0fef0e390b4f95d3bf9e866c",
-   "bytes": 288802,
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d74177a1e988357d9cd035a97d9dbfc54ee08e8fb9fe69e29868d96c33f82d93",
+   "bytes": 86177,
    "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF2757.txt",
-   "text_sha256": "5308168efd6d063c0125361114c04411e1a50dff6cce21dd4623b9a5217175bb",
-   "lines": 213,
-   "pages": 6
+   "text_sha256": "2307d3c44683c84250e6f4607a960f6e8e3467910a259f15b1cffa450038fe0f",
+   "lines": 408,
+   "pages": 1
   },
   "2023-HF3800": {
    "number": "HF 3800",
    "session": "93rd Legislature 2023-2024",
    "title": "Housing cooperatives; organization and operation provided for seniors, low and moderate income people, and limited equity cooperatives and leasing cooperatives for designated members.",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2024-05-15",
    "legiscan_url": "https://legiscan.com/MN/bill/HF3800/2023",
@@ -8380,19 +8632,19 @@
      "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF3800&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
     }
    ],
-   "text_type": "Engrossed",
-   "text_date": "2024-04-25",
-   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF3800&version=2&session=ls93&session_year=2024&session_number=0&format=pdf",
-   "accessed_utc": "2026-12-12T22:07:42Z",
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2024/0/96/",
+   "accessed_utc": "2026-12-13T01:51:55Z",
    "verdict": "read",
-   "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "dcffecc8a825e5a56ba9b0321d4b41e159238e8fb1e0ad8f5377ca8f2ee3f1c4",
-   "bytes": 1823184,
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "119e41c29582a28f0b8d17c061b41955d941600af6653009696fd3b80fe04c33",
+   "bytes": 681704,
    "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF3800.txt",
-   "text_sha256": "bc6a98f62c3d86da30dec671129edecf75e3b56ef940bd5cae5d0efc3085aadb",
-   "lines": 3520,
-   "pages": 104
+   "text_sha256": "c82f8426345173355be4f33de39b8630d57652cfb62e472b1754ba11edbdc325",
+   "lines": 5075,
+   "pages": 1
   },
   "2025-HF688": {
    "number": "HF 688",
@@ -8447,7 +8699,7 @@
    "number": "HF 1141",
    "session": "94th Legislature 2025-2026",
    "title": "Housing finance and policy bill.",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2026-05-18",
    "legiscan_url": "https://legiscan.com/MN/bill/HF1141/2025",
@@ -8496,25 +8748,25 @@
      "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1141/versions/3/pdf/"
     }
    ],
-   "text_type": "Engrossed",
-   "text_date": "2026-05-15",
-   "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1141/versions/3/pdf/",
-   "accessed_utc": "2026-12-12T22:10:05Z",
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2026/0/100/",
+   "accessed_utc": "2026-12-13T01:52:32Z",
    "verdict": "read",
-   "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "67377e5f12b55f7db86cd69afa2469b3f7ebe2e078b183bbae2120f39a87be2b",
-   "bytes": 430213,
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "91d4c4f108147bae2d735b081692421eb5812dd69c62e9a6768a174a6819fa96",
+   "bytes": 136158,
    "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF1141.txt",
-   "text_sha256": "ed543c727542d21bf9aa30a304b53ced0533b849ea31ce21fbfd23cc7c791889",
-   "lines": 556,
-   "pages": 18
+   "text_sha256": "e75ffb6f6ce10930a1a2aa1f067c5c23688488bf8fb6d58d9045057a386f9b47",
+   "lines": 691,
+   "pages": 1
   },
   "2025-HF3425": {
    "number": "HF 3425",
    "session": "94th Legislature 2025-2026",
    "title": "Supportive housing provider grant funding provided, report required, and money appropriated.",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2026-03-27",
    "legiscan_url": "https://legiscan.com/MN/bill/HF3425/2025",
@@ -8551,25 +8803,25 @@
      "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3425/versions/1/pdf/"
     }
    ],
-   "text_type": "Engrossed",
-   "text_date": "2026-02-26",
-   "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/3425/versions/1/pdf/",
-   "accessed_utc": "2026-12-12T22:10:49Z",
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2026/0/43/",
+   "accessed_utc": "2026-12-13T01:52:28Z",
    "verdict": "read",
-   "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "a9dafbf378f543dda61cd925982a6c1cef8feb677787c87f6952595090944882",
-   "bytes": 221560,
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "00978254a90cb572a5a073a8fc291c24ef7afe6d345a176e90763f0128cdf9d3",
+   "bytes": 65439,
    "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF3425.txt",
-   "text_sha256": "6083181e9e117c08552e9103d8e6923cacb685a618755eb64da81a30c0e98a92",
-   "lines": 88,
-   "pages": 3
+   "text_sha256": "d3e13b077e68f2c55400456ffbccc7c94303f2c0585162fe3a636e5dc14028cb",
+   "lines": 308,
+   "pages": 1
   },
   "2025-SF2298": {
    "number": "SF 2298",
    "session": "94th Legislature 2025-2026",
    "title": "Omnibus Housing and Homelessness Prevention policy and appropriations",
-   "screened_by": "title screen",
+   "screened_by": "title screen; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
    "bill_record": "read",
    "status_date": "2025-05-23",
    "legiscan_url": "https://legiscan.com/MN/bill/SF2298/2025",
@@ -8624,20 +8876,2546 @@
      "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2298/versions/4/pdf/"
     }
    ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2025/0/32/",
+   "accessed_utc": "2026-12-13T01:52:10Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6b1cfa7f60b3ecfc1df193684af02c54b8fe8f97a1de47d4bd8e18fda7ec12d7",
+   "bytes": 230757,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF2298.txt",
+   "text_sha256": "65ef485585a0619f6751a38f33d85a46c033f6cbe2f31b4f5bf7bfea421d0bca",
+   "lines": 1211,
+   "pages": 1
+  },
+  "2023-HF1938": {
+   "number": "HF 1938",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Tax finance and policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF1938/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF1938&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 64 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1938&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1938&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1938&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1938&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1938&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2023/0/64/",
+   "accessed_utc": "2026-12-13T01:51:38Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "dc5c201c14894ac351fd56a16d388865064ab59126f5e776a8daa9df71714d25",
+   "bytes": 2079656,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF1938.txt",
+   "text_sha256": "7acb8c27fc8c8be96c18cd6c0bfa7e4f8db9630d819392ec74768fb1ebb52a5f",
+   "lines": 12680,
+   "pages": 1
+  },
+  "2023-HF669": {
+   "number": "HF 669",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Capital investment; spending authorized to acquire and better public land and buildings, new programs established and existing programs modified, prior appropriations modified, bonds issued, conveyance of state bond-financed property authorized, reports required, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2023-06-01",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF669/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0669&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-06-01",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Secretary of State Chapter 72 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF669&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF669&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF669&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF669&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF669&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2023/0/72/",
+   "accessed_utc": "2026-12-13T01:51:48Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9ba76f7ffb9677e8c20b0ad510fb91b9323937d6308993e5cc6a4ad4c54d6da4",
+   "bytes": 657487,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF669.txt",
+   "text_sha256": "efade06f26ad099bd24769bd09467c4bbad6aedd4e86f5f5a34f7abfb3c1c364",
+   "lines": 3494,
+   "pages": 1
+  },
+  "2023-HF670": {
+   "number": "HF 670",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Capital investment; spending authorized to acquire and better land and buildings and for other improvements, programs established and modified, prior appropriations canceled, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2023-06-01",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF670/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0670&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-06-01",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-06-01",
+     "action": "Secretary of State Chapter 71 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF670&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF670&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF670&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF670&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF670&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2023/0/71/",
+   "accessed_utc": "2026-12-13T01:51:44Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b01c9ad52049d5d5dba8628964dccdbb5450005d7a8595a23551a35ce9fc6f3c",
+   "bytes": 563640,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF670.txt",
+   "text_sha256": "1d63870f3b70720a943aaf5ab4541796343d761cc4f0bcb2e57a6bdfb57269c2",
+   "lines": 3154,
+   "pages": 1
+  },
+  "2023-HF1830": {
+   "number": "HF 1830",
+   "session": "93rd Legislature 2023-2024",
+   "title": "State government finance bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF1830/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF1830&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 62 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
    "text_type": "Engrossed",
-   "text_date": "2025-05-18",
-   "url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/2298/versions/4/pdf/",
-   "accessed_utc": "2026-12-12T22:11:29Z",
+   "text_date": "2023-05-20",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF1830&version=4&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:44:40Z",
    "verdict": "read",
    "format": "pdf",
-   "retrieved": "2026-12-12",
-   "body_sha256": "5805aa1c0fcbe4e23d5a4d346939c0fc61aa951e79300dae175995b7ac0e3829",
-   "bytes": 694140,
-   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF2298.txt",
-   "text_sha256": "451ae7113d77ffffeac90337596e29276337eac2530695ec1eddbad9269e4734",
-   "lines": 1194,
-   "pages": 37
+   "retrieved": "2026-12-13",
+   "body_sha256": "43dcaba0cac5eddbc0de1c96051801f908448137bf205f1709826253e3f185c6",
+   "bytes": 4818777,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF1830.txt",
+   "text_sha256": "67d8340de4dbf893ee638dab64d37b4298188c2b177e7c488a5aaf2efbf31cef",
+   "lines": 10089,
+   "pages": 300
+  },
+  "2023-HF2310": {
+   "number": "HF 2310",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Environment, natural resources, climate, and energy finance and policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF2310/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF2310&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 60 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2023-05-19",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF2310&version=4&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:44:59Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "65ba3c56e7809f637b37a824e7c98541c368258e478550ea2403696406a56527",
+   "bytes": 6388306,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF2310.txt",
+   "text_sha256": "316c99db2da3371d98f119b046e7d0f074260e60671224411f7f218599c631c9",
+   "lines": 14891,
+   "pages": 434
+  },
+  "2023-SF3035": {
+   "number": "SF 3035",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Jobs, Economic Development, Labor, and Industry appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF3035/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3035&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 53 "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3035&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3035&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3035&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3035&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3035&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2023/0/53/",
+   "accessed_utc": "2026-12-13T01:51:28Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d940adcb9b1e68bd54da0005125faf9727f185b3b453d3ff017da841fc8fdede",
+   "bytes": 1439328,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF3035.txt",
+   "text_sha256": "0402829673800a55dfc27b159ef9e199ca8f203ad98f3ce7b3d4f6ba7f61abaf",
+   "lines": 9740,
+   "pages": 1
+  },
+  "2023-SF2369": {
+   "number": "SF 2369",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Economic Development policy bill",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-08",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF2369/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2369&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-08",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Secretary of State Chapter 33 "
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-08",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2369&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2369&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2369&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2023-04-26",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF2369&version=2&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:45:46Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7e82e86a5bcefb3452ad9211a73e962a16785ccfdc7a78ed2edcac453439b4b5",
+   "bytes": 458175,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF2369.txt",
+   "text_sha256": "0aff4363cc83d904bfa0dfc113d49c72b12ab16f1e126e9dcabac0d1e2a20445",
+   "lines": 659,
+   "pages": 20
+  },
+  "2023-SF2744": {
+   "number": "SF 2744",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Commerce appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF2744/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF2744&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 57 "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2023-05-17",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF2744&version=4&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:45:51Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "3e2b73a3501bfddd2f4022aa77ba8b5441077312c0419fb7c5acb8f30649001e",
+   "bytes": 3342378,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF2744.txt",
+   "text_sha256": "db0377a4600acdf60b3df897c8143d05169845008d3df72a360df0725fc0e484",
+   "lines": 7523,
+   "pages": 217
+  },
+  "2023-SF4097": {
+   "number": "SF 4097",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Commerce policy bill",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-21",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF4097/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4097&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-21",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Secretary of State Chapter 114 "
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-21",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4097&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4097&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4097&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4097&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-18",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF4097&version=3&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:46:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b62e80c679a29c6bc4ecef775a216e8c4836928cea9ea7a66910e842c6be3ae3",
+   "bytes": 2634816,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF4097.txt",
+   "text_sha256": "dea029e9ee224065b61728eb27807c10ccf25046f1099c9c206f771fa3574c4e",
+   "lines": 5487,
+   "pages": 163
+  },
+  "2023-SF3852": {
+   "number": "SF 3852",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Labor and Industry policy bill",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-17",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF3852/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3852&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-17",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State Chapter 110 "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3852&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3852&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3852&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3852&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-15",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF3852&version=3&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:46:15Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "9d895de68fddfe0c2f3d4e36896f007f568720e1ebc5d31f3bc4cd46d38c37e0",
+   "bytes": 1126972,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF3852.txt",
+   "text_sha256": "dab8410fdfb71c74411367b856a669851f0431e1a33cf3f31a11f406499c2b4a",
+   "lines": 2188,
+   "pages": 66
+  },
+  "2023-SF5289": {
+   "number": "SF 5289",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Jobs, Economic Development, supplemental appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF5289/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF5289&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State Chapter 120 "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=4&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-19",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF5289&version=4&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:46:21Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "30fc951f3c51072a8cd063fd662d70c6f395c11f43ee33249fa41d75709580fb",
+   "bytes": 1485696,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF5289.txt",
+   "text_sha256": "d5da5d20ae67fe63d9239752b154c1bffaa36bcb973a2207351c9c5f19b62664",
+   "lines": 4088,
+   "pages": 116
+  },
+  "2023-HF5247": {
+   "number": "HF 5247",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Taxation and state government operations; various provisions modified, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2024-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF5247/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF5247&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State Chapter 127 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5247&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5247&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5247&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5247&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5247&version=4&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2024/0/127/",
+   "accessed_utc": "2026-12-13T01:51:59Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "7849b5574a27379988482d2217c1d9b34e54736ec71211aded4439c6ed4603cf",
+   "bytes": 7188614,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF5247.txt",
+   "text_sha256": "7d51aa5e6eac479d535dde92014a3a84000c348b71d70735febb4eaf574f85ce",
+   "lines": 44268,
+   "pages": 1
+  },
+  "2023-HF3631": {
+   "number": "HF 3631",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Capital projects previous appropriations amended, and report submission date changed.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-04-26",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF3631/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF3631&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-04-26",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-04-26",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2024-04-26",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-04-26",
+     "action": "Secretary of State Chapter 88 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF3631&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF3631&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF3631&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF3631&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-04-09",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF3631&version=3&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:47:37Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "db8a18dc426d62ccee2bf28277548e9a5ede610afad798101fe3175b49653459",
+   "bytes": 663548,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF3631.txt",
+   "text_sha256": "3a6906ab5f92c9ae21668e38bc9e09ed901952cef29d8241ec6f37be20afb1fe",
+   "lines": 1241,
+   "pages": 36
+  },
+  "2023-SF4942": {
+   "number": "SF 4942",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Omnibus Agriculture, Commerce, Energy, Utilities, Environment and Climate supplemental appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF4942/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4942&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State Chapter 126 "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=4&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-20",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF4942&version=4&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:47:44Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "2990cfc9c448e1049afbb5a9943a19f410a458f6f0997b5ebf190614c02a0fed",
+   "bytes": 3329914,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF4942.txt",
+   "text_sha256": "0e265d542fad1cd4822899d0a64d14899414d86cfdbe1e6debf3f6652401bfb6",
+   "lines": 8193,
+   "pages": 218
+  },
+  "2023-HF2887": {
+   "number": "HF 2887",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Transportation finance and policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF2887/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF2887&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-05-24",
+     "action": "Secretary of State Chapter 68 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=4&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-05-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=5&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2023-05-22",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF2887&version=5&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:48:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e28ac8a7b809ae98e8f1443d9bbc40ffa2608947a64f9dbbeac5916975dff389",
+   "bytes": 4352339,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF2887.txt",
+   "text_sha256": "147cb4bfbdd0e453149a88aa283eef3670c5c47124b299a035b9ca0c7bd6bf56",
+   "lines": 8998,
+   "pages": 270
+  },
+  "2023-SF4579": {
+   "number": "SF 4579",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Single-metered utility service in residential buildings regulations and provisions modifications",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-17",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF4579/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF4579&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-17",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State Chapter 107 "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=4&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-15",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF4579&version=4&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:48:21Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "df0a07b24add097e6c66ff1c3efb02cd89d6ddc7b795dbffb2515d95e9357560",
+   "bytes": 500282,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF4579.txt",
+   "text_sha256": "abc7c1a148ef0ff3e8517cbf4eb1ab90f81f6675e0bf93615109e58ac23e572c",
+   "lines": 716,
+   "pages": 20
+  },
+  "2023-SF3492": {
+   "number": "SF 3492",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Residential housing tenant and landlord provisions modifications",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF3492/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF3492&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State Chapter 118 "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-04-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=4&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-18",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF3492&version=4&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:48:25Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "ead2166c09a170212494fb12a36b1c5b47eb25e4c54ec33d5e62b84c92b12449",
+   "bytes": 518339,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_SF3492.txt",
+   "text_sha256": "6026413127d6365200897d0a70dbb44d3bf5db58e4a890caababd15520797e0b",
+   "lines": 718,
+   "pages": 22
+  },
+  "2023-HF1440": {
+   "number": "HF 1440",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Family homeless prevention and assistance program funding provided, report required, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2023-03-30",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF1440/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF1440&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2023-03-30",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2023-03-30",
+     "action": "Secretary of State Chapter 20 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1440&version=0&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1440&version=1&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1440&version=2&session=ls93&session_year=2023&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-03-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF1440&version=3&session=ls93&session_year=2023&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2023-03-16",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF1440&version=3&session=ls93&session_year=2023&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:48:31Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "eb5950b4b5dd8ed4a09b09f164e9dd9dfb74959ccd8719049944b863bc70208b",
+   "bytes": 208136,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF1440.txt",
+   "text_sha256": "3ce66609185ba580cec5b461c351f99a28bdf706770803216445907a02d08ae5",
+   "lines": 46,
+   "pages": 2
+  },
+  "2023-HF5246": {
+   "number": "HF 5246",
+   "session": "93rd Legislature 2023-2024",
+   "title": "Tax-forfeited lands settlement account established, money transferred, reports required, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2024-05-18",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF5246/2023",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF5246&ssn=0&y=2023",
+   "history_last": [
+    {
+     "date": "2024-05-17",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2024-05-17",
+     "action": "Secretary of State Chapter 113 "
+    },
+    {
+     "date": "2024-05-18",
+     "action": "Governor's action Approval "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-04-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5246&version=0&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5246&version=1&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5246&version=2&session=ls93&session_year=2024&session_number=0&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-05-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF5246&version=3&session=ls93&session_year=2024&session_number=0&format=pdf"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2024-05-09",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF5246&version=3&session=ls93&session_year=2024&session_number=0&format=pdf",
+   "accessed_utc": "2026-12-13T01:48:35Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "13c6de9534dd08117690c708286e27ae9f95f02d614d7c43888b7af8263f622a",
+   "bytes": 243474,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2023_HF5246.txt",
+   "text_sha256": "960f5d59d2f4533d91633c928d4a711f00cd974f7ed3fe8f3846be9056affb0c",
+   "lines": 97,
+   "pages": 3
+  },
+  "2025-HF2438": {
+   "number": "HF 2438",
+   "session": "94th Legislature 2025-2026",
+   "title": "Taxation bill; financing and operation of state and local government provided.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF2438/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State Chapter 128 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-21",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/versions/2/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/versions/3/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2438/versions/4/pdf/"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2026/0/128/",
+   "accessed_utc": "2026-12-13T01:52:35Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "56d6f4cb552e44438d5bbc49852f815f995463884e0355405f7778295fe29134",
+   "bytes": 549031,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF2438.txt",
+   "text_sha256": "a5f00cd337abd34706e4047f927089038cae1535ed2f8237d9cf2ed5e35d14c1",
+   "lines": 3076,
+   "pages": 1
+  },
+  "2025-HF9": {
+   "number": "HF 9",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "Tax finance and policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF9/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0009&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 13 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF9&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2025/1/13/",
+   "accessed_utc": "2026-12-13T01:52:13Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "e8956ec957cbdcca4e8f07512c5f4b63aee38af3cf24b5d388491cc13c7808af",
+   "bytes": 706679,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF9.txt",
+   "text_sha256": "de63528364e6bcd4f1c669162b1c94dc14a55acdd00583221b2753ccacc20fbd",
+   "lines": 4368,
+   "pages": 1
+  },
+  "2025-HF18": {
+   "number": "HF 18",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "General obligation bonding bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF18/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0018&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 15 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF18&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF18&version=1&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2025/1/15/",
+   "accessed_utc": "2026-12-13T01:52:21Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "1c0ae7b233d2b01bc851b15daaab28ed7774d8fa0c9df68a24ee95368909b41a",
+   "bytes": 332264,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF18.txt",
+   "text_sha256": "6d620640b18b8acfee5569aca2b457d25ab6c8ef59eb23baedeec7879e5524a3",
+   "lines": 1709,
+   "pages": 1
+  },
+  "2025-HF17": {
+   "number": "HF 17",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "General fund cash bonding bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF17/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0017&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 14 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF17&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF17&version=1&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2025/1/14/",
+   "accessed_utc": "2026-12-13T01:52:17Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "56580c6887ae70716b62b86e5b0362b157fcb2375a671fed11c384c0cefb1fcb",
+   "bytes": 131477,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF17.txt",
+   "text_sha256": "1fa89f0132e0c9f66ab239e3348102c3accf10ad4ea1752c591585b8aa6accd5",
+   "lines": 772,
+   "pages": 1
+  },
+  "2025-HF2484": {
+   "number": "HF 2484",
+   "session": "94th Legislature 2025-2026",
+   "title": "Bonding bill; spending authorized to acquire and better land and buildings and for other improvements of a capital nature, new programs established and existing programs modified, report required, prior appropriations modified and canceled, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF2484/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2484/",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State Chapter 129 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2484/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2484/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2484/versions/2/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/2484/versions/3/pdf/"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2026/0/129/",
+   "accessed_utc": "2026-12-13T01:52:39Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "0e66a8b9e49ec70d6a226e2c431a46b673e1cc53477328cf58be76c2e8a64b4a",
+   "bytes": 238328,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF2484.txt",
+   "text_sha256": "507b2d8d2b0f3a44977c56b377d04710910dd6b6db951ebdff4547b56297bee4",
+   "lines": 1246,
+   "pages": 1
+  },
+  "2025-HF4591": {
+   "number": "HF 4591",
+   "session": "94th Legislature 2025-2026",
+   "title": "State government policy and finance bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF4591/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4591/",
+   "history_last": [
+    {
+     "date": "2026-05-20",
+     "action": "Presented to Governor"
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State Chapter 119 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4591/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4591/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4591/versions/2/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2026-05-18",
+   "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4591/versions/2/pdf/",
+   "accessed_utc": "2026-12-13T01:49:09Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "d825598b35740e018f6848af899274f0246f5d0b9608a570420558f205b34160",
+   "bytes": 939627,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF4591.txt",
+   "text_sha256": "f8d074848716cd6ec22c8b1a995f62dd45b69fafff6a0266884c87f7293d5ddc",
+   "lines": 1485,
+   "pages": 46
+  },
+  "2025-SF3045": {
+   "number": "SF 3045",
+   "session": "94th Legislature 2025-2026",
+   "title": "Omnibus State and Local Government and Elections policy and appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-23",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF3045/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/",
+   "history_last": [
+    {
+     "date": "2025-05-23",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Secretary of State Chapter 39 "
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-05-23",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-03-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/2/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/3/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-20",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/4/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2025-05-20",
+   "url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/3045/versions/4/pdf/",
+   "accessed_utc": "2026-12-13T01:49:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "6de5593f5ed93565771c6d0c63ac3b75538a71fe37b3d639e08fd01680fda98f",
+   "bytes": 3302230,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF3045.txt",
+   "text_sha256": "c1a3723af190e3ea37f0bfb887b22e65e9826d48bc6383ad126205b4a6c0caa9",
+   "lines": 6689,
+   "pages": 197
+  },
+  "2025-SF17": {
+   "number": "SF 17",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "Omnibus Jobs, Labor Economic Development policy and appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever; final text from the legislature's own page: enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF17/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF0017&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 6 "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF17&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "session law (the legislature's page)",
+   "text_date": null,
+   "url": "https://www.revisor.mn.gov/laws/2025/1/6/",
+   "accessed_utc": "2026-12-13T01:52:24Z",
+   "verdict": "read",
+   "format": "html",
+   "retrieved": "2026-12-13",
+   "body_sha256": "42c6909f1f924f7d5dd30017264a0c05d1d30877cd495fe7a1de0930faa1c093",
+   "bytes": 745135,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF17.txt",
+   "text_sha256": "30f6ddb44c56f9aecb48f27e8d356be9db958a3ed4e32658e031badda1f96a79",
+   "lines": 4121,
+   "pages": 1
+  },
+  "2025-HF4188": {
+   "number": "HF 4188",
+   "session": "94th Legislature 2025-2026",
+   "title": "Commerce policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-27",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF4188/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/",
+   "history_last": [
+    {
+     "date": "2026-05-27",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-27",
+     "action": "Secretary of State Chapter 124 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/versions/2/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/versions/3/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2026-05-18",
+   "url": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4188/versions/3/pdf/",
+   "accessed_utc": "2026-12-13T01:49:33Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "607c6b23e79aa03815e2f523ceaa4fc829651cfcf95a78f2b8293a820a9af84c",
+   "bytes": 1729711,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF4188.txt",
+   "text_sha256": "50f08a31b1ad54c8f3526cdb5d6e6d331f0f242e1caa4a9777e5c2a55b00dda3",
+   "lines": 3695,
+   "pages": 112
+  },
+  "2025-HF4": {
+   "number": "HF 4",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "Commerce finance and policy bill.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF4/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=House&f=HF0004&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 4 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=HF4&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2025-06-09",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=HF4&version=0&session=ls94&session_year=2025&session_number=1&format=pdf",
+   "accessed_utc": "2026-12-13T01:49:40Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "b2cc8e129e7bfe8ef26590067e78479181681fdb8a0da52fd3228d9fe717a6bc",
+   "bytes": 1693197,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF4.txt",
+   "text_sha256": "232cb91b509da372355931042c3cdd14ebf308f465feb9f2ad538ba90cfa2ad5",
+   "lines": 3727,
+   "pages": 111
+  },
+  "2025-SF1750": {
+   "number": "SF 1750",
+   "session": "94th Legislature 2025-2026",
+   "title": "Common interest communities provisions modifications",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-12",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF1750/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/",
+   "history_last": [
+    {
+     "date": "2026-05-12",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Secretary of State Chapter 82 "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-03-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-04-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/2/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/3/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/4/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2026-05-06",
+   "url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1750/versions/4/pdf/",
+   "accessed_utc": "2026-12-13T01:49:47Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "3992174eb37b9b8b701f6e2305355d4a4053f989bb9b3bda7d5310a6b8fb782b",
+   "bytes": 841729,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF1750.txt",
+   "text_sha256": "a11b6f5c094a2c838b6518a2d10af9190ae0d5f2492cb85c148b264b1c78b8f6",
+   "lines": 1831,
+   "pages": 53
+  },
+  "2025-SF3622": {
+   "number": "SF 3622",
+   "session": "94th Legislature 2025-2026",
+   "title": "Minnesota Common Interest Ownership Act technical and conforming changes",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-04-29",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF3622/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3622/",
+   "history_last": [
+    {
+     "date": "2026-04-29",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-04-29",
+     "action": "Secretary of State Chapter 61 "
+    },
+    {
+     "date": "2026-04-29",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-04-29",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3622/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-03-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3622/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-14",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3622/versions/2/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2026-04-14",
+   "url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/3622/versions/2/pdf/",
+   "accessed_utc": "2026-12-13T01:49:52Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "83d244ef4f46d90e6ebe2f9dfa29573fa39be182dacaec88c7d42059b6ab5afd",
+   "bytes": 1322233,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF3622.txt",
+   "text_sha256": "259a6a85aa5f2b29677827f1488304521af7de75c43de23e8576e2e2a934aae8",
+   "lines": 3363,
+   "pages": 97
+  },
+  "2025-HF1143": {
+   "number": "HF 1143",
+   "session": "94th Legislature 2025-2026",
+   "title": "Expiration of aid accounts modified, appropriations modified, and money appropriated.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-22",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF1143/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1143/",
+   "history_last": [
+    {
+     "date": "2025-05-22",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-05-22",
+     "action": "Secretary of State, Filed "
+    },
+    {
+     "date": "2025-05-22",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-05-22",
+     "action": "Secretary of State Chapter 33 "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1143/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1143/versions/1/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2025-05-16",
+   "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1143/versions/1/pdf/",
+   "accessed_utc": "2026-12-13T01:50:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "74e28b04fefe47fbfdc5ac3d6c7cf8412d9121076fd2cbdb3cd70543ca3c56b3",
+   "bytes": 224815,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF1143.txt",
+   "text_sha256": "75d54ab8ad3311eeeb05097f8d02afa348fdd8585c50c3fb44d2b1c9b97f67fc",
+   "lines": 49,
+   "pages": 2
+  },
+  "2025-SF2": {
+   "number": "SF 2",
+   "session": "94th Legislature 2025 1st Special Session",
+   "title": "Omnibus Energy, Utilities, Environment and Climate policy and appropriations",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF2/2025/X1",
+   "state_url": "https://www.revisor.mn.gov/bills/bill.php?b=Senate&f=SF0002&ssn=1&y=2025",
+   "history_last": [
+    {
+     "date": "2025-06-14",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State Chapter 7 "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/text.php?number=SF2&version=0&session=ls94&session_year=2025&session_number=1&format=pdf"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2025-06-08",
+   "url": "https://www.revisor.mn.gov/bills/text.php?number=SF2&version=0&session=ls94&session_year=2025&session_number=1&format=pdf",
+   "accessed_utc": "2026-12-13T01:50:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "c92c1456a2eda61924bae06c7c6aec0bab821889b825ebd2e6ec7a37fadb58a3",
+   "bytes": 841621,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF2.txt",
+   "text_sha256": "b33759688b6a963b6bb6dde79f8236df8180bbe22aae8ca199a05a29e8cb671f",
+   "lines": 1652,
+   "pages": 49
+  },
+  "2025-HF1163": {
+   "number": "HF 1163",
+   "session": "94th Legislature 2025-2026",
+   "title": "Scope of hometown heroes assistance program clarified.",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-05-06",
+   "legiscan_url": "https://legiscan.com/MN/bill/HF1163/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1163/",
+   "history_last": [
+    {
+     "date": "2025-05-06",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-05-06",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-05-06",
+     "action": "Secretary of State Chapter 17 "
+    },
+    {
+     "date": "2025-05-07",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1163/versions/0/pdf/"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2025-02-18",
+   "url": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1163/versions/0/pdf/",
+   "accessed_utc": "2026-12-13T01:50:07Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "2ba8c1bfdcd6abff157f684d97b00bbf23332e11de30a8042de9c15853ed24d2",
+   "bytes": 214439,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_HF1163.txt",
+   "text_sha256": "2ca8354fd08fc8dde0b2d01f9cc42cc2221427fc0620d9a2e01fd40d868a9490",
+   "lines": 50,
+   "pages": 2
+  },
+  "2025-SF1075": {
+   "number": "SF 1075",
+   "session": "94th Legislature 2025-2026",
+   "title": "Requirements modification for exception to window glazing requirements",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2025-04-24",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF1075/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1075/",
+   "history_last": [
+    {
+     "date": "2025-04-24",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Secretary of State Chapter 5 "
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2025-04-24",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1075/versions/0/pdf/"
+    }
+   ],
+   "text_type": "Introduced",
+   "text_date": "2025-02-04",
+   "url": "https://www.revisor.mn.gov/bills/94/2025/0/SF/1075/versions/0/pdf/",
+   "accessed_utc": "2026-12-13T01:50:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "354a8bf639845bd82446e11d080982aa72505cbecd9851bbad1a0a07434209d7",
+   "bytes": 222700,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF1075.txt",
+   "text_sha256": "d206b4ce4d3b7e8f9bcfbf89c9765017a243ee2c937aa54284286c6409c06640",
+   "lines": 64,
+   "pages": 2
+  },
+  "2025-SF4171": {
+   "number": "SF 4171",
+   "session": "94th Legislature 2025-2026",
+   "title": "Vacating tenants submetered utility service final billing provision and payment of rent by tenants provisions modifications",
+   "screened_by": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever",
+   "bill_record": "read",
+   "status_date": "2026-05-12",
+   "legiscan_url": "https://legiscan.com/MN/bill/SF4171/2025",
+   "state_url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4171/",
+   "history_last": [
+    {
+     "date": "2026-05-12",
+     "action": "Governor's action Approval "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Secretary of State Chapter 81 "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Governor approval "
+    },
+    {
+     "date": "2026-05-12",
+     "action": "Secretary of State, Filed "
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4171/versions/0/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-04-07",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4171/versions/1/pdf/"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-05-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4171/versions/2/pdf/"
+    }
+   ],
+   "text_type": "Engrossed",
+   "text_date": "2026-05-04",
+   "url": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4171/versions/2/pdf/",
+   "accessed_utc": "2026-12-13T01:50:14Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-13",
+   "body_sha256": "625ed82482f526f5cf175ff75c53603e7512f9b48a9ef10fbe191d71fc64259a",
+   "bytes": 260281,
+   "raw_text": "data/raw/bills/ledger/mn/MN_2025_SF4171.txt",
+   "text_sha256": "bf5d064c842b4f38e9163af2e634d067890b200f90e27fa472ca28a6fadef409",
+   "lines": 128,
+   "pages": 4
   }
  },
- "finished_utc": "2026-12-12T22:12:11Z"
+ "finished_utc": "2026-12-12T22:12:11Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-13T01:50:17Z",
+   "bills": [
+    "2023-HF1938",
+    "2023-HF669",
+    "2023-HF670",
+    "2023-HF1830",
+    "2023-HF2310",
+    "2023-SF3035",
+    "2023-SF2369",
+    "2023-SF2744",
+    "2023-SF4097",
+    "2023-SF3852",
+    "2023-SF5289",
+    "2023-HF5247",
+    "2023-HF3631",
+    "2023-SF4942",
+    "2023-HF2887",
+    "2023-SF4579",
+    "2023-SF3492",
+    "2023-HF1440",
+    "2023-HF5246",
+    "2025-HF2438",
+    "2025-HF9",
+    "2025-HF18",
+    "2025-HF17",
+    "2025-HF2484",
+    "2025-HF4591",
+    "2025-SF3045",
+    "2025-SF17",
+    "2025-HF4188",
+    "2025-HF4",
+    "2025-SF1750",
+    "2025-SF3622",
+    "2025-HF1143",
+    "2025-SF2",
+    "2025-HF1163",
+    "2025-SF1075",
+    "2025-SF4171"
+   ],
+   "why": "omnibus, budget, bonding, tax, building code and housing titles named in the hand reading of passed titles: to find each act's session law chapter and judge whether it changes a housing supply lever"
+  },
+  {
+   "utc": "2026-12-13T01:51:28Z",
+   "bills": [
+    "2023-HF2335"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2023/0/37/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:37Z",
+   "bills": [
+    "2023-SF3035"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2023/0/53/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:44Z",
+   "bills": [
+    "2023-HF1938"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2023/0/64/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:47Z",
+   "bills": [
+    "2023-HF670"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2023/0/71/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:51Z",
+   "bills": [
+    "2023-HF669"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2023/0/72/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:55Z",
+   "bills": [
+    "2023-HF2757"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2024/0/76/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:51:59Z",
+   "bills": [
+    "2023-HF3800"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2024/0/96/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:10Z",
+   "bills": [
+    "2023-HF5247"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2024/0/127/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:13Z",
+   "bills": [
+    "2025-SF2298"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2025/0/32/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:17Z",
+   "bills": [
+    "2025-HF9"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2025/1/13/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:20Z",
+   "bills": [
+    "2025-HF17"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2025/1/14/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:24Z",
+   "bills": [
+    "2025-HF18"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2025/1/15/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:28Z",
+   "bills": [
+    "2025-SF17"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2025/1/6/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:31Z",
+   "bills": [
+    "2025-HF3425"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2026/0/43/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:35Z",
+   "bills": [
+    "2025-HF1141"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2026/0/100/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:39Z",
+   "bills": [
+    "2025-HF2438"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2026/0/128/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  },
+  {
+   "utc": "2026-12-13T01:52:44Z",
+   "bills": [
+    "2025-HF2484"
+   ],
+   "url": "https://www.revisor.mn.gov/laws/2026/0/129/",
+   "why": "enacted session law of a passed housing, budget, tax or bonding act (LegiScan links only introduced and engrossed texts for Minnesota): to read what the law says on housing supply levers"
+  }
+ ]
 }
