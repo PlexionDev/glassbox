@@ -12,15 +12,15 @@
  * Why:  numbers are inserted directly from run outputs by code, never written freehand (Section 11; CLAUDE.md §15).
  * Inputs/outputs: plain values; no I/O.
  */
-import { formatCount } from "../stats.ts";
+import { formatCount, formatWhole } from "../stats.ts";
 import { LEVER_GROUPS } from "../levers.ts";
 import { BANNED_SOURCES } from "./banned.ts";
 
 export type SrcName = string;
-export interface N { t: "n"; src: SrcName; ptr: string; rule: Rule; text: string; dp?: number; ptr2?: string; lerp?: number }
+export interface N { t: "n"; src: SrcName; ptr: string; rule: Rule; text: string; dp?: number; ptr2?: string; lerp?: number; /** D-537: the stored value of a rounded home count, for data downloads (full precision) */ full?: number }
 export interface L { t: "l"; kind: string; text: string }
 export type Seg = string | N | L;
-export type Rule = "exact" | "int" | "sig3" | "dp1" | "dp2" | "pct" | "pct_of" | "str" | "str_plain" | "prefix" | "keynum" | "lerp";
+export type Rule = "exact" | "int" | "homes" | "sig3" | "dp1" | "dp2" | "pct" | "pct_of" | "str" | "str_plain" | "prefix" | "keynum" | "lerp";
 
 export type Block =
   | { b: "p"; segs: Seg[]; cls?: string }
@@ -71,21 +71,23 @@ const sigRound = (v: number, n: number) => { if (v === 0) return 0; const p = Ma
 function sigText(v: number, n: number): string {
   const r = sigRound(v, n);
   const p = Math.floor(Math.log10(Math.abs(r || 1))) - n + 1;
-  return p >= 0 ? formatCount(r) : r.toFixed(-p);
+  return p >= 0 ? formatWhole(r) : r.toFixed(-p);
 }
 
 /** The text a value shows under a rule (the inverse of R14's check). */
 export function show(rule: Rule, v: unknown, dp = 0, v2?: unknown, t?: number): string {
   const num = (x: unknown) => { if (typeof x !== "number" || !Number.isFinite(x)) throw new Error(`not a number: ${String(x)}`); return x; };
   switch (rule) {
-    case "exact": return Number.isInteger(num(v)) ? formatCount(v as number) : String(v);
-    case "int": return formatCount(Math.round(num(v)));
+    case "exact": return Number.isInteger(num(v)) ? formatWhole(v as number) : String(v);
+    case "int": return formatWhole(Math.round(num(v)));
+    // D-537: a modelled home count, rounded for people (lib/stats.ts roundHomes; R14 rule "homes")
+    case "homes": return formatCount(num(v));
     case "sig3": return sigText(num(v), 3);
     case "dp1": return num(v).toFixed(1);
     case "dp2": return num(v).toFixed(2);
     case "pct": return `${(100 * num(v)).toFixed(dp)}%`;
     case "pct_of": return `${(100 * num(v) / num(v2)).toFixed(dp)}%`;
-    case "lerp": return formatCount(Math.round(num(v) + (num(v2) - num(v)) * (t ?? 0)));
+    case "lerp": return formatCount((num(v) + (num(v2) - num(v)) * (t ?? 0)));
     case "str": if (typeof v !== "string") throw new Error("not a string"); return v;
     case "str_plain": if (typeof v !== "string") throw new Error("not a string"); return plain(v);
     case "prefix": if (typeof v !== "string") throw new Error("not a string"); return v.slice(0, 12);
@@ -100,8 +102,9 @@ export class Reader {
   constructor(docs: Record<SrcName, unknown>, paths: Record<SrcName, string>) { this.docs = docs; this.paths = paths; }
   get(src: SrcName, ptr: string): unknown { const d = this.docs[src]; if (d === undefined) throw new Error(`unknown source ${src}`); return ptrGet(d, ptr); }
   has(src: SrcName, ptr: string): boolean { try { return this.get(src, ptr) !== null; } catch { return false; } }
-  n(src: SrcName, ptr: string, rule: Rule = "int", dp = 0): N {
-    return { t: "n", src, ptr, rule, dp, text: show(rule, this.get(src, ptr), dp) };
+  n(src: SrcName, ptr: string, rule: Rule = "homes", dp = 0): N {
+    const v = this.get(src, ptr);
+    return { t: "n", src, ptr, rule, dp, text: show(rule, v, dp), ...(rule === "homes" && typeof v === "number" ? { full: v } : {}) };
   }
   pctOf(src: SrcName, ptr: string, ptr2: string, dp = 1): N {
     return { t: "n", src, ptr, ptr2, rule: "pct_of", dp, text: show("pct_of", this.get(src, ptr), dp, this.get(src, ptr2)) };
@@ -218,7 +221,7 @@ export function docHtml(d: Doc, css: string): string {
 // ---------------------------------------------------------------- data downloads
 
 const csvCell = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
-/** Every table in a document (charts carry theirs) as CSV: the shown cells plus each row's sources (file#pointer). */
+/** Every table in a document (charts carry theirs) as CSV: the cells, with home counts at full precision (D-537), plus each row's sources (file#pointer). */
 export function docCsvs(d: Doc): { name: string; csv: string }[] {
   const out: { name: string; csv: string }[] = [];
   const walk = (bs: Block[]) => {
@@ -228,7 +231,8 @@ export function docCsvs(d: Doc): { name: string; csv: string }[] {
       const lines = [[...b.head.map((h) => (typeof h === "string" ? h : segsText(h))), "sources"].map(csvCell).join(",")];
       for (const r of b.rows) {
         const srcs = r.flatMap((c) => c.filter((x): x is N => typeof x !== "string" && x.t === "n").map((x) => `${d.sources[x.src]}#${x.ptr}${x.ptr2 ? ` and #${x.ptr2}` : ""}`));
-        lines.push([...r.map((c) => csvCell(segsText(c))), csvCell([...new Set(srcs)].join("; "))].join(","));
+        // D-537: data downloads keep full precision: a rounded home count is written as its stored value
+        lines.push([...r.map((c) => csvCell(c.map((x) => (typeof x !== "string" && x.t === "n" && x.full !== undefined ? formatWhole(x.full) : typeof x === "string" ? x : x.text)).join(""))), csvCell([...new Set(srcs)].join("; "))].join(","));
       }
       out.push({ name: `${b.name}.csv`, csv: lines.join("\n") + "\n" });
     }

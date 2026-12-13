@@ -131,6 +131,25 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
   return out;
 };
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+/** A per-home count in plain words: a run writes it as a number or as a range ({p10, p50, p90}); never "[object Object]". */
+export const perHome = (x: unknown): string => {
+  if (typeof x === "number") return fmt(x, 2);
+  const r = x as { p10?: unknown; p50?: unknown; p90?: unknown } | null | undefined;
+  if (r && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${fmt(r.p50, 2)} (range ${fmt(r.p10, 2)} to ${fmt(r.p90, 2)})` : fmt(r.p50, 2);
+  return "not recorded";
+};
+/** Dollars per home in plain words: a number, a range ({p10, p50, p90}) or a table by kind (urban, suburban, rural). */
+export const dollarsPerHome = (x: unknown): string => {
+  const d = (n: number) => `$${fmt(n)}`;
+  if (typeof x === "number") return d(x);
+  const r = x as Record<string, unknown> | null | undefined;
+  if (r && typeof r === "object" && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${d(r.p50)} (range ${d(r.p10)} to ${d(r.p90)})` : d(r.p50);
+  if (r && typeof r === "object") {
+    const parts = Object.entries(r).map(([k, v]) => { const t = dollarsPerHome(v); return t === "not recorded" ? null : `${k.replace(/_/g, " ")}: ${t}`; }).filter((t): t is string => t !== null);
+    if (parts.length) return parts.join("; ");
+  }
+  return "not recorded";
+};
 const rangeText = (x: Quant): string => `range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
 // The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
@@ -333,7 +352,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   steps.push({ label: "Result: added homes over five years, relative to current law", value: rangeText(five), source: `run JSON ${path}.increment_vs_baseline.five_year_total (state draws summed draw by draw)` });
   if (five.quantiles) steps.push({ label: "Full distribution (5th to 95th percentile)", value: Object.entries(five.quantiles).map(([k, v]) => `${k.toUpperCase()} ${fmt(v)}`).join(" · "), source: `${path}.increment_vs_baseline.five_year_total.quantiles` });
   const by = (sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? [];
-  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)}–${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
+  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)} to ${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
   const base = q3(run.baseline?.five_year_total);
   if (base) steps.push({ label: "Current law (baseline): homes likely permitted over the same five years", value: rangeText(base), source: `baseline.five_year_total (${run.method?.baseline ?? "baseline"}; Census BPS county permits)` });
   if (run.treasury_10y_used) steps.push({ label: "10-year Treasury yield used (required return = yield + risk premium)", value: `${run.treasury_10y_used.pct}% (${run.treasury_10y_used.year} average)`, source: "fed_h15 / treasury_yields_annual" });
@@ -358,14 +377,14 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   }
   const da2 = sc.decisive_assumption as AnyRec | undefined;
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
-  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: JSON.stringify(sc.saving_per_home).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": "), source: `${path}.saving_per_home` });
-  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${sc.spaces_required_per_home} required, ${sc.spaces_built_anyway_per_home} built anyway`, source: `${path}` });
-  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
+  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: dollarsPerHome(sc.saving_per_home), source: `${path}.saving_per_home` });
+  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${perHome(sc.spaces_required_per_home)} required; ${perHome(sc.spaces_built_anyway_per_home)} built anyway`, source: `${path}` });
+  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)} to ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
   if (typeof sc.method === "string") notes.push(`Method: ${sc.method}`);
   if (typeof sc.headline_basis === "string") notes.push(`Headline: ${sc.headline_basis}`);
   if (run.note) notes.push(run.note);
-  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10–29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
+  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10 to 29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
 }
 
 function assumptionsFor(run: AnyRec, key: string | undefined): AssumptionRow[] {
@@ -422,7 +441,7 @@ function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[]
     if (f) out.push({ id: "site_feasibility", label: `${p.label}: ${p.channel} (not in the headline)`, five_year: f, note: "Reported apart from the cost-only headline (D-126).",
       steps: [
         { label: "This figure: added homes over five years from site feasibility alone", value: rangeText(f), source: "run JSON single_stair_scenario.possible_additional_effect.five_year" },
-        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : JSON.stringify(p.evidence_grade) }] : []),
+        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : Object.entries(p.evidence_grade as AnyRec).map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`).join("; ") }] : []),
         ...(typeof sc.method === "string" ? [{ label: "Method", value: sc.method }] : []),
       ] });
   }
@@ -604,7 +623,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       manufactured_steps: mh ? [
         { label: "This figure: manufactured homes placed over the five years (current law; not in permit counts)", value: rangeText(q3(mh.five_year)!), source: "run JSON value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts.five_year" },
         { label: "Definition", value: String(mh.definition ?? "") },
-        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021–2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
+        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021 to 2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
         ...(mh.placements_to_shipments_ratio ? [{ label: `Placements ÷ shipments, ${mh.region ?? "region"} (min / mode / max)`, value: `${mh.placements_to_shipments_ratio.min} / ${mh.placements_to_shipments_ratio.mode} / ${mh.placements_to_shipments_ratio.max}` }] : []),
       ] : [],
       manufactured_note: mh ? "Manufactured homes placed are not in building-permit counts (Census BPS leaves them out) and are never added to the figures above; Census Manufactured Housing Survey shipments × the region's placement ratio." : null,
@@ -707,7 +726,7 @@ export function districtNote(alloc: { experiment: string; decision?: string } | 
 
 /** D-246: the district shortage balance is shown as "not assessed", never as a figure or a count. */
 export const NOT_ASSESSED_BALANCE = {
-  measure: "District shortage balance 2027–2031 (household growth against new homes)",
+  measure: "District shortage balance 2027 to 2031 (household growth against new homes)",
   reason: "Not assessed: the five-year market balance failed its registered sanity check (D-246), so no district balance and no count of districts short of homes is shown.",
 };
 

@@ -12,24 +12,26 @@
  * Inputs/outputs: plain values; pdfBytes() returns bytes; paint() draws on the context it is given. No I/O.
  */
 
+import { PRINT_COLORS } from "../src/theme/print-colors.ts";
+
 export type BlockKind = "kicker" | "title" | "status" | "label" | "figure" | "range" | "text" | "heading" | "q" | "a" | "small" | "footer";
 export interface PageBlock { kind: BlockKind; text: string }
 export interface OnePage { title: string; blocks: PageBlock[] }
 
 /** Type size (points), weight, colour and the space above each kind of block. */
 const STYLE: Record<BlockKind, { size: number; bold: boolean; color: string; before: number }> = {
-  kicker: { size: 10, bold: true, color: "#59636e", before: 0 },
-  title: { size: 20, bold: true, color: "#1b1f24", before: 6 },
-  status: { size: 11, bold: false, color: "#7a4b00", before: 6 },
-  label: { size: 11.5, bold: true, color: "#7a4b00", before: 10 },
-  figure: { size: 17, bold: true, color: "#0b4f9c", before: 10 },
-  range: { size: 13, bold: false, color: "#1b1f24", before: 4 },
-  text: { size: 11.5, bold: false, color: "#1b1f24", before: 8 },
-  heading: { size: 13, bold: true, color: "#1b1f24", before: 14 },
-  q: { size: 11.5, bold: true, color: "#1b1f24", before: 8 },
-  a: { size: 11.5, bold: false, color: "#1b1f24", before: 2 },
-  small: { size: 9.5, bold: false, color: "#59636e", before: 8 },
-  footer: { size: 8.5, bold: false, color: "#59636e", before: 4 },
+  kicker: { size: 10, bold: true, color: PRINT_COLORS.muted, before: 0 },
+  title: { size: 20, bold: true, color: PRINT_COLORS.ink, before: 6 },
+  status: { size: 11, bold: false, color: PRINT_COLORS.status, before: 6 },
+  label: { size: 11.5, bold: true, color: PRINT_COLORS.status, before: 10 },
+  figure: { size: 17, bold: true, color: PRINT_COLORS.figure, before: 10 },
+  range: { size: 13, bold: false, color: PRINT_COLORS.ink, before: 4 },
+  text: { size: 11.5, bold: false, color: PRINT_COLORS.ink, before: 8 },
+  heading: { size: 13, bold: true, color: PRINT_COLORS.ink, before: 14 },
+  q: { size: 11.5, bold: true, color: PRINT_COLORS.ink, before: 8 },
+  a: { size: 11.5, bold: false, color: PRINT_COLORS.ink, before: 2 },
+  small: { size: 9.5, bold: false, color: PRINT_COLORS.muted, before: 8 },
+  footer: { size: 8.5, bold: false, color: PRINT_COLORS.muted, before: 4 },
 };
 export const PAGE = { width: 612, height: 792, margin: 54 } as const;
 const LEAD = 1.28;
@@ -97,14 +99,14 @@ export function layout(page: OnePage, box: { width: number; height: number; marg
 // ---------------------------------------------------------------- PDF
 
 const pdfStr = (s: string) => `(${s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)")})`;
-const rgb = (hex: string) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(" ");
+const pdfColour = (hex: string) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(" ");
 
 /** The page as a one-page PDF (US Letter). `date` is the creation date written in the document information. */
 export function pdfBytes(page: OnePage, date: Date = new Date()): Uint8Array {
   const laid = layout(page);
   const ops: string[] = [];
   for (const l of laid.lines) {
-    ops.push(`BT /${l.bold ? "F2" : "F1"} ${l.size.toFixed(2)} Tf ${rgb(l.color)} rg ${l.x.toFixed(2)} ${(PAGE.height - l.y).toFixed(2)} Td ${pdfStr(l.text)} Tj ET`);
+    ops.push(`BT /${l.bold ? "F2" : "F1"} ${l.size.toFixed(2)} Tf ${pdfColour(l.color)} rg ${l.x.toFixed(2)} ${(PAGE.height - l.y).toFixed(2)} Td ${pdfStr(l.text)} Tj ET`);
   }
   const content = ops.join("\n");
   const d = date.toISOString().replace(/[-:T]/g, "").slice(0, 14);
@@ -139,7 +141,7 @@ export function pdfText(bytes: Uint8Array): string[] {
 
 /** The drawing calls paint() uses (a CanvasRenderingContext2D has them all). */
 export interface Paintable {
-  fillStyle: unknown; font: string; textBaseline: string;
+  fillStyle: unknown; "font": string; textBaseline: string;
   fillRect(x: number, y: number, w: number, h: number): void;
   fillText(text: string, x: number, y: number): void;
 }
@@ -153,9 +155,9 @@ export function pngSize(page: OnePage, pxPerPt = 2, full = false): { width: numb
 /** Draws the page's lines on a white ground with a thin accent bar at the top (light theme). */
 export function paint(ctx: Paintable, page: OnePage, pxPerPt = 2, full = false): { width: number; height: number } {
   const { width, height, laid } = pngSize(page, pxPerPt, full);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = PRINT_COLORS.ground;
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = "#0b5cad";
+  ctx.fillStyle = PRINT_COLORS.accent;
   ctx.fillRect(0, 0, width, Math.round(6 * pxPerPt));
   ctx.textBaseline = "alphabetic";
   for (const l of laid.lines) {

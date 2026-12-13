@@ -147,7 +147,7 @@ test("what a reporter will ask: three to five questions, two sentences at most, 
   const mm = reporterQuestions(input(pa, "hb2185"));
   assert.ok(mm.some((x) => x.a === "Yes, and it ran high. Treat the figure as an upper end; the real effect is likely lower."));
   const d = reporterQuestions(input(pa, "sb1346", { area: { name: "Senate District 9", level: "senate", q: { p10: 70, p50: 230, p90: 602 }, members: [] } }));
-  assert.equal(d[0]!.a, `About 230 more homes over five years (2027 to 2031) than under current law. Between 70 and 602 ${RANGE_CHANCE}.`);
+  assert.equal(d[0]!.a, `About 230 more homes over five years (2027 to 2031) than under current law. Between 70 and 600 ${RANGE_CHANCE}.`);
   assert.ok(d.some((x) => x.q === "Why don't the district figures add up to the state figure?"));
 });
 
