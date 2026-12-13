@@ -83,6 +83,7 @@ export default defineConfig({
         outputs: resolve(root, "outputs/index.html"),
         states: resolve(root, "states/index.html"),
         scorecard: resolve(root, "scorecard/index.html"),
+        bill: resolve(root, "bill/index.html"),
       },
     },
   },
