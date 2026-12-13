@@ -9,10 +9,10 @@
  *       with a folder, and the build stops if its folder exists.
  * Run:  node app/scripts/build-index.ts
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { coverageOf, type CoverageIndex, type IndexHeld } from "../lib/coverage.ts";
+import { coverageOf, dataGradeOf, type CoverageIndex, type IndexHeld } from "../lib/coverage.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -27,6 +27,35 @@ export const ALL_FIPS: Record<string, string> = {
   NJ: "34", NM: "35", NY: "36", NC: "37", ND: "38", OH: "39", OK: "40", OR: "41", PA: "42", RI: "44", SC: "45", SD: "46", TN: "47", TX: "48", UT: "49",
   VT: "50", VA: "51", WA: "53", WV: "54", WI: "55", WY: "56",
 };
+
+/** "eligible-lot counts at high confidence in 4 of the 67 counties the model fits": high confidence is a county parcel count (build-bundles.ts dataGrade). */
+const PARCEL_RE = /eligible-lot counts at high confidence in (\d+) of the (\d+) counties the model fits/;
+
+/**
+ * D-535: the facts the data grade reads from a state's folder (app/lib/coverage.ts dataGradeOf). Counties fitted come
+ * from the state data panel (data_mode.counties) or, for Pennsylvania (whose panels are its workspace), from the
+ * workspace file's county paths over the permit history's counties; parcel counties from the answer bundle's data line.
+ */
+export function gradeFacts(dir: string, answers: J): { counties: { fitted: number; of: number } | null; parcelCounties: number | null; lawLedger: boolean; history: boolean; towns: number } {
+  const read = (f: string): J | null => (existsSync(join(dir, f)) ? JSON.parse(readFileSync(join(dir, f), "utf8")) as J : null);
+  const panel = read("state_panel.json");
+  let counties: { fitted: number; of: number } | null = null;
+  if (panel?.data_mode?.counties) counties = { fitted: Number(panel.data_mode.counties.fitted), of: Number(panel.data_mode.counties.state) };
+  else {
+    const ws = read("workspace.json"), hist = read("history.json");
+    if (ws && hist) counties = { fitted: Object.values(ws.counties as Record<string, J>).filter((c) => c.current?.five_year).length, of: Object.keys(hist.counties).length };
+  }
+  let parcelCounties: number | null = null;
+  for (const c of (answers.choices ?? []) as J[]) {
+    const m = PARCEL_RE.exec(String(c.confidence_inputs?.data?.reason ?? ""));
+    if (m) { parcelCounties = Number(m[1]); break; }
+  }
+  const towns = ["pencils", "places"].reduce((n, d) => {
+    const m = join(dir, d, "municipality");
+    return Math.max(n, existsSync(m) ? readdirSync(m).filter((f) => f.endsWith(".json")).length : 0);
+  }, 0);
+  return { counties, parcelCounties, lawLedger: existsSync(join(dir, "baseline_laws.json")), history: existsSync(join(dir, "history.json")), towns };
+}
 
 export function buildIndex(root = ROOT): CoverageIndex {
   const cfg = JSON.parse(readFileSync(join(root, "app", "bundles.config.json"), "utf8")) as J;
@@ -48,8 +77,9 @@ export function buildIndex(root = ROOT): CoverageIndex {
     const draws = read("districts/draws.json");
     const chambers = draws ? (["house", "senate"] as const).filter((c) => Object.keys(draws.districts?.[c] ?? {}).length > 0) : null;
     const coverage = coverageOf({ abbr: s.abbr, answers: answers as never, districtChambers: chambers ? [...chambers] : null,
-      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")) });
-    index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!draws, coverage });
+      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")), shareCheck: (read("districts/manifest.json")?.share_check ?? null) as never });
+    const grade = dataGradeOf({ abbr: s.abbr, coverage, ...gradeFacts(dir, answers) });
+    index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!draws, coverage, grade });
     listed.add(s.abbr);
   }
   const ledger = JSON.parse(readFileSync(join(root, "data-catalog/coverage-matrix.json"), "utf8")) as { state: string; name: string }[];

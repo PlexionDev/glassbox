@@ -1,0 +1,52 @@
+{
+ "about": "Real bill texts for the bill reader's state tests (bill reader lane). Fetched only through pipeline/http.py open_url, so pipeline/source_access.py checked each request (terms basis and robots). New Hampshire: the General Court's bill text page on gc.nh.gov (a recorded host, pipeline/access_extra.yaml), the visible text from the bill's own heading on. Oklahoma: LegiScan's getBillText (api.legiscan.com, bills/legiscan.py ls_get, the key never written), the introduced PDF's text extracted with pypdf, unedited. Kansas SB 418 is read from bills/sources/KS_SB418_enrolled.txt (already in the repository). Text is public legislative record.",
+ "fetched": "2026-12-12",
+ "bills": [
+  {
+   "file": "NH_HB1006.txt",
+   "state": "NH",
+   "number": "HB 1006",
+   "title": "relative to on-site parking requirements for accessory dwelling units",
+   "status": "Did not pass (in the house: inexpedient to legislate)",
+   "source": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?id=1493&sy=2026&txtFormat=html",
+   "raw_sha256": "2be8fdb2a55be55978b53e0ad08eb152e0238d02724adfee4bf2189728e3a3e2",
+   "text_sha256": "270a7aae8e7179e85cfc1559a4b4aea55e11bf103a664176c0e8ecefd14b0001"
+  },
+  {
+   "file": "NH_HB1009.txt",
+   "state": "NH",
+   "number": "HB 1009",
+   "title": "relative to municipal parking requirements for residential units",
+   "status": "Did not pass (in the house: inexpedient to legislate)",
+   "source": "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?id=1502&sy=2026&txtFormat=html",
+   "raw_sha256": "4e181ae8c9c1f6c9cb31f95b814fc5ffa8a3e0a9c9949bc2d4e20bafc3dd2ae4",
+   "text_sha256": "ad694d58fe62836a1d8e0d3ff473139ca60a24cca05e2e45f3b3529c5f421924"
+  },
+  {
+   "file": "OK_HB1050.txt",
+   "state": "OK",
+   "number": "HB 1050",
+   "title": "Efficient Parking Act (as introduced, 2025)",
+   "source": "LegiScan getBillText doc_id 3280793 (state copy: https://www.oklegislature.gov/cf_pdf/2025-26%20INT/hB/HB1050%20INT.PDF)",
+   "raw_sha256": "a3a103207fea80511f09325f319d5cbfed13d58c83c4e46fe60c4f6ecec545f7",
+   "text_sha256": "49ff77ccfe23813098356820e4554ba0e2438040fcba1a286d8493ea500cd661"
+  },
+  {
+   "file": "OK_HB1051.txt",
+   "state": "OK",
+   "number": "HB 1051",
+   "title": "Fair Zoning Act of 2025 (as introduced)",
+   "source": "LegiScan getBillText doc_id 3279305 (state copy: https://www.oklegislature.gov/cf_pdf/2025-26%20INT/hB/HB1051%20INT.PDF)",
+   "raw_sha256": "dc98ca7912bdb1bf7e57921bdb83ae7f4c06137293269e1a8467ce99d2928c4c",
+   "text_sha256": "b022d98fa81b86362484afd96175e74540a70fd8fa3abd06ff056e5876dc0d36"
+  },
+  {
+   "file": "../../../../bills/sources/KS_SB418_enrolled.txt",
+   "state": "KS",
+   "number": "SB 418",
+   "title": "by-right housing development act (enrolled)",
+   "source": "bills/sources/KS_SB418_enrolled.txt",
+   "text_sha256": "917a21e16554f269e6a1d8901a0f0fecd97a92670ec93c0f95791816e97b578f"
+  }
+ ]
+}

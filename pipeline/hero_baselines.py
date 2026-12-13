@@ -55,6 +55,23 @@ def se_median(q: dict, n: int) -> float:
     return (g["p55"] - g["p45"]) / (0.2 * math.sqrt(n))
 
 
+HELD_BACK = "MT"  # Montana: held back and sealed; never run, read or written here in any mode (D-535)
+
+
+def state_codes(only: str | None) -> dict[str, str]:
+    """The states this run covers: every state and DC but Montana, or the --only list. Montana is refused outright, and a
+    default call leaves it out, so no call of this script runs, reads or writes Montana's run file or extract."""
+    if only is None:
+        return {k: v for k, v in CODE.items() if k != HELD_BACK}
+    want = [s.strip().upper() for s in only.split(",") if s.strip()]
+    if HELD_BACK in want:
+        raise SystemExit("--only: Montana is held back and sealed; its run file is never read or written here")
+    bad = [s for s in want if s not in CODE]
+    if bad:
+        raise SystemExit(f"--only: unknown states {bad}")
+    return {s: CODE[s] for s in want}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="outputs/hero_baselines", help="folder with the 5,000-draw run_<code>.json files")
@@ -66,7 +83,12 @@ def main() -> None:
     # it into an output). The freeze regeneration moves docs/generated/runs aside and passes its moved-aside copy, so the
     # record's published_reproduced reads the same in a rebuild from nothing as in place.
     ap.add_argument("--published", default=None, help="folder of the published extracts to compare with (default docs/generated/runs)")
+    ap.add_argument("--only", default=None, help="comma-separated state abbreviations (D-535): run, compare and write only "
+                    "these; Montana is refused (sealed), and the check record is left as it is")
+    ap.add_argument("--same-or-stop", action="store_true", help="with --write: an extract that already exists must come out "
+                    "byte for byte the same; any difference stops the run before anything is written (D-535)")
     a = ap.parse_args()
+    codes = state_codes(a.only)
     runs_dir = Path(a.runs) if Path(a.runs).is_absolute() else ROOT / a.runs
     check_dir = Path(a.check) if Path(a.check).is_absolute() else ROOT / a.check
     if a.run:
@@ -78,11 +100,11 @@ def main() -> None:
             return subprocess.run(["node", "cli/run.ts", "--state", code, "--sensitivity", "skip", "--out-dir", str(runs_dir)],
                                   cwd=ROOT, capture_output=True).returncode
         with ThreadPoolExecutor(4) as ex:
-            bad = [c for c, rc in zip(CODE.values(), ex.map(one, CODE.values())) if rc]
+            bad = [c for c, rc in zip(codes.values(), ex.map(one, codes.values())) if rc]
         if bad:
             raise SystemExit(f"runs failed for state codes {bad}")
     rows, written = [], []
-    for abbr, code in sorted(CODE.items()):
+    for abbr, code in sorted(codes.items()):
         f5 = runs_dir / f"run_{code}.json"
         raw = f5.read_bytes()
         r5 = json.loads(raw)
@@ -133,9 +155,16 @@ def main() -> None:
                 "run_id": r5["run_id"],
                 "state_fips": r5["state_fips"],
             }
-            pub.write_text(json.dumps(ext, indent=1, ensure_ascii=False) + "\n")
+            text = json.dumps(ext, indent=1, ensure_ascii=False) + "\n"
+            if a.same_or_stop and pub.exists() and pub.read_text() != text:
+                raise SystemExit(f"{abbr}: the rebuilt extract differs from the committed {pub.relative_to(ROOT)}; nothing more written")
+            if not (a.same_or_stop and pub.exists()):
+                pub.write_text(text)
             written.append(abbr)
         rows.append(row)
+    if a.only is not None:  # a partial publish leaves the all-states check record untouched (it is not read either)
+        print(f"{len(rows)} states (--only); flagged {[r['abbr'] for r in rows if r['flagged']] or 'none'}; written {len(written)}: {', '.join(written)}")
+        return
     RECORD.parent.mkdir(parents=True, exist_ok=True)
     RECORD.write_text(json.dumps({
         "decision": "Paul, 2026-10-25: re-run the other 49 states' current-law baselines at 5,000 draws at model-freeze-3 and publish them",

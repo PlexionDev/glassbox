@@ -15,5 +15,7 @@ export const SITE_LINKS: [string, string][] = [
   ["states/", "State data"],
   ["scorecard/", "Test record"],
   ["methods/", "Methods and evidence"],
+  ["check/", "Check a number"],
+  ["present/", "Presenter mode"],
   ["workspace/", "Workspace"],
 ];

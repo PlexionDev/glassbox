@@ -41,6 +41,13 @@ OUT = "outputs/deliverables"
 # The limits are the Rules Gate's (tools/rules/config.yaml deliverable_pdf_page_limits, R16), so the two cannot differ.
 _CONFIG_LIMITS = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())["deliverable_pdf_page_limits"]
 LIMITS = {name: (src, _CONFIG_LIMITS[f"{name}.pdf"]) for name, src in (("overview", OVERVIEW_MD), ("comparison", PSC_HTML))}
+# Lane f7/handon (D-531): the one-page printed pages a member hands on, printed with the same Chromium and recorded with
+# their page counts (limit one page each, the Rules Gate's generated_pdf_page_limits): the hearing cards and the
+# legislator's one-table comparison. Each prints with its own page's stylesheet (@page rule), as make briefs-pdf does.
+_GEN_LIMITS = yaml.safe_load((ROOT / "tools/rules/config.yaml").read_text())["generated_pdf_page_limits"]
+ONE_PAGE = {f"hearing-card-{b}": f"docs/generated/hearing-cards/{b}.html" for b in ("hb2186", "sb1346", "hb2185", "hb2155")}
+ONE_PAGE["legislator-table"] = "docs/generated/legislator-comparison/legislator-table.html"
+ONE_PAGE_LIMITS = {name: _GEN_LIMITS[Path(src).name.removesuffix(".html") + ".pdf"] for name, src in ONE_PAGE.items()}
 # The honest print settings both pages must meet (checked from each page's own stylesheet by the test).
 PRINT_FLOOR = {"body_pt": 11.0, "margin_in": 1.0, "max_line_height": 1.25}
 
@@ -201,6 +208,15 @@ def print_all(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, dict]
             pdf = out_dir / f"{name}.pdf"
             print_pdf(exe, f"{profile}/{name}", page, pdf)
             result[name] = {"source": src, "pages": pdf_pages(pdf), "limit": limit}
+        for name, src in ONE_PAGE.items():
+            if not (root / src).is_file():
+                continue
+            # in their own folder: outputs/deliverables/*.pdf are the contest deliverables R16 holds to the contest's limits;
+            # these pages are held to one page by generated_pdf_page_limits on their docs/generated prints
+            pdf = out_dir / "one-page" / f"{name}.pdf"
+            pdf.parent.mkdir(parents=True, exist_ok=True)
+            print_pdf(exe, f"{profile}/{name}", root / src, pdf)
+            result[name] = {"source": src, "pages": pdf_pages(pdf), "limit": ONE_PAGE_LIMITS[name], "one_page": True}
     (out_dir / "pages.json").write_text(json.dumps(result, indent=1) + "\n")
     return result
 
@@ -229,7 +245,10 @@ def build_record(pages: dict[str, dict], problems: list[str], stats: dict, root:
         "print_settings": {"paper": "US Letter", "margins_in": PRINT_FLOOR["margin_in"], "body_text_pt_at_least": PRINT_FLOOR["body_pt"],
                            "line_height_at_most": PRINT_FLOOR["max_line_height"]},
         "deliverables": {name: {"source": r["source"], "source_sha256": sha256_file(root / r["source"]), "pages": r["pages"], "limit": r["limit"],
-                                "within_limit": r["pages"] <= r["limit"]} for name, r in pages.items()},
+                                "within_limit": r["pages"] <= r["limit"]} for name, r in pages.items() if not r.get("one_page")},
+        # D-531: the one-page pages a member hands on (hearing cards, the legislator table), each printed and counted
+        "one_page_documents": {name: {"source": r["source"], "source_sha256": sha256_file(root / r["source"]), "pages": r["pages"], "limit": r["limit"],
+                                      "within_limit": r["pages"] <= r["limit"]} for name, r in pages.items() if r.get("one_page")},
         "anchored_numbers": {"total": stats["numbers"], "files": stats["files"], "pdfs": stats["pdfs"], "problems": len(problems),
                              "by_check": dict(sorted(stats.get("by_check", {}).items())),
                              "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 "

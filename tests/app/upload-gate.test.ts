@@ -167,7 +167,8 @@ const whyOf = (m: ReturnType<typeof mapBill>, re: RegExp) => m.notModelled.find(
 test("judge texts (round 1): each misreading is fixed; out of range, contradiction and no lever still show no figure", () => {
   // the realistic ADU draft: four clauses the model cannot run; no figure (before: HB 2186's stored run, unlabelled)
   const adu = mapBill(FIX("judge_adu.txt"));
-  assert.deepEqual(by(adu), { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "30_days" });
+  // bill reader lane: "(b) may be attached to, detached from, or located within the principal dwelling" now reads the kinds of ADU lever
+  assert.deepEqual(by(adu), { adu_per_lot: "1", adu_types: "all", owner_occupancy: "barred", adu_clock: "30_days" });
   const ag = figureGate(adu, {}, F);
   assert.equal(ag.show, false);
   assert.deepEqual(ag.outOfRange.map((o) => o.lever), ["adu_clock"]);
