@@ -496,6 +496,17 @@ def build_outside(src: Sources) -> dict:
                 "ratio": c.get("ratio_glassbox_p50_to_published"), "gap_kind": c.get("gap_kind"),
                 "gap_explained": c.get("gap_explanation"), "source": f"{EXTERNAL}#/rows/{i}/comparisons/{j}",
             })
+        if r.get("like_for_like"):  # the detached-only line kept beside an extract-led bill headline, never the headline
+            x = r["like_for_like"]
+            head.append({
+                "headline": f"Pennsylvania: {x['label']}, not the headline", "scenario_label": scen,
+                "glassbox_p10": x["p10"], "glassbox_p50": x["p50"], "glassbox_p90": x["p90"], "run_id": x["run_id"],
+                "published_by": None, "published_date": None, "published_link": None,
+                "published": "Like-for-like line for studies that count detached ADUs only", "comparable_five_year": None, "ratio": None,
+                "gap_kind": "like for like",
+                "gap_explained": f"Rebuild this line with: {x['command']}",
+                "source": f"{EXTERNAL}#/rows/{i}/like_for_like",
+            })
     # The reform figures with no published projection: the model's implied rate per eligible lot beside places that
     # made the same reform (copied rates from the evidence tables).
     ans = src.get(PA_ANSWERS)

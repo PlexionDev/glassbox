@@ -358,13 +358,14 @@
    "headline": "adu_benchmark",
    "bill": "HB 2186",
    "glassbox": {
-    "label": "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)",
+    "label": "HB 2186 (ADU by right, all municipalities): all ADU types, the bill's headline",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1431,
-    "p50": 3298,
-    "p90": 6669,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "p10": 3872,
+    "p50": 7501,
+    "p90": 13477,
+    "run_id": "9dca9260bbef",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
+    "source": "docs/generated/runs/pa_hb2186.json"
    },
    "comparisons": [
     {
@@ -397,7 +398,16 @@
     "share_of_plan_gap": 0.036,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3150
+   "golden_live_p50_at_build": 3150,
+   "like_for_like": {
+    "label": "HB 2186, detached ADUs only, to match the outside study",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 1431,
+    "p50": 3298,
+    "p90": 6669,
+    "run_id": "a1c908a4dc5d",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   }
   },
   {
    "id": "PA-SB1346",
@@ -405,13 +415,14 @@
    "headline": "adu_benchmark",
    "bill": "SB 1346",
    "glassbox": {
-    "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)",
+    "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel): all ADU types, the bill's headline",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1402,
-    "p50": 3208,
-    "p90": 6489,
-    "run_id": "9fdce3f4184b",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+    "p10": 3772,
+    "p50": 7269,
+    "p90": 13086,
+    "run_id": "07c17bd9636c",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+    "source": "docs/generated/runs/pa_sb1346.json"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -431,7 +442,16 @@
     "share_of_plan_gap": 0.035,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3150
+   "golden_live_p50_at_build": 3150,
+   "like_for_like": {
+    "label": "SB 1346, detached ADUs only, to match the outside study",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 1402,
+    "p50": 3208,
+    "p90": 6489,
+    "run_id": "9fdce3f4184b",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+   }
   },
   {
    "id": "PA-HB2185",
@@ -473,7 +493,7 @@
    "headline": "missing_middle_benchmark",
    "bill": null,
    "glassbox": {
-    "label": "HB 2185 applied in every municipality (a what-if, not the bill's reading)",
+    "label": "HB 2185 applied in every municipality (a what-if, not the bill's reading); no published extract; a what-if",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
     "p10": 2583,
     "p50": 5539,

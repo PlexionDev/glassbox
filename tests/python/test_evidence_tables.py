@@ -97,8 +97,10 @@ def test_baseline_rows_copy_the_backtests():
 def test_outside_estimates_cover_every_panel_row():
     out = J("validation/effects/outside_estimates.json")
     ext = J(et.EXTERNAL)
-    n = sum(max(1, len(r["comparisons"])) for r in ext["rows"])
+    n = sum(max(1, len(r["comparisons"])) + (1 if r.get("like_for_like") else 0) for r in ext["rows"])
     assert len(out["headlines"]) == n
+    lfl = [h for h in out["headlines"] if h["gap_kind"] == "like for like"]
+    assert lfl and all("not the headline" in h["headline"] and "make setup" in h["gap_explained"] for h in lfl)
     labels = [h for h in out["headlines"] if h["scenario_label"]]
     assert any("upper end" in h["scenario_label"] for h in labels)
     assert {r["choice"] for r in out["reform_rates"]} >= {"hb2186", "sb1346", "hb2185"}
