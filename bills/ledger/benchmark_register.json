@@ -782,27 +782,27 @@
   },
   "MN": {
    "fips": "27",
-   "ledger": null,
+   "ledger": "bills/ledger/mn.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow ADUs."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow duplexes or townhomes."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places with low parking mandates."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1132,27 +1132,27 @@
   },
   "ND": {
    "fips": "38",
-   "ledger": null,
+   "ledger": "bills/ledger/nd.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1370,27 +1370,27 @@
   },
   "SD": {
    "fips": "46",
-   "ledger": null,
+   "ledger": "bills/ledger/sd.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1478,27 +1478,54 @@
   },
   "VT": {
    "fips": "50",
-   "ledger": null,
+   "ledger": "bills/ledger/vt.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "VT-S328-2025",
+     "differs": [
+      "One ADU only; before July 1, 2026 the rule reached only owner occupied lots (existing words in Act 47 of 2023, S 100, which made the review the same as the home's)",
+      "Permitted use with the same review as the home rather than an approval deadline; flood hazard and fluvial erosion bylaws still apply"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2026 Acts and Resolves No. 179 (S 328); Sec. 3 (Treasurer credit facility); Sec. 4 (off site construction pilot); Sec. 5 (Vermont Economic Development Authority housing loans); Sec. 7 adds 24 V.S.A. § 3257 (special assessment revenue bonds); Secs. 9 and 9a amend 24 V.S.A. § 4412",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "VT-S100-2023",
+     "differs": [
+      "Duplexes are an allowed use (not permitted) everywhere year round homes are allowed until Act 179 of 2026 makes them permitted from July 1, 2026; buildings of up to four units are permitted only where municipal sewer and water serve",
+      "A district may still require more than four units (struck by Act 179 of 2026 from July 1, 2026 until January 1, 2028)"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Act 181 of 2024 and Act 152 of 2026 exempt some housing within a quarter mile of transit from Act 250 review; they set no zoning near transit."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "VT-S100-2023",
+     "differs": [
+      "A cap of one space per unit applies only where municipal sewer and water serve, from July 1, 2024 (Act 181 of 2024, Sec. 56); 1.5 spaces may be required for duplexes and multiunit homes where sewer and water do not serve or more than a quarter mile from public parking",
+      "Minimums are capped, not removed"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1639,27 +1666,27 @@
   },
   "WI": {
    "fips": "55",
-   "ledger": null,
+   "ledger": "bills/ledger/wi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. AB 453 (2025 Act 173) sets density ranges and a rezoning clock from 2028; it does not allow middle housing types by right."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 480 (2025 Act 235) makes a city cap development fees only inside its own residential tax incremental districts."
     }
    },
    "applied_laws": []

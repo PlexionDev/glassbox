@@ -1,0 +1,171 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "ND",
+ "state_fips": "38",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/nd-current/run_38.json",
+   "run_id": "9ccb41cc7bb7",
+   "run_json_sha256": "f5c81dd5c0815a661097239640a9797dbacdb0c777950a4a5b4639ffe90193eb"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/nd.json",
+  "sha256": "72c37ffc13f33363d8c5e85e0fa009bb0e200da1f259bd58f7961384f89b2c16",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 68th Legislative Assembly, 2023, with its 2023 special session; the 69th Legislative Assembly, 2025, with its two 2026 special sessions): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    9458,
+    13882,
+    24459
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    9458,
+    13882,
+    24459
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "ND-HB1014-2023",
+   "law": "HB 1014 (2023), the Industrial Commission budget act",
+   "citation": "Chapter 14 of the 2023 Session Laws (HB 1014); section 6 appropriates; section 19 amends section 54-17-40 of the North Dakota Century Code",
+   "effective": "2023-07-01",
+   "effective_basis": "Section 6 transfers the money during the biennium beginning July 1, 2023 (the act's own words; the date used here). Section 19 sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor May 5, 2023 and filed May 9 (LegiScan's record of the Assembly's history); chapter 14 is the number SB 2014 of 2025 gives it.",
+   "reach": "the housing finance agency's housing incentive fund (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "$13,750,000 of general fund money is transferred to the housing incentive fund for the 2023 to 2025 biennium as one time funding. The fund may now also pay for new construction, rehabilitation or acquisition of single family housing in a developing community or a community land trust project, and for profit developers of any residential housing (multifamily is struck) may receive it. The existing rule that at least ten percent must assist developing communities is moved, not new; the ten percent share for preventing homelessness is struck, and the homelessness use is reworded to services to prevent or end homelessness.",
+   "reason": "State money for income limited rental and single family homes; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2023).",
+   "source_url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0243-06000.pdf",
+   "part": null
+  },
+  {
+   "id": "ND-HB1018-2023",
+   "law": "HB 1018 (2023), the Department of Commerce budget act",
+   "citation": "HB 1018 (2023), sections 7 and 8 (rural workforce housing grant program)",
+   "effective": "2023-07-01",
+   "effective_basis": "The grants line item is for the biennium beginning July 1, 2023 (the act's appropriation; the date used here). Signed by the governor May 6, 2023 and filed May 9 (LegiScan's record of the Assembly's history).",
+   "reach": "cities of fewer than 10,000 residents that apply to the Department of Commerce (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Of $2,000,000 from the strategic investment and improvements fund for the rural workforce housing grant program, $1,500,000 is in the grants line for grants to cities under 10,000 people to study housing needs, buy blighted property or vacant lots, clear them, and give up to $10,000 per business for repairs in mixed use buildings used for rural workforce housing.",
+   "reason": "Small grants for lots and studies in small cities; the model has no funding variant for North Dakota. Likely bias: down (very small).",
+   "source_url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0247-06000.pdf",
+   "part": null
+  },
+  {
+   "id": "ND-SB2391-2023",
+   "law": "SB 2391 (2023), renaissance zones",
+   "citation": "SB 2391 (2023); amends sections 40-63-01, 40-63-03, 40-63-04, 40-63-05 and 40-63-07 of the North Dakota Century Code",
+   "effective": "2023-08-01",
+   "effective_basis": "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 26, 2023 and filed April 27 (LegiScan's record of the Assembly's history).",
+   "reach": "renaissance zones in cities that hold one (opt-in, by city application and city exemption)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "In a renaissance zone a city may exempt a home bought or rehabilitated as a zone project for up to eight taxable years (five is struck), and business or investment property for up to eight years; income tax exemptions likewise run up to eight years. For rental and business property, rehabilitation must cost at least 75 percent of value for exemptions over five years (50 percent for five years or less; owner occupied homes stay at 20 percent). Zone extensions come in ten year steps, and a parcel may be exempted more than once, but not again until thirty years after its last project.",
+   "reason": "A longer local option tax abatement for zone projects; the model has no tax abatement variant for North Dakota. Likely bias: down (small, in the few zones).",
+   "source_url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-1121-06000.pdf",
+   "part": null
+  },
+  {
+   "id": "ND-SB2014-2025",
+   "law": "SB 2014 (2025), the Industrial Commission budget act",
+   "citation": "SB 2014 (2025), section 7 (transfers to the housing incentive fund) and section 25 (section 54-17-40 of the North Dakota Century Code)",
+   "effective": "2025-07-01",
+   "effective_basis": "Section 7 transfers the money during the biennium beginning July 1, 2025 (the act's own words; the date used here). Signed by the governor with an item veto and filed May 19, 2025 (LegiScan's record of the Assembly's history, dated May 17, 2025).",
+   "reach": "the housing finance agency's housing incentive fund (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "$10,000,000 of general fund money goes to the housing incentive fund for homeless programs (one time), and $25,000,000 is transferred from the strategic investment and improvements fund to the housing incentive fund for housing projects and programs in the 2025 to 2027 biennium.",
+   "reason": "State money for income limited housing; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2025).",
+   "source_url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0181-06000.pdf",
+   "part": null
+  },
+  {
+   "id": "ND-HB1500-2025",
+   "law": "HB 1500 (2025), nonconforming structures",
+   "citation": "HB 1500 (2025); creates sections 11-33-17.1, 40-47-05.1 and 58-03-14.1 of the North Dakota Century Code",
+   "effective": "2025-08-01",
+   "effective_basis": "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 15, 2025 and filed April 17 (LegiScan's record of the Assembly's history).",
+   "reach": "every county, city and township that zones (statewide), for homes in residential districts",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A home that became nonconforming by a later ordinance, in a residential zoning district, may be rebuilt in full even if damaged beyond half its value, if a building permit is sought within six months, work begins within a year, the lot abuts a public way and the new home is no larger, no taller and takes no more of the lot; floodplain rules still apply, and a local government may be less strict.",
+   "reason": "A rebuild right for existing homes; it adds no new homes and the model has no variant for it. Likely bias: none (replacement homes only).",
+   "source_url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1213-04000.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}
