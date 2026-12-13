@@ -18,6 +18,9 @@ import { LEVER_GROUPS } from "../../app/lib/levers.ts";
 import { OTHER_TITLE, otherEstimates } from "../../app/lib/otherEstimates.ts";
 import { DOWNTURN_NOTE, plainCodes, publicWords, stateSumNote } from "../../app/lib/plain.ts";
 import { REFORM_TEST_LINE, aduLikelyHigh, lockedAdu } from "../../app/lib/resultLabels.ts";
+
+// D-488 follow-up (sigma lane): the test record line, then the earlier-version sentence, end every ADU label
+const LABEL_END = `${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
 import { TOD_NOTE, TOD_SHORT } from "../../app/lib/results.ts";
 import { heroAnswer } from "../../app/lib/hero.ts";
 
@@ -35,11 +38,11 @@ test("1. the ADU label states the 0.69 and the test record's verdict, and the ve
   assert.equal(sc.fresh_cases.result, "Fail");
   assert.match(sc.fresh_cases.text, /^No fresh reform case has passed yet/);
   const l = lockedAdu(J("app/public/bundles/accuracy.json"));
-  assert.ok(aduLikelyHigh(l).includes("0.69 times the estimate") && aduLikelyHigh(l).endsWith(REFORM_TEST_LINE));
-  assert.ok(aduLikelyHigh(null).endsWith(REFORM_TEST_LINE));
+  assert.ok(aduLikelyHigh(l).includes("0.69 times the estimate") && aduLikelyHigh(l).endsWith(LABEL_END));
+  assert.ok(aduLikelyHigh(null).endsWith(LABEL_END));
   // the figure is never scaled by the 0.69: the guided answer's ADU median is the run's
   for (const s of STATES) for (const c of answers[s]!.choices.filter((x) => x.mechanism === "adu")) {
-    assert.ok(c.read_first?.includes("0.69 times the estimate") && c.read_first.endsWith(REFORM_TEST_LINE), `${s} ${c.id}`);
+    assert.ok(c.read_first?.includes("0.69 times the estimate") && c.read_first.endsWith(LABEL_END), `${s} ${c.id}`);
     assert.doesNotMatch(c.read_first!, /locked set/);
   }
   assert.ok(read("pipeline/briefs.py").includes(`REFORM_TEST_LINE = "${REFORM_TEST_LINE}"`));
@@ -47,7 +50,7 @@ test("1. the ADU label states the 0.69 and the test record's verdict, and the ve
     const t = strip(read(`docs/generated/${spec}/${stem}.md`));
     const paras = t.split("\n\n");
     const h = paras.findIndex((p) => p.startsWith("**Relative to current law"));
-    assert.ok(h >= 0 && paras[h + 1]!.startsWith("Likely high:") && paras[h + 1]!.includes("0.69 times the estimate") && paras[h + 1]!.includes(REFORM_TEST_LINE), `${spec}/${stem}`);
+    assert.ok(h >= 0 && paras[h + 1]!.startsWith("Likely high:") && paras[h + 1]!.includes("0.69 times the estimate") && paras[h + 1]!.includes(LABEL_END), `${spec}/${stem}`);
   }
 });
 

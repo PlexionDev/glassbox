@@ -66,7 +66,7 @@ REACH = f"{RUNS}/pa_hb2185_reach_uncertain.json"  # D-228: HB 2185 paired run (p
 # criterion 4) and the full-cycle figure (start years 2005-2020), each with its start years, from the regenerated cycle file.
 CYCLE = "validation/baseline_cycle_bias.json"
 E166 = "validation/experiments/e166/headlines.json"  # D-226: sigma-shape sensitivity (E-166 alternative, not adopted)
-E167 = "validation/experiments/e167/sigma_shape_panel_d486.json"  # D-486: the sigma-shape rows of the current sensitivity panel (Pennsylvania)
+E167 = "validation/experiments/e167/sigma_shape_panel_d488.json"  # D-488: the sigma-shape rows of the current sensitivity panel (Pennsylvania)
 # Brief -> the (run, scenario) rows of E-166's headline table it reports (Pennsylvania first, New Hampshire where it was run).
 SIGMA_SHAPE_ROWS = {
     "pa-adu": [("pa", "adu_benchmark"), ("nh", "adu_benchmark")], "pa-fee": [("pa", "fee_benchmark"), ("nh", "fee_benchmark")],
@@ -85,12 +85,12 @@ SHAPE_WHAT = {"adu_benchmark": "detached ADUs", "fee_benchmark": "the fee cut", 
 STATE_OF_RUN = lambda run: "New Hampshire" if run.startswith("nh") else "Pennsylvania"
 
 
-# D-486: the brief's scenario in the Pennsylvania sensitivity panel's sigma-shape rows (validation/experiments/e167)
+# D-488: the brief's scenario in the Pennsylvania sensitivity panel's sigma-shape rows (validation/experiments/e167)
 SHAPE_PANEL_ROW = {"pa-adu": "adu", "pa-fee": "fees", "pa-parking": "parking", "pa-missing-middle": "middle", "pa-tod": "tod"}
 
 
 def sigma_shape_note(c: Ctx, brief_id: str) -> list[Seg]:
-    """D-226 (Paul, 2026-10-19), D-486: sigma's shape as a sensitivity. Since D-486 sigma's draws centre on the fitted value,
+    """D-226 (Paul, 2026-10-19), D-488: sigma's shape as a sensitivity. Since D-488 sigma's draws centre on the fitted value,
     as the lognormal tested in E-166 does, so the two differ in shape only; the move is read from this version's
     Pennsylvania sensitivity panel (E-166's own figures were measured against the earlier draws and are not quoted)."""
     b = f"/parameters/{c.s['med'].v('/index')['yield_dispersion']}"
@@ -245,7 +245,7 @@ class Link:
 
 
 def _round_half_up(v: float, places: int) -> float:
-    """D-486 (sigma lane): halves round away from zero, as the app's display figures do (Math.round in
+    """D-488 (sigma lane): halves round away from zero, as the app's display figures do (Math.round in
     app/scripts/build-display-figures.ts sig2); Python's round() sends a whole-number half to the even side (145 -> 140)."""
     return float(decimal.Decimal(repr(v)).quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP))
 
@@ -2560,7 +2560,7 @@ def adu_high(c: Ctx) -> list[Seg]:
     return ["Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ",
             c.n("fa", "/adu_uptake/pooled/observed_over_estimated", "sig2"), " times the estimate, inside the band registered "
             "before scoring (", c.n("fa", "/adu_uptake/rule/band/0", "exact"), " to ", c.n("fa", "/adu_uptake/rule/band/1", "exact"),
-            "). This check was scored once on an earlier model version; the current figures were not rescored. " + REFORM_TEST_LINE]
+            "). " + REFORM_TEST_LINE + " This check was scored once on an earlier model version; the current figures were not rescored."]
 
 
 def is_adu_spec(spec: Spec) -> bool:

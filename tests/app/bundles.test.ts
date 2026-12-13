@@ -144,7 +144,7 @@ test("D-224: the long-run literature note sits beside the fee and parking result
   const { k1Note, K1_SCENARIOS } = await import("../../app/scripts/build-bundles.ts");
   const t = k1Note();
   assert.match(t, /median of 3\.85 percent more homes/);
-  assert.match(t, /against the model's median over its draws of 1\.38/); // D-486 (sigma lane): was 0.98 before σ's draws were centred on its fitted value
+  assert.match(t, /against the model's median over its draws of 1\.38/); // D-488 (sigma lane): was 0.98 before σ's draws were centred on its fitted value
   assert.ok(K1_SCENARIOS.has("fee_benchmark") && K1_SCENARIOS.has("parking_benchmark"));
   for (const [st, n] of [["pa", 3], ["nh", 2]] as const) {
     const a = JSON.parse(readFileSync(join(ROOT, "app", "public", "bundles", st, "answers.json"), "utf8"));

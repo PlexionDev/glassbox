@@ -4,149 +4,22 @@
  "total": 3,
  "states": {
   "33": {
-   "status": "accepted (D-486 (sigma lane))",
-   "report": "accepted (D-486 (sigma lane))",
-   "changed": {
-    "baseline_p50": [
-     28051,
-     27823
-    ],
-    "baseline_p10": [
-     22897,
-     22821
-    ],
-    "baseline_p90": [
-     40748,
-     40073
-    ],
-    "adu_benchmark_five_year_p50": [
-     21,
-     19
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     711,
-     568
-    ],
-    "parking_benchmark_five_year_p50": [
-     234,
-     296
-    ],
-    "tod_benchmark_five_year_p50": [
-     63,
-     38
-    ],
-    "fee_benchmark_five_year_p50": [
-     1312,
-     1726
-    ],
-    "net_homes_p50": [
-     27297,
-     27090
-    ],
-    "net_homes_with_mh_placed_p50": [
-     28736,
-     28587
-    ]
-   },
-   "seconds": 2.9
+   "status": "accepted (D-488 (sigma lane))",
+   "report": "match",
+   "changed": {},
+   "seconds": 2.8
   },
   "42": {
-   "status": "accepted (D-486 (sigma lane))",
-   "report": "accepted (D-486 (sigma lane))",
-   "changed": {
-    "baseline_p50": [
-     137478,
-     136759
-    ],
-    "baseline_p10": [
-     121085,
-     120939
-    ],
-    "baseline_p90": [
-     173023,
-     173110
-    ],
-    "adu_benchmark_five_year_p50": [
-     3755,
-     3132
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     5773,
-     5202
-    ],
-    "parking_benchmark_five_year_p50": [
-     1642,
-     2015
-    ],
-    "tod_benchmark_five_year_p50": [
-     11590,
-     7809
-    ],
-    "fee_benchmark_five_year_p50": [
-     7340,
-     9668
-    ],
-    "fee_companion_documented_fees_five_year_p50": [
-     1596,
-     2093
-    ],
-    "net_homes_p50": [
-     165227,
-     164549
-    ],
-    "net_homes_with_mh_placed_p50": [
-     173089,
-     172732
-    ]
-   },
-   "seconds": 6.9
+   "status": "accepted (D-488 (sigma lane))",
+   "report": "match",
+   "changed": {},
+   "seconds": 6.4
   },
   "44": {
-   "status": "accepted (D-486 (sigma lane))",
-   "report": "accepted (D-486 (sigma lane))",
-   "changed": {
-    "baseline_p50": [
-     8041,
-     7990
-    ],
-    "baseline_p10": [
-     6225,
-     6183
-    ],
-    "baseline_p90": [
-     10980,
-     10917
-    ],
-    "adu_benchmark_five_year_p50": [
-     510,
-     416
-    ],
-    "missing_middle_benchmark_five_year_p50": [
-     602,
-     528
-    ],
-    "parking_benchmark_five_year_p50": [
-     112,
-     154
-    ],
-    "tod_benchmark_five_year_p50": [
-     441,
-     328
-    ],
-    "fee_benchmark_five_year_p50": [
-     457,
-     617
-    ],
-    "net_homes_p50": [
-     14479,
-     14470
-    ],
-    "net_homes_with_mh_placed_p50": [
-     14582,
-     14564
-    ]
-   },
-   "seconds": 1.4
+   "status": "accepted (D-488 (sigma lane))",
+   "report": "match",
+   "changed": {},
+   "seconds": 1.3
   }
  }
 }
