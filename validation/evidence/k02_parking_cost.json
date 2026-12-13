@@ -390,7 +390,7 @@
     "id": "adu_surface_parking_cost"
    },
    "action": "consistent",
-   "action_note": "Glassbox's surface pad ($2,500-$10,000, mode $5,000) is centred on the only verified figure; the evidence is thin (open: no independent surface-cost study found).",
+   "action_note": "Glassbox's surface pad ($2,500-$10,000, median $5,000, D-488) is centred on the only verified figure; the evidence is thin (open: no independent surface-cost study found).",
    "result": {
     "n": 1,
     "min": 5000,
@@ -403,8 +403,8 @@
     "min": 2500.0,
     "central": 5000.0,
     "max": 10000.0,
-    "median": 5669.872981,
-    "how": "assumptions/scenarios.yaml:adu_surface_parking_cost triangular distribution"
+    "median": 5000.0,
+    "how": "assumptions/scenarios.yaml:adu_surface_parking_cost two_piece_uniform distribution"
    },
    "comparison": {
     "deviates": false,
