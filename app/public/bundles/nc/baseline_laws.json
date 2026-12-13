@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "NC",
+ "state_fips": "37",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/nc-current/run_37.json",
+   "run_id": "cca19af6803a",
+   "run_json_sha256": "39ab3aa884fbfe6b116f834ff3e78d9aa76944c6b8a754b5eb6772c42b49d06d"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/nc.json",
+  "sha256": "f9de73d5244196e5f0f1a90681b8fbf3984937bb76c24a04065253c12584ea37",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 2023 to 2024 session, the 2025 to 2026 session and the 2026 first extra session): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    454064,
+    516818,
+    618797
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    454064,
+    516818,
+    618797
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "NC-H488-2023",
+   "law": "H 488 (2023), code council reorganization and code amendments",
+   "citation": "S.L. 2023-108 (H 488); amends G.S. 87-1, 87-14, 113A-60, 143-138, 160D-804, 160D-1104, 160D-1110 and others, and directs residential code rules",
+   "effective": "2023-08-16",
+   "effective_basis": "Ratified June 28, 2023, vetoed, and became law over the veto August 16, 2023 (the text's own lines); the triplex and energy code sections set no date of their own, so they take effect when the act became law; the energy code freeze reaches back to March 1, 2023, and the permit exemption and pavement sections take effect October 1, 2023.",
+   "reach": "the Building Code Council and Residential Code Council, and every local government that enforces the State Building Code or runs an erosion control program (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The code council must adopt rules bringing triplexes and fourplexes under the residential code with no more than a 2 hour fire separation and no sprinklers; the council may not change the residential energy code until January 1, 2026; no building permit is needed for most work of $40,000 or less in a house, up from $20,000; an applicant may choose to pay a local erosion plan review fee of no more than $100 per lot developed; and local rules may not require private driveway paving above state standards or routine sheathing inspections where wind speeds are under 140 miles an hour.",
+   "reason": "State building code and permit changes that lower the cost of small multifamily buildings and houses; the model has no building code lever for North Carolina. The triplex change waited on council rules, with interim rules only from S 166 in 2024. Likely bias: down (cheaper triplexes, fourplexes and houses from late 2023).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H488v8.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-H600-2023",
+   "law": "H 600 (2023), Regulatory Reform Act of 2023, fire access roads",
+   "citation": "S.L. 2023-137 (H 600), Section 26; amends G.S. 160D-702(c)",
+   "effective": "2023-10-10",
+   "effective_basis": "Ratified September 22, 2023, vetoed, and became law over the veto October 10, 2023 (the text's own lines); Section 26 takes effect when the act became law and voids inconsistent ordinances.",
+   "reach": "every city and county zoning or development regulation (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A zoning or development regulation may not require more fire apparatus access roads into developments of one and two family homes than the fire code of the residential code requires, and any inconsistent local ordinance is void.",
+   "reason": "A limit on a local subdivision requirement; the model has no site development lever. Likely bias: down (very small; cheaper subdivisions from late 2023).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H600v8.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S677-2023",
+   "law": "S 677 (2023), expedited commercial and multifamily building permits",
+   "citation": "S.L. 2023-142 (S 677), Section 2; enacts G.S. 160D-1110.1",
+   "effective": "2024-07-01",
+   "effective_basis": "Ratified October 10, 2023 and became law without the governor's signature October 21, 2023 (the text's own lines); Section 2 takes effect July 1, 2024 for permit applications submitted on or after that date.",
+   "reach": "every local government building inspection department, for commercial and multifamily projects with sealed plans (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "For commercial and multifamily building permits with sealed plans, a local government must offer a pre submittal meeting within five business days and decide the permit within 45 days, plus up to 10 days after a resubmission; if it does not, the applicant may hire a certified third party reviewer, after which the local government must issue the permit within three business days and refund or waive its review and permit fees. At risk foundation and structure permits are also available.",
+   "reason": "A building plan review clock for apartment and commercial projects; the model's approval clock lever has no North Carolina variant. Likely bias: down (faster multifamily permits from mid 2024).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S677v6.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S607-2024",
+   "law": "S 607 (2024), Regulatory Reform Act of 2024, water and sewer conditions",
+   "citation": "S.L. 2024-45 (S 607), Section 12; enacts G.S. 162A-900",
+   "effective": "2024-07-09",
+   "effective_basis": "Ratified June 28, 2024 and became law without the governor's signature July 9, 2024 (the text's own lines); Section 12 is effective when it becomes law. S.L. 2024-49 (S 166) enacts the same section again.",
+   "reach": "every local government unit that provides public water or sewer service (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A local water or sewer provider may not make service for new single family or multifamily housing depend on any condition not authorized by law, such as paying taxes, impact fees or other fees, following land use or building design restrictions, or contributing to a fund, and may not allocate scarce service by scoring design elements, minimum home sizes, large parking spaces or extra fire access roads.",
+   "reason": "Bars utilities from using service as leverage for fees and land use conditions on new homes; the model has no utility conditions lever. Likely bias: down (small; fewer conditions on new subdivisions from mid 2024).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S607v7.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S166-2024",
+   "law": "S 166 (2024), 2024 Building Code Regulatory Reform",
+   "citation": "S.L. 2024-49 (S 166); amends G.S. 160D-804, 160D-804.1, 160D-1110 and Section 9 of S.L. 2023-108, and enacts G.S. 160D-1501",
+   "effective": "2024-09-11",
+   "effective_basis": "Ratified June 28, 2024, vetoed, and became law over the veto September 11, 2024 (the text's own lines); the plan review section prints July 1, 2024 and applies to applications submitted on or after that date, so once in force it reached back to them; the triplex interim rules set no date of their own and take effect when the act became law, and the subdivision security, curb and model home sections take effect January 1, 2025.",
+   "reach": "every local government that reviews residential building plans, enforces the residential code or approves subdivisions (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A local government that reviews residential building plans, already due to do so within 15 business days, must now review alongside other approvals and refund 10 percent of the permit fee for each business day its initial review runs past 20, up to 10 days. Until council rules are adopted, triplexes and fourplexes of two stories or less on one lot are built under the residential code with 2 hour separations and no sprinklers. Subdivision performance security must be inspected within 30 days of a request and released within 30 days, and cities may not require sidewalks on subdivisions of 20 lots or fewer in their extraterritorial areas unless they take over upkeep.",
+   "reason": "Residential plan review deadlines and code and subdivision cost limits; the model has no North Carolina approval or code lever. Likely bias: down (faster and cheaper residential permits from late 2024).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S166v6.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S382-2024",
+   "law": "S 382 (2024), Disaster Relief 3, down zoning section",
+   "citation": "S.L. 2024-57 (S 382), Section 3K.1; amends G.S. 160D-601(d)",
+   "effective": "2024-12-11",
+   "effective_basis": "Ratified November 20, 2024, vetoed, and became law over the veto December 11, 2024 (the text's own lines); Section 3K.1 is effective when it becomes law and reaches down zoning ordinances adopted in the 180 days before.",
+   "reach": "every city and county zoning regulation (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "No zoning amendment that down zones property may be initiated, enacted or enforced without the written consent of every owner of the property, now including amendments the local government starts itself; down zoning means lowering allowed density, cutting permitted uses, or creating a nonconformity on land outside residential districts. Down zoning ordinances adopted in the prior 180 days are void.",
+   "reason": "Bars local governments from lowering allowed density without owner consent; the model has no down zoning lever. Likely bias: down (small; allowed density kept where towns would have cut it, from late 2024).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S382v4.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-H259-2023",
+   "law": "H 259 (2023), Current Operations Appropriations Act, housing items",
+   "citation": "S.L. 2023-134 (H 259), Sections 2.2(i), 29.2 and 29.3; amends G.S. 122A-5.15(c)",
+   "effective": "2023-10-03",
+   "effective_basis": "Ratified September 22, 2023 and became law without the governor's signature October 3, 2023 (the text's own lines); the act is otherwise effective July 1, 2023, so its housing items apply from when it became law.",
+   "reach": "the Housing Finance Agency and developers with federal low income housing tax credits (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The act moves $45 million in each of fiscal years 2024 and 2025 from the Housing Reserve to the Housing Finance Agency, and raises the Workforce Housing Loan Program's cap on a loan to a tax credit development to $3 million in low income counties, $2 million in moderate income counties and $500,000 in high income counties; for 2023 to 2024 a credit project in a low income county may get a loan to cover inflation costs.",
+   "reason": "State gap loans for tax credit rental projects; the model has no North Carolina funding variant. Likely bias: down (more subsidized rental homes from 2024).",
+   "source_url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H259v7.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S257-2026",
+   "law": "S 257 (2026), 2026 Appropriations Act, housing reserve",
+   "citation": "S.L. 2026-41 (S 257), Section 2.2(k)",
+   "effective": "2026-07-07",
+   "effective_basis": "Ratified July 2, 2026 and approved by the governor July 7, 2026 (the text's own lines); the act is otherwise effective July 1, 2026.",
+   "reach": "the Housing Finance Agency (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The act moves $35 million from the Housing Reserve to the Housing Finance Agency for fiscal year 2027; the act's Housing Finance Agency part is reserved and changes no program.",
+   "reason": "Continued state money for the Housing Finance Agency's programs; the model has no North Carolina funding variant. Likely bias: down (small).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S257v8.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-H926-2025",
+   "law": "H 926 (2025), Regulatory Reform Act of 2025, development provisions",
+   "citation": "S.L. 2025-94 (H 926), Sections 3, 4 and 11; amends G.S. 160D-601, 160D-702 and 160D-1104",
+   "effective": "2025-10-06",
+   "effective_basis": "Ratified September 24, 2025 and became law without the governor's signature October 6, 2025 (the text's own lines); the act is effective when it becomes law except that the road paving limit takes effect January 1, 2026 for projects started on or after that date.",
+   "reach": "every city and county development regulation and inspection department (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A development regulation may not impose a waiting period before a denied or withdrawn rezoning, text amendment or development application is refiled; from 2026 a zoning or development regulation may not set paving standards for public or private roads above the state's minimum; and an inspection department may not charge or fail a residential inspection cancelled more than a business day ahead.",
+   "reason": "Small limits on local approval steps and road costs; the model has no such lever. Likely bias: down (very small).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H926v10.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-H162-2026",
+   "law": "H 162 (2026), Parking Lot Reform and Stormwater Control",
+   "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+   "effective": "2027-01-01",
+   "effective_basis": "Ratified July 1, 2026 and approved by the governor July 6, 2026 (the text's own lines); Section 1 becomes effective January 1, 2027.",
+   "reach": "every city and county outside the coastal area as defined in G.S. 113A-103, and coastal area governments only for historic properties",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2027 a zoning or development regulation may not require an off street parking lot to have a minimum number of spaces for any development or structure, whatever its use. Local governments in the coastal area are exempt except for properties in historic districts, listed or designated historic properties and properties on the state's study list.",
+   "reason": "A statewide end to minimum parking counts outside the coast; the model's parking lever has no North Carolina variant. Likely bias: down (more homes where parking minimums bind, from 2027).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S445-2026-ADU",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, accessory dwelling units",
+   "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+   "effective": "2027-01-15",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); G.S. 160D-917 takes effect January 15, 2027 for ADU permit applications on or after that date, and a city that has not adopted rules by July 1, 2027 must allow ADUs without limits.",
+   "reach": "cities of 50,000 or more people outside the coastal area",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Each covered city must allow at least one ADU with each single family detached home where such homes are allowed, and may not bar long term rental of either unit, require a conditional zoning district, set parking minimums or added parking, bar shared utility connections, charge more than for a similar house permit, or cap ADU size below 800 or above 1,000 square feet; it may require a 10 foot setback or less, side or rear siting and a smaller size than the home. Historic districts, landmarks and unconnected units are excluded, and private covenants still apply.",
+   "reason": "A state ADU rule for larger inland cities; the model has no ADU variant for North Carolina. Likely bias: down (more ADUs in covered cities from 2027).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S445-2026-COMMERCIAL",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, residential use in commercial districts",
+   "citation": "S.L. 2026-59 (S 445), Section 43; enacts G.S. 160D-703.1",
+   "effective": "2026-08-11",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); Section 43 sets no date of its own, so it takes effect under Section 53(b), the act's general rule, when the act became law.",
+   "reach": "cities of 80,000 or more people in counties of 1,000,000 or more people",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "On a parcel being redeveloped in an area zoned for commercial, business or light industrial use, a covered city must allow by right houses and other buildings under the residential code, multifamily buildings of more than four units, and the residential part of mixed use buildings, with no height limit under 60 feet; vacant land never built on and properties on or next to sites with known contamination are excluded.",
+   "reason": "Homes by right on redeveloped commercial land in large cities of the most populous counties; the model has no commercial conversion variant for North Carolina. Likely bias: down (more apartments in the largest metro cities from late 2026).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+   "part": null
+  },
+  {
+   "id": "NC-S445-2026-PROCESS",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, vesting, fee transparency and energy code alternatives",
+   "citation": "S.L. 2026-59 (S 445), Sections 41, 45, 46 and 49; amends G.S. 160D-108.1 and enacts G.S. 160D-402.1",
+   "effective": "2026-08-11",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); Section 41 is effective when it becomes law for permit applications filed on or after that date, and Sections 45, 46 and 49 set no date of their own, so they take effect under Section 53(b), the act's general rule, when the act became law.",
+   "reach": "every city and county development regulation, building inspection department and the code councils (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A site specific vesting plan now vests for five years rather than two, and a local government may allow up to eight. Every local government must publish its fee schedules, give an applicant a fee estimate within 10 business days of a complete application, take no fee before the estimate, and issue a binding final fee statement no higher than the estimate unless it adopts a new schedule. Until council rules follow, spray foam wall insulation that passes a blower door test meets the residential wall insulation values, and the energy rating path drops its added envelope tables.",
+   "reason": "Longer vesting, fees known in advance and cheaper energy code paths for homes; the model has no vesting, fee or code lever for North Carolina. Likely bias: down (very small, from late 2026).",
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "partial_state_law",
+   "label": "Partly state law: S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+   "differs": [
+    "Binds only cities of 50,000 or more people outside the coastal area; smaller cities, counties and coastal cities are not covered",
+    "One ADU per single family detached home where such homes are allowed, with no parking minimum and a size cap set between 800 and 1,000 square feet",
+    "Applies to ADU permit applications from January 15, 2027, with local rules due by July 1, 2027"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+   "effective": "2027-01-15",
+   "fetched": true
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. H 488 (2023) and S 166 (2024) move triplexes and fourplexes into the residential building code, which lowers their building cost but does not change where zoning allows them.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "label": "Partly state law: S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+   "differs": [
+    "Local governments in the coastal area as defined in G.S. 113A-103 are exempt except for historic district, listed or study list properties",
+    "Bars a minimum number of off street spaces for any development or structure; it does not bar other parking design rules",
+    "In effect January 1, 2027"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+   "effective": "2027-01-01",
+   "fetched": true
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. S 607 (2024) bars fees as a condition of water and sewer service, H 488 (2023) caps erosion plan review fees at the applicant's option and S 445 (2026) caps ADU fees and requires binding fee estimates; none cuts development fees on homes generally.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}
