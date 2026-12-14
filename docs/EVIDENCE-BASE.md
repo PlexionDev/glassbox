@@ -165,7 +165,7 @@ Action: maximum raised by E-073; central value justified (D-106, D-113). E-073 (
 
 **Surface parking, cost per space** (range synthesis, linear scale). One verified estimate only (a prototype pro forma); listed, not pooled. Weak evidence: n = 1, so the width test cannot fail.
 Glassbox: 2,500–10,000, central 5,000, draw median 5,000 (assumptions/scenarios.yaml:adu_surface_parking_cost two_piece_uniform distribution). Consistent with the literature under the protocol rule.
-Action: consistent. Glassbox's surface pad ($2,500-$10,000, median $5,000, D-486) is centred on the only verified figure; the evidence is thin (open: no independent surface-cost study found).
+Action: consistent. Glassbox's surface pad ($2,500-$10,000, median $5,000, D-488) is centred on the only verified figure; the evidence is thin (open: no independent surface-cost study found).
 
 **Underground parking, cost per space (context)** (range synthesis, linear scale). Context for the top of the range; not used in Pennsylvania's mix.
 Action: context only.

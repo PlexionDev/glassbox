@@ -58,8 +58,8 @@
   },
   "published_CO": {
    "path": "docs/generated/runs/co.json",
-   "run_id": "52dae5bb451f",
-   "sha256": "c534f86c80f1ae7f0472a528145672896601f349481e99acc428135460167db0",
+   "run_id": "03c54509952a",
+   "sha256": "123fdccffdb205552498b9f50c9aa709b68a7508d2d7b303220a0cf81c77fcfe",
    "bytes": 10296,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -94,9 +94,9 @@
   },
   "published_FL": {
    "path": "docs/generated/runs/fl.json",
-   "run_id": "966f1c917389",
-   "sha256": "edd834b53fe3e94fa0ad9a0374ae10f8c46043a0f50cbecbefa2a7e67ad7daa4",
-   "bytes": 10298,
+   "run_id": "2adc4f46e33e",
+   "sha256": "5ac43a1c964bfb83351f939648f8a39e44d8a460fd5e758249cbb9258b6493c5",
+   "bytes": 10333,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
@@ -537,9 +537,9 @@
    "name": "Colorado",
    "run": "published_CO",
    "pointer": "/baseline/five_year_total",
-   "p10": 166146,
-   "p50": 199346,
-   "p90": 268851
+   "p10": 166166,
+   "p50": 199370,
+   "p90": 268859
   },
   {
    "abbr": "CT",
@@ -573,9 +573,9 @@
    "name": "Florida",
    "run": "published_FL",
    "pointer": "/baseline/five_year_total",
-   "p10": 886608,
-   "p50": 985345,
-   "p90": 1140197
+   "p10": 894082,
+   "p50": 994032,
+   "p90": 1149044
   },
   {
    "abbr": "GA",

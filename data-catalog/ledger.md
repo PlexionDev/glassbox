@@ -7,6 +7,14 @@ For every state: what data exists, what the tool can use today, and what it fall
 - **Uses (open)** = scriptable state/local datasets with a usable license. **Pending terms** = scriptable, no license found. Every state also uses the national T4 stack (see `national.md`).
 - Ids refer to `catalog.json` / `catalog.md`. Metadata-only check, 2026-10-14/15.
 
+**Current status (model version 6).** The table below is the October metadata check, kept as a record. Since then:
+
+- **Pending terms means not used.** An input whose terms were never read or never cleared is removed from the model until they clear (docs/MODEL_AND_ASSUMPTIONS.md limits 60 and 73; docs/DISCLOSURES.md, "Inputs Whose Terms Never Cleared: Removed"). A state shown below as running "(pending terms)" runs on its open inputs and the national stack only.
+- **Removed since October:** every City of Philadelphia input and the Keene, Peterborough and Concord zoning layers in New Hampshire (limit 73); the Snyder, Union and York County zoning layers (limit 60); and Pennsylvania parcel counts whose terms never cleared (limit 67).
+- **Zoning where a state has no layer of its own** is borrowed from other states' measured zoning, with a range (limit 101).
+- **Indiana, Kansas and Oklahoma** run as full pages with their own data panels (docs/DISCLOSURES.md, "Borrowed Inputs for Indiana, Kansas and Oklahoma"); every other state and the District of Columbia runs at state level with a coverage label (limit 104).
+- The per-dataset status (usable, pending terms, blocked, restricted and not used) is kept current in `catalog.json`.
+
 | State | Official list | Data tier (parcels · zoning · land use) | Tool runs at | Uses (open) | Pending terms | Restricted / blocked |
 |---|---|---|---|---|---|---|
 | [Alabama](states/AL.md) | no | T3 (T3 · T4 · T4) | T3 (pending terms) | — | `AL-parcels-jefferson`, `AL-parcels-madison`, `AL-parcels-mobile` | `AL-parcels-baldwin`, `AL-parcels-none` |
@@ -73,11 +81,11 @@ Glassbox's outcome measure is the Census Building Permits Survey (BPS). Where a 
 
 | Basis | Where | Confidence | Tested error (held-out test set; training leave-one-out) |
 |---|---|---|---|
-| County parcel counts (single-family detached, count-only queries) | Pennsylvania open-terms counties with usable land-use codes (e.g. Allegheny, Bedford, Cumberland, Erie, Indiana, Montgomery, Philadelphia, York); validation counties in CT, MD, OH, NY, DC, UT | high (medium if urban or rowhouse/dense core) | — (the counts are the measurement) |
+| County parcel counts (single-family detached, count-only queries) | Pennsylvania open-terms counties with usable land-use codes (e.g. Bedford, Bucks, Cumberland, Indiana, Montgomery, Venango; Allegheny, Erie, Philadelphia and York are no longer used, limits 67 and 73); validation counties in CT, DC, MD, NJ, NY, VT, WA and WI (the Ohio and Utah rows were dropped because the access guard refuses their hosts or their terms were unclear, with no clean copy found) | high (medium if urban or rowhouse/dense core) | none (the counts are the measurement) |
 | National estimate, rural (< 75 homes/sq mi): ACS detached × 0.935 | most U.S. counties | medium | typical 3.0% (test); worst Ashtabula OH −21%, Seneca OH +18% (training) |
 | National estimate, suburban (75–750) | | medium | typical 4.3% (test); worst Utah UT +15%, Portage OH +26% |
 | National estimate, urban (≥ 750) | | low | only 8 validation counties; Queens −40%, Staten Island −35% |
 | Rowhouse-dominant (attached ≥ 50% of single-unit homes) or dense core (detached < 10% of homes) | e.g. Philadelphia, Brooklyn, the Bronx, Manhattan without parcel counts | low | parcels ÷ ACS from 0.02 (Manhattan) to 0.95 (Baltimore city) |
 | Lot room (share of lots ≥ ~5,000 sq ft): density + pre-1940 share | every county without parcel lot areas | medium (rural/suburban), low (urban) | typical 1.4–1.5 points (test); worst Licking OH −9.6 points; urban NYC boroughs −51 to −71 points |
 
-Truth set: `validation/eligible_lots_truth.json` (184 rows; 124 usable). Results and the full error list by county: `validation/eligible_lots_validation.json`. Not yet used: NLCD and building footprints (planned for urban counties).
+Truth set: `validation/eligible_lots_truth.json` (the October counts, 184 rows and 124 usable, are superseded: rows were added since, and rows whose terms never cleared or whose host the source guard refuses were removed; read the current counts from the file). Results and the full error list by county: `validation/eligible_lots_validation.json`. Not yet used: NLCD and building footprints (planned for urban counties).

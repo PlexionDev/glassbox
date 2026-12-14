@@ -234,7 +234,7 @@
       "tod": "no past reform to test against; the one direct US study found no effect"
     },
     "scenario_note": "A scenario, not a headline result: its change against current law, drivers, sensitivity and limits are all shown.",
-    "adu_label": "Likely high: in the held-back ADU test, actual permits came in at about {ratio} times the estimate, inside the registered band of {low} to {high}. No reform case forecast before its outcome was known has passed yet (test record).",
+    "adu_label": "Likely high: in the held-back ADU test, actual permits came in at about {ratio} times the estimate, inside the registered band of {low} to {high}. No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
     "adu_record": "validation/calibration_card.json#/locked_test_set/adu_uptake (copied into app/public/bundles/accuracy.json, item locked_adu): the ratio is observed ÷ estimated in its result text, rounded to two decimals; the band is its rule's registered interval",
     "headline_caution": "the same labels are each mechanism's confidence.validation.mechanisms.<kind>.headline_caution, which the bundle build copies into every result of that kind",
     "code": "app/lib/resultLabels.ts (isDemoted, headlineEligible, resultLabel, rankEffects, leadChoice, lockedAdu); app/src/components/ResultLabel.tsx"

@@ -1,0 +1,64 @@
+/*
+ * D-537: the "Check a number" page (/check/) and presenter mode (/present/). Light theme only; tokens from tokens.css.
+ */
+
+/* Check a number */
+.claim-form { display: grid; gap: var(--space-2); max-width: 760px; }
+.claim-form textarea { font: inherit; font-size: 1.1rem; padding: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius); width: 100%; resize: vertical; }
+.claim-controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.claim-controls label { display: grid; gap: var(--space-1); font-size: var(--font-size-small); flex: 1 1 220px; }
+.claim-controls select { font: inherit; padding: var(--space-1) var(--space-2); max-width: 100%; }
+.claim-controls .button { padding: var(--space-2) var(--space-5); font-weight: 600; }
+.link-button { font: inherit; background: none; border: none; padding: 0; color: var(--color-accent); text-decoration: underline; cursor: pointer; text-align: left; }
+.claim-output { max-width: 860px; }
+.claim-result { border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent); border-radius: var(--radius); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; background: var(--color-bg); }
+.claim-result h3 { margin-top: 0; font-size: 1.15rem; }
+.claim-result h4 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
+.claim-verdict { font-size: 1.35rem; font-weight: 700; margin: var(--space-2) 0; }
+.claim-notes { padding-left: var(--space-5); margin: var(--space-2) 0 0; }
+.claim-died { font-weight: 600; }
+.claim-none { font-size: 1.1rem; }
+
+/* Presenter mode: setup */
+.present-form { display: grid; gap: var(--space-3); max-width: 640px; }
+.present-form > label { display: grid; gap: var(--space-1); }
+.present-form select { font: inherit; padding: var(--space-1) var(--space-2); max-width: 100%; }
+.present-picks { border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-2) var(--space-3); display: grid; gap: var(--space-1); }
+.present-pick { display: flex; gap: var(--space-2); align-items: center; }
+.present-form > .button { justify-self: start; padding: var(--space-2) var(--space-5); font-size: 1.1rem; font-weight: 600; }
+
+/* Presenter mode: the screens. Sized from the viewport so the back row can read them; one result per screen. */
+body:has(.present-stage) .site-nav, body:has(.present-stage) .site-footer, body:has(.present-stage) .skip-link { display: none; }
+body:has(.present-stage) .page-main { max-width: none; padding: 0; }
+.present-stage { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-bg); color: var(--color-fg); outline: none; }
+.present-stage:fullscreen { background: var(--color-bg); }
+.present-stage > div[aria-live] { flex: 1; display: flex; }
+.present-slide { flex: 1; padding: clamp(16px, 3vw, 56px) clamp(16px, 4vw, 80px); display: flex; flex-direction: column; gap: clamp(6px, min(1vw, 1.6vh), 20px); font-size: clamp(18px, min(2vw, 3.3vh), 44px); line-height: 1.3; }
+.present-slide h1 { margin: 0; font-size: clamp(26px, min(3.2vw, 5.4vh), 72px); line-height: 1.1; }
+.present-sub { margin: 0; font-size: clamp(22px, 3vw, 52px); }
+.present-member { margin: 0; font-size: clamp(22px, 2.8vw, 48px); font-weight: 700; }
+.present-note, .present-what, .present-scenario { margin: 0; color: var(--color-muted); }
+.present-label { margin: 0; font-size: clamp(16px, min(1.6vw, 2.7vh), 32px); border-left: 6px solid var(--color-accent); padding-left: 0.6em; }
+.present-died { margin: 0; font-weight: 700; }
+.present-figures { display: grid; grid-template-columns: 1fr; gap: clamp(16px, 3vw, 56px); align-items: start; }
+.present-has-district .present-figures { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.present-big { margin: 0; font-size: clamp(40px, min(6.5vw, 10.5vh), 150px); font-weight: 800; line-height: 1.05; }
+.present-district-big { margin: 0; font-size: clamp(30px, min(4.2vw, 7vh), 100px); font-weight: 800; line-height: 1.05; }
+.present-district-name { margin: 0; font-weight: 700; }
+.present-range { margin: var(--space-2) 0 0; }
+.present-map { width: 100%; max-height: 30vh; display: block; }
+.present-title .present-map { max-height: 45vh; max-width: 900px; }
+.present-map-other { fill: var(--map-ramp-0); stroke: var(--color-line); stroke-width: 0.6; }
+.present-map-member { fill: var(--map-ramp-4); stroke: var(--color-fg); stroke-width: 2; }
+.present-close ul { margin: 0; padding-left: 1.2em; display: grid; gap: 0.5em; font-size: clamp(18px, 2vw, 36px); }
+.present-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-2) clamp(16px, 4vw, 80px); border-top: 1px solid var(--color-line); }
+.present-nav .button { font-size: 1rem; padding: var(--space-2) var(--space-4); min-height: 44px; }
+.present-count { flex: 1; text-align: center; color: var(--color-muted); font-size: var(--font-size-small); }
+
+@media (max-width: 700px) {
+  .present-has-district .present-figures { grid-template-columns: 1fr; }
+  .present-count { flex-basis: 100%; order: -1; }
+  .present-nav .button { flex: 1 1 auto; }
+}
+@media print { .present-nav { display: none; } }
+.claim-examples ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }

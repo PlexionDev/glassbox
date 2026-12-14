@@ -11,7 +11,7 @@
  *       The helpers compute nothing new from the model: they read quantiles the run already wrote.
  * Inputs/outputs: plain JSON values; no I/O.
  */
-import { formatCount } from "./stats.ts";
+import { formatCount, formatWhole } from "./stats.ts";
 import { plainReason, RANGE_CHANCE, RANGE_HIGH, RANGE_LOW } from "./knownFacts.ts";
 
 export const ANSWERS_SCHEMA_MAJOR = 0;
@@ -473,7 +473,7 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
   // D-271 (Paul, 2026-10-22): no odds for a result that is not back-tested.
   const oddsSteps: MathStep[] = !showsOdds(c) ? [] : [
     { label: `${rules.odds.any.label} (display rule: the chance the result is above zero)`, value: read(o.any), source: src },
-    { label: `Meaningful threshold (display rule: ${Math.round(share * 1000) / 10}% of the current-law median over the five years)`, value: `${Math.round(share * 1000) / 10}% × ${formatCount(o.baseline_median)} = ${formatCount(o.threshold)}`, source: e === "typical" ? "baseline.five_year_total.p50" : `economy_conditions.conditions.${e}.baseline_five_year.p50` },
+    { label: `Meaningful threshold (display rule: ${Math.round(share * 1000) / 10}% of the current-law median over the five years)`, value: `${Math.round(share * 1000) / 10}% × ${formatWhole(o.baseline_median)} = ${formatWhole(o.threshold)} (unrounded, as the run file holds them)`, source: e === "typical" ? "baseline.five_year_total.p50" : `economy_conditions.conditions.${e}.baseline_five_year.p50` },
     { label: rules.odds.meaningful.label, value: read(o.meaningful), source: src },
   ];
   return [

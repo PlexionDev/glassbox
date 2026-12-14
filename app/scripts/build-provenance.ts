@@ -15,7 +15,7 @@
  *         current assumptions/*.yaml;
  *       - for the bundles that are not run results (the permit history, the observed small-building counts), the registry
  *         sources their own records name (data/raw/<source id>/ in their file lists and source lines);
- *       - for runs whose files are not committed (each over the 5 MB limit), the run file's own path, SHA-256 and
+ *       - for runs whose files are generated output under outputs/ (not committed), the run file's own path, SHA-256 and
  *         reproduce block from validation/app_run_records.json (app/scripts/build-run-records.ts);
  *       - the model version (tag, commit, model code) from validation/regeneration_record.json;
  *       - for each run, how a reader remakes it from the repository: its committed quantiles
@@ -140,8 +140,8 @@ export function buildProvenance(): ProvenanceFile {
   bundleRuns["bundles/hero.json"] = Object.fromEntries(Object.entries(hero.runs).map(([k, r]) => [k, r.run_id]));
   for (const r of Object.values(hero.runs)) if (runs[r.run_id] && !runs[r.run_id]!.sha256) runs[r.run_id]!.sha256 = r.sha256;
 
-  // the app's run files' own reproduce blocks, committed in validation/app_run_records.json (the files are over the
-  // 5 MB limit): they fill each run's file path, command, model code and data versions where a bundle left them out
+  // the app's run files' own reproduce blocks, committed in validation/app_run_records.json (the files are generated
+  // output, not committed): they fill each run's file path, command, model code and data versions where a bundle left them out
   const recs = existsSync(join(ROOT, "validation/app_run_records.json"))
     ? (J("validation/app_run_records.json") as { runs: { run_id: string; path: string; sha256: string; reproduce: RawRun }[] }).runs : [];
   for (const rec of recs) {

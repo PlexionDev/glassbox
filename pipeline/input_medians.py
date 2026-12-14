@@ -5,7 +5,7 @@ What:   For every parameter with a distribution in assumptions/**/*.yaml, the st
         median) and the median of its draws (exact, from the distribution), with the shift from stated central to draw
         median. Writes validation/input_medians.json, which docs/MODEL_AND_ASSUMPTIONS.md, the Overview and the
         decisive-assumption entries of the briefs cite (R14). Assumptions and ranges are unchanged: this only reports.
-Why:    A skewed triangle's mode is not the middle of its draws (σ until D-486: mode 0.57, draw median about 0.89), and every
+Why:    A skewed triangle's mode is not the middle of its draws (σ until D-488: mode 0.57, draw median about 0.89), and every
         headline is the median of the simulation draws, so readers need the input medians beside the stated values.
         Re-centring the distributions is post-freeze (docs/TUNING-PROGRAM.md).
 Usage:  uv run python -m pipeline.input_medians [--check]

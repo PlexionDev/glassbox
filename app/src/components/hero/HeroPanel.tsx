@@ -93,7 +93,7 @@ function FutureDots({ q }: { q: HeroAnswer["q"] }) {
  * `knownFacts`: the mount point for the labels lane's KnownFacts component, which replaces the confidence pill. When
  * it is given, it is drawn where the pill was (data-slot="known-facts"); until then the pill stays.
  */
-export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, billStatus }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; billStatus?: string | null }) {
+export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, coverage, knownFacts, billStatus, share }: { answer: HeroAnswer | null; shown: boolean; onHow: () => void; onFind: (() => void) | null; findLabel: string; ctx: PanelContext | null; coverage?: string | null; knownFacts?: ReactNode; billStatus?: string | null; share?: ReactNode }) {
   const a = answer;
   return (
     <section className="hero-panel hero-card" data-shown={shown && !!a} aria-live="polite" aria-labelledby="hero-answer">
@@ -128,6 +128,8 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             </div>
             <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
           </div>
+          {/* lane f7/handon: a one-page PDF and an image of this card, to send on without editing */}
+          {share}
           <div className="hero-details">
             <FutureDots q={a.q} />
             <p className="hero-meta">{a.compared}{a.mid ? " · darker band: middle half of the range" : ""}</p>

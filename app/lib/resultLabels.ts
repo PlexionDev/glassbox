@@ -75,8 +75,8 @@ export const REFORM_TEST_LINE = "No reform case forecast before its outcome was 
 /** Rule 2's label for ADU results, with the test's own figures; without the record, the words alone. */
 export function aduLikelyHigh(l: LockedAdu | null): string {
   return l
-    ? `Likely high: in the held-back ADU test, actual permits came in at about ${l.ratio} times the estimate, inside the registered band of ${l.low} to ${l.high}. ${REFORM_TEST_LINE}`
-    : `Likely high: in the held-back ADU test, actual permits came in below the estimate, inside the registered band. ${REFORM_TEST_LINE}`;
+    ? `Likely high: in the held-back ADU test, actual permits came in at about ${l.ratio} times the estimate, inside the registered band of ${l.low} to ${l.high}. ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`
+    : `Likely high: in the held-back ADU test, actual permits came in below the estimate, inside the registered band. ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
 }
 
 /** The label a result carries before its number: a demoted result's (rule 1) or the ADU "likely high" (rule 2). */

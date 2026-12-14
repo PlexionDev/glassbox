@@ -22,8 +22,17 @@ export const GEO_KINDS: { id: GeoKind; label: string; one: string }[] = [
 ];
 export type PolicyId = "current" | "hb2186" | "sb1346" | "hb2185" | "hb2155" | "adu" | "middle" | "parking" | "tod" | "fees" | "fees_documented";
 export const POLICIES: PolicyId[] = ["current", "hb2186", "sb1346", "hb2185", "hb2155", "middle", "tod", "fees", "fees_documented"];
-/** Policies per workspace state (Phase D): Pennsylvania's library bills; New Hampshire's benchmark runs. */
-export const POLICIES_BY_STATE: Record<string, PolicyId[]> = { PA: POLICIES, NH: ["current", "adu", "middle", "parking", "tod", "fees"] };
+/** The five contest benchmarks and current law: what every state but Pennsylvania offers in the workspace. */
+export const BENCHMARK_POLICIES: PolicyId[] = ["current", "adu", "middle", "parking", "tod", "fees"];
+/**
+ * Every jurisdiction the workspace can open once its bundles are built (D-535): the 50 states and DC but Montana, which
+ * is held back as a sealed test (app/bundles.config.json held_back). Whether a state has its files yet is read from the
+ * site index on screen (lib/scope.ts workspaceStates); a state without them gets the availability panel.
+ */
+export const WORKSPACE_ABBRS = ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN",
+  "MS", "MO", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"] as const;
+/** Policies per workspace state (Phase D): Pennsylvania's library bills; every other state's benchmark runs (D-535). */
+export const POLICIES_BY_STATE: Record<string, PolicyId[]> = Object.fromEntries(WORKSPACE_ABBRS.map((a) => [a, a === "PA" ? POLICIES : BENCHMARK_POLICIES]));
 export const FIRST_YEAR = 1990;
 
 export interface Geo { kind: GeoKind; id: string | null }
@@ -74,9 +83,10 @@ export interface WorkspaceFile {
 export function parseView(search: string, lastYear: number): View {
   const p = new URLSearchParams(search);
   const [k, id] = (p.get("geo") ?? "state").split(":");
-  const state = p.get("state") === "NH" ? "NH" : "PA";
-  // New Hampshire has no county outputs in the committed bundles, so its workspace scopes to the state or a district
-  const kind = (GEO_KINDS.some((g) => g.id === k) && !(state === "NH" && k === "county") ? k : "state") as GeoKind;
+  const asked = (p.get("state") ?? "").toUpperCase();
+  const state = asked in POLICIES_BY_STATE ? asked : "PA";
+  // only Pennsylvania has county outputs in the committed workspace files, so every other state scopes to the state or a district
+  const kind = (GEO_KINDS.some((g) => g.id === k) && !(state !== "PA" && k === "county") ? k : "state") as GeoKind;
   const policy = (POLICIES_BY_STATE[state]! as string[]).includes(p.get("policy") ?? "") ? (p.get("policy") as PolicyId) : "current";
   const economy = (["typical", "expansion", "downturn"].includes(p.get("economy") ?? "") ? p.get("economy") : "typical") as Economy;
   const from = Number(p.get("from")) || FIRST_YEAR;
