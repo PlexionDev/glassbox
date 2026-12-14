@@ -42,7 +42,7 @@ import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { namedCodes, plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers, useStateIndex } from "../useAnswers.ts";
-import { gradeShort } from "../../../lib/coverage.ts";
+import { fiscalFolderOf, gradeShort } from "../../../lib/coverage.ts";
 import { freezeLabel, tagFor } from "../../../lib/freeze.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { NhPencils } from "./NhPencils.tsx";
@@ -205,13 +205,20 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const hasDistricts = levelsFor(st, list).some((l) => l === "house" || l === "senate");
   useEffect(() => {
     let live = true;
-    setNhB(undefined); setNhFiscal(null); setNhFiscalErr(null);
+    setNhB(undefined);
     if (st === "PA") return () => { live = false; };
     if (hasDistricts) loadBundle(fetchReader(`${BASE}bundles/${folder}/districts`)).then((b) => live && setNhB(b)).catch((e: unknown) => live && setErr(String(e)));
     else setNhB(null);
-    fetchReader(`${BASE}bundles/${folder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
     return () => { live = false; };
   }, [st, folder, hasDistricts]);
+  // public budgets only where the site index says the state has them; otherwise the panel says none are worked out
+  const fiscalFolder = st === "PA" ? null : grades ? fiscalFolderOf(st, grades) : folder;
+  useEffect(() => {
+    let live = true;
+    setNhFiscal(null); setNhFiscalErr(null);
+    if (fiscalFolder) fetchReader(`${BASE}bundles/${fiscalFolder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
+    return () => { live = false; };
+  }, [fiscalFolder]);
   const [levelRaw, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
   // the address may name a level this state does not have (read before the index): fall back to its default
   const level: MapLevel = levelRaw === "states" || levelsFor(st, list).includes(levelRaw) ? levelRaw : defaultLevel(st, list);

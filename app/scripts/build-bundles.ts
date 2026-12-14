@@ -541,6 +541,11 @@ export function zoningCounts(run: AnyRec): { assumed: number; borrowed: number; 
   return rows ? { assumed: rows.filter((c) => /no sibling/.test(String(c.basis))).length, borrowed: rows.filter((c) => /^borrowed\b/.test(String(c.basis))).length, of: rows.length } : null;
 }
 
+/** D-543 (statesa lane): beside a transit figure of zero because the run found no homes near a major transit stop. */
+export function todNoStops(name: string): string {
+  return `${name} has no major transit stop in the model's data: no rail or light-rail station, and no bus route running every 15 minutes in both weekday peaks. The transit-oriented benchmark reaches no homes here, so its figure is zero.`;
+}
+
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
   const refs: Record<string, RunRef> = {};
   for (const [k, { run, json }] of Object.entries(runs)) {
@@ -585,7 +590,9 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       lenses: lensesFor(s.abbr, c),
       // D-271 (Paul, 2026-10-22): odds are shown only for results whose method was back-tested (retrocasts for its mechanism).
       back_tested: backTested(labels.rules, mechanism),
-      reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text : null,
+      // D-543 (statesa lane): a state with no station-area homes says why its transit figure is zero (the run's own count).
+      reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text
+        : !na && c.scenario === "tod_benchmark" && sc.station_area_homes === 0 ? todNoStops(s.name) : null,
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
       separate_lines: separateLines(r.run, c, sc),

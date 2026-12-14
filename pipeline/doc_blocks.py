@@ -191,17 +191,20 @@ def overview_read(c: Ctx) -> str:
 
 def overview_coverage(c: Ctx) -> str:
     """D-4xx (docs lane): which states the published tool covers, from the app's bundle index (app/public/bundles/index.json).
-    Pennsylvania is the full-depth state; every other state in the index is listed as working. The lead confirms the list
+    Pennsylvania is the full-depth state; every other complete state in the index is listed as working, and partial
+    states are described together (statesb merge prep: the full list ran the Overview over its word limit). The lead confirms the list
     against the index at the product freeze (the placeholder sentence below says so until then)."""
     states = c.s["idx"].v("/states")
     pa = next(i for i, s in enumerate(states) if s["fips"] == "42")
-    others = [i for i, s in enumerate(states) if s["fips"] != "42"]
+    others = [i for i, s in enumerate(states) if s["fips"] != "42" and (s.get("coverage") or {}).get("level", "complete") == "complete"]
+    partial = any((s.get("coverage") or {}).get("level") == "partial" for s in states)
     names: list = []
     for j, i in enumerate(others):
         names += [", " if 0 < j < len(others) - 1 else (" and " if j else ""), c.text("idx", f"/states/{i}/name")]
     return md(["**Coverage.** ", c.text("idx", f"/states/{pa}/name"), " is covered in full depth: its four bills (each ", Lit("status", "died at the end of the 2025 to 2026 session; analyzed as a proposal"),
                "), every county, municipality and House and Senate district, and the funnel, lenses and public budgets. ", *names, " are working states: statewide and district "
-               "results for the benchmark reforms, without bill-level depth. Other states are being added in turn. "
+               "results for the benchmark reforms, without bill-level depth. ",
+               "The other listed states are partial; each page names what it lacks. " if partial else "Other states are being added in turn. ",
                "[Placeholder for the lead: confirm this list against app/public/bundles/index.json "
                "at the product freeze, then delete this bracket.]"])
 

@@ -1,0 +1,180 @@
+state: Kentucky
+state_fips: "21"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions; LegiScan lists no special session in the window): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text and the enrolled text of every passed bill the hand reading named read by hand"
+  result: "No enacted act touches a lever the model runs for Kentucky. Eight enacted acts touch a housing lever the model does not carry: HB 443 (2024), objective standards applied ministerially to subdivision plats and development plans; HB 388 (2024), a one-year bar on density increases in a consolidated local government's land development code; HB 657 (2024), plats recorded before lots are sold in counties without subdivision rules; HB 160 (2025), qualified manufactured homes allowed in residential zones; HB 321 (2025), planning training and narrower standing to appeal zoning decisions; SB 129 (2025), map amendment review for denser projects and an owner residence rule for leases in single-family zones, both in a county containing a consolidated local government; HB 333 (2026), affordable housing by religious institutions as a permitted use; and HB 607 (2026), an optional lower tax rate on improvements than on land in a consolidated local government's urban service area. Enacted but change no lever: HB 248 (2023) and HB 462 (2024), recovery residence certification; HB 264 (2023, regulatory relief), SB 120 (2023, planned communities), SB 141 (2023, annexation and local revenue), HB 83 (2023, liens and interests in property), SB 52 (2023, county clerk fees; the housing trust fund's share is unchanged), HB 303 and HB 313 (2023, economic development and site programs); HB 18 (2024, source of income and landlord rules), HB 43 (2024, fire protection district hearings), HB 256 (2024, roof strengthening grants and insurance for existing homes), HB 403 (2024, real property boards), HB 456 (2024, sheriff deputies' overtime), HB 472 (2024, receivers for planned communities), HB 478 (2024, demolition waste sites), HB 488 (2024, mortgage amendments), HB 492 (2024, local access to federal tax information), HB 533 and HB 712 (2024, industrial bonds and a regional recreation authority), HB 596 (2024, annexation), SB 259 (2024, a redevelopment partnership's board), SB 164 (2024) and HB 54 (2025, trade licensing hours), HB 40 and HB 563 (2024, water systems); HB 10 (2025, unlawful occupants), HB 27 (2025, yard signs), HB 552 and HB 606 (2025, a trade commission and regional economic development districts), HB 555 (2025, local finance), SB 76 (2025, construction contracts); SB 11 (2026, safe room rebates), SB 20 and SB 192 (2026, local entities), SB 50 (2026, probate and recording fees; the housing trust fund's share is unchanged), HB 392 (2026, local contracts), HB 518 (2026, local business taxes), HB 565 (2026, fire code enforcement), HB 571 (2026, light pollution near farmland), HB 577 (2026, early-stage company programs) and HB 651 (2026, water project funding). No passed bill in the window sets ADU, missing-middle, transit-area, parking or fee rules."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislative Research Commission's enrolled acts on apps.legislature.ky.gov (robots read, root allowed)."
+laws:
+  - id: KY-HB443-2024
+    reach: "every planning unit's subdivision and development plan rules under KRS Chapter 100 (statewide)"
+    mandate: mandate
+    law: "HB 443 (2024), land use"
+    citation: "2024 Ky. Acts ch. 34 (HB 443); creates a new section of KRS Chapter 100"
+    session_law: "HB 443 (2024), ch. 34"
+    status: enacted
+    enacted: "2024-04-04"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 2: takes effect July 1, 2025. Signed 2024-04-04 and assigned chapter 34 (the act's own text and LegiScan's record)."
+    levers: [approval_process]
+    treatment: not_modelled
+    text: "2024-HB443"
+    reading: "Local rules under KRS Chapter 100 for subdivision plats and development plans must be objective standards applied ministerially; rules for development plans (not plats) may allow discretion only when an applicant seeks a deviation or the approving authority finds, on substantial evidence, that strict application would pose a specific threat to public health, safety or welfare."
+    reason: "A rule on how plats and plans are reviewed; the model has no lever for objective standards or ministerial review (its approval clock runs only for listed states' own laws). Likely bias: down (review of subdivisions gets more certain from the middle of 2025, which the trend cannot fully show)."
+    bias: down
+    quotes:
+      - {what: "the rule", quote: "in the form of objective standards that shall be applied ministerially."}
+      - {what: "effective date", quote: "This Act takes effect on July 1, 2025."}
+  - id: KY-HB388-2024
+    reach: "each consolidated local government in the Commonwealth"
+    mandate: mandate
+    law: "HB 388 (2024), local government, Section 12"
+    citation: "2024 Ky. Acts ch. 181 (HB 388), Section 12 (uncodified)"
+    session_law: "HB 388 (2024), ch. 181"
+    status: enacted
+    enacted: "2024-04-12"
+    effective_date: "2024-04-12"
+    effective_basis: "Section 14: emergency clause, Sections 11 and 12 take effect on becoming law; the veto was overridden April 12, 2024 (the act's own text; chapter 181)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-HB388"
+    reading: "From the act's effective date to April 15, 2025, a consolidated local government could not amend its land development code to raise the allowed residential density per acre or per unit in any zoning district (map amendments under existing classifications were still allowed), and its mayor had to review the planning statutes and the code's residential zoning."
+    reason: "A temporary bar on raising density in consolidated local governments' codes; the model has no lever for it. Likely bias: none (it ended April 15, 2025, inside the 2023 to 2025 years the trend already shows)."
+    bias: none
+    quotes:
+      - {what: "the bar", quote: "No consolidated local government shall amend its land development code zoning"}
+      - {what: "the end date", quote: "after the effective date of this Act and prior to April 15, 2025."}
+  - id: KY-HB657-2024
+    reach: "sales of subdivided land in counties that have not adopted subdivision regulations under KRS Chapter 100"
+    mandate: mandate
+    law: "HB 657 (2024), transfers of land"
+    citation: "2024 Ky. Acts ch. 205 (HB 657); creates a new section of KRS Chapter 382"
+    session_law: "HB 657 (2024), ch. 205"
+    status: enacted
+    enacted: "2024-04-18"
+    effective_date: "2024"
+    effective_basis: "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2024 session adjourned; the day was not read. Signed 2024-04-18 and assigned chapter 205 (the act's own text and LegiScan's record)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-HB657"
+    reading: "In counties without subdivision regulations under KRS Chapter 100, an owner may not sell or transfer a lot in a subdivision by reference to a plat until the plat is recorded with the county clerk at the subdivider's expense; such a sale is void unless the plat is later recorded (a contract or option to buy may be recorded if the plat is later recorded), and a violation carries a fine on conviction of $100 to $500 per lot."
+    reason: "A recording step for lot sales in counties without subdivision rules; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the rule", quote: "before the plat has been recorded at the expense of the subdivider"}
+  - id: KY-HB160-2025
+    reach: "every city and county government engaged in planning and zoning under KRS Chapter 100 (statewide)"
+    mandate: mandate
+    law: "HB 160 (2025), manufactured housing"
+    citation: "2025 Ky. Acts ch. 154 (HB 160); amends KRS 100.348"
+    session_law: "HB 160 (2025), ch. 154"
+    status: enacted
+    enacted: "2025-04-01"
+    effective_date: "2026-07-01"
+    effective_basis: "Section 2: takes effect July 1, 2026. Signed 2025-04-01 and assigned chapter 154 (the act's own text and LegiScan's record)."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    text: "2025-HB160"
+    reading: "A local government may not exclude qualified manufactured homes from any residential zone that allows single-family homes, discriminate against them, or impose foundation rules that conflict with their structural design or state installation law; compatibility standards are limited to listed features no stricter than for site-built homes; homes in land-lease communities, and narrower homes where the lot cannot fit the minimum size, may qualify."
+    reason: "Manufactured homes are outside the permit measure, and the model's manufactured housing lever is not run for any state's own law. Likely bias: none for permits."
+    bias: none
+    quotes:
+      - {what: "the bar", quote: "a local government shall not adopt or enforce any"}
+      - {what: "foundations", quote: "Imposes foundation requirements on manufactured homes that:"}
+      - {what: "effective date", quote: "This Act takes effect July 1, 2026."}
+  - id: KY-HB321-2025
+    reach: "every planning unit and board of adjustment under KRS Chapter 100 (statewide)"
+    mandate: mandate
+    law: "HB 321 (2025), planning and zoning"
+    citation: "2025 Ky. Acts ch. 83 (HB 321); repeals and reenacts KRS 147A.027 in KRS Chapter 100, amends KRS 100.347"
+    session_law: "HB 321 (2025), ch. 83"
+    status: enacted
+    enacted: "2025-03-25"
+    effective_date: "2025"
+    effective_basis: "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2025 session adjourned; the day was not read. Signed 2025-03-25 and assigned chapter 83 (the act's own text and LegiScan's record)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2025-HB321"
+    reading: "Planning commissioners, board of adjustment members and planning staff must take at least one hour of training on how planning and zoning affect housing supply and accessibility, and an appeal of a board of adjustment, planning commission or map amendment decision may be brought only by a person or entity that owns real property in the same zone as the subject property."
+    reason: "Training and narrower standing to appeal zoning decisions; the model has no lever for them. Likely bias: down (small: fewer appeals of approvals, which the trend cannot show)."
+    bias: down
+    quotes:
+      - {what: "housing supply training", quote: "one (1) additional hour of training on the impact of planning and zoning"}
+      - {what: "standing to appeal", quote: "final action of the board of adjustment and that owns real property"}
+  - id: KY-SB129-2025
+    reach: "a county containing a consolidated local government (the act names no county)"
+    mandate: mandate
+    law: "SB 129 (2025), property, Sections 3, 4 and 9"
+    citation: "2025 Ky. Acts ch. 56 (SB 129), Sections 3, 4 and 9; creates new sections of KRS Chapters 100 and 383 and of KRS 100.401 to 100.419"
+    session_law: "SB 129 (2025), ch. 56"
+    status: enacted
+    enacted: "2025-03-24"
+    effective_date: "2025"
+    effective_basis: "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2025 session adjourned; the day was not read. Signed 2025-03-24 and assigned chapter 56 (the act's own text and LegiScan's record)."
+    levers: [land_use, adu]
+    treatment: not_modelled
+    text: "2025-SB129"
+    reading: "In a county containing a consolidated local government, a residential project with multifamily housing (any type other than single-family homes and ADUs) in a zone that did not allow multifamily homes on January 1, 2025 must go through the full map amendment process with legislative body approval if it would lengthen fire or emergency medical response times or cut nearby road level of service a full grade or below grade D; and on a lot in such a zone holding a single-family home and any other unit (an ADU or another home), a unit may be newly leased only if the owner lives on the lot. A planning commission under KRS 100.401 to 100.419 may not waive or amend a binding element the legislative body added without its approval."
+    reason: "Added review for denser projects and an owner residence rule in a county containing a consolidated local government; the model has no lever for them. Likely bias: up (small: leaving out a restriction in one class of county overstates the path a little)."
+    bias: up
+    quotes:
+      - {what: "map amendment review", quote: "shall be treated as if it were an amendment to the zoning map,"}
+      - {what: "owner residence rule", quote: "a property owner shall not lease or allow to be occupied any"}
+  - id: KY-HB333-2026
+    reach: "every planning unit under KRS Chapter 100, for qualifying projects of religious institutions (statewide)"
+    mandate: mandate
+    law: "HB 333 (2026), housing"
+    citation: "2026 Ky. Acts ch. 37 (HB 333); creates a new section of KRS Chapter 100"
+    session_law: "HB 333 (2026), ch. 37"
+    status: enacted
+    enacted: "2026-04-07"
+    effective_date: "2026"
+    effective_basis: "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2026 session adjourned; the day was not read. Signed 2026-04-07 and assigned chapter 37 (the act's own text and LegiScan's record)."
+    levers: [land_use, approval_process]
+    treatment: not_modelled
+    text: "2026-HB333"
+    reading: "Affordable housing (for households at or under 80% of area median income, kept so for 15 years by recorded agreement) built by or for a religious institution on land it bought before January 1, 2026 is a permitted use with only ministerial review, if it has 24 or fewer units (and no more than 24 such units on the institution's parcels within half a mile) and sits in a commercial or business zone, in a residential zone next to a state primary road and a commercial, business or industrial parcel, or in a former school building; homeless shelters run by religious institutions are permitted in commercial, business and industrial zones."
+    reason: "A by-right path for a narrow class of projects; the model has no lever for it. Likely bias: down (small: a few projects the trend cannot show)."
+    bias: down
+    quotes:
+      - {what: "permitted use", quote: "Affordable housing developed by a religious developer shall be considered a permitted use"}
+      - {what: "size limit", quote: "The development contains twenty-four (24) or fewer units;"}
+  - id: KY-HB607-2026
+    reach: "the council of each consolidated local government, in the area that formerly made up the city of the first class (an option)"
+    mandate: opt-in
+    law: "HB 607 (2026), consolidated local governments, Section 7"
+    citation: "2026 Ky. Acts ch. 165 (HB 607), Section 7; amends KRS 67C.147"
+    session_law: "HB 607 (2026), ch. 165"
+    status: enacted
+    enacted: "2026-04-14"
+    effective_date: "2026"
+    effective_basis: "No effective date section or emergency clause, so under Section 55 of the Kentucky Constitution it took effect 90 days after the 2026 session adjourned; the day was not read. The veto was overridden April 14, 2026 and the act assigned chapter 165 (the act's own text and LegiScan's record)."
+    levers: [property_tax]
+    treatment: not_modelled
+    text: "2026-HB607"
+    reading: "A consolidated local government council may by ordinance split real property into land and improvements in the area that formerly made up the city of the first class and levy a lower tax rate on improvements than on land, with the compensating rate figured on the two rates together and the homestead exemption applied to improvements first."
+    reason: "An optional property tax structure that would lower the tax on new buildings where adopted; the model has no lever for property tax structure, and no adoption is known from the texts read. Likely bias: unknown."
+    bias: unknown
+    quotes:
+      - {what: "the option", quote: "may by ordinance adopt the following two (2) distinct subclassifications of real property"}
+      - {what: "lower rate on buildings", quote: "The rate levied on improvements may be lower than the rate levied on land."}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SB 129 (2025) restricts leasing on lots with an ADU in a county containing a consolidated local government; it does not allow ADUs."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 730 passed titles of the 2023 to 2026 regular sessions and twelve more enrolled acts through the guard (SB 52, HB 303, HB 313 of 2023; HB 403, HB 488, HB 492, HB 533, HB 712, SB 259 of 2024; HB 552, HB 606 of 2025; HB 577 of 2026). Read HB 443, HB 388, HB 657, HB 160, HB 321, SB 129, HB 333 and HB 607 line by line against their entries (reach, mandate, reading, quotes, chapters, signing or override dates, effective date sections and emergency clauses); checked the benchmark rows and wording."
+  corrections:
+    - "Added HB 607 (2026), Section 7: an opt-in lower tax rate on improvements than on land in a consolidated local government's former first-class city area, as a not modelled property tax law; the draft had listed the act as changing no lever."
+    - "SB 129 reach, reading, reason and the ADU benchmark note no longer name a county the act does not name; they say a county containing a consolidated local government. The reading adds the definition of multifamily housing, the response time test as written, and Section 9 on binding elements."
+    - "HB 388 reach no longer cites a chapter the act does not cite."
+    - "HB 443 reading now says the discretion exceptions apply to development plans only, plats being purely ministerial."
+    - "HB 321 bias changed from none to down: narrower standing to appeal approvals eases building, which the trend cannot show."
+    - "HB 657 and HB 333 readings completed (recordable sale contracts and the fine on conviction; the half-mile cumulative 24-unit cap and the adjacency test as written)."
+    - "Screen result names the newly read acts set aside."
+  verdict: passed
