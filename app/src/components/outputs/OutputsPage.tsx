@@ -119,7 +119,7 @@ export function OutputsPage() {
     </nav>
   );
 
-  if (wv.state !== "PA") return <main className="out-page">{toolbar}<p className="out-note">Outputs are built for Pennsylvania only: New Hampshire's outputs are not available yet.</p></main>;
+  if (wv.state !== "PA") return <main className="out-page">{toolbar}<p className="out-note">Outputs are built for Pennsylvania only: this state's outputs are not available yet.</p></main>;
   if (err) return <main className="out-page">{toolbar}<p role="alert" className="out-note">The outputs page could not load its files: {err}</p></main>;
   if (!docKind) return <StandingIndex toolbar={toolbar} base={base} />;
   if (!built) return <main className="out-page">{toolbar}<p aria-live="polite" className="out-note">Building the document.</p></main>;

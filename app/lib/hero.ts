@@ -17,6 +17,7 @@ import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
 import { POLICIES_BY_STATE } from "./workspace.ts";
+import { WORKSPACE_STATES } from "./scope.ts";
 
 export type Level = "counties" | "house" | "senate";
 export const LEVELS: { id: Level; label: string; one: string }[] = [
@@ -174,10 +175,13 @@ export function coverageLine(sc: ScorecardLike | null): string | null {
  * national map for a state with its current-law path only, or before a state is chosen. `note` says where, for the
  * button's description.
  */
-export function fullResult(base: string, state: string, c: Choice | null, e: Economy): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
+export function fullResult(base: string, state: string, c: Choice | null, e: Economy, hasPages?: boolean): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
   const econ = e !== "typical" ? `&economy=${e}` : "";
   if (state === "US") return { href: `${base}national/`, note: "Opens the national map: every state's current-law path in a table.", kind: "national" };
-  const policies = POLICIES_BY_STATE[state] as string[] | undefined;
+  // D-535: every state with bill and reform results opens in the workspace (hasPages: the site index lists it)
+  // without the site index, only the states built before the rollout (the workspace's static list) count as having pages
+  const pages = hasPages ?? WORKSPACE_STATES.some((s) => s.abbr === state);
+  const policies = pages ? POLICIES_BY_STATE[state] as string[] | undefined : undefined;
   if (policies && (!c || policies.includes(c.id))) {
     return { href: `${base}workspace/?state=${state}&geo=state${c ? `&policy=${c.id}` : ""}${econ}`, note: "Opens the workspace with this state, bill or reform and economy: permit history, five-year ranges, the map and every district.", kind: "workspace" };
   }

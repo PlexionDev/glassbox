@@ -61,6 +61,18 @@ const SPEC: Record<string, { src: Src; ptr: string; rule: DisplayFigure["rule"];
   // D-480: the published figure is the median over the draws (D-230), with its 80% range; the lever panel reads these
   fee_response_p10: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p10", rule: "dp2", dp: 2 },
   fee_response_p50: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p50", rule: "dp2", dp: 2 },
+  // D-535: counts and the remaining rows behind the calm-and-bust table (app/lib/rangeHold.ts); results already on record
+  n_state_all_5y: { src: "hum", ptr: "/criteria/0/rows/12/n_obs", rule: "int" },
+  states_state_all_5y: { src: "hum", ptr: "/criteria/0/rows/12/n_independent_cases", rule: "int" },
+  n_county_all_5y: { src: "hum", ptr: "/criteria/0/rows/0/n_obs", rule: "int" },
+  n_state_all_origins_5y: { src: "hum", ptr: "/criteria/0/rows/22/n_obs", rule: "int" },
+  county_all_origins_5y: { src: "hum", ptr: "/criteria/0/rows/21/coverage_80", rule: "pct", dp: 1 },
+  n_county_all_origins_5y: { src: "hum", ptr: "/criteria/0/rows/21/n_obs", rule: "int" },
+  n_bust_state_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/state/rows", rule: "int" },
+  states_bust_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/state/clusters", rule: "int" },
+  n_bust_state_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/state/rows", rule: "int" },
+  n_bust_county_y1_5: { src: "e188", ptr: "/humming_criteria/y1_5/freeze3/1_calibration/county/rows", rule: "int" },
+  n_bust_county_y2_6: { src: "e188", ptr: "/humming_criteria/y2_6/freeze3/1_calibration/county/rows", rule: "int" },
   fee_response_p90: { src: "run", ptr: "/scenarios/4/implied_output_response_per_1pct_cost_cut/p90", rule: "dp2", dp: 2 },
 };
 

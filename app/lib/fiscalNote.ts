@@ -14,6 +14,7 @@
  * Inputs/outputs: plain values; no I/O.
  */
 import { RANGE_CHANCE } from "./knownFacts.ts";
+import { FISCAL_NOTE_CSS } from "../src/theme/print-styles.ts";
 import { dollars, fiscalView, scenarioFor, type Cell, type FiscalBundle, type FiscalPick } from "./fiscal.ts";
 import type { AnswersFile } from "./answers.ts";
 import { resultLabel, type LockedAdu } from "./resultLabels.ts";
@@ -120,11 +121,10 @@ export function noteText(d: NoteDoc): string {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A Word-readable page (save as .doc): black on white, the note's sections in order, no script. */
 export function noteHtml(d: NoteDoc): string {
-  const css = "body{font-family:'Times New Roman',serif;font-size:12pt;color:#000;background:#fff;margin:1in}h1{font-size:13pt;text-align:center;margin:0}h2{font-size:12pt;margin:14pt 0 2pt}p{margin:0 0 6pt}.by{text-align:center;font-size:10pt;margin:2pt 0 10pt}.id{display:flex;justify-content:space-between;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:6pt 0}th,td{border:1px solid #000;padding:3pt 5pt;text-align:left;vertical-align:top}caption{text-align:left;font-size:10.5pt;margin-bottom:3pt}.foot{font-size:10pt;margin-top:14pt}";
   const id = `<p class="id">${d.idLine.map(([k, v]) => `<span>${esc(k)} ${esc(v)}</span>`).join(" &nbsp; ")}</p>`;
   const table = d.table ? `<table><caption>${esc(d.table.caption)}</caption><thead><tr>${d.table.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${d.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table>` : "";
   const secs = d.sections.map((s) => `<h2>${esc(s.head)}</h2>${s.paras.map((p) => `<p>${esc(p)}</p>`).join("")}${s.list ? `<ul>${s.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}`).join("");
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(`${d.heading}: ${d.idLine[0]![0]} ${d.idLine[0]![1]}`)}</title><style>${css}</style></head><body><h1>${esc(d.heading)}</h1><p class="by">${esc(d.byline)}</p>${id}${d.status ? `<p>${esc(d.status)}</p>` : ""}${table}${secs}<h2>PREPARED BY:</h2><p>${esc(d.prepared.join(", "))}</p><h2>DATE:</h2><p>${esc(d.date)}</p><p class="foot">${esc(d.footer)}</p></body></html>\n`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(`${d.heading}: ${d.idLine[0]![0]} ${d.idLine[0]![1]}`)}</title><style>${FISCAL_NOTE_CSS}</style></head><body><h1>${esc(d.heading)}</h1><p class="by">${esc(d.byline)}</p>${id}${d.status ? `<p>${esc(d.status)}</p>` : ""}${table}${secs}<h2>PREPARED BY:</h2><p>${esc(d.prepared.join(", "))}</p><h2>DATE:</h2><p>${esc(d.date)}</p><p class="foot">${esc(d.footer)}</p></body></html>\n`;
 }
 
 /** The note's inputs from the committed bundles: the bill's published answer and run, and its public budgets, statewide. */
