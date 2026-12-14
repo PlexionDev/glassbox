@@ -157,6 +157,7 @@ TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new
                     r"""|from\s+["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']|require\(\s*["'](?:node:)?(?:http|https|net|tls|http2)["']\s*\)"""
                     r"""|import\(\s*["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']\s*\)""")
 TS_ALLOW = {
+    "tests/app/record-lane.test.ts": ("names sendBeacon only to assert the record pages never send anything", None),
     "app/lib/loader.ts": ("fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom "
                           "headers; the browser sets its own agent; no telemetry", ["fetch("]),
     "app/src/components/MarketContext.tsx": ("the market context tab reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "
