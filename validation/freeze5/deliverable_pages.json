@@ -63,7 +63,7 @@
   }
  },
  "anchored_numbers": {
-  "total": 1152037,
+  "total": 1289985,
   "files": 175,
   "pdfs": 86,
   "problems": 0,
@@ -79,10 +79,10 @@
    "levers_problems": 529314,
    "market_bundle_problems": 736,
    "next_funnel_problems": 12990,
-   "place_problems": 0,
+   "place_problems": 130712,
    "scorecard_problems": 69,
    "state_panel_problems": 16841,
-   "workspace_problems": 103839
+   "workspace_problems": 111075
   },
   "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 (place and workspace checks read them where present; D-417); this record was made with the full local data setup."
  }
