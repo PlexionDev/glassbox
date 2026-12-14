@@ -42,7 +42,7 @@ import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { namedCodes, plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers, useStateIndex } from "../useAnswers.ts";
-import { gradeShort } from "../../../lib/coverage.ts";
+import { fiscalFolderOf, gradeShort } from "../../../lib/coverage.ts";
 import { freezeLabel, tagFor } from "../../../lib/freeze.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { NhPencils } from "./NhPencils.tsx";
@@ -210,13 +210,20 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const hasDistricts = levelsFor(st, list).some((l) => l === "house" || l === "senate");
   useEffect(() => {
     let live = true;
-    setNhB(undefined); setNhFiscal(null); setNhFiscalErr(null);
+    setNhB(undefined);
     if (st === "PA") return () => { live = false; };
     if (hasDistricts) loadBundle(fetchReader(`${BASE}bundles/${folder}/districts`)).then((b) => live && setNhB(b)).catch((e: unknown) => live && setErr(String(e)));
     else setNhB(null);
-    fetchReader(`${BASE}bundles/${folder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
     return () => { live = false; };
   }, [st, folder, hasDistricts]);
+  // public budgets only where the site index says the state has them; otherwise the panel says none are worked out
+  const fiscalFolder = st === "PA" ? null : grades ? fiscalFolderOf(st, grades) : folder;
+  useEffect(() => {
+    let live = true;
+    setNhFiscal(null); setNhFiscalErr(null);
+    if (fiscalFolder) fetchReader(`${BASE}bundles/${fiscalFolder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
+    return () => { live = false; };
+  }, [fiscalFolder]);
   const [levelRaw, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
   // the address may name a level this state does not have (read before the index): fall back to its default
   const level: MapLevel = levelRaw === "states" || levelsFor(st, list).includes(levelRaw) ? levelRaw : defaultLevel(st, list);
@@ -624,7 +631,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
           {choice?.mechanism === "tod" && <p className="ws-caveat" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
-          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
+          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : st === "PA" && na && !triple(forecast?.addedFive ?? null) ? <span className="ws-na" data-not-available="figure">{na}</span> : <>{st === "PA"
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />

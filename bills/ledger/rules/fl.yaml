@@ -1,0 +1,449 @@
+state: Florida
+state_fips: "12"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions and the special sessions of those years): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (1,256 across the window's sessions) read by hand for housing laws the rule missed; each passed match's enrolled text read by hand on the Legislature's own site. The text layer of the enrolled texts keeps struck words beside new ones with no mark, so quotes are taken only from lines added whole by the act, from lines the act leaves unchanged, or from lines whose words the title confirms as new."
+  result: "One enacted act touches a model lever: SB 102 (2023, the Live Local Act, as amended by SB 328 of 2024 and SB 1730 of 2025), which requires every county and municipality to allow multifamily and mixed use rental housing with at least 40 percent affordable units on commercial, industrial and mixed use land, without rezoning and with administrative approval, from July 1, 2023 until October 1, 2033. Enacted acts that touch a housing lever the model does not run: HB 1389 (2026, Live Local on public and religious land, with farms, open space districts, critical areas and easement land excluded; its companion SB 962 of 2026 is read inside its entry); SB 812 (2024, building permits before a final plat); HB 267 (2024, building permit review times); HB 479 (2024, transportation impact fees); SB 1080 (2025, development permit timelines, refunds and impact fee increases); SB 180 (2025, no new limits on building after hurricanes, no impact fees on like for like rebuilding); SB 784 (2025, administrative plat approval); SB 1526 (2024, demolition and rebuilding of coastal buildings); HB 803 (2026, offsite built homes as of right); HB 927 (2026, preapplication programs and deemed approval); HB 399 (2026, application fees, compatibility denials and offsite built homes); SB 1434 (2026, housing on environmentally impacted land in the largest counties); HB 1329 (2026, impact fee studies); SB 686 (2026, agricultural enclaves); HB 7031 (2025, tax exemptions for affordable housing on public land); SB 360 (2023, construction defect claims); HB 623 (2024, builder warranties); SB 7054 (2024, private activity bond allocation with half first to affordable housing); SB 1456 (2024, Keys evacuation counts and workforce housing money); SB 678 (2023, transportation land given for affordable housing). Enacted but change no lever: SB 1604 (2023, planning periods and the exceptions to the design rule for one and two family homes); HB 89 (2023, no plan changes after a permit issues); HB 327 (2023, fire sprinkler permits); SB 170 (2023), SB 540 (2023), SB 718 (2023) and SB 1628 (2024) on local ordinances, plan challenges, annexation and referenda; HB 1379 (2023, environmental protection); HB 1209 (2023) and HB 273 (2026) on rural and special district grants; HB 7063 (2023) and HB 7073 (2024) tax packages (HB 7073 adjusts the Live Local tax exemptions read inside SB 328); HB 7031 (2026, a regular session update to the state's adoption of the Internal Revenue Code, not a tax package); the budget implementing acts SB 2502 (2023), HB 5003 (2024), SB 2502 (2025) and HB 5003 (2026); SB 770 (2024, property assessed improvement financing); HB 481 (2024, HVAC warranties); HB 429 (2024, timeshares); HB 613 (2024, mobile home park lot tenancies); HB 683 (2025, synthetic turf and public works); HB 733 (2025, brownfields); HB 1123 (2025, sewer funds); SB 796 (2025, wastewater permits); SB 582 (2025, historic demolition fines); SB 584 (2025, housing for young adults leaving foster care); SB 7004 (2025, public records); HB 589 (2026, septic permits); HB 929 (2026, chickees); SB 824 (2026, school land inventories); SB 594 (2026, local housing assistance plans and mobile home lot rent); SB 1602 (2026, a landlord pilot for veterans); SB 1614 (2026, building code fund use); HB 1293 (2026, fraudulent entry of homes); SB 1134 (2026), SB 1180 (2026), SB 302 (2026) and SB 848 (2026); HB 755 (2026, Keys land purchases and bond rules); HB 167 (2026, phosphate mine notices); HB 551 (2025, fire alarm and sprinkler permits); SB 322 (2025, unlawful occupants of commercial property); the general appropriations acts SB 2500 (2023), HB 5001 (2024), SB 2500 (2025) and HB 5001 (2026, passed in a special session), which fund state housing trust programs (SAIL, SHIP, Hometown Heroes) but set no supply rule. HJR 1215 (2025) is a joint resolution, not a law. Special session acts whose numbers repeat regular session bills cannot be fetched by number, so they were judged by title only (not a refusal): SB 2 of the 2023 second special session (emergency response) and HB 1 of the 2023 third special session (disaster relief), either of which may carry hurricane housing money; HB 7031 of the 2026 fifth special session (taxation), which may touch the Live Local tax exemption; HB 1 and SB 4 of the 2026 sixth special session (homestead property tax relief and administration, owner tax relief only); and SB 2, SB 4 and SB 6 of the 2025 third special session (immigration). No entry depends on them. The regular session HB 1 (2023, education) and SB 2 (2023, a claim bill) were read instead."
+access_reading: "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the enrolled texts on flsenate.gov; no read was refused."
+laws:
+  - id: FL-SB102-2023
+    reach: "every county (s. 125.01055(7)) and every municipality (s. 166.04151(7)), on land zoned commercial, industrial or mixed use; not in airport impacted areas, working waterfront zoned industrial, the Wekiva Study Area or the Everglades Protection Area, and not administratively approved within a quarter mile of a military installation (the last four from SB 328 and SB 1730)"
+    mandate: mandate
+    law: "SB 102 (2023), the Live Local Act, as amended by SB 328 (2024) and SB 1730 (2025)"
+    citation: "Laws of Florida ch. 2023-17 (SB 102), adding s. 125.01055(7) and s. 166.04151(7), F.S.; amended by ch. 2024-188 (SB 328) and ch. 2025-172 (SB 1730); the subsections expire October 1, 2033"
+    session_law: "Laws of Florida ch. 2023-17; ch. 2024-188; ch. 2025-172"
+    status: enacted
+    enacted: "2023-03-29"
+    effective_date: "2023-07-01"
+    effective_basis: "Approved by the Governor March 29, 2023 (LegiScan history); section 49 of the act makes it take effect July 1, 2023, except as otherwise provided, the date used here. SB 328 took effect on becoming law (approved May 16, 2024) and SB 1730 on July 1, 2025 (approved June 23, 2025). Each subsection expires October 1, 2033."
+    levers: [commercial_by_right, parking]
+    treatment: applied
+    lever_flag: {flag: commercial-by-right, value: fl}
+    register_id: FL-SB102-2023
+    also_counts: "The Florida variant's yearly rate per commercial parcel is calibrated on Live Local's own starts in Florida, so it counts the act as amended through 2026; its parcel base is commercial land only, leaving out industrial and mixed use land the act also covers. The act's tax exemptions, tax credits, surplus land lists, rent control preemption and funding parts are not in the variant, nor are the later parking, height and moratorium changes as separate terms (they act only through the calibrated rate)."
+    text: "2023-S102"
+    reading: "From July 1, 2023 every county and municipality must allow multifamily and mixed use residential housing on land zoned commercial, industrial or mixed use when at least 40 percent of the rental units stay affordable for 30 years, without a rezoning, plan amendment, variance or special exception, at the highest density allowed in the jurisdiction and up to the tallest height allowed within a mile (at least three stories), with administrative approval. SB 328 (2024) bars limits on floor area ratio below 150 percent of the highest allowed, lets a county or city limit height next to single family neighborhoods to 150 percent of the tallest adjacent building (or the highest allowed or 3 stories), removes the parking minimum for mixed use projects in a recognized transit oriented area, excludes airport areas and bars administrative approval within a quarter mile of a military installation. SB 1730 (2025) measures density, height and floor area against the higher of current rules or those of July 1, 2023, sets that height limit at no more than 10 stories, adds planned unit developments and demolition by administrative approval, caps the nonresidential share required at 10 percent, limits building moratoria to 90 days in 3 years and replaces SB 328's mandatory 20 percent parking cut with a 15 percent cut on the applicant's request near a transit stop or major hub or where other parking lies within 600 feet."
+    quotes:
+      - {what: "county duty", quote: "(7) (a) A county must authorize multifamily and mixed-use"}
+      - {what: "municipal duty", quote: "(7)(a) A municipality must authorize multifamily and mixed"}
+      - {what: "administrative approval", quote: "board of county commissioners is required if the development"}
+      - {what: "effective date", quote: "becoming a law, this act shall take effect July 1, 2023."}
+  - id: FL-HB1389-2026
+    reach: "every county and municipality, for the Live Local rule on land owned by a county, municipality or school district and on religious institution land of more than 3 acres"
+    mandate: mandate
+    law: "HB 1389 (2026), Affordable Housing (with its companion SB 962, 2026)"
+    citation: "Laws of Florida ch. 2026-179 (HB 1389), amending s. 125.01055(7) and s. 166.04151(7), F.S.; companion ch. 2026-163 (SB 962)"
+    session_law: "Laws of Florida ch. 2026-179"
+    status: enacted
+    enacted: "2026-06-26"
+    effective_date: "2026-07-01"
+    effective_basis: "Approved by the Governor June 26, 2026 (LegiScan history); section 13 makes the act take effect July 1, 2026, the date used here."
+    levers: [commercial_by_right, public_land]
+    treatment: not_modelled
+    reason: "The Florida variant runs Live Local on commercial parcels at the rate seen before this act; the new public and religious land is outside its parcel base, while the farm, open space, critical area and easement exclusions take some commercial land out of the rule. Likely bias: unknown (small, in force after the trend years; the widening and the narrowing pull opposite ways)."
+    bias: unknown
+    text: "2026-H1389"
+    reading: "Extends the Live Local rule to land owned by a county, municipality or school district (with that body a party to the application) and to land of more than 3 acres owned by a religious institution with a house of worship there for 10 years, and bars height limits through setbacks or stepbacks. It also narrows the rule: land used as a farm is not commercial or industrial use (applying back to January 1, 2024), and the rule does not reach open space districts in existence before July 1, 2026, areas of critical state concern or land under a conservation easement; until July 1, 2030 a project may not be refused for joining parcels under common control split by no more than 15 feet of land. (The exclusion of residential recreation areas came earlier, from SB 1730.)"
+    quotes:
+      - {what: "county duty", quote: "(7)(a)1. A county must authorize multifamily and mixed-use"}
+      - {what: "setbacks", quote: "means, such as establishing setbacks or stepbacks by height, or"}
+      - {what: "effective date", quote: "Section 13. This act shall take effect July 1, 2026."}
+  - id: FL-SB812-2024
+    reach: "each county of 75,000 residents or more and each municipality of 10,000 residents or more with 25 acres or more of contiguous land planned for residential development"
+    mandate: mandate
+    law: "SB 812 (2024), Expedited Approval of Residential Building Permits"
+    citation: "Laws of Florida ch. 2024-210 (SB 812), creating s. 177.073, F.S."
+    session_law: "Laws of Florida ch. 2024-210"
+    status: enacted
+    enacted: "2024-05-29"
+    effective_date: "2024-10-01"
+    effective_basis: "Approved May 29, 2024 (LegiScan history) and in force on becoming law (section 2); covered local governments must create the program by October 1, 2024, the date used here, and widen it by December 31, 2027."
+    levers: [approval_process]
+    treatment: not_modelled
+    reason: "A rule on issuing building permits before a final plat; the model has no lever for it. Likely bias: down (earlier permits in large subdivisions)."
+    bias: down
+    text: "2024-S812"
+    reading: "Covered counties and municipalities must create a program to issue building permits for a residential subdivision or planned community before the final plat is recorded, for up to 50 percent of planned homes from October 1, 2024 and up to 75 percent by December 31, 2027."
+    quotes:
+      - {what: "first deadline", quote: "(2)(a) By October 1, 2024, the governing body of a county"}
+      - {what: "50 percent", quote: "the percentage of planned homes, not to exceed 50 percent of the"}
+      - {what: "later deadline", quote: "(c) By December 31, 2027, the governing body of a county"}
+  - id: FL-HB267-2024
+    reach: "every local building department (statewide)"
+    mandate: mandate
+    law: "HB 267 (2024), Building Regulations"
+    citation: "Laws of Florida ch. 2024-191 (HB 267), amending ss. 553.79, 553.791 and 553.792, F.S., among others"
+    session_law: "Laws of Florida ch. 2024-191"
+    status: enacted
+    enacted: "2024-05-16"
+    effective_date: "2025-01-01"
+    effective_basis: "Approved May 16, 2024 (LegiScan history); section 9 makes the act take effect January 1, 2025 except as otherwise provided, the date used here."
+    levers: [approval_clock]
+    treatment: not_modelled
+    reason: "A building permit review clock; the model's approval clock variants carry other states' laws only. Likely bias: down (small)."
+    bias: down
+    text: "2024-H267"
+    reading: "Replaces locally set review times with statutory deadlines in s. 553.792(1)(a): 30 business days for homes under 7,500 square feet, 60 business days for larger homes, nonresidential buildings under 25,000 square feet, multifamily buildings of up to 50 units, site plans and plats, 12 for master permits and 10 for homes rebuilt with disaster recovery grants. The existing cut of 10 percent of the permit fee for each business day late stays, with new exceptions, and a 20 percent cut per day late applies to revisions. Where a private provider certifies the plans, the application is deemed approved as a matter of law if the building official gives no notice of deficiencies within 10 days."
+    quotes:
+      - {what: "30 day deadline", quote: "1. Within 30 business days after receiving a complete and"}
+      - {what: "deemed approval", quote: "application is deemed approved as a matter of law, and the local"}
+      - {what: "effective date", quote: "this act becoming a law, this act shall take effect January 1,"}
+  - id: FL-HB479-2024
+    reach: "every county and municipality that charges transportation impact or mobility fees"
+    mandate: mandate
+    law: "HB 479 (2024), Alternative Mobility Funding Systems and Impact Fees"
+    citation: "Laws of Florida ch. 2024-266 (HB 479), amending ss. 163.3164, 163.3180 and 163.31801, F.S."
+    session_law: "Laws of Florida ch. 2024-266"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-10-01"
+    effective_basis: "Approved June 25, 2024 (LegiScan history); section 5 makes the act take effect October 1, 2024, the date used here."
+    levers: [fees]
+    treatment: not_modelled
+    reason: "A narrow fee rule; the model's fee lever is a broad cut, not this. Likely bias: down (small: a conditional 10 percent fee cut and no double charges)."
+    bias: down
+    text: "2024-H479"
+    reading: "Requires counties and municipalities that both charge for transportation impacts to sign interlocal agreements so new development is not charged twice for the same capacity; where no agreement exists by October 1, 2025, the developer's transportation fee is cut by 10 percent (not in Miami-Dade County or where an agreement already existed). It also requires impact fee updates to rest on recent local data and revises credits and how impact fees are calculated."
+    quotes:
+      - {what: "no double charge", quote: "charged twice for the same transportation capacity impacts."}
+      - {what: "effective date", quote: "Section 5. This act shall take effect October 1, 2024."}
+  - id: FL-SB1080-2025
+    reach: "every county and municipality (development permit timelines and refunds, building fee use, impact fee increases)"
+    mandate: mandate
+    law: "SB 1080 (2025), Local Government Land Regulation"
+    citation: "Laws of Florida ch. 2025-177 (SB 1080), amending ss. 125.022, 166.033, 163.3180, 163.31801, 163.3184 and 553.80, F.S."
+    session_law: "Laws of Florida ch. 2025-177"
+    status: enacted
+    enacted: "2025-06-24"
+    effective_date: "2025-10-01"
+    effective_basis: "Approved June 24, 2025 (LegiScan history); the act takes effect October 1, 2025 except as otherwise provided, the date used here."
+    levers: [approval_clock, fees]
+    treatment: not_modelled
+    reason: "A development permit clock with refunds and a phase in of impact fee increases; the model's approval clock variants carry other states' laws only and its fee lever is a broad cut. Likely bias: down (small)."
+    bias: down
+    text: "2025-S1080"
+    reading: "The existing clocks (a decision within 120 days of completeness, 180 days when a hearing is required) are kept; the act adds a receipt notice within 5 business days, lets the clock restart only for a substantive change of 15 percent or more, and requires refunds of 10 to 100 percent of the application fee when completeness or decision deadlines are missed. Impact fee increases beyond the existing phase in caps, allowed only in extraordinary circumstances, now need a unanimous vote, must be phased in over two to four years and are barred where the fee was not raised in the past 5 years; school district alternative fees are also limited."
+    quotes:
+      - {what: "county refund", quote: "(4) A county must issue a refund to an applicant equal to:"}
+      - {what: "fee phase in", quote: "must be implemented in at least two but not more than four equal"}
+      - {what: "effective date", quote: "act, this act shall take effect October 1, 2025."}
+  - id: FL-SB180-2025
+    reach: "counties in a federal disaster declaration within 100 miles of a hurricane's track and their municipalities, for one year after landfall; counties declared for Hurricanes Debby, Helene and Milton and their municipalities, until October 1, 2027; every local government, school district and special district for the impact fee rule"
+    mandate: mandate
+    law: "SB 180 (2025), Emergencies"
+    citation: "Laws of Florida ch. 2025-190 (SB 180), creating s. 252.422 and amending s. 163.31801, F.S., with an uncodified section 28"
+    session_law: "Laws of Florida ch. 2025-190"
+    status: enacted
+    enacted: "2025-06-26"
+    effective_date: "2025-06-26"
+    effective_basis: "Approved June 26, 2025 (LegiScan history); section 30 makes the act take effect upon becoming law except as otherwise provided, the date used here; section 28 applies back to August 1, 2024."
+    levers: [land_use, fees]
+    treatment: not_modelled
+    reason: "Limits on new building restrictions after hurricanes and on impact fees for like for like rebuilding; the model has no lever for them. Likely bias: down (small)."
+    bias: down
+    text: "2025-S180"
+    reading: "For a year after a hurricane makes landfall, affected local governments may not adopt building moratoria or more restrictive or burdensome plan, zoning or permit rules, and those in the Debby, Helene and Milton declarations may not do so before October 1, 2027. No impact fee may be charged to rebuild a structure of the same use that adds no impact on public facilities."
+    quotes:
+      - {what: "after landfall", quote: "(2) For 1 year after a hurricane makes landfall, an"}
+      - {what: "no impact fee", quote: "district may not assess an impact fee for the reconstruction or"}
+      - {what: "2027 limit", quote: "s. 163.3164, Florida Statutes, before October 1, 2027, and any"}
+  - id: FL-SB784-2025
+    reach: "every county and municipality that reviews plats (statewide)"
+    mandate: mandate
+    law: "SB 784 (2025), Platting"
+    citation: "Laws of Florida ch. 2025-164 (SB 784), amending ss. 177.071 and 177.111, F.S."
+    session_law: "Laws of Florida ch. 2025-164"
+    status: enacted
+    enacted: "2025-06-20"
+    effective_date: "2025-07-01"
+    effective_basis: "Approved June 20, 2025 (LegiScan history); section 3 makes the act take effect July 1, 2025, the date used here."
+    levers: [approval_process]
+    treatment: not_modelled
+    reason: "A rule on how plats are reviewed; the model has no lever for ministerial review. Likely bias: down (small)."
+    bias: down
+    text: "2025-S784"
+    reading: "A plat or replat that meets the state platting requirements must be approved administratively, with no further action by the county or city governing body, by a designated authority within the timeframe it states to the applicant."
+    quotes:
+      - {what: "administrative approval", quote: "administratively approved and no further action or approval by"}
+      - {what: "effective date", quote: "Section 3. This act shall take effect July 1, 2025."}
+  - id: FL-SB1526-2024
+    reach: "every local government, for nonconforming, unsafe or condemned buildings on property partly or wholly seaward of the coastal construction control line; not single family homes, buildings listed in the National Register of Historic Places or contributing to a historic district, or some small barrier island towns"
+    mandate: mandate
+    law: "SB 1526 (2024), Local Regulation of Nonconforming and Unsafe Structures"
+    citation: "Laws of Florida ch. 2024-21 (SB 1526), creating s. 553.8991, F.S."
+    session_law: "Laws of Florida ch. 2024-21"
+    status: enacted
+    enacted: "2024-03-22"
+    effective_date: "2024-03-22"
+    effective_basis: "Approved March 22, 2024 (LegiScan history) and in force on becoming law (section 2), the date used here."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "A coastal demolition and rebuilding rule the model has no lever for. Likely bias: unknown (replacement buildings may hold more or fewer homes than those demolished)."
+    bias: unknown
+    text: "2024-S1526"
+    reading: "Local governments may not stop the demolition of covered coastal buildings except for public safety, and must allow replacement buildings up to the height and size allowed for similar parcels in the zoning district, without requiring replication, preservation or extra hearings."
+    quotes:
+      - {what: "demolition", quote: "government may not prohibit, restrict, or prevent the demolition"}
+      - {what: "replacement", quote: "government shall authorize replacement structures for qualifying"}
+  - id: FL-HB803-2026
+    reach: "every county and municipality (statewide)"
+    mandate: mandate
+    law: "HB 803 (2026), Building Permits and Inspections"
+    citation: "Laws of Florida ch. 2026-63 (HB 803), creating s. 553.385, F.S., among other changes"
+    session_law: "Laws of Florida ch. 2026-63"
+    status: enacted
+    enacted: "2026-05-06"
+    effective_date: "2026-07-01"
+    effective_basis: "Approved May 6, 2026 (LegiScan history); section 12 makes the act take effect July 1, 2026, the date used here. HB 399 (2026) creates its own s. 553.385 from January 1, 2027."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    reason: "A zoning parity rule for offsite built homes; the model's manufactured housing lever is not a variant for Florida. Likely bias: down (small, in force after the trend years)."
+    bias: down
+    text: "2026-H803"
+    reading: "An offsite constructed single family home must be permitted as of right in any zoning district where single family detached homes are allowed, and may not be treated differently or more restrictively than a site built home in the same district."
+    quotes:
+      - {what: "as of right", quote: "permitted as of right in any zoning district where single-family"}
+      - {what: "effective date", quote: "Section 12. This act shall take effect July 1, 2026."}
+  - id: FL-HB927-2026
+    reach: "each county of 75,000 or more residents and each municipality of 10,000 or more residents"
+    mandate: mandate
+    law: "HB 927 (2026), Local Land Planning and Development"
+    citation: "Laws of Florida ch. 2026-64 (HB 927), amending ss. 125.022, 166.033 and 177.073, F.S., among others"
+    session_law: "Laws of Florida ch. 2026-64"
+    status: enacted
+    enacted: "2026-05-06"
+    effective_date: "2027-01-01"
+    effective_basis: "Approved May 6, 2026 (LegiScan history); section 6 makes the act take effect July 1, 2026, and covered counties and municipalities must create the preapplication program by January 1, 2027, the date used here."
+    levers: [approval_clock, approval_process]
+    treatment: not_modelled
+    reason: "A development permit clock with deemed approval; the model's approval clock variants carry other states' laws only. Likely bias: down (small, in force after the trend years)."
+    bias: down
+    text: "2026-H927"
+    reading: "Covered counties and municipalities must offer preapplication consultation and, for applicants who use it, decide a complete application within 45 days; if they fail to act and do not respond within 10 days of the applicant's notice, the application is deemed approved."
+    quotes:
+      - {what: "program deadline", quote: "(1)(a) By January 1, 2027, each county with a population"}
+      - {what: "deemed approval", quote: "fails to respond within 10 days, the application is deemed"}
+  - id: FL-HB399-2026
+    reach: "every county and municipality (statewide)"
+    mandate: mandate
+    law: "HB 399 (2026), Land Use and Development Regulations"
+    citation: "Laws of Florida ch. 2026-7 (HB 399), amending ss. 125.022, 166.033, 163.3194 and 553.382 and creating s. 553.385, F.S., among others"
+    session_law: "Laws of Florida ch. 2026-7"
+    status: enacted
+    enacted: "2026-03-27"
+    effective_date: "2027-01-01"
+    effective_basis: "Approved March 27, 2026 (LegiScan history); the sections on application fees, compatibility and offsite built homes take effect January 1, 2027, the date used here; the rest took effect on becoming law."
+    levers: [fees, land_use, manufactured_housing]
+    treatment: not_modelled
+    reason: "A narrow fee rule, a limit on denials for compatibility and a parity rule for offsite built homes; the model has no lever for these in Florida. Likely bias: down (small, in force after the trend years)."
+    bias: down
+    text: "2026-H399"
+    reading: "Development application fees must reasonably relate to the cost of review and may not be based on construction cost or project value; staff must identify each incompatibility before recommending denial, and an application with proposed mitigation may be denied on compatibility grounds only with written findings. Offsite constructed single family homes must be permitted as of right wherever single family detached homes are allowed."
+    quotes:
+      - {what: "fee basis", quote: "may not be based on a percentage of construction costs, site"}
+      - {what: "compatibility denial", quote: "local government may not deny an application on compatibility"}
+      - {what: "offsite homes", quote: "be permitted as of right in any zoning district where single-"}
+      - {what: "effective date", quote: "Section 1. Effective January 1, 2027, subsection (9) of"}
+  - id: FL-SB1434-2026
+    reach: "environmentally impacted parcels (contamination above cleanup levels, or in a brownfield area) of 5 acres or more, next to land zoned residential by right, inside an urban growth boundary, in counties of more than 1.475 million people with at least 15 municipalities; not farmland, parks, utility land or land near a military installation"
+    mandate: mandate
+    law: "SB 1434 (2026), Infill Redevelopment"
+    citation: "Laws of Florida ch. 2026-84 (SB 1434), creating s. 163.2525, F.S."
+    session_law: "Laws of Florida ch. 2026-84"
+    status: enacted
+    enacted: "2026-05-21"
+    effective_date: "2026-05-21"
+    effective_basis: "Approved May 21, 2026 (LegiScan history) and in force on becoming law (section 3), the date used here."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "A by right housing rule for a narrow class of parcels in the largest counties; the model has no lever for it. Likely bias: down (small)."
+    bias: down
+    text: "2026-S1434"
+    reading: "In the covered counties, local governments must allow qualifying parcels to be developed with homes, at no more than the average density of adjacent residential zoning or 25 units per acre, whichever is lower, with buffers next to single family homes and townhouses. A parcel used as a recreation facility carries extra conditions, such as a doubled park fee and a purchase option for neighbors."
+    quotes:
+      - {what: "county size", quote: "1. The county has a population of more than 1.475 million"}
+      - {what: "density cap", quote: "right or 25 dwelling units per acre, whichever is lower. The"}
+  - id: FL-HB1329-2026
+    reach: "every county, municipality, school district and special district that charges impact fees"
+    mandate: mandate
+    law: "HB 1329 (2026), Local Government Finances"
+    citation: "Laws of Florida ch. 2026-161 (HB 1329), amending ss. 163.3164, 163.3180 and 163.31801, F.S., among others"
+    session_law: "Laws of Florida ch. 2026-161"
+    status: enacted
+    enacted: "2026-06-24"
+    effective_date: "2027-01-01"
+    effective_basis: "Approved June 24, 2026 (LegiScan history); section 10 makes the act take effect January 1, 2027, the date used here."
+    levers: [fees]
+    treatment: not_modelled
+    reason: "Rules on how impact fees are studied, raised and refunded; the model's fee lever is a broad cut, not this. Likely bias: none (small, in force after the trend years)."
+    bias: none
+    text: "2026-H1329"
+    reading: "Defines an impact fee as a one time charge on new development for public infrastructure, requires plan based studies with local data for new or higher fees, limits increases beyond the phase in rules and sets refunds of overpaid fees."
+    quotes:
+      - {what: "definition", quote: "local government on new development to fund the capital costs of"}
+      - {what: "effective date", quote: "Section 10. This act shall take effect January 1, 2027."}
+  - id: FL-SB686-2026
+    reach: "parcels certified as agricultural enclaves on the owner's application, in any local government"
+    mandate: mandate
+    law: "SB 686 (2026), Agricultural Enclaves"
+    citation: "Laws of Florida ch. 2026-34 (SB 686), amending s. 163.3162, F.S."
+    session_law: "Laws of Florida ch. 2026-34"
+    status: enacted
+    enacted: "2026-04-20"
+    effective_date: "2026-07-01"
+    effective_basis: "Approved April 20, 2026 (LegiScan history); section 4 makes the act take effect July 1, 2026, the date used here."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "A single family development right on certified farm enclaves; the model has no lever for it. Likely bias: down (small)."
+    bias: down
+    text: "2026-S686"
+    reading: "An owner of a certified agricultural enclave may submit single family plans matching the uses and density of adjacent land, which must be treated as a conforming use, and the local government may not apply rules more burdensome than for comparable applications."
+    quotes:
+      - {what: "no extra burden", quote: "(f) A local government may not enact or enforce a law or"}
+      - {what: "effective date", quote: "Section 4. This act shall take effect July 1, 2026."}
+  - id: FL-HB7031-2025
+    reach: "affordable housing of more than 70 units on land owned by the state under a lease or use agreement of at least 60 years, and newly built affordable projects of more than 70 units on land owned by any state, local or federal government body under a lease of at least 30 years (statewide, by application)"
+    mandate: opt-in
+    law: "HB 7031 (2025), Taxation"
+    citation: "Laws of Florida ch. 2025-208 (HB 7031), creating ss. 196.19781 and 196.19782, F.S., among other changes"
+    session_law: "Laws of Florida ch. 2025-208"
+    status: enacted
+    enacted: "2025-06-30"
+    effective_date: "2025-07-01"
+    effective_basis: "Approved June 30, 2025 (LegiScan history); the act takes effect July 1, 2025 except as otherwise provided, the date used here, and the new exemption first applies to the 2026 tax roll."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    reason: "Tax exemptions for affordable housing on public land; the model has no tax abatement lever. Likely bias: down (small)."
+    bias: down
+    text: "2025-H7031"
+    reading: "Exempts from property tax the portions of a project providing more than 70 affordable units on state owned land under a recorded lease or use agreement requiring affordable housing for at least 60 years. It also creates s. 196.19782, a like exemption for the affordable units of newly built projects of more than 70 such units on land of any government body leased for at least 30 years (from the 2026 roll, repealed at the end of 2061), and extends existing affordable housing exemptions to projects financed by a housing finance authority."
+    quotes:
+      - {what: "60 years", quote: "used to provide affordable housing for at least 60 years; and"}
+      - {what: "first tax roll", quote: "196.19781, Florida Statutes, first applies to the 2026 tax roll."}
+  - id: FL-SB360-2023
+    reach: "claims over the design or building of improvements to real property (statewide)"
+    mandate: mandate
+    law: "SB 360 (2023), Causes of Action Based on Improvements to Real Property"
+    citation: "Laws of Florida ch. 2023-22 (SB 360), amending ss. 95.11 and 553.84, F.S."
+    session_law: "Laws of Florida ch. 2023-22"
+    status: enacted
+    enacted: "2023-04-13"
+    effective_date: "2023-04-13"
+    effective_basis: "Approved April 13, 2023 (LegiScan history) and in force on becoming law (section 4), the date used here."
+    levers: [construction_liability]
+    treatment: not_modelled
+    reason: "A construction defect claim rule the model has no lever for. Likely bias: down (small: lower liability cost for new building)."
+    bias: down
+    text: "2023-S360"
+    reading: "Shortens the outside time limit for suits over design or construction defects to 7 years from 10, as the marked text shows, running from the earliest of a temporary certificate of occupancy, a certificate of occupancy, a certificate of completion or abandonment of construction, and runs it for each building of a project with several buildings separately. It also narrows claims for building code violations under s. 553.84 to material violations."
+    quotes:
+      - {what: "time limit", quote: "In any event, the action must be commenced within"}
+      - {what: "effective date", quote: "Section 4. This act shall take effect upon becoming a law."}
+  - id: FL-HB623-2024
+    reach: "builders of newly constructed homes (statewide)"
+    mandate: mandate
+    law: "HB 623 (2024), Builder Warranties"
+    citation: "Laws of Florida ch. 2024-95 (HB 623), creating s. 553.837, F.S."
+    session_law: "Laws of Florida ch. 2024-95"
+    status: enacted
+    enacted: "2024-04-15"
+    effective_date: "2025-07-01"
+    effective_basis: "Approved April 15, 2024 (LegiScan history); section 2 makes the act take effect July 1, 2025, the date used here."
+    levers: [construction_liability]
+    treatment: not_modelled
+    reason: "A builder warranty duty the model has no lever for. Likely bias: up (small: a cost on new homes the path leaves out)."
+    bias: up
+    text: "2024-H623"
+    reading: "A builder must warrant a newly constructed home of one to four units (modular homes included) for 1 year against defects that are material violations of the building code, enforced by the buyer's private action."
+    quotes:
+      - {what: "warranty duty", quote: "(2) A builder shall warrant a newly constructed home for"}
+      - {what: "effective date", quote: "Section 2. This act shall take effect July 1, 2025."}
+  - id: FL-SB7054-2024
+    reach: "issuers of private activity bonds for affordable housing (local housing finance authorities and the state housing finance corporation), statewide by application"
+    mandate: opt-in
+    law: "SB 7054 (2024), Private Activity Bonds"
+    citation: "Laws of Florida ch. 2024-220 (SB 7054), creating ss. 159.8041, 159.8051, 159.8061 and 159.8071, F.S., among other changes"
+    session_law: "Laws of Florida ch. 2024-220"
+    status: enacted
+    enacted: "2024-05-31"
+    effective_date: "2025-01-01"
+    effective_basis: "Approved May 31, 2024 (LegiScan history); section 32 makes the act take effect January 1, 2025, the date used here."
+    levers: [public_funding]
+    treatment: not_modelled
+    reason: "A rewrite of how the state's yearly private activity bond cap is shared, with half going first to affordable housing pools; the model has no public funding lever for Florida. Likely bias: unknown (the act repeals the old allocation without showing it, so the change in housing's share cannot be read from this text)."
+    bias: unknown
+    text: "2024-S7054"
+    reading: "From January 1, 2025 the state's private activity bond cap is first allocated 50 percent to regional and statewide affordable housing pools, 25 percent to the state housing finance corporation's pool for affordable housing bonds and 25 percent to economic development, with set rules for requests, confirmations and carryover."
+    quotes:
+      - {what: "housing pools", quote: "(a) Fifty percent of the state volume limitation must"}
+      - {what: "corporation pool", quote: "(b) Twenty-five percent of the state volume limitation must"}
+      - {what: "effective date", quote: "Section 32. This act shall take effect January 1, 2025."}
+  - id: FL-SB1456-2024
+    reach: "counties designated as areas of critical state concern (Monroe County, the Florida Keys) and the City of Key West"
+    mandate: mandate
+    law: "SB 1456 (2024), Counties Designated as Areas of Critical State Concern"
+    citation: "Laws of Florida ch. 2024-219 (SB 1456), amending ss. 380.0552, 380.0666 and 420.9075, F.S., with an uncodified section 4"
+    session_law: "Laws of Florida ch. 2024-219"
+    status: enacted
+    enacted: "2024-05-31"
+    effective_date: "2024-07-01"
+    effective_basis: "Approved May 31, 2024 (LegiScan history); section 5 makes the act take effect July 1, 2024, the date used here."
+    levers: [land_use, public_funding]
+    treatment: not_modelled
+    reason: "A change to the hurricane evacuation limit on building in the Keys and a local option to spend tourist tax surplus on workforce housing; the model has no lever for either. Likely bias: down (small, one county)."
+    bias: down
+    text: "2024-S1456"
+    reading: "Mobile home residents are no longer counted as permanent residents in the hurricane evacuation clearance time that limits new building in the Keys, and the Key West area is included in that study; the land authority may require income checks at each resale of homeownership units it funded, and such counties are freed from the very low and low income set asides for state housing trust fund money until July 1, 2029. A covered county may use up to $35 million of tourist tax surplus collected through September 30, 2024 for affordable housing for tourism workers, kept affordable for at least 99 years."
+    quotes:
+      - {what: "evacuation count", quote: "a. Mobile home residents are not considered permanent"}
+      - {what: "tourist tax surplus", quote: "not to exceed $35 million, whether held by the county directly"}
+      - {what: "99 years", quote: "for a period of no less than 99 years."}
+      - {what: "effective date", quote: "Section 5. This act shall take effect July 1, 2024."}
+  - id: FL-SB678-2023
+    reach: "property of the Department of Transportation conveyed to a governmental entity (statewide, at the department's option)"
+    mandate: opt-in
+    law: "SB 678 (2023), Disposal of Property"
+    citation: "Laws of Florida ch. 2023-116 (SB 678), amending s. 337.25, F.S."
+    session_law: "Laws of Florida ch. 2023-116"
+    status: enacted
+    enacted: "2023-05-24"
+    effective_date: "2023-07-01"
+    effective_basis: "Approved May 24, 2023 (LegiScan history); section 2 makes the act take effect July 1, 2023, the date used here."
+    levers: [public_land]
+    treatment: not_modelled
+    reason: "Lets the transportation department give surplus land to a local government for affordable housing; the model has no public land lever for Florida. Likely bias: down (small)."
+    bias: down
+    text: "2023-S678"
+    reading: "Affordable housing under the county and city surplus land statutes counts as a public purpose for which the Department of Transportation may convey property to a governmental entity without payment."
+    quotes:
+      - {what: "affordable housing", quote: "including, but not limited to, affordable housing as provided in"}
+      - {what: "effective date", quote: "Section 2. This act shall take effect July 1, 2023."}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. Live Local (SB 102) allows multifamily housing on commercial, industrial and mixed use land, not two to four units on residential lots."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. Live Local's transit rules (SB 328, SB 1730) cut parking for its own projects; no law zones for housing near transit generally."}
+  parking:
+    status: partial_state_law
+    ledger_id: FL-SB102-2023
+    differs: "Parking cuts apply only to Live Local projects: no parking required for mixed use projects in a recognized transit oriented area (SB 328, from May 16, 2024), and, from July 1, 2025 (SB 1730), a 15 percent cut on the applicant's request within a quarter mile of a transit stop, within half a mile of a major transportation hub or where other parking lies within 600 feet. SB 328's mandatory cut of at least 20 percent near a hub held only from May 16, 2024 to June 30, 2025. Other housing keeps local minimums."
+    note: "Screen: every session from 2023 to 2026."
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB 479 (2024), SB 1080 (2025), SB 180 (2025), HB 399 (2026) and HB 1329 (2026) change how impact and application fees are set, phased and refunded; HB 479 cuts transportation fees by 10 percent only where counties and cities fail to sign an interlocal agreement, and SB 180 bars impact fees only on like for like rebuilding; none cuts fees broadly as the benchmark does."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-13"
+  checked: "Every passed title of the window (about 1,250, regular and special sessions) read again by hand; ten more enacted texts read through fetch-extra (2026 HB 755 and HB 167, 2024 SB 1456 and HB 5001, 2025 HB 551, SB 322 and SB 2500, 2023 SB 678 and SB 2500, 2026 HB 5001), none refused. Every entry's reading checked against its enrolled text with the strike and underline marks shown (Senate HTML marks and House PDF drawn lines), and every quote confirmed as new or unchanged text, never struck. For the applied entry: s. 125.01055(7) and s. 166.04151(7) as enacted (must authorize, 40 percent affordable for 30 years, no rezoning, administrative approval, expiry October 1, 2033), section 49 (July 1, 2023), and SB 328 (ch. 2024-188, in force May 16, 2024) and SB 1730 (ch. 2025-172, in force July 1, 2025) read in full; the statewide mandate, the dates and the applied treatment stand, and the register's FL-SB102-2023 row and the fl variant in assumptions/levers/commercial_by_right.yaml (Live Local starts per commercial parcel, 40 percent set aside for 30 years, administrative approval) match the text."
+  corrections:
+    - "FL-SB102-2023: the reading said SB 328 cuts parking by at least 20 percent near hubs as current law; SB 1730 replaced that with a 15 percent cut on request. Reading, also_counts and the parking benchmark rewritten, and SB 328's optional height limit next to single family areas, airport and military exclusions, and SB 1730's July 1, 2023 baseline, 10 story cap on that limit, demolition approval and moratorium limit added."
+    - "FL-HB1389-2026: the residential recreation exclusion came from SB 1730, not this act; the reading now gives the act's own narrowings (farms, back to January 1, 2024; open space districts before July 1, 2026; critical state concern areas; conservation easements) and the parcel assemblage rule, and bias moves from down to unknown."
+    - "FL-HB267-2024: the reading now gives the statutory review deadlines of s. 553.792(1)(a), notes that the 10 percent per day fee cut was existing law, adds the 20 percent cut on late revisions and the 10 day private provider rule, and adds a quote."
+    - "FL-HB479-2024: added the 10 percent fee cut where no interlocal agreement exists by October 1, 2025; bias from none to down."
+    - "FL-SB1080-2025: the 120 and 180 day clocks were existing law; the reading now names what the act adds (receipt notice, 15 percent restart rule, refunds, unanimous vote and 5 year rule for extraordinary fee increases)."
+    - "FL-SB1526-2024 reach: added the exclusions (single family homes, historic buildings, some barrier island towns)."
+    - "FL-SB1434-2026: the reach and the result called the parcels former recreation land; they are environmentally impacted land, with recreation facilities only an extra condition. Reach, reading and result fixed."
+    - "FL-HB7031-2025: added s. 196.19782 (more than 70 units on any government land, 30 year lease) and the housing finance authority change."
+    - "FL-SB360-2023: possession is struck in the text, so it is removed from the reading; the 7 year limit is confirmed from the marks, not the title; added the per building rule and material violations."
+    - "FL-HB623-2024: a single 1 year warranty against material code violations for homes of one to four units, not set periods."
+    - "Added FL-SB7054-2024 (bond cap allocation, public funding), FL-SB1456-2024 (Keys evacuation counts and workforce housing money) and FL-SB678-2023 (transportation land for affordable housing) as not modelled entries."
+    - "Screen result: the 2023 special session SB 2 was wrongly called a claim bill and the regular session HB 7031 of 2026 wrongly called a tax package; all special session acts whose numbers repeat regular session bills are now listed as judged by title only; the newly read acts and the general appropriations acts added."
+  verdict: passed

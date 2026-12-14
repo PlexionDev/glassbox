@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { diedLine } from "./hero/rulings.ts";
-import { hearingBrief, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
+import { hearingBrief, publicLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
 import { paint, pdfBytes, pngSize } from "../../lib/onePage.ts";
 
 function save(name: string, blob: Blob) {
@@ -35,10 +35,13 @@ function useBillStatus(input: { answers: ShareInput["answers"]; choice: ShareInp
   return got?.abbr === abbr ? diedLine(got.bills, got.watch, abbr, input.choice.id) : null;
 }
 
+/** demofix: the printed link is the tool's public address (VITE_PUBLIC_URL at build time), never this browser's address. */
+const here = () => publicLink(import.meta.env.VITE_PUBLIC_URL as string | undefined, import.meta.env.BASE_URL, window.location.pathname, window.location.search);
+
 export function ShareCard({ input, className }: { input: Omit<ShareInput, "made" | "link"> & { link?: string }; className?: string }) {
   const [note, setNote] = useState<string | null>(null);
   const billStatus = useBillStatus(input);
-  const build = () => shareCard({ ...input, billStatus, link: input.link ?? window.location.href, made: new Date() });
+  const build = () => shareCard({ ...input, billStatus, link: input.link ?? here(), made: new Date() });
   const page = build();
   if (!page) return null;
   const name = shareFileName(input);
@@ -49,7 +52,7 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
     setNote("Saved a one-page PDF of this card.");
   };
   const brief = () => {
-    const p = hearingBrief({ ...input, billStatus, link: input.link ?? window.location.href, made: new Date() });
+    const p = hearingBrief({ ...input, billStatus, link: input.link ?? here(), made: new Date() });
     if (!p) return;
     save(`${name}-hearing-brief.pdf`, new Blob([pdfBytes(p) as BlobPart], { type: "application/pdf" }));
     setNote("Saved a one-page hearing brief with three likely questions.");

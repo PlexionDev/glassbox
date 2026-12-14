@@ -20,6 +20,7 @@ import { BANNED_SOURCES } from "../../app/lib/outputs/banned.ts";
 import { E191_NOTE } from "../../app/lib/scope.ts";
 import type { PolicyId } from "../../app/lib/workspace.ts";
 import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
+import { fileShown, type ScorecardFile } from "../../app/lib/scorecard.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PUB = join(ROOT, "app", "public", "bundles");
@@ -192,4 +193,19 @@ test("D-460: a district id that looks like a code is exempt only in id fields an
   assert.equal(codesIn(withoutDistrictIds('{"R11":{"adu":1},"id":"R12"}')).length, 0);
   assert.deepEqual(codesIn(withoutDistrictIds('{"note":"checked by R10"}')), ["R10"]);
   assert.deepEqual(codesIn(withoutDistrictIds('{"district":"R10 and more"}')), ["R10"]);
+});
+
+// demofix (rehearsal): the Test record's "Check it yourself" lines showed file paths with internal test numbers (a folder
+// or file named after the test, such as validation/accuracy/e196/). The screen shows plain words; the path is only the
+// link's target and the copy button's text.
+test("Test record: Check it yourself shows plain words, never a file path carrying a test number", () => {
+  const f = J(join(PUB, "scorecard.json")) as ScorecardFile;
+  const files = [...f.tests.flatMap((t) => t.files), ...(f.registered ?? []).flatMap((r) => r.files)];
+  const NUM = /(?:^|[/_.-])[dDeErR]-?\d{2,4}(?=[/_.-]|$)/;
+  assert.ok(files.some((x) => NUM.test(x.path)), "the case exists: some file paths carry a test number");
+  for (const x of files) { const shown = fileShown(x); clean("Check it yourself", shown); assert.doesNotMatch(shown, NUM, shown); assert.ok(!shown.includes(x.path)); }
+  const src = readFileSync(join(ROOT, "app", "src", "components", "Scorecard.tsx"), "utf8");
+  assert.doesNotMatch(src, />\s*\{\s*\w+\.path\s*\}\s*</, "no file path rendered as text");
+  assert.match(src, /href=\{repoLink\("main", x\.path\)\}/, "the path is the link's target");
+  assert.match(src, /writeText\(x\.path\)/, "and what the copy button copies");
 });

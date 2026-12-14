@@ -10,7 +10,7 @@
  */
 import { formatCount, formatWhole } from "../../../lib/stats.ts";
 import {
-  LEVER_GROUPS, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, leverEvidence, optOutShareExample, optOutView, separateLines, settingText,
+  LEVER_GROUPS, NO_STORED_RUN, OPT_DISTRICT_NOTE, OPT_SHARE_DEFINITION, POLICY_LEVERS, SEPARATE_LINES, commandFor, effectiveSettings, ledger, leverEvidence, optOutShareExample, optOutView, separateLines, settingText,
   type LeverId, type LeversFile, type Resolved, type Settings,
 } from "../../../lib/levers.ts";
 import type { Geo, PolicyId } from "../../../lib/workspace.ts";
@@ -90,7 +90,11 @@ export function LeverPanel({ f, policy, policyLabel, user, onChange, onReset, re
                 {resolved.nearest.map((n) => <button key={n.run} type="button" className="ws-more" onClick={() => set(resolved.lever, n.value)}>Use the full run at {settingText(resolved.lever, n.value)}</button>)}
               </div>}
             </>}
-            {resolved.kind === "none" && <p role="status" className="ws-caveat">{resolved.reason}</p>}
+            {resolved.kind === "none" && <p role="status" className="ws-caveat" data-no-figure="combination">{resolved.reason}</p>}
+            {resolved.kind === "none" && resolved.reason === NO_STORED_RUN && cmd && <div className="ws-runfull" data-run-full="none">
+              <p className="ws-note">This site has no server, so the full model runs on your computer with this command (about a minute):</p>
+              <pre className="mono ws-cmd">{cmd}</pre>
+            </div>}
           </div>
           {changes.length > 0 && (
             <table className="ws-ledger">

@@ -44,8 +44,8 @@ export interface ShareInput {
   /** The bill's status sentence where the data has one (rulings.ts diedLine). */
   billStatus?: string | null;
   area?: ShareArea | null;
-  /** The address of the card in the app (the link back). */
-  link: string;
+  /** The address of the card on the tool's public site (the link back); null when the build has no public address. */
+  link: string | null;
   /** The model version label (lib/freeze.ts freezeLabel or tagFor). */
   modelVersion?: string | null;
   /** The date the page is made, shown in the footer. */
@@ -60,6 +60,20 @@ export function subjectName(c: Choice): string {
 }
 const dateText = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const isoDay = (s: string) => { const d = new Date(`${s}T00:00:00Z`); return Number.isNaN(d.getTime()) ? s : dateText(d); };
+
+/** demofix: a local address (this computer, a dev server) never prints on a page handed to others. */
+export const LOCAL_HOST = /^(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1?\]|[\w.-]+\.localhost)$/i;
+/** The link a printed page may show: an http(s) address whose host is not local, else null (no link line). */
+export function printableLink(link: string | null | undefined): string | null {
+  if (!link) return null;
+  try { const u = new URL(link); return /^https?:$/.test(u.protocol) && !LOCAL_HOST.test(u.hostname) ? link : null; } catch { return null; }
+}
+/** The public address of this view: the build's configured public site (VITE_PUBLIC_URL) plus the page path and query; null when none is configured. */
+export function publicLink(publicUrl: string | undefined, base: string, pathname: string, search: string): string | null {
+  if (!publicUrl) return null;
+  const rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, "");
+  return printableLink(`${publicUrl.replace(/\/+$/, "")}/${rest}${search}`);
+}
 
 /** The share card's page, or null when the choice has no figure under this economy. */
 export function shareCard(x: ShareInput): OnePage | null {
@@ -108,7 +122,10 @@ export function shareCard(x: ShareInput): OnePage | null {
   const runIds = [...new Set([run?.run_id, x.area?.runId].filter((v): v is string => !!v))];
   const model = run?.model_code_sha256 ?? null;
   blocks.push({ kind: "footer", text: `Source: Glassbox Housing, an open model of housing legislation. Published run ${runIds.join(" and ") || "not recorded"}${model ? `, model code ${model}` : ""}${x.modelVersion ? ` (${x.modelVersion})` : ""}.` });
-  blocks.push({ kind: "footer", text: `Made ${dateText(x.made)}. Every figure opens to its calculation, assumptions and sources at ${x.link}` });
+  const link = printableLink(x.link);
+  blocks.push({ kind: "footer", text: link
+    ? `Made ${dateText(x.made)}. Every figure opens to its calculation, assumptions and sources at ${link}`
+    : `Made ${dateText(x.made)} with Glassbox. Every figure opens to its calculation, assumptions and sources in the tool.` });
   return { title: `Glassbox: ${c.label}, ${x.area ? `${x.area.name}, ` : ""}${a.state}`, blocks };
 }
 

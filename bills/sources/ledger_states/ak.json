@@ -1,0 +1,1355 @@
+{
+ "state": "AK",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T21:52:24Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=AK",
+   "accessed_utc": "2026-12-12T21:52:24Z",
+   "verdict": "read",
+   "bytes": 3336,
+   "sha256": "802060ae75a79e67bba820cd51388b76eed302ce243e65b8d1a42137646054b0"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2015",
+   "accessed_utc": "2026-12-12T21:52:28Z",
+   "verdict": "read",
+   "bytes": 381712,
+   "sha256": "a8316308bd94f2fb06de8096adb81480a435bad4a643b404aa9b9cfa651b8c4f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2171",
+   "accessed_utc": "2026-12-12T21:52:54Z",
+   "verdict": "read",
+   "bytes": 413672,
+   "sha256": "08d3d6f1b97c990e4125accb8b9bf94a637dd02ef2d988327a73ff6046932363"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2023548",
+   "accessed_utc": "2026-12-12T21:53:33Z",
+   "verdict": "read",
+   "bytes": 33149,
+   "sha256": "0a46506b7606405744cc0bc4f3a34968fa768c7c7462c4479c163060bf73ed8f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1927640",
+   "accessed_utc": "2026-12-12T21:54:06Z",
+   "verdict": "read",
+   "bytes": 12988,
+   "sha256": "cda0f64b78192947309bd73f9839b0737720bee2b26651321c9175e6101a1047"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2015,
+   "name": "33rd Legislature",
+   "year_start": 2023,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 665,
+   "title_screen_matches": 6,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 150",
+     "bill_id": 1751768,
+     "title": "Residential Building Code",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO RULES",
+     "last_action_date": "2024-04-24",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 154",
+     "bill_id": 1753411,
+     "title": "Ak Housing Finance Corp: Sustain Energy",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO RULES",
+     "last_action_date": "2024-04-29",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 113",
+     "bill_id": 1745904,
+     "title": "Reaa Fund: Mt. Edgecumbe, Teacher Housing",
+     "status": 2,
+     "passed": false,
+     "last_action": "REFERRED TO FINANCE",
+     "last_action_date": "2024-05-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 125",
+     "bill_id": 1753367,
+     "title": "Ak Housing Finance Corp: Sustain Energy",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO RULES",
+     "last_action_date": "2024-05-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 197",
+     "bill_id": 1823827,
+     "title": "Residential Building Code",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO FINANCE",
+     "last_action_date": "2024-02-23",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "SB 239",
+     "bill_id": 1850002,
+     "title": "Aidea Workforce Housing Development",
+     "status": 2,
+     "passed": false,
+     "last_action": "REFERRED TO RULES",
+     "last_action_date": "2024-05-10",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 75,
+   "passed": [
+    {
+     "number": "HB 23",
+     "bill_id": 1646501,
+     "title": "Filipino American History Month",
+     "matched": false
+    },
+    {
+     "number": "HB 26",
+     "bill_id": 1648199,
+     "title": "Official Lang; Council For Ak Native Lang",
+     "matched": false
+    },
+    {
+     "number": "HB 39",
+     "bill_id": 1671022,
+     "title": "Approp: Operating Budget; Cap; Supp",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 1671204,
+     "title": "Approp: Mental Health Budget",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1684324,
+     "title": "Carbon Storage; Cook Inlet Oil And Gas",
+     "matched": false
+    },
+    {
+     "number": "HB 56",
+     "bill_id": 1694896,
+     "title": "Veterinarians; Controlled Substance Data",
+     "matched": false
+    },
+    {
+     "number": "HB 61",
+     "bill_id": 1696032,
+     "title": "Limitations On Firearms Restrictions",
+     "matched": false
+    },
+    {
+     "number": "HB 62",
+     "bill_id": 1696087,
+     "title": "Renewable Energy Grant Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 66",
+     "bill_id": 1699899,
+     "title": "Omnibus Crim Law/procedure;civ Commitment",
+     "matched": false
+    },
+    {
+     "number": "HB 69",
+     "bill_id": 1703793,
+     "title": "Reclassification Of First Class Cities",
+     "matched": false
+    },
+    {
+     "number": "HB 78",
+     "bill_id": 1715237,
+     "title": "Ak Community Health Aide Appreciation Day",
+     "matched": false
+    },
+    {
+     "number": "HB 79",
+     "bill_id": 1715368,
+     "title": "Approp: Supplemental",
+     "matched": false
+    },
+    {
+     "number": "HB 103",
+     "bill_id": 1730936,
+     "title": "Extend Alaska Minerals Commission",
+     "matched": false
+    },
+    {
+     "number": "HB 104",
+     "bill_id": 1730607,
+     "title": "Timber Sale: Expedited/salvage/negotiated",
+     "matched": false
+    },
+    {
+     "number": "HB 112",
+     "bill_id": 1737802,
+     "title": "Profession Of Pharmacy",
+     "matched": false
+    },
+    {
+     "number": "HB 123",
+     "bill_id": 1743738,
+     "title": "Articles Of Incorporation For Ancsa Corps",
+     "matched": false
+    },
+    {
+     "number": "HB 128",
+     "bill_id": 1745936,
+     "title": "Oil Terminal Facility",
+     "matched": false
+    },
+    {
+     "number": "HB 141",
+     "bill_id": 1747884,
+     "title": "Establishing Don Young Day",
+     "matched": false
+    },
+    {
+     "number": "HB 148",
+     "bill_id": 1749649,
+     "title": "Ak Perform. Scholarship; Edu Tax Credits",
+     "matched": false
+    },
+    {
+     "number": "HB 155",
+     "bill_id": 1754305,
+     "title": "Establish Ak Military Affairs Commission",
+     "matched": false
+    },
+    {
+     "number": "HB 193",
+     "bill_id": 1761095,
+     "title": "Internet For Schools",
+     "matched": false
+    },
+    {
+     "number": "HB 219",
+     "bill_id": 1799784,
+     "title": "Repeal Assistive Technology Loan Program",
+     "matched": false
+    },
+    {
+     "number": "HB 228",
+     "bill_id": 1799829,
+     "title": "Mental Health/psychedelic Med. Task Force",
+     "matched": false
+    },
+    {
+     "number": "HB 230",
+     "bill_id": 1799836,
+     "title": "Teachers:out-of-state Experience, Retired",
+     "matched": false
+    },
+    {
+     "number": "HB 233",
+     "bill_id": 1799878,
+     "title": "Rates: Motor Vehicle Warranty Work",
+     "matched": false
+    },
+    {
+     "number": "HB 237",
+     "bill_id": 1799898,
+     "title": "Temporary Permit For Lapsed Nurse License",
+     "matched": false
+    },
+    {
+     "number": "HB 270",
+     "bill_id": 1814375,
+     "title": "Approp: Mental Health Budget",
+     "matched": false
+    },
+    {
+     "number": "HB 273",
+     "bill_id": 1820868,
+     "title": "Ahfc Mortgage Loans; Comm. Fishing Loans",
+     "matched": false
+    },
+    {
+     "number": "HB 307",
+     "bill_id": 1836505,
+     "title": "Utility Regulation; Rca; Aea; Energy Loan",
+     "matched": false
+    },
+    {
+     "number": "HB 309",
+     "bill_id": 1840067,
+     "title": "Delegation Of Routine Optometry Services",
+     "matched": false
+    },
+    {
+     "number": "HB 329",
+     "bill_id": 1847902,
+     "title": "Aquatic Farms And Hatcheries",
+     "matched": false
+    },
+    {
+     "number": "HB 337",
+     "bill_id": 1851124,
+     "title": "Establishing 4-h Day",
+     "matched": false
+    },
+    {
+     "number": "HB 344",
+     "bill_id": 1850997,
+     "title": "Medical Assistance; Food Stamp Program",
+     "matched": false
+    },
+    {
+     "number": "HB 345",
+     "bill_id": 1851204,
+     "title": "Disaster Relief Grants; Harbor Facilities",
+     "matched": false
+    },
+    {
+     "number": "HB 371",
+     "bill_id": 1851368,
+     "title": "Medical Review Organizations",
+     "matched": false
+    },
+    {
+     "number": "SB 10",
+     "bill_id": 1647864,
+     "title": "Hunting/trapping/fishing: Disabled Vets",
+     "matched": false
+    },
+    {
+     "number": "SB 13",
+     "bill_id": 1646356,
+     "title": "University: Textbooks/materials Cost",
+     "matched": false
+    },
+    {
+     "number": "SB 22",
+     "bill_id": 1646471,
+     "title": "Proclaim Juneteenth Day A Holiday",
+     "matched": false
+    },
+    {
+     "number": "SB 25",
+     "bill_id": 1648255,
+     "title": "Repealing Funds, Accounts, And Programs",
+     "matched": false
+    },
+    {
+     "number": "SB 34",
+     "bill_id": 1658683,
+     "title": "Citizen Advisory Comm On Federal Areas",
+     "matched": false
+    },
+    {
+     "number": "SB 38",
+     "bill_id": 1658602,
+     "title": "Interference With Emergency Services",
+     "matched": false
+    },
+    {
+     "number": "SB 46",
+     "bill_id": 1679731,
+     "title": "Brain Injury Awareness Month",
+     "matched": false
+    },
+    {
+     "number": "SB 48",
+     "bill_id": 1684226,
+     "title": "Carbon Offset Program; Carbon Storage",
+     "matched": false
+    },
+    {
+     "number": "SB 55",
+     "bill_id": 1690525,
+     "title": "Extnd Bds: Medical, Direct-entry Midwives",
+     "matched": false
+    },
+    {
+     "number": "SB 57",
+     "bill_id": 1696248,
+     "title": "Adult Home Care; Med Assist.; Health Info",
+     "matched": false
+    },
+    {
+     "number": "SB 58",
+     "bill_id": 1696304,
+     "title": "Medicaid Eligibility: Postpartum Mothers",
+     "matched": false
+    },
+    {
+     "number": "SB 67",
+     "bill_id": 1703596,
+     "title": "Pfas: Use For Firefighting, Disposal",
+     "matched": false
+    },
+    {
+     "number": "SB 74",
+     "bill_id": 1713156,
+     "title": "Physical Therapy Licensure Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 75",
+     "bill_id": 1713403,
+     "title": "Aud. & Speech-lang Interstate Compact",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 1720587,
+     "title": "2023 Revisor's Bill",
+     "matched": false
+    },
+    {
+     "number": "SB 81",
+     "bill_id": 1720380,
+     "title": "Office Victims' Rights: Comp, Apptmt",
+     "matched": false
+    },
+    {
+     "number": "SB 87",
+     "bill_id": 1724168,
+     "title": "Lumber Grading Program",
+     "matched": false
+    },
+    {
+     "number": "SB 91",
+     "bill_id": 1727944,
+     "title": "Telehealth: Multidisciplinary Care Team",
+     "matched": false
+    },
+    {
+     "number": "SB 93",
+     "bill_id": 1730670,
+     "title": "Fishermen's Fund: Vessel Owner Claims",
+     "matched": false
+    },
+    {
+     "number": "SB 95",
+     "bill_id": 1730913,
+     "title": "License Plates; Comm. Driver Licenses",
+     "matched": false
+    },
+    {
+     "number": "SB 98",
+     "bill_id": 1730547,
+     "title": "Ak Perm Fund Corp. & Pce Endowment Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 118",
+     "bill_id": 1749604,
+     "title": "Critical Natural Resources; Reports",
+     "matched": false
+    },
+    {
+     "number": "SB 119",
+     "bill_id": 1751805,
+     "title": "State Identification Card For Prisoners",
+     "matched": false
+    },
+    {
+     "number": "SB 123",
+     "bill_id": 1753455,
+     "title": "License Requirements: Comm. Drivers",
+     "matched": false
+    },
+    {
+     "number": "SB 126",
+     "bill_id": 1754731,
+     "title": "Architect/engineer Registration Board",
+     "matched": false
+    },
+    {
+     "number": "SB 129",
+     "bill_id": 1755675,
+     "title": "Matt Glover Bike Path",
+     "matched": false
+    },
+    {
+     "number": "SB 134",
+     "bill_id": 1758205,
+     "title": "Ins. Data Security; Info. Security Prgrms",
+     "matched": false
+    },
+    {
+     "number": "SB 147",
+     "bill_id": 1763738,
+     "title": "Workers' Comp.; Extnd Sr Benefits Payment",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 1764290,
+     "title": "Missing/murdered Indigenous People;report",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 1764458,
+     "title": "Community Energy Facilities",
+     "matched": false
+    },
+    {
+     "number": "SB 154",
+     "bill_id": 1765800,
+     "title": "Military: Bidder Pref Program, Help Desk",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 1799772,
+     "title": "Alaska Veterans' Poppy Day",
+     "matched": false
+    },
+    {
+     "number": "SB 174",
+     "bill_id": 1813554,
+     "title": "Honor & Remember/honor & Sacrifice Flags",
+     "matched": false
+    },
+    {
+     "number": "SB 179",
+     "bill_id": 1813555,
+     "title": "Muni Property Tax/telecomm Tax; Xfer Tax",
+     "matched": false
+    },
+    {
+     "number": "SB 189",
+     "bill_id": 1813932,
+     "title": "Xtnd Boards;game Permits;taxes;child Care",
+     "matched": false
+    },
+    {
+     "number": "SB 196",
+     "bill_id": 1820635,
+     "title": "Employer Drug And Alcohol Testing",
+     "matched": false
+    },
+    {
+     "number": "SB 204",
+     "bill_id": 1826875,
+     "title": "Cert. Of Fitness: Plumbers/electricians",
+     "matched": false
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 1827073,
+     "title": "Ahfc Authority To Acquire Building",
+     "matched": false
+    },
+    {
+     "number": "SB 256",
+     "bill_id": 1856184,
+     "title": "Establish Als Awareness Month",
+     "matched": false
+    },
+    {
+     "number": "SB 259",
+     "bill_id": 1860353,
+     "title": "Compensation For Certain State Employees",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2171,
+   "name": "34th Legislature",
+   "year_start": 2025,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 690,
+   "title_screen_matches": 8,
+   "passed_matches": 2,
+   "matches": [
+    {
+     "number": "HB 80",
+     "bill_id": 1950416,
+     "title": "Residential Building Code",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO LABOR & COMMERCE",
+     "last_action_date": "2025-01-31",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 174",
+     "bill_id": 2021075,
+     "title": "Reaa Fund: Mt. Edgecumbe, Teacher Housing",
+     "status": 5,
+     "passed": false,
+     "last_action": "VETOED BY GOVERNOR 6/24/25",
+     "last_action_date": "2025-07-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 184",
+     "bill_id": 2023548,
+     "title": "Aidea: Workforce Housing Dev.; Muni Tax",
+     "status": 4,
+     "passed": true,
+     "last_action": "EFFECTIVE DATE(S) OF LAW 9/16/26",
+     "last_action_date": "2026-06-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 230",
+     "bill_id": 2032343,
+     "title": "Mobile Home Park: Purchase Opp/limit Rent",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO LABOR & COMMERCE",
+     "last_action_date": "2025-05-18",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "HB 346",
+     "bill_id": 2122456,
+     "title": "Airports: Municipal Zoning, Buffers",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO TRANSPORTATION",
+     "last_action_date": "2026-02-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 14",
+     "bill_id": 1912475,
+     "title": "Aidea Finance Workforce Housing Develop.",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO FINANCE",
+     "last_action_date": "2025-02-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 50",
+     "bill_id": 1927640,
+     "title": "Municipal Comprehensive Plans: Housing",
+     "status": 4,
+     "passed": true,
+     "last_action": "EFFECTIVE DATE(S) OF LAW 10/14/25",
+     "last_action_date": "2025-07-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 264",
+     "bill_id": 2122258,
+     "title": "Repealing Housing Funds & Accounts",
+     "status": 1,
+     "passed": false,
+     "last_action": "REFERRED TO FINANCE",
+     "last_action_date": "2026-03-13",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 87,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1912447,
+     "title": "Specie As Legal Tender",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1912464,
+     "title": "Municipal Property Tax Exemptions; Refund",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1912506,
+     "title": "Med Assist;insurance;disability/work Comp",
+     "matched": false
+    },
+    {
+     "number": "HB 27",
+     "bill_id": 1912481,
+     "title": "Medical Major Emergencies; Cpr Curriculum",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 1912486,
+     "title": "Edu: Schools/teachers/school Bd/loan Prgm",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1912467,
+     "title": "Vessels: Registration/derelict Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1912495,
+     "title": "Conflict Of Interest: Bds Fisheries/game",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 1912490,
+     "title": "Prisoners: Electronic Devices, Id Cards",
+     "matched": false
+    },
+    {
+     "number": "HB 36",
+     "bill_id": 1912488,
+     "title": "Foster Children: Psych. Treatment/homes",
+     "matched": false
+    },
+    {
+     "number": "HB 39",
+     "bill_id": 1927240,
+     "title": "Education For Deaf & Hard Of Hearing",
+     "matched": false
+    },
+    {
+     "number": "HB 48",
+     "bill_id": 1935319,
+     "title": "Civil Legal Services Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1934721,
+     "title": "Snow Classics",
+     "matched": false
+    },
+    {
+     "number": "HB 53",
+     "bill_id": 1935103,
+     "title": "Approp: Operating Budget; Cap; Supp",
+     "matched": false
+    },
+    {
+     "number": "HB 55",
+     "bill_id": 1934649,
+     "title": "Approp: Mental Health Budget",
+     "matched": false
+    },
+    {
+     "number": "HB 57",
+     "bill_id": 1934839,
+     "title": "Schools: Comm. Devices/class Size/funding",
+     "matched": false
+    },
+    {
+     "number": "HB 65",
+     "bill_id": 1940572,
+     "title": "Railroad Corp. Financing",
+     "matched": false
+    },
+    {
+     "number": "HB 73",
+     "bill_id": 1942660,
+     "title": "Complex Care Residential Homes",
+     "matched": false
+    },
+    {
+     "number": "HB 75",
+     "bill_id": 1950600,
+     "title": "Perm Fund; Employment; Eligibility",
+     "matched": false
+    },
+    {
+     "number": "HB 110",
+     "bill_id": 1979531,
+     "title": "Health Care/licensure Compacts/social Wrk",
+     "matched": false
+    },
+    {
+     "number": "HB 116",
+     "bill_id": 1985139,
+     "title": "Commercial Fishing Insurance Co-op",
+     "matched": false
+    },
+    {
+     "number": "HB 117",
+     "bill_id": 1985494,
+     "title": "Elec Monitor Trawl Fishery/set Net Permit",
+     "matched": false
+    },
+    {
+     "number": "HB 121",
+     "bill_id": 1989325,
+     "title": "Accounting; Private Pro. Conservators",
+     "matched": false
+    },
+    {
+     "number": "HB 123",
+     "bill_id": 1992632,
+     "title": "Taxation: Vehicle Rentals, Subpoenas",
+     "matched": false
+    },
+    {
+     "number": "HB 126",
+     "bill_id": 1992169,
+     "title": "Reinstatement Native Corps/ancsa Reports",
+     "matched": false
+    },
+    {
+     "number": "HB 173",
+     "bill_id": 2021195,
+     "title": "Lic.: Occup/phys Therapy;speech;audiology",
+     "matched": false
+    },
+    {
+     "number": "HB 184",
+     "bill_id": 2023548,
+     "title": "Aidea: Workforce Housing Dev.; Muni Tax",
+     "matched": true
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 2024114,
+     "title": "Pharmacists; Physician Associates",
+     "matched": false
+    },
+    {
+     "number": "HB 216",
+     "bill_id": 2028323,
+     "title": "Transfer Of Railroad Land To Whittier",
+     "matched": false
+    },
+    {
+     "number": "HB 221",
+     "bill_id": 2029419,
+     "title": "Arts And Culture Day",
+     "matched": false
+    },
+    {
+     "number": "HB 239",
+     "bill_id": 2070664,
+     "title": "Crime/cntrl Subst/address Confidentiality",
+     "matched": false
+    },
+    {
+     "number": "HB 243",
+     "bill_id": 2070514,
+     "title": "Barbers & Hairdressers Bd Licensing",
+     "matched": false
+    },
+    {
+     "number": "HB 244",
+     "bill_id": 2070471,
+     "title": "Cna Training",
+     "matched": false
+    },
+    {
+     "number": "HB 246",
+     "bill_id": 2070321,
+     "title": "Special Education Service Agency Funding",
+     "matched": false
+    },
+    {
+     "number": "HB 249",
+     "bill_id": 2070450,
+     "title": "Transfer Vehicle Title To Insurer",
+     "matched": false
+    },
+    {
+     "number": "HB 262",
+     "bill_id": 2092343,
+     "title": "Number Of Superior Court Judges",
+     "matched": false
+    },
+    {
+     "number": "HB 263",
+     "bill_id": 2092112,
+     "title": "Approp: Operating Budget;funds;supp",
+     "matched": false
+    },
+    {
+     "number": "HB 265",
+     "bill_id": 2092274,
+     "title": "Approp: Mental Health Budget",
+     "matched": false
+    },
+    {
+     "number": "HB 289",
+     "bill_id": 2107490,
+     "title": "Approp: Supplemental",
+     "matched": false
+    },
+    {
+     "number": "HB 302",
+     "bill_id": 2114507,
+     "title": "Travel Insurance; Unemployment Benefits",
+     "matched": false
+    },
+    {
+     "number": "HB 314",
+     "bill_id": 2119384,
+     "title": "Arch, Eng, Surveyors; Reg Int Design",
+     "matched": false
+    },
+    {
+     "number": "HB 363",
+     "bill_id": 2122308,
+     "title": "Alcohol: Patriotic Orgs; Club Licenses",
+     "matched": false
+    },
+    {
+     "number": "HB 381",
+     "bill_id": 2136702,
+     "title": "Oil & Gas Property Tax; Muni Tax; Agdc",
+     "matched": false
+    },
+    {
+     "number": "HB 388",
+     "bill_id": 2147247,
+     "title": "Bulk Fuel Loan Cap",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1912501,
+     "title": "Surrender Of Infants; Inf. Safety Device",
+     "matched": false
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 1912436,
+     "title": "Alcohol: Sale, Warning Signs",
+     "matched": false
+    },
+    {
+     "number": "SB 23",
+     "bill_id": 1912482,
+     "title": "Civics Education",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 1912466,
+     "title": "Big Game Comm. Svs Bd/bd Dental Examiners",
+     "matched": false
+    },
+    {
+     "number": "SB 40",
+     "bill_id": 1928103,
+     "title": "Hispanic Heritage Month",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1928218,
+     "title": "Women's History Month",
+     "matched": false
+    },
+    {
+     "number": "SB 47",
+     "bill_id": 1927296,
+     "title": "Chugach State Park Easements",
+     "matched": false
+    },
+    {
+     "number": "SB 50",
+     "bill_id": 1927640,
+     "title": "Municipal Comprehensive Plans: Housing",
+     "matched": true
+    },
+    {
+     "number": "SB 57",
+     "bill_id": 1940927,
+     "title": "Approp: Capital/funds/supp/amend/reapprop",
+     "matched": false
+    },
+    {
+     "number": "SB 60",
+     "bill_id": 1941105,
+     "title": "Establish Me/chronic Fatigue Syndrome Day",
+     "matched": false
+    },
+    {
+     "number": "SB 79",
+     "bill_id": 1950369,
+     "title": "Payment Of Wages; Payroll Card Account",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 1950277,
+     "title": "Extend Boards",
+     "matched": false
+    },
+    {
+     "number": "SB 86",
+     "bill_id": 1957305,
+     "title": "Money Transmission; Virtual Currency",
+     "matched": false
+    },
+    {
+     "number": "SB 87",
+     "bill_id": 1956948,
+     "title": "Reject Comp Commission Recommendations",
+     "matched": false
+    },
+    {
+     "number": "SB 89",
+     "bill_id": 1961833,
+     "title": "Physician Assistant Scope Of Practice",
+     "matched": false
+    },
+    {
+     "number": "SB 95",
+     "bill_id": 1967522,
+     "title": "Child Care: Assistance/grants",
+     "matched": false
+    },
+    {
+     "number": "SB 96",
+     "bill_id": 1967180,
+     "title": "Child Care: Tax Credits",
+     "matched": false
+    },
+    {
+     "number": "SB 97",
+     "bill_id": 1967100,
+     "title": "Big Game Guide Permit Program",
+     "matched": false
+    },
+    {
+     "number": "SB 104",
+     "bill_id": 1975645,
+     "title": "Vehicles/boats: Transfer On Death Title",
+     "matched": false
+    },
+    {
+     "number": "SB 130",
+     "bill_id": 2005354,
+     "title": "Fisheries Prod Development Tax Credit",
+     "matched": false
+    },
+    {
+     "number": "SB 132",
+     "bill_id": 2008002,
+     "title": "Omnibus Insurance Bill",
+     "matched": false
+    },
+    {
+     "number": "SB 133",
+     "bill_id": 2009125,
+     "title": "Insurance; Prior Authorizations",
+     "matched": false
+    },
+    {
+     "number": "SB 137",
+     "bill_id": 2010986,
+     "title": "Extnd Bds:midwive/nursing/vet Exam/parole",
+     "matched": false
+    },
+    {
+     "number": "SB 143",
+     "bill_id": 2014995,
+     "title": "School Bd Terms, Training; City Councils",
+     "matched": false
+    },
+    {
+     "number": "SB 146",
+     "bill_id": 2015041,
+     "title": "Reaa & Small Muni Fund: Mt. Edgecumbe",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 2017284,
+     "title": "Harold Esmailka Airport At Ruby",
+     "matched": false
+    },
+    {
+     "number": "SB 163",
+     "bill_id": 2022121,
+     "title": "Repeal Certain Inactive Funds/accounts",
+     "matched": false
+    },
+    {
+     "number": "SB 164",
+     "bill_id": 2022224,
+     "title": "Eliminate Tax Discounts",
+     "matched": false
+    },
+    {
+     "number": "SB 167",
+     "bill_id": 2022742,
+     "title": "Pfd Eligibility; Pfd For Overturn Convic.",
+     "matched": false
+    },
+    {
+     "number": "SB 178",
+     "bill_id": 2025837,
+     "title": "Expand Early Intervention Services",
+     "matched": false
+    },
+    {
+     "number": "SB 181",
+     "bill_id": 2025746,
+     "title": "Employment Information Disclosure",
+     "matched": false
+    },
+    {
+     "number": "SB 183",
+     "bill_id": 2026124,
+     "title": "Powers: Lb&a Committee; Legislative Audit",
+     "matched": false
+    },
+    {
+     "number": "SB 187",
+     "bill_id": 2026732,
+     "title": "School Nutrition/meal: Prohibit Food Dyes",
+     "matched": false
+    },
+    {
+     "number": "SB 192",
+     "bill_id": 2030380,
+     "title": "Evacuation Designation Levels",
+     "matched": false
+    },
+    {
+     "number": "SB 200",
+     "bill_id": 2070407,
+     "title": "Muni: Svc Areas; Farm & Agricultural Land",
+     "matched": false
+    },
+    {
+     "number": "SB 208",
+     "bill_id": 2084591,
+     "title": "Agricultural Land; Hemp; State Vegetable",
+     "matched": false
+    },
+    {
+     "number": "SB 214",
+     "bill_id": 2088748,
+     "title": "Approp: Capital/funds/supp/reapprop/amend",
+     "matched": false
+    },
+    {
+     "number": "SB 230",
+     "bill_id": 2103469,
+     "title": "Refuges/habitat Areas/public Use Area",
+     "matched": false
+    },
+    {
+     "number": "SB 237",
+     "bill_id": 2111825,
+     "title": "Electronic Driver's Licenses/data Sharing",
+     "matched": false
+    },
+    {
+     "number": "SB 239",
+     "bill_id": 2114413,
+     "title": "Motor Vehicles: Reg/comm Exam/insurance",
+     "matched": false
+    },
+    {
+     "number": "SB 249",
+     "bill_id": 2119003,
+     "title": "Virtual Currency Kiosks",
+     "matched": false
+    },
+    {
+     "number": "SB 252",
+     "bill_id": 2119046,
+     "title": "Ucc: Secured Trans.; Electronic Records",
+     "matched": false
+    },
+    {
+     "number": "SB 272",
+     "bill_id": 2124192,
+     "title": "Health Information Exchange",
+     "matched": false
+    },
+    {
+     "number": "SB 282",
+     "bill_id": 2138116,
+     "title": "Military: Jt Armed Svcs Committee",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {
+  "www.akleg.gov": {
+   "host": "www.akleg.gov",
+   "robots_url": "https://www.akleg.gov/robots.txt",
+   "checked_utc": "2026-12-12T21:54:05Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  }
+ },
+ "texts": {
+  "2025-HB184": {
+   "number": "HB 184",
+   "session": "34th Legislature",
+   "title": "Aidea: Workforce Housing Dev.; Muni Tax",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-06-20",
+   "legiscan_url": "https://legiscan.com/AK/bill/HB184/2025",
+   "state_url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB184",
+   "history_last": [
+    {
+     "date": "2026-05-16",
+     "action": "EFFECTIVE DATE(S) ADOPTED Y39 N1"
+    },
+    {
+     "date": "2026-06-04",
+     "action": "10:44 A.M. 6/1/26 TRANSMITTED TO GOVERNOR"
+    },
+    {
+     "date": "2026-06-20",
+     "action": "LAW W/O GOVERNOR SIGNATURE 6/18 CHAPTER 8 SLA 26"
+    },
+    {
+     "date": "2026-06-20",
+     "action": "EFFECTIVE DATE(S) OF LAW 9/16/26"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/HB0184A.PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-05-15",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/HB0184B.PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-05-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/HB0184C.PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/HB0184Z.PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-05-16",
+   "url": "https://www.akleg.gov/PDF/34/Bills/HB0184Z.PDF",
+   "accessed_utc": "2026-12-12T21:54:06Z",
+   "verdict": "refused or error",
+   "reason": "AccessRefused: https://www.akleg.gov/PDF/34/Bills/HB0184Z.PDF: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /PDF/34/Bills/HB0184Z.PDF); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /PDF/34/Bills/HB0184Z.PDF); robots disallow anthropic-ai for 1 of 1 "
+  },
+  "2025-SB50": {
+   "number": "SB 50",
+   "session": "34th Legislature",
+   "title": "Municipal Comprehensive Plans: Housing",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-07-30",
+   "legiscan_url": "https://legiscan.com/AK/bill/SB50/2025",
+   "state_url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB50",
+   "history_last": [
+    {
+     "date": "2025-05-16",
+     "action": "VERSION: CSSB 50(L&C)"
+    },
+    {
+     "date": "2025-07-30",
+     "action": "9:17 A.M. 6/23/25 TRANSMITTED TO GOVERNOR"
+    },
+    {
+     "date": "2025-07-30",
+     "action": "LAW W/O GOVERNOR SIGNATURE 7/15 CHAPTER 19 SLA 25"
+    },
+    {
+     "date": "2025-07-30",
+     "action": "EFFECTIVE DATE(S) OF LAW 10/14/25"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-17",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/SB0050A.PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-12",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/SB0050B.PDF"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/SB0050C.PDF"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-05-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.akleg.gov/PDF/34/Bills/SB0050Z.PDF"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-05-16",
+   "url": "https://www.akleg.gov/PDF/34/Bills/SB0050Z.PDF",
+   "accessed_utc": "2026-12-12T21:54:30Z",
+   "verdict": "refused or error",
+   "reason": "AccessRefused: https://www.akleg.gov/PDF/34/Bills/SB0050Z.PDF: refused by the AI-agent rule (H24, D-272): robots disallow ClaudeBot for 1 of 1 needed paths (e.g. /PDF/34/Bills/SB0050Z.PDF); robots disallow Claude-Web for 1 of 1 needed paths (e.g. /PDF/34/Bills/SB0050Z.PDF); robots disallow anthropic-ai for 1 of 1 "
+  }
+ },
+ "finished_utc": "2026-12-12T21:54:30Z"
+}

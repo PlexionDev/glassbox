@@ -197,6 +197,7 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 .sc-fig-label { color: var(--color-muted); }
 .sc-caveat { color: var(--color-muted); }
 .sc-files code { overflow-wrap: anywhere; word-break: break-word; font-family: var(--font-mono); font-size: var(--font-size-small); }
+.sc-copy { font: inherit; font-size: var(--font-size-small); border: 1px solid var(--color-muted); background: var(--color-surface); color: var(--color-fg); border-radius: var(--radius); padding: 0 var(--space-2); cursor: pointer; }
 @media (max-width: 600px) {
   .sc-facts { grid-template-columns: 1fr; gap: var(--space-1); }
   .sc-facts dd { margin-bottom: var(--space-2); }

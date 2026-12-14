@@ -1,0 +1,3671 @@
+{
+ "schema_version": 1,
+ "state": "Rhode Island",
+ "state_fips": "44",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions of the General Assembly): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's text and the text of every passed bill the hand reading named read by hand, with the PDF's strike and underline marks rendered so struck words were not read as law",
+  "result": "No enacted act touches a lever the model runs for Rhode Island. Thirty nine enacted acts touch a housing lever the model does not carry (each named with its companion in the ledger): the 2023 land use package, S 1032 (substandard lots, merger and staff modifications), S 1035 (adaptive reuse as a permitted use), S 1037 (comprehensive permit density bonuses and clocks), S 1050 (appeals moved to the superior court), S 1051 (inclusionary zoning), S 1052 (transit oriented pilot fund) and H 6061 (the subdivision act rewrite); S 855 (2023, the 2024 energy code) and H 5660 (2023, refrigerants); in 2024, S 2998 (accessory dwelling units), S 2999 (inclusionary zoning amended), S 2988 (limits on growth caps and moratoria), H 7949 (subdivision amendments), H 7982 (wetland buffer and septic setback zoning preempted), H 7984 and H 8336 (manufactured homes and voucher units counted toward the ten percent goal), H 7980 (manufactured homes option), S 3148 (basements out of floor area ratio), S 3036 (electronic permitting), S 3000 (security for public improvements), S 2635 (unrelated persons in a household) and H 7469 (repeal of the modular building compact); in 2025, H 5794 (the land use package: adaptive reuse, oversized lots, manufactured homes), S 1088 (comprehensive permits), H 5796 (homes other than single-family detached in served areas), H 5798 (attached single-family homes), S 1090 (housing in commercial districts), S 1085 (co-living), S 122 (housing land bank), H 5310 (trust fund housing share) and H 5229 (housing champion designation); in 2026, S 3302 (land use technical act), S 3303 (parking near transit), H 8040 (recovery residences) and S 2632 (the 2024 residential code); and the housing money in the budget acts: H 5200 (2023, a state low-income housing tax credit of up to $30 million a year), H 7225 (2024, a $120 million housing bond question), H 5076 (2025, a higher conveyance tax on homes above $800,000 for the housing production fund, a tax on high value homes not occupied by their owners for the state credit fund, and a Rebuild Rhode Island housing bonus) and H 7127 (2026, a $120 million housing bond question). Enacted but change no lever: S 1033 and H 6085 (2023, comprehensive plan implementation programs), S 1038 and H 6086 (2023, notice procedures), H 5204 and S 305 (2023, a landlord tenant guide), H 5264 (2023, food business deadlines), S 2990 and H 7983 (2024, building commissioner duties and training), S 2995 and H 7985 (2024, a statewide land GIS cost report), S 1084 and H 5795 (2025, zoning certificates within 20 days), S 1011 and H 5956 (2025, an underwriting pilot), S 611 and H 6067 (2025, the vacant school housing program's administration), S 612 and H 5948 (2025, voucher data reports), S 749 (2025, contractor licensing from 2028), H 5803 and S 1087 (2025, a statewide electronic permitting platform and its levy), S 3301 and H 8001 (2026, temporary shelter units for homelessness), H 7778 and S 2690 (2026, the affordable housing database), H 7371 (2026, family child care homes), H 8101 (2026) and H 7986 and S 2992 (2024, abandoned property), H 5299 (2025, leased land dwellings), H 6252 (2025, a resilience fund), H 5306 (2025, repeal of the Capital Center Commission), S 3334 and H 8529 (2026, the life science hub board), H 7926 (2026, asbestos), H 5804 (2025, the building code committee), H 8501 (2026, title 45 reenacted), H 7952 and S 2671 (2024, arbitration), H 7534 and S 2763 (2024, Section 8 administration), H 7666 and S 2821 (2024, state planning council members), H 7979 and S 2991 (2024, combined review boards), H 5262 and S 114 (2023, historic commissions), S 683 (2023, outdoor dining), H 7092 and S 2015 (2024, recovery housing registration), H 7162 and S 2407 (2024, rent), H 5698 and S 499 (2025, assessment of affordable owner units), H 6136 (2025, tax), H 7047 and S 2041 (2026, homestead), H 7083 and S 2401 (2026, housing court), H 8104 and S 3073 (2026, mortgage prepayment), H 8061 (2024, Central Falls housing authority), the local affordable housing bond acts H 8263 and S 3093 (2024, Narragansett) and H 8403 and S 3186 (2026, Jamestown), the state bond acts H 5101 and S 18, H 6296 and S 993, H 6404 and S 980 (2023), H 7278 and S 2246, H 8050 and S 2858, H 8313 and S 3117 (2024), H 7491 and S 2674 and H 8527 and S 3242 (2026), S 940 (2025, historic rehabilitation credits, not a housing program), H 8254 and S 2697 (2024, Woonsocket liquor licenses in its downtown overlay), and the rest of the budget acts, whose other housing sections move housing agencies, boards and reports."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "webserver.rilegislature.gov": {
+    "host": "webserver.rilegislature.gov",
+    "robots_url": "https://webserver.rilegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:17:48Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 258,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Regular Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 2671,
+    "passed_bills": 913,
+    "title_screen_matches": 83,
+    "passed_matches": 33
+   },
+   {
+    "name": "2024 Regular Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2537,
+    "passed_bills": 905,
+    "title_screen_matches": 100,
+    "passed_matches": 43
+   },
+   {
+    "name": "2025 Regular Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 2597,
+    "passed_bills": 891,
+    "title_screen_matches": 121,
+    "passed_matches": 35
+   },
+   {
+    "name": "2026 Regular Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 3018,
+    "passed_bills": 919,
+    "title_screen_matches": 148,
+    "passed_matches": 31
+   }
+  ],
+  "texts_read": {
+   "2023-H5101": {
+    "number": "H 5101",
+    "title": "Authorizing The Town Of North Providence To Issue Not To Exceed $125,000,000 General Obligation Bonds, Notes And Other Evidences Of Indebtedness To Finance The Construction, Renovation, Rehabilitation, Repair, Improvements, Furnishing And Equipping Of And/or Additions To Schools And School Facilities In The Town, Including, But Not Limited To, The Construction Of Three Elementary Schools, The Renovation Of Two Middle Schools And The Construction Of New Administrative Offices, Subject To Approval Of State Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 79.8% For Expenditures Eligible For Reimbursement",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5101.pdf"
+   },
+   "2023-H5200": {
+    "number": "H 5200",
+    "title": "Making Appropriations For The Support Of The State For The Fiscal Year Ending June 30, 2024",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5200Aaa.pdf"
+   },
+   "2023-H5204": {
+    "number": "H 5204",
+    "title": "The Department Of Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5204A.pdf"
+   },
+   "2023-H5262": {
+    "number": "H 5262",
+    "title": "Historical Area Zoning",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5262.pdf"
+   },
+   "2023-H5264": {
+    "number": "H 5264",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5264A.pdf"
+   },
+   "2023-H5660": {
+    "number": "H 5660",
+    "title": "State Building Code",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5660A.pdf"
+   },
+   "2023-H6058": {
+    "number": "H 6058",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6058A.pdf"
+   },
+   "2023-H6059": {
+    "number": "H 6059",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6059A.pdf"
+   },
+   "2023-H6061": {
+    "number": "H 6061",
+    "title": "Subdivision Of Land",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6061Aaa.pdf"
+   },
+   "2023-H6081": {
+    "number": "H 6081",
+    "title": "Low And Moderate Income Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6081A.pdf"
+   },
+   "2023-H6083": {
+    "number": "H 6083",
+    "title": "Low And Moderate Income Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6083A.pdf"
+   },
+   "2023-H6084": {
+    "number": "H 6084",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6084B.pdf"
+   },
+   "2023-H6085": {
+    "number": "H 6085",
+    "title": "Rhode Island Comprehensive Planning And Land Use Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6085A.pdf"
+   },
+   "2023-H6086": {
+    "number": "H 6086",
+    "title": "Rhode Island Comprehensive Planning And Land Use Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6086A.pdf"
+   },
+   "2023-H6088": {
+    "number": "H 6088",
+    "title": "House Resolution Extending The Reporting And Expiration Dates And Amending The Purpose, Name, And Membership Of The Special Legislative Commission To Study The Low And Moderate Income Housing Act (this Resolution Would Expand The Purpose, Amend The Name And Membership, And Extend The Reporting And Expiration Dates Of The Commission From April 12, To June 7, 2025, And Would Expire On June 28, 2025.)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6088.pdf"
+   },
+   "2023-H6089": {
+    "number": "H 6089",
+    "title": "House Resolution Extending The Reporting And Expiration Dates, And Requiring Reappointment Of The Membership Of The Legislative Commission To Study The Entire Area Of Land Use, Preservation, Development, Housing, Environment, And Regulation (extends The Reporting And Expiration Dates And Requires A Letter Of Continued Interest To The Speaker For Reappointment Of Membership, To The Commission To Study The Entire Area Of Land Use From 6/8/23 To 6/8/25 And Would Expire On 6/30/25.)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6089.pdf"
+   },
+   "2023-H6090": {
+    "number": "H 6090",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6090A.pdf"
+   },
+   "2023-H6296": {
+    "number": "H 6296",
+    "title": "Authorizing The Town Of Coventry To Issue Not More Than $25,000,000 Bonds And Notes To Finance Construction, Renovation, Rehabilitation, Repair, Improvement, Furnishing And/or Equipping Of And/or Additions To Schools And School Facilities Throughout The Town, Subject To Approval Of State School Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 49.2 % For Expenditures Eligible For Reimbursement",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6296A.pdf"
+   },
+   "2023-H6404": {
+    "number": "H 6404",
+    "title": "Authorizing The Town Of Barrington To Finance The Construction, Improvement, Renovation, Alteration, Furnishing And Equipping Of Public Schools And School Facilities In The Town And All Expenses Incident Thereto Including, But Not Limited To, Costs Of Design, Athletic Fields, Playgrounds, Landscaping, Parking And Costs Of Financing And To Issue Not More Than $250,000,000 Bonds And/or Notes Therefor, Subject To Approval Of State Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 35 Percent At The Time Of Issuance And Provided That The Authorization Shall Be Reduced By The Amount Of Certain Grants Received From State Bond Proceeds, From The Rhode Island Department Of Education Or From The Rhode Island School Building Authority",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6404.pdf"
+   },
+   "2023-S1032": {
+    "number": "S 1032",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1032A.pdf"
+   },
+   "2023-S1033": {
+    "number": "S 1033",
+    "title": "Rhode Island Comprehensive Planning And Land Use Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1033A.pdf"
+   },
+   "2023-S1034": {
+    "number": "S 1034",
+    "title": "Subdivision Of Land",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1034A.pdf"
+   },
+   "2023-S1035": {
+    "number": "S 1035",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1035A.pdf"
+   },
+   "2023-S1037": {
+    "number": "S 1037",
+    "title": "Low And Moderate Income Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1037A.pdf"
+   },
+   "2023-S1038": {
+    "number": "S 1038",
+    "title": "Rhode Island Comprehensive Planning And Land Use Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1038A.pdf"
+   },
+   "2023-S1050": {
+    "number": "S 1050",
+    "title": "Low And Moderate Income Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1050A.pdf"
+   },
+   "2023-S1051": {
+    "number": "S 1051",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1051A.pdf"
+   },
+   "2023-S1052": {
+    "number": "S 1052",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1052A.pdf"
+   },
+   "2023-S114": {
+    "number": "S 114",
+    "title": "Historical Area Zoning",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0114.pdf"
+   },
+   "2023-S18": {
+    "number": "S 18",
+    "title": "Authorizing The Town Of North Providence To Issue Not To Exceed $125,000,000 General Obligation Bonds, Notes And Other Evidences Of Indebtedness To Finance The Construction, Renovation, Rehabilitation, Repair, Improvements, Furnishing And Equipping Of And/or Additions To Schools And School Facilities In The Town, Including, But Not Limited To, The Construction Of Three Elementary Schools, The Renovation Of Two Middle Schools And The Construction Of New Administrative Offices, Subject To Approval Of State Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 79.8% For Expenditures Eligible For Reimbursement",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0018.pdf"
+   },
+   "2023-S305": {
+    "number": "S 305",
+    "title": "The Department Of Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0305A.pdf"
+   },
+   "2023-S683": {
+    "number": "S 683",
+    "title": "Zoning Ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0683.pdf"
+   },
+   "2023-S802": {
+    "number": "S 802",
+    "title": "State Building Code",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0802A.pdf"
+   },
+   "2023-S855": {
+    "number": "S 855",
+    "title": "State Building Code",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0855A.pdf"
+   },
+   "2023-S980": {
+    "number": "S 980",
+    "title": "Authorizing The Town Of Barrington To Finance The Construction, Improvement, Renovation, Alteration, Furnishing And Equipping Of Public Schools And School Facilities In The Town And All Expenses Incident Thereto Including, But Not Limited To, Costs Of Design, Athletic Fields, Playgrounds, Landscaping, Parking And Costs Of Financing And To Issue Not More Than $250,000,000 Bonds And/or Notes Therefor, Subject To Approval Of State Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 35 Percent At The Time Of Issuance And Provided That The Authorization Shall Be Reduced By The Amount Of Certain Grants Received From State Bond Proceeds, From The Rhode Island Department Of Education Or From The Rhode Island School Building Authority",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0980.pdf"
+   },
+   "2023-S993": {
+    "number": "S 993",
+    "title": "Authorizing The Town Of Coventry To Issue Not More Than $25,000,000 Bonds And Notes To Finance Construction, Renovation, Rehabilitation, Repair, Improvement, Furnishing And/or Equipping Of And/or Additions To Schools And School Facilities Throughout The Town, Subject To Approval Of State School Housing Aid At A Reimbursement Rate Or State Share Ratio Of Not Less Than 49.2 % For Expenditures Eligible For Reimbursement",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0993.pdf"
+   },
+   "2024-H7062": {
+    "number": "H 7062",
+    "title": "Amends several sections of law relating to zoning ordinances to provide uniform zoning standards for accessory dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7062A.pdf"
+   },
+   "2024-H7092": {
+    "number": "H 7092",
+    "title": "Mandates, as of 1/1/27, all recovery housing facilities register with department of behavioral healthcare, developmental disabilities and hospitals adhere to the National Alliance for Recovery Residences process.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7092aa.pdf"
+   },
+   "2024-H7162": {
+    "number": "H 7162",
+    "title": "Permits those other residents of a residential dwelling unit to extend the term of the rental agreement for a period not to exceed three (3) months after the death of the lessee.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7162A.pdf"
+   },
+   "2024-H7225": {
+    "number": "H 7225",
+    "title": "MAKING APPROPRIATIONS FOR THE SUPPORT OF THE STATE FOR THE FISCAL YEAR ENDING JUNE 30, 2025",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7225Aaa.pdf"
+   },
+   "2024-H7278": {
+    "number": "H 7278",
+    "title": "AUTHORIZING THE CITY OF CRANSTON TO ISSUE NOT TO EXCEED $40,000,000 GENERAL OBLIGATION BONDS, NOTES AND OTHER EVIDENCES OF INDEBTEDNESS TO FINANCE THE PURCHASE AND/OR ACQUISITION OF LAND AND BUILDINGS, CONSTRUCTION, RENOVATION, IMPROVEMENT, ALTERATION, REPAIR, LANDSCAPING, FURNISHING AND/OR EQUIPPING OF SCHOOLS AND SCHOOL FACILITIES THROUGHOUT THE CITY, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 50% AT THE TIME OF ISSUANCE",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7278.pdf"
+   },
+   "2024-H7324": {
+    "number": "H 7324",
+    "title": "Removes basement area from the calculation of floor area ratios in relation to the provisions that a zoning ordinance may address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7324A.pdf"
+   },
+   "2024-H7382": {
+    "number": "H 7382",
+    "title": "Provide the maximum number of unrelated persons living together that could be constitute an individual household would not be less than one person per bedroom.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7382A.pdf"
+   },
+   "2024-H7469": {
+    "number": "H 7469",
+    "title": "Repeals the Interstate Compact on Industrialized/Modular Buildings in its entirety.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7469.pdf"
+   },
+   "2024-H7534": {
+    "number": "H 7534",
+    "title": "Allows RIHMFC and related organization to administer allocations of funds for low-income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7534.pdf"
+   },
+   "2024-H7666": {
+    "number": "H 7666",
+    "title": "Provides minor technical changes, including an update to the membership of the state planning council to include the secretary of housing or designee, and provides clarifying language relating to the role of the technical committee.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7666.pdf"
+   },
+   "2024-H7948": {
+    "number": "H 7948",
+    "title": "Provides amendments to the requirements of the inclusionary zoning law for affordable housing development.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7948A.pdf"
+   },
+   "2024-H7949": {
+    "number": "H 7949",
+    "title": "Makes amendments to various provisions relative to subdivision of land review, review stages, special provisions related to development and the procedures for approvals from various permitting authorities.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7949Aaa.pdf"
+   },
+   "2024-H7950": {
+    "number": "H 7950",
+    "title": "Provides amendments relative to the permitting authority of, and acceptable forms of financial security permissible for construction and/or improvement guarantees relating to the completion of required public improvements.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7950A.pdf"
+   },
+   "2024-H7951": {
+    "number": "H 7951",
+    "title": "Provides amendments relative to the compliance and implementation of the comprehensive planning and use act including the conditions upon which limitations may be placed on land use applications by municipalities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7951.pdf"
+   },
+   "2024-H7952": {
+    "number": "H 7952",
+    "title": "Spells out additional notice provisions, fees and costs of the arbitration process, from initiation to default provisions and potential court sanctions for breach of the arbitration agreement.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7952.pdf"
+   },
+   "2024-H7978": {
+    "number": "H 7978",
+    "title": "Requires that municipalities implement electronic permitting for all development applications pursuant to zoning and the subdivision of land.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7978A.pdf"
+   },
+   "2024-H7979": {
+    "number": "H 7979",
+    "title": "Provides amendments to the membership provisions of planning boards or commissions and would enable municipalities to establish \"combined review boards\" to replace separate planning and zoning boards.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7979.pdf"
+   },
+   "2024-H7980": {
+    "number": "H 7980",
+    "title": "Makes several amendments relative to manufactured homes, including adding a definition for manufactured home and a provision allowing for certain manufactured homes to be considered a single-family home if on a lot zone for such use.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7980Aaa.pdf"
+   },
+   "2024-H7982": {
+    "number": "H 7982",
+    "title": "Amends provisions relative to the application of zoning ordinances pertaining to wetland buffers to projects for development, redevelopment, construction or rehabilitation.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7982.pdf"
+   },
+   "2024-H7983": {
+    "number": "H 7983",
+    "title": "Amends various provisions relative to the duties of the state building commissioner and establishes a building code education and training unit to educate building officials and inspectors statewide.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7983B.pdf"
+   },
+   "2024-H7984": {
+    "number": "H 7984",
+    "title": "Provides that mobile and manufactured homes be included as affordable housing under certain conditions.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7984Aaa.pdf"
+   },
+   "2024-H7985": {
+    "number": "H 7985",
+    "title": "Requires the department of administration to publish a report to the speaker of the house, president of the senate, and secretary of housing evaluating the cost to establish and maintain a statewide geographic information system.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7985A.pdf"
+   },
+   "2024-H7986": {
+    "number": "H 7986",
+    "title": "Requires towns and cities to publish a list of abandoned properties and makes various other amendments relative to the sale of abandoned property by a receiver.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7986Aaa.pdf"
+   },
+   "2024-H8050": {
+    "number": "H 8050",
+    "title": "AUTHORIZING THE CITY OF PROVIDENCE TO ISSUE NOT TO EXCEED $400,000,000 GENERAL OBLIGATION BONDS AND NOTES TO FINANCE THE CONSTRUCTION, RELATED DEMOLITION, RENOVATION, IMPROVEMENT, ALTERATION, REPAIR, LANDSCAPING, FURNISHING AND EQUIPPING OF SCHOOLS AND SCHOOL FACILITIES THROUGHOUT THE CITY AND ALL COSTS RELATED THERETO, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THEN 75% AT THE TIME OF ISSUANCE AND PROVIDED THAT THE AUTHORIZATION SHALL BE REDUCED BY THE AMOUNT OF CERTAIN GRANTS RECEIVED FROM STATE BOND PROCEEDS, FROM THE RHODE ISLAND DEPARTMENT OF EDUCATION OR FROM THE RHODE ISLAND SCHOOL BUILDING AUTHORITY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8050aa.pdf"
+   },
+   "2024-H8061": {
+    "number": "H 8061",
+    "title": "Establishes the composition of the housing authority for the city of Central Falls.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8061.pdf"
+   },
+   "2024-H8101": {
+    "number": "H 8101",
+    "title": "HOUSE RESOLUTION CONGRATULATING JERRY ZARRELLA JR. ON WINNING THREE AWARDS FROM THE NATIONAL ASSOCIATION OF HOMEBUILDERS AT THE PRESTIGIOUS 2024 BEST IN AMERICAN LIVING (BALA) AWARDS CEREMONY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8101.pdf"
+   },
+   "2024-H8126": {
+    "number": "H 8126",
+    "title": "HOUSE RESOLUTION COMMEMORATING APRIL OF 2024, AS \"NATIONAL COMMUNITY DEVELOPMENT MONTH\" IN THE STATE OF RHODE ISLAND AND CELEBRATING THE IMPORTANT AND IMPACTFUL WORK DONE ON A DAILY BASIS BY THE HOUSING NETWORK OF RHODE ISLAND",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8126.pdf"
+   },
+   "2024-H8254": {
+    "number": "H 8254",
+    "title": "Exempts the Downtown Overlay District from the provisions of this section allowing for the city of Woonsocket shall, after application, to have the authority to exempt from the provisions of this section any proposed retailers' license of any class.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8254.pdf"
+   },
+   "2024-H8263": {
+    "number": "H 8263",
+    "title": "AUTHORIZING THE TOWN OF NARRAGANSETT TO FUND AFFORDABLE HOUSING IN THE TOWN OF NARRAGANSETT AND TO ISSUE NOT MORE THAN $3,000,000 BONDS AND NOTES THEREFOR",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8263.pdf"
+   },
+   "2024-H8313": {
+    "number": "H 8313",
+    "title": "AUTHORIZING THE CHARIHO REGIONAL SCHOOL DISTRICT TO FINANCE IMPROVEMENTS, FURNISHING, AND EQUIPMENT REPLACEMENTS AT THE SWITCH ROAD CAMPUS INCLUDING, BUT NOT LIMITED TO, COSTS OF DEMOLITION, DESIGN, HEALTH AND SAFETY PROJECTS, ROOFING, PLAYGROUNDS, LANDSCAPING, PAVING AND ALL EXPENSES INCIDENTAL THERETO BY THE ISSUANCE OF NOT MORE THAN $15,000,000 BONDS AND/OR NOTES THEREFOR, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 61% AT THE TIME OF ISSUANCE, WHICH RATE OR RATIO MAY INCREASE TO 65% AT PROJECT COMPLETION",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8313A.pdf"
+   },
+   "2024-H8336": {
+    "number": "H 8336",
+    "title": "Amends the definition of \"low- and moderate-income housing\" to include housing secured by a federal government voucher or subsidy, but only if the voucher or subsidy is applied prospectively.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8336aa.pdf"
+   },
+   "2024-S2015": {
+    "number": "S 2015",
+    "title": "Mandates, as of 1/1/26, all recovery housing facilities register with department of behavioral healthcare, developmental disabilities and hospitals adhere to the National Alliance for Recovery Residences process.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2015A.pdf"
+   },
+   "2024-S2089": {
+    "number": "S 2089",
+    "title": "Amends the definition of \"low and moderate income housing\" to include housing secured by a federal government voucher or subsidy.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2089aa.pdf"
+   },
+   "2024-S2246": {
+    "number": "S 2246",
+    "title": "AUTHORIZING THE CITY OF CRANSTON TO ISSUE NOT TO EXCEED $40,000,000 GENERAL OBLIGATION BONDS, NOTES AND OTHER EVIDENCES OF INDEBTEDNESS TO FINANCE THE PURCHASE AND/OR ACQUISITION OF LAND AND BUILDINGS, CONSTRUCTION, RENOVATION, IMPROVEMENT, ALTERATION, REPAIR, LANDSCAPING, FURNISHING AND/OR EQUIPPING OF SCHOOLS AND SCHOOL FACILITIES THROUGHOUT THE CITY, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 50% AT THE TIME OF ISSUANCE",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2246.pdf"
+   },
+   "2024-S2407": {
+    "number": "S 2407",
+    "title": "Permits those other residents of a residential dwelling unit to extend the term of the rental agreement for a period not to exceed three (3) months after the death of the lessee.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2407A.pdf"
+   },
+   "2024-S2635": {
+    "number": "S 2635",
+    "title": "Provide the maximum number of unrelated persons living together that could be constitute an individual household would not be less than one person per bedroom.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2635A.pdf"
+   },
+   "2024-S2671": {
+    "number": "S 2671",
+    "title": "Spells out additional notice provisions, fees and costs of the arbitration process, from initiation to default provisions and potential court sanctions for breach of the arbitration agreement.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2671.pdf"
+   },
+   "2024-S2697": {
+    "number": "S 2697",
+    "title": "Exempts the Downtown Overlay District from the provisions of this section allowing for the city of Woonsocket shall, after application, to have the authority to exempt from the provisions of this section any proposed retailers' license of any class.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2697Aaa.pdf"
+   },
+   "2024-S2763": {
+    "number": "S 2763",
+    "title": "Allows RIHMFC and related organization to administer allocations of funds for low-income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2763.pdf"
+   },
+   "2024-S2800": {
+    "number": "S 2800",
+    "title": "Repeals the Interstate Compact on Industrialized/Modular Buildings in its entirety.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2800.pdf"
+   },
+   "2024-S2821": {
+    "number": "S 2821",
+    "title": "Provides minor technical changes, including an update to the membership of the state planning council to include the secretary of housing or designee, and provides clarifying language relating to the role of the technical committee.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2821.pdf"
+   },
+   "2024-S2858": {
+    "number": "S 2858",
+    "title": "AUTHORIZING THE CITY OF PROVIDENCE TO ISSUE NOT TO EXCEED $400,000,000 GENERAL OBLIGATION BONDS AND NOTES TO FINANCE THE CONSTRUCTION, RELATED DEMOLITION, RENOVATION, IMPROVEMENT, ALTERATION, REPAIR, LANDSCAPING, FURNISHING AND EQUIPPING OF SCHOOLS AND SCHOOL FACILITIES THROUGHOUT THE CITY AND ALL COSTS RELATED THERETO, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 75% AT THE TIME OF ISSUANCE AND PROVIDED THAT THE AUTHORIZATION SHALL BE REDUCED BY THE AMOUNT OF CERTAIN GRANTS RECEIVED FROM STATE BOND PROCEEDS, FROM THE RHODE ISLAND DEPARTMENT OF EDUCATION OR FROM THE RHODE ISLAND SCHOOL BUILDING AUTHORITY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2858A.pdf"
+   },
+   "2024-S2988": {
+    "number": "S 2988",
+    "title": "Provides amendments relative to the compliance and implementation of the comprehensive planning and use act including the conditions upon which limitations may be placed on land use applications by municipalities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2988A.pdf"
+   },
+   "2024-S2989": {
+    "number": "S 2989",
+    "title": "Makes several amendments relative to manufactured homes, including adding a definition for manufactured home and a provision allowing for certain manufactured homes to be considered a single-family home if on a lot zone for such use.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2989A.pdf"
+   },
+   "2024-S2990": {
+    "number": "S 2990",
+    "title": "Amends various provisions relative to the duties of the state building commissioner and would establish a building code education and training unit to educate building officials and inspectors statewide.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2990A.pdf"
+   },
+   "2024-S2991": {
+    "number": "S 2991",
+    "title": "Provides amendments to the membership provisions of planning boards or commissions and would enable municipalities to establish \"combined review boards\" to replace separate planning and zoning boards.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2991.pdf"
+   },
+   "2024-S2992": {
+    "number": "S 2992",
+    "title": "Requires towns and cities to publish a list of abandoned properties and makes various other amendments relative to the sale of abandoned property by a receiver.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2992A.pdf"
+   },
+   "2024-S2993": {
+    "number": "S 2993",
+    "title": "Provides that mobile and manufactured homes be included as affordable housing under certain conditions.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2993aa.pdf"
+   },
+   "2024-S2994": {
+    "number": "S 2994",
+    "title": "Amends provisions relative to the application of zoning ordinances pertaining to wetland buffers to projects for development, redevelopment, construction or rehabilitation.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2994.pdf"
+   },
+   "2024-S2995": {
+    "number": "S 2995",
+    "title": "Requires, by January 1, 2026, the creation of an online, publicly available, comprehensive statewide geographic information system of land related resources to include information from all towns and cities.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2995A.pdf"
+   },
+   "2024-S2998": {
+    "number": "S 2998",
+    "title": "Amends several sections of law relating to zoning ordinances to provide uniform zoning standards for accessory dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf"
+   },
+   "2024-S2999": {
+    "number": "S 2999",
+    "title": "Provides amendments to the requirements of the inclusionary zoning law for affordable housing development.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2999A.pdf"
+   },
+   "2024-S3000": {
+    "number": "S 3000",
+    "title": "Provides amendments relative to the permitting authority of, and acceptable forms of financial security permissible for construction and/or improvement guarantees relating to the completion of required public improvements.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3000A.pdf"
+   },
+   "2024-S3001": {
+    "number": "S 3001",
+    "title": "Makes amendments to various provisions relative to subdivision of land review, review stages, special provisions related to development and the procedures for approvals from various permitting authorities.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3001A.pdf"
+   },
+   "2024-S3036": {
+    "number": "S 3036",
+    "title": "Requires that municipalities implement electronic permitting for all development applications pursuant to zoning and the subdivision of land.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3036A.pdf"
+   },
+   "2024-S3093": {
+    "number": "S 3093",
+    "title": "AUTHORIZING THE TOWN OF NARRAGANSETT TO FUND AFFORDABLE HOUSING IN THE TOWN OF NARRAGANSETT AND TO ISSUE NOT MORE THAN $3,000,000 BONDS AND NOTES THEREFOR",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3093.pdf"
+   },
+   "2024-S3117": {
+    "number": "S 3117",
+    "title": "AUTHORIZING THE CHARIHO REGIONAL SCHOOL DISTRICT TO FINANCE IMPROVEMENTS, FURNISHING, AND EQUIPMENT REPLACEMENTS AT THE SWITCH ROAD CAMPUS INCLUDING, BUT NOT LIMITED TO, COSTS OF DEMOLITION, DESIGN, HEALTH AND SAFETY PROJECTS, ROOFING, PLAYGROUNDS, LANDSCAPING, PAVING AND ALL EXPENSES INCIDENTAL THERETO BY THE ISSUANCE OF NOT MORE THAN $15,000,000 BONDS AND/OR NOTES THEREFOR, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 61% AT THE TIME OF ISSUANCE, WHICH RATE OR RATIO MAY INCREASE TO 65% AT PROJECT COMPLETION",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3117.pdf"
+   },
+   "2024-S3118": {
+    "number": "S 3118",
+    "title": "Totally repeals the 1964 public law, which established the Johnston Municipal Court and which has never been amended and would enable the town of Johnston to establish a municipal court and housing court with expanded legal and equitable powers.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3118Aaa.pdf"
+   },
+   "2024-S3148": {
+    "number": "S 3148",
+    "title": "Removes basement area from the calculation of floor area ratios in relation to the provisions that a zoning ordinance may address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3148.pdf"
+   },
+   "2025-H5076": {
+    "number": "H 5076",
+    "title": "MAKING APPROPRIATIONS FOR THE SUPPORT OF THE STATE FOR THE FISCAL YEAR ENDING JUNE 30, 2026",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5076Aaa.pdf"
+   },
+   "2025-H5229": {
+    "number": "H 5229",
+    "title": "Authorizes the establishment of a Rhode Island housing champion designation program and makes qualified municipalities eligible to receive preferential access to state resources, including discretionary state infrastructure funds, as available.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5229Aaa.pdf"
+   },
+   "2025-H5299": {
+    "number": "H 5299",
+    "title": "Directs RIHousing to work with stakeholders to investigate and determine ways to assist an incorporated homeowners' association to exercise rights to purchase leased land.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5299.pdf"
+   },
+   "2025-H5306": {
+    "number": "H 5306",
+    "title": "Repeals legislation establishing the Capital Center Commission, which is a special development district commission for downtown Providence.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5306.pdf"
+   },
+   "2025-H5310": {
+    "number": "H 5310",
+    "title": "Restructures the Rhode Island Housing and Conservation Trust Fund, increases its membership to 15 members, 11 of whom are to be from the general public and reallocates the percentage of the funds for housing, conservation and other goals.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5310.pdf"
+   },
+   "2025-H5698": {
+    "number": "H 5698",
+    "title": "Establishes the assessed value of owner-occupied low- and moderate-income housing as the most recent sales price of the property.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5698.pdf"
+   },
+   "2025-H5794": {
+    "number": "H 5794",
+    "title": "Provides technical amendments to the chapters on subdivision of land and zoning ordinances for towns and cities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5794Baa.pdf"
+   },
+   "2025-H5795": {
+    "number": "H 5795",
+    "title": "Amends the administration requirements a zoning ordinance must provide and/or designate and would require that zoning certificates be issued within 20 days of the written request.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5795A.pdf"
+   },
+   "2025-H5796": {
+    "number": "H 5796",
+    "title": "Adds an additional purpose to the standard provisions list that a zoning ordinance is required to address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5796aa.pdf"
+   },
+   "2025-H5797": {
+    "number": "H 5797",
+    "title": "Adds a definition for \"co-living housing\" to the zoning ordinance provisions of the general laws and would include such housing as a special provision to be included in a zoning ordinance.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5797A.pdf"
+   },
+   "2025-H5798": {
+    "number": "H 5798",
+    "title": "Adds the process of permitting the construction of attached single-family dwellings in identified zoning districts as a factor that zoning ordinances must address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf"
+   },
+   "2025-H5800": {
+    "number": "H 5800",
+    "title": "Adds \"providing for residential development in all or some of the areas encompassing commercial districts\" as a purpose a zoning ordinance must address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5800A.pdf"
+   },
+   "2025-H5801": {
+    "number": "H 5801",
+    "title": "Amends several definitions relating to low- or moderate-income housing as well as the procedure for the approval of low- or moderate-income housing.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5801A.pdf"
+   },
+   "2025-H5803": {
+    "number": "H 5803",
+    "title": "Provides for the establishment and operation of an electronic permitting platform for all state and local permitting.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5803Aaa.pdf"
+   },
+   "2025-H5804": {
+    "number": "H 5804",
+    "title": "Amends the composition of the building code standards committee and would make several technical amendments relative to the building code office and would establish a state building code office within the office of state fire marshal.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5804Baa.pdf"
+   },
+   "2025-H5948": {
+    "number": "H 5948",
+    "title": "Ensures that RI DOH is able to access the full calendar year worth of housing choice voucher data by moving the report submission deadline to align with availability of federal data.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5948A.pdf"
+   },
+   "2025-H5955": {
+    "number": "H 5955",
+    "title": "Creates the department of housing land bank program to allow for the deposit of title to real estate assets for the purpose of developing residential housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5955A.pdf"
+   },
+   "2025-H5956": {
+    "number": "H 5956",
+    "title": "Amends the definition of affordable housing to create separate categories for housing using private or state financing as opposed to financing from the federal government.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5956A.pdf"
+   },
+   "2025-H6027": {
+    "number": "H 6027",
+    "title": "HOUSE RESOLUTION EXTENDING THE REPORTING AND EXPIRATION DATES, AND REQUIRING REAPPOINTMENT OF THE MEMBERSHIP OF THE LEGISLATIVE COMMISSION TO STUDY THE ENTIRE AREA OF LAND USE, PRESERVATION, DEVELOPMENT, HOUSING, ENVIRONMENT, AND REGULATION (Extends the reporting and expiration dates, and requires letter of continued interest, to the commission studying land use, preservation, development, housing, environment, and regulation, from June 8, 2025, to June 8, 2026, and expires on June 30, 2026.)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6027.pdf"
+   },
+   "2025-H6067": {
+    "number": "H 6067",
+    "title": "Clarifies roles and regulatory authority for the administration of the program involving the repurposing of vacant schools for housing, extends the deadline for conducting feasibility studies and expands access to all municipalities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6067A.pdf"
+   },
+   "2025-H6136": {
+    "number": "H 6136",
+    "title": "Authorizes the town council of West Greenwich to provide an exemption and/or stabilization of tax agreement on qualified property used for residential purposes inclusive of low- and moderate-income housing in the town of West Greenwich.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6136A.pdf"
+   },
+   "2025-H6252": {
+    "number": "H 6252",
+    "title": "Authorizes the Rhode Island infrastructure bank to establish a fund to provide financial assistance to local government units for resiliency and stormwater abatement projects.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6252.pdf"
+   },
+   "2025-H6322": {
+    "number": "H 6322",
+    "title": "HOUSE RESOLUTION AMENDING THE MEMBERSHIP AND EXTENDING THE REPORTING AND EXPIRATION DATES OF THE SPECIAL LEGISLATIVE COMMISSION TO STUDY HOUSING AFFORDABILITY (Increases the membership from eighteen (18) to twenty-one (21), and extend the reporting and expiration dates of the Commission to Study Housing Affordability from June 7, 2025, to June 5, 2027, and would expire on June 26, 2027.)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6322.pdf"
+   },
+   "2025-H6396": {
+    "number": "H 6396",
+    "title": "Authorizes the town of Smithfield to provide a tax credit for any person with paraplegia and who by reason of the paraplegic disability requires specially adapted housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H6396.pdf"
+   },
+   "2025-S1011": {
+    "number": "S 1011",
+    "title": "Amends the definition of affordable housing to create separate categories for housing using private or state financing as opposed to financing from the federal government.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1011A.pdf"
+   },
+   "2025-S1053": {
+    "number": "S 1053",
+    "title": "Directs RIHousing to work with stakeholders to investigate and determine ways to assist an incorporated homeowners' association to exercise rights to purchase leased land.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1053.pdf"
+   },
+   "2025-S1070": {
+    "number": "S 1070",
+    "title": "Authorizes the Rhode Island infrastructure bank to establish a fund to provide financial assistance to local government units for resiliency and stormwater abatement projects.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1070.pdf"
+   },
+   "2025-S1083": {
+    "number": "S 1083",
+    "title": "Adds the process of permitting the construction of attached single-family dwellings in identified zoning districts as a factor that zoning ordinances must address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1083A.pdf"
+   },
+   "2025-S1084": {
+    "number": "S 1084",
+    "title": "Amends the administration requirements a zoning ordinance must provide and/or designate and would require that zoning certificates be issued within 20 days of the written request.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1084A.pdf"
+   },
+   "2025-S1085": {
+    "number": "S 1085",
+    "title": "Adds a definition for \"co-living housing\" to the zoning ordinance provisions of the general laws and would include such housing as a special provision to be included in a zoning ordinance.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1085.pdf"
+   },
+   "2025-S1086": {
+    "number": "S 1086",
+    "title": "Provides technical amendments to the chapters on subdivision of land and zoning ordinances for towns and cities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1086Aaa.pdf"
+   },
+   "2025-S1087": {
+    "number": "S 1087",
+    "title": "Provides for the establishment and operation of an electronic permitting platform for all state and local permitting.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1087.pdf"
+   },
+   "2025-S1088": {
+    "number": "S 1088",
+    "title": "Amends several definitions relating to low- or moderate-income housing as well as the procedure for the approval of low- or moderate-income housing.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1088.pdf"
+   },
+   "2025-S1089": {
+    "number": "S 1089",
+    "title": "Amends the composition of the building code standards committee and would make several technical amendments relative to the building code office and would establish a state building code office within the office of state fire marshal.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1089Aaa.pdf"
+   },
+   "2025-S1090": {
+    "number": "S 1090",
+    "title": "Adds \"providing for residential development in all or some of the areas encompassing commercial districts\" as a purpose a zoning ordinance must address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1090A.pdf"
+   },
+   "2025-S1092": {
+    "number": "S 1092",
+    "title": "Adds an additional purpose to the standard provisions list that a zoning ordinance is required to address.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1092.pdf"
+   },
+   "2025-S1123": {
+    "number": "S 1123",
+    "title": "Authorizes the town of Smithfield to provide a tax credit for any person with paraplegia and who by reason of the paraplegic disability requires specially adapted housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1123.pdf"
+   },
+   "2025-S122": {
+    "number": "S 122",
+    "title": "Establishes a program operated by the Rhode Island housing and mortgage finance corporation called the \"housing land bank\" to create affordable housing in RI with the authority to buy, receive, and hold real property for housing development.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0122Aaa.pdf"
+   },
+   "2025-S495": {
+    "number": "S 495",
+    "title": "Authorizes the establishment of a RI housing champion designation program. This program would make qualified municipalities eligible to receive preferential access to state resources, including discretionary state infrastructure funds, as available.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0495Aaa.pdf"
+   },
+   "2025-S499": {
+    "number": "S 499",
+    "title": "Establishes the assessed value of owner-occupied low- and moderate-income housing as the most recent sales price of the property.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0499.pdf"
+   },
+   "2025-S611": {
+    "number": "S 611",
+    "title": "Clarifies roles and regulatory authority for the administration of the program involving the repurposing of vacant schools for housing, extends the deadline for conducting feasibility studies and expands access to all municipalities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0611A.pdf"
+   },
+   "2025-S612": {
+    "number": "S 612",
+    "title": "Ensures that the department of housing is able to access the full calendar year worth of housing choice voucher data for the annual report required by this section and amends the content of the information required to be submitted in the annual report.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0612A.pdf"
+   },
+   "2025-S711": {
+    "number": "S 711",
+    "title": "Restructures the Rhode Island Housing and Conservation Trust Fund, increases its membership to 15 members, 11 of whom are to be from the general public and reallocates the percentage of the funds for housing, conservation and other goals.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0711.pdf"
+   },
+   "2025-S721": {
+    "number": "S 721",
+    "title": "Repeals legislation establishing the Capital Center Commission, which is a special development district commission for downtown Providence.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0721.pdf"
+   },
+   "2025-S749": {
+    "number": "S 749",
+    "title": "Requires that, beginning January 1, 2028, all contractors structurally remodeling or building new residential structures with 1 to 4 family dwelling units be licensed by the contractors’ registration and licensing board.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0749A.pdf"
+   },
+   "2025-S893": {
+    "number": "S 893",
+    "title": "Authorizes the town council of West Greenwich to provide an exemption and/or stabilization of tax agreement on qualified property used for residential purposes inclusive of low- and moderate-income housing in the town of West Greenwich.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0893aa.pdf"
+   },
+   "2026-H7047": {
+    "number": "H 7047",
+    "title": "Authorizes the town council of Little Compton to establish a homestead exemption for residential dwellings.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7047.pdf"
+   },
+   "2026-H7083": {
+    "number": "H 7083",
+    "title": "Authorizes the city of Cranston to establish a housing division within its municipal court.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7083A.pdf"
+   },
+   "2026-H7127": {
+    "number": "H 7127",
+    "title": "MAKING APPROPRIATIONS FOR THE SUPPORT OF THE STATE FOR THE FISCAL YEAR ENDING JUNE 30, 2027",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7127Aaa.pdf"
+   },
+   "2026-H7173": {
+    "number": "H 7173",
+    "title": "Incorporates broadband, internet, and wireless means into the crime of injuring electric and communication lines and authorizes municipalities to grant zoning relief for the protection of critical infrastructure.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7173aa.pdf"
+   },
+   "2026-H7371": {
+    "number": "H 7371",
+    "title": "Sets the zoning statewide for “family child care homes” to no fewer than twelve (12) children maximum.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7371.pdf"
+   },
+   "2026-H7491": {
+    "number": "H 7491",
+    "title": "AUTHORIZING THE CITY OF PROVIDENCE TO ISSUE NOT TO EXCEED $25,000,000 GENERAL OBLIGATION BONDS AND NOTES TO FUND THE PROVIDENCE HOUSING TRUST FUND TO FINANCE AFFORDABLE MULTI-FAMILY HOUSING PROJECTS IN THE CITY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7491.pdf"
+   },
+   "2026-H7774": {
+    "number": "H 7774",
+    "title": "Amends the state building code and would require that the state adopt the 2024 International Residential Code and prohibit the state building committee from adopting amendments for one to four residential dwelling units until 2030.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7774A.pdf"
+   },
+   "2026-H7778": {
+    "number": "H 7778",
+    "title": "Amends the current law on low-income housing to include moderate-income housing and eliminates the income percentages used to determine qualifications for low or moderate income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7778.pdf"
+   },
+   "2026-H7926": {
+    "number": "H 7926",
+    "title": "Removes obsolete language and clarifies asbestos abatement and radon control requirements.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7926.pdf"
+   },
+   "2026-H8001": {
+    "number": "H 8001",
+    "title": "Authorizes municipalities to make an emergency declaration under limited circumstances to allow for the construction and use of SAFE Units on a temporary basis which have specialized requirements and exemptions from the state fire and building codes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8001A.pdf"
+   },
+   "2026-H8004": {
+    "number": "H 8004",
+    "title": "Provides technical amendments relating to comprehensive planning and land use, subdivision of land, zoning ordinances and low- and moderate-income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8004A.pdf"
+   },
+   "2026-H8005": {
+    "number": "H 8005",
+    "title": "Amends the standards and limitations on permitted parking requirements for dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8005A.pdf"
+   },
+   "2026-H8032": {
+    "number": "H 8032",
+    "title": "HOUSE RESOLUTION CREATING A SPECIAL LEGISLATIVE COMMISSION TO STUDY AND PROVIDE RECOMMENDATIONS ON THE WATER SUPPLY PLANNING FOR NEW HOUSING DEVELOPMENTS IN RURAL COMMUNITIES (Creates a special legislative commission to study/provide recommendations for water supply planning for new housing developments in rural communities, whose findings/recommendations to the House of Representatives on or before 6/15/27 and expires 7/1/27.)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8032Aaa.pdf"
+   },
+   "2026-H8040": {
+    "number": "H 8040",
+    "title": "Prohibits any city or town from enacting any zoning ordinance that would place restrictions on residential NARR-certified recovery residences that are not applicable to other residential homes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8040Aaa.pdf"
+   },
+   "2026-H8101": {
+    "number": "H 8101",
+    "title": "Amends several definitions to the general law chapter relating to abandoned property, adds a definition for \"eligible nonprofit corporation\", provides criteria for when properties are considered abandoned or a public nuisance.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8101Aaa.pdf"
+   },
+   "2026-H8104": {
+    "number": "H 8104",
+    "title": "Limits mortgage prepayment rules to mortgages on owner-occupied properties with one to four (4) dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8104A.pdf"
+   },
+   "2026-H8403": {
+    "number": "H 8403",
+    "title": "AUTHORIZING THE TOWN OF JAMESTOWN TO FUND AFFORDABLE HOUSING PROJECTS AND TO ISSUE NOT MORE THAN $3,000,000 BONDS AND NOTES THEREFOR",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8403.pdf"
+   },
+   "2026-H8501": {
+    "number": "H 8501",
+    "title": "Re-enacts certain chapters of title 45 relating to towns and cities and provides various technical statutory construction edits throughout the general laws.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8501.pdf"
+   },
+   "2026-H8527": {
+    "number": "H 8527",
+    "title": "AUTHORIZING THE CHARIHO REGIONAL SCHOOL DISTRICT TO FINANCE THE CONSTRUCTION, FURNISHING AND EQUIPPING OF AN ELEMENTARY SCHOOL SERVING THE TOWNS OF CHARLESTOWN, RICHMOND AND HOPKINTON, CONSISTING OF ONE OR MORE BUILDINGS ON A SINGLE CAMPUS, AND IMPROVEMENTS AT THE SWITCH ROAD CAMPUS INCLUDING, BUT NOT LIMITED TO, COSTS OF LAND ACQUISITION, DEMOLITION, DESIGN, HEALTH AND SAFETY PROJECTS, PLAYGROUNDS, LANDSCAPING, PAVING, AND ALL EXPENSES INCIDENTAL THERETO, BY THE ISSUANCE OF NOT MORE THAN $116,000,000 BONDS AND/OR NOTES THEREFOR, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 61% AT THE TIME OF ISSUANCE, WHICH RATE OR RATIO MAY INCREASE TO 65% AT PROJECT COMPLETION",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8527.pdf"
+   },
+   "2026-H8529": {
+    "number": "H 8529",
+    "title": "Amends the compositions of the Rhode Island life science hub board of directors and amends the I-195 redevelopment district commission and provides additional amendments to the powers and duties of the commission.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8529A.pdf"
+   },
+   "2026-H8601": {
+    "number": "H 8601",
+    "title": "HOUSE RESOLUTION EXTENDING THE REPORTING AND EXPIRATION DATES OF THE LEGISLATIVE COMMISSION TO STUDY THE ENTIRE AREA OF LAND USE, PRESERVATION, DEVELOPMENT, HOUSING, ENVIRONMENT, AND REGULATION (This resolution would extend the reporting and expiration dates of the special legislative commission to study the entire area of land use, preservation, development, housing, environment, and regulation, from June 8, 2026, to June 10, 2027)",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8601.pdf"
+   },
+   "2026-S2041": {
+    "number": "S 2041",
+    "title": "Authorizes the town council of Little Compton to establish a homestead exemption for residential dwellings.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2041.pdf"
+   },
+   "2026-S2273": {
+    "number": "S 2273",
+    "title": "Sets the zoning statewide for “family child care homes” to no fewer than twelve (12) children maximum.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2273.pdf"
+   },
+   "2026-S2401": {
+    "number": "S 2401",
+    "title": "Authorizes the city of Cranston to establish a housing division within its municipal court.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2401Aaa.pdf"
+   },
+   "2026-S2575": {
+    "number": "S 2575",
+    "title": "Provides guidelines regarding placing restrictions on residential recovery houses.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2575A.pdf"
+   },
+   "2026-S2601": {
+    "number": "S 2601",
+    "title": "Incorporates cable, broadband, Internet, and wireless means into the crime of injuring electric and communication lines and authorizes municipalities to grant zoning relief for the protection of critical infrastructure.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2601.pdf"
+   },
+   "2026-S2632": {
+    "number": "S 2632",
+    "title": "Adopts 2024 International Residential Code for 1 to 3 family dwelling units by 1/1/27/establishes moratorium on changes to building codes applicable to dwelling units until 1/1/31 unless approved by legislature with procedures for amending building code.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2632Aaa.pdf"
+   },
+   "2026-S2674": {
+    "number": "S 2674",
+    "title": "AUTHORIZING THE CITY OF PROVIDENCE TO ISSUE NOT TO EXCEED $25,000,000 GENERAL OBLIGATION BONDS AND NOTES TO FUND THE PROVIDENCE HOUSING TRUST FUND TO FINANCE AFFORDABLE MULTI-FAMILY HOUSING PROJECTS IN THE CITY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2674.pdf"
+   },
+   "2026-S2690": {
+    "number": "S 2690",
+    "title": "Amends the current law on low-income housing to include moderate-income housing and eliminates the income percentages used to determine qualifications for low or moderate income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2690.pdf"
+   },
+   "2026-S2800": {
+    "number": "S 2800",
+    "title": "Provides that energy storage systems located on abandoned or contaminated property be permitted by right as a permitted use and not considered to have negative environmental impacts.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2800Aaa.pdf"
+   },
+   "2026-S2885": {
+    "number": "S 2885",
+    "title": "Removes obsolete language and clarifies asbestos abatement and radon control requirements.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2885.pdf"
+   },
+   "2026-S2912": {
+    "number": "S 2912",
+    "title": "Amends several definitions to the general law chapter relating to abandoned property, adds a definition for \"eligible nonprofit corporation\", provides criteria for when properties are considered abandoned or a public nuisance.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2912Aaa.pdf"
+   },
+   "2026-S3073": {
+    "number": "S 3073",
+    "title": "Limits mortgage prepayment rules to mortgages on owner-occupied properties with one to four dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3073aa.pdf"
+   },
+   "2026-S3186": {
+    "number": "S 3186",
+    "title": "AUTHORIZING THE TOWN OF JAMESTOWN TO FUND AFFORDABLE HOUSING PROJECTS AND TO ISSUE NOT MORE THAN $3,000,000 BONDS AND NOTES THEREFOR",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3186.pdf"
+   },
+   "2026-S3242": {
+    "number": "S 3242",
+    "title": "AUTHORIZING THE CHARIHO REGIONAL SCHOOL DISTRICT TO FINANCE THE CONSTRUCTION, FURNISHING AND EQUIPPING OF AN ELEMENTARY SCHOOL SERVING THE TOWNS OF CHARLESTOWN, RICHMOND AND HOPKINTON, CONSISTING OF ONE OR MORE BUILDINGS ON A SINGLE CAMPUS, AND IMPROVEMENTS AT THE SWITCH ROAD CAMPUS INCLUDING, BUT NOT LIMITED TO, COSTS OF LAND ACQUISITION, DEMOLITION, DESIGN, HEALTH AND SAFETY PROJECTS, PLAYGROUNDS, LANDSCAPING, PAVING, AND ALL EXPENSES INCIDENTAL THERETO, BY THE ISSUANCE OF NOT MORE THAN $116,000,000 BONDS AND/OR NOTES THEREFOR, SUBJECT TO APPROVAL OF STATE HOUSING AID AT A REIMBURSEMENT RATE OR STATE SHARE RATIO OF NOT LESS THAN 61% AT THE TIME OF ISSUANCE, WHICH RATE OR RATIO MAY INCREASE TO 65% AT PROJECT COMPLETION",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3242.pdf"
+   },
+   "2026-S3283": {
+    "number": "S 3283",
+    "title": "SENATE RESOLUTION HONORING EXECUTIVE DIRECTOR JULIE LEDDY UPON HER RETIREMENT AFTER TWENTY-NINE YEARS OF DEDICATED SERVICE TO THE COVENTRY HOUSING AUTHORITY",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3283.pdf"
+   },
+   "2026-S3301": {
+    "number": "S 3301",
+    "title": "Authorizes municipalities to make an emergency declaration under limited circumstances to allow for the construction and use of SAFE Units on a temporary basis which have specialized requirements and exemptions from the state fire and building codes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3301.pdf"
+   },
+   "2026-S3302": {
+    "number": "S 3302",
+    "title": "Provides technical amendments relating to comprehensive planning and land use, subdivision of land, zoning ordinances and low- and moderate-income housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3302.pdf"
+   },
+   "2026-S3303": {
+    "number": "S 3303",
+    "title": "Amends the standards and limitations on permitted parking requirements for dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
+   },
+   "2026-S3334": {
+    "number": "S 3334",
+    "title": "Amends the compositions of the Rhode Island life science hub board of directors and amends the I-195 redevelopment district commission and provides additional amendments to the powers and duties of the commission.",
+    "screened_by": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever",
+    "verdict": "read",
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3334aa.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T23:31:55Z",
+    "bills": [
+     "2023-H6061",
+     "2023-S1034",
+     "2023-H5200",
+     "2024-H7382",
+     "2024-S2635",
+     "2024-H7469",
+     "2024-S2800",
+     "2024-H7949",
+     "2024-S3001",
+     "2024-H7950",
+     "2024-S3000",
+     "2024-H7952",
+     "2024-S2671",
+     "2024-H7986",
+     "2024-S2992",
+     "2024-H8254",
+     "2024-S2697",
+     "2024-S2995",
+     "2024-H7225",
+     "2025-H5306",
+     "2025-S721",
+     "2025-H5801",
+     "2025-S1088",
+     "2025-H5803",
+     "2025-S1087",
+     "2025-H5299",
+     "2025-S1053",
+     "2025-H6252",
+     "2025-S1070",
+     "2025-H5076",
+     "2026-H7127",
+     "2026-S2575",
+     "2026-H8501",
+     "2026-H8529",
+     "2026-S3334",
+     "2026-H8101",
+     "2026-S2912",
+     "2026-H7926",
+     "2026-S2885"
+    ],
+    "why": "hand reading of every passed title: subdivision, zoning, permitting, modular, affordable housing and budget acts that may change a housing lever"
+   },
+   {
+    "utc": "2026-12-12T23:47:57Z",
+    "bills": [
+     "2023-H5204",
+     "2023-H5264",
+     "2023-H5660",
+     "2023-H6058",
+     "2023-H6059",
+     "2023-H6081",
+     "2023-H6083",
+     "2023-H6084",
+     "2023-H6085",
+     "2023-H6086",
+     "2023-H6090",
+     "2023-H6296",
+     "2023-S305",
+     "2023-S802",
+     "2023-S855",
+     "2023-S1032",
+     "2023-S1033",
+     "2023-S1035",
+     "2023-S1037",
+     "2023-S1038",
+     "2023-S1050",
+     "2023-S1051",
+     "2023-S1052",
+     "2024-H7062",
+     "2024-H7162",
+     "2024-H7324",
+     "2024-H7948",
+     "2024-H7978",
+     "2024-H7983",
+     "2024-H7985",
+     "2024-H8313",
+     "2024-S2015",
+     "2024-S2407",
+     "2024-S2858",
+     "2024-S2988",
+     "2024-S2989",
+     "2024-S2990",
+     "2024-S2998",
+     "2024-S2999",
+     "2024-S3036",
+     "2025-H5795",
+     "2025-H5797",
+     "2025-H5800",
+     "2025-H5948",
+     "2025-H5955",
+     "2025-H5956",
+     "2025-H6067",
+     "2025-H6136",
+     "2025-S611",
+     "2025-S612",
+     "2025-S749",
+     "2025-S1011",
+     "2025-S1083",
+     "2025-S1084",
+     "2025-S1090",
+     "2026-H7083",
+     "2026-H7774",
+     "2026-H8001",
+     "2026-H8004",
+     "2026-H8005",
+     "2026-H8104",
+     "2023-S1034",
+     "2024-H7382",
+     "2024-S2635",
+     "2024-S3001",
+     "2024-H7950",
+     "2024-S3000",
+     "2024-S2992",
+     "2024-S2995",
+     "2025-H5801",
+     "2026-S2575",
+     "2026-H8529"
+    ],
+    "why": "re-read with the final-text rule (latest text when no final type is listed)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the General Assembly's bill texts on webserver.rilegislature.gov."
+ },
+ "laws": [
+  {
+   "id": "RI-H6061-2023",
+   "law": "H 6061 Sub A (2023), subdivision of land and land development review",
+   "citation": "H 6061 Sub A as amended (2023), signed 2023-06-24; Senate companion S 1034 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-23-27 to 45-23-74",
+   "session_law": "H 6061 (2023); S 1034 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 4 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's land development and subdivision regulations (R.I. Gen. Laws chapter 45-23) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Makes multifamily or condominium projects of nine units or fewer, mixed use of up to six units, and small adaptive reuse projects minor land development, and lets the administrative officer grant, condition or deny minor plans without a street creation or zoning relief; variances and special use permits go with the plan in one unified review, and a board's failure to act in the set time approves the plan.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H6061Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "98b6e06e1bcce85d5db6c2e8b0376a56d111175922508873395a305dcb5a831b",
+    "text_path": "bills/sources/RI_2023_H6061.txt",
+    "text_sha256": "fb1071111a7216d9410c2f6acc34a5515db1f3b89e3316acab65b8dacd7a96ab",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "small multifamily is minor",
+     "citation": {
+      "page": 4,
+      "line": 28,
+      "page_end": 4,
+      "line_end": 28,
+      "quote": "(D) Multi-family residential or residential condominium development of nine (9) units or"
+     }
+    },
+    {
+     "what": "staff approval",
+     "citation": {
+      "page": 10,
+      "line": 34,
+      "page_end": 10,
+      "line_end": 34,
+      "quote": "The administrative officer shall review and grant, grant with conditions or deny all other"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 49,
+      "line": 29,
+      "page_end": 49,
+      "line_end": 29,
+      "quote": "SECTION 4. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "A permit process and clock law; the model has no lever for Rhode Island's review procedure. Likely bias: down (small projects get staff approval from 2024, which the 2023 to 2025 trend shows only in part).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H7949-2024",
+   "law": "H 7949 Sub A (2024), subdivision of land",
+   "citation": "H 7949 Sub A as amended (2024), signed 2024-06-25; Senate companion S 3001 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws chapters 45-23 and 45-24",
+   "session_law": "H 7949 (2024); S 3001 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's land development and subdivision regulations (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Amends the 2023 subdivision act: the administrative officer decides minor preliminary plans that need no street, variance or special use permit, failure of the board or the officer to act approves the pending stage of review, review clocks wait for a pending zoning modification, and projects that need both zoning relief and planning approval go through unified development review.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7949Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "dc04302b3f190755d9f30620b20e8193ad8eea3a6a23eb9d715a2b7442e36fc4",
+    "text_path": "bills/sources/RI_2024_H7949.txt",
+    "text_sha256": "ab2a2aeb0f6c6a1783ad281ea700d443abe7a59f4afdc081dd46aad49e5c3d41",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "deemed approval",
+     "citation": {
+      "page": 9,
+      "line": 24,
+      "page_end": 9,
+      "line_end": 24,
+      "quote": "Failure of the planning board or administrative officer to act within the"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 29,
+      "line": 6,
+      "page_end": 29,
+      "line_end": 6,
+      "quote": "SECTION 3. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A permit process law; the model has no lever for it. Likely bias: none (it adjusts the 2023 procedure).",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S3302-2026",
+   "law": "S 3302 (2026), land use, subdivision, zoning and low and moderate income housing amendments",
+   "citation": "S 3302 (2026), signed 2026-06-23; House companion H 8004 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 8-2-40, 45-22.2, 45-23, 45-24 and 45-53",
+   "session_law": "S 3302 (2026); H 8004 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-23",
+   "effective_date": "2026-06-23",
+   "effective_basis": "Section 6 of the act: effective upon passage, the day the governor signed it, 2026-06-23 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning, subdivision and comprehensive permit review (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Widens minor subdivisions to nine lots or fewer and to any number of lots on an existing improved street; raises the oversized lot subdivision floor from 3,000 square feet to 10,000 where a lot has a private well or septic system and 20,000 where it has both; makes administrative subdivisions approved if the officer fails to act within 20 days; limits forced merger of substandard lots to what conformity needs; runs comprehensive permit vesting two years from recording, tolled on appeal, without the automatic extensions; and from 2027 lets a town that crosses ten percent affordable through recent permits refuse new comprehensive permit applications for up to two one-year terms.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3302.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a29987bc2fa960328c716f17e1a2c45f91e9f99511475eee4fcd7ac687581856",
+    "text_path": "bills/sources/RI_2026_S3302.txt",
+    "text_sha256": "36a5a721e458dbdf5b269f1b0c9397c046f7bc0f6c4f9c92a11b5d6f30325e1e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "achieving communities",
+     "citation": {
+      "page": 41,
+      "line": 16,
+      "page_end": 41,
+      "line_end": 16,
+      "quote": "Beginning on January 1, 2027, a city or town which has issued"
+     }
+    },
+    {
+     "what": "no extra merger",
+     "citation": {
+      "page": 33,
+      "line": 15,
+      "page_end": 33,
+      "line_end": 15,
+      "quote": "No ordinance, regulation, or administrative practice shall require the merger of additional"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 56,
+      "line": 31,
+      "page_end": 56,
+      "line_end": 31,
+      "quote": "SECTION 6. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "Permit process and lot rules; the model has no lever for them. Likely bias: unknown (wider minor subdivisions and approval on failure to act push the path down when left out; larger lot floors on unsewered land, shorter comprehensive permit vesting and the achieving community pause from 2027 push it up).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-S2988-2024",
+   "law": "S 2988 Sub A (2024), comprehensive planning, limits on land use approvals and moratoria",
+   "citation": "S 2988 Sub A (2024) and H 7951 Sub A (2024), both signed 2024-06-25 (the Senate substitute is read; the House bill's record lists its substitute without a date and only its introduced text was fetched); amends R.I. Gen. Laws 45-22.2-13",
+   "session_law": "S 2988 (2024); H 7951 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town (R.I. Gen. Laws 45-22.2-13) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A town may cap residential building permits only where the cap is vital to public health and welfare and no other means exists, given the need for more housing, and never for comprehensive permit or inclusionary units; emergency limits end after 120 days, and any other moratorium on residential applications must meet the same test, last no more than 120 days and vest applications already substantially complete.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2988A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "fb846101ced43db293ffe170134c7b2bbda483ba86296982f225a2ce3b83149d",
+    "text_path": "bills/sources/RI_2024_S2988.txt",
+    "text_sha256": "5767779611804660c07b7f3dd3bfbfe32da95f3546f3d63886cd228c8072380a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "strict test",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "the limitation must be vital to protecting public health and welfare"
+     }
+    },
+    {
+     "what": "120 day limit",
+     "citation": {
+      "page": 3,
+      "line": 29,
+      "page_end": 3,
+      "line_end": 29,
+      "quote": "shall not last for longer than one hundred twenty (120) days."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 32,
+      "page_end": 3,
+      "line_end": 32,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A limit on local growth caps and moratoria; the model has no lever for them. Likely bias: down (small: fewer towns can stall housing permits).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H7982-2024",
+   "law": "H 7982 (2024), zoning ordinances, wetland buffers and septic system setbacks",
+   "citation": "H 7982 (2024) and S 2994 (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-30",
+   "session_law": "H 7982 (2024); S 2994 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-30) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Strikes the condition that waited for state buffer rules, so cities and towns are now barred from applying their zoning rules on wetland buffers and septic system setbacks to development, redevelopment, construction or rehabilitation; the state's own wetland and septic rules govern.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7982.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "7a45bbdcd7b111054b68649c73bb4961eee729567ba38aac8a489f45735e0ce5",
+    "text_path": "bills/sources/RI_2024_H7982.txt",
+    "text_sha256": "cdae192a42c9b11a78444a7b74f47af51f8f203ca04409ba238add790c9f8ea9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the bar",
+     "citation": {
+      "page": 3,
+      "line": 15,
+      "page_end": 3,
+      "line_end": 15,
+      "quote": "the requirements in existing zoning ordinances pertaining to both wetland buffers and onsite"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 26,
+      "page_end": 3,
+      "line_end": 26,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A preemption of local site rules; the model has no lever for it. Likely bias: down (small: some lots become buildable).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H7984-2024",
+   "law": "H 7984 Sub A (2024), housing production, mobile and manufactured homes as affordable housing",
+   "citation": "H 7984 Sub A as amended (2024) and S 2993 as amended (2024), both signed 2024-06-25; amends R.I. Gen. Laws 42-128-8.1 and 45-53-3",
+   "session_law": "H 7984 (2024); S 2993 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's low and moderate income housing count (R.I. Gen. Laws 42-128-8.1 and 45-53-3) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Owner occupied mobile and manufactured homes built to the federal code after June 15, 1976, in resident owned communities or on owner owned land, count as affordable housing, and unsubsidized ones count as half a unit toward a town's ten percent low and moderate income goal if a monitoring agent verifies them.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7984Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "b791a93a49c29269e9a28c212e9bc68a781366acf88eb7afd91254a54ad7f812",
+    "text_path": "bills/sources/RI_2024_H7984.txt",
+    "text_sha256": "41bf02b406e67f5b70be1daaedf850bb9cc8356b9ee1d6bd688546a666a834dc",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "half a unit",
+     "citation": {
+      "page": 7,
+      "line": 13,
+      "page_end": 7,
+      "line_end": 13,
+      "quote": "described in this subsection, shall count as one-half (1/2)"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 8,
+      "line": 3,
+      "page_end": 8,
+      "line_end": 3,
+      "quote": "SECTION 3. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A change in how towns count toward the ten percent goal that governs comprehensive permits; the model has no lever for it. Likely bias: up (towns reach the goal sooner and face fewer comprehensive permits).",
+   "bias": "up"
+  },
+  {
+   "id": "RI-H8336-2024",
+   "law": "H 8336 (2024), low and moderate income housing, voucher units",
+   "citation": "H 8336 as amended (2024) and S 2089 as amended (2024), both signed 2024-06-25; amends R.I. Gen. Laws 45-53-3",
+   "session_law": "H 8336 (2024); S 2089 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-07-01",
+   "effective_basis": "Section 2 of the act: effective July 1, 2024. Signed 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's low and moderate income housing count (R.I. Gen. Laws 45-53-3) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Rental homes secured with a federal rental assistance voucher count as low and moderate income housing, one whole unit each from July 1, 2024, toward a town's ten percent goal while the voucher is in good standing.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H8336aa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ee7a8eafc22d3ab1eb2f44dcc25deebe35e0efa8fc86dfdd7224b31aec73d4f7",
+    "text_path": "bills/sources/RI_2024_H8336.txt",
+    "text_sha256": "81bd99fab9c877b611255aeef4470382d70d7290291dd5cbad588ad81dd7044d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "voucher units",
+     "citation": {
+      "page": 3,
+      "line": 16,
+      "page_end": 3,
+      "line_end": 16,
+      "quote": "municipality that is secured with a federal government rental assistance voucher."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 4,
+      "line": 6,
+      "page_end": 4,
+      "line_end": 6,
+      "quote": "SECTION 2. This act shall take effect on July 1, 2024."
+     }
+    }
+   ],
+   "reason": "A change in how towns count toward the ten percent goal; the model has no lever for it. Likely bias: up (towns reach the goal sooner and face fewer comprehensive permits).",
+   "bias": "up"
+  },
+  {
+   "id": "RI-S1088-2025",
+   "law": "S 1088 (2025), low and moderate income housing, comprehensive permits",
+   "citation": "S 1088 (2025), signed 2025-07-01; House companion H 5801 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-53-3 and 45-53-4",
+   "session_law": "S 1088 (2025); H 5801 (2025)",
+   "status": "enacted",
+   "enacted": "2025-07-01",
+   "effective_date": "2025-07-01",
+   "effective_basis": "Section 3 of the act: section 1 effective upon passage (signed 2025-07-01, LegiScan's record of the General Assembly's history) and section 2, the new comprehensive permit rules, on January 1, 2026.",
+   "reach": "every city and town's comprehensive permit review (R.I. Gen. Laws 45-53-3 and 45-53-4) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds an optional master plan stage with a 60 day decision clock, approval on failure to act and two year vesting; affordable units must be at least 75 percent of market unit size; from January 1, 2026 the comprehensive permit is unavailable in towns over ten percent affordable that have a compliant inclusionary ordinance, such towns may cap for-profit comprehensive permit units at one percent of homes a year, and only towns under ten percent must give the density bonus, parking and bedroom incentives.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1088.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e31f20632ec9c56189f8095fdb8fe341b09edc1a36476600190f0fe03389782d",
+    "text_path": "bills/sources/RI_2025_S1088.txt",
+    "text_sha256": "3e25a8a570e3043a623813219c85eb55b8e8965461ea9495add232b1779d508d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "master plan option",
+     "citation": {
+      "page": 6,
+      "line": 24,
+      "page_end": 6,
+      "line_end": 24,
+      "quote": "(2) Optional master plan. An applicant may elect to apply for"
+     }
+    },
+    {
+     "what": "unavailable over ten percent",
+     "citation": {
+      "page": 19,
+      "line": 23,
+      "page_end": 19,
+      "line_end": 23,
+      "quote": "This procedure is not available in cities and towns that have"
+     }
+    },
+    {
+     "what": "effective dates",
+     "citation": {
+      "page": 29,
+      "line": 31,
+      "page_end": 29,
+      "line_end": 31,
+      "quote": "SECTION 3. Section 1 of this act shall take effect upon passage"
+     }
+    }
+   ],
+   "reason": "A comprehensive permit law; the model has no lever for it. Likely bias: unknown (the master plan clock, approval on failure to act and statewide incentives in towns under ten percent push the path down when left out; the unit size floor and the closed or capped route in the few towns over ten percent from 2026 push it up).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-H7980-2024",
+   "law": "H 7980 Sub A (2024), zoning ordinances, manufactured homes",
+   "citation": "H 7980 Sub A as amended (2024), signed 2024-06-25; Senate companion S 2989 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 31-44-23, 45-24-31 and 45-24-37",
+   "session_law": "H 7980 (2024); S 2989 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town that chooses to (R.I. Gen. Laws 45-24-37(i)) (statewide option)",
+   "mandate": "opt-in",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Defines a manufactured home by the federal definition and lets towns allow code compliant manufactured homes as single-family homes on any single-family lot, meeting the district's dimensional rules; H 5794 of 2025 made this a duty.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7980Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "049008708d0c70e3ec80dfd8b529076e85eebeec5b483a68435cdc1a8ac1632f",
+    "text_path": "bills/sources/RI_2024_H7980.txt",
+    "text_sha256": "957d2c5172e67285de56d69d449b562379e285a8bbc2aa43adb818af28c41204",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the option",
+     "citation": {
+      "page": 11,
+      "line": 32,
+      "page_end": 11,
+      "line_end": 32,
+      "quote": "all towns an d cities may allow"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 12,
+      "line": 2,
+      "page_end": 12,
+      "line_end": 2,
+      "quote": "SECTION 3. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "An opt-in, later made mandatory by H 5794 (2025); the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H5794-2025",
+   "law": "H 5794 Sub B (2025), land use and zoning amendments",
+   "citation": "H 5794 Sub B as amended (2025) and S 1086 Sub A as amended (2025), both signed 2025-06-27; amends R.I. Gen. Laws chapters 45-22.2, 45-23 and 45-24 and adds 45-24-77",
+   "session_law": "H 5794 (2025); S 1086 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-27",
+   "effective_date": "2025-06-27",
+   "effective_basis": "Section 5 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's comprehensive plan, subdivision and zoning rules (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "parking",
+    "manufactured_housing",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adaptive reuse of commercial buildings and mills is a permitted use with no maximum density for projects over four units that are ten percent affordable, and parking capped at one space for the first two bedrooms; towns must allow manufactured homes on single-family lots; oversized lot subdivisions (lots at least as large as half the nearby lots, 3,000 square feet minimum) and lots on existing streets are minor subdivisions without zoning relief; final approvals last two years; and a transit oriented pilot program funds projects near hubs.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5794Baa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "462caf11671df8204b1dd2d44a35e45c0c2cd93e64af14557c31802bf8687098",
+    "text_path": "bills/sources/RI_2025_H5794.txt",
+    "text_sha256": "45551cf7ea3bb0bb362849f007e1df80d158eabbee3cfc8dfdd9f9b7e7fe6826",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no density cap",
+     "citation": {
+      "page": 32,
+      "line": 17,
+      "page_end": 32,
+      "line_end": 17,
+      "quote": "zoning ordinance shall not specify any maximum density of residential units."
+     }
+    },
+    {
+     "what": "parking cap",
+     "citation": {
+      "page": 32,
+      "line": 26,
+      "page_end": 32,
+      "line_end": 26,
+      "quote": "one off-street parking space for the first two (2) bedrooms of any dwelling unit"
+     }
+    },
+    {
+     "what": "oversized lots",
+     "citation": {
+      "page": 11,
+      "line": 14,
+      "page_end": 11,
+      "line_end": 14,
+      "quote": "shall include oversized lot subdivisions. Oversized lot subdivision. Subdivision of an existing"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 41,
+      "line": 31,
+      "page_end": 41,
+      "line_end": 31,
+      "quote": "SECTION 5. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A package of use, density, parking and process rules; the model has no lever for them. Likely bias: down (more conversions, lots and manufactured homes from the middle of 2025).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S3148-2024",
+   "law": "S 3148 (2024), zoning ordinances, floor area ratio",
+   "citation": "S 3148 (2024), law without the governor's signature 2024-06-29; House companion H 7324 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+   "session_law": "S 3148 (2024); H 7324 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-29",
+   "effective_date": "2024-06-29",
+   "effective_basis": "Section 2 of the act: effective upon passage; it became law without the governor's signature on 2024-06-29 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-33) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Zoning ordinances that set floor area ratios must leave any part of a basement out of the calculation.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3148.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "b87727422b70287589c8026ddd2d050573532794dc83c76fc5adfc42142ba845",
+    "text_path": "bills/sources/RI_2024_S3148.txt",
+    "text_sha256": "90cce35547ec079bbde45e174996ba3b8624ab9459c46177e51393bf8df1b209",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "basement rule",
+     "citation": {
+      "page": 2,
+      "line": 3,
+      "page_end": 2,
+      "line_end": 3,
+      "quote": "zoning ordinances must exclude any portion of a basement"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 4,
+      "line": 19,
+      "page_end": 4,
+      "line_end": 19,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A small dimensional rule; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H5796-2025",
+   "law": "H 5796 (2025), zoning ordinances, residential use options",
+   "citation": "H 5796 as amended (2025), signed 2025-07-01, and S 1092 (2025); adds R.I. Gen. Laws 45-24-33(a)(25)",
+   "session_law": "H 5796 (2025); S 1092 (2025)",
+   "status": "enacted",
+   "enacted": "2025-07-01",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2026. Signed 2025-07-01 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town with part of its area inside the state's urban services boundary (R.I. Gen. Laws 45-24-33)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Zoning ordinances in towns partly inside the urban services boundary must provide for residential options other than single-family detached homes where public water and sewer capacity exists; the act sets no number of homes or lot types.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5796aa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "102f098fbe1b02ec1b38d3bf12af15019eb8491ba7847e33822ed88ac663d7ee",
+    "text_path": "bills/sources/RI_2025_H5796.txt",
+    "text_sha256": "8e9324f437a777b9afcf5385c865e84ddcda8246abe2b60e5a3e9121c13e9f87",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the duty",
+     "citation": {
+      "page": 3,
+      "line": 32,
+      "page_end": 3,
+      "line_end": 32,
+      "quote": "(25) Providing for residential use options that are not limited to single family detached"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 4,
+      "line": 24,
+      "page_end": 4,
+      "line_end": 24,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2026."
+     }
+    }
+   ],
+   "reason": "A general duty without a set number of homes; the model has no lever for it. Likely bias: unknown (how much it adds depends on each town's ordinance).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-H5798-2025",
+   "law": "H 5798 Sub A (2025), zoning ordinances, attached single-family dwellings",
+   "citation": "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37",
+   "session_law": "H 5798 (2025); S 1083 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-27",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2026. Signed 2025-06-27 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town, in residential districts that allow two or more units (R.I. Gen. Laws 45-24-33 and 45-24-37(j)) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Towns must allow attached single-family homes (side by side, party wall on a lot line) in residential districts that allow two or more units, each on its own lot with no larger lot minimums and a zero lot line; local standards may not cap floor area ratio below one, bedrooms below three, or require more than one parking space for two bedrooms (S 3303 of 2026 changed the parking limit).",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "74923b52edabbe59d6454defeb09d1c18b1b7824d6172159d5df31c89cec1281",
+    "text_path": "bills/sources/RI_2025_H5798.txt",
+    "text_sha256": "e0a5e736cca9ec51dd26d68aa5e69648a88ae853b37761dbe89c44a9f6bbc886",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the mandate",
+     "citation": {
+      "page": 7,
+      "line": 11,
+      "page_end": 7,
+      "line_end": 11,
+      "quote": "all towns and cities shall allow attached single-family units,"
+     }
+    },
+    {
+     "what": "own lot",
+     "citation": {
+      "page": 4,
+      "line": 4,
+      "page_end": 4,
+      "line_end": 4,
+      "quote": "shall allow each single -family unit to be located on its own lot,"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 7,
+      "line": 15,
+      "page_end": 7,
+      "line_end": 15,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2026."
+     }
+    }
+   ],
+   "reason": "A form and lot rule in districts that already allow the density; the model has no lever for it. Likely bias: down (small: more ownership units on existing multi-unit lots from 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S1085-2025",
+   "law": "S 1085 (2025), zoning ordinances, co-living housing",
+   "citation": "S 1085 (2025), signed 2025-06-30; House companion H 5797 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-31 and related sections",
+   "session_law": "S 1085 (2025); H 5797 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-30",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2026. Signed 2025-06-30 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town that chooses to authorize co-living housing (R.I. Gen. Laws 45-24) (statewide option)",
+   "mandate": "opt-in",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Defines co-living housing (lockable private rooms with shared kitchens or baths) and lets zoning ordinances allow it, but does not let existing dwellings be converted unless a local ordinance allows it.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1085.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c7f3597d27c15d216361d7c7cf545fdc2be894c679179031208b32622dca60f6",
+    "text_path": "bills/sources/RI_2025_S1085.txt",
+    "text_sha256": "fbdffa53c468ede5a69a9d6eadc3d54a08a323e748145f6a681e695f65f35673",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "definition",
+     "citation": {
+      "page": 3,
+      "line": 14,
+      "page_end": 3,
+      "line_end": 14,
+      "quote": "(15) Co-living housing. A specific residential development with units which provide living"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 15,
+      "line": 8,
+      "page_end": 15,
+      "line_end": 8,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2026."
+     }
+    }
+   ],
+   "reason": "An opt-in; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S3303-2026",
+   "law": "S 3303 (2026), zoning ordinances, parking near transit and for attached homes",
+   "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+   "session_law": "S 3303 (2026); H 8005 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-23",
+   "effective_date": "2026-06-23",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-23 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-33) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "parking",
+    "tod"
+   ],
+   "treatment": "not_modelled",
+   "reading": "No ordinance may require more than one off-street space per unit in a multifamily building or development within a quarter mile of an existing regional mobility hub or an eighth mile of an existing frequent transit stop (as the 2020 state transit master plan defines them); standards for attached single-family homes may require no more than two spaces per unit, which may be tandem.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "aee635d2b0fbfac8b099bb2bc0636361efb76647d76326512b8987b54b443e50",
+    "text_path": "bills/sources/RI_2026_S3303.txt",
+    "text_sha256": "f832fc350679beaaafba87e9868b669144708a6b956b0557fa6a1edff702bffc",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the cap",
+     "citation": {
+      "page": 5,
+      "line": 3,
+      "page_end": 5,
+      "line_end": 3,
+      "quote": "there shall be no ordinance which mandates more than one off-street parking space"
+     }
+    },
+    {
+     "what": "where",
+     "citation": {
+      "page": 5,
+      "line": 7,
+      "page_end": 5,
+      "line_end": 7,
+      "quote": "Rhode Island transit master plan or its successor document."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 5,
+      "line": 31,
+      "page_end": 5,
+      "line_end": 31,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A parking cap near transit; the model has no Rhode Island variant for it. Likely bias: down (small: a cap only for multifamily near existing transit, from the middle of 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H8040-2026",
+   "law": "H 8040 Sub A (2026), zoning ordinances, recovery residences",
+   "citation": "H 8040 Sub A as amended (2026), signed 2026-06-19; Senate companion S 2575 (its passed substitute, also read, has the same text); adds R.I. Gen. Laws 45-24-33.1",
+   "session_law": "H 8040 (2026); S 2575 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-19",
+   "effective_date": "2026-06-19",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-19 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning and use rules (R.I. Gen. Laws 45-24-33.1) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A recovery residence certified to national standards must be treated as a residential use with all the rights of one, and may not be held to restrictions or code rules beyond the state life safety code's, nor classed as a commercial structure.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H8040Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "d0c5ef8220bfcd8bc468e5f3facedb84da109c959ba79055eed9f3e854987908",
+    "text_path": "bills/sources/RI_2026_H8040.txt",
+    "text_sha256": "b76f4af22098691730d559bbee11631d809bc21d320a2a14806376a64bb345dd",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "residential use",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "(1) Shall treat a NARR-certified recovery residence as a residential use of property which"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 30,
+      "page_end": 1,
+      "line_end": 30,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A use rule for one kind of group home; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H7469-2024",
+   "law": "H 7469 (2024), repeal of the Interstate Compact on Industrialized/Modular Buildings",
+   "citation": "H 7469 (2024) and S 2800 (2024), identical, both signed 2024-05-28; repeals R.I. Gen. Laws chapter 23-27.4",
+   "session_law": "H 7469 (2024); S 2800 (2024)",
+   "status": "enacted",
+   "enacted": "2024-05-28",
+   "effective_date": "2024-05-28",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-05-28 (LegiScan's record of the General Assembly's history).",
+   "reach": "industrialized and modular buildings shipped into or out of Rhode Island (R.I. Gen. Laws 23-27.4) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "modular_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Repeals the state's membership in the interstate compact on industrialized and modular buildings, leaving modular buildings to the state building code.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7469.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "d52a2edaebe994d10d7a72e8258cf8c2660fdb480b00e494e526287915f4a0dc",
+    "text_path": "bills/sources/RI_2024_H7469.txt",
+    "text_sha256": "50fe79d2847d198832f188dc1b7184fc85302027cef541b7827b659834aeb0d5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the repeal",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "Compact on Industrialized/Modular Buildings\" is hereby repealed."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 10,
+      "line": 2,
+      "page_end": 10,
+      "line_end": 2,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A change in how modular buildings are approved; the model has no lever for it. Likely bias: unknown (the text gives no replacement procedure).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-S2632-2026",
+   "law": "S 2632 Sub A (2026), state building code",
+   "citation": "S 2632 Sub A as amended (2026), signed 2026-06-19; House companion H 7774 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 23-27.3-100.1.5",
+   "session_law": "S 2632 (2026); H 7774 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-19",
+   "effective_date": "2026-06-19",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-19 (LegiScan's record of the General Assembly's history); the 2024 residential code must take effect no later than January 1, 2027.",
+   "reach": "the state building code for one to three family homes (R.I. Gen. Laws 23-27.3-100.1.5) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Moves three family homes under the residential code (or an appendix to the building code giving the same result), so the commercial building code reaches only buildings of more than three units, and requires the 2024 International Residential Code for one to three family homes by January 1, 2027. The legislative council's explanation speaks of a moratorium on code changes until 2031, but the act's text read holds none.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2632Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "50e05e6a6b7f9ff39c5ca6521376523d864b3f13fc9676a860925225efbc3069",
+    "text_path": "bills/sources/RI_2026_S2632.txt",
+    "text_sha256": "66bb9f7a0b06a71c9f78f0a461742f2942e743c4efdf8992dcb0979481b00396",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "2024 code",
+     "citation": {
+      "page": 2,
+      "line": 26,
+      "page_end": 2,
+      "line_end": 26,
+      "quote": "shall take effect for one to three (3) family dwelling units not later"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 32,
+      "page_end": 2,
+      "line_end": 32,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A building code rule; the model has no lever for it. Likely bias: down (small: triplexes built to the residential code cost less).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S122-2025",
+   "law": "S 122 Sub A (2025), housing land bank",
+   "citation": "S 122 Sub A as amended (2025), signed 2025-06-27; H 5955 Sub A (2025), also read, has the same text; adds R.I. Gen. Laws chapter 42-55.2",
+   "session_law": "S 122 (2025); H 5955 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-27",
+   "effective_date": "2025-06-27",
+   "effective_basis": "Section 3 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history).",
+   "reach": "the Rhode Island housing and mortgage finance corporation's housing land bank (R.I. Gen. Laws 42-55.2) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a housing land bank run by the state housing finance corporation that buys, receives and holds land and gives or sells it to affordable housing developers, housing authorities or nonprofits; cities and towns may transfer land to it.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S0122Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "724ae2db7373e191b00080ea681ee26c455c309a29e249c45bf2bde5dc573656",
+    "text_path": "bills/sources/RI_2025_S122.txt",
+    "text_sha256": "bf0d43db478ec0f7eba9787723dc5269ae773e50a8f53ff7d071d8a4efa437b1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the program",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "in furtherance of the goal to create affordable housing in the State of Rhode"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 5,
+      "line": 2,
+      "page_end": 5,
+      "line_end": 2,
+      "quote": "SECTION 3. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A public land program; the model has no lever for it. Likely bias: none (no money or land is set aside in the act).",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H5310-2025",
+   "law": "H 5310 (2025), Rhode Island Housing and Conservation Trust Fund Act",
+   "citation": "H 5310 (2025) and S 711 (2025), both signed (H 5310 on 2025-06-17); amends R.I. Gen. Laws 42-113-3 to 42-113-7",
+   "session_law": "H 5310 (2025); S 711 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-17",
+   "effective_date": "2025-06-17",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2025-06-17 (LegiScan's record of the General Assembly's history).",
+   "reach": "the Rhode Island housing and conservation trust fund (R.I. Gen. Laws 42-113) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Raises the housing share of the trust fund's annual money from 25 to 35 percent, opens it to licensed companies that build or keep housing for low and moderate income households, and ties eligibility to the state's low and moderate income definition.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5310.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "841505bfa184e218bd4ac96f4458860fa671e2d003f2264f3eed4f29baa3a389",
+    "text_path": "bills/sources/RI_2025_H5310.txt",
+    "text_sha256": "77b6181cd31ad34c2d89da6ddb54e8cead78c57016c21ad251767fa5e0fd8a89",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "housing share",
+     "citation": {
+      "page": 7,
+      "line": 5,
+      "page_end": 7,
+      "line_end": 5,
+      "quote": "Thirty-five percent (35%)"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 7,
+      "line": 21,
+      "page_end": 7,
+      "line_end": 21,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A small change in state housing money; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H5229-2025",
+   "law": "H 5229 (2025), the department of housing, housing champion designation",
+   "citation": "H 5229 (2025) and S 495 (2025), both signed (H 5229 on 2025-06-27); adds R.I. Gen. Laws 42-64.34-5",
+   "session_law": "H 5229 (2025); S 495 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-27",
+   "effective_date": "2025-06-27",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town that applies for the designation (R.I. Gen. Laws 42-64.34-5) (statewide option)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A voluntary designation, scored by the department of housing, gives towns that adopt land use rules it finds needed for housing, train board members and plan water, sewer and transit infrastructure preferential access to state money for three years.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5229Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c866b8b6b79da6a4353b1d55af8faa6c682b8b578dad9c7f8df5e0093d9104c0",
+    "text_path": "bills/sources/RI_2025_H5229.txt",
+    "text_sha256": "066122d5f0963f9e02c2885965cf6ad904d68ebd8740c02d3b12d3c3705e69d4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "voluntary",
+     "citation": {
+      "page": 1,
+      "line": 21,
+      "page_end": 1,
+      "line_end": 21,
+      "quote": "program for all qualifying municipalities. The Rhode Island housing champion designation"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 30,
+      "page_end": 2,
+      "line_end": 30,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A voluntary incentive; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S1032-2023",
+   "law": "S 1032 Sub A (2023), zoning ordinances, substandard lots, variances and modifications",
+   "citation": "S 1032 Sub A (2023) and H 6059 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-31, 45-24-38, 45-24-41 and 45-24-46",
+   "session_law": "S 1032 (2023); H 6059 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-38 and 45-24-46) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "lot_size_cap"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A substandard lot of record needs no zoning relief for falling short of the minimum lot size, and its setback, frontage and width rules shrink (and coverage grows) in proportion; merger of lots may not be required where the lot is at least as large as half the lots within 200 feet; and every zoning ordinance must allow staff modifications of 15 percent of dimensional rules, up to 25 percent.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1032A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "2778b7ab57d9ff05f3af3e46f62f84208b85d49a478fc9c0291132c2fb8c8463",
+    "text_path": "bills/sources/RI_2023_S1032.txt",
+    "text_sha256": "19bec2f8421cc1d8d0c65f5117c57f99bb7254ddfcbb70a34fdab714630ee95d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no relief for lot size",
+     "citation": {
+      "page": 9,
+      "line": 28,
+      "page_end": 9,
+      "line_end": 28,
+      "quote": "a substandard lot of record shall not be required"
+     }
+    },
+    {
+     "what": "merger limit",
+     "citation": {
+      "page": 10,
+      "line": 7,
+      "page_end": 10,
+      "line_end": 7,
+      "quote": "The merger of lots shall not be required when the"
+     }
+    },
+    {
+     "what": "modifications",
+     "citation": {
+      "page": 13,
+      "line": 34,
+      "page_end": 13,
+      "line_end": 34,
+      "quote": "shall permit modifications that are fifteen"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 15,
+      "line": 3,
+      "page_end": 15,
+      "line_end": 3,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "Lot and dimensional relief rules; the model has no lever for them. Likely bias: down (more small lots become buildable from 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S1035-2023",
+   "law": "S 1035 Sub A (2023), zoning ordinances, adaptive reuse",
+   "citation": "S 1035 Sub A (2023) and H 6090 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-31 and 45-24-37",
+   "session_law": "S 1035 (2023); H 6090 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance, for commercial buildings converted to housing (R.I. Gen. Laws 45-24-37) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "office_conversion",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Converting a commercial building (offices, schools, religious and medical buildings, malls) to homes or mixed use with at least half the floor area residential is a permitted use; parking may not exceed one space per unit; projects in the existing footprint with 20 percent affordable units and water and sewer must be allowed at least 15 units per acre; existing setbacks and height stay legal. H 5794 (2025) later rewrote these density and parking rules.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1035A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "fee15afd603d968d95a2a4807c0f3819e86339ea7980e251614c5f4dd1ecd227",
+    "text_path": "bills/sources/RI_2023_S1035.txt",
+    "text_sha256": "6ae48a0dca18f73332bd26e2feb5882fa274a839cd266cc684c61b6d8054a67c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "permitted use",
+     "citation": {
+      "page": 10,
+      "line": 30,
+      "page_end": 10,
+      "line_end": 30,
+      "quote": "shall be a permitted use and allowed by specific and objective provisions"
+     }
+    },
+    {
+     "what": "parking",
+     "citation": {
+      "page": 10,
+      "line": 35,
+      "page_end": 10,
+      "line_end": 35,
+      "quote": "developments from off-street parking requirements of over one space per dwelling unit."
+     }
+    },
+    {
+     "what": "density",
+     "citation": {
+      "page": 11,
+      "line": 3,
+      "page_end": 11,
+      "line_end": 3,
+      "quote": "shall not limit the density to less than fifteen (15) dwelling units"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 11,
+      "line": 26,
+      "page_end": 11,
+      "line_end": 26,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "A commercial to residential conversion rule; the model has no Rhode Island variant for it. Likely bias: down (conversions allowed by right from 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S1037-2023",
+   "law": "S 1037 Sub A (2023), low and moderate income housing, comprehensive permit procedure",
+   "citation": "S 1037 Sub A (2023) and H 6081 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-53-3 and 45-53-4",
+   "session_law": "S 1037 (2023); H 6081 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's comprehensive permit review (R.I. Gen. Laws 45-53-3 and 45-53-4) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "approval_clock",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Comprehensive permit projects get set minimum density bonuses (on sewer and water, at least 5, 9 or 12 units per acre for 25, 50 or 100 percent affordable; less without them), no more than one parking space for units up to two bedrooms, no bedroom cap below three and no floor area limits; completeness is certified within 25 days, and failure of the board to act in the set time approves the application.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1037A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9a72ecd06e427309296f868b42dbd0a990e324851f795c63919356f7703df4fd",
+    "text_path": "bills/sources/RI_2023_S1037.txt",
+    "text_sha256": "80a53b44b2e6ea423ee5d835f7cd73c8fa8ce485c0d7f036b5de2203cc9c8108",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "density bonus",
+     "citation": {
+      "page": 4,
+      "line": 17,
+      "page_end": 4,
+      "line_end": 17,
+      "quote": "(1) Density bonus. A municipality shall provide an applicant with more dwelling units than"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 16,
+      "line": 22,
+      "page_end": 16,
+      "line_end": 22,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "A comprehensive permit law; the model has no lever for it. Likely bias: down (larger and faster affordable projects from 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S1050-2023",
+   "law": "S 1050 Sub A (2023), low and moderate income housing, appeals and judicial review",
+   "citation": "S 1050 Sub A (2023) and H 6083 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws chapter 45-53",
+   "session_law": "S 1050 (2023); H 6083 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2023-06-24",
+   "effective_basis": "Section 4 of the act: effective upon passage, the day the governor signed it, 2023-06-24 (LegiScan's record of the General Assembly's history); appeals move to the superior court from January 1, 2024.",
+   "reach": "appeals of comprehensive permit decisions in every city and town (R.I. Gen. Laws 45-53-5 and 45-53-5.1) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Ends the state housing appeals board: from January 1, 2024 appeals of comprehensive permit decisions go to the superior court, and matters pending before the board are moved there.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1050A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "f65fa3ed7f592c52295b5d4ece2227974c6d63feb1a7dee9bfd3946d9bfb3566",
+    "text_path": "bills/sources/RI_2023_S1050.txt",
+    "text_sha256": "2b92cd5fa631b435a9ad03ccbbecbbaa271c4c1b140dd92ed8aa60464d4dcd96",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "board matters moved",
+     "citation": {
+      "page": 11,
+      "line": 28,
+      "page_end": 11,
+      "line_end": 28,
+      "quote": "(i) Effective January 1, 2024, all matters pending before the state housing appeals board"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 16,
+      "line": 22,
+      "page_end": 16,
+      "line_end": 22,
+      "quote": "SECTION 4. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A change of appeal forum; the model has no lever for it. Likely bias: unknown (the court reviews local decisions only for arbitrary or capricious action, which may mean fewer reversals of denials, but on an expedited calendar that may be faster than the board).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-S1051-2023",
+   "law": "S 1051 Sub A (2023), zoning ordinances, inclusionary zoning",
+   "citation": "S 1051 Sub A (2023) and H 6058 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-46.1",
+   "session_law": "S 1051 (2023); H 6058 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town with an inclusionary zoning ordinance (R.I. Gen. Laws 45-24-46.1) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "An inclusionary ordinance must require at least 25 percent affordable units (was 10), may not trigger above ten units, and must allow two market rate units for each affordable unit with lot area reduced to fit; fee in lieu projects get no bonus and go to the planning board. S 2999 (2024) lowered the share to 15 percent and the bonus to one unit from 2025.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1051A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "402931452c34e0d883adbf9c0da498d40bfd42d4a0e0931188b1c65e1b58ca3b",
+    "text_path": "bills/sources/RI_2023_S1051.txt",
+    "text_sha256": "2edc24f95d52d159a738917f93e723dbe50e85f27e5c33496a195fb4f41c17df",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "threshold",
+     "citation": {
+      "page": 1,
+      "line": 26,
+      "page_end": 1,
+      "line_end": 26,
+      "quote": "triggering the inclusion of affordable housing be higher than ten (10) dwelling units."
+     }
+    },
+    {
+     "what": "bonus",
+     "citation": {
+      "page": 2,
+      "line": 4,
+      "page_end": 2,
+      "line_end": 4,
+      "quote": "the addition of two (2) market rate units for each affordable unit provided"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 21,
+      "page_end": 3,
+      "line_end": 21,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "An inclusionary rule; the model has no lever for it. Likely bias: unknown (the higher required share and lower trigger push the path up when left out, the two for one density bonus pushes it down; the rule ran only in 2024 before S 2999 replaced it).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-S1052-2023",
+   "law": "S 1052 Sub A (2023), zoning ordinances, transit oriented development pilot program",
+   "citation": "S 1052 Sub A (2023) and H 6084 Sub B (2023), identical, both signed 2023-06-24; adds R.I. Gen. Laws 45-24-77",
+   "session_law": "S 1052 (2023); H 6084 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-24",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Section 4 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "cities and towns that apply, for land near regional mobility hubs and frequent transit stops (R.I. Gen. Laws 45-24-77) (statewide option)",
+   "mandate": "opt-in",
+   "levers": [
+    "tod",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a pilot program under which towns with developable land within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop may apply for state funds for housing; the department of housing's rules are to require at least ten units per acre, affordable housing and eased parking and dimensional rules.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S1052A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "36d1f12c28294d3f1f467858f064838531060c393d1e8569916d61f5f5ca615c",
+    "text_path": "bills/sources/RI_2023_S1052_excerpt_pp1_6.txt",
+    "text_sha256": "d03fe86c5a9d394eac5f95960fca1597b9127919736c5bcb05b0165910370cc8",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     1,
+     6
+    ],
+    "excerpt_label": "pages 1 and 6 of 7",
+    "full_text_sha256": "7ce4768c0821a64057d03361746d1b89add842990d37c4c0db08934a58f2cb94"
+   },
+   "quotes": [
+    {
+     "what": "the program",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "development pilot program is hereby established which shall allow municipalities to apply for funds"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 6,
+      "line": 33,
+      "page_end": 6,
+      "line_end": 33,
+      "quote": "SECTION 4. This act shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "A voluntary funding program; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S855-2023",
+   "law": "S 855 Sub A (2023), state building code, energy conservation code",
+   "citation": "S 855 Sub A (2023), signed 2023-06-22; amends R.I. Gen. Laws 23-27.3-100.1.5.4",
+   "session_law": "S 855 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-22",
+   "effective_date": "2023-06-22",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2023-06-22 (LegiScan's record of the General Assembly's history).",
+   "reach": "the state energy conservation code for new buildings (R.I. Gen. Laws 23-27.3-100.1.5.4) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state must skip the 2021 energy code, adopt the 2024 International Energy Conservation Code within three months of its release, and within a year meet or exceed its electric readiness provisions.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/SenateText23/S0855A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c7e33021d10845aec485d5abcbdad2f171a641f52d1077604fa65491fb83674b",
+    "text_path": "bills/sources/RI_2023_S855.txt",
+    "text_sha256": "9de1a8ce96cb83dad5311f3edd91bde3adf8d555dba7760de81a5519325f09f4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "2024 code",
+     "citation": {
+      "page": 1,
+      "line": 31,
+      "page_end": 1,
+      "line_end": 31,
+      "quote": "be adopted within (3) three months of its release"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 11,
+      "page_end": 2,
+      "line_end": 11,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A building code cost rule; the model has no lever for it. Likely bias: none (a small cost per home).",
+   "bias": "none"
+  },
+  {
+   "id": "RI-H5660-2023",
+   "law": "H 5660 Sub A (2023), state building code, refrigerants",
+   "citation": "H 5660 Sub A (2023) and S 802 Sub A (2023), both signed 2023-06-20; adds R.I. Gen. Laws 23-27.3-129.4",
+   "session_law": "H 5660 (2023); S 802 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-20",
+   "effective_date": "2023-06-20",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2023-06-20 (LegiScan's record of the General Assembly's history).",
+   "reach": "the state building code and every local code (R.I. Gen. Laws 23-27.3-129.4) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "No state or local code may prohibit or limit a refrigerant the federal rules designate acceptable, if the equipment is listed and installed under the federal safety conditions.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5660A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "32bd020de16df09305c8539ad3c1565f0893477351c2598b276895d724763c84",
+    "text_path": "bills/sources/RI_2023_H5660.txt",
+    "text_sha256": "7a586773f7b8342c7f11e86b7d1c0abaa7fe7fdaffcfeb26951dd0d204a4da84",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 20,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "otherwise limit the use of a refrigerant designated as acceptable for use"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S2998-2024",
+   "law": "S 2998 Sub A (2024), zoning ordinances, accessory dwelling units",
+   "citation": "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74",
+   "session_law": "S 2998 (2024); H 7062 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2024-06-25",
+   "effective_basis": "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-37 and 45-24-73) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu",
+    "parking",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "One ADU per lot is allowed by right, through an administrative building permit only, where it houses a family member with disabilities on an owner occupied lot, where the residential lot is at least 20,000 square feet, or where it fits inside an existing building's footprint. Towns may not cap size below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less), charge fees above a new single-family home's, require more than one parking space per ADU bedroom or extra lot area, or bar ADUs in new homes and subdivisions; short-term rental of ADUs is barred.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "b78855de5b42d2658f9d9b81168f730883627ebc99ee0ffeda91ebdc7bf71b0d",
+    "text_path": "bills/sources/RI_2024_S2998.txt",
+    "text_sha256": "835755562ccb97bd622886f154341282475b31139e5fb62f3c0347d9859a4c2c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "by right",
+     "citation": {
+      "page": 11,
+      "line": 22,
+      "page_end": 11,
+      "line_end": 22,
+      "quote": "one accessory dwelling unit (ADU) per lot shall be allowed by"
+     }
+    },
+    {
+     "what": "large lots",
+     "citation": {
+      "page": 11,
+      "line": 26,
+      "page_end": 11,
+      "line_end": 26,
+      "quote": "On a lot with a total lot area of twenty thousand square feet"
+     }
+    },
+    {
+     "what": "fees",
+     "citation": {
+      "page": 12,
+      "line": 8,
+      "page_end": 12,
+      "line_end": 8,
+      "quote": "ADU that exceed those that would be charged for a new single family dwelling;"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 14,
+      "line": 12,
+      "page_end": 14,
+      "line_end": 12,
+      "quote": "SECTION 3. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A statewide ADU rule; the model runs ADUs only as a scenario lever and has no Rhode Island variant. Likely bias: down (more ADUs from the middle of 2024, on large lots and in existing buildings).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-S2999-2024",
+   "law": "S 2999 Sub A (2024), zoning ordinances, inclusionary zoning",
+   "citation": "S 2999 Sub A (2024) and H 7948 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-46.1",
+   "session_law": "S 2999 (2024); H 7948 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2025-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2025. Signed 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town with an inclusionary zoning ordinance (R.I. Gen. Laws 45-24-46.1) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Lowers the required affordable share under inclusionary ordinances from 25 to 15 percent of proposed units and the density bonus from two market units to one per affordable unit, with reasonable dimensional relief for the bonus; towns must offer further incentives on request, and off-site, land donation and fee in lieu options lose the bonus.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2999A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ebb4938c0ff51236de2b6d7748a19091a4c383e1b8323e4af7bda912f979f66f",
+    "text_path": "bills/sources/RI_2024_S2999.txt",
+    "text_sha256": "97820c85ac6f7ca97ff8ebd2b1598eddcdb4bc3eef8168ace6354b8e83460c5e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "share",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "may include less than fifteen percent (15%)"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 24,
+      "page_end": 3,
+      "line_end": 24,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2025."
+     }
+    }
+   ],
+   "reason": "An inclusionary rule; the model has no lever for it. Likely bias: unknown (the lighter affordable share pushes the path down when left out, the smaller density bonus and the loss of the bonus for off-site and fee options push it up).",
+   "bias": "unknown"
+  },
+  {
+   "id": "RI-S3036-2024",
+   "law": "S 3036 Sub A (2024), subdivision of land, electronic permitting",
+   "citation": "S 3036 Sub A (2024) and H 7978 Sub A (2024), both signed 2024-06-24; adds R.I. Gen. Laws 45-23-36.1",
+   "session_law": "S 3036 (2024); H 7978 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-24",
+   "effective_date": "2024-06-24",
+   "effective_basis": "Section 4 of the act: effective upon passage, the day the governor signed it, 2024-06-24 (LegiScan's record of the General Assembly's history); towns must comply by October 1, 2025.",
+   "reach": "every city and town's subdivision and land development applications (R.I. Gen. Laws 45-23-36.1) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "By October 1, 2025 every town must take and process all development applications electronically, funded by a small surcharge on application fees for a statewide system.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3036A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "20617c1f7bd67d23f53757369f11b449f277927fccbf63c6e55f6c3030823161",
+    "text_path": "bills/sources/RI_2024_S3036.txt",
+    "text_sha256": "0e090ef72d6462d8c76a5f7d69090fd78a0d51b13306d818c27b789d2c33b6df",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the duty",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "implement electronic permitting for all development applications filed under"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 3,
+      "line": 25,
+      "page_end": 3,
+      "line_end": 25,
+      "quote": "SECTION 4. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "A permit process rule; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S3000-2024",
+   "law": "S 3000 Sub A (2024), subdivision of land, security for public improvements",
+   "citation": "S 3000 Sub A (2024) and H 7950 Sub A (2024), both signed 2024-06-25; amends R.I. Gen. Laws 45-23-46",
+   "session_law": "S 3000 (2024); H 7950 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-25",
+   "effective_date": "2025-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2025. Signed 2024-06-25 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's land development and subdivision regulations (R.I. Gen. Laws 45-23-46) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Local regulations must accept at least three forms of financial security for required public improvements, and maintenance security may not exceed ten percent of the original amount.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S3000A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ed0a8262fccfba3a10a9c85a9e943969bbed7bb6a611fe825fa1f88857bbbba7",
+    "text_path": "bills/sources/RI_2024_S3000.txt",
+    "text_sha256": "0eefb68a245321891e29ef377c6b6bccdef01686030bfd6a4d5d8f5dabb439ba",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "forms of security",
+     "citation": {
+      "page": 2,
+      "line": 5,
+      "page_end": 2,
+      "line_end": 5,
+      "quote": "acceptable forms of financial security and the approving authority shall not limit"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 26,
+      "page_end": 2,
+      "line_end": 26,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2025."
+     }
+    }
+   ],
+   "reason": "A small site cost rule; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S2635-2024",
+   "law": "S 2635 Sub A (2024), zoning ordinances, unrelated persons in a household",
+   "citation": "S 2635 Sub A (2024) and H 7382 Sub A (2024), both signed 2024-06-24; amends R.I. Gen. Laws 45-24-31",
+   "session_law": "S 2635 (2024); H 7382 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-24",
+   "effective_date": "2024-06-24",
+   "effective_basis": "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-24 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning definition of household (R.I. Gen. Laws 45-24-31) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local cap on unrelated persons in a household may not be lower than one person per bedroom and may not exceed five per dwelling; it does not apply to certified recovery residences.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2635A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9307060126e816e48d9bb7bcb478bdda676335bcfd244b3b2824613b00bedaf1",
+    "text_path": "bills/sources/RI_2024_S2635.txt",
+    "text_sha256": "44556a38255e902134d08ab1004aeb7c7814fad142c2cf2397613484b92a7919",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 5,
+      "line": 25,
+      "page_end": 5,
+      "line_end": 25,
+      "quote": "and shall not exceed five (5) unrelated persons per dwelling"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 9,
+      "line": 12,
+      "page_end": 9,
+      "line_end": 12,
+      "quote": "SECTION 2. This act shall take effect upon passage."
+     }
+    }
+   ],
+   "reason": "An occupancy rule; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "RI-S1090-2025",
+   "law": "S 1090 Sub A (2025), zoning ordinances, residential development in commercial districts",
+   "citation": "S 1090 Sub A (2025) and H 5800 Sub A (2025), identical, both signed 2025-06-27; adds R.I. Gen. Laws 45-24-33(a)(25)",
+   "session_law": "S 1090 (2025); H 5800 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-27",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Section 2 of the act: effective January 1, 2026. Signed 2025-06-27 (LegiScan's record of the General Assembly's history).",
+   "reach": "every city and town's zoning ordinance; cities and towns over 40,000 people for the 30 percent rule (R.I. Gen. Laws 45-24-33) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Zoning ordinances must provide, by objective standards, for residential development in some or all commercial districts: homes mixed with commercial uses, units above ground floor commercial, medium to high density and flexible dimensions; towns over 40,000 people must do so in at least 30 percent of their commercial zoning area.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/SenateText25/S1090A.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "5b059772661903449828ceab1290f7a212b79452bdb55732b0368d5305aad83e",
+    "text_path": "bills/sources/RI_2025_S1090.txt",
+    "text_sha256": "a94a0b3fa70a284f82364d3c08465dc5d761daac9fc89d537bd05239aa546f93",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the duty",
+     "citation": {
+      "page": 3,
+      "line": 32,
+      "page_end": 3,
+      "line_end": 32,
+      "quote": "(25) Providing for residential development in all or so me of the areas encompassing"
+     }
+    },
+    {
+     "what": "30 percent",
+     "citation": {
+      "page": 4,
+      "line": 10,
+      "page_end": 4,
+      "line_end": 10,
+      "quote": "in at least thirty percent (30%) of the area in the"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 4,
+      "line": 33,
+      "page_end": 4,
+      "line_end": 33,
+      "quote": "SECTION 2. This act shall take effect on January 1, 2026."
+     }
+    }
+   ],
+   "reason": "A commercial district housing rule; the model has no Rhode Island variant for it. Likely bias: down (housing allowed in commercial zones from 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H5200-2023",
+   "law": "H 5200 Sub A as amended (2023), the FY 2024 appropriations act, Article 6 (housing): Rhode Island Low-Income Housing Tax Credit Act",
+   "citation": "H 5200 Sub A as amended (2023), Article 6, signed 2023-06-16; adds R.I. Gen. Laws chapter 44-71",
+   "session_law": "H 5200 (2023)",
+   "status": "enacted",
+   "enacted": "2023-06-16",
+   "effective_date": "2023-06-16",
+   "effective_basis": "Article 6, section 8: the article takes effect upon passage, the day the governor signed the act, 2023-06-16 (LegiScan's record of the General Assembly's history). No credits may be reserved after June 30, 2028.",
+   "reach": "developers of qualified low-income rental projects awarded state credits by the Department of Housing (statewide, by award)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a state low-income housing tax credit: the Department of Housing awards credits taken over five years to competitively selected projects, up to $30 million of credits a year, redeemable by the state at 90 percent of value and transferable, with a restricted fund to pay them and no new reservations after June 30, 2028.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText23/HouseText23/H5200Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "925edafda0f57d0cfe06ba58761b14e83d2c2e182cd508e40335d6ed1a949e15",
+    "text_path": "bills/sources/RI_2023_H5200_excerpt_RI-H5200-2023.txt",
+    "text_sha256": "ef1762815c0301585718e5e5338c339f893c770ff222871ab648e32f44c9bc60",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 74 of 11014 lines",
+    "full_text_sha256": "5ff352649b913aedb35574b0529a76e85386d2ee96b65c742606072010cef81f"
+   },
+   "quotes": [
+    {
+     "what": "yearly cap",
+     "citation": {
+      "page": 137,
+      "line": 24,
+      "page_end": 137,
+      "line_end": 24,
+      "quote": "housing tax credits that cumulatively total in excess of thirty million dollars ($30 million)"
+     }
+    },
+    {
+     "what": "five year credit",
+     "citation": {
+      "page": 138,
+      "line": 10,
+      "page_end": 138,
+      "line_end": 10,
+      "quote": "shall be allowable to the taxpayer in five equal annual increments"
+     }
+    }
+   ],
+   "reason": "The model has no tax credit lever. Likely bias: down (small: subsidized units not in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H7225-2024",
+   "law": "H 7225 Sub A as amended (2024), the FY 2025 appropriations act, Article 5 (capital development program): the Housing and Community Opportunity bond question",
+   "citation": "H 7225 Sub A as amended (2024), Article 5, signed 2024-06-17",
+   "session_law": "H 7225 (2024)",
+   "status": "enacted",
+   "enacted": "2024-06-17",
+   "effective_date": "2024-06-17",
+   "effective_basis": "Article 5, section 13: the sections that put the question take effect upon passage, the day the governor signed the act, 2024-06-17 (LegiScan's record of the General Assembly's history); the rest only if the voters approve the question at the November 2024 general election; the vote is not in the record read.",
+   "reach": "state housing programs paid from the 2024 general obligation housing bonds (statewide, by award)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Puts to the voters $120 million of general obligation bonds for housing: $80 million for low and moderate income housing (up to $10 million for public housing development), $10 million for acquisition and revitalization, $20 million for homeownership, $5 million for site acquisition, $4 million for housing infrastructure and $1 million to help towns up-zone.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText24/HouseText24/H7225Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "1a396e906cae91db262febe3dbf6f57e8592226f2b4161c75f5961d40f7665c6",
+    "text_path": "bills/sources/RI_2024_H7225_excerpt_RI-H7225-2024.txt",
+    "text_sha256": "5ef3b8ccd677b7e2232b9d015f443f43655b9a63b48fd22c17610c8107dc6581",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 33 of 12532 lines",
+    "full_text_sha256": "0614804d2cf3c1489b0177cd62627a2805dd648e8eed7d912d5c4dc6a2731007"
+   },
+   "quotes": [
+    {
+     "what": "bond question",
+     "citation": {
+      "page": 89,
+      "line": 28,
+      "page_end": 89,
+      "line_end": 28,
+      "quote": "(2) Housing and Community Opportunity"
+     }
+    }
+   ],
+   "reason": "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H5076-2025",
+   "law": "H 5076 Sub A as amended (2025), the FY 2026 appropriations act, Articles 5, 6 and 9 (taxes, economic development and housing)",
+   "citation": "H 5076 Sub A as amended (2025), effective 2025-06-29 without the governor's signature; amends R.I. Gen. Laws 42-64.20, 42-128-2.1, 44-25-1 and 45-24-46.1 and adds chapter 44-72",
+   "session_law": "H 5076 (2025)",
+   "status": "enacted",
+   "enacted": "2025-06-29",
+   "effective_date": "2025-06-29",
+   "effective_basis": "Articles 6 and 9 take effect upon passage, 2025-06-29, when the act became law without the governor's signature (LegiScan's record of the General Assembly's history); Article 5, section 19: the conveyance tax change on October 1, 2025 and the non-owner occupied property tax for taxable years from July 1, 2026.",
+   "reach": "state housing funds and the Rebuild Rhode Island credit (statewide, by award)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding",
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Raises the real estate conveyance tax on the part of a residential price above $800,000 from $2.30 to $3.75 per $500, sending $2.50 of it to the housing production fund, now run by the executive office of housing; imposes from July 2026 a yearly tax of $2.50 per $500 of value above $1 million on residential property not occupied by its owner, all of it to the state low-income housing tax credit fund; and lets Rebuild Rhode Island housing projects with at least 20 percent affordable or workforce units take sales tax exemptions above the credit cap.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5076Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a7e52c4e95ddb50b31aabdc5100cf6276b33cf63a4ac6c510191cecae9bede91",
+    "text_path": "bills/sources/RI_2025_H5076_excerpt_RI-H5076-2025.txt",
+    "text_sha256": "1787dd2583b99eab2bf6c83cf71218994c427766ce80160367970000aa9046ee",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 111 of 16072 lines",
+    "full_text_sha256": "e5d0592ce0e3817dcd222e67dca957ea77f146db7ac5314862c4ec7c6b33db3b"
+   },
+   "quotes": [
+    {
+     "what": "housing production fund",
+     "citation": {
+      "page": 155,
+      "line": 18,
+      "page_end": 155,
+      "line_end": 18,
+      "quote": "two dollars and fifty cents ($2.50) per three dollars and seventy-five cents ($3.75)"
+     }
+    },
+    {
+     "what": "tax to credit fund",
+     "citation": {
+      "page": 182,
+      "line": 29,
+      "page_end": 182,
+      "line_end": 29,
+      "quote": "the entire tax to the low-income housing tax credit fund"
+     }
+    },
+    {
+     "what": "Rebuild housing bonus",
+     "citation": {
+      "page": 194,
+      "line": 36,
+      "page_end": 194,
+      "line_end": 36,
+      "quote": "housing units being affordable housing or workforce housing development"
+     }
+    }
+   ],
+   "reason": "The model has no public funding or tax credit lever. Likely bias: down (small: more money for subsidized units not in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "RI-H7127-2026",
+   "law": "H 7127 Sub A as amended (2026), the FY 2027 appropriations act, Article 5 (capital development program): the Housing and Homeownership bond question",
+   "citation": "H 7127 Sub A as amended (2026), Article 5, signed 2026-06-12",
+   "session_law": "H 7127 (2026)",
+   "status": "enacted",
+   "enacted": "2026-06-12",
+   "effective_date": "2026-06-12",
+   "effective_basis": "Article 5, section 13: the sections that put the question take effect upon passage, the day the governor signed the act, 2026-06-12 (LegiScan's record of the General Assembly's history); the rest only if the voters approve the question at the November 2026 general election; the vote is not in the record read.",
+   "reach": "state housing programs paid from the 2026 general obligation housing bonds (statewide, by award)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Puts to the voters $120 million of general obligation bonds to increase and preserve affordable and accessible housing through redevelopment, new construction, property acquisition and infrastructure, with at least $25 million for homeownership production and up to $10 million for public housing development.",
+   "source": {
+    "url": "https://webserver.rilegislature.gov/BillText26/HouseText26/H7127Aaa.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "76bcf531d6bdf6f9b98ed08233cdc11d839a57c7c5766844476250c0e01be732",
+    "text_path": "bills/sources/RI_2026_H7127_excerpt_RI-H7127-2026.txt",
+    "text_sha256": "974f1d41c9f4c404d05d45bf11c17245914d3537775cec0311367e5f23044720",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 37 of 14214 lines",
+    "full_text_sha256": "9806f54ba08d2e81839c92c7e467d69d051ec4db1582be239bb57ed8226f254f"
+   },
+   "quotes": [
+    {
+     "what": "homeownership share",
+     "citation": {
+      "page": 107,
+      "line": 4,
+      "page_end": 107,
+      "line_end": 4,
+      "quote": "(2) Housing and Homeownership"
+     }
+    }
+   ],
+   "reason": "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend).",
+   "bias": "down"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 1,939 passed bill titles that are not resolutions by hand and screened the 1,689 passed resolutions (commissions and honors only); rendered the strike and underline marks of all 181 fetched PDFs and checked every quote against them (no quote holds struck words; each occurs once); confirmed each ledger text is the last version listed, that the texts used as introduced passed in concurrence without a substitute, and that each named companion has the same enacted wording; read in full the four budget acts' housing articles and their tax, economic development and capital articles for housing money; re-read S 1088, S 3302, S 1050, S 1051, S 2998 and S 2999 with marks to settle the bias calls and the ADU benchmark.",
+  "verdict": "passed",
+  "corrections": [
+   "Added four not_modelled entries for housing money in the budget acts the draft had set aside as changing no lever: H 5200 (2023, a new state low-income housing tax credit of up to $30 million a year), H 7225 (2024, a $120 million housing bond question), H 5076 (2025, a higher conveyance tax on homes above $800,000 for the housing production fund, a tax on high value homes not occupied by their owners for the state credit fund, and a Rebuild Rhode Island housing bonus) and H 7127 (2026, a $120 million housing bond question); screen result updated to match.",
+   "S 1088: bias up changed to unknown; its statewide master plan clock, approval on failure to act and incentives in towns under ten percent pull the other way from the closed or capped route in the few towns over ten percent.",
+   "S 2999: bias down changed to unknown; the lighter share comes with a smaller bonus and no bonus for off-site or fee options.",
+   "S 3302: reading now says the vesting rule is for comprehensive permits, that the oversized lot floor rose from 3,000 square feet only for lots on private wells or septic, and that minor subdivisions widened; reason spelled out, bias stays unknown.",
+   "S 1050 and S 1051: reasons spelled out, bias stays unknown."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "partial_state_law",
+   "ledger_id": "RI-S2998-2024",
+   "differs": [
+    "One ADU per lot is by right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities on an owner occupied lot; elsewhere it is not by right",
+    "Towns may cap size, but not below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less)",
+    "Up to one parking space per ADU bedroom may be required",
+    "Short-term rental of an ADU is barred"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74",
+   "effective_date": "2024-06-25",
+   "fetched": true,
+   "source_url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf"
+  },
+  "missing_middle": {
+   "status": "partial_state_law",
+   "ledger_id": "RI-H5798-2025",
+   "differs": [
+    "Allows attached single-family homes only in residential districts that already allow two or more units, at the same density; it adds no homes to single-family lots",
+    "H 5796 (2025) also requires towns in the urban services boundary to provide for homes other than single-family detached where water and sewer exist, without a set number"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37",
+   "effective_date": "2026-01-01",
+   "fetched": true,
+   "source_url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf"
+  },
+  "tod": {
+   "status": "partial_state_law",
+   "ledger_id": "RI-S3303-2026",
+   "differs": [
+    "Caps parking near existing transit at one space per multifamily unit; it sets no density near transit",
+    "S 1052 (2023) and H 5794 (2025) add only a voluntary transit oriented pilot fund"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+   "effective_date": "2026-06-23",
+   "fetched": true,
+   "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "RI-S3303-2026",
+   "differs": [
+    "Caps at one space per unit only for multifamily within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop",
+    "Other caps reach only certain projects: adaptive reuse (S 1035 of 2023, then H 5794 of 2025), comprehensive permit units up to two bedrooms (S 1037 of 2023), ADUs (one space per bedroom, S 2998 of 2024) and attached single-family homes (two spaces per unit)",
+    "Parking minimums elsewhere are not removed or capped"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+   "effective_date": "2026-06-23",
+   "fetched": true,
+   "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. S 2998 (2024) only bars ADU fees above those for a new single-family home; it does not cut fees."
+  },
+  "applied_laws": []
+ }
+}

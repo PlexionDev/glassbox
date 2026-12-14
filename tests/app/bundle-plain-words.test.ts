@@ -60,6 +60,8 @@ test("the fee step's saving per home reads in dollars, whatever shape the run wr
   assert.equal(dollarsPerHome(undefined), "not recorded");
   for (const v of [{}, "x", [1]]) assert.doesNotMatch(dollarsPerHome(v), /[{}"]|object/);
   const fee = workingSteps().filter((s) => s.label === "Saving per home");
-  assert.equal(fee.length, 5, "one fee step in each of the five state bundles");
+  const states = readdirSync(BUNDLES, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).filter((n) => { try { readFileSync(join(BUNDLES, n, "answers.json")); return true; } catch { return false; } });
+  assert.ok(states.length >= 5, "the state bundles were found");
+  assert.deepEqual(fee.map((s) => s.where.split(".")[0]).sort(), [...states].sort(), "one fee step in each state bundle");
   for (const s of fee) assert.equal(s.value, "$25,000", s.where);
 });
