@@ -21,6 +21,7 @@ import { ResultLabel } from "./ResultLabel.tsx";
 import { ShareCard } from "./ShareCard.tsx";
 import { ReporterQuestions } from "./ReporterQuestions.tsx";
 import { FREEZE } from "../../lib/freeze.ts";
+import { TOWN_BILLS } from "../../lib/town/data.ts";
 import { SCENARIO_NOTE, isDemoted, repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
 
 /**
@@ -165,6 +166,11 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <div className="answer-actions">
         <button type="button" className="button button-primary" onClick={() => onShowMath(choice, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
         <a className="button" href="#assumptions-title">Change an assumption</a>
+        {/* D-540: the constituent page for this bill, in English and Spanish */}
+        {answers.state_abbr === "PA" && (TOWN_BILLS as string[]).includes(choice.id) && <>
+          <a className="button" href={`${import.meta.env.BASE_URL}town/#bill=${choice.id}`} data-town-link="en">What it means for my town</a>
+          <a className="button" href={`${import.meta.env.BASE_URL}town/#bill=${choice.id}&lang=es`} lang="es" hrefLang="es" data-town-link="es">En español</a>
+        </>}
       </div>
       {/* D-443: the run, its sources, the command and a citation, in the shared readable sources view */}
       <FigureSources label="Show sources" meta={{
