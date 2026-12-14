@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers, type AnswersFile } from "../../app/lib/answers.ts";
-import { hearingBrief, reporterQuestions, shareCard, shareFileName, type ShareInput } from "../../app/lib/handOn.ts";
+import { hearingBrief, printableLink, publicLink, reporterQuestions, shareCard, shareFileName, type ShareInput } from "../../app/lib/handOn.ts";
 import { RANGE_CHANCE } from "../../app/lib/knownFacts.ts";
 import { membersFor, type MembersFile } from "../../app/lib/members.ts";
 import { layout, paint, pdfBytes, pdfText, type OnePage } from "../../app/lib/onePage.ts";
@@ -23,7 +23,7 @@ const pa = parseAnswers(J(`${B}/pa/answers.json`)) as AnswersFile;
 const made = new Date("2026-12-12T12:00:00Z");
 const text = (p: OnePage) => p.blocks.map((b) => b.text).join("\n");
 const input = (a: AnswersFile, id: string, extra: Partial<ShareInput> = {}): ShareInput =>
-  ({ answers: a, choice: a.choices.find((c) => c.id === id)!, economy: "typical", adu, link: "http://localhost/?state=PA", made, modelVersion: "freeze-5", ...extra });
+  ({ answers: a, choice: a.choices.find((c) => c.id === id)!, economy: "typical", adu, link: "https://glassbox.example.org/?state=PA", made, modelVersion: "freeze-5", ...extra });
 
 test("the state card: label before the figure, the ruled range words, bill status, source line and run ID", () => {
   const bills = J(`${B}/pa/bills.json`);
@@ -41,7 +41,7 @@ test("the state card: label before the figure, the ruled range words, bill statu
   assert.equal(page.blocks.find((b) => b.kind === "range")!.text, `Between ${formatCount(q.p10)} and ${formatCount(q.p90)} ${RANGE_CHANCE}.`);
   const t = text(page);
   assert.ok(t.includes(pa.runs.sb1346!.run_id) && t.includes(pa.runs.sb1346!.model_code_sha256), "run ID and model code");
-  assert.ok(t.includes("http://localhost/?state=PA"), "link back");
+  assert.ok(t.includes("https://glassbox.example.org/?state=PA"), "link back to the public address");
   assert.equal(shareFileName(x), "glassbox-pa-sb1346");
 });
 
@@ -202,4 +202,28 @@ test("share cards, hearing briefs and reporter questions each carry one result: 
     }
   }
   assert.ok(states >= 2, `${states} states`);
+});
+
+// demofix (rehearsal): the printed hearing brief showed the browser's local address. A page handed to others prints the
+// tool's public address when the build has one configured, else no link line ("made with Glassbox").
+test("no printable output contains a local address: the share card, its image and the hearing brief", () => {
+  const LOCAL = /localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0/i;
+  const locals = ["http://localhost:4195/workspace/?state=PA", "http://127.0.0.1:5173/?state=PA", "http://[::1]:8080/", "http://app.localhost/", "file:///tmp/x.html", null];
+  for (const link of locals) {
+    for (const make of [shareCard, hearingBrief]) {
+      const page = make(input(pa, "hb2186", { link }))!;
+      const t = text(page);
+      assert.doesNotMatch(t, LOCAL, `${make.name} with ${link}`);
+      assert.doesNotMatch(pdfText(pdfBytes(page)).join("\n"), LOCAL, `${make.name} PDF with ${link}`);
+      assert.match(t, /Made [A-Z][a-z]+ \d+, \d{4} with Glassbox\. Every figure opens to its calculation, assumptions and sources in the tool\./);
+    }
+  }
+  for (const make of [shareCard, hearingBrief]) assert.ok(text(make(input(pa, "hb2186"))!).includes("https://glassbox.example.org/?state=PA"), "a public address prints");
+  assert.equal(printableLink("https://localhost/x"), null);
+  assert.equal(publicLink(undefined, "/", "/workspace/", "?state=PA"), null, "no public address configured: no link");
+  assert.equal(publicLink("https://glassbox.example.org/", "/", "/workspace/", "?state=PA"), "https://glassbox.example.org/workspace/?state=PA");
+  assert.equal(publicLink("https://x.org/glassbox", "/glassbox/", "/glassbox/workspace/", ""), "https://x.org/glassbox/workspace/");
+  assert.equal(publicLink("http://localhost:4195", "/", "/", ""), null, "a local public address is never printed either");
+  const ui = readFileSync(join(ROOT, "app/src/components/ShareCard.tsx"), "utf8");
+  assert.doesNotMatch(ui, /window\.location\.href/, "the card never prints the browser's own address");
 });

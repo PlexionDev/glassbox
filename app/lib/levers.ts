@@ -503,6 +503,8 @@ export const TIERS_HOMES = "Under HB 2185's section 602(d) reading, the homes al
 export const PROCESS_DETACHED = "A hearing or local design review is modelled on detached ADUs only: the shared lot ledger for every ADU type carries no approval odds, deterrence or review split. Set \"Kinds of ADU counted\" to detached ADUs only.";
 /** cli/run.ts refuses the clock with Philadelphia and Pittsburgh covered (bills/definitions/sb1346.json, clause jurisdiction). */
 export const CLOCK_REACH = "The 14-day deadline is SB 1346's clause. It amends the Municipalities Planning Code, which is read as not reaching Philadelphia and Pittsburgh, so the model runs it only with those two cities not covered. Set \"Philadelphia and Pittsburgh covered\" to \"Not covered\" to see it.";
+/** No stored full run and no straight line for these settings: no figure is shown (the command to make one is offered). */
+export const NO_STORED_RUN = "No stored full run for this combination of changes, so no figure is shown. To get one, run the full model at these settings on your computer, or change one lever at a time from the bill's settings.";
 export type Resolved =
   | { kind: "official" }
   | { kind: "exact"; run: string; scenario: string; block: LeverBlock; /** D-388: the statewide P50 at the three selection seeds (seed 1 shown) */ seedSpread?: { p50: number[]; runs: string[] } }
@@ -552,7 +554,7 @@ export function resolveLevers(f: LeversFile, policy: PolicyId, user: Settings): 
   // Paul (2026-11-30): where the scenario has no figure (rail stop data missing), say so rather than "no stored run"
   const na = Object.values(f.blocks).map((b) => b[scenario]).find((b) => b?.not_available || b?.area_not_available);
   if (na) return { kind: "none", reason: (na.not_available ?? na.area_not_available)! };
-  return { kind: "none", reason: "No stored full run for this combination of changes. Change one lever at a time from the bill's settings, or reset to official." };
+  return { kind: "none", reason: NO_STORED_RUN };
 }
 
 /**
@@ -601,18 +603,24 @@ export function optOutView(f: LeversFile, r: Resolved, geo: Geo): { p50: number[
  * counties and districts five-year, typical). Approximate: five-year figures only, marked as estimates in their cite.
  */
 export function overlayWorkspace(w: WorkspaceFile, f: LeversFile, policy: PolicyId, r: Resolved): WorkspaceFile {
-  if (r.kind === "official" || r.kind === "none") return w;
+  if (r.kind === "official") return w;
   const runs = { ...w.runs };
   const est = (q: Q, what: string): Cite => ({ run: "estimate", ptr: what, q: q.map((v) => Math.round(v)) as Q });
   let state: WorkspaceFile["state"]["policy"][string];
   const counties: Record<string, PolicyCites> = {};
   const districts: Record<"house" | "senate", Record<string, PolicyCites>> = { house: {}, senate: {} };
-  if (r.kind === "exact") {
+  // Paul (2026-11-30): a block or area with no figure (rail stop data missing) carries the reason, never a 0
+  const naP = (w: string): PolicyCites => ({ added_five_year: {}, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null, not_available: w });
+  if (r.kind === "none") {
+    // demofix: changed settings with no stored run and no straight line show no figure anywhere (never the official
+    // figure under a "your assumptions" label); the reason stands in place of every number
+    state = { added_by_year: {}, with_policy_by_year: {}, added_five_year: {}, with_policy_five_year: {}, not_available: r.reason };
+    for (const g of Object.keys(w.counties)) counties[g] = naP(r.reason);
+    for (const ch of ["house", "senate"] as const) for (const d of Object.keys(w.districts[ch])) districts[ch][d] = naP(r.reason);
+  } else if (r.kind === "exact") {
     const rec = f.runs[r.run]!;
     runs[r.run] = { path: rec.path, run_id: rec.run_id, sha256: rec.sha256, command: rec.command };
-    // Paul (2026-11-30): a block or area with no figure (rail stop data missing) carries the reason, never a 0
     const why = (c: LeverCite | null) => (r.block.not_available ?? (c ? undefined : r.block.area_not_available));
-    const naP = (w: string): PolicyCites => ({ added_five_year: {}, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null, not_available: w });
     state = r.block.not_available ? { added_by_year: {}, with_policy_by_year: {}, added_five_year: {}, with_policy_five_year: {}, not_available: r.block.not_available } : r.block.state as never;
     for (const [g, c] of Object.entries(r.block.counties)) { const w = why(c); counties[g] = w ? naP(w) : { added_five_year: { typical: c }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null }; }
     for (const ch of ["house", "senate"] as const) for (const [d, x] of Object.entries(r.block.districts[ch])) { const w = why(x.added); districts[ch][d] = w ? { ...naP(w), reached: false } : { reached: x.reached, added_five_year: { typical: x.added }, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null }; }

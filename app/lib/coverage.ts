@@ -46,7 +46,10 @@ export type Grade = "A" | "B" | "C";
  * One kind of local data and whether it sits under the state's figures: "n/a" where it cannot apply, "held" where the
  * records it needs include permit outcomes held back for future tests of the model (not shown before those tests run).
  */
-export interface GradeLayer { id: string; label: string; status: "yes" | "no" | "held" | "n/a"; detail: string }
+export interface GradeLayer { id: string; label: string; status: "yes" | "no" | "held" | "n/a"; detail: string;
+  /** demofix: true for a local data input the grade counts (permits, parcels, laws); false for what the results cover
+   *  (district figures, benchmark figures), shown beside the grade but never counted as data. */
+  counted: boolean }
 export interface DataGrade { grade: Grade; missing: number; layers: GradeLayer[] }
 
 /**
@@ -54,13 +57,13 @@ export interface DataGrade { grade: Grade; missing: number; layers: GradeLayer[]
  * records, never a figure's size, so it says how much local data sits under a state, never anything about the state.
  */
 export const GRADE_RULE =
-  "The data grade counts seven kinds of local data that can sit under a state's figures: each county's own permit history, for all but at most one county in twenty; " +
+  "The data grade counts five kinds of local data that can go into a state's figures: each county's own permit history, for all but at most one county in twenty; " +
   "eligible lots counted from county parcel records, in at least one county; a list of the state's housing laws already in force; " +
-  "House and Senate district figures with district maps; figures for all five contest benchmarks; the state's year-by-year permit history in the workspace; " +
-  "and figures for towns, below the county. A: all but at most one are shown. B: all but two or three are shown. C: four or more are not shown. " +
-  "Outside Pennsylvania, the permit history by year and the town figures are not shown because the permit records they come from include outcomes " +
-  "held back for future tests of the model; they count as not shown. " +
-  "A kind that cannot apply (the District of Columbia has no legislative districts) is not counted. " +
+  "the state's year-by-year permit records in the workspace; and permit records for towns, below the county. " +
+  "A: all but at most one are used. B: all but two are used. C: three or more are not used. " +
+  "Outside Pennsylvania, the permit records by year and for towns are not used because they include outcomes " +
+  "held back for future tests of the model; they count as not used. " +
+  "District figures and figures for the five contest benchmarks are results, not data, so they are shown beside the grade and not counted in it. " +
   "The grade describes the data under the figures, not the state, its laws or its housing market.";
 
 export const GRADE_WORDS: Record<Grade, string> = {
@@ -95,7 +98,7 @@ export function paOnlyNote(name: string): string {
 }
 
 export function gradeFromMissing(missing: number): Grade {
-  return missing <= 1 ? "A" : missing <= 3 ? "B" : "C";
+  return missing <= 1 ? "A" : missing === 2 ? "B" : "C";
 }
 
 export function dataGradeOf(f: GradeFacts): DataGrade {
@@ -104,34 +107,44 @@ export function dataGradeOf(f: GradeFacts): DataGrade {
   const layers: GradeLayer[] = [];
   const yes = (b: boolean): "yes" | "no" => (b ? "yes" : "no");
   const share = f.counties && f.counties.of > 0 ? f.counties.fitted / f.counties.of : 0;
-  layers.push({ id: "county_permits", label: "Each county's own permit history", status: yes(!!f.counties && share >= 0.95),
+  layers.push({ id: "county_permits", counted: true, label: "Each county's own permit history", status: yes(!!f.counties && share >= 0.95),
     detail: f.counties ? `${f.counties.fitted} of ${f.counties.of} counties fitted from their own Census permit history` : "not recorded in the bundle" });
-  layers.push({ id: "parcel_lots", label: "Eligible lots from county parcel records", status: yes((f.parcelCounties ?? 0) > 0),
+  layers.push({ id: "parcel_lots", counted: true, label: "Eligible lots from county parcel records", status: yes((f.parcelCounties ?? 0) > 0),
     detail: f.parcelCounties === null ? "not recorded in the bundle" : f.parcelCounties > 0 ? `${f.parcelCounties} ${f.parcelCounties === 1 ? "county" : "counties"} counted from parcel records; the rest estimated from Census housing counts` : "no county counted from parcel records; lots estimated from Census housing counts" });
-  layers.push({ id: "law_ledger", label: "The state's housing laws already in force", status: yes(f.lawLedger),
+  layers.push({ id: "law_ledger", counted: true, label: "The state's housing laws already in force", status: yes(f.lawLedger),
     detail: f.lawLedger ? "listed, with what each adds to the current-law path where a stored run exists" : "no list of the state's laws yet; the path carries them only through its permit trend" });
   const districtsApply = need.length > 0;
   const districtsMet = districtsApply && need.every((ch) => c.chambers.includes(ch)) && !c.missing.some((m) => /district shapes/.test(m));
-  layers.push({ id: "districts", label: need.length === 1 ? "Senate district figures with district maps" : "House and Senate district figures with district maps",
+  layers.push({ id: "districts", counted: false, label: need.length === 1 ? "Senate district figures with district maps" : "House and Senate district figures with district maps",
     status: districtsApply ? yes(districtsMet) : "n/a", detail: districtsApply ? (districtsMet ? "every district, with its map" : "missing for at least one chamber") : (c.districts_note ?? "no legislative districts") });
-  layers.push({ id: "benchmarks", label: "Figures for all five contest benchmarks", status: yes(c.scenarios.with_figures.length === BENCHMARKS.length),
+  layers.push({ id: "benchmarks", counted: false, label: "Figures for all five contest benchmarks", status: yes(c.scenarios.with_figures.length === BENCHMARKS.length),
     detail: `${c.scenarios.with_figures.length} of ${BENCHMARKS.length} benchmarks with figures` });
   // Pennsylvania is the development state: its permit rows were already seen. Elsewhere the yearly and town-level permit
   // rows include outcomes held back for future tests (sealed, locked and masked rows), so they are held, not built.
   const held = f.abbr !== "PA";
-  layers.push({ id: "history", label: "Year-by-year permit history in the workspace", status: f.history ? "yes" : held ? "held" : "no",
+  layers.push({ id: "history", counted: true, label: "Year-by-year permit records in the workspace", status: f.history ? "yes" : held ? "held" : "no",
     detail: f.history ? "every year since 1990, by building type, for the state, its counties and districts"
       : held ? HELD_DETAIL : "the workspace shows five-year figures only" });
-  layers.push({ id: "towns", label: "Figures for towns, below the county", status: f.towns > 0 ? "yes" : held ? "held" : "no",
+  layers.push({ id: "towns", counted: true, label: "Permit records for towns, below the county", status: f.towns > 0 ? "yes" : held ? "held" : "no",
     detail: f.towns > 0 ? `${f.towns.toLocaleString("en-US")} towns and places` : held ? HELD_DETAIL : "county and district figures only" });
-  const missing = layers.filter((l) => l.status === "no" || l.status === "held").length;
+  // demofix: only local data inputs count; district and benchmark figures are results the state's page covers, not data
+  const missing = layers.filter((l) => l.counted && (l.status === "no" || l.status === "held")).length;
   return { grade: gradeFromMissing(missing), missing, layers };
 }
 
-/** "Data grade B: 4 of 7 kinds of local data". */
+/** "Data grade B: 3 of 5 kinds of local data" (only the counted kinds). */
 export function gradeShort(g: DataGrade): string {
-  const applies = g.layers.filter((l) => l.status !== "n/a").length;
+  const applies = g.layers.filter((l) => l.counted && l.status !== "n/a").length;
   return `Data grade ${g.grade}: ${applies - g.missing} of ${applies} kinds of local data`;
+}
+
+/** demofix: what the grade is based on, in plain words: the counted kinds used and those not used. */
+export function basisText(g: DataGrade): string {
+  const c = g.layers.filter((l) => l.counted && l.status !== "n/a");
+  const used = c.filter((l) => l.status === "yes").map((l) => l.label.toLowerCase());
+  const not = c.filter((l) => l.status !== "yes").map((l) => `${l.label.toLowerCase()}${l.status === "held" ? " (held for testing)" : ""}`);
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join("; ")} and ${xs[xs.length - 1]}`);
+  return `${used.length ? `uses ${list(used)}` : "uses none of the counted kinds"}${not.length ? `; does not use ${list(not)}` : ""}`;
 }
 
 /** A state with no bundle: held back (Montana) or not built yet. */
