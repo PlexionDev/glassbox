@@ -233,6 +233,10 @@ select { font: inherit; padding: 2px var(--space-1); max-width: 100%; }
 .panel-availability { background: #ffffff; border-left: 4px solid var(--color-line); }
 .panel-availability h1, .panel-availability h2 { font-size: 1.15rem; margin: 0 0 var(--space-2); }
 
+/* the offline copy in the site footer (OfflineStatus.tsx) */
+.offline-status { margin: 6px 0 0; }
+.offline-status p { margin: 0; }
+.offline-status-off .offline-line { font-weight: 600; }
 /* lane f7/handon: the share buttons on the answer and district cards (light theme; wraps on a 390 px phone) */
 .share-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 8px; background: #f6f8fa; }
 .share-card-label { font-weight: 600; font-size: 0.9rem; color: #1b1f24; }

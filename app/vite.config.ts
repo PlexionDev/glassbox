@@ -9,6 +9,7 @@ import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
 import { freezeFrom } from "./lib/freeze.ts";
+import { dataDate, offline } from "./scripts/offline-plugin.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -62,8 +63,11 @@ export default defineConfig({
   define: {
     __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),
     __GLASSBOX_FREEZE__: JSON.stringify(freezeFrom(JSON.parse(readFileSync(join(root, "..", "validation", "regeneration_record.json"), "utf8")))),
+    // the offline copy's data date on screen: the newest data read date of Pennsylvania's published runs
+    __GLASSBOX_DATA_DATE__: JSON.stringify(dataDate(join(root, "public"))),
   },
-  plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev()],
+  // the offline copy: manifest link and service worker on every page, the worker's file list written after the build
+  plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev(), offline(root)],
   // Dev server: the app's own dependencies may be a symlinked folder (git worktrees); allow their real path.
   server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules"))] } },
   build: {

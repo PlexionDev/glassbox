@@ -43,4 +43,16 @@ test("static build writes the home, compare, chamber and map pages and the marke
   walk(join(APP, "dist"));
   assert.ok(files.length > 1000, `built files read: ${files.length}`);
   assert.deepEqual(distPlanningHits(files), []);
+  // the offline copy: every page links the manifest and registers the worker; the built worker names its version and
+  // the files it saves (pages, the Pennsylvania answers, levers and amendment bench), never a per-area detail file
+  for (const page of ["index.html", "workspace/index.html", "compare/index.html", "guided/index.html"]) {
+    const html = readFileSync(join(APP, "dist", page), "utf8");
+    assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/, `${page}: manifest link`);
+    assert.match(html, /serviceWorker\.register\("\/sw\.js"/, `${page}: worker`);
+  }
+  const sw = readFileSync(join(APP, "dist", "sw.js"), "utf8");
+  assert.doesNotMatch(sw, /__GLASSBOX_OFFLINE_/, "placeholders filled");
+  const saved = JSON.parse(/const FILES = (\[.*?\]);/.exec(sw)![1]!) as string[];
+  for (const f of ["workspace/index.html", "bundles/pa/answers.json", "bundles/pa/workspace.json", "bundles/pa/levers.json", "bundles/pa/amend.json", "bundles/pa/fiscal_notes.json", "manifest.webmanifest", "icons/glassbox-192.png"]) assert.ok(saved.includes(f), `the worker saves ${f}`);
+  assert.ok(!saved.some((f) => /^bundles\/pa\/lenses\/house\//.test(f)), "per-area detail is saved as opened, not on install");
 });
