@@ -19,9 +19,12 @@ def test_every_published_run_has_quantiles_that_agree_with_its_extract():
 
 
 def test_quantile_files_stay_compact():
-    total = sum(f.stat().st_size for f in Q.OUT.glob("*.json"))
-    assert total < 4_000_000, f"{total:,} bytes: the quantile files are meant to replace 13 MB full runs, not copy them"
-    assert all(f.stat().st_size < 1_000_000 for f in Q.OUT.glob("*.json"))
+    # Each file stands in for a full run of about 13 MB; a compact file is a few percent of that. The cap is per file
+    # (and per file on average), so adding states does not trip it (statesb merge: 45 states, 109 files).
+    files = list(Q.OUT.glob("*.json"))
+    total = sum(f.stat().st_size for f in files)
+    assert all(f.stat().st_size < 250_000 for f in files), "a quantile file is meant to replace a 13 MB full run, not copy it"
+    assert total < 80_000 * len(files), f"{total:,} bytes over {len(files)} files: the quantile files are meant to stay compact"
 
 
 def test_house_district_12_range_under_hb2186_is_committed():

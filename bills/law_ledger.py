@@ -640,7 +640,9 @@ def state_access(abbr: str) -> dict:
             "robots": m["robots"], "legiscan_reads": len(m["reads"]), "window": m["window"], "title_rule_sha256": m["rule_sha256"],
             "sessions": [{k: s.get(k) for k in ("name", "year_start", "year_end", "special", "verdict", "bills", "passed_bills", "title_screen_matches", "passed_matches")} for s in m["sessions"]],
             "texts_read": {ref: {"number": t["number"], "title": t["title"], "screened_by": t.get("screened_by", "title screen"), "verdict": t.get("verdict"),
-                                 **({"url": t["url"]} if t.get("url") else {}), **({"reason": t["reason"]} if t.get("reason") else {})} for ref, t in sorted(m["texts"].items())},
+                                 **({"url": t["url"]} if t.get("url") else {}), **({"reason": t["reason"]} if t.get("reason") else {}),
+                                 **({"source": t["source"], "saved_file": t["saved_file"], "body_sha256": t["body_sha256"], "guard_refusal": t.get("guard_refusal")}
+                                    if t.get("saved_file") else {})} for ref, t in sorted(m["texts"].items())},
             "extra_reads": m.get("extra_reads", [])}
 
 

@@ -1,0 +1,6099 @@
+{
+ "state": "IN",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-13T01:18:16Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=IN",
+   "accessed_utc": "2026-12-13T01:18:16Z",
+   "verdict": "read",
+   "bytes": 7480,
+   "sha256": "69d183dc8e31e988223ced486b8f23dcb7a7c696b571c7151e03804ac20330a6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2021",
+   "accessed_utc": "2026-12-13T01:18:17Z",
+   "verdict": "read",
+   "bytes": 1422909,
+   "sha256": "7df9f1d6b2a1ce7895f50423565d5ba28c6b7272c958decf0a9ee63f6df83f45"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1655724",
+   "accessed_utc": "2026-12-13T01:18:18Z",
+   "verdict": "read",
+   "bytes": 27225,
+   "sha256": "3042b3d989e0ffdb76740f815c58858a5a0a2f8daf3888a9cac805830e274e7f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1649523",
+   "accessed_utc": "2026-12-13T01:18:19Z",
+   "verdict": "read",
+   "bytes": 23832,
+   "sha256": "b6a2ebfbeba59afda11a095d88844582af82e2b46a154852477d2bb1f8013c4b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1649522",
+   "accessed_utc": "2026-12-13T01:18:20Z",
+   "verdict": "read",
+   "bytes": 25848,
+   "sha256": "25c1a0ab298f065ffba31be73501618f7654ddcca8cd38d4e71b36e82d43bbfd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1645788",
+   "accessed_utc": "2026-12-13T01:18:21Z",
+   "verdict": "read",
+   "bytes": 17884,
+   "sha256": "dbc7908712d1cbdae04774df84ce3151b808bc509e4c8f42d4636e6a928cedd3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1655670",
+   "accessed_utc": "2026-12-13T01:18:22Z",
+   "verdict": "read",
+   "bytes": 31580,
+   "sha256": "bc94f0ac1c0db6fab299b5a4f41971fd19ab6654540587af4fa80118c1f69314"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2106",
+   "accessed_utc": "2026-12-13T01:18:23Z",
+   "verdict": "read",
+   "bytes": 964368,
+   "sha256": "cbd36a093e7aeb6293b6613b4ae6320833182ce4e1a3584af5ee028234222d14"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1811187",
+   "accessed_utc": "2026-12-13T01:18:24Z",
+   "verdict": "read",
+   "bytes": 27603,
+   "sha256": "69d3ab42e8fcde9c5cca89c3e0a1f01c23ec96b0283b595c11135a1f27c09b3c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2143",
+   "accessed_utc": "2026-12-13T01:18:25Z",
+   "verdict": "read",
+   "bytes": 1472427,
+   "sha256": "2779c5f53d73f303d849cfa2469a09661ae068642b2e2499c493d403715eb896"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1918176",
+   "accessed_utc": "2026-12-13T01:18:27Z",
+   "verdict": "read",
+   "bytes": 36800,
+   "sha256": "62b8a8c1084920893f3f6e3ca5242223a3e039980c742f4a0480d44717e77b5b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1918379",
+   "accessed_utc": "2026-12-13T01:18:27Z",
+   "verdict": "read",
+   "bytes": 29002,
+   "sha256": "26b5b77920657f6aa60070fe2c9922ee84e36eedda4501a07a2aeacee939a1fd"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2234",
+   "accessed_utc": "2026-12-13T01:18:28Z",
+   "verdict": "read",
+   "bytes": 969050,
+   "sha256": "e9799edd56a04e0eebcaa0fa6384acc801f264935e41326bfe7d38033247c930"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2068139",
+   "accessed_utc": "2026-12-13T01:18:30Z",
+   "verdict": "read",
+   "bytes": 39674,
+   "sha256": "e373ad7af3bb53f8612e2578cbe13135f605d88a9a3cc61f101b2b7eb1640379"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2069275",
+   "accessed_utc": "2026-12-13T01:18:31Z",
+   "verdict": "read",
+   "bytes": 40694,
+   "sha256": "75c930452f44513019d60f4670300c2364e6607f629c2c52d80b1170e12fb8c2"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2021,
+   "name": "2023 Regular Session",
+   "year_start": 2023,
+   "year_end": 2023,
+   "special": false,
+   "verdict": "read",
+   "bills": 1154,
+   "title_screen_matches": 10,
+   "passed_matches": 5,
+   "matches": [
+    {
+     "number": "HB 1005",
+     "bill_id": 1655724,
+     "title": "Housing.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 204",
+     "last_action_date": "2023-05-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1132",
+     "bill_id": 1649523,
+     "title": "Land use task force.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 124",
+     "last_action_date": "2023-05-01",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "HB 1147",
+     "bill_id": 1649529,
+     "title": "Land banks.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Representative Moed added as coauthor",
+     "last_action_date": "2023-01-12",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 1157",
+     "bill_id": 1649522,
+     "title": "Residential housing development program.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 126",
+     "last_action_date": "2023-05-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1242",
+     "bill_id": 1650064,
+     "title": "Public health reporting for rental housing.",
+     "status": 1,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Public Health",
+     "last_action_date": "2023-01-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1265",
+     "bill_id": 1654488,
+     "title": "Housing issues.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Representative Johnson added as coauthor",
+     "last_action_date": "2023-04-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1450",
+     "bill_id": 1660557,
+     "title": "Tiny home senior village.",
+     "status": 1,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Ways and Means",
+     "last_action_date": "2023-01-17",
+     "matched": [
+      "title: tiny (?:homes?|houses?)"
+     ]
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 1645788,
+     "title": "Housing authority commissioner compensation.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 16",
+     "last_action_date": "2023-04-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 332",
+     "bill_id": 1655670,
+     "title": "Planning and zoning affecting military bases.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 43",
+     "last_action_date": "2023-04-20",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 392",
+     "bill_id": 1665411,
+     "title": "University housing for single mothers.",
+     "status": 2,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Ways and Means",
+     "last_action_date": "2023-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 249,
+   "passed": [
+    {
+     "number": "HB 1002",
+     "bill_id": 1655711,
+     "title": "Education and workforce development.",
+     "matched": false
+    },
+    {
+     "number": "HB 1004",
+     "bill_id": 1655656,
+     "title": "Health care matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1005",
+     "bill_id": 1655724,
+     "title": "Housing.",
+     "matched": true
+    },
+    {
+     "number": "HB 1006",
+     "bill_id": 1655692,
+     "title": "Mental health programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1007",
+     "bill_id": 1655702,
+     "title": "Electric utility service.",
+     "matched": false
+    },
+    {
+     "number": "HB 1008",
+     "bill_id": 1655704,
+     "title": "Pension investments.",
+     "matched": false
+    },
+    {
+     "number": "HB 1009",
+     "bill_id": 1655721,
+     "title": "Court ordered expenses.",
+     "matched": false
+    },
+    {
+     "number": "HB 1013",
+     "bill_id": 1645841,
+     "title": "Indiana department of health.",
+     "matched": false
+    },
+    {
+     "number": "HB 1015",
+     "bill_id": 1645820,
+     "title": "Worksite speed control pilot program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1016",
+     "bill_id": 1645648,
+     "title": "Police and fire merit systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 1017",
+     "bill_id": 1645704,
+     "title": "Prescription drug donation repositories.",
+     "matched": false
+    },
+    {
+     "number": "HB 1021",
+     "bill_id": 1645866,
+     "title": "Various criminal law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1025",
+     "bill_id": 1645816,
+     "title": "Firefighter discipline.",
+     "matched": false
+    },
+    {
+     "number": "HB 1034",
+     "bill_id": 1645767,
+     "title": "Income tax exemption for military pay.",
+     "matched": false
+    },
+    {
+     "number": "HB 1040",
+     "bill_id": 1645712,
+     "title": "Requirements for elected officials.",
+     "matched": false
+    },
+    {
+     "number": "HB 1041",
+     "bill_id": 1645850,
+     "title": "State board of accounts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1046",
+     "bill_id": 1645822,
+     "title": "Transportation matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1048",
+     "bill_id": 1645740,
+     "title": "Technical corrections.",
+     "matched": false
+    },
+    {
+     "number": "HB 1049",
+     "bill_id": 1645861,
+     "title": "Transportation matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1050",
+     "bill_id": 1645663,
+     "title": "Various motor vehicle matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1055",
+     "bill_id": 1645797,
+     "title": "Public safety matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1056",
+     "bill_id": 1645726,
+     "title": "State veterans' cemeteries.",
+     "matched": false
+    },
+    {
+     "number": "HB 1069",
+     "bill_id": 1645842,
+     "title": "Airports.",
+     "matched": false
+    },
+    {
+     "number": "HB 1076",
+     "bill_id": 1645671,
+     "title": "Indiana national guard matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1087",
+     "bill_id": 1645700,
+     "title": "Transportation for a released offender.",
+     "matched": false
+    },
+    {
+     "number": "HB 1091",
+     "bill_id": 1645756,
+     "title": "Eligibility under Medicaid, CHIP and other benefits.",
+     "matched": false
+    },
+    {
+     "number": "HB 1106",
+     "bill_id": 1649545,
+     "title": "Mine reclamation tax credit.",
+     "matched": false
+    },
+    {
+     "number": "HB 1113",
+     "bill_id": 1649539,
+     "title": "Dental compliance fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 1124",
+     "bill_id": 1649521,
+     "title": "Civil proceeding advance payment contracts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1125",
+     "bill_id": 1649536,
+     "title": "Delivery network companies.",
+     "matched": false
+    },
+    {
+     "number": "HB 1132",
+     "bill_id": 1649523,
+     "title": "Land use task force.",
+     "matched": true
+    },
+    {
+     "number": "HB 1138",
+     "bill_id": 1649547,
+     "title": "Preschool and child care facility drinking water.",
+     "matched": false
+    },
+    {
+     "number": "HB 1142",
+     "bill_id": 1649551,
+     "title": "Law enforcement recordings.",
+     "matched": false
+    },
+    {
+     "number": "HB 1157",
+     "bill_id": 1649522,
+     "title": "Residential housing development program.",
+     "matched": true
+    },
+    {
+     "number": "HB 1160",
+     "bill_id": 1650066,
+     "title": "Workforce development pilot programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1167",
+     "bill_id": 1650046,
+     "title": "Live streaming and archiving meetings.",
+     "matched": false
+    },
+    {
+     "number": "HB 1169",
+     "bill_id": 1650059,
+     "title": "Separation of siblings in child placement.",
+     "matched": false
+    },
+    {
+     "number": "HB 1172",
+     "bill_id": 1650071,
+     "title": "Paternity actions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1173",
+     "bill_id": 1652108,
+     "title": "Utility scale battery energy storage systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 1177",
+     "bill_id": 1650029,
+     "title": "Firearms training for teachers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1186",
+     "bill_id": 1650044,
+     "title": "Encroachment on an investigation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1195",
+     "bill_id": 1650079,
+     "title": "ICJI victim services division.",
+     "matched": false
+    },
+    {
+     "number": "HB 1196",
+     "bill_id": 1650032,
+     "title": "CDL training regarding human trafficking.",
+     "matched": false
+    },
+    {
+     "number": "HB 1200",
+     "bill_id": 1650053,
+     "title": "Alcoholic beverages and tobacco.",
+     "matched": false
+    },
+    {
+     "number": "HB 1201",
+     "bill_id": 1650041,
+     "title": "Rare disease advisory council.",
+     "matched": false
+    },
+    {
+     "number": "HB 1204",
+     "bill_id": 1650022,
+     "title": "Enforcement of weight limits for overweight loads.",
+     "matched": false
+    },
+    {
+     "number": "HB 1207",
+     "bill_id": 1650193,
+     "title": "911 fees.",
+     "matched": false
+    },
+    {
+     "number": "HB 1209",
+     "bill_id": 1650051,
+     "title": "Destination development corporation foundation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1210",
+     "bill_id": 1652110,
+     "title": "Indiana destination development corporation board.",
+     "matched": false
+    },
+    {
+     "number": "HB 1211",
+     "bill_id": 1650024,
+     "title": "Welding certifications on public works projects.",
+     "matched": false
+    },
+    {
+     "number": "HB 1212",
+     "bill_id": 1652147,
+     "title": "Privacy protections for nonprofit organizations.",
+     "matched": false
+    },
+    {
+     "number": "HB 1219",
+     "bill_id": 1650042,
+     "title": "PFAS biomonitoring pilot program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1228",
+     "bill_id": 1650326,
+     "title": "Child seduction.",
+     "matched": false
+    },
+    {
+     "number": "HB 1236",
+     "bill_id": 1652140,
+     "title": "Protections for motor vehicle dealers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1252",
+     "bill_id": 1654485,
+     "title": "Immunity for escort of a banned person.",
+     "matched": false
+    },
+    {
+     "number": "HB 1256",
+     "bill_id": 1654512,
+     "title": "Archives and record administration.",
+     "matched": false
+    },
+    {
+     "number": "HB 1266",
+     "bill_id": 1654518,
+     "title": "Cyber civilian corps program advisory board.",
+     "matched": false
+    },
+    {
+     "number": "HB 1279",
+     "bill_id": 1654560,
+     "title": "Third party food delivery services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1286",
+     "bill_id": 1654521,
+     "title": "Toxicology screening for xylazine.",
+     "matched": false
+    },
+    {
+     "number": "HB 1287",
+     "bill_id": 1654553,
+     "title": "Home detention.",
+     "matched": false
+    },
+    {
+     "number": "HB 1293",
+     "bill_id": 1654557,
+     "title": "Coroners.",
+     "matched": false
+    },
+    {
+     "number": "HB 1304",
+     "bill_id": 1654589,
+     "title": "Watercraft registration renewal fee.",
+     "matched": false
+    },
+    {
+     "number": "HB 1308",
+     "bill_id": 1654507,
+     "title": "Indiana crime guns task force.",
+     "matched": false
+    },
+    {
+     "number": "HB 1313",
+     "bill_id": 1654544,
+     "title": "Medicaid reimbursement for children's hospitals.",
+     "matched": false
+    },
+    {
+     "number": "HB 1315",
+     "bill_id": 1655672,
+     "title": "Home warranties and regulation of residential structures.",
+     "matched": false
+    },
+    {
+     "number": "HB 1316",
+     "bill_id": 1655691,
+     "title": "IFA approval and revolving loan programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1317",
+     "bill_id": 1655658,
+     "title": "Expiration of committees and interstate compacts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1318",
+     "bill_id": 1655690,
+     "title": "Corrections and clarifications.",
+     "matched": false
+    },
+    {
+     "number": "HB 1321",
+     "bill_id": 1655653,
+     "title": "Public safety training.",
+     "matched": false
+    },
+    {
+     "number": "HB 1323",
+     "bill_id": 1655706,
+     "title": "Information privacy relating to firearms.",
+     "matched": false
+    },
+    {
+     "number": "HB 1327",
+     "bill_id": 1655652,
+     "title": "Accountancy.",
+     "matched": false
+    },
+    {
+     "number": "HB 1329",
+     "bill_id": 1655710,
+     "title": "Insurance matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1334",
+     "bill_id": 1655677,
+     "title": "Absentee voting.",
+     "matched": false
+    },
+    {
+     "number": "HB 1335",
+     "bill_id": 1660502,
+     "title": "Various election law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1336",
+     "bill_id": 1660529,
+     "title": "Various election law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1340",
+     "bill_id": 1660488,
+     "title": "Department of child services matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1341",
+     "bill_id": 1660578,
+     "title": "PFAS-free firefighter gear.",
+     "matched": false
+    },
+    {
+     "number": "HB 1342",
+     "bill_id": 1660431,
+     "title": "Direct support professionals.",
+     "matched": false
+    },
+    {
+     "number": "HB 1343",
+     "bill_id": 1660438,
+     "title": "Occupational regulations.",
+     "matched": false
+    },
+    {
+     "number": "HB 1352",
+     "bill_id": 1660609,
+     "title": "Telehealth services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1354",
+     "bill_id": 1660561,
+     "title": "Service animals.",
+     "matched": false
+    },
+    {
+     "number": "HB 1363",
+     "bill_id": 1660465,
+     "title": "Criminal mischief and criminal trespass.",
+     "matched": false
+    },
+    {
+     "number": "HB 1365",
+     "bill_id": 1660441,
+     "title": "Machine guns.",
+     "matched": false
+    },
+    {
+     "number": "HB 1382",
+     "bill_id": 1660567,
+     "title": "Robotics programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1396",
+     "bill_id": 1660439,
+     "title": "Stop the bleed program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1401",
+     "bill_id": 1660436,
+     "title": "Assessment of wind power devices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1402",
+     "bill_id": 1660444,
+     "title": "Sewage matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1417",
+     "bill_id": 1660437,
+     "title": "Utility deferred costs and accounting practices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1418",
+     "bill_id": 1660505,
+     "title": "Annexation of residential developments.",
+     "matched": false
+    },
+    {
+     "number": "HB 1420",
+     "bill_id": 1660566,
+     "title": "Electric transmission facilities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1421",
+     "bill_id": 1660454,
+     "title": "Energy production and resources.",
+     "matched": false
+    },
+    {
+     "number": "HB 1422",
+     "bill_id": 1660443,
+     "title": "Dementia care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1438",
+     "bill_id": 1660569,
+     "title": "Publication of local government notices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1445",
+     "bill_id": 1660481,
+     "title": "Audit of Medicaid program prescription drug costs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1447",
+     "bill_id": 1660570,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1449",
+     "bill_id": 1660476,
+     "title": "Twenty-first century scholars program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1451",
+     "bill_id": 1660499,
+     "title": "Unemployment compensation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1454",
+     "bill_id": 1660536,
+     "title": "Department of local government finance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1457",
+     "bill_id": 1660551,
+     "title": "Public health matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1458",
+     "bill_id": 1660493,
+     "title": "Doctor scope of treatment and do not resuscitate.",
+     "matched": false
+    },
+    {
+     "number": "HB 1460",
+     "bill_id": 1660585,
+     "title": "Professional and occupational licensing.",
+     "matched": false
+    },
+    {
+     "number": "HB 1461",
+     "bill_id": 1660543,
+     "title": "Long term services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1466",
+     "bill_id": 1660549,
+     "title": "Juror compensation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1483",
+     "bill_id": 1660512,
+     "title": "Discipline rules regarding bullying.",
+     "matched": false
+    },
+    {
+     "number": "HB 1492",
+     "bill_id": 1660610,
+     "title": "School safety.",
+     "matched": false
+    },
+    {
+     "number": "HB 1493",
+     "bill_id": 1660602,
+     "title": "Elimination of costs and fees in juvenile court.",
+     "matched": false
+    },
+    {
+     "number": "HB 1499",
+     "bill_id": 1660519,
+     "title": "Various tax matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1504",
+     "bill_id": 1660589,
+     "title": "Enforcement of deceptive consumer sales act.",
+     "matched": false
+    },
+    {
+     "number": "HB 1511",
+     "bill_id": 1660571,
+     "title": "Higher education scholarships, grants, and cost exemptions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1512",
+     "bill_id": 1660485,
+     "title": "Waste diversion and recycling.",
+     "matched": false
+    },
+    {
+     "number": "HB 1513",
+     "bill_id": 1671545,
+     "title": "FSSA matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1528",
+     "bill_id": 1671503,
+     "title": "Next generation Hoosier educators scholarship program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1555",
+     "bill_id": 1671446,
+     "title": "Military family occupational licenses.",
+     "matched": false
+    },
+    {
+     "number": "HB 1557",
+     "bill_id": 1671490,
+     "title": "Inventory of lost farmland.",
+     "matched": false
+    },
+    {
+     "number": "HB 1558",
+     "bill_id": 1671486,
+     "title": "Science of reading.",
+     "matched": false
+    },
+    {
+     "number": "HB 1560",
+     "bill_id": 1671492,
+     "title": "Adoptions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1568",
+     "bill_id": 1671367,
+     "title": "Prescription for hormonal contraceptives.",
+     "matched": false
+    },
+    {
+     "number": "HB 1569",
+     "bill_id": 1671533,
+     "title": "Restrictions on DOC provision of gender therapy.",
+     "matched": false
+    },
+    {
+     "number": "HB 1570",
+     "bill_id": 1671453,
+     "title": "Family and juvenile law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1575",
+     "bill_id": 1671389,
+     "title": "Fire prevention and building safety commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1578",
+     "bill_id": 1671397,
+     "title": "Covered persons for restricted addresses.",
+     "matched": false
+    },
+    {
+     "number": "HB 1581",
+     "bill_id": 1671465,
+     "title": "Business associations.",
+     "matched": false
+    },
+    {
+     "number": "HB 1583",
+     "bill_id": 1671421,
+     "title": "Health plans and ambulance service providers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1590",
+     "bill_id": 1671405,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1591",
+     "bill_id": 1671462,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1601",
+     "bill_id": 1671412,
+     "title": "Exemption from permitting requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 1608",
+     "bill_id": 1671425,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1609",
+     "bill_id": 1671384,
+     "title": "Workforce development matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1621",
+     "bill_id": 1671491,
+     "title": "Self-service storage facilities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1623",
+     "bill_id": 1671404,
+     "title": "Administrative law.",
+     "matched": false
+    },
+    {
+     "number": "HB 1626",
+     "bill_id": 1671513,
+     "title": "Administrative rules concerning carbon dioxide.",
+     "matched": false
+    },
+    {
+     "number": "HB 1627",
+     "bill_id": 1671489,
+     "title": "Sale of tax sale properties to nonprofits.",
+     "matched": false
+    },
+    {
+     "number": "HB 1635",
+     "bill_id": 1671394,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1637",
+     "bill_id": 1671531,
+     "title": "Teacher education scholarship programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1638",
+     "bill_id": 1671445,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1639",
+     "bill_id": 1671496,
+     "title": "Watershed development commissions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1647",
+     "bill_id": 1671506,
+     "title": "Athletic trainers.",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 1648409,
+     "title": "Taxation of pass through entities.",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 1648782,
+     "title": "State and local tax review task force.",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1648620,
+     "title": "Consumer data protection.",
+     "matched": false
+    },
+    {
+     "number": "SB 7",
+     "bill_id": 1646876,
+     "title": "Physician noncompete agreements.",
+     "matched": false
+    },
+    {
+     "number": "SB 8",
+     "bill_id": 1647912,
+     "title": "Prescription drug rebates and pricing.",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1658390,
+     "title": "Energy utilities.",
+     "matched": false
+    },
+    {
+     "number": "SB 11",
+     "bill_id": 1645677,
+     "title": "Marriage and family therapists.",
+     "matched": false
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 1645788,
+     "title": "Housing authority commissioner compensation.",
+     "matched": true
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 1645751,
+     "title": "Alcohol matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 33",
+     "bill_id": 1645650,
+     "title": "Solar panel and wind power equipment disposal study.",
+     "matched": false
+    },
+    {
+     "number": "SB 35",
+     "bill_id": 1645809,
+     "title": "Financial literacy.",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1645710,
+     "title": "Residency of 911 operators.",
+     "matched": false
+    },
+    {
+     "number": "SB 44",
+     "bill_id": 1645852,
+     "title": "Removal of Illiana Expressway references.",
+     "matched": false
+    },
+    {
+     "number": "SB 46",
+     "bill_id": 1645695,
+     "title": "County option circuit breaker tax credit.",
+     "matched": false
+    },
+    {
+     "number": "SB 48",
+     "bill_id": 1645831,
+     "title": "Child sex offenses.",
+     "matched": false
+    },
+    {
+     "number": "SB 65",
+     "bill_id": 1645713,
+     "title": "Elected officials training fund.",
+     "matched": false
+    },
+    {
+     "number": "SB 71",
+     "bill_id": 1645838,
+     "title": "Parole.",
+     "matched": false
+    },
+    {
+     "number": "SB 72",
+     "bill_id": 1645799,
+     "title": "Reporting on school curriculum.",
+     "matched": false
+    },
+    {
+     "number": "SB 73",
+     "bill_id": 1645836,
+     "title": "Occupational therapy licensure compact.",
+     "matched": false
+    },
+    {
+     "number": "SB 77",
+     "bill_id": 1645760,
+     "title": "Throwing stars.",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 1645675,
+     "title": "Makes Indiana Code publication amendments.",
+     "matched": false
+    },
+    {
+     "number": "SB 100",
+     "bill_id": 1645748,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1645729,
+     "title": "Local powers concerning elections.",
+     "matched": false
+    },
+    {
+     "number": "SB 114",
+     "bill_id": 1645739,
+     "title": "Receivership for past due utility bills.",
+     "matched": false
+    },
+    {
+     "number": "SB 136",
+     "bill_id": 1648744,
+     "title": "Conviction data.",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 1647248,
+     "title": "Foster families.",
+     "matched": false
+    },
+    {
+     "number": "SB 154",
+     "bill_id": 1647953,
+     "title": "Certain counties purchasing and data processing.",
+     "matched": false
+    },
+    {
+     "number": "SB 155",
+     "bill_id": 1647081,
+     "title": "Air pollution control.",
+     "matched": false
+    },
+    {
+     "number": "SB 156",
+     "bill_id": 1647786,
+     "title": "Tax sales.",
+     "matched": false
+    },
+    {
+     "number": "SB 157",
+     "bill_id": 1646670,
+     "title": "Parcels offered at successive tax sales.",
+     "matched": false
+    },
+    {
+     "number": "SB 158",
+     "bill_id": 1648535,
+     "title": "Domestic violence.",
+     "matched": false
+    },
+    {
+     "number": "SB 160",
+     "bill_id": 1648452,
+     "title": "Professional counselors licensure compact.",
+     "matched": false
+    },
+    {
+     "number": "SB 161",
+     "bill_id": 1646959,
+     "title": "Unlawful surveillance.",
+     "matched": false
+    },
+    {
+     "number": "SB 166",
+     "bill_id": 1648246,
+     "title": "Adverse possession statute of limitations.",
+     "matched": false
+    },
+    {
+     "number": "SB 167",
+     "bill_id": 1647331,
+     "title": "FAFSA.",
+     "matched": false
+    },
+    {
+     "number": "SB 168",
+     "bill_id": 1648079,
+     "title": "Statewide assessment results.",
+     "matched": false
+    },
+    {
+     "number": "SB 171",
+     "bill_id": 1647747,
+     "title": "State fair advisory committee.",
+     "matched": false
+    },
+    {
+     "number": "SB 172",
+     "bill_id": 1647455,
+     "title": "Maximum price of a pull tab in charity gaming.",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 1648702,
+     "title": "Small modular nuclear reactors.",
+     "matched": false
+    },
+    {
+     "number": "SB 177",
+     "bill_id": 1647167,
+     "title": "School board candidate filing deadline.",
+     "matched": false
+    },
+    {
+     "number": "SB 180",
+     "bill_id": 1646630,
+     "title": "Allocation of wastewater utility costs.",
+     "matched": false
+    },
+    {
+     "number": "SB 181",
+     "bill_id": 1646750,
+     "title": "Cause of action concerning restraint of trade.",
+     "matched": false
+    },
+    {
+     "number": "SB 183",
+     "bill_id": 1647621,
+     "title": "Unclaimed property matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 184",
+     "bill_id": 1648284,
+     "title": "Hunting and fishing license agents.",
+     "matched": false
+    },
+    {
+     "number": "SB 185",
+     "bill_id": 1646832,
+     "title": "1977 fund membership.",
+     "matched": false
+    },
+    {
+     "number": "SB 187",
+     "bill_id": 1648658,
+     "title": "Public safety matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 214",
+     "bill_id": 1652115,
+     "title": "Standing order for overdose intervention drugs.",
+     "matched": false
+    },
+    {
+     "number": "SB 236",
+     "bill_id": 1652100,
+     "title": "Learner's permits.",
+     "matched": false
+    },
+    {
+     "number": "SB 242",
+     "bill_id": 1652113,
+     "title": "Floodplain mapping.",
+     "matched": false
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 1654564,
+     "title": "Excess liability trust fund.",
+     "matched": false
+    },
+    {
+     "number": "SB 252",
+     "bill_id": 1652126,
+     "title": "Long acting reversible contraceptives.",
+     "matched": false
+    },
+    {
+     "number": "SB 265",
+     "bill_id": 1654547,
+     "title": "TANF eligibility.",
+     "matched": false
+    },
+    {
+     "number": "SB 268",
+     "bill_id": 1654516,
+     "title": "Prohibited pension system investments.",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 1654515,
+     "title": "Certified technology parks.",
+     "matched": false
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 1654500,
+     "title": "Administration of anesthesia in dental office.",
+     "matched": false
+    },
+    {
+     "number": "SB 275",
+     "bill_id": 1654586,
+     "title": "Practice of medicine terms.",
+     "matched": false
+    },
+    {
+     "number": "SB 277",
+     "bill_id": 1654590,
+     "title": "Fire protection.",
+     "matched": false
+    },
+    {
+     "number": "SB 283",
+     "bill_id": 1654486,
+     "title": "Marion County road funding.",
+     "matched": false
+    },
+    {
+     "number": "SB 286",
+     "bill_id": 1654498,
+     "title": "Credit time.",
+     "matched": false
+    },
+    {
+     "number": "SB 287",
+     "bill_id": 1654583,
+     "title": "Various probate and trust matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 290",
+     "bill_id": 1654499,
+     "title": "BMV disclosure of personal information.",
+     "matched": false
+    },
+    {
+     "number": "SB 296",
+     "bill_id": 1671370,
+     "title": "Sale of tax delinquent real property.",
+     "matched": false
+    },
+    {
+     "number": "SB 298",
+     "bill_id": 1655719,
+     "title": "Utility infrastructure improvement charges.",
+     "matched": false
+    },
+    {
+     "number": "SB 301",
+     "bill_id": 1655731,
+     "title": "Sex offenses.",
+     "matched": false
+    },
+    {
+     "number": "SB 302",
+     "bill_id": 1655727,
+     "title": "Regulation of charitable organizations.",
+     "matched": false
+    },
+    {
+     "number": "SB 314",
+     "bill_id": 1655680,
+     "title": "Address confidentiality.",
+     "matched": false
+    },
+    {
+     "number": "SB 316",
+     "bill_id": 1655716,
+     "title": "Computer aided emergency dispatch systems.",
+     "matched": false
+    },
+    {
+     "number": "SB 317",
+     "bill_id": 1655696,
+     "title": "Contracting and purchasing.",
+     "matched": false
+    },
+    {
+     "number": "SB 325",
+     "bill_id": 1655722,
+     "title": "Homestead standard deduction.",
+     "matched": false
+    },
+    {
+     "number": "SB 326",
+     "bill_id": 1655661,
+     "title": "Professional sports and convention development areas.",
+     "matched": false
+    },
+    {
+     "number": "SB 327",
+     "bill_id": 1655666,
+     "title": "Gary Community Schools.",
+     "matched": false
+    },
+    {
+     "number": "SB 331",
+     "bill_id": 1655737,
+     "title": "Deposition of child victim.",
+     "matched": false
+    },
+    {
+     "number": "SB 332",
+     "bill_id": 1655670,
+     "title": "Planning and zoning affecting military bases.",
+     "matched": true
+    },
+    {
+     "number": "SB 334",
+     "bill_id": 1655740,
+     "title": "Simplified application for SNAP benefits.",
+     "matched": false
+    },
+    {
+     "number": "SB 342",
+     "bill_id": 1655664,
+     "title": "Teacher hiring.",
+     "matched": false
+    },
+    {
+     "number": "SB 343",
+     "bill_id": 1667964,
+     "title": "Various criminal law matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 344",
+     "bill_id": 1655657,
+     "title": "Northeast Indiana strategic development commission.",
+     "matched": false
+    },
+    {
+     "number": "SB 345",
+     "bill_id": 1655743,
+     "title": "Termination of parental rights.",
+     "matched": false
+    },
+    {
+     "number": "SB 350",
+     "bill_id": 1655705,
+     "title": "Professional licensing.",
+     "matched": false
+    },
+    {
+     "number": "SB 353",
+     "bill_id": 1658396,
+     "title": "Risk management and catastrophic liability funds.",
+     "matched": false
+    },
+    {
+     "number": "SB 369",
+     "bill_id": 1658399,
+     "title": "Automated external defibrillator requirements.",
+     "matched": false
+    },
+    {
+     "number": "SB 373",
+     "bill_id": 1665407,
+     "title": "Assistance for funeral and cemetery expenses.",
+     "matched": false
+    },
+    {
+     "number": "SB 374",
+     "bill_id": 1665403,
+     "title": "Regional water, sewage, or solid waste districts.",
+     "matched": false
+    },
+    {
+     "number": "SB 379",
+     "bill_id": 1665391,
+     "title": "Drug schedules.",
+     "matched": false
+    },
+    {
+     "number": "SB 380",
+     "bill_id": 1665366,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 384",
+     "bill_id": 1665363,
+     "title": "Purple star designation.",
+     "matched": false
+    },
+    {
+     "number": "SB 390",
+     "bill_id": 1665356,
+     "title": "Commercial solar and wind energy ready communities.",
+     "matched": false
+    },
+    {
+     "number": "SB 391",
+     "bill_id": 1665402,
+     "title": "Charter schools.",
+     "matched": false
+    },
+    {
+     "number": "SB 400",
+     "bill_id": 1665383,
+     "title": "Health care matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 404",
+     "bill_id": 1665393,
+     "title": "Access to transcripts.",
+     "matched": false
+    },
+    {
+     "number": "SB 412",
+     "bill_id": 1665384,
+     "title": "Natural resources matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 414",
+     "bill_id": 1665359,
+     "title": "Onsite waste management districts and septage holding tanks.",
+     "matched": false
+    },
+    {
+     "number": "SB 415",
+     "bill_id": 1665390,
+     "title": "Juveniles.",
+     "matched": false
+    },
+    {
+     "number": "SB 417",
+     "bill_id": 1665362,
+     "title": "Various tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 419",
+     "bill_id": 1665369,
+     "title": "State tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 423",
+     "bill_id": 1665389,
+     "title": "Animal impoundment.",
+     "matched": false
+    },
+    {
+     "number": "SB 434",
+     "bill_id": 1665418,
+     "title": "Economic development in Lake County.",
+     "matched": false
+    },
+    {
+     "number": "SB 438",
+     "bill_id": 1665378,
+     "title": "Home health services.",
+     "matched": false
+    },
+    {
+     "number": "SB 443",
+     "bill_id": 1667970,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 445",
+     "bill_id": 1667972,
+     "title": "Electronic monitoring standards.",
+     "matched": false
+    },
+    {
+     "number": "SB 447",
+     "bill_id": 1667974,
+     "title": "Charity gaming matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 451",
+     "bill_id": 1667978,
+     "title": "Carbon sequestration pilot project.",
+     "matched": false
+    },
+    {
+     "number": "SB 452",
+     "bill_id": 1667979,
+     "title": "Consumer credit and financial institutions.",
+     "matched": false
+    },
+    {
+     "number": "SB 458",
+     "bill_id": 1667985,
+     "title": "Money transmitters.",
+     "matched": false
+    },
+    {
+     "number": "SB 464",
+     "bill_id": 1671512,
+     "title": "Jurisdiction.",
+     "matched": false
+    },
+    {
+     "number": "SB 468",
+     "bill_id": 1667986,
+     "title": "Uniform Commercial Code amendments.",
+     "matched": false
+    },
+    {
+     "number": "SB 472",
+     "bill_id": 1671466,
+     "title": "Advanced recycling.",
+     "matched": false
+    },
+    {
+     "number": "SB 473",
+     "bill_id": 1671364,
+     "title": "Limits on discharges into the Ohio River.",
+     "matched": false
+    },
+    {
+     "number": "SB 474",
+     "bill_id": 1671469,
+     "title": "Home health agencies.",
+     "matched": false
+    },
+    {
+     "number": "SB 477",
+     "bill_id": 1671548,
+     "title": "Threats to critical infrastructure.",
+     "matched": false
+    },
+    {
+     "number": "SB 480",
+     "bill_id": 1671449,
+     "title": "Gender transition procedures for minors.",
+     "matched": false
+    },
+    {
+     "number": "SB 486",
+     "bill_id": 1671365,
+     "title": "Education matters.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2106,
+   "name": "2024 Regular Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 739,
+   "title_screen_matches": 3,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 1212",
+     "bill_id": 1800300,
+     "title": "Land banks.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Representative Errington added as coauthor",
+     "last_action_date": "2024-01-16",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 1387",
+     "bill_id": 1811187,
+     "title": "Housing development.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 90",
+     "last_action_date": "2024-03-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 64",
+     "bill_id": 1794300,
+     "title": "Housing matters.",
+     "status": 1,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Judiciary",
+     "last_action_date": "2024-01-08",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 171,
+   "passed": [
+    {
+     "number": "HB 1001",
+     "bill_id": 1799549,
+     "title": "Education and higher education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1003",
+     "bill_id": 1799664,
+     "title": "Administrative law.",
+     "matched": false
+    },
+    {
+     "number": "HB 1004",
+     "bill_id": 1799617,
+     "title": "Pension matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1021",
+     "bill_id": 1794418,
+     "title": "Green alert for missing at risk veterans.",
+     "matched": false
+    },
+    {
+     "number": "HB 1025",
+     "bill_id": 1794447,
+     "title": "Mixed beverages.",
+     "matched": false
+    },
+    {
+     "number": "HB 1026",
+     "bill_id": 1794444,
+     "title": "Commission, committee, and board administration.",
+     "matched": false
+    },
+    {
+     "number": "HB 1027",
+     "bill_id": 1794424,
+     "title": "Fire department work schedule.",
+     "matched": false
+    },
+    {
+     "number": "HB 1032",
+     "bill_id": 1794434,
+     "title": "Legislative notaries.",
+     "matched": false
+    },
+    {
+     "number": "HB 1034",
+     "bill_id": 1794429,
+     "title": "Insurance and transfer on death deeds.",
+     "matched": false
+    },
+    {
+     "number": "HB 1042",
+     "bill_id": 1794422,
+     "title": "Transition to teaching scholarships.",
+     "matched": false
+    },
+    {
+     "number": "HB 1047",
+     "bill_id": 1797422,
+     "title": "Sexual offenses.",
+     "matched": false
+    },
+    {
+     "number": "HB 1051",
+     "bill_id": 1797551,
+     "title": "Communication between caregivers and parents.",
+     "matched": false
+    },
+    {
+     "number": "HB 1058",
+     "bill_id": 1797588,
+     "title": "Breast cancer screening and services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1064",
+     "bill_id": 1797631,
+     "title": "DCS technical changes and adoption subsidies.",
+     "matched": false
+    },
+    {
+     "number": "HB 1067",
+     "bill_id": 1797622,
+     "title": "Human services matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1068",
+     "bill_id": 1797546,
+     "title": "Unlicensed real estate solicitors.",
+     "matched": false
+    },
+    {
+     "number": "HB 1070",
+     "bill_id": 1797578,
+     "title": "Mental health grants.",
+     "matched": false
+    },
+    {
+     "number": "HB 1084",
+     "bill_id": 1797449,
+     "title": "Privacy of firearms financial transactions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1086",
+     "bill_id": 1797643,
+     "title": "Alcoholic beverage sales.",
+     "matched": false
+    },
+    {
+     "number": "HB 1090",
+     "bill_id": 1797612,
+     "title": "Transportation matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1092",
+     "bill_id": 1797537,
+     "title": "Financial responsibility for aircraft.",
+     "matched": false
+    },
+    {
+     "number": "HB 1093",
+     "bill_id": 1797556,
+     "title": "Employment of minors.",
+     "matched": false
+    },
+    {
+     "number": "HB 1101",
+     "bill_id": 1797642,
+     "title": "Courts for children three years of age and younger in need of services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1102",
+     "bill_id": 1797502,
+     "title": "Child care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1104",
+     "bill_id": 1797471,
+     "title": "School safety.",
+     "matched": false
+    },
+    {
+     "number": "HB 1106",
+     "bill_id": 1797658,
+     "title": "Regulated amusement devices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1108",
+     "bill_id": 1797561,
+     "title": "Development restrictions on slopes.",
+     "matched": false
+    },
+    {
+     "number": "HB 1120",
+     "bill_id": 1797443,
+     "title": "State and local administration.",
+     "matched": false
+    },
+    {
+     "number": "HB 1121",
+     "bill_id": 1797558,
+     "title": "Local income taxes.",
+     "matched": false
+    },
+    {
+     "number": "HB 1122",
+     "bill_id": 1797425,
+     "title": "Underground facility protection.",
+     "matched": false
+    },
+    {
+     "number": "HB 1123",
+     "bill_id": 1797604,
+     "title": "Child advocacy centers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1133",
+     "bill_id": 1797649,
+     "title": "Use of digitally altered media in elections.",
+     "matched": false
+    },
+    {
+     "number": "HB 1135",
+     "bill_id": 1797550,
+     "title": "Cosmetology apprenticeships.",
+     "matched": false
+    },
+    {
+     "number": "HB 1137",
+     "bill_id": 1797462,
+     "title": "Release for religious instruction.",
+     "matched": false
+    },
+    {
+     "number": "HB 1138",
+     "bill_id": 1797583,
+     "title": "Professional licensing matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1142",
+     "bill_id": 1797576,
+     "title": "Hoosier first responder medal of honor.",
+     "matched": false
+    },
+    {
+     "number": "HB 1143",
+     "bill_id": 1797547,
+     "title": "Disposal of firearms via trade for new equipment.",
+     "matched": false
+    },
+    {
+     "number": "HB 1158",
+     "bill_id": 1797646,
+     "title": "County contracts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1160",
+     "bill_id": 1797495,
+     "title": "Civil proceeding advance payment contracts and commercial litigation financing.",
+     "matched": false
+    },
+    {
+     "number": "HB 1162",
+     "bill_id": 1797670,
+     "title": "Bureau of motor vehicles.",
+     "matched": false
+    },
+    {
+     "number": "HB 1163",
+     "bill_id": 1797616,
+     "title": "Certificates of public convenience and necessity.",
+     "matched": false
+    },
+    {
+     "number": "HB 1179",
+     "bill_id": 1800212,
+     "title": "State educational institutions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1181",
+     "bill_id": 1800245,
+     "title": "Horticultural matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1182",
+     "bill_id": 1800342,
+     "title": "Regulation of controlled substances.",
+     "matched": false
+    },
+    {
+     "number": "HB 1183",
+     "bill_id": 1800215,
+     "title": "Foreign ownership of land.",
+     "matched": false
+    },
+    {
+     "number": "HB 1194",
+     "bill_id": 1800320,
+     "title": "State administration.",
+     "matched": false
+    },
+    {
+     "number": "HB 1197",
+     "bill_id": 1800141,
+     "title": "Alcohol and tobacco commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1199",
+     "bill_id": 1800133,
+     "title": "Economic enhancement district.",
+     "matched": false
+    },
+    {
+     "number": "HB 1203",
+     "bill_id": 1800285,
+     "title": "Xylazine.",
+     "matched": false
+    },
+    {
+     "number": "HB 1204",
+     "bill_id": 1800355,
+     "title": "Publication of public notices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1205",
+     "bill_id": 1800230,
+     "title": "Mental health standards and reporting.",
+     "matched": false
+    },
+    {
+     "number": "HB 1206",
+     "bill_id": 1800350,
+     "title": "Voting by small water and wastewater utilities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1209",
+     "bill_id": 1800153,
+     "title": "Rule against perpetuities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1216",
+     "bill_id": 1800258,
+     "title": "Medicaid reimbursement for certain detainees.",
+     "matched": false
+    },
+    {
+     "number": "HB 1222",
+     "bill_id": 1800138,
+     "title": "Residential real estate service agreements.",
+     "matched": false
+    },
+    {
+     "number": "HB 1231",
+     "bill_id": 1800089,
+     "title": "Service of safety orders and penalty assessments.",
+     "matched": false
+    },
+    {
+     "number": "HB 1233",
+     "bill_id": 1800086,
+     "title": "Robotics competition program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1235",
+     "bill_id": 1800200,
+     "title": "Prohibited causes of action concerning firearms.",
+     "matched": false
+    },
+    {
+     "number": "HB 1238",
+     "bill_id": 1800127,
+     "title": "Competency evaluation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1240",
+     "bill_id": 1800335,
+     "title": "Criminal law issues.",
+     "matched": false
+    },
+    {
+     "number": "HB 1242",
+     "bill_id": 1800235,
+     "title": "Excess liability trust fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 1243",
+     "bill_id": 1800303,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1258",
+     "bill_id": 1800748,
+     "title": "Food regulation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1259",
+     "bill_id": 1801044,
+     "title": "Health care matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1264",
+     "bill_id": 1800966,
+     "title": "Election security.",
+     "matched": false
+    },
+    {
+     "number": "HB 1265",
+     "bill_id": 1800882,
+     "title": "Various elections matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1274",
+     "bill_id": 1801031,
+     "title": "Indiana semiquincentennial license plate.",
+     "matched": false
+    },
+    {
+     "number": "HB 1276",
+     "bill_id": 1800694,
+     "title": "Notice of a public hearing or meeting.",
+     "matched": false
+    },
+    {
+     "number": "HB 1277",
+     "bill_id": 1800785,
+     "title": "State administration of federal BEAD program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1278",
+     "bill_id": 1800961,
+     "title": "IURC and office of energy development matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1284",
+     "bill_id": 1800830,
+     "title": "Deposit account agreements.",
+     "matched": false
+    },
+    {
+     "number": "HB 1302",
+     "bill_id": 1808506,
+     "title": "Emergency medical services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1306",
+     "bill_id": 1808510,
+     "title": "Live transmission and archiving of IURC meetings.",
+     "matched": false
+    },
+    {
+     "number": "HB 1310",
+     "bill_id": 1808514,
+     "title": "Children in need of services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1320",
+     "bill_id": 1808524,
+     "title": "Building regulation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1328",
+     "bill_id": 1808532,
+     "title": "Department of local government finance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1329",
+     "bill_id": 1808533,
+     "title": "Local government matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1332",
+     "bill_id": 1808536,
+     "title": "Insurance matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1336",
+     "bill_id": 1808540,
+     "title": "Loan brokers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1337",
+     "bill_id": 1808541,
+     "title": "HOA regulation of beekeeping.",
+     "matched": false
+    },
+    {
+     "number": "HB 1338",
+     "bill_id": 1808542,
+     "title": "Security of property and meeting decorum.",
+     "matched": false
+    },
+    {
+     "number": "HB 1352",
+     "bill_id": 1808556,
+     "title": "Inspection of residential onsite sewage systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 1359",
+     "bill_id": 1808563,
+     "title": "Probate.",
+     "matched": false
+    },
+    {
+     "number": "HB 1369",
+     "bill_id": 1808573,
+     "title": "Family and juvenile law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1380",
+     "bill_id": 1808584,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1383",
+     "bill_id": 1811002,
+     "title": "Wetlands.",
+     "matched": false
+    },
+    {
+     "number": "HB 1385",
+     "bill_id": 1811122,
+     "title": "Emergency medical services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1387",
+     "bill_id": 1811187,
+     "title": "Housing development.",
+     "matched": true
+    },
+    {
+     "number": "HB 1401",
+     "bill_id": 1811131,
+     "title": "Various natural resources matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1412",
+     "bill_id": 1811103,
+     "title": "Canine standard of care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1417",
+     "bill_id": 1811316,
+     "title": "Agricultural matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1418",
+     "bill_id": 1811536,
+     "title": "Forensic diversion and drug courts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1422",
+     "bill_id": 1811297,
+     "title": "Trafficking of harmful substances in jails.",
+     "matched": false
+    },
+    {
+     "number": "HB 1426",
+     "bill_id": 1811556,
+     "title": "Long acting reversible contraceptives.",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1811016,
+     "title": "Reading skills.",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 1810986,
+     "title": "Child care.",
+     "matched": false
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 1811038,
+     "title": "Fiscal and administrative matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1799686,
+     "title": "Lead water line replacement and lead remediation.",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 1799687,
+     "title": "Reading proficiency.",
+     "matched": false
+    },
+    {
+     "number": "SB 8",
+     "bill_id": 1799689,
+     "title": "Higher education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1799690,
+     "title": "Notice of health care entity mergers.",
+     "matched": false
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 1794186,
+     "title": "Military benefits and services poster.",
+     "matched": false
+    },
+    {
+     "number": "SB 16",
+     "bill_id": 1794229,
+     "title": "Guardians ad litem in adoption pilot program.",
+     "matched": false
+    },
+    {
+     "number": "SB 17",
+     "bill_id": 1794170,
+     "title": "Age verification for material harmful to minors.",
+     "matched": false
+    },
+    {
+     "number": "SB 18",
+     "bill_id": 1794255,
+     "title": "Various probate matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 19",
+     "bill_id": 1794256,
+     "title": "License suspension.",
+     "matched": false
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 1794257,
+     "title": "Municipal riverfront development district permits.",
+     "matched": false
+    },
+    {
+     "number": "SB 23",
+     "bill_id": 1794260,
+     "title": "Damage to a penal facility.",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 1794266,
+     "title": "Town party conventions.",
+     "matched": false
+    },
+    {
+     "number": "SB 33",
+     "bill_id": 1794270,
+     "title": "Distributions of public safety income tax revenue.",
+     "matched": false
+    },
+    {
+     "number": "SB 34",
+     "bill_id": 1794271,
+     "title": "Occupational licensing.",
+     "matched": false
+    },
+    {
+     "number": "SB 35",
+     "bill_id": 1794272,
+     "title": "Technical corrections.",
+     "matched": false
+    },
+    {
+     "number": "SB 36",
+     "bill_id": 1794273,
+     "title": "Interference with boundary marker.",
+     "matched": false
+    },
+    {
+     "number": "SB 37",
+     "bill_id": 1794274,
+     "title": "Oversight of convention and visitor bureau.",
+     "matched": false
+    },
+    {
+     "number": "SB 48",
+     "bill_id": 1794284,
+     "title": "State educational institution information.",
+     "matched": false
+    },
+    {
+     "number": "SB 49",
+     "bill_id": 1794285,
+     "title": "Catastrophically disabled veteran hunting.",
+     "matched": false
+    },
+    {
+     "number": "SB 58",
+     "bill_id": 1794294,
+     "title": "Restaurant carryout sales.",
+     "matched": false
+    },
+    {
+     "number": "SB 65",
+     "bill_id": 1794301,
+     "title": "Salvage motor vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 70",
+     "bill_id": 1794306,
+     "title": "Bail and release review commission.",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 1794316,
+     "title": "Code publication amendments.",
+     "matched": false
+    },
+    {
+     "number": "SB 104",
+     "bill_id": 1796498,
+     "title": "Veterinary medicine.",
+     "matched": false
+    },
+    {
+     "number": "SB 109",
+     "bill_id": 1799692,
+     "title": "Adult protective services.",
+     "matched": false
+    },
+    {
+     "number": "SB 132",
+     "bill_id": 1798466,
+     "title": "Professions and professional services.",
+     "matched": false
+    },
+    {
+     "number": "SB 135",
+     "bill_id": 1799696,
+     "title": "Redistricting deadline.",
+     "matched": false
+    },
+    {
+     "number": "SB 140",
+     "bill_id": 1799701,
+     "title": "Natural resources.",
+     "matched": false
+    },
+    {
+     "number": "SB 146",
+     "bill_id": 1799706,
+     "title": "Youth employment.",
+     "matched": false
+    },
+    {
+     "number": "SB 148",
+     "bill_id": 1799708,
+     "title": "Workforce data collection.",
+     "matched": false
+    },
+    {
+     "number": "SB 149",
+     "bill_id": 1800978,
+     "title": "Tobacco.",
+     "matched": false
+    },
+    {
+     "number": "SB 150",
+     "bill_id": 1799709,
+     "title": "Artificial intelligence and cybersecurity.",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 1799728,
+     "title": "Child caring institutions and group homes.",
+     "matched": false
+    },
+    {
+     "number": "SB 170",
+     "bill_id": 1799729,
+     "title": "Crimes and election workers.",
+     "matched": false
+    },
+    {
+     "number": "SB 171",
+     "bill_id": 1799730,
+     "title": "Reunification plan for a child in need of services.",
+     "matched": false
+    },
+    {
+     "number": "SB 172",
+     "bill_id": 1801005,
+     "title": "Compensation for victims of violent crime.",
+     "matched": false
+    },
+    {
+     "number": "SB 179",
+     "bill_id": 1801138,
+     "title": "Commission on court appointed attorneys.",
+     "matched": false
+    },
+    {
+     "number": "SB 180",
+     "bill_id": 1800939,
+     "title": "Central bank digital currency.",
+     "matched": false
+    },
+    {
+     "number": "SB 181",
+     "bill_id": 1801039,
+     "title": "Citizenship and immigration status.",
+     "matched": false
+    },
+    {
+     "number": "SB 182",
+     "bill_id": 1800609,
+     "title": "Regulation of drones near correctional facilities.",
+     "matched": false
+    },
+    {
+     "number": "SB 183",
+     "bill_id": 1801076,
+     "title": "County option property tax exemption.",
+     "matched": false
+    },
+    {
+     "number": "SB 185",
+     "bill_id": 1801082,
+     "title": "Student use of wireless communication device.",
+     "matched": false
+    },
+    {
+     "number": "SB 188",
+     "bill_id": 1800723,
+     "title": "Actions on deposit accounts.",
+     "matched": false
+    },
+    {
+     "number": "SB 189",
+     "bill_id": 1800800,
+     "title": "Locating and recovering wild game.",
+     "matched": false
+    },
+    {
+     "number": "SB 190",
+     "bill_id": 1800930,
+     "title": "State disaster relief fund.",
+     "matched": false
+    },
+    {
+     "number": "SB 202",
+     "bill_id": 1800612,
+     "title": "State educational institution matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 1800752,
+     "title": "Collaborative brewing.",
+     "matched": false
+    },
+    {
+     "number": "SB 206",
+     "bill_id": 1800791,
+     "title": "Environmental matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 211",
+     "bill_id": 1808387,
+     "title": "Excellence in civic engagement designation and school meetings.",
+     "matched": false
+    },
+    {
+     "number": "SB 212",
+     "bill_id": 1801003,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 215",
+     "bill_id": 1800625,
+     "title": "Medicare supplement insurance.",
+     "matched": false
+    },
+    {
+     "number": "SB 216",
+     "bill_id": 1800856,
+     "title": "Agriculture and pesticides.",
+     "matched": false
+    },
+    {
+     "number": "SB 220",
+     "bill_id": 1800862,
+     "title": "Financial institutions and consumer credit.",
+     "matched": false
+    },
+    {
+     "number": "SB 221",
+     "bill_id": 1800924,
+     "title": "State board of accounts.",
+     "matched": false
+    },
+    {
+     "number": "SB 222",
+     "bill_id": 1800921,
+     "title": "Automobile dealers.",
+     "matched": false
+    },
+    {
+     "number": "SB 225",
+     "bill_id": 1807947,
+     "title": "Exchange of insurance information after accident.",
+     "matched": false
+    },
+    {
+     "number": "SB 226",
+     "bill_id": 1808087,
+     "title": "Attorney's fees.",
+     "matched": false
+    },
+    {
+     "number": "SB 228",
+     "bill_id": 1808135,
+     "title": "Various tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 232",
+     "bill_id": 1799731,
+     "title": "Statewide 911 system.",
+     "matched": false
+    },
+    {
+     "number": "SB 234",
+     "bill_id": 1799733,
+     "title": "Disaster emergency.",
+     "matched": false
+    },
+    {
+     "number": "SB 238",
+     "bill_id": 1808253,
+     "title": "Innkeeper's tax.",
+     "matched": false
+    },
+    {
+     "number": "SB 241",
+     "bill_id": 1807994,
+     "title": "Taking bobcats.",
+     "matched": false
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 1808299,
+     "title": "Assessment of wetlands classified as wildlands.",
+     "matched": false
+    },
+    {
+     "number": "SB 247",
+     "bill_id": 1808064,
+     "title": "Water and wastewater utility infrastructure.",
+     "matched": false
+    },
+    {
+     "number": "SB 252",
+     "bill_id": 1811011,
+     "title": "Notice publication.",
+     "matched": false
+    },
+    {
+     "number": "SB 253",
+     "bill_id": 1811218,
+     "title": "Lake Michigan rescue equipment.",
+     "matched": false
+    },
+    {
+     "number": "SB 256",
+     "bill_id": 1811026,
+     "title": "Fiscal matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 260",
+     "bill_id": 1811622,
+     "title": "Neighborhood and individual development incentives.",
+     "matched": false
+    },
+    {
+     "number": "SB 270",
+     "bill_id": 1811632,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 1811046,
+     "title": "Biomarker testing coverage.",
+     "matched": false
+    },
+    {
+     "number": "SB 281",
+     "bill_id": 1812678,
+     "title": "Child safety requirements for off-road vehicles.",
+     "matched": false
+    },
+    {
+     "number": "SB 282",
+     "bill_id": 1812518,
+     "title": "Absenteeism and school attendance.",
+     "matched": false
+    },
+    {
+     "number": "SB 286",
+     "bill_id": 1812501,
+     "title": "Selection of poet laureate.",
+     "matched": false
+    },
+    {
+     "number": "SB 290",
+     "bill_id": 1812662,
+     "title": "Criminal justice data.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2143,
+   "name": "2025 Regular Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": false,
+   "verdict": "read",
+   "bills": 1229,
+   "title_screen_matches": 6,
+   "passed_matches": 2,
+   "matches": [
+    {
+     "number": "HB 1005",
+     "bill_id": 1918176,
+     "title": "Housing and building matters.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 146",
+     "last_action_date": "2025-05-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1216",
+     "bill_id": 1905401,
+     "title": "Land banks.",
+     "status": 1,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Local Government",
+     "last_action_date": "2025-01-08",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 1472",
+     "bill_id": 1917863,
+     "title": "Annexation of residential development.",
+     "status": 2,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Local Government",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)"
+     ]
+    },
+    {
+     "number": "HB 1477",
+     "bill_id": 1918379,
+     "title": "Mobile home communities and manufactured homes.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 175",
+     "last_action_date": "2025-05-01",
+     "matched": [
+      "title: manufactured (?:housing|homes?)",
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "HB 1519",
+     "bill_id": 1918044,
+     "title": "Workforce housing assistance program.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Representative Hatcher added as coauthor",
+     "last_action_date": "2025-01-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 162",
+     "bill_id": 1900178,
+     "title": "Deceptive rental housing practices.",
+     "status": 1,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Insurance and Financial Institutions",
+     "last_action_date": "2025-01-08",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 243,
+   "passed": [
+    {
+     "number": "HB 1001",
+     "bill_id": 1930816,
+     "title": "State budget.",
+     "matched": false
+    },
+    {
+     "number": "HB 1002",
+     "bill_id": 1914952,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1003",
+     "bill_id": 1918429,
+     "title": "Health matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1004",
+     "bill_id": 1918061,
+     "title": "Health care matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1005",
+     "bill_id": 1918176,
+     "title": "Housing and building matters.",
+     "matched": true
+    },
+    {
+     "number": "HB 1006",
+     "bill_id": 1917818,
+     "title": "Prosecutors.",
+     "matched": false
+    },
+    {
+     "number": "HB 1007",
+     "bill_id": 1914979,
+     "title": "Energy generation resources.",
+     "matched": false
+    },
+    {
+     "number": "HB 1008",
+     "bill_id": 1917991,
+     "title": "Indiana-Illinois boundary adjustment commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1012",
+     "bill_id": 1897639,
+     "title": "Notice to owner of the site of an accident.",
+     "matched": false
+    },
+    {
+     "number": "HB 1014",
+     "bill_id": 1897641,
+     "title": "Public safety.",
+     "matched": false
+    },
+    {
+     "number": "HB 1016",
+     "bill_id": 1897643,
+     "title": "School safety commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1024",
+     "bill_id": 1897651,
+     "title": "Medicaid reimbursement for children's hospitals.",
+     "matched": false
+    },
+    {
+     "number": "HB 1031",
+     "bill_id": 1897658,
+     "title": "Dental matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1033",
+     "bill_id": 1897660,
+     "title": "Retainage requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 1037",
+     "bill_id": 1897663,
+     "title": "Storm water management.",
+     "matched": false
+    },
+    {
+     "number": "HB 1041",
+     "bill_id": 1897667,
+     "title": "Student eligibility in interscholastic sports.",
+     "matched": false
+    },
+    {
+     "number": "HB 1050",
+     "bill_id": 1897676,
+     "title": "Technical corrections.",
+     "matched": false
+    },
+    {
+     "number": "HB 1051",
+     "bill_id": 1897677,
+     "title": "Mobile integration healthcare grants.",
+     "matched": false
+    },
+    {
+     "number": "HB 1052",
+     "bill_id": 1897678,
+     "title": "Onsite sewage systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 1053",
+     "bill_id": 1897679,
+     "title": "Gaming and alcohol matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1056",
+     "bill_id": 1897681,
+     "title": "Controlled substances.",
+     "matched": false
+    },
+    {
+     "number": "HB 1064",
+     "bill_id": 1897688,
+     "title": "School transfers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1065",
+     "bill_id": 1897689,
+     "title": "Cancer clinical trial program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1073",
+     "bill_id": 1897697,
+     "title": "Boxing and martial arts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1079",
+     "bill_id": 1900705,
+     "title": "Property matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1081",
+     "bill_id": 1900707,
+     "title": "Distributions to charitable beneficiaries.",
+     "matched": false
+    },
+    {
+     "number": "HB 1088",
+     "bill_id": 1900714,
+     "title": "Various probate matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1095",
+     "bill_id": 1900721,
+     "title": "Indiana crime guns task force.",
+     "matched": false
+    },
+    {
+     "number": "HB 1098",
+     "bill_id": 1900724,
+     "title": "Youth, family, and caregiver engagement initiative.",
+     "matched": false
+    },
+    {
+     "number": "HB 1099",
+     "bill_id": 1900725,
+     "title": "Safe haven infants and foster youth.",
+     "matched": false
+    },
+    {
+     "number": "HB 1102",
+     "bill_id": 1900728,
+     "title": "Contracting for preschool programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1103",
+     "bill_id": 1900729,
+     "title": "Foreign trade offices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1111",
+     "bill_id": 1903377,
+     "title": "Indiana National Guard.",
+     "matched": false
+    },
+    {
+     "number": "HB 1113",
+     "bill_id": 1903634,
+     "title": "Fire protection districts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1114",
+     "bill_id": 1903638,
+     "title": "Driving without a license.",
+     "matched": false
+    },
+    {
+     "number": "HB 1115",
+     "bill_id": 1903659,
+     "title": "Emergency possessory orders.",
+     "matched": false
+    },
+    {
+     "number": "HB 1118",
+     "bill_id": 1903479,
+     "title": "Critical incident stress management debriefings.",
+     "matched": false
+    },
+    {
+     "number": "HB 1121",
+     "bill_id": 1903440,
+     "title": "Concurrent juvenile delinquency jurisdiction on military bases.",
+     "matched": false
+    },
+    {
+     "number": "HB 1122",
+     "bill_id": 1903429,
+     "title": "Unlawful encroachment.",
+     "matched": false
+    },
+    {
+     "number": "HB 1125",
+     "bill_id": 1903363,
+     "title": "Earned wage access services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1126",
+     "bill_id": 1903383,
+     "title": "Watershed development commissions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1131",
+     "bill_id": 1903443,
+     "title": "Town of Cumberland.",
+     "matched": false
+    },
+    {
+     "number": "HB 1132",
+     "bill_id": 1903458,
+     "title": "Stadium and convention building authority.",
+     "matched": false
+    },
+    {
+     "number": "HB 1134",
+     "bill_id": 1903403,
+     "title": "Executive sessions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1137",
+     "bill_id": 1903619,
+     "title": "Expungement of red flag law records.",
+     "matched": false
+    },
+    {
+     "number": "HB 1142",
+     "bill_id": 1903663,
+     "title": "Fiscal matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1143",
+     "bill_id": 1903687,
+     "title": "Licensure of accountants.",
+     "matched": false
+    },
+    {
+     "number": "HB 1144",
+     "bill_id": 1903519,
+     "title": "Courts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1148",
+     "bill_id": 1903531,
+     "title": "Confidentiality of birth and stillbirth records.",
+     "matched": false
+    },
+    {
+     "number": "HB 1149",
+     "bill_id": 1903548,
+     "title": "Agricultural online portal.",
+     "matched": false
+    },
+    {
+     "number": "HB 1167",
+     "bill_id": 1903484,
+     "title": "Exceptions to paraphernalia statutes.",
+     "matched": false
+    },
+    {
+     "number": "HB 1194",
+     "bill_id": 1905461,
+     "title": "County coroners.",
+     "matched": false
+    },
+    {
+     "number": "HB 1196",
+     "bill_id": 1905377,
+     "title": "Membership of aviation boards.",
+     "matched": false
+    },
+    {
+     "number": "HB 1197",
+     "bill_id": 1905599,
+     "title": "Election matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1198",
+     "bill_id": 1905682,
+     "title": "Local public work projects.",
+     "matched": false
+    },
+    {
+     "number": "HB 1200",
+     "bill_id": 1905854,
+     "title": "Opioid prescriptions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1208",
+     "bill_id": 1905742,
+     "title": "Administration of sheriff's commissary fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 1213",
+     "bill_id": 1905437,
+     "title": "Insurance and transfer on death deeds.",
+     "matched": false
+    },
+    {
+     "number": "HB 1214",
+     "bill_id": 1905974,
+     "title": "Worker's compensation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1220",
+     "bill_id": 1907991,
+     "title": "Office of the attorney general.",
+     "matched": false
+    },
+    {
+     "number": "HB 1221",
+     "bill_id": 1907664,
+     "title": "Pension matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1226",
+     "bill_id": 1907713,
+     "title": "Medicare supplement insurance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1232",
+     "bill_id": 1907629,
+     "title": "IDACS.",
+     "matched": false
+    },
+    {
+     "number": "HB 1248",
+     "bill_id": 1907837,
+     "title": "Child Care and Development Fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 1253",
+     "bill_id": 1908016,
+     "title": "Child care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1272",
+     "bill_id": 1909451,
+     "title": "Commission, committee, and board administration.",
+     "matched": false
+    },
+    {
+     "number": "HB 1273",
+     "bill_id": 1909452,
+     "title": "Child welfare task force.",
+     "matched": false
+    },
+    {
+     "number": "HB 1275",
+     "bill_id": 1909454,
+     "title": "Alcohol and tobacco commission matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1276",
+     "bill_id": 1909455,
+     "title": "Various alcoholic beverage matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1280",
+     "bill_id": 1909459,
+     "title": "Taxation of military income.",
+     "matched": false
+    },
+    {
+     "number": "HB 1285",
+     "bill_id": 1909464,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1289",
+     "bill_id": 1909468,
+     "title": "Employment social enterprises.",
+     "matched": false
+    },
+    {
+     "number": "HB 1292",
+     "bill_id": 1909471,
+     "title": "Professional sports development commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1297",
+     "bill_id": 1909476,
+     "title": "Motor vehicle medical information program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1320",
+     "bill_id": 1909499,
+     "title": "Beauty apprenticeships.",
+     "matched": false
+    },
+    {
+     "number": "HB 1322",
+     "bill_id": 1909501,
+     "title": "Blockchain technology.",
+     "matched": false
+    },
+    {
+     "number": "HB 1347",
+     "bill_id": 1911869,
+     "title": "Real estate matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1348",
+     "bill_id": 1911870,
+     "title": "Nonaccredited nonpublic schools.",
+     "matched": false
+    },
+    {
+     "number": "HB 1354",
+     "bill_id": 1911876,
+     "title": "Veterinary medicine.",
+     "matched": false
+    },
+    {
+     "number": "HB 1376",
+     "bill_id": 1911897,
+     "title": "Emergency medication.",
+     "matched": false
+    },
+    {
+     "number": "HB 1380",
+     "bill_id": 1911901,
+     "title": "Supplemental fee for electric vehicles.",
+     "matched": false
+    },
+    {
+     "number": "HB 1382",
+     "bill_id": 1911946,
+     "title": "Dealer services division.",
+     "matched": false
+    },
+    {
+     "number": "HB 1385",
+     "bill_id": 1912169,
+     "title": "Health care facility employees.",
+     "matched": false
+    },
+    {
+     "number": "HB 1390",
+     "bill_id": 1912082,
+     "title": "Bureau of motor vehicles.",
+     "matched": false
+    },
+    {
+     "number": "HB 1391",
+     "bill_id": 1912080,
+     "title": "Services for the aged and disabled.",
+     "matched": false
+    },
+    {
+     "number": "HB 1392",
+     "bill_id": 1912139,
+     "title": "State comptroller matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1393",
+     "bill_id": 1911960,
+     "title": "Immigration notice.",
+     "matched": false
+    },
+    {
+     "number": "HB 1403",
+     "bill_id": 1911914,
+     "title": "Juvenile justice matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1412",
+     "bill_id": 1915056,
+     "title": "Reporting of child abuse or neglect.",
+     "matched": false
+    },
+    {
+     "number": "HB 1416",
+     "bill_id": 1914860,
+     "title": "Awareness of human trafficking.",
+     "matched": false
+    },
+    {
+     "number": "HB 1425",
+     "bill_id": 1914901,
+     "title": "Food matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1427",
+     "bill_id": 1914990,
+     "title": "Department of local government finance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1441",
+     "bill_id": 1917668,
+     "title": "Bank accounts for foster and emancipated youths.",
+     "matched": false
+    },
+    {
+     "number": "HB 1448",
+     "bill_id": 1918300,
+     "title": "Supplemental payments to qualified cities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1453",
+     "bill_id": 1918086,
+     "title": "Cancer research and treatment grants.",
+     "matched": false
+    },
+    {
+     "number": "HB 1457",
+     "bill_id": 1918362,
+     "title": "Indiana department of health.",
+     "matched": false
+    },
+    {
+     "number": "HB 1459",
+     "bill_id": 1918148,
+     "title": "Water and wastewater utility asset management.",
+     "matched": false
+    },
+    {
+     "number": "HB 1460",
+     "bill_id": 1918183,
+     "title": "Drainage systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 1461",
+     "bill_id": 1917905,
+     "title": "Road funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 1466",
+     "bill_id": 1918399,
+     "title": "Various agency administrative procedures.",
+     "matched": false
+    },
+    {
+     "number": "HB 1467",
+     "bill_id": 1918282,
+     "title": "Campaign finance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1468",
+     "bill_id": 1917914,
+     "title": "Alcoholic beverages and tobacco.",
+     "matched": false
+    },
+    {
+     "number": "HB 1471",
+     "bill_id": 1918462,
+     "title": "Law enforcement officer impeachment evidence.",
+     "matched": false
+    },
+    {
+     "number": "HB 1474",
+     "bill_id": 1918407,
+     "title": "FSSA matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1477",
+     "bill_id": 1918379,
+     "title": "Mobile home communities and manufactured homes.",
+     "matched": true
+    },
+    {
+     "number": "HB 1478",
+     "bill_id": 1917856,
+     "title": "Pro bono legal services fee.",
+     "matched": false
+    },
+    {
+     "number": "HB 1489",
+     "bill_id": 1917793,
+     "title": "Indiana-Ireland trade commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1490",
+     "bill_id": 1917674,
+     "title": "Equine dentistry at horse racing tracks.",
+     "matched": false
+    },
+    {
+     "number": "HB 1498",
+     "bill_id": 1917700,
+     "title": "School accountability.",
+     "matched": false
+    },
+    {
+     "number": "HB 1499",
+     "bill_id": 1917919,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1509",
+     "bill_id": 1918345,
+     "title": "Appointed officials.",
+     "matched": false
+    },
+    {
+     "number": "HB 1515",
+     "bill_id": 1918095,
+     "title": "Education and higher education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1518",
+     "bill_id": 1917955,
+     "title": "Purchase of vehicles by state entities.",
+     "matched": false
+    },
+    {
+     "number": "HB 1521",
+     "bill_id": 1920779,
+     "title": "Consumer genetic testing providers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1554",
+     "bill_id": 1920794,
+     "title": "Driving with suspended driving privileges.",
+     "matched": false
+    },
+    {
+     "number": "HB 1555",
+     "bill_id": 1920795,
+     "title": "Licensure of foreign trained physicians.",
+     "matched": false
+    },
+    {
+     "number": "HB 1557",
+     "bill_id": 1921890,
+     "title": "Prescribed burning.",
+     "matched": false
+    },
+    {
+     "number": "HB 1558",
+     "bill_id": 1921735,
+     "title": "Employment of minor league baseball players.",
+     "matched": false
+    },
+    {
+     "number": "HB 1559",
+     "bill_id": 1921497,
+     "title": "Construction manager as constructor.",
+     "matched": false
+    },
+    {
+     "number": "HB 1572",
+     "bill_id": 1920800,
+     "title": "Hearing aids and speech-language pathologists.",
+     "matched": false
+    },
+    {
+     "number": "HB 1577",
+     "bill_id": 1921652,
+     "title": "Mobile retail food establishment licenses.",
+     "matched": false
+    },
+    {
+     "number": "HB 1587",
+     "bill_id": 1921954,
+     "title": "Insurance matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1593",
+     "bill_id": 1921918,
+     "title": "Fraud prevention.",
+     "matched": false
+    },
+    {
+     "number": "HB 1595",
+     "bill_id": 1922001,
+     "title": "Long term care insurance partnership program.",
+     "matched": false
+    },
+    {
+     "number": "HB 1601",
+     "bill_id": 1921879,
+     "title": "Quantum research tax incentives.",
+     "matched": false
+    },
+    {
+     "number": "HB 1604",
+     "bill_id": 1921697,
+     "title": "Cost sharing; out-of-pocket expense credit.",
+     "matched": false
+    },
+    {
+     "number": "HB 1605",
+     "bill_id": 1921527,
+     "title": "Juvenile law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1616",
+     "bill_id": 1920814,
+     "title": "Department of natural resources.",
+     "matched": false
+    },
+    {
+     "number": "HB 1626",
+     "bill_id": 1920818,
+     "title": "Child custody orders.",
+     "matched": false
+    },
+    {
+     "number": "HB 1633",
+     "bill_id": 1921462,
+     "title": "Study of election issues.",
+     "matched": false
+    },
+    {
+     "number": "HB 1634",
+     "bill_id": 1920820,
+     "title": "Math education.",
+     "matched": false
+    },
+    {
+     "number": "HB 1637",
+     "bill_id": 1921624,
+     "title": "School and public safety matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1641",
+     "bill_id": 1922063,
+     "title": "County government matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1660",
+     "bill_id": 1920952,
+     "title": "Excused absence from school.",
+     "matched": false
+    },
+    {
+     "number": "HB 1666",
+     "bill_id": 1922012,
+     "title": "Ownership of health care providers.",
+     "matched": false
+    },
+    {
+     "number": "HB 1679",
+     "bill_id": 1920835,
+     "title": "Various elections matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1680",
+     "bill_id": 1920836,
+     "title": "Various elections matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1682",
+     "bill_id": 1920929,
+     "title": "General legislative matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1687",
+     "bill_id": 1921050,
+     "title": "Probation transfers for sex or violent offenders.",
+     "matched": false
+    },
+    {
+     "number": "HB 1689",
+     "bill_id": 1920839,
+     "title": "Human services matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1917003,
+     "title": "Local government finance.",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 1917004,
+     "title": "Medicaid matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 1917005,
+     "title": "Fiduciary duty in health plan administration.",
+     "matched": false
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 1917006,
+     "title": "Water matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1917007,
+     "title": "State fiscal and contracting matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 10",
+     "bill_id": 1917090,
+     "title": "Voter registration.",
+     "matched": false
+    },
+    {
+     "number": "SB 26",
+     "bill_id": 1899918,
+     "title": "Signal jamming.",
+     "matched": false
+    },
+    {
+     "number": "SB 28",
+     "bill_id": 1900112,
+     "title": "Ground water emergencies.",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1899933,
+     "title": "Study of location of gambling operations.",
+     "matched": false
+    },
+    {
+     "number": "SB 73",
+     "bill_id": 1899963,
+     "title": "Sale of utility trailers.",
+     "matched": false
+    },
+    {
+     "number": "SB 74",
+     "bill_id": 1899964,
+     "title": "Extension of lifeline law immunity.",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 1899965,
+     "title": "Code publication.",
+     "matched": false
+    },
+    {
+     "number": "SB 95",
+     "bill_id": 1900118,
+     "title": "Law enforcement training cost reimbursement.",
+     "matched": false
+    },
+    {
+     "number": "SB 103",
+     "bill_id": 1900123,
+     "title": "Vehicle emissions.",
+     "matched": false
+    },
+    {
+     "number": "SB 108",
+     "bill_id": 1900128,
+     "title": "Charity gaming.",
+     "matched": false
+    },
+    {
+     "number": "SB 118",
+     "bill_id": 1900137,
+     "title": "340B drug program report.",
+     "matched": false
+    },
+    {
+     "number": "SB 119",
+     "bill_id": 1900138,
+     "title": "Certificate of public advantage.",
+     "matched": false
+    },
+    {
+     "number": "SB 120",
+     "bill_id": 1900139,
+     "title": "DNA samples at time of arrest.",
+     "matched": false
+    },
+    {
+     "number": "SB 127",
+     "bill_id": 1900146,
+     "title": "Battery charged security devices.",
+     "matched": false
+    },
+    {
+     "number": "SB 137",
+     "bill_id": 1900156,
+     "title": "Voter registration.",
+     "matched": false
+    },
+    {
+     "number": "SB 140",
+     "bill_id": 1900159,
+     "title": "Pharmacy benefits.",
+     "matched": false
+    },
+    {
+     "number": "SB 141",
+     "bill_id": 1900160,
+     "title": "Eyewitness identification procedures.",
+     "matched": false
+    },
+    {
+     "number": "SB 142",
+     "bill_id": 1900161,
+     "title": "Eviction issues.",
+     "matched": false
+    },
+    {
+     "number": "SB 143",
+     "bill_id": 1900928,
+     "title": "Parental rights.",
+     "matched": false
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 1900162,
+     "title": "County police force pension trust and trust fund.",
+     "matched": false
+    },
+    {
+     "number": "SB 146",
+     "bill_id": 1910878,
+     "title": "Teacher compensation.",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 1900168,
+     "title": "Statute of limitations.",
+     "matched": false
+    },
+    {
+     "number": "SB 157",
+     "bill_id": 1900174,
+     "title": "Protection of property rights.",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 1900176,
+     "title": "Procedures for obtaining a warrant.",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 1900936,
+     "title": "Nursing matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 178",
+     "bill_id": 1900938,
+     "title": "Natural gas and propane as a clean energy resources.",
+     "matched": false
+    },
+    {
+     "number": "SB 182",
+     "bill_id": 1904023,
+     "title": "Adult protective services.",
+     "matched": false
+    },
+    {
+     "number": "SB 187",
+     "bill_id": 1904282,
+     "title": "PTABOA appointments.",
+     "matched": false
+    },
+    {
+     "number": "SB 193",
+     "bill_id": 1903771,
+     "title": "Inspection of CFOs.",
+     "matched": false
+    },
+    {
+     "number": "SB 198",
+     "bill_id": 1904081,
+     "title": "Crime of swatting.",
+     "matched": false
+    },
+    {
+     "number": "SB 199",
+     "bill_id": 1903927,
+     "title": "Conduct of primary elections.",
+     "matched": false
+    },
+    {
+     "number": "SB 209",
+     "bill_id": 1903834,
+     "title": "Electronic pull tabs in charity gaming.",
+     "matched": false
+    },
+    {
+     "number": "SB 211",
+     "bill_id": 1905755,
+     "title": "Clean water Indiana program.",
+     "matched": false
+    },
+    {
+     "number": "SB 216",
+     "bill_id": 1905366,
+     "title": "Mental health professionals.",
+     "matched": false
+    },
+    {
+     "number": "SB 218",
+     "bill_id": 1905657,
+     "title": "Electronic monitoring.",
+     "matched": false
+    },
+    {
+     "number": "SB 219",
+     "bill_id": 1905672,
+     "title": "Trespass.",
+     "matched": false
+    },
+    {
+     "number": "SB 221",
+     "bill_id": 1905805,
+     "title": "State comptroller.",
+     "matched": false
+    },
+    {
+     "number": "SB 222",
+     "bill_id": 1905512,
+     "title": "Civil legal aid fund.",
+     "matched": false
+    },
+    {
+     "number": "SB 231",
+     "bill_id": 1905574,
+     "title": "Various corrections matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 249",
+     "bill_id": 1911333,
+     "title": "Teacher compensation.",
+     "matched": false
+    },
+    {
+     "number": "SB 255",
+     "bill_id": 1911172,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 259",
+     "bill_id": 1910696,
+     "title": "Law enforcement procedures.",
+     "matched": false
+    },
+    {
+     "number": "SB 280",
+     "bill_id": 1911742,
+     "title": "Deer hunting.",
+     "matched": false
+    },
+    {
+     "number": "SB 281",
+     "bill_id": 1911808,
+     "title": "Expungement.",
+     "matched": false
+    },
+    {
+     "number": "SB 287",
+     "bill_id": 1911470,
+     "title": "School board matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 289",
+     "bill_id": 1911605,
+     "title": "Unlawful discrimination.",
+     "matched": false
+    },
+    {
+     "number": "SB 306",
+     "bill_id": 1912106,
+     "title": "Film and media production tax credit.",
+     "matched": false
+    },
+    {
+     "number": "SB 314",
+     "bill_id": 1912249,
+     "title": "Tax exemption for eligible events.",
+     "matched": false
+    },
+    {
+     "number": "SB 318",
+     "bill_id": 1912144,
+     "title": "Required disclosures and access of foreign media.",
+     "matched": false
+    },
+    {
+     "number": "SB 324",
+     "bill_id": 1912274,
+     "title": "Criminal procedures.",
+     "matched": false
+    },
+    {
+     "number": "SB 331",
+     "bill_id": 1912283,
+     "title": "Amended registration.",
+     "matched": false
+    },
+    {
+     "number": "SB 351",
+     "bill_id": 1912341,
+     "title": "Municipal parks and recreation board.",
+     "matched": false
+    },
+    {
+     "number": "SB 358",
+     "bill_id": 1912200,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 365",
+     "bill_id": 1912174,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 366",
+     "bill_id": 1912045,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 371",
+     "bill_id": 1912332,
+     "title": "Workforce matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 373",
+     "bill_id": 1912155,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 389",
+     "bill_id": 1912104,
+     "title": "Annexation of fire protection district territory.",
+     "matched": false
+    },
+    {
+     "number": "SB 405",
+     "bill_id": 1912214,
+     "title": "Labor organization membership.",
+     "matched": false
+    },
+    {
+     "number": "SB 409",
+     "bill_id": 1912209,
+     "title": "Employee absence for certain meetings.",
+     "matched": false
+    },
+    {
+     "number": "SB 420",
+     "bill_id": 1915190,
+     "title": "Transfer of high risk persons from county jail.",
+     "matched": false
+    },
+    {
+     "number": "SB 421",
+     "bill_id": 1915191,
+     "title": "IURC matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 422",
+     "bill_id": 1915192,
+     "title": "Advanced transmission technologies.",
+     "matched": false
+    },
+    {
+     "number": "SB 423",
+     "bill_id": 1915193,
+     "title": "Small modular nuclear reactor pilot program.",
+     "matched": false
+    },
+    {
+     "number": "SB 424",
+     "bill_id": 1915194,
+     "title": "Small modular nuclear reactor development costs.",
+     "matched": false
+    },
+    {
+     "number": "SB 425",
+     "bill_id": 1915195,
+     "title": "Energy production zones.",
+     "matched": false
+    },
+    {
+     "number": "SB 426",
+     "bill_id": 1915196,
+     "title": "Water utilities.",
+     "matched": false
+    },
+    {
+     "number": "SB 431",
+     "bill_id": 1915201,
+     "title": "Construction of data center by foreign adversary.",
+     "matched": false
+    },
+    {
+     "number": "SB 433",
+     "bill_id": 1915203,
+     "title": "Veteran service officers.",
+     "matched": false
+    },
+    {
+     "number": "SB 442",
+     "bill_id": 1915212,
+     "title": "Instruction on human sexuality.",
+     "matched": false
+    },
+    {
+     "number": "SB 448",
+     "bill_id": 1915218,
+     "title": "Higher education and workforce development matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 450",
+     "bill_id": 1915220,
+     "title": "Article V convention.",
+     "matched": false
+    },
+    {
+     "number": "SB 451",
+     "bill_id": 1915221,
+     "title": "Income tax rate.",
+     "matched": false
+    },
+    {
+     "number": "SB 453",
+     "bill_id": 1915223,
+     "title": "Various tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 457",
+     "bill_id": 1915227,
+     "title": "Carbon dioxide sequestration.",
+     "matched": false
+    },
+    {
+     "number": "SB 459",
+     "bill_id": 1915229,
+     "title": "Environmental matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 461",
+     "bill_id": 1915231,
+     "title": "Grain indemnity.",
+     "matched": false
+    },
+    {
+     "number": "SB 462",
+     "bill_id": 1915232,
+     "title": "Behavior analysts.",
+     "matched": false
+    },
+    {
+     "number": "SB 463",
+     "bill_id": 1915233,
+     "title": "Child care matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 464",
+     "bill_id": 1915234,
+     "title": "Financial institutions and consumer credit.",
+     "matched": false
+    },
+    {
+     "number": "SB 468",
+     "bill_id": 1915238,
+     "title": "Midwest continental divide commission.",
+     "matched": false
+    },
+    {
+     "number": "SB 472",
+     "bill_id": 1915242,
+     "title": "Cybersecurity.",
+     "matched": false
+    },
+    {
+     "number": "SB 473",
+     "bill_id": 1915243,
+     "title": "Various health care matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 475",
+     "bill_id": 1915245,
+     "title": "Physician noncompete agreements.",
+     "matched": false
+    },
+    {
+     "number": "SB 477",
+     "bill_id": 1915247,
+     "title": "Low head dams.",
+     "matched": false
+    },
+    {
+     "number": "SB 480",
+     "bill_id": 1915249,
+     "title": "Prior authorization.",
+     "matched": false
+    },
+    {
+     "number": "SB 482",
+     "bill_id": 1915251,
+     "title": "Absenteeism and student discipline.",
+     "matched": false
+    },
+    {
+     "number": "SB 484",
+     "bill_id": 1915253,
+     "title": "Recreational vehicle dealers.",
+     "matched": false
+    },
+    {
+     "number": "SB 486",
+     "bill_id": 1915255,
+     "title": "Family and social services matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 491",
+     "bill_id": 1917615,
+     "title": "Annexation of property for an industrial park.",
+     "matched": false
+    },
+    {
+     "number": "SB 498",
+     "bill_id": 1917135,
+     "title": "Child services.",
+     "matched": false
+    },
+    {
+     "number": "SB 502",
+     "bill_id": 1917488,
+     "title": "Attachments to utility poles.",
+     "matched": false
+    },
+    {
+     "number": "SB 505",
+     "bill_id": 1920731,
+     "title": "Emergency transport to appropriate facility.",
+     "matched": false
+    },
+    {
+     "number": "SB 516",
+     "bill_id": 1920025,
+     "title": "Economic development.",
+     "matched": false
+    },
+    {
+     "number": "SB 520",
+     "bill_id": 1920218,
+     "title": "Perpetual care fund deposits for columbariums.",
+     "matched": false
+    },
+    {
+     "number": "SB 524",
+     "bill_id": 1920621,
+     "title": "The practice of law.",
+     "matched": false
+    },
+    {
+     "number": "SB 525",
+     "bill_id": 1920461,
+     "title": "Annexation.",
+     "matched": false
+    },
+    {
+     "number": "SB 526",
+     "bill_id": 1920500,
+     "title": "Absentee ballot retraction.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2234,
+   "name": "2026 Regular Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 742,
+   "title_screen_matches": 5,
+   "passed_matches": 2,
+   "matches": [
+    {
+     "number": "HB 1001",
+     "bill_id": 2068139,
+     "title": "Housing matters.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 73",
+     "last_action_date": "2026-03-04",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1333",
+     "bill_id": 2065736,
+     "title": "Land use and development.",
+     "status": 2,
+     "passed": false,
+     "last_action": "First reading: referred to Committee on Utilities",
+     "last_action_date": "2026-02-05",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "SB 54",
+     "bill_id": 2056301,
+     "title": "Zoning overlay districts for solar projects.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Senator Byrne added as second author",
+     "last_action_date": "2026-01-06",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 2066497,
+     "title": "Development of affordable housing.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Senator Jackson L added as coauthor",
+     "last_action_date": "2026-01-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 285",
+     "bill_id": 2069275,
+     "title": "Housing matters.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Public Law 138",
+     "last_action_date": "2026-03-05",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 163,
+   "passed": [
+    {
+     "number": "HB 1001",
+     "bill_id": 2068139,
+     "title": "Housing matters.",
+     "matched": true
+    },
+    {
+     "number": "HB 1002",
+     "bill_id": 2068279,
+     "title": "Electric utility affordability.",
+     "matched": false
+    },
+    {
+     "number": "HB 1003",
+     "bill_id": 2068336,
+     "title": "Boards and commissions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1004",
+     "bill_id": 2068176,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1018",
+     "bill_id": 2054896,
+     "title": "School age child care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1019",
+     "bill_id": 2054684,
+     "title": "Constitutional amendment ballot question.",
+     "matched": false
+    },
+    {
+     "number": "HB 1029",
+     "bill_id": 2055024,
+     "title": "Alzheimer's disease and dementia education.",
+     "matched": false
+    },
+    {
+     "number": "HB 1031",
+     "bill_id": 2054626,
+     "title": "County coroners.",
+     "matched": false
+    },
+    {
+     "number": "HB 1033",
+     "bill_id": 2054726,
+     "title": "Various judicial matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1035",
+     "bill_id": 2055045,
+     "title": "Permissible unsupervised activity.",
+     "matched": false
+    },
+    {
+     "number": "HB 1036",
+     "bill_id": 2054961,
+     "title": "Children in need of services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1038",
+     "bill_id": 2054706,
+     "title": "Gaming matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1042",
+     "bill_id": 2055924,
+     "title": "Regulation and investment of cryptocurrency.",
+     "matched": false
+    },
+    {
+     "number": "HB 1044",
+     "bill_id": 2055903,
+     "title": "Insurance coverage for public safety employees.",
+     "matched": false
+    },
+    {
+     "number": "HB 1048",
+     "bill_id": 2057027,
+     "title": "VFD clothing and automobile allowances.",
+     "matched": false
+    },
+    {
+     "number": "HB 1052",
+     "bill_id": 2057080,
+     "title": "Various administrative law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1056",
+     "bill_id": 2057052,
+     "title": "Resisting law enforcement conflict resolution.",
+     "matched": false
+    },
+    {
+     "number": "HB 1058",
+     "bill_id": 2057109,
+     "title": "Annexation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1062",
+     "bill_id": 2056996,
+     "title": "Wake boarding and wake surfing.",
+     "matched": false
+    },
+    {
+     "number": "HB 1088",
+     "bill_id": 2061479,
+     "title": "Technical corrections.",
+     "matched": false
+    },
+    {
+     "number": "HB 1092",
+     "bill_id": 2061439,
+     "title": "Child services matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1098",
+     "bill_id": 2061504,
+     "title": "Work based learning liability.",
+     "matched": false
+    },
+    {
+     "number": "HB 1114",
+     "bill_id": 2061514,
+     "title": "Coverage for certain cancer prescriptions.",
+     "matched": false
+    },
+    {
+     "number": "HB 1115",
+     "bill_id": 2061524,
+     "title": "Homeowners association governance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1116",
+     "bill_id": 2061519,
+     "title": "Virtual currency kiosks.",
+     "matched": false
+    },
+    {
+     "number": "HB 1131",
+     "bill_id": 2061467,
+     "title": "Licensed estheticians and electrologists.",
+     "matched": false
+    },
+    {
+     "number": "HB 1145",
+     "bill_id": 2061530,
+     "title": "Thirteenth check.",
+     "matched": false
+    },
+    {
+     "number": "HB 1147",
+     "bill_id": 2061466,
+     "title": "Licensure of certified public accountants.",
+     "matched": false
+    },
+    {
+     "number": "HB 1150",
+     "bill_id": 2061517,
+     "title": "Local regulation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1152",
+     "bill_id": 2061509,
+     "title": "Homeowners association matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1153",
+     "bill_id": 2061525,
+     "title": "Auto dealer matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1155",
+     "bill_id": 2061507,
+     "title": "Traffic enforcement.",
+     "matched": false
+    },
+    {
+     "number": "HB 1161",
+     "bill_id": 2061451,
+     "title": "Local government matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1165",
+     "bill_id": 2065040,
+     "title": "Various animal related matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1177",
+     "bill_id": 2065073,
+     "title": "Child care assistance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1184",
+     "bill_id": 2065164,
+     "title": "Towing matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1192",
+     "bill_id": 2065150,
+     "title": "Seed laws.",
+     "matched": false
+    },
+    {
+     "number": "HB 1193",
+     "bill_id": 2065176,
+     "title": "Civil rights commission.",
+     "matched": false
+    },
+    {
+     "number": "HB 1195",
+     "bill_id": 2065181,
+     "title": "High school equivalency programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1200",
+     "bill_id": 2065044,
+     "title": "Bureau of motor vehicles.",
+     "matched": false
+    },
+    {
+     "number": "HB 1202",
+     "bill_id": 2065116,
+     "title": "Various public safety matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1210",
+     "bill_id": 2065105,
+     "title": "Department of local government finance.",
+     "matched": false
+    },
+    {
+     "number": "HB 1230",
+     "bill_id": 2065050,
+     "title": "Professional licensing agency.",
+     "matched": false
+    },
+    {
+     "number": "HB 1242",
+     "bill_id": 2065155,
+     "title": "Education reports.",
+     "matched": false
+    },
+    {
+     "number": "HB 1248",
+     "bill_id": 2065206,
+     "title": "Advanced DNA testing for cold cases.",
+     "matched": false
+    },
+    {
+     "number": "HB 1249",
+     "bill_id": 2065174,
+     "title": "Various criminal law matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1250",
+     "bill_id": 2065180,
+     "title": "Public safety procedures.",
+     "matched": false
+    },
+    {
+     "number": "HB 1252",
+     "bill_id": 2065106,
+     "title": "Broker companies.",
+     "matched": false
+    },
+    {
+     "number": "HB 1254",
+     "bill_id": 2065069,
+     "title": "Various dental matters; respiratory care.",
+     "matched": false
+    },
+    {
+     "number": "HB 1257",
+     "bill_id": 2065095,
+     "title": "Child services matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1258",
+     "bill_id": 2065100,
+     "title": "Crimes of violence.",
+     "matched": false
+    },
+    {
+     "number": "HB 1260",
+     "bill_id": 2065184,
+     "title": "Various insurance matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1266",
+     "bill_id": 2065522,
+     "title": "Department of education and education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1267",
+     "bill_id": 2065529,
+     "title": "State board of accounts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1268",
+     "bill_id": 2065534,
+     "title": "Indiana defense matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1271",
+     "bill_id": 2065548,
+     "title": "Payment of health claims.",
+     "matched": false
+    },
+    {
+     "number": "HB 1273",
+     "bill_id": 2065552,
+     "title": "Requirements for proxy advisors.",
+     "matched": false
+    },
+    {
+     "number": "HB 1274",
+     "bill_id": 2065551,
+     "title": "Insurance mandated gun free zone notices.",
+     "matched": false
+    },
+    {
+     "number": "HB 1277",
+     "bill_id": 2065520,
+     "title": "Health and human services matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1278",
+     "bill_id": 2065559,
+     "title": "Nursing matters; education programs.",
+     "matched": false
+    },
+    {
+     "number": "HB 1286",
+     "bill_id": 2065538,
+     "title": "Military protective order.",
+     "matched": false
+    },
+    {
+     "number": "HB 1296",
+     "bill_id": 2065521,
+     "title": "Mental health services.",
+     "matched": false
+    },
+    {
+     "number": "HB 1302",
+     "bill_id": 2065531,
+     "title": "Various labor and safety matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1303",
+     "bill_id": 2065533,
+     "title": "Sex crimes and child safety.",
+     "matched": false
+    },
+    {
+     "number": "HB 1307",
+     "bill_id": 2065513,
+     "title": "Department of child services ombudsman.",
+     "matched": false
+    },
+    {
+     "number": "HB 1325",
+     "bill_id": 2065850,
+     "title": "Special education.",
+     "matched": false
+    },
+    {
+     "number": "HB 1336",
+     "bill_id": 2065826,
+     "title": "Securities and investment adviser representatives.",
+     "matched": false
+    },
+    {
+     "number": "HB 1342",
+     "bill_id": 2065707,
+     "title": "County commissioner districts.",
+     "matched": false
+    },
+    {
+     "number": "HB 1343",
+     "bill_id": 2065798,
+     "title": "Public safety matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1348",
+     "bill_id": 2065791,
+     "title": "Regulation of grease control equipment.",
+     "matched": false
+    },
+    {
+     "number": "HB 1355",
+     "bill_id": 2067283,
+     "title": "Confined feeding operations.",
+     "matched": false
+    },
+    {
+     "number": "HB 1357",
+     "bill_id": 2066928,
+     "title": "Child services provider background checks.",
+     "matched": false
+    },
+    {
+     "number": "HB 1358",
+     "bill_id": 2066964,
+     "title": "Indiana department of health.",
+     "matched": false
+    },
+    {
+     "number": "HB 1360",
+     "bill_id": 2067404,
+     "title": "Access to public records.",
+     "matched": false
+    },
+    {
+     "number": "HB 1361",
+     "bill_id": 2066954,
+     "title": "Fertilizer.",
+     "matched": false
+    },
+    {
+     "number": "HB 1368",
+     "bill_id": 2067071,
+     "title": "Carbon.",
+     "matched": false
+    },
+    {
+     "number": "HB 1377",
+     "bill_id": 2067200,
+     "title": "Straight ticket voting.",
+     "matched": false
+    },
+    {
+     "number": "HB 1389",
+     "bill_id": 2067221,
+     "title": "Adoption and foster care matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1406",
+     "bill_id": 2067464,
+     "title": "Tax and fiscal matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1408",
+     "bill_id": 2068326,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "HB 1423",
+     "bill_id": 2068307,
+     "title": "Indianapolis public education corporation.",
+     "matched": false
+    },
+    {
+     "number": "HB 1424",
+     "bill_id": 2068318,
+     "title": "Farm and homestead food sales.",
+     "matched": false
+    },
+    {
+     "number": "HB 1429",
+     "bill_id": 2068075,
+     "title": "Appraiser statute of limitations.",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 2066563,
+     "title": "Human services matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 2066474,
+     "title": "Bail procedures.",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 2066520,
+     "title": "Constitutional amendment ballot language.",
+     "matched": false
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 2068520,
+     "title": "Various fiscal matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 2068882,
+     "title": "Suspension of permit.",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 2056216,
+     "title": "Extension of water or wastewater mains.",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 2056346,
+     "title": "Victim impact statements.",
+     "matched": false
+    },
+    {
+     "number": "SB 12",
+     "bill_id": 2056443,
+     "title": "Prohibition of ranked choice voting.",
+     "matched": false
+    },
+    {
+     "number": "SB 13",
+     "bill_id": 2056266,
+     "title": "Motor vehicle equipment requirements.",
+     "matched": false
+    },
+    {
+     "number": "SB 14",
+     "bill_id": 2056382,
+     "title": "Pension matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 2056378,
+     "title": "Foster youth.",
+     "matched": false
+    },
+    {
+     "number": "SB 23",
+     "bill_id": 2056321,
+     "title": "Alcoholic beverage permits for county fairs.",
+     "matched": false
+    },
+    {
+     "number": "SB 25",
+     "bill_id": 2056471,
+     "title": "School board candidates.",
+     "matched": false
+    },
+    {
+     "number": "SB 27",
+     "bill_id": 2056332,
+     "title": "Stadium authority.",
+     "matched": false
+    },
+    {
+     "number": "SB 55",
+     "bill_id": 2056335,
+     "title": "Agricultural programs.",
+     "matched": false
+    },
+    {
+     "number": "SB 56",
+     "bill_id": 2056428,
+     "title": "Veterinary licensing.",
+     "matched": false
+    },
+    {
+     "number": "SB 59",
+     "bill_id": 2056318,
+     "title": "Notice of annexation [word withheld under the repository rules] meetings.",
+     "matched": false
+    },
+    {
+     "number": "SB 71",
+     "bill_id": 2056475,
+     "title": "Various probate matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 76",
+     "bill_id": 2056576,
+     "title": "Immigration matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 78",
+     "bill_id": 2056593,
+     "title": "Wireless communication device policy.",
+     "matched": false
+    },
+    {
+     "number": "SB 80",
+     "bill_id": 2056460,
+     "title": "Code publication.",
+     "matched": false
+    },
+    {
+     "number": "SB 88",
+     "bill_id": 2056668,
+     "title": "Education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 89",
+     "bill_id": 2057762,
+     "title": "Three-way permits.",
+     "matched": false
+    },
+    {
+     "number": "SB 90",
+     "bill_id": 2057726,
+     "title": "Consent for pelvic, prostate, and rectal exams.",
+     "matched": false
+    },
+    {
+     "number": "SB 91",
+     "bill_id": 2057562,
+     "title": "Syringe exchange program.",
+     "matched": false
+    },
+    {
+     "number": "SB 92",
+     "bill_id": 2057740,
+     "title": "Community corrections trust funds.",
+     "matched": false
+    },
+    {
+     "number": "SB 112",
+     "bill_id": 2057734,
+     "title": "Candidacy documents.",
+     "matched": false
+    },
+    {
+     "number": "SB 113",
+     "bill_id": 2057639,
+     "title": "Elections matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 119",
+     "bill_id": 2057697,
+     "title": "Grooming.",
+     "matched": false
+    },
+    {
+     "number": "SB 139",
+     "bill_id": 2061457,
+     "title": "Jury duty exemption for women breastfeeding.",
+     "matched": false
+    },
+    {
+     "number": "SB 140",
+     "bill_id": 2061462,
+     "title": "Public safety.",
+     "matched": false
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 2061526,
+     "title": "Tobacco, e-liquid, and vapor devices.",
+     "matched": false
+    },
+    {
+     "number": "SB 148",
+     "bill_id": 2064855,
+     "title": "Indiana crime guns task force.",
+     "matched": false
+    },
+    {
+     "number": "SB 160",
+     "bill_id": 2064841,
+     "title": "Public safety.",
+     "matched": false
+    },
+    {
+     "number": "SB 162",
+     "bill_id": 2064866,
+     "title": "Department of workforce development.",
+     "matched": false
+    },
+    {
+     "number": "SB 163",
+     "bill_id": 2064867,
+     "title": "Various property tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 164",
+     "bill_id": 2064860,
+     "title": "Study of community or urban microfarming.",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 2061430,
+     "title": "Reorganization of consumer lending laws.",
+     "matched": false
+    },
+    {
+     "number": "SB 171",
+     "bill_id": 2064838,
+     "title": "Family and children matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 2065154,
+     "title": "Shooting ranges.",
+     "matched": false
+    },
+    {
+     "number": "SB 179",
+     "bill_id": 2065170,
+     "title": "Indiana department of transportation.",
+     "matched": false
+    },
+    {
+     "number": "SB 180",
+     "bill_id": 2065113,
+     "title": "Various health care matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 185",
+     "bill_id": 2065149,
+     "title": "Alcohol and tobacco matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 189",
+     "bill_id": 2065861,
+     "title": "Nonparticipating providers.",
+     "matched": false
+    },
+    {
+     "number": "SB 191",
+     "bill_id": 2065065,
+     "title": "Electronic record of confidential address.",
+     "matched": false
+    },
+    {
+     "number": "SB 199",
+     "bill_id": 2065066,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 200",
+     "bill_id": 2065869,
+     "title": "Public school matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 204",
+     "bill_id": 2068716,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 212",
+     "bill_id": 2065561,
+     "title": "State income tax conformity.",
+     "matched": false
+    },
+    {
+     "number": "SB 214",
+     "bill_id": 2068594,
+     "title": "Department of workforce development.",
+     "matched": false
+    },
+    {
+     "number": "SB 222",
+     "bill_id": 2068629,
+     "title": "Family and social services administration matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 224",
+     "bill_id": 2068612,
+     "title": "Department of natural resources.",
+     "matched": false
+    },
+    {
+     "number": "SB 225",
+     "bill_id": 2066659,
+     "title": "Health matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 226",
+     "bill_id": 2068577,
+     "title": "Indiana department of administration.",
+     "matched": false
+    },
+    {
+     "number": "SB 227",
+     "bill_id": 2068759,
+     "title": "Counter action against unmanned aircraft systems (UAS).",
+     "matched": false
+    },
+    {
+     "number": "SB 228",
+     "bill_id": 2068796,
+     "title": "Midwest continental divide commission.",
+     "matched": false
+    },
+    {
+     "number": "SB 230",
+     "bill_id": 2068705,
+     "title": "Department of agriculture.",
+     "matched": false
+    },
+    {
+     "number": "SB 232",
+     "bill_id": 2068493,
+     "title": "Real property appraisals.",
+     "matched": false
+    },
+    {
+     "number": "SB 233",
+     "bill_id": 2068545,
+     "title": "Powers and duties of the election commission.",
+     "matched": false
+    },
+    {
+     "number": "SB 239",
+     "bill_id": 2066542,
+     "title": "Various education matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 240",
+     "bill_id": 2068676,
+     "title": "Surplus interconnection service.",
+     "matched": false
+    },
+    {
+     "number": "SB 241",
+     "bill_id": 2068838,
+     "title": "Utility service enhancement improvement costs.",
+     "matched": false
+    },
+    {
+     "number": "SB 243",
+     "bill_id": 2070918,
+     "title": "Various tax matters.",
+     "matched": false
+    },
+    {
+     "number": "SB 245",
+     "bill_id": 2068583,
+     "title": "Tip pooling.",
+     "matched": false
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 2068872,
+     "title": "Redaction of court records.",
+     "matched": false
+    },
+    {
+     "number": "SB 249",
+     "bill_id": 2068623,
+     "title": "State chemist.",
+     "matched": false
+    },
+    {
+     "number": "SB 254",
+     "bill_id": 2068729,
+     "title": "Ivy Tech Community College.",
+     "matched": false
+    },
+    {
+     "number": "SB 256",
+     "bill_id": 2068765,
+     "title": "Foreign agent registration, foreign terrorist organizations, and foreign adversaries.",
+     "matched": false
+    },
+    {
+     "number": "SB 258",
+     "bill_id": 2068504,
+     "title": "Nuclear facility permits.",
+     "matched": false
+    },
+    {
+     "number": "SB 259",
+     "bill_id": 2068806,
+     "title": "Partnership composite returns.",
+     "matched": false
+    },
+    {
+     "number": "SB 261",
+     "bill_id": 2068791,
+     "title": "Criminal vandalism.",
+     "matched": false
+    },
+    {
+     "number": "SB 262",
+     "bill_id": 2068687,
+     "title": "INSPECT program.",
+     "matched": false
+    },
+    {
+     "number": "SB 270",
+     "bill_id": 2068451,
+     "title": "Township mergers.",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 2068486,
+     "title": "Telecommunications wire and valuable metal dealers.",
+     "matched": false
+    },
+    {
+     "number": "SB 277",
+     "bill_id": 2068440,
+     "title": "Indiana department of environmental management.",
+     "matched": false
+    },
+    {
+     "number": "SB 282",
+     "bill_id": 2069272,
+     "title": "Compounding drugs; registration of medical spas.",
+     "matched": false
+    },
+    {
+     "number": "SB 284",
+     "bill_id": 2069274,
+     "title": "Law enforcement civilian oversight boards.",
+     "matched": false
+    },
+    {
+     "number": "SB 285",
+     "bill_id": 2069275,
+     "title": "Housing matters.",
+     "matched": true
+    },
+    {
+     "number": "SB 291",
+     "bill_id": 2069282,
+     "title": "Court security.",
+     "matched": false
+    },
+    {
+     "number": "SB 293",
+     "bill_id": 2070877,
+     "title": "Pharmacist licensure.",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {},
+ "texts": {
+  "2023-HB1005": {
+   "number": "HB 1005",
+   "session": "2023 Regular Session",
+   "title": "Housing.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-05-04",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1005/2023",
+   "state_url": "https://iga.in.gov/legislative/2023/bills/house/1005/details",
+   "history_last": [
+    {
+     "date": "2023-04-28",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-05-01",
+     "action": "Signed by the Speaker"
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2023-05-04",
+     "action": "Public Law 204"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#1.INTR"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#2.COMH"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-02-02",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#3.COMH"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#4.COMS"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-04-03",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#5.ENGS"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-25",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1005/#6.ENRS"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-25",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/legislative/2023/bills/house/1005/#6.ENRS",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2023-HB1132": {
+   "number": "HB 1132",
+   "session": "2023 Regular Session",
+   "title": "Land use task force.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-05-01",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1132/2023",
+   "state_url": "https://iga.in.gov/legislative/2023/bills/house/1132/details",
+   "history_last": [
+    {
+     "date": "2023-04-21",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2023-04-26",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-05-01",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2023-05-01",
+     "action": "Public Law 124"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1132/#1.INTR"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1132/#2.COMH"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-13",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1132/#3.ENGH"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-03-30",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1132/#4.COMS"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-11",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1132/#5.ENRS"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-11",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/legislative/2023/bills/house/1132/#5.ENRS",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2023-HB1157": {
+   "number": "HB 1157",
+   "session": "2023 Regular Session",
+   "title": "Residential housing development program.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-05-01",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1157/2023",
+   "state_url": "https://iga.in.gov/legislative/2023/bills/house/1157/details",
+   "history_last": [
+    {
+     "date": "2023-04-21",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2023-04-26",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-05-01",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2023-05-01",
+     "action": "Public Law 126"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#1.INTR"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-01-31",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#2.COMH"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-02-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#3.COMH"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-03-23",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#4.COMS"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-04-04",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#5.COMS"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-18",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/house/1157/#6.ENRS"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-18",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/legislative/2023/bills/house/1157/#6.ENRS",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2023-SB15": {
+   "number": "SB 15",
+   "session": "2023 Regular Session",
+   "title": "Housing authority commissioner compensation.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-04-20",
+   "legiscan_url": "https://legiscan.com/IN/bill/SB0015/2023",
+   "state_url": "https://iga.in.gov/legislative/2023/bills/senate/15/details",
+   "history_last": [
+    {
+     "date": "2023-04-11",
+     "action": "Signed by the Speaker"
+    },
+    {
+     "date": "2023-04-17",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-04-20",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2023-04-20",
+     "action": "Public Law 16"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/15/#1.INTR"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/15/#2.COMS"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/15/#3.COMH"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-05",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/15/#4.ENRH"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-05",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/legislative/2023/bills/senate/15/#4.ENRH",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2023-SB332": {
+   "number": "SB 332",
+   "session": "2023 Regular Session",
+   "title": "Planning and zoning affecting military bases.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-04-20",
+   "legiscan_url": "https://legiscan.com/IN/bill/SB0332/2023",
+   "state_url": "https://iga.in.gov/legislative/2023/bills/senate/332/details",
+   "history_last": [
+    {
+     "date": "2023-04-11",
+     "action": "Signed by the Speaker"
+    },
+    {
+     "date": "2023-04-18",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2023-04-20",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2023-04-20",
+     "action": "Public Law 43"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-12",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/332/#1.INTR"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/332/#2.COMS"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-02",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/332/#3.ENGS"
+    },
+    {
+     "type": "Amended",
+     "date": "2023-03-14",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/332/#4.COMH"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-04-05",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/legislative/2023/bills/senate/332/#5.ENRH"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-04-05",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/legislative/2023/bills/senate/332/#5.ENRH",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2024-HB1387": {
+   "number": "HB 1387",
+   "session": "2024 Regular Session",
+   "title": "Housing development.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-03-12",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1387/2024",
+   "state_url": "https://iga.in.gov/legislative/2024/bills/house/1387/details",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2024-03-08",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2024-03-12",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2024-03-12",
+     "action": "Public Law 90"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-11",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.01.INTR.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-23",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.02.COMH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-01-30",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.03.COMH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2024-02-22",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.04.COMS.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.05.ENRS.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-04",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/pdf-documents/123/2024/house/bills/HB1387/HB1387.05.ENRS.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2025-HB1005": {
+   "number": "HB 1005",
+   "session": "2025 Regular Session",
+   "title": "Housing and building matters.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-05-01",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1005/2025",
+   "state_url": "https://iga.in.gov/legislative/2025/bills/house/1005/details",
+   "history_last": [
+    {
+     "date": "2025-04-21",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2025-04-23",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-01",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2025-05-01",
+     "action": "Public Law 146"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-14",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.01.INTR.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-01-27",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.02.COMH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-06",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.03.COMH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.04.COMS.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-16",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.05.ENRS.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-16",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1005/HB1005.05.ENRS.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2025-HB1477": {
+   "number": "HB 1477",
+   "session": "2025 Regular Session",
+   "title": "Mobile home communities and manufactured homes.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-05-01",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1477/2025",
+   "state_url": "https://iga.in.gov/legislative/2025/bills/house/1477/details",
+   "history_last": [
+    {
+     "date": "2025-04-22",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2025-04-23",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2025-05-01",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2025-05-01",
+     "action": "Public Law 175"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-14",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.01.INTR.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-02-11",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.02.COMH.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-02-13",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.03.ENGH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2025-03-27",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.04.COMS.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-17",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.05.ENRS.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-17",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1477/HB1477.05.ENRS.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2026-HB1001": {
+   "number": "HB 1001",
+   "session": "2026 Regular Session",
+   "title": "Housing matters.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-03-04",
+   "legiscan_url": "https://legiscan.com/IN/bill/HB1001/2026",
+   "state_url": "https://iga.in.gov/legislative/2026/bills/house/1001/details",
+   "history_last": [
+    {
+     "date": "2026-02-27",
+     "action": "Signed by the President Pro Tempore"
+    },
+    {
+     "date": "2026-02-27",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2026-03-04",
+     "action": "Public Law 73"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-08",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.01.INTR.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-20",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.02.COMH.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.03.ENGH.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.04.COMS.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.05.ENGS.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-02-25",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-02-25",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/pdf-documents/124/2026/house/bills/HB1001/HB1001.06.ENRS.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2026-SB285": {
+   "number": "SB 285",
+   "session": "2026 Regular Session",
+   "title": "Housing matters.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-03-05",
+   "legiscan_url": "https://legiscan.com/IN/bill/SB0285/2026",
+   "state_url": "https://iga.in.gov/legislative/2026/bills/senate/285/details",
+   "history_last": [
+    {
+     "date": "2026-02-27",
+     "action": "Signed by the Speaker"
+    },
+    {
+     "date": "2026-02-27",
+     "action": "Signed by the President of the Senate"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Signed by the Governor"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Public Law 138"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-09",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.01.INTR.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-01-15",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.02.COMS.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.03.ENGS.pdf"
+    },
+    {
+     "type": "Comm Sub",
+     "date": "2026-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.04.COMH.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.05.ENGH.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-02-26",
+     "mime": "application/pdf",
+     "state_link": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.06.ENRH.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-02-26",
+   "mime": "application/pdf",
+   "url": "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.06.ENRH.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  }
+ },
+ "finished_utc": "2026-12-13T01:18:31Z"
+}

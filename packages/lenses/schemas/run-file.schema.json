@@ -164,7 +164,8 @@
           "$ref": "#/$defs/range"
          },
          {
-          "type": "null"
+          "type": "null",
+          "description": "D-544: no figure for this scenario in this state (the run marks it not available, D-448); the lenses compute no result for it"
          }
         ],
         "description": "null only where the run publishes the scenario with no figure (not_available, e.g. rail stations listed by address only)"
@@ -201,7 +202,8 @@
            "$ref": "#/$defs/range"
           },
           {
-           "type": "null"
+           "type": "null",
+           "description": "D-544: no figure for this scenario in this state (the run marks it not available, D-448); the lenses compute no result for it"
           }
          ],
          "description": "null only where the run publishes the scenario with no figure (not_available, e.g. rail stations listed by address only)"

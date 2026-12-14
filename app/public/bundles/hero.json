@@ -202,9 +202,9 @@
   },
   "published_ME": {
    "path": "docs/generated/runs/me.json",
-   "run_id": "fab3e4ac5855",
-   "sha256": "fc46e69c2fc984d832505a1f978d84c867d98d29d2d3180ebedb548bcefb28db",
-   "bytes": 10291,
+   "run_id": "0c67367fe078",
+   "sha256": "fd1ed33c1dc0005061de9d566bfdb01f738f5fea493882f76722c3efe1ce879c",
+   "bytes": 10320,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
    "committed": true
@@ -454,8 +454,8 @@
   },
   "published_WY": {
    "path": "docs/generated/runs/wy.json",
-   "run_id": "b613aba3585f",
-   "sha256": "308ba47be4b575e8d38e0d969c4625b5e218de8efa5745e731c0386d140fe9ab",
+   "run_id": "33e0860836b3",
+   "sha256": "68ec9889ecdfa8322837d4cd912169ad621fbfbf552d716540834889489b2645",
    "bytes": 10289,
    "draws": 5000,
    "basis": "published production run (committed run extract, 5,000 draws)",
@@ -681,9 +681,9 @@
    "name": "Maine",
    "run": "published_ME",
    "pointer": "/baseline/five_year_total",
-   "p10": 29272,
-   "p50": 36329,
-   "p90": 51558
+   "p10": 29704,
+   "p50": 36865,
+   "p90": 52416
   },
   {
    "abbr": "MI",
@@ -933,9 +933,9 @@
    "name": "Wyoming",
    "run": "published_WY",
    "pointer": "/baseline/five_year_total",
-   "p10": 8897,
-   "p50": 12032,
-   "p90": 20566
+   "p10": 9014,
+   "p50": 12199,
+   "p90": 20771
   }
  ],
  "baselines_missing": [],
