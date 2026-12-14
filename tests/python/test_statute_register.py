@@ -52,3 +52,12 @@ def test_overall_verdict_is_worst_claim():
                     {"verdict": "not enacted", "quotes": []},
                     {"verdict": "unverified, secondary only", "estimate": True, "quotes": []}]}
     assert any("worst claim verdict 'not enacted'" in x for x in sr.validate([e]))
+
+
+def test_fl_sb1730_religious_parcels_are_may_approve_not_by_right():
+    """SB 1730 (2025) puts religious-institution parcels in s.125.01055(6) and s.166.04151(6), where the governing
+    body 'may approve' affordable housing: a discretionary approval, which the register must not call by right."""
+    e = next(x for x in REG["statutes"] if x["id"] == "FL-SB1730-2025")
+    notes = e.get("notes", "")
+    assert "may approve" in notes and "not a by-right use" in notes
+    assert "by-right affordable housing on religious" not in json.dumps(e)

@@ -1,0 +1,509 @@
+state: Colorado
+state_fips: "08"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions and the extraordinary sessions of 2023, 2024 and 2025): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (1,916) read by hand for housing laws the rule missed; each passed match's enrolled or chaptered text read by hand, quoting only words in capitals (new material), since words struck through with dashes are deleted and cannot be told apart from existing law in the text layer"
+  result: "One enacted act touches a model lever: HB25-1273 (2025, single exit stairs), which binds municipalities of 100,000 or more served by an accredited fire agency, with codes due by December 1, 2027. Enacted acts that touch a housing lever the model does not run: HB24-1152 (2024, ADUs), HB24-1304 (2024, parking minimums near transit), HB24-1313 (2024, transit-oriented communities), HB24-1007 (2024, occupancy limits), HB23-1255 (2023) and HB25-1093 (2025) on local growth caps, HB24-1107 (2024, judicial review of land use decisions), HB26-1001 (2026, housing on qualifying properties), HB26-1065 (2026, transit and housing investment zones and a new affordable housing credit), HB26-1313 (2026, Proposition 123 commitment targets and fund transfers), HB24-1463 (2024) and HB25-1211 (2025) on special district tap fees, HB25-1272 (2025, construction defect claims), SB25-002 (2025, factory-built structures), HB23-1233 (2023, EV power for multifamily buildings), SB23-166 (2023, wildfire codes, as amended by SB25-142, read inside its entry), HB25-1030 (2025) and SB26-109 (2026) on accessibility codes, HB25-1113 (2025, turf in new multifamily projects), SB24-174 (2024, housing needs assessments), HB23-1304 (2023, Proposition 123 programs), HB24-1316 (2024) and SB26-001 (2026) on the middle income housing credit, and HB24-1434 (2024, the affordable housing credit). Enacted but change no lever: HB23-1068 and HB25-1207 (pets in housing); HB23-1184 and HB26-1120 (property tax); HB23-1232 (spending window of housing grant funds); HB23-1253 (a study task force); HB23-1257 and the mobile home park acts HB24-1294, SB24-183; SB23-001 (state land deals of the collaboration unit); SB23-035 (a middle income housing financing authority); HB24-1052 (senior housing income tax credit); HB24-1091 (owners may use fire hardened materials despite covenants); HB24-1172 (county revitalization authorities); HB24-1175 (a local right of first refusal on multifamily sales); HB24-1308 (affordable housing program administration and reports); HB24-1322 (Medicaid housing services); HB24-1431 and HB25-1168 (housing for survivors of abuse); SB24-179 (floodplain program); SB24-032 (transit use measures); HB25-1019, SB25-245, SB25-313, SB25-006 and HB26-1360 (housing fund administration and investment); HB25-1029 (city park land outside city limits); HB25-1198 (a regional planning roundtable); HB25-1269 (energy rules and a fee for large existing buildings); SB25-180 (state spending limit population count); SB25-182 (embodied carbon incentives); HB26-1045 (disability housing protections); SB26-137 (state rule review); HB26-1269 (transit agency maps and language access); SB26-040 (affordable home ownership program rules); HB26-1145 and HB26-1224 (mobile home park water quality and resident protections); SB26-053 (housing finance authority loans for first responders). The seven 2026 texts first published without a text layer (HB26-1065, HB26-1269, HB26-1313, SB26-040, HB26-1145, HB26-1224, SB26-053) were read in full in review."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the General Assembly's enrolled and chaptered texts on leg.colorado.gov and content.leg.colorado.gov."
+laws:
+  - id: CO-HB25-1273-2025
+    reach: "each municipality that both has a population of 100,000 or more and is served by a fire protection district, fire department or fire authority accredited by the Commission on Fire Accreditation International that meets the aerial apparatus requirements of its Insurance Services Office rating (the act's subject jurisdiction); the act does not bind other municipalities or counties"
+    mandate: mandate
+    law: "HB25-1273 (2025), Residential Building Stair Modernization"
+    citation: "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037"
+    session_law: "HB25-1273 (2025), Session Laws 2025 ch. 188"
+    status: enacted
+    enacted: "2025-05-13"
+    effective_date: "2027-12-01"
+    effective_basis: "Signed 2025-05-13 (LegiScan history) and in force on signature under its safety clause. New section 31-15-605 (1) requires each subject jurisdiction to adopt the single exit code by December 1, 2027, the date the duty binds and the date used here; the section is repealed July 1, 2037. The chapter number is from the statute register, not the enrolled text."
+    levers: [single_stair]
+    treatment: applied
+    lever_flag: {flag: single-stair, value: co_hb1273}
+    register_id: CO-HB25-1273-2025
+    also_counts: "The variant runs the rule only in the covered share of jurisdictions it assumes. Conditions the act adds (Type I, II or IV construction, no more than four units per story, sprinklers, two-hour rated stairs) are carried by the variant's noncombustible share."
+    text: "2025-HB1273"
+    reading: "By December 1, 2027 the governing body of each subject jurisdiction must adopt a building code that allows a single exit to serve no more than five stories, counting any occupiable roof, in a Group R-2 building of Type I, II or IV construction with no more than one story below grade, no more than four dwelling units per story, sprinklers, limited travel distance and floor area, and a two-hour rated stair. No zoning change is required. A subject jurisdiction is a municipality of 100,000 or more served by an accredited fire agency that meets its aerial apparatus requirements."
+    quotes:
+      - {what: "deadline", quote: "ANY OTHER PROVISION OF LAW , ON OR BEFORE DECEMBER 1, 2027, THE"}
+      - {what: "duty to adopt", quote: "GOVERNING BODY OF A SUBJECT JURISDICTION SHALL ADOPT A BUILDING"}
+      - {what: "units per story", quote: "(g) HAS NO MORE THAN FOUR DWELLING UNITS PER STORY;"}
+      - {what: "population threshold", quote: "(I) WITH A POPULATION OF ONE HUNDRED THOUSAND OR GREATER;"}
+  - id: CO-HB24-1152-2024
+    reach: "each subject jurisdiction: a municipality with a population of 1,000 or more within a metropolitan planning organization, or the part of a county within both a census designated place of 40,000 or more and a metropolitan planning organization"
+    mandate: mandate
+    law: "HB24-1152 (2024), Accessory Dwelling Units"
+    citation: "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections"
+    session_law: "HB24-1152 (2024)"
+    status: enacted
+    enacted: "2024-05-13"
+    effective_date: "2025-06-30"
+    effective_basis: "Signed 2024-05-13 (LegiScan history) and in force on signature under its safety clause; the ADU rule of section 29-35-103 applies on or after June 30, 2025, the date used here."
+    levers: [adu]
+    treatment: not_modelled
+    reason: "The model has no ADU lever for Colorado. Likely bias: down (more ADUs allowed by right in the covered jurisdictions than the trend shows)."
+    bias: down
+    text: "2024-HB1152"
+    reading: "From June 30, 2025 a subject jurisdiction must allow, through administrative approval, one ADU as an accessory use to a single-unit detached home wherever such homes are allowed, without new off-street parking (with narrow exceptions), owner residence rules or design and size standards more restrictive than those for the main home; parcels without water and sewer service, some historic properties and floodplain parcels are excepted. It also creates a fee reduction grant and loan programs for ADUs."
+    quotes:
+      - {what: "ADU allowed", quote: "SHALL ALLOW, SUBJECT TO AN ADMINISTRATIVE APPROVAL PROCESS , ONE"}
+      - {what: "accessory use", quote: "ACCESSORY DWELLING UNIT AS AN ACCESSORY USE TO A SINGLE -UNIT"}
+  - id: CO-HB24-1304-2024
+    reach: "each municipality, and each county for its unincorporated area, for land within a metropolitan planning organization and at least partly within an applicable transit service area"
+    mandate: mandate
+    law: "HB24-1304 (2024), Minimum Parking Requirements"
+    citation: "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104"
+    session_law: "HB24-1304 (2024)"
+    status: enacted
+    enacted: "2024-05-10"
+    effective_date: "2025-06-30"
+    effective_basis: "Signed 2024-05-10 (LegiScan history); the act takes effect 90 days after the 2024 session adjourned (petition clause, the day is not stated in the text). The parking rule of section 29-36-103 applies on or after June 30, 2025, the date used here."
+    levers: [parking]
+    treatment: not_modelled
+    reason: "The model has no parking lever for Colorado. Likely bias: down (fewer required spaces near transit than the trend shows)."
+    bias: down
+    text: "2024-HB1304"
+    reading: "From June 30, 2025 a municipality or county may neither enact nor enforce a minimum parking requirement for multifamily housing, or for adaptive reuse that is at least half residential, within a metropolitan planning organization and at least partly within an applicable transit service area. For projects of 20 or more units or with regulated affordable housing it may require up to one space per unit only after written findings."
+    quotes:
+      - {what: "parking minimums barred", quote: "(1) ON OR AFTER JUNE 30, 2025, A MUNICIPALITY SHALL NEITHER ENACT"}
+      - {what: "one space cap", quote: "REQUIRING NO MORE THAN ONE PARKING SPACE PER DWELLING UNIT IN THE"}
+  - id: CO-HB24-1313-2024
+    reach: "each transit-oriented community: a local government entirely or partly within a metropolitan planning organization, with a population of 4,000 or more and at least 75 acres of transit area (a county also needs part of a rail station area or a transit corridor area surrounded by municipalities)"
+    mandate: mandate
+    law: "HB24-1313 (2024), Housing in Transit-Oriented Communities"
+    citation: "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections"
+    session_law: "HB24-1313 (2024)"
+    status: enacted
+    enacted: "2024-05-13"
+    effective_date: "2027-12-31"
+    effective_basis: "Signed 2024-05-13 (LegiScan history) and in force on signature under its safety clause; section 29-37-204 (4) requires the housing opportunity goal to be met on or before December 31, 2027, the date used here."
+    levers: [tod]
+    treatment: not_modelled
+    reason: "The model has no transit area zoning lever for Colorado; the act's sanction is loss of certification and of some state grants, not a direct override. Likely bias: down (more zoned capacity near transit than the trend shows)."
+    bias: down
+    text: "2024-HB1313"
+    reading: "Each transit-oriented community must compute a housing opportunity goal of 40 units per acre over its transit areas (less exempt parcels) and, by December 31, 2027, zone transit centers whose total zoning capacity meets it. Districts counted toward the goal must uniformly allow at least 15 units per acre and allow multifamily housing through administrative approval on parcels of five acres or less. A community that fails is not certified and loses eligibility for some state grants."
+    quotes:
+      - {what: "goal of 40 units per acre", quote: "PARCELS IN THOSE TRANSIT AREAS, BY FORTY DWELLING UNITS PER ACRE."}
+      - {what: "deadline", quote: "DECEMBER 31, 2027, A TRANSIT-ORIENTED COMMUNITY SHALL SATISFY THE"}
+      - {what: "minimum density", quote: "DISTRICTS THAT UNIFORMLY ALLOW A NET HOUSING DENSITY OF AT LEAST"}
+  - id: CO-HB24-1007-2024
+    reach: "every home rule or statutory city, county, town, territorial charter city and city and county (statewide)"
+    mandate: mandate
+    law: "HB24-1007 (2024), Prohibit Residential Occupancy Limits"
+    citation: "HB24-1007 (2024); adds C.R.S. 29-20-111"
+    session_law: "HB24-1007 (2024)"
+    status: enacted
+    enacted: "2024-04-15"
+    effective_date: "2024-07-01"
+    effective_basis: "Signed 2024-04-15 (LegiScan history); Section 2 states the act takes effect July 1, 2024."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "Occupancy rules govern who may live in a home, not how many homes are built. Likely bias: none (no clear effect on permits)."
+    bias: none
+    text: "2024-HB1007"
+    reading: "A local government may not limit the number of people who may live together in a home based on family relationship; it may still set occupancy limits based only on shown health and safety standards or affordable housing program rules."
+    quotes:
+      - {what: "rule", quote: "(3) A LOCAL GOVERNMENT SHALL NOT LIMIT THE NUMBER OF PEOPLE"}
+      - {what: "effective date", quote: "This act takes effect July 1, 2024."}
+  - id: CO-HB23-1255-2023
+    reach: "every county, city and county and municipality, and their special districts and agencies (statewide)"
+    mandate: mandate
+    law: "HB23-1255 (2023), Regulating Local Housing Growth Restrictions"
+    citation: "HB23-1255 (2023); adds C.R.S. 29-20-104.2"
+    session_law: "HB23-1255 (2023)"
+    status: enacted
+    enacted: "2023-06-07"
+    effective_date: "2023"
+    effective_basis: "Signed 2023-06-07 (LegiScan history); under its petition clause the act takes effect 90 days after the 2023 session adjourned. The day is not stated in the text, so the year only is given."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "The model has no growth cap lever. Likely bias: down (small: few places had permit caps)."
+    bias: down
+    text: "2023-HB1255"
+    reading: "A local government may not enact or enforce a law that explicitly limits population growth or the number of residential permits issued in a year, except a temporary, nonrenewable limit of up to 24 months in any five years after a disaster, while planning, or to extend infrastructure or water."
+    quotes:
+      - {what: "rule", quote: "THE CONTRARY, A GOVERNMENTAL ENTITY SHALL NOT ENACT OR ENFORCE"}
+      - {what: "temporary limit", quote: "EFFECTIVE FOR NO MORE THAN TWENTY -FOUR MONTHS IN ANY FIVE -YEAR"}
+  - id: CO-HB25-1093-2025
+    reach: "every county, city and county and municipality (statewide); the new density rule reaches only census urban areas, and land at a mapped wildlife crossing is excepted"
+    mandate: mandate
+    law: "HB25-1093 (2025), Limitations on Local Anti-Growth Land Use Policies"
+    citation: "HB25-1093 (2025); amends C.R.S. 29-20-104.2 and 29-20-203"
+    session_law: "HB25-1093 (2025)"
+    status: enacted
+    enacted: "2025-03-31"
+    effective_date: "2025"
+    effective_basis: "Signed 2025-03-31 (LegiScan history); under its petition clause the act takes effect 90 days after the 2025 session adjourned. The day is not stated in the text, so the year only is given."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "The model has no downzoning lever. Likely bias: down (small)."
+    bias: down
+    text: "2025-HB1093"
+    reading: "Adds to the barred growth laws any generally applicable land use law that, in census urban areas, cuts allowed residential density or uses below what the zoning allowed on July 1, 2025 without a matching increase elsewhere in the jurisdiction; lets a municipality ask a court whether a proposed initiated land use ordinance is lawful before an election."
+    quotes:
+      - {what: "density cut barred", quote: "CENSUS BUREAU , EXPLICITLY DECREASES THE PERMITTED RESIDENTIAL"}
+      - {what: "baseline date", quote: "AND ZONING AS OF JULY 1, 2025, WITHOUT ENSURING A CORRESPONDING"}
+  - id: CO-HB24-1107-2024
+    reach: "every court action for review of a local land use decision on residential use of five or more units per acre (statewide)"
+    mandate: mandate
+    law: "HB24-1107 (2024), Judicial Review of Local Land Use Decision"
+    citation: "HB24-1107 (2024); adds C.R.S. 13-51.5-104"
+    session_law: "HB24-1107 (2024)"
+    status: enacted
+    enacted: "2024-05-30"
+    effective_date: "2024-05-30"
+    effective_basis: "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause."
+    levers: [approval_process]
+    treatment: not_modelled
+    reason: "The model has no appeal or litigation lever. Likely bias: down (small: fewer suits against approved denser projects)."
+    bias: down
+    text: "2024-HB1107"
+    reading: "A court must award attorney fees to a local government that wins a suit, brought by anyone other than the applicant, against its land use decision on a residential project of five or more units per acre; filing such a suit does not suspend the decision."
+    quotes:
+      - {what: "fee award", quote: "(1) (a) T HE COURT SHALL AWARD REASONABLE ATTORNEY FEES TO A"}
+      - {what: "density threshold", quote: "PROJECT DENSITY OF FIVE DWELLING UNITS PER ACRE OR MORE BROUGHT"}
+  - id: CO-HB26-1001-2026
+    reach: "each subject jurisdiction (a local government of more than 2,000 people at the last census), for qualifying property of five acres or less owned by a school district, state college, board of cooperative services, housing authority, transit district or authority, or a qualifying affordable housing nonprofit, inside a municipality or a nearby census designated place of 5,000 or more"
+    mandate: mandate
+    law: "HB26-1001 (2026), Housing Developments on Qualifying Properties"
+    citation: "HB26-1001 (2026); adds C.R.S. 29-35-501 to 29-35-506"
+    session_law: "HB26-1001 (2026)"
+    status: enacted
+    enacted: "2026-03-25"
+    effective_date: "2027-12-31"
+    effective_basis: "Signed 2026-03-25 (LegiScan history) and in force on signature under its safety clause; section 29-35-503 (1) applies the rule on or after December 31, 2027, the date used here, with a later date in 2028 for a jurisdiction then updating its code."
+    levers: [land_use, missing_middle]
+    treatment: not_modelled
+    reason: "The model has no lever for housing on institutional land. Likely bias: down (homes allowed by right on these sites)."
+    bias: down
+    text: "2026-HB1001"
+    reading: "From December 31, 2027 a subject jurisdiction must allow, through administrative approval, a residential development on a qualifying property, and may not reject it for height up to three stories or 38 feet, for unit count beyond set standards, or by site standards stricter than those for similar housing; income restriction rules apply to the homes."
+    quotes:
+      - {what: "by right rule", quote: "ACCORDANCE WITH THIS PART 5, A SUBJECT JURISDICTION SHALL ALLOW A"}
+      - {what: "subject jurisdiction", quote: "HAD A POPULATION GREATER THAN TWO THOUSAND PEOPLE AS OF THE LAST"}
+      - {what: "height", quote: "STRUCTURE IN THE RESIDENTIAL DEVELOPMENT IS NO MORE THAN THREE"}
+  - id: CO-HB24-1463-2024
+    reach: "every special district board, on written request of a county, city and county or municipality in which it operates (statewide)"
+    mandate: mandate
+    law: "HB24-1463 (2024), Restrictions on Tap Fees"
+    citation: "HB24-1463 (2024); adds C.R.S. 32-1-1001 (4)"
+    session_law: "HB24-1463 (2024)"
+    status: enacted
+    enacted: "2024-06-05"
+    effective_date: "2024"
+    effective_basis: "Signed 2024-06-05 (LegiScan history); under its petition clause the act takes effect 90 days after the 2024 session adjourned. The day is not stated in the text, so the year only is given."
+    levers: [fees]
+    treatment: not_modelled
+    reason: "A disclosure duty that does not change fee amounts. Likely bias: none."
+    bias: none
+    text: "2024-HB1463"
+    reading: "Within 30 days of a written request from a local government, a special district must provide its tap fee and system development fee schedule and, on request, the analyses and written justification of how the fees are set."
+    quotes:
+      - {what: "disclosure", quote: "THE RATE SCHEDULE FOR TAP FEES, SYSTEM DEVELOPMENT FEES, OR OTHER"}
+  - id: CO-HB25-1211-2025
+    reach: "every water, or water and sanitation, special district (statewide)"
+    mandate: mandate
+    law: "HB25-1211 (2025), Tap Fees Imposed by Special Districts"
+    citation: "HB25-1211 (2025); amends C.R.S. 32-1-1006"
+    session_law: "HB25-1211 (2025)"
+    status: enacted
+    enacted: "2025-05-09"
+    effective_date: "2025"
+    effective_basis: "Signed 2025-05-09 (LegiScan history); under its petition clause the act takes effect 90 days after the 2025 session adjourned. The day is not stated in the text, so the year only is given."
+    levers: [fees]
+    treatment: not_modelled
+    reason: "The model has no fee lever for Colorado. Likely bias: down (small: proportional tap fees for smaller homes)."
+    bias: down
+    text: "2025-HB1211"
+    reading: "A water or water and sanitation district must keep a tap fee reasonably related to its capital and water rights costs and must apply at least one factor (expected water use, unit size or bedrooms, lot size, low water appliances, fixture counts, graywater) in setting proportional or reduced fees; it has a duty to serve within its boundaries when it has capacity."
+    quotes:
+      - {what: "reasonable relation", quote: "(I) E NSURE THAT THE AMOUNT OF THE TAP FEE IS REASONABLY"}
+      - {what: "proportional fees", quote: "CALCULATION AND SETTING OF PROPORTIONAL OR REDUCED FEES:"}
+  - id: CO-HB25-1272-2025
+    reach: "builders of attached multifamily housing of two or more units who elect the program, and construction defect claims (statewide)"
+    mandate: opt-in
+    law: "HB25-1272 (2025), Construction Defects and Middle Market Housing (Colorado American Dream Act)"
+    citation: "HB25-1272 (2025); adds C.R.S. 13-20-803.3 and amends 13-20-802.5, 38-33.3-303.5 and 29-32-105"
+    session_law: "HB25-1272 (2025)"
+    status: enacted
+    enacted: "2025-05-12"
+    effective_date: "2026-01-01"
+    effective_basis: "Signed 2025-05-12 (LegiScan history); the act takes effect 90 days after the 2025 session adjourned (petition clause) and the program is open on and after January 1, 2026, the date used here."
+    levers: [construction_liability]
+    treatment: not_modelled
+    reason: "The model has no construction liability lever. Likely bias: down (small: lower defect risk for condominium builders)."
+    bias: down
+    text: "2025-HB1272"
+    reading: "From January 1, 2026 a builder of attached homes of two or more units may join a program by giving set warranties, using third-party inspection and recording notice, which narrows later defect claims; an owners association now needs 65% of votes to sue over defects; for-sale condominium projects join the Proposition 123 fast-track rule."
+    quotes:
+      - {what: "program", quote: "1, 2026, A BUILDER OF MULTIFAMILY, ATTACHED HOUSING OF TWO OR MORE"}
+      - {what: "condominium fast track", quote: "other development permit, INCLUDING A FOR -SALE MULTIFAMILY"}
+  - id: CO-SB25-002-2025
+    reach: "every county and municipality, for factory-built structures in residential zones (statewide)"
+    mandate: mandate
+    law: "SB25-002 (2025), Regional Building Codes for Factory-Built Structures"
+    citation: "SB25-002 (2025); amends C.R.S. 24-32-3301 and following, 30-28-115 and 31-23-301"
+    session_law: "SB25-002 (2025)"
+    status: enacted
+    enacted: "2025-05-08"
+    effective_date: "2025-05-08"
+    effective_basis: "Signed 2025-05-08 (LegiScan history); Section 18 says the act takes effect upon passage except as it provides, and it carries a safety clause."
+    levers: [modular_housing]
+    treatment: not_modelled
+    reason: "The model has no factory-built housing lever. Likely bias: down (small)."
+    bias: down
+    text: "2025-SB2"
+    reading: "Directs the state to develop regional building codes for factory-built homes and buildings that fit local climate and terrain, and bars counties and municipalities from imposing more restrictive zoning, subdivision or other development standards on factory-built structures than on site-built homes in the same residential zones."
+    quotes:
+      - {what: "county parity", quote: "(I.5) A COUNTY SHALL NOT IMPOSE MORE RESTRICTIVE STANDARDS"}
+      - {what: "site-built comparison", quote: "SITE-BUILT HOMES IN THE SAME RESIDENTIAL ZONES . AS USED IN THIS"}
+  - id: CO-HB23-1233-2023
+    reach: "electrical permits for new construction or major renovation of multifamily buildings (statewide)"
+    mandate: mandate
+    law: "HB23-1233 (2023), Electric Vehicle Charging and Parking Requirements"
+    citation: "HB23-1233 (2023); adds C.R.S. 12-115-107 (3) and (4) and amends other sections"
+    session_law: "HB23-1233 (2023)"
+    status: enacted
+    enacted: "2023-05-23"
+    effective_date: "2024-03-01"
+    effective_basis: "Signed 2023-05-23 (LegiScan history) and in force on signature under its safety clause; the rules apply to electrical permits on or after March 1, 2024, the date used here."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "The model has no building code cost lever. Likely bias: up (small: added EV power costs for multifamily buildings)."
+    bias: up
+    text: "2023-HB1233"
+    reading: "Multifamily buildings that need an electrical permit from March 1, 2024 must meet the EV power transfer rules of the state's model electric ready and solar ready code; these rules prevail over conflicting local building or zoning codes, and local bodies may not bar EV chargers or restrict parking by vehicle type."
+    quotes:
+      - {what: "permit rule", quote: "UNDER THIS ARTICLE 115 ON OR AFTER MARCH 1, 2024, A PERMIT APPLICANT"}
+      - {what: "multifamily", quote: "REQUIREMENTS FOR MULTIFAMILY BUILDINGS IN THE MODEL ELECTRIC"}
+  - id: CO-SB23-166-2023
+    reach: "each governing body with authority to adopt building or fire codes in an area within the wildland-urban interface"
+    mandate: mandate
+    law: "SB23-166 (2023), Establishment of a Wildfire Resiliency Code Board, as amended by SB25-142 (2025)"
+    citation: "SB23-166 (2023); adds C.R.S. 24-33.5-1236 and 24-33.5-1237; amended by SB25-142 (2025)"
+    session_law: "SB23-166 (2023)"
+    status: enacted
+    enacted: "2023-05-12"
+    effective_date: "2023-05-12"
+    effective_basis: "Signed 2023-05-12 (LegiScan history) and in force on signature under its safety clause. The board's model codes were due by July 1, 2025; local codes follow within a set number of months of the board's adoption, which SB25-142 (signed 2025-06-03) lengthened."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "The model has no building code cost lever. Likely bias: up (small: added wildfire construction costs in the interface)."
+    bias: up
+    text: "2023-SB166"
+    reading: "Creates a state wildfire resiliency code board to adopt minimum codes for building in the wildland-urban interface; each governing body there with code authority must adopt a code that meets or exceeds them within months of the board's adoption (three months as enacted, nine months under SB25-142)."
+    quotes:
+      - {what: "duty to adopt", quote: "BUILDING CODES OR FIRE CODES S HALL ADOPT A CODE THAT MEETS OR"}
+      - {what: "model code date", quote: "(D) BE INITIALLY ADOPTED BY THE BOARD NO LATER THAN JULY 1,"}
+  - id: CO-HB25-1030-2025
+    reach: "every county, municipality and regional building department that adopts or updates a building code, and the state's own codes (statewide)"
+    mandate: mandate
+    law: "HB25-1030 (2025), Accessibility Standards in Building Codes"
+    citation: "HB25-1030 (2025); amends C.R.S. 30-28-201, 31-15-601, 24-32-707 and other sections"
+    session_law: "HB25-1030 (2025)"
+    status: enacted
+    enacted: "2025-03-11"
+    effective_date: "2026-01-01"
+    effective_basis: "Signed 2025-03-11 (LegiScan history); Section 6 states the act takes effect January 1, 2026."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "The model has no building code cost lever. Likely bias: none (most local codes already follow the IBC accessibility chapter)."
+    bias: none
+    text: "2025-HB1030"
+    reading: "When a local government or regional building department adopts or updates a building code, it must meet or exceed the accessibility standards of one of the two most recent versions of the International Building Code."
+    quotes:
+      - {what: "county rule", quote: "INTERNATIONAL BUILDING CODE , THE BOARD OR REGIONAL BUILDING"}
+  - id: CO-SB26-109-2026
+    reach: "housing projects supported by public money that fall under the state's accessible housing rules (statewide)"
+    mandate: mandate
+    law: "SB26-109 (2026), Building Code Accessibility"
+    citation: "SB26-109 (2026); amends C.R.S. 9-5-101 to 9-5-106"
+    session_law: "SB26-109 (2026)"
+    status: enacted
+    enacted: "2026-05-05"
+    effective_date: "2026-05-05"
+    effective_basis: "Signed 2026-05-05 (LegiScan history) and in force on signature under its safety clause."
+    levers: [building_code]
+    treatment: not_modelled
+    reason: "The model has no building code cost lever. Likely bias: up (small)."
+    bias: up
+    text: "2026-SB109"
+    reading: "Rewrites the accessibility point rules for housing supported by public money; in a project of 50 or more units at least 2% must be accessible units, including at least one Type A, Type B or Type C visitable unit."
+    quotes:
+      - {what: "share of accessible units", quote: "(II) AT LEAST TWO PERCENT OF UNITS IN A PROJECT WITH FIFTY OR"}
+  - id: CO-HB25-1113-2025
+    reach: "every local entity, for new development or redevelopment that includes multifamily residential property (statewide)"
+    mandate: mandate
+    law: "HB25-1113 (2025), Limit Turf in New Residential Development"
+    citation: "HB25-1113 (2025); amends C.R.S. 37-60-135"
+    session_law: "HB25-1113 (2025)"
+    status: enacted
+    enacted: "2025-05-20"
+    effective_date: "2028-01-01"
+    effective_basis: "Signed 2025-05-20 (LegiScan history); the act takes effect 90 days after the 2025 session adjourned (petition clause), and the rule applies on and after January 1, 2028, the date used here."
+    levers: [site_development]
+    treatment: not_modelled
+    reason: "A landscaping rule with little effect on cost. Likely bias: none."
+    bias: none
+    text: "2025-HB1113"
+    reading: "From January 1, 2028 no nonfunctional turf, artificial turf or invasive plants may be installed, or allowed, on the multifamily residential parts of new development or redevelopment."
+    quotes:
+      - {what: "rule", quote: "(5) (a) ON AND AFTER JANUARY 1, 2028, A LOCAL ENTITY SHALL NOT"}
+  - id: CO-SB24-174-2024
+    reach: "every local government (statewide), with exemptions the act sets"
+    mandate: mandate
+    law: "SB24-174 (2024), Sustainable Affordable Housing Assistance"
+    citation: "SB24-174 (2024); adds C.R.S. 24-32-3701 and following"
+    session_law: "SB24-174 (2024)"
+    status: enacted
+    enacted: "2024-05-31"
+    effective_date: "2024-05-31"
+    effective_basis: "Signed 2024-05-31 (LegiScan history) and in force on signature under its safety clause; local assessments are due by December 31, 2026."
+    levers: [land_use]
+    treatment: not_modelled
+    reason: "Planning duties with no direct zoning change. Likely bias: unknown."
+    bias: unknown
+    text: "2024-SB174"
+    excerpt_pages: [11]
+    reading: "Each local government must publish a housing needs assessment by December 31, 2026 that follows the state method, update it at least every six years, and make a housing action plan responsive to it."
+    quotes:
+      - {what: "assessment duty", quote: "EACH LOCAL GOVERNMENT SHALL CONDUCT AND PUBLISH A LOCAL HOUSING"}
+      - {what: "update cycle", quote: "SHALL COMPLETE A HOUSING NEEDS ASSESSMENT NO LESS OFTEN THAN"}
+  - id: CO-HB23-1304-2023
+    reach: "local and tribal governments that file Proposition 123 commitments, and projects funded by the Proposition 123 funds (statewide, by choice)"
+    mandate: opt-in
+    law: "HB23-1304 (2023), Proposition 123 Affordable Housing Programs"
+    citation: "HB23-1304 (2023); amends C.R.S. 29-32-101 to 29-32-105"
+    session_law: "HB23-1304 (2023)"
+    status: enacted
+    enacted: "2023-06-05"
+    effective_date: "2023-06-05"
+    effective_basis: "Signed 2023-06-05 (LegiScan history) and in force on signature under its safety clause."
+    levers: [public_funding]
+    treatment: not_modelled
+    reason: "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend)."
+    bias: down
+    text: "2023-HB1304"
+    reading: "Amends the voter-approved Proposition 123 programs: adds tribal governments, sets income and rent limits for the land banking, equity and concessionary debt programs, caps administrative costs and adds yearly reports; local commitments to raise affordable units 3% a year remain voluntary conditions for funding."
+    quotes:
+      - {what: "reports", quote: "(4) ON OR BEFORE OCTOBER 1, 2024, AND OCTOBER 1 OF THE NEXT"}
+      - {what: "tribal governments", quote: "(11) \"T RIBAL GOVERNMENT \" MEANS A FEDERALLY RECOGNIZED"}
+  - id: CO-HB24-1316-2024
+    reach: "qualified middle income rental developments awarded credits by the state housing finance authority (statewide, by application)"
+    mandate: opt-in
+    law: "HB24-1316 (2024), Middle-Income Housing Tax Credit"
+    citation: "HB24-1316 (2024); adds C.R.S. 39-22-5401 and following"
+    session_law: "HB24-1316 (2024)"
+    status: enacted
+    enacted: "2024-05-30"
+    effective_date: "2024-05-30"
+    effective_basis: "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause; credits are allocated from calendar year 2025."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    reason: "The model has no tax credit lever. Likely bias: down (small)."
+    bias: down
+    text: "2024-HB1316"
+    reading: "Creates a pilot state income tax credit for middle income rental housing, with credit allocations capped at $5 million for 2025 and 2026 and $10 million a year for 2027 to 2029."
+    quotes:
+      - {what: "cap", quote: "(A) FOR CALENDAR YEAR 2025, FIVE MILLION DOLLARS;"}
+  - id: CO-HB24-1434-2024
+    reach: "low income housing developments awarded state credits (statewide, by application)"
+    mandate: opt-in
+    law: "HB24-1434 (2024), Expand Affordable Housing Tax Credit"
+    citation: "HB24-1434 (2024); amends C.R.S. 39-22-2102"
+    session_law: "HB24-1434 (2024)"
+    status: enacted
+    enacted: "2024-05-30"
+    effective_date: "2024-05-30"
+    effective_basis: "Signed 2024-05-30 (LegiScan history) and in force on signature under its safety clause."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    reason: "The model has no tax credit lever. Likely bias: down (small)."
+    bias: down
+    text: "2024-HB1434"
+    reading: "Adds state affordable housing credit allocations above the existing amounts, starting with $20 million for 2024 and $16 million for 2025."
+    quotes:
+      - {what: "added 2024 amount", quote: "(I) T WENTY MILLION DOLLARS FOR CREDITS ALLOCATED IN"}
+  - id: CO-SB26-001-2026
+    reach: "counties and municipalities that choose to use the new powers, and transferees of the middle income housing credit (statewide, by choice)"
+    mandate: opt-in
+    law: "SB26-001 (2026), Workforce Housing and Housing Tax Credit"
+    citation: "SB26-001 (2026); amends C.R.S. 30-35-202, 31-15-713, 31-15-801, 39-22-5404 and other sections"
+    session_law: "SB26-001 (2026)"
+    status: enacted
+    enacted: "2026-03-25"
+    effective_date: "2026"
+    effective_basis: "Signed 2026-03-25 (LegiScan history); the credit change takes effect January 1, 2027 and the rest 90 days after the 2026 session adjourned (petition clause, the day is not stated), so the year only is given."
+    levers: [housing_tax_credit, public_funding]
+    treatment: not_modelled
+    reason: "Optional local powers and a credit transfer rule. Likely bias: down (small)."
+    bias: down
+    text: "2026-SB1"
+    reading: "Lets counties and municipalities sell public land by ordinance for affordable housing or housing named in a needs assessment, lets counties spend money on such housing, and makes the middle income housing credit available to transferees."
+    quotes:
+      - {what: "county land sale", quote: "REAL PROPERTY OWNED BY A COUNTY THAT IS HELD FOR GOVERNMENT"}
+  - id: CO-HB26-1065-2026
+    reach: "local governments that choose to apply for a transit investment project, and qualified developments in transit and housing investment zones that seek the new credit (statewide, by choice)"
+    mandate: opt-in
+    law: "HB26-1065 (2026), Transit and Housing Investment Zones"
+    citation: "HB26-1065 (2026); adds C.R.S. 24-46-401 to 24-46-409, 24-48.5-136 and 39-22-5701 to 39-22-5708"
+    session_law: "HB26-1065 (2026)"
+    status: enacted
+    enacted: "2026-05-27"
+    effective_date: "2026-05-27"
+    effective_basis: "Signed 2026-05-27 (LegiScan history) and in force on signature under its safety clause; applications open January 1, 2027 and credits are allocated for 2027 to 2033."
+    levers: [housing_tax_credit, public_funding]
+    treatment: not_modelled
+    reason: "Optional state financing and a new tax credit; the act sets no zoning, density or parking rule. The model has no public funding or tax credit lever. Likely bias: down (small: subsidized units near transit not in the trend)."
+    bias: down
+    text: "2026-HB1065"
+    reading: "From January 1, 2027 a local government may apply for state sales tax increment financing of infrastructure in a transit investment area, with yearly and total limits on projects. The state maps transit and housing investment zones within two miles of a transportation facility, and a new state affordable housing credit of up to about $8.3 million a year for 2027 to 2033 goes to qualified developments in those zones."
+    quotes:
+      - {what: "opt-in application", quote: "(1) BEGINNING JANUARY 1, 2027, A LOCAL GOVERNMENT, EITHER"}
+      - {what: "zone area", quote: "WITHIN TWO MILES OF A TRANSPORTATION FACILITY AS IDENTIFIED BY THE"}
+      - {what: "credit cap", quote: "AUTHORITY SHALL NOT EXCEED EIGHT MILLION THREE HUNDRED"}
+  - id: CO-HB26-1313-2026
+    reach: "local and tribal governments that file Proposition 123 commitments, and the Proposition 123 funds (statewide, by choice)"
+    mandate: opt-in
+    law: "HB26-1313 (2026), Statewide Affordable Housing Fund"
+    citation: "HB26-1313 (2026); amends C.R.S. 29-32-102, 29-32-104 and 29-32-105"
+    session_law: "HB26-1313 (2026)"
+    status: enacted
+    enacted: "2026-05-26"
+    effective_date: "2026-05-26"
+    effective_basis: "Signed 2026-05-26 (LegiScan history) and in force on signature under its safety clause; the new commitment target applies from the cycle beginning January 1, 2027."
+    levers: [public_funding]
+    treatment: not_modelled
+    reason: "A change to a voluntary funding condition and fund transfers. The model has no public funding lever. Likely bias: unknown (targets tied to recent permits may rise or fall by place)."
+    bias: unknown
+    text: "2026-HB1313"
+    reading: "Replaces the 3% a year Proposition 123 commitment with a target equal to average yearly housing permits over the past three years times the years of the cycle times 0.10, 0.15 or 0.20 by county job growth, counts units with affordability of at least fifteen years, adds waivers and unit credits, and moves $80 million in 2026-27 and $40 million in 2027-28 to the financing fund."
+    quotes:
+      - {what: "permit based target", quote: "NUMBER EQUALS THE AVERAGE ANNUAL NUMBER OF PERMITS FOR NEW"}
+      - {what: "low growth share", quote: "(I) TEN ONE-HUNDREDTHS IF THE AVERAGE ANNUAL JOB GROWTH"}
+      - {what: "fund transfer", quote: "SHALL TRANSFER THE FIRST EIGHTY MILLION DOLLARS THAT THE TREASURER"}
+benchmark_register:
+  adu:
+    status: partial_state_law
+    ledger_id: CO-HB24-1152-2024
+    differs: "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted."
+    note: "Screen: every session from 2023 to 2026."
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB26-1001 allows housing by right only on qualifying institutional and nonprofit land, and HB24-1313 sets transit area density goals; neither allows two to four units on residential lots generally."}
+  tod:
+    status: partial_state_law
+    ledger_id: CO-HB24-1313-2024
+    differs: "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants."
+    note: "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit."
+  parking:
+    status: partial_state_law
+    ledger_id: CO-HB24-1304-2024
+    differs: "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings."
+    note: "Screen: every session from 2023 to 2026."
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB24-1463 and HB25-1211 set disclosure and proportionality rules for special district tap fees but do not cut impact fees generally."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 1,916 passed titles, every ledger law against its enrolled text, the seven 2026 texts first unreadable, HB25-1273 against the statute register and the single stair lever file, and every quote against the strike marks in the PDFs (none struck)."
+  corrections: ["HB25-1273: duty to adopt is in subsection (1), not (2); reading no longer says above grade and adds the below grade, travel and floor limits and no zoning change", "Added HB26-1065 and HB26-1313 as not_modelled; moved HB26-1269, SB26-040, HB26-1145, HB26-1224 and SB26-053 to the no lever list; rewrote the unreadable texts sentence", "TOD row notes HB26-1065 sets no zoning"]
+  verdict: passed

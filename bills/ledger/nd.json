@@ -1,0 +1,661 @@
+{
+ "schema_version": 1,
+ "state": "North Dakota",
+ "state_fips": "38",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 68th Legislative Assembly, 2023, with its 2023 special session; the 69th Legislative Assembly, 2025, with its two 2026 special sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "All 1,205 passed titles read by hand (583 of the 68th Legislative Assembly, 14 of its 2023 special session, 597 of the 69th Legislative Assembly and 9 and 2 of its two 2026 special sessions) for housing laws, then the enrolled texts of 29 passed bills fetched through the guard from ndlegis.gov and read, among them the budget acts of the Industrial Commission (which holds the housing finance agency and the housing incentive fund) and the Department of Commerce for both bienniums. North Dakota's enrolled bills print new words underlined and struck words overstruck; the marks were read from the PDFs and no quote includes struck words.",
+  "result": "No act maps to a model variant for North Dakota, so every housing law found is not modelled. Five enacted acts touch a housing lever: HB 1014 (2023, $13,750,000 to the housing incentive fund and single family construction in developing communities added to its uses), HB 1018 (2023, $1,500,000 of rural workforce housing grants to cities under 10,000), SB 2391 (2023, longer renaissance zone tax exemptions, up to eight years), SB 2014 (2025, $10,000,000 for homeless programs and $25,000,000 for housing projects through the housing incentive fund), and HB 1500 (2025, damaged nonconforming homes in residential districts may be rebuilt). Enacted but change no lever: HB 1266 (2023, a city may reapply for an expired renaissance zone; the zone exemptions are read under SB 2391); care homes and adult residential facilities (HB 1049 of 2023, SB 2271 of 2025); foster care (HB 1072 of 2025); animal feeding operation zoning (HB 1423 of 2023, SB 2174 of 2025); tax increment definitions (HB 1495 of 2023); utility fuel source rules and international climate rules (HB 1234 and HB 1108 of 2023); a grant to a Fisher House (HB 1157 of 2023); mobile home park licensing (SB 2243 of 2023, SB 2385 of 2025); studies (SB 2359 of 2023, HB 1341 of 2023); floodplain rules (HB 1098 of 2023, SB 2027 of 2025); military compatibility committees (SB 2398 of 2025); home rule and voting (HB 1297 and SB 2324 of 2025); municipal infrastructure fund reporting (SB 2074 of 2025); wastewater grants not tied to housing (HB 1577 of 2025); regional planning and rural catalyst grants (SB 2390 of 2025); the 2025 commerce and parks budgets (SB 2018, HB 1019), which carry no housing money; and HB 1214 of 2023, which repeals the rural growth incentive program and has no housing words (read in review). No passed bill in the window sets ADU, missing middle, transit area zoning, parking or fee rules as the benchmark does."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "ndlegis.gov": {
+    "host": "ndlegis.gov",
+    "robots_url": "https://ndlegis.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:13:33Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 36,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "68th Legislative Assembly",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 932,
+    "passed_bills": 583,
+    "title_screen_matches": 6,
+    "passed_matches": 3
+   },
+   {
+    "name": "68th Legislative Assembly Special Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": true,
+    "verdict": "read",
+    "bills": 15,
+    "passed_bills": 14,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "69th Legislative Assembly",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 1020,
+    "passed_bills": 597,
+    "title_screen_matches": 8,
+    "passed_matches": 2
+   },
+   {
+    "name": "69th Legislative Assembly Special Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": true,
+    "verdict": "read",
+    "bills": 11,
+    "passed_bills": 9,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "69th Legislative Assembly Special Session 2",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": true,
+    "verdict": "read",
+    "bills": 5,
+    "passed_bills": 2,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   }
+  ],
+  "texts_read": {
+   "2023-HB1014": {
+    "number": "HB 1014",
+    "title": "Fuel production facility loan guarantee reserve funding, the housing incentive fund, the powers of the North Dakota pipeline authority, definitions for the clean sustainable energy authority, a clean sustainable energy authority line of credit, and an appropriation from the state fiscal recovery fund; to provide a contingent appropriation; to provide for a transfer; to provide an exemption; to provide for a study; to provide for a report; to provide a statement of legislative intent; to provide an effective date; and to declare an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0243-06000.pdf"
+   },
+   "2023-HB1018": {
+    "number": "HB 1018",
+    "title": "The legacy investment for technology program, the North Dakota development fund, the workforce enhancement council, the administration of uncrewed aircraft system programs, workforce development grants to tribally controlled community colleges, and a North Dakota development fund grant program; to provide a transfer; to provide an exemption; to provide for a report; and to declare an emergency.",
+    "screened_by": "department of commerce budget acts (2023 HB 1018, 2025 SB 2018) and the 2025 parks and recreation budget title: to check for housing supply money in budget acts",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0247-06000.pdf"
+   },
+   "2023-HB1049": {
+    "number": "HB 1049",
+    "title": "An agency foster home for adults zoning area.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-8048-02000.pdf"
+   },
+   "2023-HB1098": {
+    "number": "HB 1098",
+    "title": "The enforcement and penalties of communities that fail to adopt or enforce floodplain management ordinances as required under the national flood insurance program.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-8095-03000.pdf"
+   },
+   "2023-HB1108": {
+    "number": "HB 1108",
+    "title": "International climate control regulations.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0227-03000.pdf"
+   },
+   "2023-HB1157": {
+    "number": "HB 1157",
+    "title": "AN ACT to provide an appropriation to the department of veterans' affairs for providing grants for the construction of the Fisher house.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0556-03000.pdf"
+   },
+   "2023-HB1214": {
+    "number": "HB 1214",
+    "title": "Department of commerce rural growth incentive program.",
+    "screened_by": "review completeness: rural growth incentive program may fund rural housing",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0776-02000.pdf"
+   },
+   "2023-HB1234": {
+    "number": "HB 1234",
+    "title": "Prohibiting a county or city from prohibiting the connection or reconnection of utilities services.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0790-03000.pdf"
+   },
+   "2023-HB1266": {
+    "number": "HB 1266",
+    "title": "Completion of existing approved projects and reapplication for renaissance zone designation following expiration of renaissance zone designations.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0656-03000.pdf"
+   },
+   "2023-HB1341": {
+    "number": "HB 1341",
+    "title": "AN ACT to provide for a legislative management study relating to statutory provisions that restrict the location and manner in which firearms and dangerous weapons may be carried.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0443-05000.pdf"
+   },
+   "2023-HB1423": {
+    "number": "HB 1423",
+    "title": "A model zoning ordinance for animal feeding operations and the North Dakota insurance reserve fund.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0640-04000.pdf"
+   },
+   "2023-HB1495": {
+    "number": "HB 1495",
+    "title": "Requirements for cities granting property tax incentives; and to declare an emergency.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0833-04000.pdf"
+   },
+   "2023-SB2243": {
+    "number": "SB 2243",
+    "title": "The transferability, revocation, and suspension of licenses for a mobile home park, small claims court jurisdiction, and required disclosures to tenants residing in a mobile home park; and to provide a penalty.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0617-04000.pdf"
+   },
+   "2023-SB2359": {
+    "number": "SB 2359",
+    "title": "The impact of political subdivisions levying special assessments against other political subdivisions and the overall impact on taxpayers.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-1099-03000.pdf"
+   },
+   "2023-SB2391": {
+    "number": "SB 2391",
+    "title": "Renaissance zones and income and property tax incentives related to renaissance zones.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-1121-06000.pdf"
+   },
+   "2025-HB1019": {
+    "number": "HB 1019",
+    "title": "The creation and naming of state parks; to provide for a transfer; to provide for a report; and to provide an exemption.",
+    "screened_by": "department of commerce budget acts (2023 HB 1018, 2025 SB 2018) and the 2025 parks and recreation budget title: to check for housing supply money in budget acts",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0163-06000.pdf"
+   },
+   "2025-HB1072": {
+    "number": "HB 1072",
+    "title": "Foster care homes for children and adults.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-8091-02000.pdf"
+   },
+   "2025-HB1297": {
+    "number": "HB 1297",
+    "title": "Home rule powers in counties and cities.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0495-03000.pdf"
+   },
+   "2025-HB1500": {
+    "number": "HB 1500",
+    "title": "Nonconforming structures in counties, cities, and townships.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1213-04000.pdf"
+   },
+   "2025-HB1577": {
+    "number": "HB 1577",
+    "title": "A wastewater infrastructure grant program and the duties of the department of environmental quality; to authorize a Bank of North Dakota line of credit; to provide an appropriation; to provide for a legislative management study; and to declare an emergency.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1285-06000.pdf"
+   },
+   "2025-SB2014": {
+    "number": "SB 2014",
+    "title": "A transfer from the strategic investment and improvements fund to the clean sustainable energy fund; to provide a deficiency appropriation; to provide for a transfer; to provide an exemption; to provide for a legislative management study; to provide for a legislative management report; to provide for a report; to provide an effective date; and to declare an emergency.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0181-06000.pdf"
+   },
+   "2025-SB2018": {
+    "number": "SB 2018",
+    "title": "The purpose of the North Dakota development fund, duties and talent strategy of the division of workforce development, the uncrewed aircraft systems program, the uncrewed aircraft systems program fund, the beyond visual line of sight uncrewed aircraft system program, and changing the name of the office of legal immigration to the global talent office; to authorize a Bank of North Dakota line of credit; to provide for a transfer; to provide an application; to provide an exemption; and to provide for a legislative management report.",
+    "screened_by": "department of commerce budget acts (2023 HB 1018, 2025 SB 2018) and the 2025 parks and recreation budget title: to check for housing supply money in budget acts",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0185-07000.pdf"
+   },
+   "2025-SB2027": {
+    "number": "SB 2027",
+    "title": "County, city, and township floodplain management ordinances and to provide definitions.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0338-04000.pdf"
+   },
+   "2025-SB2074": {
+    "number": "SB 2074",
+    "title": "Municipal infrastructure fund reporting requirements.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-8074-02000.pdf"
+   },
+   "2025-SB2174": {
+    "number": "SB 2174",
+    "title": "The regulation of odors in an animal feeding operation and zoning authority over animal feeding operations in counties and townships; and to provide an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0603-04000.pdf"
+   },
+   "2025-SB2271": {
+    "number": "SB 2271",
+    "title": "The definition of adult residential facility; to provide for a legislative management report; and to provide an appropriation.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1225-06000.pdf"
+   },
+   "2025-SB2324": {
+    "number": "SB 2324",
+    "title": "The amendment or repeal of a county and city home rule charter.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0991-05000.pdf"
+   },
+   "2025-SB2385": {
+    "number": "SB 2385",
+    "title": "Licensure and regulation of mobile home parks; and to provide a penalty.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1016-05000.pdf"
+   },
+   "2025-SB2390": {
+    "number": "SB 2390",
+    "title": "Definitions for regional planning councils; to provide an appropriation; and to provide for a transfer.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1355-07000.pdf"
+   },
+   "2025-SB2398": {
+    "number": "SB 2398",
+    "title": "The establishment of military impact zones and military compatibility committees.",
+    "screened_by": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever",
+    "verdict": "read",
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1367-06000.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T01:48:15Z",
+    "bills": [
+     "2023-HB1266",
+     "2023-SB2391",
+     "2023-HB1495",
+     "2023-HB1234",
+     "2023-HB1108",
+     "2023-HB1157",
+     "2023-SB2243",
+     "2023-SB2359",
+     "2023-HB1098",
+     "2023-HB1341",
+     "2025-HB1500",
+     "2025-SB2014",
+     "2025-SB2398",
+     "2025-HB1297",
+     "2025-SB2027",
+     "2025-SB2074",
+     "2025-HB1577",
+     "2025-SB2390",
+     "2025-SB2324",
+     "2025-SB2271",
+     "2025-HB1072"
+    ],
+    "why": "titles named in the hand reading of passed titles (budget of the housing incentive fund, renaissance zones, property tax incentives, utility connections, nonconforming structures, floodplain and military zoning, home rule, infrastructure funds, mobile homes): to judge whether each changes a housing supply lever"
+   },
+   {
+    "utc": "2026-12-13T01:49:56Z",
+    "bills": [
+     "2023-HB1018",
+     "2025-SB2018",
+     "2025-HB1019"
+    ],
+    "why": "department of commerce budget acts (2023 HB 1018, 2025 SB 2018) and the 2025 parks and recreation budget title: to check for housing supply money in budget acts"
+   },
+   {
+    "utc": "2026-12-13T02:21:49Z",
+    "bills": [
+     "2023-HB1214"
+    ],
+    "why": "review completeness: rural growth incentive program may fund rural housing"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the Legislative Assembly's enrolled bill texts on ndlegis.gov; no request was refused."
+ },
+ "laws": [
+  {
+   "id": "ND-HB1014-2023",
+   "law": "HB 1014 (2023), the Industrial Commission budget act",
+   "citation": "Chapter 14 of the 2023 Session Laws (HB 1014); section 6 appropriates; section 19 amends section 54-17-40 of the North Dakota Century Code",
+   "session_law": "HB 1014 (2023), chapter 14, 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-05-05",
+   "effective_date": "2023-07-01",
+   "effective_basis": "Section 6 transfers the money during the biennium beginning July 1, 2023 (the act's own words; the date used here). Section 19 sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor May 5, 2023 and filed May 9 (LegiScan's record of the Assembly's history); chapter 14 is the number SB 2014 of 2025 gives it.",
+   "reach": "the housing finance agency's housing incentive fund (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "$13,750,000 of general fund money is transferred to the housing incentive fund for the 2023 to 2025 biennium as one time funding. The fund may now also pay for new construction, rehabilitation or acquisition of single family housing in a developing community or a community land trust project, and for profit developers of any residential housing (multifamily is struck) may receive it. The existing rule that at least ten percent must assist developing communities is moved, not new; the ten percent share for preventing homelessness is struck, and the homelessness use is reworded to services to prevent or end homelessness.",
+   "source": {
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0243-06000.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9caa7325667c9e1f857d86739ab21a2b31cfe2e8fa29407dca5558f7a37148da",
+    "text_path": "bills/sources/ND_2023_HB1014.txt",
+    "text_sha256": "ec913d1b2406be6f44c1497f416613d65066f51a626e2ff3ce47fd287e58e80f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the transfer",
+     "citation": {
+      "page": 4,
+      "line": 21,
+      "page_end": 4,
+      "line_end": 21,
+      "quote": "otherwise appropriated, the sum of $13,750,000, which the office of management and budget"
+     }
+    },
+    {
+     "what": "single family use (new words)",
+     "citation": {
+      "page": 8,
+      "line": 33,
+      "page_end": 8,
+      "line_end": 33,
+      "quote": "project in a developing community or a community land trust project;"
+     }
+    }
+   ],
+   "reason": "State money for income limited rental and single family homes; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2023).",
+   "bias": "down"
+  },
+  {
+   "id": "ND-HB1018-2023",
+   "law": "HB 1018 (2023), the Department of Commerce budget act",
+   "citation": "HB 1018 (2023), sections 7 and 8 (rural workforce housing grant program)",
+   "session_law": "HB 1018 (2023), 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-05-06",
+   "effective_date": "2023-07-01",
+   "effective_basis": "The grants line item is for the biennium beginning July 1, 2023 (the act's appropriation; the date used here). Signed by the governor May 6, 2023 and filed May 9 (LegiScan's record of the Assembly's history).",
+   "reach": "cities of fewer than 10,000 residents that apply to the Department of Commerce (statewide)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Of $2,000,000 from the strategic investment and improvements fund for the rural workforce housing grant program, $1,500,000 is in the grants line for grants to cities under 10,000 people to study housing needs, buy blighted property or vacant lots, clear them, and give up to $10,000 per business for repairs in mixed use buildings used for rural workforce housing.",
+   "source": {
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0247-06000.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "9a5f8bf77436a4c97416c35e3b6c0f3408dda156ef8f21b30a7f558b80e4c191",
+    "text_path": "bills/sources/ND_2023_HB1018_excerpt_ND-HB1018-2023.txt",
+    "text_sha256": "ca7f7bd6661d15c546d9ad7501ad0a81be1d531982f87e9fac2490841c27e4f0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 48 of 479 lines",
+    "full_text_sha256": "e5ec7a459db6377cb2b7e315e37f7f533c12e154ed404d87892aa71a49f2a930"
+   },
+   "quotes": [
+    {
+     "what": "the grants",
+     "citation": {
+      "page": 3,
+      "line": 15,
+      "page_end": 3,
+      "line_end": 15,
+      "quote": "for the purpose of providing rural workforce housing grants."
+     }
+    },
+    {
+     "what": "lots",
+     "citation": {
+      "page": 3,
+      "line": 21,
+      "page_end": 3,
+      "line_end": 21,
+      "quote": "2. Purchase blighted properties or vacant lots;"
+     }
+    }
+   ],
+   "reason": "Small grants for lots and studies in small cities; the model has no funding variant for North Dakota. Likely bias: down (very small).",
+   "bias": "down"
+  },
+  {
+   "id": "ND-SB2391-2023",
+   "law": "SB 2391 (2023), renaissance zones",
+   "citation": "SB 2391 (2023); amends sections 40-63-01, 40-63-03, 40-63-04, 40-63-05 and 40-63-07 of the North Dakota Century Code",
+   "session_law": "SB 2391 (2023), 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-04-26",
+   "effective_date": "2023-08-01",
+   "effective_basis": "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 26, 2023 and filed April 27 (LegiScan's record of the Assembly's history).",
+   "reach": "renaissance zones in cities that hold one (opt-in, by city application and city exemption)",
+   "mandate": "opt-in",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In a renaissance zone a city may exempt a home bought or rehabilitated as a zone project for up to eight taxable years (five is struck), and business or investment property for up to eight years; income tax exemptions likewise run up to eight years. For rental and business property, rehabilitation must cost at least 75 percent of value for exemptions over five years (50 percent for five years or less; owner occupied homes stay at 20 percent). Zone extensions come in ten year steps, and a parcel may be exempted more than once, but not again until thirty years after its last project.",
+   "source": {
+    "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-1121-06000.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "aed34f3ac4c1381fafa9292591991dcb65006cac97e8206c74448ef9c3a11c0f",
+    "text_path": "bills/sources/ND_2023_SB2391.txt",
+    "text_sha256": "f6704ae2260716dafed5455f0377c6b5689962149480c48950c8d6ecbb3241a1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "eight years (new words)",
+     "citation": {
+      "page": 4,
+      "line": 45,
+      "page_end": 4,
+      "line_end": 45,
+      "quote": "eight taxable years following the date of acquisition or completion of rehabilitation."
+     }
+    },
+    {
+     "what": "thirty year wait (new words)",
+     "citation": {
+      "page": 3,
+      "line": 13,
+      "page_end": 3,
+      "line_end": 14,
+      "quote": "until thirty years have lapsed from the completion date of the most recent project"
+     }
+    }
+   ],
+   "reason": "A longer local option tax abatement for zone projects; the model has no tax abatement variant for North Dakota. Likely bias: down (small, in the few zones).",
+   "bias": "down"
+  },
+  {
+   "id": "ND-SB2014-2025",
+   "law": "SB 2014 (2025), the Industrial Commission budget act",
+   "citation": "SB 2014 (2025), section 7 (transfers to the housing incentive fund) and section 25 (section 54-17-40 of the North Dakota Century Code)",
+   "session_law": "SB 2014 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-05-17",
+   "effective_date": "2025-07-01",
+   "effective_basis": "Section 7 transfers the money during the biennium beginning July 1, 2025 (the act's own words; the date used here). Signed by the governor with an item veto and filed May 19, 2025 (LegiScan's record of the Assembly's history, dated May 17, 2025).",
+   "reach": "the housing finance agency's housing incentive fund (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "$10,000,000 of general fund money goes to the housing incentive fund for homeless programs (one time), and $25,000,000 is transferred from the strategic investment and improvements fund to the housing incentive fund for housing projects and programs in the 2025 to 2027 biennium.",
+   "source": {
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0181-06000.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "24ce79908085c8b2942ec932ace6b5f1b3de11643f5db386ba0a4b18c4acc462",
+    "text_path": "bills/sources/ND_2025_SB2014.txt",
+    "text_sha256": "c09d70d989ae019298b0c9461a19df94e11b20f3b5af1cf3090ca240729702e4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "housing projects money",
+     "citation": {
+      "page": 4,
+      "line": 21,
+      "page_end": 4,
+      "line_end": 21,
+      "quote": "investment and improvements fund to the housing incentive fund for housing projects and"
+     }
+    },
+    {
+     "what": "homeless programs money",
+     "citation": {
+      "page": 4,
+      "line": 12,
+      "page_end": 4,
+      "line_end": 12,
+      "quote": "shall transfer to the housing incentive fund for homeless programs, during the biennium"
+     }
+    }
+   ],
+   "reason": "State money for income limited housing; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2025).",
+   "bias": "down"
+  },
+  {
+   "id": "ND-HB1500-2025",
+   "law": "HB 1500 (2025), nonconforming structures",
+   "citation": "HB 1500 (2025); creates sections 11-33-17.1, 40-47-05.1 and 58-03-14.1 of the North Dakota Century Code",
+   "session_law": "HB 1500 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-04-15",
+   "effective_date": "2025-08-01",
+   "effective_basis": "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 15, 2025 and filed April 17 (LegiScan's record of the Assembly's history).",
+   "reach": "every county, city and township that zones (statewide), for homes in residential districts",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A home that became nonconforming by a later ordinance, in a residential zoning district, may be rebuilt in full even if damaged beyond half its value, if a building permit is sought within six months, work begins within a year, the lot abuts a public way and the new home is no larger, no taller and takes no more of the lot; floodplain rules still apply, and a local government may be less strict.",
+   "source": {
+    "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-1213-04000.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "9daecee3b95ea646960f87a7fe7011387bbc3ca099786b3b32189a01de4580d6",
+    "text_path": "bills/sources/ND_2025_HB1500.txt",
+    "text_sha256": "407ada7f0a3007a60fcea467a1a6537a13f08b222ae0bff1e0422281adf25f10",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county rule",
+     "citation": {
+      "page": 1,
+      "line": 11,
+      "page_end": 1,
+      "line_end": 11,
+      "quote": "11 - 33 - 17.1. Zoning - Nonconforming structure."
+     }
+    },
+    {
+     "what": "permit within six months",
+     "citation": {
+      "page": 2,
+      "line": 12,
+      "page_end": 2,
+      "line_end": 12,
+      "quote": "the county shall issue a building permit to a property owner that meets"
+     }
+    }
+   ],
+   "reason": "A rebuild right for existing homes; it adds no new homes and the model has no variant for it. Likely bias: none (replacement homes only).",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-13",
+  "checked": "Read all 1,205 passed titles by hand and fetched 1 more text in review (HB 1214 of 2023, a repeal with no housing words). Read every ledger text against its entry with the underline and strike marks taken from the PDFs by position: no quote contains struck words. Funding amounts match the texts: HB 1014 section 6 ($13,750,000; the $9,500,000 line in section 2 is 2021 to 2023 money), HB 1018 sections 7 and 8 ($2,000,000, of which $1,500,000 in grants), SB 2014 section 7 ($10,000,000 and $25,000,000). Chapter numbers are cited only where a text gives one (SB 2014 of 2025, section 27, names HB 1014 as chapter 14 of the 2023 Session Laws); the others cite the 2023 or 2025 Session Laws without a chapter, as stated.",
+  "verdict": "passed",
+  "corrections": [
+   "HB 1014 reading: the ten percent developing communities share is existing law that moved, not new; the act strikes the ten percent homelessness share and opens the fund to for profit developers of any residential housing (multifamily is struck).",
+   "SB 2391 reading: the 75 percent rehabilitation cost applies to rental and business property for exemptions over five years (50 percent for five years or less; owner occupied homes stay at 20 percent).",
+   "Effective bases resting on the August 1 rule now say the act or section sets no date of its own.",
+   "Result: adds HB 1214 of 2023 as read in review and changing no lever."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "applied_laws": []
+ }
+}

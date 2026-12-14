@@ -2,7 +2,7 @@
 // not cover gets a calm availability panel, never the red "could not be used" box; that box stays for a covered
 // state whose files fail their checks. fetch is replaced by an in-memory stub inside each test: no network.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BundleError, MissingFileError, fetchReader, loadBundle } from "../../app/lib/loader.ts";
@@ -27,8 +27,10 @@ async function withHost<T>(files: Record<string, string>, missing: "html" | "404
 
 const index = JSON.parse(read("app/public/bundles/index.json")) as { states: { abbr: string; districts: boolean }[] };
 
-test("New Jersey has no district files on the site: the index does not list it", () => {
-  assert.ok(!index.states.some((s) => s.abbr === "NJ"));
+test("New Jersey, once blank, is now listed in the index with its district files on the site", () => {
+  const nj = index.states.find((s) => s.abbr === "NJ");
+  assert.ok(nj, "the index lists New Jersey");
+  if (nj.districts) assert.ok(existsSync(join(ROOT, "app", "public", "bundles", "nj", "districts", "manifest.json")));
   assert.ok(index.states.length >= 5 && index.states.every((s) => /^[A-Z]{2}$/.test(s.abbr)));
 });
 

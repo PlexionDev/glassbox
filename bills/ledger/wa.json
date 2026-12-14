@@ -1,0 +1,3369 @@
+{
+ "schema_version": 1,
+ "state": "Washington",
+ "state_fips": "53",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 68th Legislature, 2023 and 2024 regular sessions, and the 69th Legislature, 2025 and 2026 regular sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then all 1,536 passed titles (846 of 2023 and 2024, 690 of 2025 and 2026) read by hand for housing laws the rule missed; each of the 60 passed matches, 36 more passed texts found by hand and 6 read in review (the 2023 and 2025 omnibus operating budgets, for the funding conditions of HB 1110, HB 1096 and HB 1491, and SB 6149, HB 2451, SB 6162 and SB 5649 of the later years) read in their chaptered session law form, with new and struck words checked against the underline rules and double parentheses of the PDF where a reading or quote depends on them",
+  "result": "No act maps to a model variant for Washington, so every housing law found is not modelled. Fifty six enacted acts touch a housing lever, including twelve funding and tax acts; the main ones are HB 1110 (2023, middle housing in cities of 25,000 or more), HB 1337 (2023, two ADUs per lot in urban growth areas), HB 1042 (2023) and HB 1757 (2025, added homes inside existing buildings), SB 5290 (2023, permit decision clocks with fee refunds), SB 5258 (2023, proportional impact fees and unit lot subdivisions), HB 1998 (2024, co-living), SB 6015 (2024) and SB 5184 (2025, parking limits), HB 1491 (2025, station area density and parking), HB 1096 (2025, lot splits) and SB 6026 (2026, homes in commercial zones). Enacted but change no lever: studies and work groups (HB 2228 of 2026, scissor stairs; HB 1539 of 2025, wildfire standards; HB 2329 of 2024); planning schedules, review and reports (HB 1181 of 2023, climate planning; SB 5457 of 2023, small cities; HB 2296 of 2024 and SB 5558 of 2025, plan update timelines; HB 1135 of 2025 and SB 5148 of 2025, compliance and housing element review; SB 5587 of 2025, housing gap reports and public works loan priorities; SB 5834 of 2024, urban growth area swaps with no net added acreage or capacity; SB 6140 of 2024, rural retail limits); housing authority governance (HB 1890 of 2024, joint authorities) and the HB 1075 (2025) rent wording change noted under HB 1046; down payment help for buyers rather than builders (HB 1474 of 2023 and HB 1696 of 2025, covenant homeownership, judged from their titles); local housing taxes widened toward operations, rehabilitation and rent help rather than new construction (SB 5604 of 2023, HB 2442 and SB 6027 of 2026); owner and senior property tax relief (HB 2375 of 2024, ADUs under the senior exemption; SB 6162 of 2026); a nonprofit housing exemption kept during temporary community use (HB 2610 of 2026); tax increment area rules (HB 2451 of 2026, which also keeps the 20 year multifamily exemptions out of increment areas in effect before June 2, 2026); the rural county definition (SB 6149 of 2026, which widens the counties SB 6026 leaves out); floodway improvement rules for homes (SB 5649 of 2024); on-street parking across one's own driveway (HB 1061 of 2025); building code council procedures (SB 6291 of 2024); housing assistance and homelessness services (HB 1406 and SB 5256 of 2023, HB 1177 and SB 5232 of 2025); sale notices for manufactured home communities (SB 5198 of 2023, SB 6059 of 2024, SB 5298 of 2025); housing court commissioners (HB 1621 of 2025); portable cooling for renters (SB 6200 of 2026); manufactured home titles, sales and factory assembled structure boards (SB 5089 of 2023, HB 1191 and HB 1760 of 2025); common interest community rules (SB 5129 of 2025, HB 2354 of 2026); land use appeals for clean energy (HB 2039 of 2024); wildfire rebuilding (HB 1899 of 2024); emergency shelter standards for local adoption (SB 5553 of 2023); industrial symbiosis connection fee waivers (HB 1302 of 2026); real property and recording acts (SB 5005 of 2023 and others); landlord and tenant law, including the rent stabilization act HB 1217 (2025) that the statute register lists; owner property tax relief; and the operating, capital and supplemental budgets (appropriations only; the 2023 and 2025 operating budgets, SB 5187 and SB 5167, were read for the funding that keeps HB 1110, HB 1096 and HB 1491 in force)."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "lawfilesext.leg.wa.gov": {
+    "host": "lawfilesext.leg.wa.gov",
+    "robots_url": "https://lawfilesext.leg.wa.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:22:37Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 105,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023-2024 Regular Session",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2832,
+    "passed_bills": 846,
+    "title_screen_matches": 135,
+    "passed_matches": 30
+   },
+   {
+    "name": "2025-2026 Regular Session",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 3113,
+    "passed_bills": 690,
+    "title_screen_matches": 119,
+    "passed_matches": 30
+   }
+  ],
+  "texts_read": {
+   "2023-HB1042": {
+    "number": "HB 1042",
+    "title": "Concerning the use of existing buildings for residential purposes.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1042-S.SL.pdf"
+   },
+   "2023-HB1046": {
+    "number": "HB 1046",
+    "title": "Expanding housing supply by supporting the ability of public housing authorities to finance affordable housing developments by rebenchmarking area median income limits.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1046.SL.pdf"
+   },
+   "2023-HB1110": {
+    "number": "HB 1110",
+    "title": "Increasing middle housing in areas traditionally dedicated to single-family detached housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf"
+   },
+   "2023-HB1181": {
+    "number": "HB 1181",
+    "title": "Improving the state's response to climate change by updating the state's planning framework.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1181-S2.SL.pdf"
+   },
+   "2023-HB1293": {
+    "number": "HB 1293",
+    "title": "Streamlining development regulations.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1293-S.SL.pdf"
+   },
+   "2023-HB1326": {
+    "number": "HB 1326",
+    "title": "Waiving municipal utility connection charges for certain properties.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1326-S.SL.pdf"
+   },
+   "2023-HB1337": {
+    "number": "HB 1337",
+    "title": "Expanding housing options by easing barriers to the construction and use of accessory dwelling units.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf"
+   },
+   "2023-HB1406": {
+    "number": "HB 1406",
+    "title": "Concerning youth seeking housing assistance and other related services.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1406-S.SL.pdf"
+   },
+   "2023-HB1695": {
+    "number": "HB 1695",
+    "title": "Defining affordable housing for purposes of using surplus public property for public benefit.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1695.SL.pdf"
+   },
+   "2023-HB1890": {
+    "number": "HB 1890",
+    "title": "Concerning housing authorities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1890.SL.pdf"
+   },
+   "2023-HB1892": {
+    "number": "HB 1892",
+    "title": "Concerning the workforce housing accelerator program.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1892-S.SL.pdf"
+   },
+   "2023-HB1899": {
+    "number": "HB 1899",
+    "title": "Facilitating reconstruction of communities damaged or destroyed by wildfires.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1899-S2.SL.pdf"
+   },
+   "2023-HB1987": {
+    "number": "HB 1987",
+    "title": "Concerning the use of moneys from the rural public facilities sales and use tax for affordable workforce housing infrastructure and facilities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1987.SL.pdf"
+   },
+   "2023-HB1998": {
+    "number": "HB 1998",
+    "title": "Concerning co-living housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1998-S.SL.pdf"
+   },
+   "2023-HB2012": {
+    "number": "HB 2012",
+    "title": "Concerning eligibility for a property tax exemption for nonprofits providing affordable rental housing built with city and county funds.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2012-S.SL.pdf"
+   },
+   "2023-HB2039": {
+    "number": "HB 2039",
+    "title": "Modifying the appeals process for environmental and land use matters.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2039-S.SL.pdf"
+   },
+   "2023-HB2071": {
+    "number": "HB 2071",
+    "title": "Concerning residential housing regulations.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2071-S2.SL.pdf"
+   },
+   "2023-HB2296": {
+    "number": "HB 2296",
+    "title": "Extending the comprehensive plan revision schedule for select local governments.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2296-S.SL.pdf"
+   },
+   "2023-HB2321": {
+    "number": "HB 2321",
+    "title": "Modifying middle housing requirements and the definitions of transit stop.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2321-S.SL.pdf"
+   },
+   "2023-HB2329": {
+    "number": "HB 2329",
+    "title": "Conducting a study of the insurance market for housing providers receiving housing trust fund resources.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2329-S.SL.pdf"
+   },
+   "2023-HB2375": {
+    "number": "HB 2375",
+    "title": "Including an accessory dwelling unit under property that qualifies for the senior citizens property tax exemption.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2375.SL.pdf"
+   },
+   "2023-SB5005": {
+    "number": "SB 5005",
+    "title": "Concerning real property.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5005-S.SL.pdf"
+   },
+   "2023-SB5045": {
+    "number": "SB 5045",
+    "title": "Incentivizing rental of accessory dwelling units to low-income households.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5045-S2.SL.pdf"
+   },
+   "2023-SB5058": {
+    "number": "SB 5058",
+    "title": "Exempting buildings with 12 or fewer units that are no more than two stories from the definition of multiunit residential building.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5058.SL.pdf"
+   },
+   "2023-SB5089": {
+    "number": "SB 5089",
+    "title": "Making changes to factory assembled structures, manufactured or mobile homes, commercial coaches, conversion vending units, medical units, recreational vehicles, and park trailers requirements, including adding board members to the factory assembled structures advisory committee.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5089.SL.pdf"
+   },
+   "2023-SB5187": {
+    "number": "SB 5187",
+    "title": "Revised for 1st Substitute: Making 2023-2025 fiscal biennium operating appropriations and 2021-2023 fiscal biennium second supplemental operating appropriations.Original: Making 2023-2025 fiscal biennium operating appropriations.",
+    "screened_by": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5187-S.SL.pdf"
+   },
+   "2023-SB5198": {
+    "number": "SB 5198",
+    "title": "Concerning the sale or lease of manufactured/mobile home communities and the property on which they sit.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5198-S2.SL.pdf"
+   },
+   "2023-SB5256": {
+    "number": "SB 5256",
+    "title": "Making permanent and expanding the child welfare housing assistance program.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5256-S.SL.pdf"
+   },
+   "2023-SB5258": {
+    "number": "SB 5258",
+    "title": "Increasing the supply and affordability of condominium units and townhouses as an option for homeownership.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5258-S2.SL.pdf"
+   },
+   "2023-SB5290": {
+    "number": "SB 5290",
+    "title": "Concerning consolidating local permit review processes.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5290-S2.SL.pdf"
+   },
+   "2023-SB5301": {
+    "number": "SB 5301",
+    "title": "Concerning housing programs administered by the department of commerce.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5301-S.SL.pdf"
+   },
+   "2023-SB5412": {
+    "number": "SB 5412",
+    "title": "Reducing local governments' land use permitting workloads.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5412-S2.SL.pdf"
+   },
+   "2023-SB5452": {
+    "number": "SB 5452",
+    "title": "Authorizing impact fee revenue to fund improvements to bicycle and pedestrian facilities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5452.SL.pdf"
+   },
+   "2023-SB5457": {
+    "number": "SB 5457",
+    "title": "Implementing growth management task force legislative recommendations regarding small cities.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5457.SL.pdf"
+   },
+   "2023-SB5491": {
+    "number": "SB 5491",
+    "title": "Revised for Passed Legislature: Concerning a technical advisory group to study single stairway residential buildings.Revised for 1st Substitute: Allowing for residential buildings of a certain height to be served by a single exit under certain conditions.Original: Allowing for residential buildings of a certain height to be served by a single exit under certain conditions.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5491-S.SL.pdf"
+   },
+   "2023-SB5553": {
+    "number": "SB 5553",
+    "title": "Authorizing standards for temporary emergency shelters for local adoption.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5553.SL.pdf"
+   },
+   "2023-SB5604": {
+    "number": "SB 5604",
+    "title": "Concerning county sales and use taxes for mental health and housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5604-S.SL.pdf"
+   },
+   "2023-SB5649": {
+    "number": "SB 5649",
+    "title": "Revised for Passed Legislature: Concerning improvements to residential structures to reduce the risk of flood damage.Revised for 1st Substitute: Concerning floodproofing improvements to residential structures undertaken in accordance with the Chehalis basin strategy.Original: Concerning floodproofing improvements to residential structures undertaken in accordance with the Chehalis basin strategy.",
+    "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5649-S.SL.pdf"
+   },
+   "2023-SB5792": {
+    "number": "SB 5792",
+    "title": "Concerning the definition of multiunit residential buildings.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5792.SL.pdf"
+   },
+   "2023-SB5834": {
+    "number": "SB 5834",
+    "title": "Concerning urban growth areas.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5834-S.SL.pdf"
+   },
+   "2023-SB6013": {
+    "number": "SB 6013",
+    "title": "Expanding the homeownership development property tax exemption to include real property sold to low-income households for building residences using mutual self-help housing construction.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6013.SL.pdf"
+   },
+   "2023-SB6015": {
+    "number": "SB 6015",
+    "title": "Concerning residential parking configurations.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6015-S.SL.pdf"
+   },
+   "2023-SB6059": {
+    "number": "SB 6059",
+    "title": "Concerning the sale or lease of manufactured/mobile home communities and the property on which they sit.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6059-S.SL.pdf"
+   },
+   "2023-SB6120": {
+    "number": "SB 6120",
+    "title": "Concerning the Wildland Urban Interface Code.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6120.SL.pdf"
+   },
+   "2023-SB6140": {
+    "number": "SB 6140",
+    "title": "Concerning limited areas of more intensive rural development.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6140-S.SL.pdf"
+   },
+   "2023-SB6173": {
+    "number": "SB 6173",
+    "title": "Encouraging investments in affordable homeownership unit development.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6173.SL.pdf"
+   },
+   "2023-SB6175": {
+    "number": "SB 6175",
+    "title": "Revised for Engrossed: Concerning housing affordability tax incentives for existing structures.Revised for 2nd Substitute: Providing a sales and use tax incentive for existing structures.Original: Concerning housing affordability tax incentives for existing structures.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6175-S2.SL.pdf"
+   },
+   "2023-SB6291": {
+    "number": "SB 6291",
+    "title": "Streamlining the state building code council operating procedures by establishing criteria for statewide amendments to the state building code.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6291-S.SL.pdf"
+   },
+   "2025-HB1061": {
+    "number": "HB 1061",
+    "title": "Providing additional parking flexibility in residential neighborhoods.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1061-S.SL.pdf"
+   },
+   "2025-HB1075": {
+    "number": "HB 1075",
+    "title": "Expanding housing supply by supporting the ability of public housing authorities to finance affordable housing developments.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1075.SL.pdf"
+   },
+   "2025-HB1096": {
+    "number": "HB 1096",
+    "title": "Increasing housing options through lot splitting.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1096-S2.SL.pdf"
+   },
+   "2025-HB1135": {
+    "number": "HB 1135",
+    "title": "Ensuring that local government planning complies with the growth management act.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1135-S.SL.pdf"
+   },
+   "2025-HB1177": {
+    "number": "HB 1177",
+    "title": "Concerning the child welfare housing assistance program.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1177-S.SL.pdf"
+   },
+   "2025-HB1183": {
+    "number": "HB 1183",
+    "title": "Concerning building code and development regulation reform.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1183-S2.SL.pdf"
+   },
+   "2025-HB1191": {
+    "number": "HB 1191",
+    "title": "Concerning removing vehicle titles from manufactured homes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1191.SL.pdf"
+   },
+   "2025-HB1302": {
+    "number": "HB 1302",
+    "title": "Concerning utility connection charge waivers.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1302-S.SL.pdf"
+   },
+   "2025-HB1345": {
+    "number": "HB 1345",
+    "title": "Establishing limitations on detached accessory dwelling units outside of urban growth areas.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1345.SL.pdf"
+   },
+   "2025-HB1353": {
+    "number": "HB 1353",
+    "title": "Establishing a self-certification program for accessory dwelling unit project permit applications.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1353-S.SL.pdf"
+   },
+   "2025-HB1403": {
+    "number": "HB 1403",
+    "title": "Simplifying condominium construction statutes.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1403.SL.pdf"
+   },
+   "2025-HB1491": {
+    "number": "HB 1491",
+    "title": "Promoting transit-oriented housing development.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
+   },
+   "2025-HB1494": {
+    "number": "HB 1494",
+    "title": "Concerning the property tax exemptions for new and rehabilitated multiple-unit dwellings in urban centers.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1494.SL.pdf"
+   },
+   "2025-HB1539": {
+    "number": "HB 1539",
+    "title": "Addressing wildfire protection and mitigation.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1539-S.SL.pdf"
+   },
+   "2025-HB1576": {
+    "number": "HB 1576",
+    "title": "Concerning the designation of historic landmarks by cities.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1576-S.SL.pdf"
+   },
+   "2025-HB1621": {
+    "number": "HB 1621",
+    "title": "Authorizing superior courts to appoint housing court commissioners.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1621-S.SL.pdf"
+   },
+   "2025-HB1687": {
+    "number": "HB 1687",
+    "title": "Concerning social housing public development authorities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1687.SL.pdf"
+   },
+   "2025-HB1757": {
+    "number": "HB 1757",
+    "title": "Modifying regulations for existing buildings used for residential purposes.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1757.SL.pdf"
+   },
+   "2025-HB1760": {
+    "number": "HB 1760",
+    "title": "Removing barriers for organizations selling manufactured homes to low-income households.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1760.SL.pdf"
+   },
+   "2025-HB1791": {
+    "number": "HB 1791",
+    "title": "Increasing the flexibility of existing funding sources to fund public safety and other facilities by modifying the local real estate excise tax.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1791-S.SL.pdf"
+   },
+   "2025-HB1859": {
+    "number": "HB 1859",
+    "title": "Expanding opportunities for affordable housing developments on properties owned by religious organizations.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1859-S2.SL.pdf"
+   },
+   "2025-HB1935": {
+    "number": "HB 1935",
+    "title": "Concerning the definition of project permit and project permit application.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1935-S.SL.pdf"
+   },
+   "2025-HB1974": {
+    "number": "HB 1974",
+    "title": "Establishing land banking authorities.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1974-S2.SL.pdf"
+   },
+   "2025-HB2151": {
+    "number": "HB 2151",
+    "title": "Adopting national standards for factory built housing and commercial structures.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2151-S.SL.pdf"
+   },
+   "2025-HB2228": {
+    "number": "HB 2228",
+    "title": "Concerning scissor stair regulations in the state building code.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2228-S.SL.pdf"
+   },
+   "2025-HB2266": {
+    "number": "HB 2266",
+    "title": "Encouraging permanent supportive housing, transitional housing, indoor emergency housing, and indoor emergency shelters.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2266-S.SL.pdf"
+   },
+   "2025-HB2269": {
+    "number": "HB 2269",
+    "title": "Concerning middle housing in unincorporated areas.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2269-S.SL.pdf"
+   },
+   "2025-HB2304": {
+    "number": "HB 2304",
+    "title": "Increasing the supply of condominiums by expanding the types of condominium buildings that may be subject to an express warranty of quality and express warranty insurance coverage.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2304.SL.pdf"
+   },
+   "2025-HB2354": {
+    "number": "HB 2354",
+    "title": "Concerning common interest communities.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2354-S.SL.pdf"
+   },
+   "2025-HB2418": {
+    "number": "HB 2418",
+    "title": "Concerning permit review processes.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2418-S2.SL.pdf"
+   },
+   "2025-HB2442": {
+    "number": "HB 2442",
+    "title": "Providing local governments tax resources and fund flexibility.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2442-S.SL.pdf"
+   },
+   "2025-HB2451": {
+    "number": "HB 2451",
+    "title": "Concerning local tax increment financing.",
+    "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2451-S2.SL.pdf"
+   },
+   "2025-HB2610": {
+    "number": "HB 2610",
+    "title": "Ensuring nonprofit housing providers qualify for a property tax exemption when the property is temporarily used for certain community purposes other than affordable housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2610.SL.pdf"
+   },
+   "2025-SB5129": {
+    "number": "SB 5129",
+    "title": "Concerning common interest communities.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5129-S.SL.pdf"
+   },
+   "2025-SB5148": {
+    "number": "SB 5148",
+    "title": "Ensuring compliance with the housing element requirements of the growth management act.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5148-S2.SL.pdf"
+   },
+   "2025-SB5156": {
+    "number": "SB 5156",
+    "title": "Concerning elevator standards in smaller apartment buildings.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5156-S.SL.pdf"
+   },
+   "2025-SB5167": {
+    "number": "SB 5167",
+    "title": "Revised for 1st substitute: Making 2025-2027 fiscal biennium operating appropriations and 2023-2025 fiscal biennium second supplemental operating appropriations.",
+    "screened_by": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf"
+   },
+   "2025-SB5184": {
+    "number": "SB 5184",
+    "title": "Concerning minimum parking requirements.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5184-S.SL.pdf"
+   },
+   "2025-SB5232": {
+    "number": "SB 5232",
+    "title": "Revised for 1st substitute: Supporting economic security by updating provisions related to the home security fund and the essential needs and housing support program.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5232-S.SL.pdf"
+   },
+   "2025-SB5298": {
+    "number": "SB 5298",
+    "title": "Concerning the notice of sale or lease of manufactured/mobile home communities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5298-S.SL.pdf"
+   },
+   "2025-SB5471": {
+    "number": "SB 5471",
+    "title": "Authorizing middle housing in unincorporated growth areas and unincorporated urban growth areas, certain limited areas of more intensive rural development, and fully contained communities.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5471.SL.pdf"
+   },
+   "2025-SB5529": {
+    "number": "SB 5529",
+    "title": "Amending the county population threshold for counties that may exempt from taxation the value of accessory dwelling units to incentivize rental to low-income households.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5529.SL.pdf"
+   },
+   "2025-SB5552": {
+    "number": "SB 5552",
+    "title": "Concerning the creation of building codes for kit homes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5552-S.SL.pdf"
+   },
+   "2025-SB5558": {
+    "number": "SB 5558",
+    "title": "Revised for 1st substitute: Concerning timelines for growth management comprehensive plan and development regulation updates.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5558-S.SL.pdf"
+   },
+   "2025-SB5559": {
+    "number": "SB 5559",
+    "title": "Streamlining the subdivision process inside urban growth areas.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5559.SL.pdf"
+   },
+   "2025-SB5571": {
+    "number": "SB 5571",
+    "title": "Regulating exterior cladding materials.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5571.SL.pdf"
+   },
+   "2025-SB5587": {
+    "number": "SB 5587",
+    "title": "Concerning affordable housing development in counties not closing the gap between estimated existing housing units within the county and existing housing needs.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5587-S.SL.pdf"
+   },
+   "2025-SB5611": {
+    "number": "SB 5611",
+    "title": "Streamlining and clarifying local governments' land use permitting workloads.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5611-S.SL.pdf"
+   },
+   "2025-SB5662": {
+    "number": "SB 5662",
+    "title": "Concerning the waiver of municipal utility connection charges for certain properties.",
+    "screened_by": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5662.SL.pdf"
+   },
+   "2025-SB6026": {
+    "number": "SB 6026",
+    "title": "Concerning residential development in commercial and mixed-use zones.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6026-S2.SL.pdf"
+   },
+   "2025-SB6027": {
+    "number": "SB 6027",
+    "title": "Revised for 2nd substitute: Modifying certain funding and exemptions related to providing and maintaining affordable housing and related services.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6027-S2.SL.pdf"
+   },
+   "2025-SB6149": {
+    "number": "SB 6149",
+    "title": "Concerning the definition of \"rural county\" for purposes of public facilities funding.",
+    "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6149-S.SL.pdf"
+   },
+   "2025-SB6162": {
+    "number": "SB 6162",
+    "title": "Concerning property tax reform.",
+    "screened_by": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6162-S.SL.pdf"
+   },
+   "2025-SB6200": {
+    "number": "SB 6200",
+    "title": "Concerning renters' and mobile home occupants' ability to install portable cooling devices.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6200-S.SL.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T23:29:27Z",
+    "bills": [
+     "2023-HB1042",
+     "2023-HB1293",
+     "2023-HB1326",
+     "2023-SB5290",
+     "2023-SB5792",
+     "2023-SB5834",
+     "2023-SB6120",
+     "2023-SB6140",
+     "2023-SB6173",
+     "2023-SB5491",
+     "2023-SB5553",
+     "2023-SB5457",
+     "2023-HB1899",
+     "2023-SB5005",
+     "2023-HB1181",
+     "2023-HB2296"
+    ],
+    "why": "hand reading of passed titles: possible housing supply levers (conversions, permit process, utility connection fees, condo liability, growth areas, wildland urban interface code, rural density, homeownership incentives, single stair, shelters, planning)"
+   },
+   {
+    "utc": "2026-12-12T23:30:51Z",
+    "bills": [
+     "2025-HB1061",
+     "2025-HB1135",
+     "2025-HB1302",
+     "2025-HB1403",
+     "2025-HB1576",
+     "2025-HB1757",
+     "2025-HB1791",
+     "2025-HB1935",
+     "2025-HB1974",
+     "2025-HB1539",
+     "2025-HB2304",
+     "2025-HB2418",
+     "2025-SB5156",
+     "2025-SB5559",
+     "2025-SB5571",
+     "2025-SB5662",
+     "2025-SB5558",
+     "2025-HB2442",
+     "2025-HB2354",
+     "2025-SB5129"
+    ],
+    "why": "hand reading of passed titles: possible housing supply levers (parking, planning compliance, utility connection fees, condo liability, historic landmarks, conversions, local funds, permit definitions and review, land banks, wildfire codes, elevators, subdivisions, cladding, common interest communities)"
+   },
+   {
+    "utc": "2026-12-12T23:51:47Z",
+    "bills": [
+     "2023-SB5187",
+     "2025-SB5167"
+    ],
+    "why": "review: the null-and-void clauses of HB 1110 (2023), HB 1096 and HB 1491 (2025) depend on specific funding in the omnibus appropriations act"
+   },
+   {
+    "utc": "2026-12-12T23:58:42Z",
+    "bills": [
+     "2025-SB6149",
+     "2025-HB2451",
+     "2025-SB6162",
+     "2023-SB5649"
+    ],
+    "why": "review: check passed acts whose titles may change rural county reach, tax increment areas, property tax on new construction or residential building rules"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's chaptered session law PDFs on lawfilesext.leg.wa.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "WA-HB1110-2023",
+   "law": "E2SHB 1110 (2023), middle housing",
+   "citation": "Laws of 2023, ch. 332 (E2SHB 1110); adds RCW 36.70A.635 and 36.70A.636, amends RCW 36.70A.030 and others",
+   "session_law": "Laws of 2023, ch. 332",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; Washington's general rule (90 days after the session ends) puts it in force July 23, 2023 (the certificate of enrollment says the same). Cities must comply six months after their next periodic plan update, or the state model ordinance applies. Sec. 15 makes the whole act null and void if specific funding naming it is not provided by June 30, 2023 in the omnibus appropriations act; that act (ESSB 5187, Laws of 2023, ch. 475, Sec. 130(13), signed May 16, 2023) provides funds solely for E2SHB 1110 (middle housing), so the condition was met and the act is in force. Signed 2023-05-08, chapter 332 (LegiScan's record of the Legislature's history).",
+   "reach": "every city planning under the Growth Management Act (RCW 36.70A.040) with 25,000 people or more, and smaller cities inside a contiguous urban growth area with the largest city of a county over 275,000",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "land_use",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities of 25,000 to 75,000 must allow at least two units per lot in zones for residential use, four within a quarter mile of a major transit stop and four if one is affordable; cities of 75,000 or more must allow four per lot, six near a major transit stop and six if two are affordable; smaller cities in the urban growth area of a large city must allow two. A city must allow at least six of nine middle housing types, apply only administrative design review and standards no stricter than for single homes, and may not require parking within half a mile of a major transit stop or more than one space per unit on lots smaller than 6,000 square feet (two on larger lots; HB 2321 later made it lots of 6,000 or less). Critical areas, some watersheds and urban separators are exempt, the parking limits do not apply near the largest airports, a city may instead allow the required densities on 75 percent of its lots, and a city that has not acted by six months after its next periodic plan update is governed by the state model ordinance.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c625cdcf1ec9d1a4a51ebfbc45f864e6c7daa25f70d50cb919d51e4d0962fe62",
+    "text_path": "bills/sources/WA_2023_HB1110.txt",
+    "text_sha256": "dd07d52184c6e72a8b7cd2fc4f7af92099a6fbe451efad87069f9e9b896005e1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the housing types",
+     "citation": {
+      "page": 12,
+      "line": 32,
+      "page_end": 12,
+      "line_end": 32,
+      "quote": "A city must allow at least six of the nine types of middle"
+     }
+    },
+    {
+     "what": "parking near transit",
+     "citation": {
+      "page": 13,
+      "line": 19,
+      "page_end": 13,
+      "line_end": 19,
+      "quote": "Shall not require off-street parking as a condition of"
+     }
+    },
+    {
+     "what": "model ordinance",
+     "citation": {
+      "page": 15,
+      "line": 14,
+      "page_end": 15,
+      "line_end": 14,
+      "quote": "ordinance supersedes, preempts, and invalidates local development"
+     }
+    }
+   ],
+   "reason": "The model has no variant carrying Washington's middle housing law, so the current-law path leaves it out. Likely bias: down (most cities had to comply in 2025, after the trend years, so added middle housing is not yet in the trend).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB2321-2024",
+   "law": "ESHB 2321 (2024), middle housing requirements",
+   "citation": "Laws of 2024, ch. 152 (ESHB 2321); amends RCW 36.70A.635, 36.70A.030 and others",
+   "session_law": "Laws of 2024, ch. 152",
+   "status": "enacted",
+   "enacted": "2024-03-18",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; Washington's general rule puts it in force June 6, 2024. Signed 2024-03-18, chapter 152 (LegiScan's record of the Legislature's history).",
+   "reach": "the cities covered by RCW 36.70A.635 (HB 1110)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Amends HB 1110: the one parking space limit now covers lots no greater than 6,000 square feet (it was lots smaller than 6,000); the exclusions become portions of a lot in critical areas or their buffers (critical aquifer recharge areas excepted where single homes are allowed), plus new exclusions for sole source aquifers on Puget Sound islands and lots created by splitting a residential lot; the rule that a city allow six of nine middle housing types applies only to cities of 25,000 or more; and in the major transit stop definition the only new words add bus rapid transit stops under construction (stops on bus rapid transit routes were already listed).",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2321-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "4de2b968421943fec5ed98ae2ca5319f1544582fa70c03fc1a7b8256b8a536e5",
+    "text_path": "bills/sources/WA_2023_HB2321.txt",
+    "text_sha256": "cac67739bfb0a3e09795f56e7e201f9f44c0c53a4473a3f2a52629a05a73e4bd",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "stops under construction",
+     "citation": {
+      "page": 6,
+      "line": 36,
+      "page_end": 6,
+      "line_end": 36,
+      "quote": "(d) Stops on bus rapid transit routes , including those stops that"
+     }
+    },
+    {
+     "what": "aquifer exclusion",
+     "citation": {
+      "page": 15,
+      "line": 14,
+      "page_end": 15,
+      "line_end": 14,
+      "quote": "(b) Areas designated as sole-source aquifers by the United States"
+     }
+    }
+   ],
+   "reason": "An amendment to a law the path does not carry. Likely bias: none (it adjusts the edges of HB 1110).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1337-2023",
+   "law": "EHB 1337 (2023), accessory dwelling units",
+   "citation": "Laws of 2023, ch. 334 (EHB 1337), partial veto of section 5; adds RCW 36.70A.680 and 36.70A.681, amends RCW 36.70A.696 and others",
+   "session_law": "Laws of 2023, ch. 334",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Cities and counties must comply six months after their next periodic plan update, after which the act's rules apply and preempt. Signed 2023-05-08 with section 5 vetoed (LegiScan: Governor partially vetoed), chapter 334 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act, in its urban growth areas",
+   "mandate": "mandate",
+   "levers": [
+    "adu",
+    "parking",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In urban growth areas, cities and counties must allow at least two accessory dwelling units on every lot that allows a single family home, attached or detached or one of each, including in existing structures such as garages. They may not require owner residence, set a floor area cap under 1,000 square feet, a height cap under 24 feet, stricter setbacks or design rules than for the main home, or street improvements, and may not bar selling an ADU as a condominium; impact fees may not exceed half those of the main home. They may still bar ADUs on lots not connected to public sewer, in critical areas and in some impaired watersheds, and may limit short term rental use. Parking is barred within half a mile of a major transit stop (a definition that here includes frequent bus stops) and otherwise capped at one space on lots smaller than 6,000 square feet and two on larger lots. The fee waiver section 5 was vetoed.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6ad5154be1b95945bae16dd9771ce2aff96cfcaf370379dd25da834c64f313ba",
+    "text_path": "bills/sources/WA_2023_HB1337.txt",
+    "text_sha256": "998ed573d1ae4d21bd9ea0bda41d6e7c3ae31a4b525cd93e485e5f573b59ec0d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "two ADUs per lot",
+     "citation": {
+      "page": 6,
+      "line": 23,
+      "page_end": 6,
+      "line_end": 23,
+      "quote": "(c) The city or county must allow at least two accessory dwelling"
+     }
+    },
+    {
+     "what": "no impact fee on smaller ADUs",
+     "citation": {
+      "page": 6,
+      "line": 16,
+      "page_end": 6,
+      "line_end": 16,
+      "quote": "(a) The city or county may not assess impact fees on the"
+     }
+    },
+    {
+     "what": "no owner residence rule",
+     "citation": {
+      "page": 6,
+      "line": 20,
+      "page_end": 6,
+      "line_end": 20,
+      "quote": "(b) The city or county may not require the owner of a lot on"
+     }
+    }
+   ],
+   "reason": "The model runs ADU rules only as a scenario lever; no variant carries Washington's law. Likely bias: down (jurisdictions had to comply six months after plan updates due from late 2024 on, mostly after the trend years).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1345-2026",
+   "law": "EHB 1345 (2026), detached accessory dwelling units outside urban growth areas",
+   "citation": "Laws of 2026, ch. 231 (EHB 1345); adds a section to chapter 36.70A RCW, amends RCW 36.70A.696",
+   "session_law": "Laws of 2026, ch. 231",
+   "status": "enacted",
+   "enacted": "2026-03-27",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-27, chapter 231 (LegiScan's record of the Legislature's history).",
+   "reach": "counties planning under the Growth Management Act that choose to allow detached ADUs outside urban growth areas",
+   "mandate": "opt-in",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county may allow one detached ADU per rural parcel outside urban growth areas if it limits the unit to 1,296 square feet, a shared driveway, 150 feet from the main home, metered water within the domestic well limit and proven septic capacity, bars it on nonconforming lots under one acre, adopts code compliance penalties, reports permits yearly and caps ADUs at 10 percent (rural counties) or 7 percent (others) of its rural population target.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1345.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e923b9a55579aad00d06f6b7d95256beeaf1668157029673d19d4f26a0d9c17f",
+    "text_path": "bills/sources/WA_2025_HB1345.txt",
+    "text_sha256": "e39df30e5c5d3be608911cb8a6e7f1c68f1317da40075524edf3454a5d4e3c94",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "enforcement duties",
+     "citation": {
+      "page": 3,
+      "line": 30,
+      "page_end": 3,
+      "line_end": 30,
+      "quote": "outside of urban growth areas must have the following code"
+     }
+    },
+    {
+     "what": "size cap",
+     "citation": {
+      "page": 3,
+      "line": 13,
+      "page_end": 3,
+      "line_end": 13,
+      "quote": "floor area be greater than 1,296 square feet. Floor areas exclude"
+     }
+    }
+   ],
+   "reason": "A county option for rural ADUs; the model has no lever for it. Likely bias: none (small and optional, in force after the trend years).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1353-2025",
+   "law": "SHB 1353 (2025), self-certification of accessory dwelling unit permits",
+   "citation": "Laws of 2025, ch. 22 (SHB 1353); adds a section to chapter 36.70A RCW",
+   "session_law": "Laws of 2025, ch. 22",
+   "status": "enacted",
+   "enacted": "2025-04-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-04-07, chapter 22 (LegiScan's record of the Legislature's history).",
+   "reach": "cities planning under the Growth Management Act that choose to run the program",
+   "mandate": "opt-in",
+   "levers": [
+    "adu",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city may let registered architects self-certify building code compliance for detached ADUs, so a procedurally complete application needs no further code review, provided the city audits 20 percent of applications or five a year, whichever is fewer, penalizes failed audits, requires insurance and an owner indemnity, and reports results by July 31, 2028.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1353-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8fcdfb99f46ce7dcfe5a97d1d0852b93c23caec53fca93d76ab3cced53e10b96",
+    "text_path": "bills/sources/WA_2025_HB1353.txt",
+    "text_sha256": "6f40f96c5b637f77afdd0f77dc1c2dcd5cea5d14c7fdc4c3190236cb6b3c0b73",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the program",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "self-certification program to allow for registered architects as"
+     }
+    }
+   ],
+   "reason": "An optional permit shortcut; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1042-2023",
+   "law": "ESHB 1042 (2023), housing units in existing buildings",
+   "citation": "Laws of 2023, ch. 285 (ESHB 1042); adds RCW 35A.21.440, 35.21.990 and a section to chapter 19.27A RCW, amends RCW 43.21C.450",
+   "session_law": "Laws of 2023, ch. 285",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Cities must comply six months after their next periodic plan update, after which the rules preempt. Signed 2023-05-04, chapter 285 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and code city, for buildings zoned commercial or mixed use",
+   "mandate": "mandate",
+   "levers": [
+    "office_conversion",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In buildings with a certificate of occupancy at least three years old in zones that allow multifamily housing, cities may not cap density below 50 percent more units than the zone allows if added inside the existing envelope, require parking for added units, add permitting or design rules beyond those for other homes in the zone, bar units anywhere in the building except ground floor retail on major pedestrian corridors, require unchanged parts to meet the current energy code, or deny a permit for nonconforming parking, height, setbacks, elevators or modulation without findings of significant harm.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1042-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "fd7c3577346af17dfdff56ceac3eceee80fb7939daa4ebed9a86b97016f77d15",
+    "text_path": "bills/sources/WA_2023_HB1042.txt",
+    "text_sha256": "66dcb7ab50833ed49f4486d8c2e043b0a6f74e9d5e29145c4968f2c07134aa3f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "inside the envelope",
+     "citation": {
+      "page": 4,
+      "line": 17,
+      "page_end": 4,
+      "line_end": 17,
+      "quote": "constructed entirely within an existing building envelope in a"
+     }
+    },
+    {
+     "what": "code cities",
+     "citation": {
+      "page": 2,
+      "line": 6,
+      "page_end": 2,
+      "line_end": 6,
+      "quote": "NEW SECTION. Sec. 1. A new section is added to chapter 35A.21"
+     }
+    }
+   ],
+   "reason": "A conversion rule the model has no lever for. Likely bias: down (more units in existing buildings once cities comply, after the trend years).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1757-2025",
+   "law": "HB 1757 (2025), housing units in existing buildings",
+   "citation": "Laws of 2025, ch. 203 (HB 1757); amends RCW 35A.21.440 and 35.21.990",
+   "session_law": "Laws of 2025, ch. 203",
+   "status": "enacted",
+   "enacted": "2025-05-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Cities must comply by June 30, 2026. Signed 2025-05-07, chapter 203 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and code city, for buildings in commercial, mixed use or residential zones",
+   "mandate": "mandate",
+   "levers": [
+    "office_conversion"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Extends HB 1042 to buildings in residential zones as well as commercial and mixed use zones, sets a fixed compliance date of June 30, 2026, bars requiring a change of use permit, and adds energy code relief for small or partial conversions.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1757.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "752e8afd26f0780ba9e129366dd81d752eef17045e2ee757a8d1c5a77aa03b4d",
+    "text_path": "bills/sources/WA_2025_HB1757.txt",
+    "text_sha256": "e24871634928dd75ade0743c202cb9a7e4c2eb1e20ac9b6e2b83ac63be965b72",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "code city section amended",
+     "citation": {
+      "page": 2,
+      "line": 7,
+      "page_end": 2,
+      "line_end": 7,
+      "quote": "(1)(a) Code cities must adopt or amend by ordinance, and"
+     }
+    }
+   ],
+   "reason": "An amendment to a law the path does not carry. Likely bias: down (wider reach from the middle of 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1293-2023",
+   "law": "ESHB 1293 (2023), design review",
+   "citation": "Laws of 2023, ch. 333 (ESHB 1293); adds a section to chapter 36.70A RCW, amends RCW 36.70B.160",
+   "session_law": "Laws of 2023, ch. 333",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023; jurisdictions must comply six months after their next periodic plan update. Signed 2023-05-08, chapter 333 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Design review of development may apply only clear and objective standards that do not reduce density, height, bulk or scale below the zone's limits, must run with the consolidated permit review, and may include no more than one public meeting; landmarks and historic districts are exempt.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1293-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "61cd8c0a6a556c7ddd08cac168fdef9bbdfc1fcaee75b3ffd364cd1d453d72d2",
+    "text_path": "bills/sources/WA_2023_HB1293.txt",
+    "text_sha256": "b861485ba48677977a84c913f0d553a98c94f0acf3f08914e92b93923eaf9773",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "objective standards",
+     "citation": {
+      "page": 2,
+      "line": 12,
+      "page_end": 2,
+      "line_end": 12,
+      "quote": "design review process only clear and objective development"
+     }
+    },
+    {
+     "what": "one meeting",
+     "citation": {
+      "page": 3,
+      "line": 7,
+      "page_end": 3,
+      "line_end": 7,
+      "quote": "and no design review process may include more than one public"
+     }
+    }
+   ],
+   "reason": "A permitting rule the model has no lever for. Likely bias: down (faster design review once in force).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5290-2023",
+   "law": "2SSB 5290 (2023), local project review",
+   "citation": "Laws of 2023, ch. 338 (2SSB 5290); amends RCW 36.70B.080, 36.70B.140, 36.70B.160 and others",
+   "session_law": "Laws of 2023, ch. 338",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2025-01-01",
+   "effective_basis": "Sec. 13: section 7 (the decision clocks and fee refunds) takes effect January 1, 2025; the rest took effect July 23, 2023 under the general rule. Signed 2023-05-08, chapter 338 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From 2025, a final decision on a complete project permit is due within 65 days without public notice, 100 days with notice and 170 days with notice and a hearing, unless the jurisdiction sets other periods; when a deadline is missed the applicant gets back 10 percent of the permit fee, or 20 percent if the delay exceeds a fifth of the period, except in jurisdictions that adopt at least three listed permit streamlining options. Some permits, such as interior alterations, are taken out of site plan review.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5290-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "0c2832f2f024df54502d74c6d33ca9d8e6157d77514fa5909b58f40d48bf796c",
+    "text_path": "bills/sources/WA_2023_SB5290.txt",
+    "text_sha256": "c335dc33d8d113d00daf897f577b3cdc8e5d4e2b1f07b72c1bbaa069b8168852",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "hearing clock",
+     "citation": {
+      "page": 9,
+      "line": 6,
+      "page_end": 9,
+      "line_end": 6,
+      "quote": "final decision within 170 days of the determination of completeness"
+     }
+    },
+    {
+     "what": "fee refund",
+     "citation": {
+      "page": 11,
+      "line": 1,
+      "page_end": 11,
+      "line_end": 1,
+      "quote": "(A) 10 percent if the final decision of the project permit"
+     }
+    }
+   ],
+   "reason": "The model has no permit clock lever. Likely bias: down (shorter reviews from 2025, after the trend years).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5611-2025",
+   "law": "ESSB 5611 (2025), land use permitting",
+   "citation": "Laws of 2025, ch. 208 (ESSB 5611); amends RCW 36.70B.080, 58.17.035, 58.17.040 and 64.90.025",
+   "session_law": "Laws of 2025, ch. 208",
+   "status": "enacted",
+   "enacted": "2025-05-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "The act takes effect July 27, 2025 except section 3, which takes effect January 1, 2028 (the certificate of enrollment and Sec. 7). Signed 2025-05-07, chapter 208 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The permit decision periods of RCW 36.70B.080 become a ceiling (time periods may not exceed those listed, where they earlier should not), local governments may set different periods by residential principal use, and no local government may require or request a deadline extension at initial submission; binding site plans may cover commercially zoned land that permits multifamily use (the second version of that rule from 2028), and condominium neutrality extends to permitting processes.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5611-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "4381529a3ba36b1959a479a4b871a49d50982bcb58fad5c15463b2a43c6c2320",
+    "text_path": "bills/sources/WA_2025_SB5611.txt",
+    "text_sha256": "522ff0ca6bdc56624e9ba68aa38bb018471df63e7f6a87e4296b8fe3271578e1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no extension requests",
+     "citation": {
+      "page": 14,
+      "line": 19,
+      "page_end": 14,
+      "line_end": 19,
+      "quote": "No local government may require or request an"
+     }
+    },
+    {
+     "what": "multifamily land in binding site plans",
+     "citation": {
+      "page": 3,
+      "line": 2,
+      "page_end": 3,
+      "line_end": 2,
+      "quote": "permit any multifamily residential uses."
+     }
+    }
+   ],
+   "reason": "An amendment to the permit clock law. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1935-2025",
+   "law": "SHB 1935 (2025), project permit definitions",
+   "citation": "Laws of 2025, ch. 102 (SHB 1935); amends RCW 36.70B.020 and 36.70B.140",
+   "session_law": "Laws of 2025, ch. 102",
+   "status": "enacted",
+   "enacted": "2025-04-21",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-04-21, chapter 102 (LegiScan's record of the Legislature's history).",
+   "reach": "every county, city and town",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Building permits are taken out of the definition of project permit, so the chapter 36.70B review clocks and fee refunds no longer apply to them, and the list of permits a local government may exclude from some review steps no longer names building permits.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1935-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "23c8a108387ab6df15404f07b9205ca91b5139cd2126deaf4c79bd322d57a152",
+    "text_path": "bills/sources/WA_2025_HB1935.txt",
+    "text_sha256": "d7d1c64f4a9e158fb67998c958d0dfd1d30a328ca2eb07d06c47df91af0dfedd",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "building permits excluded",
+     "citation": {
+      "page": 3,
+      "line": 15,
+      "page_end": 3,
+      "line_end": 15,
+      "quote": "include building permits."
+     }
+    }
+   ],
+   "reason": "A definition change to the permit clock law. Likely bias: none (it narrows which permits the clocks cover).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB2418-2026",
+   "law": "E2SHB 2418 (2026), project permit review",
+   "citation": "Laws of 2026, ch. 235 (E2SHB 2418); amends RCW 36.70B.020, 36.70B.060, 36.70B.070, 36.70B.080 and 36.70B.160, adds sections to chapters 54.04, 57.08, 86.09, 43.21A and 43.21C RCW",
+   "session_law": "Laws of 2026, ch. 235",
+   "status": "enacted",
+   "enacted": "2026-03-27",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026 (the certificate of enrollment says the same). Signed 2026-03-27, chapter 235 (LegiScan's record of the Legislature's history).",
+   "reach": "every local government and every state agency, special purpose district and public utility district that reviews residential project permits",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Completeness becomes a procedural check only; other government entities that charge fees for review of a residential project permit must meet the same decision periods or refund or forgo 20 percent of their fee; and special purpose and public utility districts must answer a complete referral within 45 business days for routine water, sewer or stormwater connections, extendable for complex work to no more than 120 calendar days.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2418-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "65ded7f0ae7a9443b87fc39047676e58aaa5b4bfd4482eba40036a2922a8a18a",
+    "text_path": "bills/sources/WA_2025_HB2418.txt",
+    "text_sha256": "87879813b054461004983d32bbd10bf7afc034b7813e16549508838f1c904a26",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "other entities refund",
+     "citation": {
+      "page": 9,
+      "line": 16,
+      "page_end": 9,
+      "line_end": 16,
+      "quote": "the required time periods must refund or forgo 20 percent of the fee"
+     }
+    }
+   ],
+   "reason": "An extension of the permit clock law to utility and agency reviews. Likely bias: down (from the middle of 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5412-2023",
+   "law": "2SSB 5412 (2023), environmental review exemptions for housing",
+   "citation": "Laws of 2023, ch. 368 (2SSB 5412); amends RCW 43.21C.229",
+   "session_law": "Laws of 2023, ch. 368",
+   "status": "enacted",
+   "enacted": "2023-05-09",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Signed 2023-05-09, chapter 368 (LegiScan's record of the Legislature's history).",
+   "reach": "cities and counties planning under the Growth Management Act that adopt the exemption",
+   "mandate": "opt-in",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city or county may adopt a categorical exemption from State Environmental Policy Act review for residential housing in incorporated urban growth areas, and for middle housing in unincorporated ones, after reviewing the environmental effects in its plan; housing in a city west of the Cascades of 700,000 or more is exempt outright until September 30, 2025.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5412-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a57cc257fa2f3e8a1fd7c669a5e4c1afaf71a52b1ccd62b9aafede2f9e02c3b8",
+    "text_path": "bills/sources/WA_2023_SB5412.txt",
+    "text_sha256": "a845d7178285c48a6279e9ca907f54c47afe2662aed258dcc4b5603c1d590df0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the large city exemption",
+     "citation": {
+      "page": 5,
+      "line": 2,
+      "page_end": 5,
+      "line_end": 2,
+      "quote": "population of 700,000 or more are categorically exempt from the"
+     }
+    }
+   ],
+   "reason": "An optional environmental review exemption; the model has no lever for it. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5258-2023",
+   "law": "E2SSB 5258 (2023), condominiums and starter homes",
+   "citation": "Laws of 2023, ch. 337 (E2SSB 5258); amends RCW 82.02.060, 58.17.060, 64.50 and 64.90 sections, adds a down payment assistance account",
+   "session_law": "Laws of 2023, ch. 337",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-07-23",
+   "effective_basis": "The general rule puts it in force July 23, 2023, except section 9 (January 1, 2024); the fee schedule change must be adopted six months after the next periodic plan update. Signed 2023-05-08, chapter 337 (LegiScan's record of the Legislature's history).",
+   "reach": "every city, town and county (unit lot subdivisions); every jurisdiction that imposes impact fees (fee schedules)",
+   "mandate": "mandate",
+   "levers": [
+    "fees",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Impact fee schedules must reflect the proportionate impact of new housing units, including their size, so smaller units pay proportionally lower fees; short plat rules everywhere must include unit lot subdivision procedures that let a parent lot be divided into separately owned unit lots; and the act eases condominium defect claims and creates a down payment assistance account.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5258-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "de430f024d70656042974c9fac19821826f9e8a47c94644dbeb49e9ae90ebafa",
+    "text_path": "bills/sources/WA_2023_SB5258_excerpt_pp1_18_22.txt",
+    "text_sha256": "77dd21e058ebd2103b5a49369a41f8bd46539c30ccc30828c8b7dc6af6178632",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     1,
+     18,
+     22
+    ],
+    "excerpt_label": "pages 1, 18 and 22 of 24",
+    "full_text_sha256": "a9dd1a68e67eca065675420867167d0eb8138764bab193112347280ff4b74e13"
+   },
+   "quotes": [
+    {
+     "what": "lower fees for smaller units",
+     "citation": {
+      "page": 18,
+      "line": 31,
+      "page_end": 18,
+      "line_end": 31,
+      "quote": "in order to produce a proportionally lower impact fee for smaller"
+     }
+    },
+    {
+     "what": "unit lot subdivisions",
+     "citation": {
+      "page": 22,
+      "line": 23,
+      "page_end": 22,
+      "line_end": 23,
+      "quote": "plat regulations procedures for unit lot subdivisions allowing"
+     }
+    }
+   ],
+   "reason": "The model's fee lever is a scenario cut, not this rule. Likely bias: unknown (fees fall for small units and may rise for large ones).",
+   "bias": "unknown"
+  },
+  {
+   "id": "WA-SB5559-2025",
+   "law": "ESB 5559 (2025), unit lot subdivisions",
+   "citation": "Laws of 2025, ch. 271 (ESB 5559); amends RCW 58.17.020 and 58.17.060",
+   "session_law": "Laws of 2025, ch. 271",
+   "status": "enacted",
+   "enacted": "2025-05-13",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Cities due for a plan update in 2027 comply at that update, others within two years. Signed 2025-05-13, chapter 271 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and town in a county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Unit lot subdivision procedures may require no predecision hearing and only administrative design review, must apply clear and objective standards, follow the permit decision periods, and be merged with review of the housing project; after the deadlines a city may not refuse such an application because it has not adopted procedures. Counties are dropped from the duty.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5559.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "752ec5d69f6c257890c158fbe8a5527e8151168cb0073e6b9dff4a2e360a3732",
+    "text_path": "bills/sources/WA_2025_SB5559.txt",
+    "text_sha256": "9a3dab49f9c1253fbbd6bfbe5f4a4b71e565aa16bdc9ab2f7550fe61f24eb6f6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "who must adopt",
+     "citation": {
+      "page": 5,
+      "line": 35,
+      "page_end": 5,
+      "line_end": 35,
+      "quote": "36.70A.040 shall adopt or enact procedures for unit lot subdivisions"
+     }
+    },
+    {
+     "what": "clear and objective",
+     "citation": {
+      "page": 6,
+      "line": 35,
+      "page_end": 6,
+      "line_end": 35,
+      "quote": "(ii) Apply only clear and objective design and development"
+     }
+    }
+   ],
+   "reason": "A subdivision procedure the model has no lever for. Likely bias: down (easier fee simple townhomes once in force).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1096-2025",
+   "law": "E2SHB 1096 (2025), residential lot splitting",
+   "citation": "Laws of 2025, ch. 301 (E2SHB 1096); adds a section to chapter 58.17 RCW, amends RCW 36.70A.635",
+   "session_law": "Laws of 2025, ch. 301",
+   "status": "enacted",
+   "enacted": "2025-05-17",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Cities due for a plan update in 2027 adopt the rule at that update, others within two years. Sec. 4 makes the whole act null and void if specific funding naming it is not provided by June 30, 2025 in the omnibus appropriations act; that act (ESSB 5167, Laws of 2025, ch. 424, Sec. 131(17), signed May 20, 2025) provides funds solely for implementing E2SHB 1096 (lot splitting) among other bills, so the condition was met and the act is in force. Signed 2025-05-17, chapter 301 (LegiScan's record of the Legislature's history).",
+   "reach": "every city planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "lot_size_cap",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities must offer an administrative lot split of one residential lot into two lots that each meet the minimum lot size, decided by the planning director without a hearing or appeal and combinable with the building permit, with sewer and water availability required; a lot may be split this way only once, and the new lot is excluded from the HB 1110 middle housing rules. Sole source aquifer areas on Puget Sound islands are exempt.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1096-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "bffa0814295aa31dbc26065fbe387ab83b722d44f6ed39d5f9876091e2b6a80a",
+    "text_path": "bills/sources/WA_2025_HB1096.txt",
+    "text_sha256": "1c0148aeae49b77b0dbe9cd907b46d712288711a1fb136f83adc6cc172cfd631",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the split",
+     "citation": {
+      "page": 3,
+      "line": 3,
+      "page_end": 3,
+      "line_end": 3,
+      "quote": "administrative lot split, which may be combined with concurrent"
+     }
+    }
+   ],
+   "reason": "A lot split rule the model has no lever for. Likely bias: down (more buildable lots once in force).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1998-2024",
+   "law": "ESHB 1998 (2024), co-living housing",
+   "citation": "Laws of 2024, ch. 180 (ESHB 1998); adds a section to chapter 36.70A RCW",
+   "session_law": "Laws of 2024, ch. 180",
+   "status": "enacted",
+   "enacted": "2024-03-19",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Local rules must take effect by December 31, 2025, or the act preempts. Signed 2024-03-19, chapter 180 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act, in urban growth areas",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Co-living housing (sleeping units with shared kitchens) must be a permitted use on any lot in an urban growth area that allows at least six multifamily units; it may not face larger room sizes than the building code, unit mix rules, stricter standards or review than other multifamily housing, parking within half a mile of a major transit stop or over 0.25 spaces per sleeping unit, and a sleeping unit counts as at most a quarter of a dwelling unit for density and, absent findings, half a unit for sewer connection fees.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1998-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "83760d8e21ac4b44cf0c46949adc43f52168ceb95c4d60d372a1ea6f241df657",
+    "text_path": "bills/sources/WA_2023_HB1998.txt",
+    "text_sha256": "313b5e263f85fa8e6a10655f3c62ef618d67ad7cd38f093af94e45944cce2ed4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "permitted use",
+     "citation": {
+      "page": 4,
+      "line": 21,
+      "page_end": 4,
+      "line_end": 21,
+      "quote": "co-living housing as a permitted use on any lot located within an"
+     }
+    },
+    {
+     "what": "parking cap",
+     "citation": {
+      "page": 4,
+      "line": 35,
+      "page_end": 4,
+      "line_end": 35,
+      "quote": "(ii) Provide more than 0.25 off-street parking spaces per"
+     }
+    }
+   ],
+   "reason": "A housing type rule the model has no lever for. Likely bias: down (small units from 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB6015-2024",
+   "law": "SSB 6015 (2024), residential parking configurations",
+   "citation": "Laws of 2024, ch. 274 (SSB 6015); adds a section to chapter 36.70A RCW",
+   "session_law": "Laws of 2024, ch. 274",
+   "status": "enacted",
+   "enacted": "2024-03-26",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Signed 2024-03-26, chapter 274 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Garages and carports may not be required to meet parking minimums, tandem spaces and grass pavers count, required spaces may not exceed eight by 20 feet, existing gravel parking areas may count up to six spaces, and counties planning under the act and their cities of more than 6,000 may not require parking where tree retention would otherwise make a proposed housing project infeasible; areas near the largest airports are exempt.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6015-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "75dece0885e80dde9c24ebd80b2e2c7a7a5bc15091a8a8b66971e6b5c6a63cbd",
+    "text_path": "bills/sources/WA_2023_SB6015.txt",
+    "text_sha256": "67411fae3b0b9755d3c2ef71e9346f800c619a51eba60935f1bc931905e64cc0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no garages required",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "(a) Garages and carports may not be required as a way to meet"
+     }
+    }
+   ],
+   "reason": "A parking rule the model has no lever for. Likely bias: none (it changes how parking is provided more than how much).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5184-2025",
+   "law": "ESSB 5184 (2025), the parking reform and modernization act",
+   "citation": "Laws of 2025, ch. 204 (ESSB 5184); adds sections to chapters 35.21, 35A.21, 36.01 and 19.27 RCW, repeals RCW 36.70A.620",
+   "session_law": "Laws of 2025, ch. 204",
+   "status": "enacted",
+   "enacted": "2025-05-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Jurisdictions of 50,000 or more must comply within 18 months, smaller ones within three years. Signed 2025-05-07, chapter 204 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and code city of more than 30,000 people and every county",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Jurisdictions may require no more than 0.5 parking space per multifamily unit, one per single family home and two per 1,000 square feet of commercial space, and no parking for homes under 1,200 square feet, affordable or senior housing, child care, ground floor commercial in mixed use buildings or changes of use; a jurisdiction may keep higher limits only with a certified safety study, a county may require parking where its roads fall short of city standards, and areas within a mile of the largest airport are exempt.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5184-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6eb256ca9d2a76eae81bd8df0e38b87744cccb72f789adbf079429815339f8dc",
+    "text_path": "bills/sources/WA_2025_SB5184.txt",
+    "text_sha256": "e5f01c1173f7425585b6d90bfb90f84444540081e88a23fe60089ead81577d85",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the cap",
+     "citation": {
+      "page": 2,
+      "line": 18,
+      "page_end": 2,
+      "line_end": 18,
+      "quote": "(1) A city may not require more than 0.5 parking space per"
+     }
+    },
+    {
+     "what": "short title",
+     "citation": {
+      "page": 9,
+      "line": 9,
+      "page_end": 9,
+      "line_end": 9,
+      "quote": "parking reform and modernization act."
+     }
+    }
+   ],
+   "reason": "A parking cap the model has no lever for. Likely bias: down (lower parking costs from 2027).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1491-2025",
+   "law": "3SHB 1491 (2025), transit oriented development",
+   "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+   "session_law": "Laws of 2025, ch. 267",
+   "status": "enacted",
+   "enacted": "2025-05-13",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Cities comply by the earlier of December 31, 2029 or their first implementation progress report, or six months after their next plan update; a state model ordinance applies after that. Sec. 23 makes the whole act null and void if specific funding naming it is not provided by June 30, 2025 in the omnibus appropriations act; that act (ESSB 5167, Laws of 2025, ch. 424, Sec. 131(17), signed May 20, 2025) provides funds solely for implementing 3SHB 1491 (transit oriented development) among other bills, so the condition was met and the act is in force. Signed 2025-05-13, chapter 267 (LegiScan's record of the Legislature's history).",
+   "reach": "every city planning under the Growth Management Act with a rail or bus rapid transit station area",
+   "mandate": "mandate",
+   "levers": [
+    "tod",
+    "parking",
+    "fees",
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In station areas (half a mile of light rail, or of commuter rail in cities over 15,000, and a quarter mile of commuter rail in smaller cities or of bus rapid transit stops), cities must allow multifamily housing wherever housing is allowed, an average floor area ratio of at least 3.5 near rail and 2.5 near bus rapid transit, no density cap, 1.5 more for projects that are all affordable, and must require 10 percent affordable units (or 20 percent workforce units) for 50 years, with exceptions. They may not require off-street parking in station areas (safety study and airport exceptions). Impact fees fall by half only for station area projects claiming the new 20 year multifamily tax exemption, which jurisdictions adopt six months after their next plan update.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "5b1c5417b5574bfe9cf2feb412a005b4eebc8a9909d933569be58245ec1ca47e",
+    "text_path": "bills/sources/WA_2025_HB1491.txt",
+    "text_sha256": "8d5844179a1b3fa4a420cbe817af048d4549373f497108016c22bcf094df13af",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rail floor area",
+     "citation": {
+      "page": 12,
+      "line": 26,
+      "page_end": 12,
+      "line_end": 26,
+      "quote": "(i) At least 3.5 floor area ratio, on average, within a rail"
+     }
+    },
+    {
+     "what": "no parking",
+     "citation": {
+      "page": 18,
+      "line": 26,
+      "page_end": 18,
+      "line_end": 26,
+      "quote": "RCW 36.70A.040 may not require off-street automobile parking as a"
+     }
+    },
+    {
+     "what": "fee cut",
+     "citation": {
+      "page": 42,
+      "line": 1,
+      "page_end": 42,
+      "line_end": 1,
+      "quote": "(10) Shall provide a 50 percent reduction of the impact fees"
+     }
+    }
+   ],
+   "reason": "The model's transit oriented lever is a scenario lever with no Washington variant. Likely bias: down (in force near the end of the decade, after the trend years).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1183-2025",
+   "law": "2SHB 1183 (2025), building code and development regulation reform",
+   "citation": "Laws of 2025, ch. 139 (2SHB 1183); adds sections to chapter 36.70A RCW, amends RCW 35.21.990, 35A.21.440 and 36.70A.620",
+   "session_law": "Laws of 2025, ch. 139",
+   "status": "enacted",
+   "enacted": "2025-04-22",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Jurisdictions must adopt the rules by the sooner of six months after their next plan update or six months after their next implementation progress report (Sec. 10). Signed 2025-04-22, chapter 139 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "parking",
+    "building_code",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Jurisdictions may not require off-street parking for affordable housing, passive house, modular or mass timber residential projects unless a certified safety study shows the need; may not require facade modulation or upper level setbacks for those projects or conversions; must let added insulation and roof solar exceed setbacks and height limits; may not require affordable units larger than 400 to 1,000 square feet by bedroom count; and the low income transit parking limit is dropped from RCW 36.70A.620.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1183-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "962e848500eb5eb0c4cc00ee093df54a5d9690bf3e4af3ce4d6d8de3542bf628",
+    "text_path": "bills/sources/WA_2025_HB1183.txt",
+    "text_sha256": "8fa1ea1174c03543add3bef545cb72934b4d95cc299188b5d07855e6ed85e388",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "parking for affordable and modular",
+     "citation": {
+      "page": 8,
+      "line": 35,
+      "page_end": 8,
+      "line_end": 35,
+      "quote": "or county planning under RCW 36.70A.040 may not require off-street"
+     }
+    },
+    {
+     "what": "unit size cap",
+     "citation": {
+      "page": 11,
+      "line": 7,
+      "page_end": 11,
+      "line_end": 7,
+      "quote": "(a) 400 square feet for a studio unit;"
+     }
+    }
+   ],
+   "reason": "Several rules the model has no lever for. Likely bias: down (small cost cuts once in force).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB6026-2026",
+   "law": "E2SSB 6026 (2026), residential development in commercial and mixed use zones",
+   "citation": "Laws of 2026, ch. 236 (E2SSB 6026); adds a section to chapter 36.70A RCW",
+   "session_law": "Laws of 2026, ch. 236",
+   "status": "enacted",
+   "enacted": "2026-03-27",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Local rules are due 18 months after the effective date, after which the act preempts. Signed 2026-03-27, chapter 236 (LegiScan's record of the Legislature's history).",
+   "reach": "every city of 30,000 or more and every county that is not a rural county under RCW 43.160.020 (a definition SB 6149 of 2026 widened from the same date), planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "These jurisdictions may not exclude housing from areas zoned commercial or mixed use (except industrial areas, land near refineries, critical areas, some shoreline and tax increment areas and land outside urban growth areas), may require ground floor commercial or mixed use in no more than 40 percent of that acreage and never for subsidized affordable housing, and must offer an administrative waiver from ground floor retail rules.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/6026-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "3a499dd9634b80322d90c1ffcb6404b6100e0328b0a0daa292f73590c04b6b22",
+    "text_path": "bills/sources/WA_2025_SB6026.txt",
+    "text_sha256": "385d1958fc95491adaeca8f51b6324427076c4d281abe0fadb5832594aaf0a02",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no exclusion",
+     "citation": {
+      "page": 2,
+      "line": 17,
+      "page_end": 2,
+      "line_end": 17,
+      "quote": "as a rural county under RCW 43.160.020, is prohibited from excluding"
+     }
+    },
+    {
+     "what": "40 percent",
+     "citation": {
+      "page": 3,
+      "line": 34,
+      "page_end": 3,
+      "line_end": 34,
+      "quote": "in more than 40 percent of the total acreage in areas zoned for"
+     }
+    }
+   ],
+   "reason": "A commercial zone housing rule the model has no lever for. Likely bias: down (in force from late 2027).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5471-2025",
+   "law": "ESB 5471 (2025), middle housing in unincorporated areas",
+   "citation": "Laws of 2025, ch. 386 (ESB 5471); adds RCW 36.70A.536, amends RCW 43.21C.495 and 36.70A.280",
+   "session_law": "Laws of 2025, ch. 386",
+   "status": "enacted",
+   "enacted": "2025-05-20",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-05-20, chapter 386 (LegiScan's record of the Legislature's history).",
+   "reach": "counties planning under the Growth Management Act that choose to act",
+   "mandate": "opt-in",
+   "levers": [
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county may allow middle housing, up to four units per lot, on parcels that allow single family homes in unincorporated urban growth areas (with water and sewer) and in limited areas of more intensive rural development (with sewer), under the same standards and permit process as single homes; such county actions are shielded from environmental and growth board appeals.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5471.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "6cdc4c9c642e0275c305d798f2360a640ab8b80119160a1a730eac54ca0ecf83",
+    "text_path": "bills/sources/WA_2025_SB5471.txt",
+    "text_sha256": "e10c0a4f316aad178f4b566a602bbaada846d7e8951fbc093c9ab8ecd6470362",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the option",
+     "citation": {
+      "page": 3,
+      "line": 15,
+      "page_end": 3,
+      "line_end": 15,
+      "quote": "(2)(a) Middle housing types on each parcel that permits single-"
+     }
+    }
+   ],
+   "reason": "A county option the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB2269-2026",
+   "law": "SHB 2269 (2026), middle housing in unincorporated areas",
+   "citation": "Laws of 2026, ch. 12 (SHB 2269); amends RCW 36.70A.536",
+   "session_law": "Laws of 2026, ch. 12",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-09, chapter 12 (LegiScan's record of the Legislature's history).",
+   "reach": "counties that use RCW 36.70A.536",
+   "mandate": "opt-in",
+   "levers": [
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Middle housing in rural limited areas must be served by a publicly owned sanitary sewer system, or in a rural county also by a large on-site sewage system, in place of the earlier existing sewer service rule.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2269-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "5831c6dc1ca09d01d49382d30bdde6ff00a56ffecac267100c60ca7d163f46cc",
+    "text_path": "bills/sources/WA_2025_HB2269.txt",
+    "text_sha256": "f0902d44231e3e63f9b0bea3aba85dc8f5d6d8e871df7676fa32c4a4a1bd69e6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rural county sewer",
+     "citation": {
+      "page": 3,
+      "line": 12,
+      "page_end": 3,
+      "line_end": 12,
+      "quote": "sanitary sewer system or a large on-site sewage system; and"
+     }
+    }
+   ],
+   "reason": "An amendment to a county option. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB2266-2026",
+   "law": "ESHB 2266 (2026), permanent supportive, transitional and emergency housing",
+   "citation": "Laws of 2026, ch. 232 (ESHB 2266); adds a section to chapter 36.70A RCW, amends RCW 35.21.683, 35A.21.430, 36.130.020 and 36.70A.030",
+   "session_law": "Laws of 2026, ch. 232",
+   "status": "enacted",
+   "enacted": "2026-03-27",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-27, chapter 232 (LegiScan's record of the Legislature's history).",
+   "reach": "every city, code city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Inside urban growth areas, jurisdictions must allow transitional and permanent supportive housing in every zone that allows homes or hotels, and indoor emergency housing and shelters in every zone that allows hotels (more zones if needed to meet projected need); they may not push them into industrial zones, apply standards or review stricter than for other lodging or housing in the zone, or require more than administrative design review, though they may require listed operating certifications from shelter sponsors.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2266-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "d3216c6cf0dbefed476242ab6324374506c1db504773f76472d692dc3e4f7fac",
+    "text_path": "bills/sources/WA_2025_HB2266.txt",
+    "text_sha256": "5027f5255c0b5fade0f129610ccdfed7035951cf0449ec2196352ab7e85ae711",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the mandate",
+     "citation": {
+      "page": 3,
+      "line": 7,
+      "page_end": 3,
+      "line_end": 7,
+      "quote": "(1)(a) A county or city planning under RCW 36.70A.040 must allow:"
+     }
+    }
+   ],
+   "reason": "A siting rule for supportive and emergency housing; the model has no lever for it. Likely bias: none (few units in the model's terms).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1859-2026",
+   "law": "2SHB 1859 (2026), affordable housing on religious organization property",
+   "citation": "Laws of 2026, ch. 2 (2SHB 1859); amends RCW 35.63.280, 35A.63.300 and 36.70A.545",
+   "session_law": "Laws of 2026, ch. 2",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-09, chapter 2 (LegiScan's record of the Legislature's history).",
+   "reach": "every city and county planning under the Growth Management Act",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The density bonus for affordable housing on land owned or controlled by a religious organization now applies when at least 50 percent of the units go to low income households or at least 20 percent to very low income households (it earlier required all units), held for 50 years even if the organization sells; a jurisdiction must now (not may) set policies to grant it on request.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1859-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "0c6620c7d9bdc6d3dde69082d9057cb27196761de311f26fe2c10be6e7e6cf9c",
+    "text_path": "bills/sources/WA_2025_HB1859.txt",
+    "text_sha256": "ec713c2185f10d74386a9f4dc428d53e39f1ee46d7c5428247687f820813249b",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the bonus",
+     "citation": {
+      "page": 6,
+      "line": 1,
+      "page_end": 6,
+      "line_end": 1,
+      "quote": "(1) Any city or county fully planning under this chapter must"
+     }
+    }
+   ],
+   "reason": "A targeted density bonus the model has no lever for. Likely bias: none (few sites).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1576-2025",
+   "law": "SHB 1576 (2025), designation of historic landmarks by cities",
+   "citation": "Laws of 2025, ch. 241 (SHB 1576); adds sections to chapters 35.21 and 35A.21 RCW",
+   "session_law": "Laws of 2025, ch. 241",
+   "status": "enacted",
+   "enacted": "2025-05-12",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Cities must adopt the rule within one year, after which it preempts. Signed 2025-05-12, chapter 241 (LegiScan's record of the Legislature's history).",
+   "reach": "every city, for property zoned residential or mixed use",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city may not designate a residential or mixed use property as a historic landmark if it is under 40 years old, or if the designation would restrict use, alteration or demolition without the owner's written consent, unless the property is in a historic district or over 125 years old.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1576-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a5be1183f2d78512be10d468843041e8b1838bb60b22a7c83a181dae0ab60f13",
+    "text_path": "bills/sources/WA_2025_HB1576.txt",
+    "text_sha256": "4c9da5dad6f232b7b15d75fe7360a19ccfb26f0f78b291e92dea371dda263942",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the limit",
+     "citation": {
+      "page": 2,
+      "line": 19,
+      "page_end": 2,
+      "line_end": 19,
+      "quote": "(2) No city may designate a property as a historic landmark if:"
+     }
+    }
+   ],
+   "reason": "A limit on landmark designation the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1326-2023",
+   "law": "SHB 1326 (2023), utility connection charge waivers for affordable housing",
+   "citation": "Laws of 2023, ch. 249 (SHB 1326); adds a section to chapter 35.92 RCW, amends RCW 35.92.380",
+   "session_law": "Laws of 2023, ch. 249",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Signed 2023-05-04, chapter 249 (LegiScan's record of the Legislature's history).",
+   "reach": "municipal utilities (chapter 35.92 RCW) that choose to waive",
+   "mandate": "opt-in",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipal utility may waive connection charges for affordable housing, emergency shelters and permanent supportive housing built by or for nonprofits, public development authorities, housing authorities or local agencies, paying for the waiver from other funds.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1326-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "f8325e01916d2f9dff846ace920c2b21adca55e52bc3f2ed6c6becf43129137a",
+    "text_path": "bills/sources/WA_2023_HB1326.txt",
+    "text_sha256": "518363ee958f2f20ff18526bc3c8b61d8baab75cde6713898ede11ef07cdb4ca",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the waiver",
+     "citation": {
+      "page": 2,
+      "line": 7,
+      "page_end": 2,
+      "line_end": 7,
+      "quote": "(1) Municipal utilities formed under this chapter may waive"
+     }
+    }
+   ],
+   "reason": "An optional fee waiver for affordable projects. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5662-2025",
+   "law": "ESB 5662 (2025), connection charge waivers",
+   "citation": "Laws of 2025, ch. 351 (ESB 5662); amends RCW 35.92.385",
+   "session_law": "Laws of 2025, ch. 351",
+   "status": "enacted",
+   "enacted": "2025-05-19",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-05-19, chapter 351 (LegiScan's record of the Legislature's history).",
+   "reach": "municipal utilities in a county east of the Cascades of more than 500,000 people",
+   "mandate": "opt-in",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In that county a utility's connection charge waiver for affordable housing need not be paid from other funds if the developer records a covenant keeping the property affordable.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5662.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "7f4576e54984880a562c85cac834561f863dc57ad62b4893b42e93da9d41dc07",
+    "text_path": "bills/sources/WA_2025_SB5662.txt",
+    "text_sha256": "d536e81bf533ffb61869f7e2395a9a0874dbf827204e2b6098b793e6938e0127",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the county",
+     "citation": {
+      "page": 2,
+      "line": 19,
+      "page_end": 2,
+      "line_end": 19,
+      "quote": "population of greater than 500,000, a waiver of connection charges"
+     }
+    }
+   ],
+   "reason": "A narrow amendment to an optional waiver. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5452-2023",
+   "law": "SB 5452 (2023), impact fees for bicycle and pedestrian facilities",
+   "citation": "Laws of 2023, ch. 121 (SB 5452); amends RCW 82.02.050 and 82.02.090",
+   "session_law": "Laws of 2023, ch. 121",
+   "status": "enacted",
+   "enacted": "2023-04-20",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Signed 2023-04-20, chapter 121 (LegiScan's record of the Legislature's history).",
+   "reach": "every county, city and town that imposes impact fees",
+   "mandate": "opt-in",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The public facilities that impact fees may pay for now include bicycle and pedestrian facilities designed with multimodal commuting as an intended use, beyond public streets and roads.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5452.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e8da991fae7ad9ef9818c6ee1a6ffe101c3cfdd34d75fbceb59d19960c29b8d8",
+    "text_path": "bills/sources/WA_2023_SB5452.txt",
+    "text_sha256": "7c394bf6a40dac30c32813dd6b97ca790ec804d8e66da3acbc96e7e83ff05c00",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the new facilities",
+     "citation": {
+      "page": 4,
+      "line": 8,
+      "page_end": 4,
+      "line_end": 8,
+      "quote": "roads, and bicycle and pedestrian facilities that were designed with"
+     }
+    }
+   ],
+   "reason": "A wider use for impact fees, which may let them rise. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "WA-SB5058-2023",
+   "law": "SB 5058 (2023), multiunit residential buildings",
+   "citation": "Laws of 2023, ch. 263 (SB 5058); amends RCW 64.55.010",
+   "session_law": "Laws of 2023, ch. 263",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2023-07-23",
+   "effective_basis": "The certificate of enrollment gives July 23, 2023 (the general rule). Signed 2023-05-04, chapter 263 (LegiScan's record of the Legislature's history).",
+   "reach": "statewide (the building enclosure rules of chapter 64.55 RCW)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Buildings with 12 or fewer units and no more than two stories are no longer multiunit residential buildings, so they escape the building enclosure design and inspection rules that apply to condominiums.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5058.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "084bd47178007e9306e7fb66543a7e00e2570e6eaf0987fa94dff68c32f8ec4c",
+    "text_path": "bills/sources/WA_2023_SB5058.txt",
+    "text_sha256": "be918d204496a4c902438896ade60873765f76a8785c207de20e2737b38a3563",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the exemption",
+     "citation": {
+      "page": 4,
+      "line": 7,
+      "page_end": 4,
+      "line_end": 7,
+      "quote": "(vii) A building with 12 or fewer units that is no more than two"
+     }
+    }
+   ],
+   "reason": "A condominium building rule the model has no lever for. Likely bias: down (cheaper small condominiums).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5792-2024",
+   "law": "SB 5792 (2024), multiunit residential buildings",
+   "citation": "Laws of 2024, ch. 122 (SB 5792); amends RCW 64.55.010",
+   "session_law": "Laws of 2024, ch. 122",
+   "status": "enacted",
+   "enacted": "2024-03-15",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Signed 2024-03-15, chapter 122 (LegiScan's record of the Legislature's history).",
+   "reach": "statewide (the building enclosure rules of chapter 64.55 RCW)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Extends the 2023 exemption to buildings of 12 or fewer units and three stories when one story is parking or commercial space.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5792.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8d994da290a33cb95ef150413df62e7c5449f5ecb2932f398216d87175f2d1fa",
+    "text_path": "bills/sources/WA_2023_SB5792.txt",
+    "text_sha256": "70feb3df9fdebf49f233d8cc49d2c3e30016e5f41edc502c1a1deea6aaa94431",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "three stories",
+     "citation": {
+      "page": 4,
+      "line": 9,
+      "page_end": 4,
+      "line_end": 9,
+      "quote": "(viii) A building with 12 or fewer units that is no more than"
+     }
+    }
+   ],
+   "reason": "An amendment to SB 5058. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1403-2025",
+   "law": "EHB 1403 (2025), condominium construction",
+   "citation": "Laws of 2025, ch. 201 (EHB 1403); amends RCW 64.90.670, 64.55.010 and others",
+   "session_law": "Laws of 2025, ch. 201",
+   "status": "enacted",
+   "enacted": "2025-05-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "The general rule puts it in force July 27, 2025, except sections 3 and 6 (January 1, 2028). Signed 2025-05-07, chapter 201 (LegiScan's record of the Legislature's history).",
+   "reach": "statewide (condominium warranties under chapter 64.90 RCW)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code",
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A declarant of an ADU condominium or of a small condominium building (12 or fewer units and two stories, three with parking or commercial space, or no stacked units) may give an express warranty backed by insurance in place of the implied warranties of quality, and the building enclosure rules do not apply to ADU condominiums.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1403.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "e287038fbfd5db10692068ec988e0bf1eb19ed614d3734ee58d81800af3a58d0",
+    "text_path": "bills/sources/WA_2025_HB1403.txt",
+    "text_sha256": "ec5c098f1e2af8a529ee6cafaf1b44052bb2311b6246a85346fff1ff8b9e76e5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the alternative",
+     "citation": {
+      "page": 7,
+      "line": 5,
+      "page_end": 7,
+      "line_end": 5,
+      "quote": "unit an express warranty of quality and express warranty insurance"
+     }
+    }
+   ],
+   "reason": "A condominium liability rule the model has no lever for. Likely bias: down (lower liability cost for small condominiums).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB2304-2026",
+   "law": "HB 2304 (2026), condominium express warranty",
+   "citation": "Laws of 2026, ch. 7 (HB 2304); amends RCW 64.90.675",
+   "session_law": "Laws of 2026, ch. 7",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-09, chapter 7 (LegiScan's record of the Legislature's history).",
+   "reach": "statewide (condominium warranties under chapter 64.90 RCW)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "For condominiums created after the act, the express warranty option extends to new or converted buildings of 12 or fewer units and four or fewer stories.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2304.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "68305a5b4444f0804259d81bb532644f508b22cf6b5f6f410392d839d366de90",
+    "text_path": "bills/sources/WA_2025_HB2304.txt",
+    "text_sha256": "20b25f6b3c284b6e1d94dd28d6783c86845e7f208ee4d60272d2320d46f96674",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "four stories",
+     "citation": {
+      "page": 4,
+      "line": 3,
+      "page_end": 4,
+      "line_end": 3,
+      "quote": "building containing 12 or fewer units and four or fewer stories."
+     }
+    }
+   ],
+   "reason": "An amendment to HB 1403. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5491-2023",
+   "law": "SSB 5491 (2023), single exit residential buildings",
+   "citation": "Laws of 2023, ch. 372 (SSB 5491); adds a section to chapter 19.27 RCW",
+   "session_law": "Laws of 2023, ch. 372",
+   "status": "enacted",
+   "enacted": "2023-05-09",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. The council must act by July 1, 2026. Signed 2023-05-09, chapter 372 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code council (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "single_stair"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The building code council must take recommendations on letting a single exit stairway serve multifamily buildings up to six stories and adopt the needed code changes by July 1, 2026.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5491-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ad1482501b3cb21244d3e9c6a599700a998115b50e05a735865bcd85f5166483",
+    "text_path": "bills/sources/WA_2023_SB5491.txt",
+    "text_sha256": "cc56a74686d89b891422d326579295f13cd5cb69903e19c4ab540ec02db97ad1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "six stories",
+     "citation": {
+      "page": 2,
+      "line": 11,
+      "page_end": 2,
+      "line_end": 11,
+      "quote": "to six stories above grade plane. The recommendations must include"
+     }
+    }
+   ],
+   "reason": "A building code change the model has no lever for. Likely bias: down (small apartment buildings cost less from 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB2071-2024",
+   "law": "2SHB 2071 (2024), residential housing regulations",
+   "citation": "Laws of 2024, ch. 183 (2SHB 2071); adds sections to chapter 19.27 RCW",
+   "session_law": "Laws of 2024, ch. 183",
+   "status": "enacted",
+   "enacted": "2024-03-19",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. The council must act by November 1, 2026. Signed 2024-03-19, chapter 183 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code council (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The building code council must apply the residential code to multiplex housing of up to six units by November 1, 2026, and an advisory group must recommend allowing dwelling units smaller than the building code's efficiency unit.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2071-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a9f46fb822f26385cabe2b527e41bb858846e9fc16f57ea34c863e88d07c455d",
+    "text_path": "bills/sources/WA_2023_HB2071.txt",
+    "text_sha256": "ebf014a29b10c5c29e6f65daf01979f51abb34eb77011fce00916e0f98a0853e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the deadline",
+     "citation": {
+      "page": 3,
+      "line": 12,
+      "page_end": 3,
+      "line_end": 12,
+      "quote": "code to multiplex housing by November 1, 2026."
+     }
+    }
+   ],
+   "reason": "A building code change the model has no lever for. Likely bias: down (cheaper small multiplexes from late 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5156-2026",
+   "law": "ESSB 5156 (2026), elevators in smaller apartment buildings",
+   "citation": "Laws of 2026, ch. 145 (ESSB 5156); adds sections to chapter 19.27 RCW",
+   "session_law": "Laws of 2026, ch. 145",
+   "status": "enacted",
+   "enacted": "2026-03-23",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-23, chapter 145 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code council and every city and county (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "For the 2027 codes the council must adopt standards letting cities and counties allow passenger elevators sized only to federal accessibility minimums in apartment buildings of at most six stories and 24 units, and an advisory group must review other elevator costs.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5156-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "fa59ad7b38b6dcc3f1b2fc611472eeeb0be1497cf5de8867d9e6090a91935d0d",
+    "text_path": "bills/sources/WA_2025_SB5156.txt",
+    "text_sha256": "93bc25f72d386eeac3456cc8ebc9372afe65c2aac58d5a723ec179ab59426e0f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 2,
+      "line": 8,
+      "page_end": 2,
+      "line_end": 8,
+      "quote": "apartment buildings with at most six stories and at most 24 units in"
+     }
+    }
+   ],
+   "reason": "A building code change in force from the 2027 codes. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5552-2026",
+   "law": "ESSB 5552 (2026), building codes for kit homes",
+   "citation": "Laws of 2026, ch. 41 (ESSB 5552); amends RCW 19.27.015, adds a section to chapter 19.27 RCW",
+   "session_law": "Laws of 2026, ch. 41",
+   "status": "enacted",
+   "enacted": "2026-03-14",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-14, chapter 41 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code council (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code",
+    "modular_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Defines kit homes (prefabricated walls, floors and roofs assembled on site, 800 square feet or smaller) and directs the council to make code rules for them by March 31, 2027.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5552-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "bd39e4ea74029dfe246dfc1f34162c1f442c7110560d519d817eccc606976cc6",
+    "text_path": "bills/sources/WA_2025_SB5552.txt",
+    "text_sha256": "00fab88fd29e9c050bcb4f98e6ec76eacc454e943143088db71bd73d576b35af",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rulemaking",
+     "citation": {
+      "page": 4,
+      "line": 23,
+      "page_end": 4,
+      "line_end": 23,
+      "quote": "making on the state building codes applicable to kit homes no later"
+     }
+    }
+   ],
+   "reason": "A code category the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5571-2025",
+   "law": "SB 5571 (2025), exterior cladding materials",
+   "citation": "Laws of 2025, ch. 270 (SB 5571); adds sections to chapters 35.21, 35A.21 and 36.01 RCW",
+   "session_law": "Laws of 2025, ch. 270",
+   "status": "enacted",
+   "enacted": "2025-05-13",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-05-13, chapter 270 (LegiScan's record of the Legislature's history).",
+   "reach": "every city, code city and county (statewide), with historic, wildfire and association exceptions",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities and counties may not require or exclude exterior cladding materials that meet the state building code, except in historic districts and landmarks, wildland urban interface areas, homeowner associations and Bavarian themed towns.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5571.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c688b3b7e38e8147424128d63531b3b506bee684c2410b49096c35af4d8fafae",
+    "text_path": "bills/sources/WA_2025_SB5571.txt",
+    "text_sha256": "ce8414916e407b8667e9e6255c3114cbf6774e2c3f5b279b8cd3c6f678ae6437",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 2,
+      "line": 8,
+      "page_end": 2,
+      "line_end": 8,
+      "quote": "is prohibited from requiring or excluding exterior cladding materials"
+     }
+    }
+   ],
+   "reason": "A design rule the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB6120-2024",
+   "law": "ESB 6120 (2024), the wildland urban interface code",
+   "citation": "Laws of 2024, ch. 133 (ESB 6120); amends RCW 19.27.031, 19.27.074 and 19.27.560",
+   "session_law": "Laws of 2024, ch. 133",
+   "status": "enacted",
+   "enacted": "2024-03-15",
+   "effective_date": "2024-03-15",
+   "effective_basis": "Sec. 5: an emergency clause puts it in force immediately on signing, March 15, 2024. Chapter 133 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The wildland urban interface provisions of the state building code apply only once a statewide wildfire hazard map and a base level wildfire risk map for each county are complete, and only the listed ignition resistant parts of the international code are adopted.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6120.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "474e4c1428ad7d9e3fe8e9a5ff88893c52779c9574582f7c2d6092c132fbf898",
+    "text_path": "bills/sources/WA_2023_SB6120.txt",
+    "text_sha256": "1d87edbaddaaecb90e2c727b35a966f8443a89041bc6d81e1f6a929889f53045",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the trigger",
+     "citation": {
+      "page": 5,
+      "line": 7,
+      "page_end": 5,
+      "line_end": 7,
+      "quote": "county of the state, per RCW 43.30.580, consist of chapter 1 and the"
+     }
+    }
+   ],
+   "reason": "A wildfire code timing rule the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB2151-2026",
+   "law": "SHB 2151 (2026), national standards for factory built housing",
+   "citation": "Laws of 2026, ch. 3 (SHB 2151); amends RCW 43.22.455, 43.22.470 and 43.22.480, reenacts and amends RCW 43.22.450",
+   "session_law": "Laws of 2026, ch. 3",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026-06-11",
+   "effective_basis": "The certificate of enrollment gives June 11, 2026 (the general rule). Signed 2026-03-09, chapter 3 (LegiScan's record of the Legislature's history).",
+   "reach": "the department of labor and industries (statewide factory built housing)",
+   "mandate": "mandate",
+   "levers": [
+    "modular_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In its rules for factory built housing and commercial structures, labor and industries must now consider the International Code Council's national consensus standards for off-site construction planning, design, fabrication and assembly and for inspection and regulatory compliance, and the international (not uniform) building and mechanical codes; its rules may let department approved qualified inspection agencies inspect (no longer only under contract with the department); and utility energy equipment enclosures need no department approval. Units bearing the department's insignia already count as meeting local construction codes.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2151-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "b09d59d26c8f5a4c3c37e0259d9a0583f62a86b1670c52075b78a6a30dfc38fd",
+    "text_path": "bills/sources/WA_2025_HB2151.txt",
+    "text_sha256": "6aa1afa3d226a9e0b5a13bbbe628a26fed686e1b1a07858998ed83d93dcd4ea1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the standards",
+     "citation": {
+      "page": 4,
+      "line": 27,
+      "page_end": 4,
+      "line_end": 27,
+      "quote": "for off-site construction planning, design, fabrication, and"
+     }
+    }
+   ],
+   "reason": "A modular rule the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB6175-2024",
+   "law": "E2SSB 6175 (2024), tax incentives for affordable housing in existing structures",
+   "citation": "Laws of 2024, ch. 332 (E2SSB 6175); adds a new chapter to Title 82 RCW, amends RCW 84.14.010",
+   "session_law": "Laws of 2024, ch. 332",
+   "status": "enacted",
+   "enacted": "2024-03-28",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Signed 2024-03-28, chapter 332 (LegiScan's record of the Legislature's history).",
+   "reach": "cities that create the program",
+   "mandate": "opt-in",
+   "levers": [
+    "office_conversion",
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city may create a sales and use tax deferral program for converting underutilized commercial buildings to affordable housing, with owners applying to the city and repaying the deferral if the project stops being used for eligible uses.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6175-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "9219459064442670629816c1aa464adacb12e17fa9fcdf1d37a20219441e48e8",
+    "text_path": "bills/sources/WA_2023_SB6175.txt",
+    "text_sha256": "5fb6d12eb8a51e995bacc0957ba5df9b6072b7712070ab7313447692d45646b7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the program",
+     "citation": {
+      "page": 5,
+      "line": 18,
+      "page_end": 5,
+      "line_end": 18,
+      "quote": "and use tax deferral program for conversion of a commercial building"
+     }
+    }
+   ],
+   "reason": "An optional tax incentive the model has no lever for. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1494-2025",
+   "law": "HB 1494 (2025), multifamily property tax exemption",
+   "citation": "Laws of 2025, ch. 164 (HB 1494); amends RCW 84.14.010, 84.14.020, 84.14.021, 84.14.040 and others",
+   "session_law": "Laws of 2025, ch. 164",
+   "status": "enacted",
+   "enacted": "2025-04-25",
+   "effective_date": "2025-07-27",
+   "effective_basis": "The certificate of enrollment gives July 27, 2025 (the general rule). Signed 2025-04-25, chapter 164 (LegiScan's record of the Legislature's history).",
+   "reach": "cities and counties that run a multifamily property tax exemption program (chapter 84.14 RCW)",
+   "mandate": "opt-in",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "For the 12 year exemption the 20 percent affordable units may go to low income or moderate income households or both, and owner occupied projects must record an affordability covenant; the 20 year exemption near frequent high capacity transit opens to cities of at least 15,000 with a 99 year inclusionary rule (it was cities of no more than 65,000); the 25 units per acre zoning floor for cities over 20,000 is dropped; tenants keep qualifying until income passes 150 percent of the limit; and some counties may not grant the eight year market rate exemption. The program's expiration date is not extended.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1494.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "f14eee816d044d8c35b15193ba5a25b8d0f170c9f620662abb18b071b8269c09",
+    "text_path": "bills/sources/WA_2025_HB1494.txt",
+    "text_sha256": "e697621e7b3c1b7cdf98413a2e7dce3339ed987dc27c5807df9451124d83e375",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "tenants keep qualifying",
+     "citation": {
+      "page": 9,
+      "line": 5,
+      "page_end": 9,
+      "line_end": 5,
+      "quote": "until their adjusted household income exceeds 150"
+     }
+    }
+   ],
+   "reason": "An optional local tax program the model has no lever for. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "WA-SB5045-2023",
+   "law": "E2SSB 5045 (2023), accessory dwelling units rented to low income households",
+   "citation": "Laws of 2023, ch. 335 (E2SSB 5045); amends RCW 84.36.400",
+   "session_law": "Laws of 2023, ch. 335",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-07-23",
+   "effective_basis": "The general rule puts it in force July 23, 2023; it applies to taxes levied for collection in 2024 and after and expires January 1, 2034. SB 5529 (2025) widened it to cities and counties in counties of 900,000 to 1,500,000. Signed 2023-05-08, chapter 335 (LegiScan's record of the Legislature's history).",
+   "reach": "counties of 1,500,000 or more people that opt in",
+   "mandate": "opt-in",
+   "levers": [
+    "adu",
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county of 1,500,000 or more may exempt the value of an ADU from property tax while it is rented to a household at or below 60 percent of median income at no more than 30 percent of income, to someone not in the owner's family.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5045-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "036847e4525b678397c81f8df75c4dce5413f93e092b4190a860625973edcb37",
+    "text_path": "bills/sources/WA_2023_SB5045.txt",
+    "text_sha256": "34bf8d42d3dc2b06cd971f344f5d683b7ec703e1bfdfa34d6a74f003db950bc2",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the option",
+     "citation": {
+      "page": 3,
+      "line": 5,
+      "page_end": 3,
+      "line_end": 5,
+      "quote": "population of 1,500,000 or more may exempt from taxation the value of"
+     }
+    }
+   ],
+   "reason": "An optional tax incentive in one county. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB5529-2025",
+   "law": "ESB 5529 (2025), accessory dwelling unit tax exemption threshold",
+   "citation": "Laws of 2025, ch. 207 (ESB 5529); amends RCW 84.36.400 and 2023 c 335 s 2",
+   "session_law": "Laws of 2025, ch. 207",
+   "status": "enacted",
+   "enacted": "2025-05-07",
+   "effective_date": "2025-07-27",
+   "effective_basis": "No effective date section; the general rule puts it in force July 27, 2025. Signed 2025-05-07, chapter 207 (LegiScan's record of the Legislature's history).",
+   "reach": "cities and counties in counties of 900,000 to 1,500,000 people that opt in",
+   "mandate": "opt-in",
+   "levers": [
+    "adu",
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Extends the SB 5045 option: a city or county in a county of 900,000 to 1,500,000 may, by resolution, exempt the value of a detached ADU rented to a low income household, with the exemption applied for each year and tenant income proven by affidavit and a lease of at least 12 months.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5529.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8d677f35e2b8003459c1fe9b99ce2271e3ae17f118c859e408462b8cbf76a086",
+    "text_path": "bills/sources/WA_2025_SB5529.txt",
+    "text_sha256": "296fbe5d26fb25fd46b0adc4e471fef5754c59e3de6b5e553d52dcb819f7bbd2",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "detached only",
+     "citation": {
+      "page": 4,
+      "line": 24,
+      "page_end": 4,
+      "line_end": 24,
+      "quote": "The exemption must only apply to detached units"
+     }
+    }
+   ],
+   "reason": "An optional tax incentive in one more county; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1046-2023",
+   "law": "HB 1046 (2023), housing authority financing income limits",
+   "citation": "Laws of 2023, ch. 133 (HB 1046); amends RCW 35.82.070",
+   "session_law": "Laws of 2023, ch. 133",
+   "status": "enacted",
+   "enacted": "2023-04-20",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Signed 2023-04-20, chapter 133 (LegiScan's record of the Legislature's history).",
+   "reach": "housing authorities and the developments they finance (statewide)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In developments a housing authority finances, the units set aside for low income households may go to households at up to 80 percent of area median income (earlier 50 percent where a for-profit entity owns the project and 60 percent where a government or nonprofit controls it), so authority financing can back more mixed income projects. HB 1075 (2025) then replaced the 15 percent of median rent cap with a rule that those rents be affordable.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1046.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "3fdb54948ed1e79d7c649e9924a7c023cb6bf6706b189baa146023f2acb08b14",
+    "text_path": "bills/sources/WA_2023_HB1046.txt",
+    "text_sha256": "279defac7081e18074eae1223eb93a16f7540989a7dd301aaec26412012c48d0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "nonprofit control rule",
+     "citation": {
+      "page": 7,
+      "line": 36,
+      "page_end": 7,
+      "line_end": 36,
+      "quote": "owned directly or through a partnership by a governmental entity or a"
+     }
+    }
+   ],
+   "reason": "Widens what housing authority financing may support; the model has no public funding lever. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB5301-2023",
+   "law": "ESSB 5301 (2023), housing programs administered by the department of commerce",
+   "citation": "Laws of 2023, ch. 275 (ESSB 5301); amends and recodifies chapter 43.185 and 43.185A RCW and others",
+   "session_law": "Laws of 2023, ch. 275",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023 (the certificate of enrollment says the same). Signed 2023-05-04, chapter 275 (LegiScan's record of the Legislature's history).",
+   "reach": "the department of commerce's housing trust fund programs (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Merges the housing trust fund programs into one affordable housing program: trust fund money for special needs housing may serve low income households (earlier those at or below 50 percent of median), rent subsidies drop out of the eligible uses, repaid loans may fund preservation and preconstruction help, and up to three percent of new affordable housing appropriations may pay administration.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/5301-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "aec8593cc2375ff8e30c0da1e7e953902c2ef4cbe7eeb48eb54ae267b5e6b13a",
+    "text_path": "bills/sources/WA_2023_SB5301.txt",
+    "text_sha256": "c307ec9ac3fbd223689221a6efed956c2bfdad9450acf2c2df6b038b6df38404",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "eligible households",
+     "citation": {
+      "page": 4,
+      "line": 9,
+      "page_end": 4,
+      "line_end": 9,
+      "quote": "who are low-income households"
+     }
+    }
+   ],
+   "reason": "Changes how state housing capital is spent; the model has no public funding lever. Likely bias: none (it moves money among uses more than it adds money).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1695-2023",
+   "law": "HB 1695 (2023), affordable housing on surplus public property",
+   "citation": "Laws of 2023, ch. 301 (HB 1695); amends RCW 39.33.015",
+   "session_law": "Laws of 2023, ch. 301",
+   "status": "enacted",
+   "enacted": "2023-05-04",
+   "effective_date": "2023-07-23",
+   "effective_basis": "No effective date section; the general rule puts it in force July 23, 2023. Signed 2023-05-04, chapter 301 (LegiScan's record of the Legislature's history).",
+   "reach": "state agencies and local governments that dispose of surplus property for public benefit",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Surplus public property that may be transferred at no cost for a public benefit now includes permanently affordable homeownership as well as rental housing, with affordable defined as 30 percent of income for renters and 38 percent for owners.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1695.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ad3f3c3dcf320241354ff9cf0374049b86f547cabb0120d9dd49970a0316c665",
+    "text_path": "bills/sources/WA_2023_HB1695.txt",
+    "text_sha256": "3183927182c0ebf194b81ff4c3cd599d0577b042a52c2aba85df5996d3aafed5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "owner affordability",
+     "citation": {
+      "page": 3,
+      "line": 37,
+      "page_end": 3,
+      "line_end": 37,
+      "quote": "(ii) For permanently affordable homeownership, 38 percent of the"
+     }
+    }
+   ],
+   "reason": "Optional discounted public land for homes; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1892-2024",
+   "law": "SHB 1892 (2024), workforce housing accelerator revolving loan fund",
+   "citation": "Laws of 2024, ch. 142 (SHB 1892); adds a new chapter to Title 43 RCW",
+   "session_law": "Laws of 2024, ch. 142",
+   "status": "enacted",
+   "enacted": "2024-03-18",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Loans depend on amounts appropriated. Signed 2024-03-18, chapter 142 (LegiScan's record of the Legislature's history).",
+   "reach": "the housing finance commission and eligible developers (statewide), subject to appropriation",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a revolving loan program for nonprofit, for-profit and public developers building housing for households at 50 to 80 percent of median income, with loans of up to the lesser of $20,000,000 or 20 percent of project cost at 1 to 2.5 percent interest, construction within 180 days and affordability for 99 years.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1892-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "5e394dae5986bac09d0fe78761eea0b0234c5868d2fec9b8e9abb81f68670098",
+    "text_path": "bills/sources/WA_2023_HB1892.txt",
+    "text_sha256": "49a9e2fdbf7bd4c5a7928404914bc9b56cd3004e11a51038dee9c557ca0f047a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "loan size",
+     "citation": {
+      "page": 3,
+      "line": 32,
+      "page_end": 3,
+      "line_end": 32,
+      "quote": "$20,000,000 or 20 percent of total project costs of the housing to be"
+     }
+    },
+    {
+     "what": "term",
+     "citation": {
+      "page": 3,
+      "line": 28,
+      "page_end": 3,
+      "line_end": 28,
+      "quote": "households for at least 99 years; however, the commission, in"
+     }
+    }
+   ],
+   "reason": "A state construction loan fund; the model has no public funding lever. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1987-2024",
+   "law": "HB 1987 (2024), rural public facilities tax for affordable workforce housing",
+   "citation": "Laws of 2024, ch. 58 (HB 1987); amends RCW 82.14.370",
+   "session_law": "Laws of 2024, ch. 58",
+   "status": "enacted",
+   "enacted": "2024-03-13",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Signed 2024-03-13, chapter 58 (LegiScan's record of the Legislature's history).",
+   "reach": "rural counties that levy the rural public facilities sales tax",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A rural county may spend its rural public facilities sales tax on construction of affordable workforce housing infrastructure or facilities, as well as on economic development facilities.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1987.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "3e1e5ff8026078ad1cfe59688e2128f85c69ddcfdcf94eb60235bff80c8e8607",
+    "text_path": "bills/sources/WA_2023_HB1987.txt",
+    "text_sha256": "e0f0e48d9181f1500e3b5b53e20dba10f614fe80316a9d907dd4ec8d928e4004",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the new use",
+     "citation": {
+      "page": 3,
+      "line": 5,
+      "page_end": 3,
+      "line_end": 5,
+      "quote": "(ii) Finance the construction of affordable workforce housing"
+     }
+    }
+   ],
+   "reason": "A local funding option; the model has no public funding lever. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-SB6173-2024",
+   "law": "SB 6173 (2024), affordable homeownership under the housing sales tax",
+   "citation": "Laws of 2024, ch. 136 (SB 6173); amends RCW 82.14.540",
+   "session_law": "Laws of 2024, ch. 136",
+   "status": "enacted",
+   "enacted": "2024-03-15",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024. Signed 2024-03-15, chapter 136 (LegiScan's record of the Legislature's history).",
+   "reach": "counties and cities that levy the affordable and supportive housing sales tax (RCW 82.14.540)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Money from this local sales tax credit may support owner occupied affordable housing for households up to 80 percent of median income; other uses stay limited to those at or below 60 percent.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6173.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "49f552fe62d087ff3dfefe89b52dd9b3192aff5f202f0c36f937a26c5f5bffa2",
+    "text_path": "bills/sources/WA_2023_SB6173.txt",
+    "text_sha256": "022708d365c15cdaebcbf0967b2ab62fcc5d4bae22342cf92043756b91c8e97d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "ownership income limit",
+     "citation": {
+      "page": 5,
+      "line": 31,
+      "page_end": 5,
+      "line_end": 31,
+      "quote": "or at or below 80 percent of the median income of"
+     }
+    }
+   ],
+   "reason": "A wider use of an existing local fund; the model has no public funding lever. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB2012-2024",
+   "law": "SHB 2012 (2024), property tax exemption for nonprofit rental housing built with city and county funds",
+   "citation": "Laws of 2024, ch. 113 (SHB 2012); amends RCW 84.36.560",
+   "session_law": "Laws of 2024, ch. 113",
+   "status": "enacted",
+   "enacted": "2024-03-15",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024; Sec. 3 applies it to taxes levied for collection in 2025 and after. Signed 2024-03-15, chapter 113 (LegiScan's record of the Legislature's history).",
+   "reach": "nonprofit owners of affordable rental housing (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Nonprofit rental housing for qualifying low income households is exempt from property tax when financed by city or county funds designated for affordable housing or by a levy under RCW 84.55.050, not only by state, federal or listed local sources.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/2012-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "bb6ed5ea29e2214fa631f92cf5f190864816ae7e23808057686d33eb232d7b9c",
+    "text_path": "bills/sources/WA_2023_HB2012.txt",
+    "text_sha256": "ecb7f9c730eff6ea8c7f7132b730cc6c0186fa259e36a29fba5acf95b881e6ee",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "new funding sources",
+     "citation": {
+      "page": 3,
+      "line": 9,
+      "page_end": 3,
+      "line_end": 9,
+      "quote": "City or county funds designated for affordable housing"
+     }
+    }
+   ],
+   "reason": "A wider tax exemption for nonprofit housing; the model has no tax abatement lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-SB6013-2024",
+   "law": "SB 6013 (2024), homeownership development exemption for self-help housing",
+   "citation": "Laws of 2024, ch. 273 (SB 6013); amends RCW 84.36.049",
+   "session_law": "Laws of 2024, ch. 273",
+   "status": "enacted",
+   "enacted": "2024-03-26",
+   "effective_date": "2024-06-06",
+   "effective_basis": "No effective date section; the general rule puts it in force June 6, 2024; Sec. 3 applies it to taxes levied for collection in 2025 and after. Signed 2024-03-26, chapter 273 (LegiScan's record of the Legislature's history).",
+   "reach": "nonprofits selling land to low income households who build their own homes (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Land a nonprofit holds to sell to a low income household that will build its home through a mutual self-help housing program is exempt from property tax until title passes, for up to seven years (ten with an extension), like land held to build homes for sale to such households.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/Senate/6013.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "391149bf65ff015cad54ea16a70cdfb109b0f6a52dbad38cbecdd918f70594cb",
+    "text_path": "bills/sources/WA_2023_SB6013.txt",
+    "text_sha256": "5a6b3c98a1ea702834ff98b15fd9594f52ffc80052bf54036639a02c52692c64",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "self-help program",
+     "citation": {
+      "page": 2,
+      "line": 19,
+      "page_end": 2,
+      "line_end": 19,
+      "quote": "the nonprofit to build, or have built, through a qualified mutual"
+     }
+    }
+   ],
+   "reason": "A small tax exemption on land for owner built homes; the model has no tax abatement lever. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1791-2025",
+   "law": "SHB 1791 (2025), local real estate excise tax flexibility",
+   "citation": "Laws of 2025, ch. 159 (SHB 1791); amends RCW 82.45.010, 82.46.010, 82.46.015, 82.46.035 and 82.46.037",
+   "session_law": "Laws of 2025, ch. 159",
+   "status": "enacted",
+   "enacted": "2025-04-24",
+   "effective_date": "2025-07-27",
+   "effective_basis": "The certificate of enrollment gives July 27, 2025, except section 2, which takes effect January 1, 2030 when section 1 expires (Sec. 8 and 9). Signed 2025-04-24, chapter 159 (LegiScan's record of the Legislature's history).",
+   "reach": "every county and city that levies the real estate excise taxes of chapter 82.46 RCW",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The second local real estate excise tax may be spent on affordable housing and homeless facilities with no end date (that use was to end January 1, 2026) and without the $1,000,000 cap, and the first may be spent on any use allowed for the second, including affordable housing.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1791-S.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c4519d44bc36b2de4406e3482a811b9fe6834c2633cf6902abf1b5f18292c4df",
+    "text_path": "bills/sources/WA_2025_HB1791.txt",
+    "text_sha256": "9906a2324eaf0591ae3f8d8fb351d27ecfe84b1e2ad43ec61c058e907f113856",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "first tax widened",
+     "citation": {
+      "page": 20,
+      "line": 20,
+      "page_end": 20,
+      "line_end": 20,
+      "quote": "A county or city may use available funds under this section"
+     }
+    }
+   ],
+   "reason": "Keeps and widens a local funding source for affordable housing; the model has no public funding lever. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "WA-HB1687-2026",
+   "law": "EHB 1687 (2026), social housing public development authorities",
+   "citation": "Laws of 2026, ch. 1 (EHB 1687); amends RCW 35.83.010 to 35.83.050 and 35.83.080",
+   "session_law": "Laws of 2026, ch. 1",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-09, chapter 1 (LegiScan's record of the Legislature's history).",
+   "reach": "social housing public development authorities and the state public bodies that choose to aid them",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Cities, counties and other public bodies may give social housing public development authorities (publicly owned mixed income rental housing) the same help they may give housing authorities: land at or below cost, loans or donations, services, zoning exceptions and agreements to accept a payment in place of property tax.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1687.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "a5550617c80d5bf99e8a0d3c3ee80b9fa5710ccd640774c0254cded812676258",
+    "text_path": "bills/sources/WA_2025_HB1687.txt",
+    "text_sha256": "54dd8da1a1ddb5bf96d04e23eb6655981af9b1b71eb548c6ddca5302008fdaac",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "social housing",
+     "citation": {
+      "page": 4,
+      "line": 10,
+      "page_end": 4,
+      "line_end": 10,
+      "quote": "households, and publicly owned in perpetuity by a social housing"
+     }
+    }
+   ],
+   "reason": "Lets local governments fund social housing developers; the model has no public funding lever. Likely bias: none (in force after the trend years and small so far).",
+   "bias": "none"
+  },
+  {
+   "id": "WA-HB1974-2026",
+   "law": "E2SHB 1974 (2026), land banking authorities",
+   "citation": "Laws of 2026, ch. 233 (E2SHB 1974); adds a new chapter to Title 35 RCW, amends RCW 36.35.150, 35.21.755 and 35.82.210",
+   "session_law": "Laws of 2026, ch. 233",
+   "status": "enacted",
+   "enacted": "2026-03-27",
+   "effective_date": "2026-06-11",
+   "effective_basis": "No effective date section; the general rule puts it in force June 11, 2026. Signed 2026-03-27, chapter 233 (LegiScan's record of the Legislature's history).",
+   "reach": "cities and counties that authorize a land bank",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city or county may authorize a public development authority, housing authority or nonprofit to run a land bank that acquires, holds and prepares land for affordable housing and sells or leases it below market value; at least half of what it transfers must carry 30 year affordability covenants (renters up to 80 percent of median income, owners up to 120 percent), and counties must give land banks priority for tax foreclosed property.",
+   "source": {
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1974-S2.SL.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "911910e50100b8de78f4d1602d97f1635c4874b3bfa6983ee17e2c461c43d4b7",
+    "text_path": "bills/sources/WA_2025_HB1974.txt",
+    "text_sha256": "4499c1316ef8238739b7b53747511f78df74159db78c01c4f61ff809aad45191",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "below market transfers",
+     "citation": {
+      "page": 4,
+      "line": 20,
+      "page_end": 4,
+      "line_end": 20,
+      "quote": "developer at less than market rate in exchange for compliance with"
+     }
+    }
+   ],
+   "reason": "A public land tool for housing; the model has no public funding lever. Likely bias: none (in force after the trend years).",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 1,536 passed titles by hand and every ledger text against its chaptered session law, with underline and double parenthesis marks checked for each reading and quote; read the funding and tax acts the draft had set aside, the 2023 and 2025 omnibus operating budgets for the null and void conditions, and four more texts fetched in review.",
+  "verdict": "passed",
+  "corrections": [
+   "Bill designations fixed in 16 entries (for example HB 2321 is ESHB, HB 1337 EHB, HB 1491 3SHB, SB 5290 2SSB, HB 2418 E2SHB).",
+   "HB 1110 Sec. 15, HB 1096 Sec. 4 and HB 1491 Sec. 23 void the whole act, not some sections, if unfunded; the omnibus operating budgets (Laws of 2023, ch. 475, Sec. 130(13), and Laws of 2025, ch. 424, Sec. 131(17)) fund each act by name, so all three are in force; effective bases and the transit benchmark rewritten.",
+   "HB 2321 reading rewritten from its underline marks: only stops under construction are new in the major transit stop definition, the parking lot size changed from smaller than to no greater than 6,000 square feet, and the exclusions and six of nine type rule changed; quote replaced.",
+   "SB 5611 reading and quote no longer present the existing 60 day applicant silence rule as new; its real changes (ceiling on time periods, no extension requests at submission) stated.",
+   "HB 1494 and HB 2151 readings made specific from their marked changes; HB 1494 quote moved to new text.",
+   "Accuracy fixes: HB 1110 (airport areas exempt only from parking, urban separators, 75 percent option), HB 1337 (sewer, frequent bus stops), HB 1353 (whichever is fewer), SB 6015 (counties and cities over 6,000), SB 5184 (all counties, chapters 36.01 and 19.27), HB 1491 (station areas, affordability, fee cut scope), HB 2266, HB 1859, HB 1096, HB 1998, HB 2304 citation, SB 6026 reach (SB 6149).",
+   "Added twelve not_modelled entries: SB 5529 (ADU tax exemption widened) and the funding and tax acts HB 1046, SB 5301, HB 1695, HB 1892, HB 1987, SB 6173, HB 2012, SB 6013, HB 1791, HB 1687 and HB 1974.",
+   "Fees benchmark now points to HB 1491, whose station area impact fee halving is the only actual cut; SB 5258's proportional fees and HB 1337's ADU limit are listed as differences.",
+   "Screen result lists every other text read, including those found in review."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "state_law",
+   "ledger_id": "WA-HB1337-2023",
+   "differs": [
+    "Only in urban growth areas of cities and counties planning under the Growth Management Act",
+    "Two ADUs per lot where single family homes are allowed, up to at least 1,000 square feet and 24 feet tall",
+    "Applies six months after each jurisdiction's next periodic plan update, or the act's rules preempt",
+    "Critical areas, some watersheds and lots not connected to public sewer may still be closed to ADUs"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Laws of 2023, ch. 334 (EHB 1337), partial veto of section 5; adds RCW 36.70A.680 and 36.70A.681, amends RCW 36.70A.696 and others",
+   "effective_date": "2023-07-23",
+   "fetched": true,
+   "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf"
+  },
+  "missing_middle": {
+   "status": "partial_state_law",
+   "ledger_id": "WA-HB1110-2023",
+   "differs": [
+    "Only cities of 25,000 or more planning under the Growth Management Act, and smaller cities in the urban growth area of a large city",
+    "Two to six units per lot by city size, transit distance and affordable units, not a single statewide floor",
+    "Applies six months after each city's next periodic plan update, or the model ordinance preempts",
+    "Critical areas, some watersheds and airport areas are exempt; counties may opt in under SB 5471 (2025)"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Laws of 2023, ch. 332 (E2SHB 1110); adds RCW 36.70A.635 and 36.70A.636, amends RCW 36.70A.030 and others",
+   "effective_date": "2023-07-23",
+   "fetched": true,
+   "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf"
+  },
+  "tod": {
+   "status": "partial_state_law",
+   "ledger_id": "WA-HB1491-2025",
+   "differs": [
+    "Station areas of rail and bus rapid transit only, half a mile or a quarter mile",
+    "Average floor area ratio of 3.5 near rail and 2.5 near bus rapid transit, with affordability requirements",
+    "Cities comply by 2029 or their next plan update, so the rule is not yet in force"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+   "effective_date": "2025-07-27",
+   "fetched": true,
+   "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "WA-SB5184-2025",
+   "differs": [
+    "Caps minimums at 0.5 space per multifamily unit and one per home rather than removing them",
+    "Only cities of more than 30,000 and counties planning under the Growth Management Act, from 2027 or 2028",
+    "A jurisdiction with a certified safety study may keep higher limits; areas near large airports are exempt",
+    "HB 1110, HB 1337 and HB 1491 bar parking minimums only near transit"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Laws of 2025, ch. 204 (ESSB 5184); adds sections to chapters 35.21, 35A.21, 36.01 and 19.27 RCW, repeals RCW 36.70A.620",
+   "effective_date": "2025-07-27",
+   "fetched": true,
+   "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5184-S.SL.pdf"
+  },
+  "fees": {
+   "status": "partial_state_law",
+   "ledger_id": "WA-HB1491-2025",
+   "differs": [
+    "Halves impact fees only for station area projects that claim the new 20 year multifamily tax exemption, not for housing generally",
+    "Jurisdictions adopt it six months after their next periodic plan update, so it is not yet in force",
+    "SB 5258 (2023) requires impact fees proportionate to unit size rather than a cut; HB 1337 (2023) limits ADU impact fees to half those of the main home"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+   "effective_date": "2025-07-27",
+   "fetched": true,
+   "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
+  },
+  "applied_laws": []
+ }
+}

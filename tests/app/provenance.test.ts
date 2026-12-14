@@ -206,8 +206,13 @@ test("the app's run records: each committed reproduce block belongs to a file wh
   for (const r of rec.runs) {
     const hashes = wanted.filter((w) => w.run_id === r.run_id).map((w) => w.sha256);
     assert.ok(hashes.includes(r.sha256), `${r.run_id}: SHA-256 ${r.sha256} is not the one its bundle records`);
-    assert.ok(r.bytes > 5 * 1024 * 1024, `${r.run_id}: a file under 5 MB could be committed itself`);
     assert.ok(r.reproduce.command && r.reproduce.model_code_sha256, `${r.run_id}: command and model code`);
+    // the file is generated output (outputs/ is never committed, Rules Gate R4): the committed quantiles a rerun must match
+    const label = "app-" + r.path.split("/").slice(1, -1).filter((x) => x !== "app-runs" && x !== "runs").map((x) => x.replace("funnel_geo", "funnel")).join("-");
+    const q = join(ROOT, "validation", "repro", "quantiles", `${label}.json`);
+    assert.ok(existsSync(q), `${r.run_id}: no quantile file ${label}.json`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.run_id, r.run_id, `${r.run_id}: ${label}.json is for another run`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.full_run_sha256, r.sha256, `${r.run_id}: ${label}.json is for another file`);
   }
   assert.deepEqual([...new Set(wanted.map((w) => w.run_id))].sort(), [...rec.runs.map((r) => r.run_id), ...rec.not_found.map((r) => r.run_id)].sort(), "every run a bundle names is recorded or listed as not found");
   // where the run files are present, the record is exactly what they hold

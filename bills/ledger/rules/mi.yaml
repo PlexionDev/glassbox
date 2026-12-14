@@ -1,0 +1,360 @@
+state: Michigan
+state_fips: "26"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 102nd Legislature, 2023 and 2024 regular sessions, and the 103rd Legislature, 2025 and 2026 regular sessions; no special session in the window): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then all 784 passed titles (596 of 2023 and 2024, 188 of 2025 and 2026) read by hand for housing laws the rule missed; each of the 27 passed matches, 17 more passed texts found by hand (HB 4001, HB 4007, HB 4375, HB 5074, HB 5096, SB 289, SB 302 and SB 740 of 2023 and 2024; HB 4187, HB 4961, HB 5571, HB 6074, SB 52, SB 581, SB 721, SB 722 and SB 723 of 2025 and 2026) and 9 read in review (the supplemental and omnibus appropriation acts SB 7, HB 4016, HB 4292, HB 4437 and SB 747 of 2023 and 2024 and HB 4706 and SB 878 of 2025 and 2026, and SB 22 and SB 373 of 2026) read in their public act form. Michigan's public act texts print each amended section as it reads after the act, with no struck words, so every quote is law as enacted; a change is stated only where an earlier text of the same section was read (2023 PA 90 for SB 723)."
+  result: "No act maps to a model variant for Michigan, so every housing law found is not modelled. Nineteen enacted acts touch a housing lever: HB 5570 with HB 5571 (2026, single stair apartment buildings of up to 4 levels), SB 23 (2025, more land divisions without platting), SB 129 (2023, brownfield tax increment financing for housing), SB 723 (2026, a larger transformational brownfield program with limits on plans with homes), SB 966 with HB 5806 and HB 5807 (2026, the state housing opportunity tax credit), SB 722 (2026, commercial rehabilitation abatements that cover multifamily buildings, new exemptions allowed until 2035), and ten funding acts: HB 4001 (2023, $50 million a year of income tax to the Michigan housing and community development fund) and HB 4961 (2025, keeping that deposit), SB 397 (2023, the housing development authority's bond limit set at $10 billion), SB 417 (2024, its pass through bond program, whose changed words the text does not mark), SB 7 and HB 4016 (2023, the missing middle housing program and $150 million of housing gap financing) and the omnibus budgets HB 4437 (2023), SB 747 (2024), HB 4706 (2025) and SB 878 (2026), which spend the fund and add one time housing items. Enacted but change no lever: planning text with no binding supply rule (HB 5557 of 2024, a housing assessment in master plans); housing development authority administration and homebuyer loan limits (HB 5030, HB 5031 and HB 5032 of 2024); the general government supplemental HB 4292 of 2023 (small local grants only); brownfield and tax increment changes with no housing terms (SB 289 of 2023, filed the same day as SB 129; HB 5074 of 2023, technology park capture; SB 581 of 2026, downtown districts); business tax abatements and zones (SB 721 of 2026, commercial redevelopment; HB 5096 of 2024, renaissance zones); land bank powers (HB 4675 of 2024, HB 4375 of 2023); clean energy financing for commercial, industrial and farm property (SB 302 and SB 303 of 2023); fund interest (HB 4187 of 2026); ownership and sales (HB 6074 of 2026, purchases by large investors, which excepts newly built homes for rent; HB 5028 of 2024, energy improvements under association rules; HB 4924 of 2024, heirs property); public works wages and trade ratios (HB 4007 and SB 740 of 2023); energy siting (HB 5120 and HB 5121 of 2023); surveys and farmland (SB 337 of 2023, SB 277 of 2023, SB 595 and SB 685 to SB 699 of 2025); transit authority millages (HB 6088 of 2024); and landlord and tenant rules (HB 4062, HB 4063, HB 4273, SB 205 to SB 207 of 2023; SB 22 and SB 373 of 2026). No passed bill in the window sets ADU, missing middle, transit area, parking or fee rules."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's public act texts on legislature.mi.gov (robots read, root allowed); nine more public act texts were read the same way in review."
+laws:
+  - id: MI-HB5570-2026
+    reach: "every multiple-family dwelling built under the state construction code (statewide)"
+    mandate: mandate
+    law: "HB 5570 (2026) with HB 5571 (2026), single exit stairway in multiple-family dwellings"
+    citation: "2026 PA 28 (HB 5570), adds MCL 125.1504j; 2026 PA 29 (HB 5571), adds MCL 125.1504k (both in 1972 PA 230, the construction code act)"
+    session_law: "HB 5570 (2026), PA 28 of 2026; HB 5571 (2026), PA 29 of 2026"
+    status: enacted
+    enacted: "2026-07-21"
+    effective_date: "2026-07-21"
+    effective_basis: "Both acts were ordered to take immediate effect and were approved and filed on July 21, 2026; each takes effect only if the other is enacted, and both were. Assigned PA 28 and PA 29 of 2026 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [single_stair, building_code]
+    treatment: not_modelled
+    text: "2025-HB5570"
+    reading: "A multiple-family dwelling of not more than 4 levels above grade plane may have a single interior exit stairway if each level has not more than 4 units and not more than 4,000 square feet, exit travel is not more than 125 feet, the stair enclosure opens only for exit access, egress and the exterior, no elevator opens into it, the building has a manual fire alarm and automatic smoke detection with occupant notification, smoke detectors are in common spaces, the stair has sprinklers as for combustible stairways and no electrical receptacle, and the stair is at least 48 inches wide. Under HB 5571 the rule stops applying if the department adopts the International Code Council's single exit stairway provision for dwellings of 4 or more levels into the code."
+    reason: "A single stair building code rule; the model has a single stair variant only for Colorado, none for Michigan. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "single stair allowed", quote: "that has not more than 4 levels above grade plane may have a single"}
+      - {what: "units per level", quote: "The dwelling has not more than 4 units on each level."}
+      - {what: "subject to the HB 5571 sunset", quote: "Subject to section 4k, a multiple-family"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-SB23-2025
+    reach: "every division of land under the Land Division Act (statewide); divisions beyond the act's count only where the city, village, township or county that approves divisions adopts an ordinance allowing them"
+    mandate: mandate
+    law: "SB 23 (2025), number of parcels resulting from a land division"
+    citation: "2025 PA 58 (SB 23); amends MCL 560.108 (Land Division Act, 1967 PA 288, sec. 108)"
+    session_law: "SB 23 (2025), PA 58 of 2025"
+    status: enacted
+    enacted: "2025-12-23"
+    effective_date: "2026"
+    effective_basis: "No immediate effect: the act's header gives its effective date as sine die, the 91st day after final adjournment of the 2025 regular session. The Legislature was still passing bills in December 2025 (this one was presented to the Governor on December 19, 2025) and the 2025 session ended before the 2026 session began, so the 91st day falls in 2026; the day is not established in the texts read (every 2025 session act read in this screen has immediate effect or reads sine die). The higher parcel count for the first 10 acres starts 1 year after the effective date. Approved 2025-12-23, assigned PA 58 of 2025 (LegiScan's record of the Legislature's history)."
+    levers: [land_use, approval_process]
+    treatment: not_modelled
+    text: "2025-SB23"
+    reading: "A parent parcel may be divided without platting into not more than 4 parcels for its first 10 acres during the first year after the act takes effect, and 10 parcels after that, plus the existing extra parcels for larger tracts. From the effective date a parcel may also be split into more parcels than the act otherwise allows if a local ordinance of the government that approves divisions authorizes it and the split meets the ordinance's standards; parcels created this way may be split again only under that ordinance or the 10 year rule. The act does not change section 109, under which the city, village, township or county approves divisions."
+    reason: "A wider limit on unplatted land divisions; the model has no lever for division or lot split rules. Likely bias: down (more buildable parcels without a full plat)."
+    bias: down
+    quotes:
+      - {what: "10 parcels after one year", quote: "date of the amendatory act that added subsection (6), 10 parcels."}
+      - {what: "more splits by local ordinance", quote: "partitioned or split at any time into a greater number of parcels or tracts"}
+      - {what: "effective date rule", quote: "(91st day after final adjournment of the 2025 Regular Session)"}
+  - id: MI-SB129-2023
+    reach: "any municipality's brownfield redevelopment authority that adopts a brownfield plan with housing (statewide, opt-in); school tax capture for income limited housing needs approval by the Michigan State Housing Development Authority"
+    mandate: opt-in
+    law: "SB 129 (2023), brownfield tax increment financing for housing"
+    citation: "2023 PA 90 (SB 129); amends the title and secs. 2, 8, 8a, 11, 13, 13b, 13c, 14, 14a, 15 and 16 of the Brownfield Redevelopment Financing Act, 1996 PA 381 (MCL 125.2652 et seq.)"
+    session_law: "SB 129 (2023), PA 90 of 2023"
+    status: enacted
+    enacted: "2023-07-18"
+    effective_date: "2023-07-19"
+    effective_basis: "Ordered to take immediate effect; approved July 18, 2023 and filed July 19, 2023, the effective date the act's header gives. Assigned PA 90 of 2023 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB129"
+    reading: "Housing property, land on which homes are proposed to be built or rehabilitated, becomes eligible property for brownfield plans, and in a community that has identified a specific housing need with absorption or job growth data, tax increment revenue may pay for housing development activities: rehabilitation of rental units, public infrastructure, demolition and site work, acquisition of blighted rental units, temporary relocation and a developer's financing gap for units priced for households at or below 120% of area median income. Using school taxes for these activities needs approval by the Michigan State Housing Development Authority and an agreement with price and income monitoring, unless all the housing is sold or rented at market rate without subsidy."
+    reason: "An optional local financing tool for housing; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "housing need condition", quote: "identified a specific housing need and has absorption data or job growth data"}
+      - {what: "financing gap", quote: "financing gap associated with the development of housing units priced for"}
+      - {what: "income limit", quote: "than 120% of the area median income. As used in this subdivision:"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-SB723-2026
+    reach: "municipalities and brownfield redevelopment authorities seeking transformational brownfield plans, and the Michigan Strategic Fund approving them (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 723 (2026), transformational brownfield plans"
+    citation: "2026 PA 36 (SB 723); amends secs. 2, 13c, 14a and 16 and adds secs. 16a and 16b of the Brownfield Redevelopment Financing Act, 1996 PA 381 (MCL 125.2652 et seq.)"
+    session_law: "SB 723 (2026), PA 36 of 2026"
+    status: enacted
+    enacted: "2026-07-21"
+    effective_date: "2026-07-22"
+    effective_basis: "Ordered to take immediate effect; approved July 21, 2026 and filed July 22, 2026, the effective date the act's header gives. Assigned PA 36 of 2026 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-SB723"
+    reading: "Compared with the sections as 2023 PA 90 left them, the act widens the transformational brownfield program: the Michigan Strategic Fund may commit an extra $80,000,000 a year of state tax capture for plans approved after the act, on top of the $80,000,000 annual limit; the total for all plans rises from $1,600,000,000 to $3,200,000,000; and the bar on approving new plans after December 31, 2027 is gone. For plans approved after the act, one plan may get no more than $300,000,000 of state tax capture and sales and use tax exemptions, a plan with homes must include an affordable housing component (units rented or sold to households at or under 120% of area median income), and the development agreement must set annual milestones. Housing property now counts as eligible property only under an ordinary brownfield plan, and the act adds a public webpage and recorded meetings."
+    reason: "Widens, and for each plan caps, a state tax capture program that can pay for large mixed use projects with housing; the model has no public funding lever. Likely bias: unknown (more program money and no end date, but an affordable housing condition and a per plan cap on projects with homes)."
+    bias: unknown
+    quotes:
+      - {what: "housing property excluded from transformational plans", quote: "not include housing property for which eligible activities are identified under"}
+      - {what: "added annual capture for new plans", quote: "department of treasury may disburse, an additional $80,000,000.00 in total"}
+      - {what: "program total", quote: "revenues that exceeds $3,200,000,000.00."}
+      - {what: "per plan cap", quote: "Michigan strategic fund shall not approve more than $300,000,000.00 in total"}
+  - id: MI-SB966-2026
+    reach: "owners of qualified low income housing projects in Michigan that apply to the Michigan State Housing Development Authority (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 966 (2026) with HB 5806 (2026) and HB 5807 (2026), the housing opportunity tax credit"
+    citation: "2026 PA 23 (SB 966), amends MCL 125.1422 and adds MCL 125.1422e (State Housing Development Authority Act of 1966); 2026 PA 30 (HB 5806), adds MCL 206.281 and 206.678 (Income Tax Act of 1967); 2026 PA 31 (HB 5807), amends MCL 500.476a and 500.476b (Insurance Code of 1956)"
+    session_law: "SB 966 (2026), PA 23 of 2026; HB 5806 (2026), PA 30 of 2026; HB 5807 (2026), PA 31 of 2026"
+    status: enacted
+    enacted: "2026-07-21"
+    effective_date: "2026-07-21"
+    effective_basis: "Each act was ordered to take immediate effect and takes effect only if the other two are enacted; all three were approved and filed on July 21, 2026. Credits are awarded for award cycles from January 1, 2027, for projects placed in service on or after that date, and claimed for tax years beginning on and after January 1, 2027. Assigned PA 23, PA 30 and PA 31 of 2026 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    text: "2025-SB966"
+    reading: "The Michigan State Housing Development Authority must run a state housing opportunity tax credit for buildings eligible for the federal low income housing tax credit and placed in service on or after January 1, 2027, claimed against the income tax or the tax under section 476a of the insurance code over a 6 year credit period. An award may not exceed the lesser of what the project needs to be feasible or one sixth of its federal credit. Awards in each cycle are capped at a base amount of $42,000,000 for 2027, raised each year by consumer prices, plus credits unused or recaptured earlier; at least 25% goes to new construction projects with the 4% federal credit and at least 25% to 4% credit preservation, up to 50% to any qualified project, and 30% to rural areas where applications allow. Projects using building components made in Michigan get a preference."
+    reason: "A state housing tax credit; the model has no housing tax credit lever for a state program. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "the program", quote: "establish, implement, and administer a housing opportunity tax credit program"}
+      - {what: "annual cap", quote: "$42,000,000.00 for housing opportunity tax credits under this section. For each"}
+      - {what: "new construction set aside", quote: "windows to 4% qualified projects that are new construction."}
+      - {what: "projects placed in service from 2027", quote: "credit, and is placed in service on or after January 1, 2027."}
+  - id: MI-SB397-2023
+    reach: "the Michigan State Housing Development Authority (statewide)"
+    mandate: opt-in
+    law: "SB 397 (2023), bond and note limit of the Michigan State Housing Development Authority"
+    citation: "2023 PA 169 (SB 397); amends MCL 125.1432 (State Housing Development Authority Act of 1966, sec. 32)"
+    session_law: "SB 397 (2023), PA 169 of 2023"
+    status: enacted
+    enacted: "2023-10-19"
+    effective_date: "2023-10-19"
+    effective_basis: "Ordered to take immediate effect; approved and filed October 19, 2023, the effective date the act's header gives. Assigned PA 169 of 2023 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB397"
+    reading: "The Michigan State Housing Development Authority may have up to $10,000,000,000 of bonds and notes outstanding for its corporate purposes, not counting refunding bonds, the unaccrued part of appreciating bonds and original issue discount; the authority finances housing loans with these bonds."
+    reason: "Borrowing room for the state housing finance agency; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "bond limit", quote: "its corporate purposes in an aggregate principal amount exceeding $10,000,000,000.00,"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-SB722-2026
+    reach: "any city, village or township that creates a commercial rehabilitation district and grants exemptions (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 722 (2026), Commercial Rehabilitation Act"
+    citation: "2026 PA 35 (SB 722); amends secs. 2, 6, 7, 14 and 16 of the Commercial Rehabilitation Act, 2005 PA 210 (MCL 207.842 et seq.)"
+    session_law: "SB 722 (2026), PA 35 of 2026"
+    status: enacted
+    enacted: "2026-07-21"
+    effective_date: "2026-07-22"
+    effective_basis: "Ordered to take immediate effect; approved July 21, 2026 and filed July 22, 2026, the effective date the act's header gives. Assigned PA 35 of 2026 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2025-SB722"
+    reading: "A city, village or township may grant commercial rehabilitation exemption certificates, under which a qualified facility being rehabilitated in a commercial rehabilitation district pays the commercial rehabilitation tax, a specific tax levied under the act; commercial property, and so a qualified facility of 15 years or older, includes buildings in multifamily residential use of 5 or more units. New exemptions may be granted until December 31, 2035."
+    reason: "An optional local tax abatement that reaches multifamily rehabilitation; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "multifamily included", quote: "or multifamily residential use. Commercial property also includes facilities"}
+      - {what: "five or more units", quote: "consisting of 5 or more units."}
+      - {what: "sunset", quote: "exemption shall not be granted under this act after December 31, 2035,"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-HB4001-2023
+    reach: "the state income tax and the Michigan housing and community development fund (statewide)"
+    mandate: mandate
+    law: "HB 4001 (2023), income tax revenue deposited to the Michigan housing and community development fund"
+    citation: "2023 PA 4 (HB 4001); amends MCL 206.695 and adds MCL 206.696 (Income Tax Act of 1967, secs. 695 and 696), among other sections"
+    session_law: "HB 4001 (2023), PA 4 of 2023"
+    status: enacted
+    enacted: "2023-03-07"
+    effective_date: "2024-02-13"
+    effective_basis: "No immediate effect: the act's header gives its effective date as sine die, the 91st day after final adjournment of the 2023 regular session. Other acts of that session without immediate effect read in this screen (2023 PA 230, 234, 238 and 312) print that day as February 13, 2024. Approved and filed March 7, 2023, assigned PA 4 of 2023 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-HB4001"
+    reading: "From fiscal 2022 to 2023 through fiscal 2024 to 2025, after the first $1,200,000,000 of income tax goes to the general fund, up to $50,000,000 a year, if available, goes to the Michigan housing and community development fund (MCL 125.1458a); from fiscal 2025 to 2026 on, $50,000,000 a year goes to that fund. For the same years to fiscal 2024 to 2025 it also sends up to $50,000,000 a year, after the housing deposit, to a new revitalization and placemaking fund whose grants may support residential projects."
+    reason: "A dedicated state revenue stream for a housing development fund; the model has no public funding lever. Likely bias: down (state money for housing development from 2024)."
+    bias: down
+    quotes:
+      - {what: "housing fund deposit, to fiscal 2025", quote: "$50,000,000.00, if available, to the Michigan housing and community development"}
+      - {what: "from fiscal 2026", quote: "(3) Beginning with the 2025-2026 state fiscal year, from the"}
+      - {what: "fixed amount from fiscal 2026", quote: "$50,000,000.00 of the revenue collected under this"}
+      - {what: "effective date rule", quote: "(91st day after final adjournment of the 2023 Regular Session)"}
+  - id: MI-HB4961-2025
+    reach: "the state income tax and the Michigan housing and community development fund (statewide)"
+    mandate: mandate
+    law: "HB 4961 (2025), income tax distribution (keeps the housing fund deposit)"
+    citation: "2025 PA 24 (HB 4961); amends MCL 206.695 (Income Tax Act of 1967, sec. 695), among other sections"
+    session_law: "HB 4961 (2025), PA 24 of 2025"
+    status: enacted
+    enacted: "2025-10-07"
+    effective_date: "2025-10-07"
+    effective_basis: "Ordered to take immediate effect; approved and filed October 7, 2025, the effective date the act's header gives. It takes effect only if HB 4183, HB 4951 and HB 4968 of 2025 are enacted, and all three are passed acts of the window. Assigned PA 24 of 2025 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-HB4961"
+    reading: "Rewrites the income tax distribution: for every fiscal year from 2024 to 2025 on, after the first $1,200,000,000 goes to the general fund, up to $50,000,000, if available, goes to the Michigan housing and community development fund, ahead of the other deposits. From fiscal 2025 to 2026 the placemaking deposit stops and growing amounts go to the neighborhood road fund ($688,000,000 rising to $1,040,000,000 from fiscal 2029 to 2030)."
+    reason: "Keeps the housing fund's $50,000,000 a year from the income tax, now as up to that amount after the general fund's first share; the model has no public funding lever. Likely bias: none (the housing deposit is kept)."
+    bias: none
+    quotes:
+      - {what: "fiscal 2027 schedule", quote: "(4) For the 2026-2027 state fiscal year only, from the tax"}
+      - {what: "standing schedule", quote: "(7) Beginning with the 2029-2030 state fiscal year, from the"}
+      - {what: "tie bar", quote: "does not take effect unless all of the following bills of the 103rd Legislature"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-SB417-2024
+    reach: "the Michigan State Housing Development Authority and borrowers that apply for its pass through bond loans (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 417 (2024), the housing development authority's pass through bond financing program"
+    citation: "2024 PA 71 (SB 417); amends MCL 125.1444c (State Housing Development Authority Act of 1966, sec. 44c)"
+    session_law: "SB 417 (2024), PA 71 of 2024"
+    status: enacted
+    enacted: "2024-07-08"
+    effective_date: "2024-07-08"
+    effective_basis: "Ordered to take immediate effect; approved and filed July 8, 2024, the effective date the act's header gives. Assigned PA 71 of 2024 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB417"
+    reading: "Section 44c, as it reads after the act, lets the authority issue notes or bonds secured only by a project's revenues and property and lend the proceeds to nonprofit, cooperative, limited dividend, mobile home park or public borrowers to build, rehabilitate or finance multifamily housing for students, low or moderate income persons or residents 55 or older, or projects with at least 20% of units for low or moderate income. A borrower's credit enhancement or private placement takes the place of the authority's own underwriting, fees are capped, one borrower may hold outstanding commitments up to the greater of $100,000,000 or one project's financing, and a student housing project needs a supporting resolution of the college or university board. The public act prints the section whole without marking changed words and no earlier text of the section was read, so what the act changed is not established."
+    reason: "Rules for a state conduit bond program that finances multifamily housing (it existed before the act); the model has no public funding lever. Likely bias: unknown (the change the act made is not established from its text)."
+    bias: unknown
+    quotes:
+      - {what: "eligible projects", quote: "(a) Multifamily housing projects for students, low income or"}
+      - {what: "borrower limit", quote: "greater of $100,000,000.00 or the amount of financing approved for a single"}
+      - {what: "amended section", quote: "by amending section 44c (MCL 125.1444c), as amended by 2012 PA 345."}
+      - {what: "effective date", quote: "act is ordered to take immediate effect."}
+  - id: MI-SB7-2023
+    reach: "the Michigan State Housing Development Authority's missing middle housing program and the developers it funds (statewide)"
+    mandate: mandate
+    law: "SB 7 (2023), fiscal 2023 supplemental appropriations (missing middle housing program; housing gap financing)"
+    citation: "2023 PA 1 (SB 7), secs. 102, 302 and 307"
+    session_law: "SB 7 (2023), PA 1 of 2023"
+    status: enacted
+    enacted: "2023-01-31"
+    effective_date: "2023-01-31"
+    effective_basis: "Ordered to take immediate effect; approved and filed January 31, 2023, the effective date the act's header gives. Assigned PA 1 of 2023 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB7"
+    reading: "Appropriates for fiscal 2023 $50,000,000 of federal recovery funds for the authority's missing middle housing program: grants to developers for new or substantially rehabilitated homes under 2,000 square feet priced so the housing payment is no more than 30% of a missing middle household's income, kept at that price for 10 years for rentals and 5 for sales, with local support and no low income housing tax credits, at least 30% of awards in rural areas and no more than 15% in one city, village or township. It also appropriates $150,000,000 for housing gap financing and affordable housing, which HB 4016 (2023 PA 5) then set to a program."
+    reason: "State grants for new and rehabilitated middle income homes; the model has no public funding lever. Likely bias: down (homes the grants pay for, from 2023)."
+    bias: down
+    quotes:
+      - {what: "missing middle line item", quote: "75,000,000 ARP - missing middle gap program 50,000,000"}
+      - {what: "missing middle program section", quote: "Sec. 302. (1) From the funds appropriated in part 1 for ARP"}
+      - {what: "housing gap line item", quote: "Housing gap financing and affordable housing 150,000,000"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-HB4016-2023
+    reach: "the Michigan State Housing Development Authority and low income housing tax credit developments it funds (statewide)"
+    mandate: mandate
+    law: "HB 4016 (2023), fiscal 2023 supplemental appropriations, sec. 709 (housing gap financing and affordable housing)"
+    citation: "2023 PA 5 (HB 4016), part 1 (department of labor and economic opportunity) and sec. 709"
+    session_law: "HB 4016 (2023), PA 5 of 2023"
+    status: enacted
+    enacted: "2023-03-08"
+    effective_date: "2023-03-08"
+    effective_basis: "Ordered to take immediate effect; approved and filed March 8, 2023, the effective date the act's header gives. Assigned PA 5 of 2023 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding, housing_tax_credit]
+    treatment: not_modelled
+    text: "2023-HB4016"
+    reading: "Sets the $150,000,000 appropriated for housing gap financing and affordable housing (repealing the intent section of 2023 PA 1) to an authority program of grants and loans to developments that qualify for the federal low income housing tax credit: 40% for new affordable units through the authority's pass through bond program, 20% for 9% credit projects not yet given final credit forms, 25% for properties in its direct lending program or preserving earlier credit properties, and 15% for preservation through the pass through bond program, with up to 15% set aside for rural communities and the municipality's written backing required; unspent funds carry over to September 30, 2027."
+    reason: "State gap financing for tax credit housing; the model has no public funding lever and no state housing tax credit lever. Likely bias: down (new affordable units from 2023)."
+    bias: down
+    quotes:
+      - {what: "the program", quote: "Sec. 709. (1) From the funds appropriated in part 1 for"}
+      - {what: "supply purpose", quote: "creation of affordable housing supply in this state, as determined by the"}
+      - {what: "new construction share", quote: "(a) Of the funds available for the program, 40% shall be"}
+      - {what: "effective date", quote: "This act is ordered to take immediate effect."}
+  - id: MI-HB4437-2023
+    reach: "state housing appropriations through the Michigan State Housing Development Authority and the department of labor and economic opportunity (statewide)"
+    mandate: mandate
+    law: "HB 4437 (2023), fiscal 2024 omnibus budget, housing appropriations"
+    citation: "2023 PA 119 (HB 4437), article on the department of labor and economic opportunity, secs. 111, 113, 402, 1013 and 1028, and the fiscal 2023 supplemental part"
+    session_law: "HB 4437 (2023), PA 119 of 2023"
+    status: enacted
+    enacted: "2023-07-31"
+    effective_date: "2023-08-01"
+    effective_basis: "Ordered to take immediate effect; approved July 31, 2023 and filed August 1, 2023, the effective date the act's header gives; the main appropriations are for the fiscal year that began October 1, 2023. Approved with line item vetoes and assigned PA 119 of 2023 with immediate effect (LegiScan's record of the Legislature's history); the text read does not mark which items were vetoed."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-HB4437"
+    reading: "Appropriates $50,000,000 from the Michigan housing and community development fund to the Michigan housing and community development program for fiscal 2024, and $50,000,000 more as a fiscal 2023 supplemental, for projects under sections 58b and 58c of the State Housing Development Authority Act, plus $10,000,000 more for the missing middle program in fiscal 2023. One time fiscal 2024 items include $5,000,000 of housing readiness grants of up to $50,000 for cities, villages and townships adopting land use policies, master plan updates or zoning text amendments to increase housing supply, $40,000,000 for affordable housing and corridor projects in one city, $39,250,000 of housing grants to named recipients and $10,000,000 for a statewide Habitat for Humanity home ownership program."
+    reason: "State housing appropriations; the model has no public funding lever. Likely bias: down (state money for housing development; some items may have been vetoed)."
+    bias: down
+    quotes:
+      - {what: "fiscal 2024 housing fund program", quote: "Michigan housing and community development program 50,000,000"}
+      - {what: "housing readiness grants", quote: "housing readiness incentive grant program, $5,000,000.00 shall be awarded to"}
+      - {what: "transformational housing projects", quote: "transformational housing projects, the department shall allocate funds to a"}
+      - {what: "fiscal 2023 missing middle supplement", quote: "ARP - missing middle gap program 10,000,000"}
+  - id: MI-SB747-2024
+    reach: "state housing appropriations through the Michigan State Housing Development Authority and the department of labor and economic opportunity (statewide)"
+    mandate: mandate
+    law: "SB 747 (2024), fiscal 2025 omnibus budget with fiscal 2024 supplementals, housing appropriations"
+    citation: "2024 PA 121 (SB 747), article on the department of labor and economic opportunity, secs. 111, 1019 to 1021, and the fiscal 2024 supplemental secs. 801, 805 and 806"
+    session_law: "SB 747 (2024), PA 121 of 2024"
+    status: enacted
+    enacted: "2024-07-24"
+    effective_date: "2024-07-24"
+    effective_basis: "Ordered to take immediate effect; approved and filed July 24, 2024, the effective date the act's header gives; the main appropriations are for the fiscal year that began October 1, 2024. Approved with line item vetoes and assigned PA 121 of 2024 with immediate effect (LegiScan's record of the Legislature's history); the text read does not mark which items were vetoed."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB747"
+    reading: "For fiscal 2025 appropriates $50,000,000 from the Michigan housing and community development fund to the Michigan housing and community development program, and one time $66,600,000 for housing programs (named local housing projects, $5,000,000 of grants for housing component and modular production and statewide competitive grants), $33,400,000 for housing stock and homeowner affordability (new and renovated single family and multifamily homes) and $2,325,000 of housing readiness grants for local land use and zoning changes. Fiscal 2024 supplementals add $110,000,000 of federal recovery funds for the missing middle housing program, $50,000,000 for the Michigan housing and community development fund and $1,000,000 of housing readiness grants."
+    reason: "State housing appropriations; the model has no public funding lever. Likely bias: down (state money for housing development; some items may have been vetoed)."
+    bias: down
+    quotes:
+      - {what: "fiscal 2025 housing fund program", quote: "Michigan housing and community development program 50,000,000"}
+      - {what: "housing programs", quote: "Housing programs 66,600,000"}
+      - {what: "housing stock", quote: "Housing stock and homeowner affordability 33,400,000"}
+      - {what: "fiscal 2024 missing middle supplement", quote: "missing middle gap program 110,000,000"}
+  - id: MI-HB4706-2025
+    reach: "the Michigan housing and community development program of the Michigan State Housing Development Authority (statewide)"
+    mandate: mandate
+    law: "HB 4706 (2025), fiscal 2026 omnibus budget, housing appropriations"
+    citation: "2025 PA 22 (HB 4706), article on the department of labor and economic opportunity, secs. 110 and 402"
+    session_law: "HB 4706 (2025), PA 22 of 2025"
+    status: enacted
+    enacted: "2025-10-07"
+    effective_date: "2025-10-07"
+    effective_basis: "Ordered to take immediate effect; approved and filed October 7, 2025, the effective date the act's header gives; appropriations for the fiscal year that began October 1, 2025. Assigned PA 22 of 2025 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-HB4706"
+    reading: "Appropriates $50,000,000 from the Michigan housing and community development fund to the Michigan housing and community development program for fiscal 2026, for projects under sections 58b and 58c of the State Housing Development Authority Act, and $500,000 to Habitat for Humanity for statewide construction of affordable housing."
+    reason: "State housing appropriation; the model has no public funding lever. Likely bias: down (small)."
+    bias: down
+    quotes:
+      - {what: "housing fund program", quote: "Michigan housing and community development program $ 50,000,000"}
+      - {what: "use of the funds", quote: "funds appropriated in part 1 for the Michigan housing and community development"}
+      - {what: "effective date", quote: "act is ordered to take immediate effect."}
+  - id: MI-SB878-2026
+    reach: "the Michigan housing and community development program of the Michigan State Housing Development Authority (statewide)"
+    mandate: mandate
+    law: "SB 878 (2026), fiscal 2027 omnibus budget, housing appropriations"
+    citation: "2026 PA 21 (SB 878), article on the department of labor and economic opportunity, secs. 110 and 402"
+    session_law: "SB 878 (2026), PA 21 of 2026"
+    status: enacted
+    enacted: "2026-07-21"
+    effective_date: "2026-07-21"
+    effective_basis: "Ordered to take immediate effect; approved and filed July 21, 2026, the effective date the act's header gives; appropriations for the fiscal year that begins October 1, 2026. Assigned PA 21 of 2026 with immediate effect (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-SB878"
+    reading: "Appropriates $50,000,000 from the Michigan housing and community development fund to the Michigan housing and community development program for fiscal 2027, for projects under sections 58b and 58c of the State Housing Development Authority Act."
+    reason: "State housing appropriation; the model has no public funding lever. Likely bias: down (small)."
+    bias: down
+    quotes:
+      - {what: "housing fund program", quote: "Michigan housing and community development program 50,000,000"}
+      - {what: "use of the funds", quote: "Sec. 402. The funds appropriated in part 1 for the Michigan"}
+      - {what: "effective date", quote: "ordered to take immediate effect."}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SB 23 (2025) widens unplatted land divisions but sets no homes per lot; the missing middle housing program funded by SB 7 (2023), HB 4437 (2023) and SB 747 (2024) is a grant to developers, not a rule allowing more homes on a lot."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 784 passed titles of the 2023 to 2026 sessions and nine more public act texts through the guard (the appropriation acts SB 7, HB 4016, HB 4292, HB 4437, SB 747, HB 4706 and SB 878, and SB 22 and SB 373 of 2026). Read every ledger text against its entry (HB 5570, HB 5571, SB 23, SB 129, SB 723 against the 2023 PA 90 text of the same sections, SB 966 with HB 5806 and HB 5807, SB 397, SB 722, and the added HB 4001, HB 4961, SB 417 and budget entries); checked approval and filing dates against LegiScan's history and each header, the sine die rule against other acts of the same session, quotes, benchmark rows and wording."
+  corrections:
+    - "SB 723 reading rewritten after comparing it with the same sections as 2023 PA 90 left them: the act widens the transformational brownfield program (an extra $80 million a year for new plans, a $3.2 billion total in place of $1.6 billion, no December 31, 2027 end for new plans) as well as capping each plan at $300 million and requiring affordable housing in plans with homes; the mixed use waiver the draft named as new was already in 2023 PA 90. Reason and quotes changed to match."
+    - "Added HB 4001 (2023 PA 4) as a not modelled funding law: up to $50 million a year of income tax to the Michigan housing and community development fund, then $50 million a year from fiscal 2026; effective February 13, 2024, the 91st day after the 2023 session ended, which other acts of that session read in this screen print. Quotes avoid the line holding the word the repository keeps out."
+    - "Added HB 4961 (2025 PA 24), which rewrites the same distribution and keeps up to $50 million a year for the fund in every year, as not modelled with no likely bias."
+    - "Added SB 417 (2024 PA 71), the housing development authority's pass through bond program, as not modelled: the reading gives section 44c as it reads after the act and says plainly that the change the act made is not established, since the public act does not mark changed words and no earlier text of the section was read."
+    - "Added the budget acts that carry housing supply appropriations as not modelled funding laws: SB 7 (2023 PA 1, $50 million for the missing middle housing program and $150 million for housing gap financing), HB 4016 (2023 PA 5, the $150 million gap financing program for tax credit housing), HB 4437 (2023 PA 119), SB 747 (2024 PA 121), HB 4706 (2025 PA 22) and SB 878 (2026 PA 21), which appropriate the housing fund and one time housing items; HB 4292 (2023) set aside as small local grants. HB 4437 and SB 747 were signed with line item vetoes the text does not mark, which their entries say."
+    - "SB 23 effective basis no longer says the session ended after the act was approved; it now rests the 2026 year on the December 2025 presentment and the start of the 2026 session, the day still not established. The reading no longer says local zoning still applies, which the text does not say."
+    - "SB 966 reading says 4% credit projects rather than bond financed projects, as the text does."
+    - "Screen title_screen, result and access_reading updated for the added entries and texts; SB 722 described as allowing new exemptions until 2035 rather than renewed; SB 22 and SB 373 dated 2026, the year they were enacted; missing middle benchmark note says the funded missing middle program is a developer grant, not a lot rule."
+  verdict: passed

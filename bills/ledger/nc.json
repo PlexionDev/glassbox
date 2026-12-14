@@ -1,0 +1,1525 @@
+{
+ "schema_version": 1,
+ "state": "North Carolina",
+ "state_fips": "37",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023 to 2024 session, the 2025 to 2026 session and the 2026 first extra session): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window matched no passed bill, so all 460 passed titles were read by hand (249 of the 2023 to 2024 session, 207 of the 2025 to 2026 session and 4 of the 2026 first extra session, resolutions included); 71 session laws were fetched through the guard and read by hand: the budget acts and their changes (H 259, S 332, S 357, S 508, H 2 and H 10 of 2023 and 2024; S 257, H 125, H 358, S 449, H 56, H 268, H 562, H 74, H 696 and H 433 of 2025 and 2026), the regulatory reform and building code acts (H 488, H 600, S 166, S 607, S 677, H 782, H 628, H 627, S 673 and S 802 of 2023 and 2024; H 926, S 445, H 162, H 376, H 402, H 768, H 559, H 23, H 737 and S 472 of 2025 and 2026), the disaster recovery acts (H 149, S 743 and S 382 of 2024; H 47, H 1012 and H 251 of 2025), the farm acts (S 582, S 355, S 401), the local omnibus and annexation acts (H 593, H 909, H 911, H 1064, S 9, S 68 and S 169 of 2023 and 2024; H 26, H 147, H 173, H 183, H 309, H 1220, S 214, S 811, S 876, S 809 and H 1222 of 2025 and 2026) and H 8, S 246, H 346, S 387, S 690, S 695, S 595, H 372 and S 391. The budget acts were searched by item and section heading for the Housing Finance Agency, the Housing Reserve and the Workforce Housing Loan Program rather than read page by page. The ratified session laws print deleted words struck through and new words underlined; the marks were checked with a script on every page quoted, and no quote holds struck words.",
+  "result": "No act maps to a model variant for North Carolina, so every housing law found is not modelled. Eleven enacted acts touch a housing lever, in thirteen entries: H 488 (2023, rules ordered to move triplexes and fourplexes into the residential code without sprinklers, a residential energy code freeze to 2026 and a cap on erosion plan review fees); H 600 (2023, no fire access roads beyond the residential fire code); S 677 (2023, a 45 day building plan review clock for commercial and multifamily buildings with a third party fallback); S 607 (2024, water and sewer providers may not tie service for new homes to fees, land use or design conditions); S 166 (2024, refunds when residential plan review runs past 20 business days, and interim triplex and fourplex rules); S 382 (2024, no local down zoning without every owner's consent); H 259 (2023, $45 million a year for the Housing Finance Agency and larger Workforce Housing Loan Program caps); S 257 (2026, $35 million more for the Housing Finance Agency); H 926 (2025, no waiting periods before refiling a denied rezoning and no road paving standards above the state's); H 162 (2026, no minimum parking counts outside the coastal area from 2027); and S 445 (2026, ADUs by right in larger inland cities from 2027, homes by right on redeveloped commercial land in cities of 80,000 or more in counties of 1,000,000 or more, and, statewide, site specific vesting lengthened to five years, binding fee estimates and energy code alternatives). Enacted with no lever: S 257's choice of rules for a pending rezoning (2026), S 445's glazing limits on commercial buildings and its manufactured home definition, and H 402 (2025, legislative approval of costly rules). Enacted but change no lever: the disaster recovery acts H 149, S 743, H 47, H 1012 and H 251 and S 449 (2025) and the disaster parts of S 382, whose temporary dwelling rules, approval suspensions and rebuilding rules for nonconforming homes apply only in the Helene affected area and expire, and S 382's statewide delay of the 2024 building code to July 1, 2025, which keeps the code in force rather than changing it; H 10 (2024, leftover emergency rental assistance moved to the Housing Trust Fund for rental help); the other budget acts and technical corrections, which change no housing program; the local acts, annexations and deannexations, which bind single places; H 372 (2026, home based businesses); H 737 (2025, renters insurance in leases); S 246 (2023, a burglary crime); H 782, H 768, H 559, H 23 and S 802 (code exclusions for film sets, emergency radio, elevators, rail clearances and building resiliency loans); and the wastewater, stormwater, farm and environmental acts, which touch septic and stormwater rules but not a housing lever. No passed bill in the window sets missing middle zoning, transit area or general fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "www.ncleg.gov": {
+    "host": "www.ncleg.gov",
+    "robots_url": "https://www.ncleg.gov/robots.txt",
+    "checked_utc": "2026-12-13T02:25:00Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 76,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023-2024 Session",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2004,
+    "passed_bills": 249,
+    "title_screen_matches": 30,
+    "passed_matches": 0
+   },
+   {
+    "name": "2025-2026 Session",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 2342,
+    "passed_bills": 207,
+    "title_screen_matches": 43,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 First Extra Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 5,
+    "passed_bills": 4,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   }
+  ],
+  "texts_read": {
+   "2023-H10": {
+    "number": "H 10",
+    "title": "Require ICE Cooperation &amp; Budget Adjustments",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H10v6.pdf"
+   },
+   "2023-H1064": {
+    "number": "H 1064",
+    "title": "Various Local Provisions III",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H1064v5.pdf"
+   },
+   "2023-H149": {
+    "number": "H 149",
+    "title": "Disaster Recovery Act of 2024",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H149v5.pdf"
+   },
+   "2023-H2": {
+    "number": "H 2",
+    "title": "2022 Budget Technical Corrections",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H2v4.pdf"
+   },
+   "2023-H259": {
+    "number": "H 259",
+    "title": "2023 Appropriations Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H259v7.pdf"
+   },
+   "2023-H346": {
+    "number": "H 346",
+    "title": "Reorganization &amp; Economic Development Act",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H346v6.pdf"
+   },
+   "2023-H488": {
+    "number": "H 488",
+    "title": "Code Council Reorg. and Var. Code Amend",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H488v8.pdf"
+   },
+   "2023-H593": {
+    "number": "H 593",
+    "title": "Various General Local Laws",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H593v6.pdf"
+   },
+   "2023-H600": {
+    "number": "H 600",
+    "title": "Regulatory Reform Act of 2023",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H600v8.pdf"
+   },
+   "2023-H627": {
+    "number": "H 627",
+    "title": "On-Site Wastewater Rules Implementation",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H627v4.pdf"
+   },
+   "2023-H628": {
+    "number": "H 628",
+    "title": "Amend On-Site Wastewater/Environment Statutes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H628v6.pdf"
+   },
+   "2023-H782": {
+    "number": "H 782",
+    "title": "Movie Sets/Radon/Licensee Experience",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H782v5.pdf"
+   },
+   "2023-H8": {
+    "number": "H 8",
+    "title": "Various Statutory Changes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H8v5.pdf"
+   },
+   "2023-H909": {
+    "number": "H 909",
+    "title": "Various Local Provisions I",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H909v6.pdf"
+   },
+   "2023-H911": {
+    "number": "H 911",
+    "title": "Various Local Provisions II",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H911v7.pdf"
+   },
+   "2023-S166": {
+    "number": "S 166",
+    "title": "2024 Bldg. Code Regulatory Reform",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S166v6.pdf"
+   },
+   "2023-S169": {
+    "number": "S 169",
+    "title": "Local Omnibus Changes",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S169v6.pdf"
+   },
+   "2023-S246": {
+    "number": "S 246",
+    "title": "Property Owners Protection Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S246v4.pdf"
+   },
+   "2023-S332": {
+    "number": "S 332",
+    "title": "2023 Appropriations Act Changes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S332v6.pdf"
+   },
+   "2023-S355": {
+    "number": "S 355",
+    "title": "North Carolina Farm Act of 2024",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S355v5.pdf"
+   },
+   "2023-S357": {
+    "number": "S 357",
+    "title": "Adjustments to the 2023 Appropriations Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S357v5.pdf"
+   },
+   "2023-S382": {
+    "number": "S 382",
+    "title": "Disaster Relief-3/Budget/Various Law Changes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S382v4.pdf"
+   },
+   "2023-S508": {
+    "number": "S 508",
+    "title": "2023 Budget Tech/Other Corrections",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S508v5.pdf"
+   },
+   "2023-S582": {
+    "number": "S 582",
+    "title": "North Carolina Farm Act of 2023",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S582v8.pdf"
+   },
+   "2023-S607": {
+    "number": "S 607",
+    "title": "Regulatory Reform Act of 2024",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S607v7.pdf"
+   },
+   "2023-S673": {
+    "number": "S 673",
+    "title": "Wastewater Regulatory Relief Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S673v5.pdf"
+   },
+   "2023-S677": {
+    "number": "S 677",
+    "title": "Surveyors Right of Entry/Exped. Comm. Bldg",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S677v6.pdf"
+   },
+   "2023-S68": {
+    "number": "S 68",
+    "title": "Various Local Changes",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S68v5.pdf"
+   },
+   "2023-S743": {
+    "number": "S 743",
+    "title": "The Disaster Recovery Act of 2024 - Part II",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S743v5.pdf"
+   },
+   "2023-S802": {
+    "number": "S 802",
+    "title": "C-PACE Program",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S802v5.pdf"
+   },
+   "2023-S9": {
+    "number": "S 9",
+    "title": "Local Omnibus Changes",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S9v6.pdf"
+   },
+   "2025-H1012": {
+    "number": "H 1012",
+    "title": "Disaster Recovery Act of 2025 - Part II",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1012v6.pdf"
+   },
+   "2025-H1220": {
+    "number": "H 1220",
+    "title": "Various Local Provisions IX",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1220v5.pdf"
+   },
+   "2025-H1222": {
+    "number": "H 1222",
+    "title": "Record Development Approval Votes/Brunswick",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H1222v3.pdf"
+   },
+   "2025-H125": {
+    "number": "H 125",
+    "title": "Continuing Budget Operations",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H125v5.pdf"
+   },
+   "2025-H147": {
+    "number": "H 147",
+    "title": "Various Local Provisions XI",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H147v7.pdf"
+   },
+   "2025-H162": {
+    "number": "H 162",
+    "title": "Parking Lot Reform/Stormwater Control",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf"
+   },
+   "2025-H173": {
+    "number": "H 173",
+    "title": "Various Local Provisions III",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H173v5.pdf"
+   },
+   "2025-H183": {
+    "number": "H 183",
+    "title": "Various Local Provisions II",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H183v6.pdf"
+   },
+   "2025-H23": {
+    "number": "H 23",
+    "title": "Various State and Local Gov&#x27;t Provisions",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H23v5.pdf"
+   },
+   "2025-H251": {
+    "number": "H 251",
+    "title": "Various Disaster Recovery Reforms",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H251v7.pdf"
+   },
+   "2025-H26": {
+    "number": "H 26",
+    "title": "Various Local Provisions I",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H26v5.pdf"
+   },
+   "2025-H268": {
+    "number": "H 268",
+    "title": "2026 Budget Technical Corrections - II",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H268v4.pdf"
+   },
+   "2025-H309": {
+    "number": "H 309",
+    "title": "Various Local Provisions VI",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H309v5.pdf"
+   },
+   "2025-H358": {
+    "number": "H 358",
+    "title": "Continuing Budget Operations Part II",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H358v5.pdf"
+   },
+   "2025-H372": {
+    "number": "H 372",
+    "title": "Home-Based Business Fairness Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H372v7.pdf"
+   },
+   "2025-H376": {
+    "number": "H 376",
+    "title": "Water/Wastewater Affordability &amp; Capacity Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H376v7.pdf"
+   },
+   "2025-H402": {
+    "number": "H 402",
+    "title": "Limit Rules With Substantial Financial Costs",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H402v6.pdf"
+   },
+   "2025-H433": {
+    "number": "H 433",
+    "title": "SFRF/NCPRO Revisions",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H433v7.pdf"
+   },
+   "2025-H47": {
+    "number": "H 47",
+    "title": "Disaster Recovery Act of 2025 - Part I",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H47v7.pdf"
+   },
+   "2025-H559": {
+    "number": "H 559",
+    "title": "Elevators/Interim Code Council Appt.-AB",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H559v6.pdf"
+   },
+   "2025-H56": {
+    "number": "H 56",
+    "title": "2026 Budget Technical Corrections",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H56v5.pdf"
+   },
+   "2025-H562": {
+    "number": "H 562",
+    "title": "Budget Technical Corrections Modifications",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H562v4.pdf"
+   },
+   "2025-H696": {
+    "number": "H 696",
+    "title": "Medicaid &amp; HHS Adjust./Other Critical Needs",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H696v5.pdf"
+   },
+   "2025-H737": {
+    "number": "H 737",
+    "title": "DOI Omnibus Bill",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H737v5.pdf"
+   },
+   "2025-H74": {
+    "number": "H 74",
+    "title": "House Budget Technical Corrections",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H74v6.pdf"
+   },
+   "2025-H768": {
+    "number": "H 768",
+    "title": "Emerg. Comm. Code Exempts/Sanitary Board/401",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H768v6.pdf"
+   },
+   "2025-H926": {
+    "number": "H 926",
+    "title": "Regulatory Reform Act of 2025",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H926v10.pdf"
+   },
+   "2025-S214": {
+    "number": "S 214",
+    "title": "Various Local Provisions VII",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S214v6.pdf"
+   },
+   "2025-S257": {
+    "number": "S 257",
+    "title": "2026 Appropriations Act",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S257v8.pdf"
+   },
+   "2025-S387": {
+    "number": "S 387",
+    "title": "Brownfields Property Reuse Act Revisions",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S387v6.pdf"
+   },
+   "2025-S391": {
+    "number": "S 391",
+    "title": "DOT Omnibus",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S391v8.pdf"
+   },
+   "2025-S401": {
+    "number": "S 401",
+    "title": "NC Farm Act of 2025-2026",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S401v5.pdf"
+   },
+   "2025-S445": {
+    "number": "S 445",
+    "title": "Regulatory Reform Act of 2026",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
+   },
+   "2025-S449": {
+    "number": "S 449",
+    "title": "Continuing Budget Operations Part IV",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S449v5.pdf"
+   },
+   "2025-S472": {
+    "number": "S 472",
+    "title": "Coastal Regulatory Reform",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S472v7.pdf"
+   },
+   "2025-S595": {
+    "number": "S 595",
+    "title": "Various Revenue Laws Changes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S595v5.pdf"
+   },
+   "2025-S690": {
+    "number": "S 690",
+    "title": "Various Real Estate and Business Law Changes",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S690v6.pdf"
+   },
+   "2025-S695": {
+    "number": "S 695",
+    "title": "Incent Development Finance District Funding",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S695v6.pdf"
+   },
+   "2025-S809": {
+    "number": "S 809",
+    "title": "Satellite Annexation Cap/Rural Hall Fire Dist",
+    "screened_by": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S809v5.pdf"
+   },
+   "2025-S811": {
+    "number": "S 811",
+    "title": "Various Local Provisions VIII",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S811v6.pdf"
+   },
+   "2025-S876": {
+    "number": "S 876",
+    "title": "Various Local Provisions X",
+    "screened_by": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions",
+    "verdict": "read",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S876v7.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T02:29:21Z",
+    "bills": [
+     "2023-H259",
+     "2023-H488",
+     "2023-H600",
+     "2023-S166",
+     "2023-S607",
+     "2023-S677",
+     "2023-H149",
+     "2023-S743",
+     "2023-S382",
+     "2023-H10",
+     "2023-S246",
+     "2023-H8",
+     "2023-H627",
+     "2023-H628",
+     "2023-S673",
+     "2023-S802",
+     "2023-H782",
+     "2023-H593",
+     "2023-S355",
+     "2023-S582",
+     "2023-S332",
+     "2023-S357",
+     "2023-S508",
+     "2023-H2",
+     "2025-H47",
+     "2025-H1012",
+     "2025-H251",
+     "2025-H162",
+     "2025-H372",
+     "2025-H376",
+     "2025-H402",
+     "2025-H926",
+     "2025-S445",
+     "2025-S257",
+     "2025-H125",
+     "2025-H358",
+     "2025-S449",
+     "2025-H56",
+     "2025-H268",
+     "2025-H562",
+     "2025-H74",
+     "2025-H696",
+     "2025-H433",
+     "2025-H768",
+     "2025-H559",
+     "2025-S387",
+     "2025-S690",
+     "2025-S695",
+     "2025-S809",
+     "2025-H1222",
+     "2025-S472",
+     "2025-H23",
+     "2025-H737",
+     "2025-S401",
+     "2025-S595"
+    ],
+    "why": "law ledger hand reading: appropriations housing sections, building code, permit and regulatory reform acts, disaster housing and wastewater acts among passed titles"
+   },
+   {
+    "utc": "2026-12-13T02:36:56Z",
+    "bills": [
+     "2023-H909",
+     "2023-H911",
+     "2023-H1064",
+     "2023-S9",
+     "2023-S169",
+     "2023-S68",
+     "2023-H346",
+     "2025-H26",
+     "2025-H147",
+     "2025-H173",
+     "2025-H183",
+     "2025-H309",
+     "2025-H1220",
+     "2025-S214",
+     "2025-S811",
+     "2025-S876",
+     "2025-S391"
+    ],
+    "why": "hand reading of passed titles: local omnibus acts and agency omnibus acts that may hold local zoning, development or permit provisions"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12 and 2026-12-13 (UTC): LegiScan's session lists, master lists and bill records on api.legiscan.com, and the ratified session laws on www.ncleg.gov; no request was refused."
+ },
+ "laws": [
+  {
+   "id": "NC-H488-2023",
+   "law": "H 488 (2023), code council reorganization and code amendments",
+   "citation": "S.L. 2023-108 (H 488); amends G.S. 87-1, 87-14, 113A-60, 143-138, 160D-804, 160D-1104, 160D-1110 and others, and directs residential code rules",
+   "session_law": "S.L. 2023-108",
+   "status": "enacted",
+   "enacted": "2023-08-16",
+   "effective_date": "2023-08-16",
+   "effective_basis": "Ratified June 28, 2023, vetoed, and became law over the veto August 16, 2023 (the text's own lines); the triplex and energy code sections set no date of their own, so they take effect when the act became law; the energy code freeze reaches back to March 1, 2023, and the permit exemption and pavement sections take effect October 1, 2023.",
+   "reach": "the Building Code Council and Residential Code Council, and every local government that enforces the State Building Code or runs an erosion control program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code",
+    "approval_process",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The code council must adopt rules bringing triplexes and fourplexes under the residential code with no more than a 2 hour fire separation and no sprinklers; the council may not change the residential energy code until January 1, 2026; no building permit is needed for most work of $40,000 or less in a house, up from $20,000; an applicant may choose to pay a local erosion plan review fee of no more than $100 per lot developed; and local rules may not require private driveway paving above state standards or routine sheathing inspections where wind speeds are under 140 miles an hour.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H488v8.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "568877c1051a6532be05577f7acd724074ce4783faada9f66fa4f11dc0b04207",
+    "text_path": "bills/sources/NC_2023_H488.txt",
+    "text_sha256": "3db25d0194fd5270c446977887609931f0832a44fd6bef7d2637b07d99ea9c8a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "triplexes and fourplexes",
+     "citation": {
+      "page": 27,
+      "line": 31,
+      "page_end": 27,
+      "line_end": 31,
+      "quote": "Residential Code to include three -family (triplex) and four -family (quadplex) dwellings within"
+     }
+    },
+    {
+     "what": "no sprinklers",
+     "citation": {
+      "page": 27,
+      "line": 36,
+      "page_end": 27,
+      "line_end": 36,
+      "quote": "ceiling separation assemblies or require automatic fire sprinkler systems within the North"
+     }
+    },
+    {
+     "what": "energy code freeze",
+     "citation": {
+      "page": 27,
+      "line": 19,
+      "page_end": 27,
+      "line_end": 20,
+      "quote": "that relates to energy conservation or efficiency of buildings, dwellings, and structures"
+     }
+    },
+    {
+     "what": "erosion fee cap",
+     "citation": {
+      "page": 28,
+      "line": 3,
+      "page_end": 28,
+      "line_end": 3,
+      "quote": "(ii) no more than one hundred dollars ($100.00) per lot developed"
+     }
+    }
+   ],
+   "reason": "State building code and permit changes that lower the cost of small multifamily buildings and houses; the model has no building code lever for North Carolina. The triplex change waited on council rules, with interim rules only from S 166 in 2024. Likely bias: down (cheaper triplexes, fourplexes and houses from late 2023).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-H600-2023",
+   "law": "H 600 (2023), Regulatory Reform Act of 2023, fire access roads",
+   "citation": "S.L. 2023-137 (H 600), Section 26; amends G.S. 160D-702(c)",
+   "session_law": "S.L. 2023-137",
+   "status": "enacted",
+   "enacted": "2023-10-10",
+   "effective_date": "2023-10-10",
+   "effective_basis": "Ratified September 22, 2023, vetoed, and became law over the veto October 10, 2023 (the text's own lines); Section 26 takes effect when the act became law and voids inconsistent ordinances.",
+   "reach": "every city and county zoning or development regulation (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A zoning or development regulation may not require more fire apparatus access roads into developments of one and two family homes than the fire code of the residential code requires, and any inconsistent local ordinance is void.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H600v8.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "e51f868929864c1e625b1846b746cada4035b59b85599f8e33af836a771c808d",
+    "text_path": "bills/sources/NC_2023_H600_excerpt_NC-H600-2023.txt",
+    "text_sha256": "8f133c954bb1fe315c98e4529ea2211864d082744e59cab635a3905dfb011e32",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 49 of 2301 lines",
+    "full_text_sha256": "f1bac2f8a1ce1052bb502cf12f838be4d3ccd2ec5ac6436fbf68fa840f98e098"
+   },
+   "quotes": [
+    {
+     "what": "fire access roads",
+     "citation": {
+      "page": 25,
+      "line": 42,
+      "page_end": 25,
+      "line_end": 42,
+      "quote": "(3) Require additional fire apparatus access roads into developments of one - or"
+     }
+    }
+   ],
+   "reason": "A limit on a local subdivision requirement; the model has no site development lever. Likely bias: down (very small; cheaper subdivisions from late 2023).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S677-2023",
+   "law": "S 677 (2023), expedited commercial and multifamily building permits",
+   "citation": "S.L. 2023-142 (S 677), Section 2; enacts G.S. 160D-1110.1",
+   "session_law": "S.L. 2023-142",
+   "status": "enacted",
+   "enacted": "2023-10-21",
+   "effective_date": "2024-07-01",
+   "effective_basis": "Ratified October 10, 2023 and became law without the governor's signature October 21, 2023 (the text's own lines); Section 2 takes effect July 1, 2024 for permit applications submitted on or after that date.",
+   "reach": "every local government building inspection department, for commercial and multifamily projects with sealed plans (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "For commercial and multifamily building permits with sealed plans, a local government must offer a pre submittal meeting within five business days and decide the permit within 45 days, plus up to 10 days after a resubmission; if it does not, the applicant may hire a certified third party reviewer, after which the local government must issue the permit within three business days and refund or waive its review and permit fees. At risk foundation and structure permits are also available.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S677v6.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "303637c1e4302380fa6693c796763cacab82b5a64b71c428c87fbff8f7bddb76",
+    "text_path": "bills/sources/NC_2023_S677.txt",
+    "text_sha256": "51029972dfa163c3418c6cea5ade2ee46f763aedb668c0d9f963c1420f73fb4a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "commercial and multifamily",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "This section applies to commercial and multifamily development"
+     }
+    },
+    {
+     "what": "45 day clock",
+     "citation": {
+      "page": 2,
+      "line": 33,
+      "page_end": 2,
+      "line_end": 33,
+      "quote": "necessary plans and sufficient information with a permit application within 45 days, unless a"
+     }
+    },
+    {
+     "what": "fee refund",
+     "citation": {
+      "page": 3,
+      "line": 2,
+      "page_end": 3,
+      "line_end": 2,
+      "quote": "will refund or waive all applicable plan review and permit fees for the"
+     }
+    }
+   ],
+   "reason": "A building plan review clock for apartment and commercial projects; the model's approval clock lever has no North Carolina variant. Likely bias: down (faster multifamily permits from mid 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S607-2024",
+   "law": "S 607 (2024), Regulatory Reform Act of 2024, water and sewer conditions",
+   "citation": "S.L. 2024-45 (S 607), Section 12; enacts G.S. 162A-900",
+   "session_law": "S.L. 2024-45",
+   "status": "enacted",
+   "enacted": "2024-07-09",
+   "effective_date": "2024-07-09",
+   "effective_basis": "Ratified June 28, 2024 and became law without the governor's signature July 9, 2024 (the text's own lines); Section 12 is effective when it becomes law. S.L. 2024-49 (S 166) enacts the same section again.",
+   "reach": "every local government unit that provides public water or sewer service (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local water or sewer provider may not make service for new single family or multifamily housing depend on any condition not authorized by law, such as paying taxes, impact fees or other fees, following land use or building design restrictions, or contributing to a fund, and may not allocate scarce service by scoring design elements, minimum home sizes, large parking spaces or extra fire access roads.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S607v7.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "4c6667b8f5f89a50eeb51d579007e87de3665e820e1b245ef1ac004de298d6c4",
+    "text_path": "bills/sources/NC_2023_S607.txt",
+    "text_sha256": "a7bfd057c2ae4264abcdb6957e2c631adc672c50b2df5da2120574f89c9118fa",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no conditions",
+     "citation": {
+      "page": 8,
+      "line": 36,
+      "page_end": 8,
+      "line_end": 36,
+      "quote": "for water or sewer service for residential development to agree to any condition"
+     }
+    },
+    {
+     "what": "no fees",
+     "citation": {
+      "page": 8,
+      "line": 39,
+      "page_end": 8,
+      "line_end": 39,
+      "quote": "(1) Payment of taxes, impact fees or other fees, or contributions to any fund."
+     }
+    },
+    {
+     "what": "no land use terms",
+     "citation": {
+      "page": 8,
+      "line": 40,
+      "page_end": 8,
+      "line_end": 40,
+      "quote": "(2) Adherence to any restrictions related to land development or land use ,"
+     }
+    }
+   ],
+   "reason": "Bars utilities from using service as leverage for fees and land use conditions on new homes; the model has no utility conditions lever. Likely bias: down (small; fewer conditions on new subdivisions from mid 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S166-2024",
+   "law": "S 166 (2024), 2024 Building Code Regulatory Reform",
+   "citation": "S.L. 2024-49 (S 166); amends G.S. 160D-804, 160D-804.1, 160D-1110 and Section 9 of S.L. 2023-108, and enacts G.S. 160D-1501",
+   "session_law": "S.L. 2024-49",
+   "status": "enacted",
+   "enacted": "2024-09-11",
+   "effective_date": "2024-09-11",
+   "effective_basis": "Ratified June 28, 2024, vetoed, and became law over the veto September 11, 2024 (the text's own lines); the plan review section prints July 1, 2024 and applies to applications submitted on or after that date, so once in force it reached back to them; the triplex interim rules set no date of their own and take effect when the act became law, and the subdivision security, curb and model home sections take effect January 1, 2025.",
+   "reach": "every local government that reviews residential building plans, enforces the residential code or approves subdivisions (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock",
+    "building_code",
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government that reviews residential building plans, already due to do so within 15 business days, must now review alongside other approvals and refund 10 percent of the permit fee for each business day its initial review runs past 20, up to 10 days. Until council rules are adopted, triplexes and fourplexes of two stories or less on one lot are built under the residential code with 2 hour separations and no sprinklers. Subdivision performance security must be inspected within 30 days of a request and released within 30 days, and cities may not require sidewalks on subdivisions of 20 lots or fewer in their extraterritorial areas unless they take over upkeep.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S166v6.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "62e7a6cc291478c9f1b4f26de8eb28be487bbb2152d6ff14c3d42aac33e354cc",
+    "text_path": "bills/sources/NC_2023_S166_excerpt_NC-S166-2024.txt",
+    "text_sha256": "223697c2238e78c8ce01be37bbc0f789e2af6f9103dcb85fe905c0de4d79339e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 152 of 3602 lines",
+    "full_text_sha256": "7dcb83e48bddfda4bda1b21d994c26eb25985765c81fd3ea3f6294ec84d520c2"
+   },
+   "quotes": [
+    {
+     "what": "refund clock",
+     "citation": {
+      "page": 4,
+      "line": 24,
+      "page_end": 4,
+      "line_end": 24,
+      "quote": "perform its initial review within 20 business days of submission of the plans,"
+     }
+    },
+    {
+     "what": "two story triplexes",
+     "citation": {
+      "page": 13,
+      "line": 40,
+      "page_end": 13,
+      "line_end": 40,
+      "quote": "units within the building that is two or less stories above grade plane"
+     }
+    },
+    {
+     "what": "no sprinklers",
+     "citation": {
+      "page": 14,
+      "line": 12,
+      "page_end": 14,
+      "line_end": 12,
+      "quote": "required to have automatic fire sprinkler systems installed;"
+     }
+    }
+   ],
+   "reason": "Residential plan review deadlines and code and subdivision cost limits; the model has no North Carolina approval or code lever. Likely bias: down (faster and cheaper residential permits from late 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S382-2024",
+   "law": "S 382 (2024), Disaster Relief 3, down zoning section",
+   "citation": "S.L. 2024-57 (S 382), Section 3K.1; amends G.S. 160D-601(d)",
+   "session_law": "S.L. 2024-57",
+   "status": "enacted",
+   "enacted": "2024-12-11",
+   "effective_date": "2024-12-11",
+   "effective_basis": "Ratified November 20, 2024, vetoed, and became law over the veto December 11, 2024 (the text's own lines); Section 3K.1 is effective when it becomes law and reaches down zoning ordinances adopted in the 180 days before.",
+   "reach": "every city and county zoning regulation (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "No zoning amendment that down zones property may be initiated, enacted or enforced without the written consent of every owner of the property, now including amendments the local government starts itself; down zoning means lowering allowed density, cutting permitted uses, or creating a nonconformity on land outside residential districts. Down zoning ordinances adopted in the prior 180 days are void.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/Senate/PDF/S382v4.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "033e1f69d6ec47d4c65cdccf4cd5c66719ad6ee446ac583113c4430b58c50c73",
+    "text_path": "bills/sources/NC_2023_S382_excerpt_NC-S382-2024.txt",
+    "text_sha256": "90a7c1d2346467b078538370e38e5a1438aa60170be40b2254eaebf8eb8e05ca",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 42 of 6628 lines",
+    "full_text_sha256": "eb4b5b34c5d9b00e801d1231f721143bacf90f23565b1338cd78043b6928a8ab"
+   },
+   "quotes": [
+    {
+     "what": "owner consent",
+     "citation": {
+      "page": 131,
+      "line": 20,
+      "page_end": 131,
+      "line_end": 20,
+      "quote": "the written consent of all property owners whose property is the subject"
+     }
+    },
+    {
+     "what": "now any initiator",
+     "citation": {
+      "page": 131,
+      "line": 19,
+      "page_end": 131,
+      "line_end": 19,
+      "quote": "initiated, enacted, or enforced without"
+     }
+    },
+    {
+     "what": "density cut",
+     "citation": {
+      "page": 131,
+      "line": 24,
+      "page_end": 131,
+      "line_end": 24,
+      "quote": "By decreasing the development density of the land to be less dense than was"
+     }
+    }
+   ],
+   "reason": "Bars local governments from lowering allowed density without owner consent; the model has no down zoning lever. Likely bias: down (small; allowed density kept where towns would have cut it, from late 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-H259-2023",
+   "law": "H 259 (2023), Current Operations Appropriations Act, housing items",
+   "citation": "S.L. 2023-134 (H 259), Sections 2.2(i), 29.2 and 29.3; amends G.S. 122A-5.15(c)",
+   "session_law": "S.L. 2023-134",
+   "status": "enacted",
+   "enacted": "2023-10-03",
+   "effective_date": "2023-10-03",
+   "effective_basis": "Ratified September 22, 2023 and became law without the governor's signature October 3, 2023 (the text's own lines); the act is otherwise effective July 1, 2023, so its housing items apply from when it became law.",
+   "reach": "the Housing Finance Agency and developers with federal low income housing tax credits (statewide)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The act moves $45 million in each of fiscal years 2024 and 2025 from the Housing Reserve to the Housing Finance Agency, and raises the Workforce Housing Loan Program's cap on a loan to a tax credit development to $3 million in low income counties, $2 million in moderate income counties and $500,000 in high income counties; for 2023 to 2024 a credit project in a low income county may get a loan to cover inflation costs.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2023/Bills/House/PDF/H259v7.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "cb6e889bc805537853a33e8fba95bcfeb1474dd3029c8a33b13a3f14df025298",
+    "text_path": "bills/sources/NC_2023_H259_excerpt_NC-H259-2023.txt",
+    "text_sha256": "dee9e53b2ac19875217bc0d976560e90263a990d33c3bb9f4d0aa0bd03170ad4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 148 of 31271 lines",
+    "full_text_sha256": "d9a96f7e3b66027748183b50cc6f0f283b7d8b3ae9cf2ebc0d8c9f2b6d24291b"
+   },
+   "quotes": [
+    {
+     "what": "housing reserve",
+     "citation": {
+      "page": 12,
+      "line": 26,
+      "page_end": 12,
+      "line_end": 26,
+      "quote": "Housing Reserve to the Housing Finance Agency (Budget Code: 13010)"
+     }
+    },
+    {
+     "what": "loan caps",
+     "citation": {
+      "page": 541,
+      "line": 50,
+      "page_end": 541,
+      "line_end": 50,
+      "quote": "HFA/INCREASE PROJECT CAPS FOR WORKFORCE HOUSING LOAN PROGRAM"
+     }
+    },
+    {
+     "what": "low income county cap",
+     "citation": {
+      "page": 542,
+      "line": 11,
+      "page_end": 542,
+      "line_end": 12,
+      "quote": "($3,000,000) if the low-income housing development is located in a low-income county,"
+     }
+    }
+   ],
+   "reason": "State gap loans for tax credit rental projects; the model has no North Carolina funding variant. Likely bias: down (more subsidized rental homes from 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S257-2026",
+   "law": "S 257 (2026), 2026 Appropriations Act, housing reserve",
+   "citation": "S.L. 2026-41 (S 257), Section 2.2(k)",
+   "session_law": "S.L. 2026-41",
+   "status": "enacted",
+   "enacted": "2026-07-07",
+   "effective_date": "2026-07-07",
+   "effective_basis": "Ratified July 2, 2026 and approved by the governor July 7, 2026 (the text's own lines); the act is otherwise effective July 1, 2026.",
+   "reach": "the Housing Finance Agency (statewide)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The act moves $35 million from the Housing Reserve to the Housing Finance Agency for fiscal year 2027; the act's Housing Finance Agency part is reserved and changes no program.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S257v8.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "481ce18d43301d3e8eaa633d8ebcc9afbacd7a0fa3ac21de1e40905d09662e09",
+    "text_path": "bills/sources/NC_2025_S257_excerpt_NC-S257-2026.txt",
+    "text_sha256": "e5823c9f08045dbfaa89cfd0a35b38ceedde2e28d56938e9a17548a92a4f275d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 45 of 31681 lines",
+    "full_text_sha256": "61d6db0abdd37f32981f8e8b88491ce61c541c16fd303a9786a4a2dbf23bff0b"
+   },
+   "quotes": [
+    {
+     "what": "housing reserve",
+     "citation": {
+      "page": 15,
+      "line": 40,
+      "page_end": 15,
+      "line_end": 40,
+      "quote": "Reserve to the Housing Finance Agency, Budget Code 13010, the sum of"
+     }
+    }
+   ],
+   "reason": "Continued state money for the Housing Finance Agency's programs; the model has no North Carolina funding variant. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-H926-2025",
+   "law": "H 926 (2025), Regulatory Reform Act of 2025, development provisions",
+   "citation": "S.L. 2025-94 (H 926), Sections 3, 4 and 11; amends G.S. 160D-601, 160D-702 and 160D-1104",
+   "session_law": "S.L. 2025-94",
+   "status": "enacted",
+   "enacted": "2025-10-06",
+   "effective_date": "2025-10-06",
+   "effective_basis": "Ratified September 24, 2025 and became law without the governor's signature October 6, 2025 (the text's own lines); the act is effective when it becomes law except that the road paving limit takes effect January 1, 2026 for projects started on or after that date.",
+   "reach": "every city and county development regulation and inspection department (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "site_development"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A development regulation may not impose a waiting period before a denied or withdrawn rezoning, text amendment or development application is refiled; from 2026 a zoning or development regulation may not set paving standards for public or private roads above the state's minimum; and an inspection department may not charge or fail a residential inspection cancelled more than a business day ahead.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H926v10.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "aaf7796773ad0a890929af7d92132cfe6fb40c18b947dbc85b6f1967bc03b8d4",
+    "text_path": "bills/sources/NC_2025_H926.txt",
+    "text_sha256": "e0d743f333c63565f46f1796967b248932249b83f716b254c11d9387bf2ea08d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no refiling wait",
+     "citation": {
+      "page": 7,
+      "line": 48,
+      "page_end": 7,
+      "line_end": 48,
+      "quote": "applicant from refiling a denied or withdrawn application for a zoning map amendment, text"
+     }
+    },
+    {
+     "what": "road paving cap",
+     "citation": {
+      "page": 3,
+      "line": 11,
+      "page_end": 3,
+      "line_end": 11,
+      "quote": "(4) Establish or require pavement design standards for public roads or private"
+     }
+    }
+   ],
+   "reason": "Small limits on local approval steps and road costs; the model has no such lever. Likely bias: down (very small).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-H162-2026",
+   "law": "H 162 (2026), Parking Lot Reform and Stormwater Control",
+   "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+   "session_law": "S.L. 2026-39",
+   "status": "enacted",
+   "enacted": "2026-07-06",
+   "effective_date": "2027-01-01",
+   "effective_basis": "Ratified July 1, 2026 and approved by the governor July 6, 2026 (the text's own lines); Section 1 becomes effective January 1, 2027.",
+   "reach": "every city and county outside the coastal area as defined in G.S. 113A-103, and coastal area governments only for historic properties",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2027 a zoning or development regulation may not require an off street parking lot to have a minimum number of spaces for any development or structure, whatever its use. Local governments in the coastal area are exempt except for properties in historic districts, listed or designated historic properties and properties on the state's study list.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "1b08de3324f3d266fd3303813c687dc6c38c998d46b9de3530341693f26a2378",
+    "text_path": "bills/sources/NC_2025_H162.txt",
+    "text_sha256": "03b447b0dc14072db9fe2793dabda53fcf5d52463ad02542cf968107ca3d5a7d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no parking minimums",
+     "citation": {
+      "page": 1,
+      "line": 22,
+      "page_end": 1,
+      "line_end": 22,
+      "quote": "(2a) Require an off-street parking lot to meet a minimum number of parking spaces"
+     }
+    },
+    {
+     "what": "coastal exemption",
+     "citation": {
+      "page": 1,
+      "line": 25,
+      "page_end": 1,
+      "line_end": 25,
+      "quote": "the coastal area, as those terms are defined under G.S. 113A-103, except with"
+     }
+    },
+    {
+     "what": "start date",
+     "citation": {
+      "page": 2,
+      "line": 3,
+      "page_end": 2,
+      "line_end": 3,
+      "quote": "SECTION 1.(b) This section becomes effective January 1, 2027."
+     }
+    }
+   ],
+   "reason": "A statewide end to minimum parking counts outside the coast; the model's parking lever has no North Carolina variant. Likely bias: down (more homes where parking minimums bind, from 2027).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S445-2026-ADU",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, accessory dwelling units",
+   "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+   "session_law": "S.L. 2026-59",
+   "status": "enacted",
+   "enacted": "2026-08-11",
+   "effective_date": "2027-01-15",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); G.S. 160D-917 takes effect January 15, 2027 for ADU permit applications on or after that date, and a city that has not adopted rules by July 1, 2027 must allow ADUs without limits.",
+   "reach": "cities of 50,000 or more people outside the coastal area",
+   "mandate": "mandate",
+   "levers": [
+    "adu",
+    "parking",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Each covered city must allow at least one ADU with each single family detached home where such homes are allowed, and may not bar long term rental of either unit, require a conditional zoning district, set parking minimums or added parking, bar shared utility connections, charge more than for a similar house permit, or cap ADU size below 800 or above 1,000 square feet; it may require a 10 foot setback or less, side or rear siting and a smaller size than the home. Historic districts, landmarks and unconnected units are excluded, and private covenants still apply.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "8cdb6aff152116fc8c91a5c2f1edc52ce12fa84cdbf7de49ee57cfde52614859",
+    "text_path": "bills/sources/NC_2025_S445_excerpt_NC-S445-2026-ADU.txt",
+    "text_sha256": "a10dfebee8eb56f4afdf5d7d60f43119349f129bf075e4b04c93cafdb4f75772",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 101 of 2653 lines",
+    "full_text_sha256": "656a3e166da28b683d9318be8e00b06bf79537d1e7772e4ed21f6215204ebfbb"
+   },
+   "quotes": [
+    {
+     "what": "ADU by right",
+     "citation": {
+      "page": 44,
+      "line": 34,
+      "page_end": 44,
+      "line_end": 34,
+      "quote": "(a) A local government shall allow the development of at least one accessory dwelling"
+     }
+    },
+    {
+     "what": "no parking",
+     "citation": {
+      "page": 44,
+      "line": 46,
+      "page_end": 44,
+      "line_end": 46,
+      "quote": "(3) Establish minimum parking requirements or other parking restrictions,"
+     }
+    },
+    {
+     "what": "size floor",
+     "citation": {
+      "page": 45,
+      "line": 6,
+      "page_end": 45,
+      "line_end": 6,
+      "quote": "Set a maximum accessory dwelling unit size of less than 800 square feet or"
+     }
+    },
+    {
+     "what": "covered cities",
+     "citation": {
+      "page": 45,
+      "line": 38,
+      "page_end": 45,
+      "line_end": 38,
+      "quote": "This section applies only to cities with a population of 50,000 or greater,"
+     }
+    }
+   ],
+   "reason": "A state ADU rule for larger inland cities; the model has no ADU variant for North Carolina. Likely bias: down (more ADUs in covered cities from 2027).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S445-2026-COMMERCIAL",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, residential use in commercial districts",
+   "citation": "S.L. 2026-59 (S 445), Section 43; enacts G.S. 160D-703.1",
+   "session_law": "S.L. 2026-59",
+   "status": "enacted",
+   "enacted": "2026-08-11",
+   "effective_date": "2026-08-11",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); Section 43 sets no date of its own, so it takes effect under Section 53(b), the act's general rule, when the act became law.",
+   "reach": "cities of 80,000 or more people in counties of 1,000,000 or more people",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "On a parcel being redeveloped in an area zoned for commercial, business or light industrial use, a covered city must allow by right houses and other buildings under the residential code, multifamily buildings of more than four units, and the residential part of mixed use buildings, with no height limit under 60 feet; vacant land never built on and properties on or next to sites with known contamination are excluded.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "8cdb6aff152116fc8c91a5c2f1edc52ce12fa84cdbf7de49ee57cfde52614859",
+    "text_path": "bills/sources/NC_2025_S445_excerpt_NC-S445-2026-COMMERCIAL.txt",
+    "text_sha256": "20173d6b5ca72809774a281e70cca629efe41c86f011fd4049c63d7d8fa456b5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 50 of 2653 lines",
+    "full_text_sha256": "656a3e166da28b683d9318be8e00b06bf79537d1e7772e4ed21f6215204ebfbb"
+   },
+   "quotes": [
+    {
+     "what": "multifamily by right",
+     "citation": {
+      "page": 44,
+      "line": 13,
+      "page_end": 44,
+      "line_end": 13,
+      "quote": "(2) The siting of multifamily housing structures with more than four residential"
+     }
+    },
+    {
+     "what": "60 foot floor",
+     "citation": {
+      "page": 44,
+      "line": 20,
+      "page_end": 44,
+      "line_end": 20,
+      "quote": "section shall not establish a maximum building height of less than 60 feet."
+     }
+    },
+    {
+     "what": "covered cities",
+     "citation": {
+      "page": 44,
+      "line": 27,
+      "page_end": 44,
+      "line_end": 28,
+      "quote": "80,000 or greater that are located in counties with a population of 1,000,000"
+     }
+    }
+   ],
+   "reason": "Homes by right on redeveloped commercial land in large cities of the most populous counties; the model has no commercial conversion variant for North Carolina. Likely bias: down (more apartments in the largest metro cities from late 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "NC-S445-2026-PROCESS",
+   "law": "S 445 (2026), Regulatory Reform Act of 2026, vesting, fee transparency and energy code alternatives",
+   "citation": "S.L. 2026-59 (S 445), Sections 41, 45, 46 and 49; amends G.S. 160D-108.1 and enacts G.S. 160D-402.1",
+   "session_law": "S.L. 2026-59",
+   "status": "enacted",
+   "enacted": "2026-08-11",
+   "effective_date": "2026-08-11",
+   "effective_basis": "Ratified August 6, 2026 and approved by the governor August 11, 2026 (the text's own lines); Section 41 is effective when it becomes law for permit applications filed on or after that date, and Sections 45, 46 and 49 set no date of their own, so they take effect under Section 53(b), the act's general rule, when the act became law.",
+   "reach": "every city and county development regulation, building inspection department and the code councils (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "fees",
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A site specific vesting plan now vests for five years rather than two, and a local government may allow up to eight. Every local government must publish its fee schedules, give an applicant a fee estimate within 10 business days of a complete application, take no fee before the estimate, and issue a binding final fee statement no higher than the estimate unless it adopts a new schedule. Until council rules follow, spray foam wall insulation that passes a blower door test meets the residential wall insulation values, and the energy rating path drops its added envelope tables.",
+   "source": {
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "8cdb6aff152116fc8c91a5c2f1edc52ce12fa84cdbf7de49ee57cfde52614859",
+    "text_path": "bills/sources/NC_2025_S445_excerpt_NC-S445-2026-PROCESS.txt",
+    "text_sha256": "140fdbce4db2429db33374e6dab969e6af28be3103989ca76df6eb535a7e5380",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 149 of 2653 lines",
+    "full_text_sha256": "656a3e166da28b683d9318be8e00b06bf79537d1e7772e4ed21f6215204ebfbb"
+   },
+   "quotes": [
+    {
+     "what": "vesting heading",
+     "citation": {
+      "page": 41,
+      "line": 24,
+      "page_end": 41,
+      "line_end": 24,
+      "quote": "SITE-SPECIFIC VESTING PLAN CHANGES"
+     }
+    },
+    {
+     "what": "fee estimate",
+     "citation": {
+      "page": 49,
+      "line": 21,
+      "page_end": 49,
+      "line_end": 21,
+      "quote": "a development approval the current fee schedule and a fee estimate."
+     }
+    },
+    {
+     "what": "binding fee statement",
+     "citation": {
+      "page": 49,
+      "line": 29,
+      "page_end": 49,
+      "line_end": 29,
+      "quote": "a final, binding fee statement of exact fees due"
+     }
+    },
+    {
+     "what": "energy rating tables dropped",
+     "citation": {
+      "page": 46,
+      "line": 41,
+      "page_end": 46,
+      "line_end": 41,
+      "quote": "There shall be no requirement that the building"
+     }
+    }
+   ],
+   "reason": "Longer vesting, fees known in advance and cheaper energy code paths for homes; the model has no vesting, fee or code lever for North Carolina. Likely bias: down (very small, from late 2026).",
+   "bias": "down"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-13",
+  "checked": "All 460 passed titles read; every entry checked against the numbered session law text, with struck and underlined words read by script on the pages relied on, and the budget acts' housing sections read in full.",
+  "verdict": "passed",
+  "corrections": [
+   "Added NC-S445-2026-PROCESS for S 445's statewide five year vesting, binding fee estimates and interim energy code alternatives, which the draft noted but did not ledger",
+   "S 166: the 15 business day review and the 125 percent security cap were already law; the reading now names only the new concurrent review, refund, inspection and release clocks, and the basis explains that the July 1, 2024 date reaches back to applications once the act was in force",
+   "H 488: the triplex change only directs council rules (interim rules came with S 166), stated in reading and reason; the erosion fee cap is the applicant's option",
+   "H 162 and the parking row: removed the unstated 20 county count; the coastal area is as defined in G.S. 113A-103",
+   "S 445 commercial: exclusion is land on or next to sites with known contamination; reach no longer named by outside knowledge; basis now says the section sets no date and rests on Section 53(b)",
+   "Screen result: S 382's building code delay is statewide, S 449 added to the disaster acts, and S 257 Section 39.5, S 445's glazing and definition sections and H 402 listed as changing no lever",
+   "Neither H 488 nor S 166 is a missing middle benchmark: they change the building code, not where zoning allows the homes"
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "partial_state_law",
+   "ledger_id": "NC-S445-2026-ADU",
+   "differs": [
+    "Binds only cities of 50,000 or more people outside the coastal area; smaller cities, counties and coastal cities are not covered",
+    "One ADU per single family detached home where such homes are allowed, with no parking minimum and a size cap set between 800 and 1,000 square feet",
+    "Applies to ADU permit applications from January 15, 2027, with local rules due by July 1, 2027"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+   "effective_date": "2027-01-15",
+   "fetched": true,
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. H 488 (2023) and S 166 (2024) move triplexes and fourplexes into the residential building code, which lowers their building cost but does not change where zoning allows them."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "NC-H162-2026",
+   "differs": [
+    "Local governments in the coastal area as defined in G.S. 113A-103 are exempt except for historic district, listed or study list properties",
+    "Bars a minimum number of off street spaces for any development or structure; it does not bar other parking design rules",
+    "In effect January 1, 2027"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+   "effective_date": "2027-01-01",
+   "fetched": true,
+   "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. S 607 (2024) bars fees as a condition of water and sewer service, H 488 (2023) caps erosion plan review fees at the applicant's option and S 445 (2026) caps ADU fees and requires binding fee estimates; none cuts development fees on homes generally."
+  },
+  "applied_laws": []
+ }
+}

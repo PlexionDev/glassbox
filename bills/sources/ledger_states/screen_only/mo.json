@@ -1,0 +1,2717 @@
+{
+ "state": "MO",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-13T01:18:59Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=MO",
+   "accessed_utc": "2026-12-13T01:18:59Z",
+   "verdict": "read",
+   "bytes": 12259,
+   "sha256": "4af61ddbd0b4b89af909c1833d21bb0917eb0cdc1e237706b2bdc3c9565b0cbf"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2012",
+   "accessed_utc": "2026-12-13T01:19:00Z",
+   "verdict": "read",
+   "bytes": 1097525,
+   "sha256": "c832a121180442a06066c86752ed52a905f6c9b8aa32b94e1ae373c1ee9351d3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2122",
+   "accessed_utc": "2026-12-13T01:19:01Z",
+   "verdict": "read",
+   "bytes": 1228161,
+   "sha256": "a90a8b23653091d0b05c1b92280d452131d3006580fe7e25d062c7d1289503ba"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2169",
+   "accessed_utc": "2026-12-13T01:19:04Z",
+   "verdict": "read",
+   "bytes": 1264410,
+   "sha256": "56b796bd08717deb4a9ebdabee051d878606ac8a406ea7f0e483f871f89857eb"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2216",
+   "accessed_utc": "2026-12-13T01:19:05Z",
+   "verdict": "read",
+   "bytes": 18672,
+   "sha256": "a699e4b7469c88859f4f59aa3068f8d68566a39ac0e7d0343347cba12e457926"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2035181",
+   "accessed_utc": "2026-12-13T01:19:06Z",
+   "verdict": "read",
+   "bytes": 12249,
+   "sha256": "f6cfdaa3193461ba257df003e457c841fadd8d91d1a614772b369622ce92071a"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2035160",
+   "accessed_utc": "2026-12-13T01:19:07Z",
+   "verdict": "read",
+   "bytes": 15842,
+   "sha256": "9175844b2a030826089102b9ac67a55075b0d3e0fb86474fd3dfe2827ff69ea3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2226",
+   "accessed_utc": "2026-12-13T01:19:08Z",
+   "verdict": "read",
+   "bytes": 6093,
+   "sha256": "2130f830aefe7e52f04f02cf8109c5d6efcdc16b052d5bfd5dd2325c3f951418"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2239",
+   "accessed_utc": "2026-12-13T01:19:09Z",
+   "verdict": "read",
+   "bytes": 1504526,
+   "sha256": "d1dfa7afb901db0d0e4ae906ff94f4fc0365167722089c4a846feb22b6bbeeec"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2012,
+   "name": "2023 Regular Session",
+   "year_start": 2023,
+   "year_end": 2023,
+   "special": false,
+   "verdict": "read",
+   "bills": 2128,
+   "title_screen_matches": 11,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 505",
+     "bill_id": 1640384,
+     "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2023-05-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 580",
+     "bill_id": 1642646,
+     "title": "Modifies provisions relating to building codes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Placed on the Informal Perfection Calendar (H)",
+     "last_action_date": "2023-05-05",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 587",
+     "bill_id": 1642605,
+     "title": "Modifies provisions relating to land bank agencies and the collection of delinquent property taxes",
+     "status": 2,
+     "passed": false,
+     "last_action": "Reported Do Pass (S)",
+     "last_action_date": "2023-05-01",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 625",
+     "bill_id": 1643123,
+     "title": "Establishes the Building Permit Reform Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported Do Pass (H) - AYES: 9 NOES: 0 PRESENT: 0",
+     "last_action_date": "2023-04-24",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 649",
+     "bill_id": 1643442,
+     "title": "Modifies provisions relating to land bank agencies by requiring the Land Bank of Kansas City, Missouri to file quiet title actions",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Rules - Administrative Oversight(H)",
+     "last_action_date": "2023-05-08",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 1230",
+     "bill_id": 1718198,
+     "title": "Prohibits business entities incorporated outside the state of Missouri from purchasing more than three single-family residences located in this state",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Children and Families(H)",
+     "last_action_date": "2023-05-12",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "HB 1304",
+     "bill_id": 1722186,
+     "title": "Modifies provisions for senior housing subsidies",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2023-05-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 237",
+     "bill_id": 1634987,
+     "title": "Modifies the membership of the Missouri Housing Development Commission",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Governmental Accountability Committee",
+     "last_action_date": "2023-02-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 284",
+     "bill_id": 1634949,
+     "title": "Modifies provisions relating to the Missouri Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Hearing Conducted S Health and Welfare Committee",
+     "last_action_date": "2023-03-22",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 404",
+     "bill_id": 1642668,
+     "title": "Creates provisions relating to ordinances regulating residential dwellings",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S General Laws Committee",
+     "last_action_date": "2023-03-02",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 437",
+     "bill_id": 1642691,
+     "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Governmental Accountability Committee",
+     "last_action_date": "2023-03-02",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 57,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1698391,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 1693023,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 3",
+     "bill_id": 1692338,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 1696627,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1698731,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 6",
+     "bill_id": 1692008,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1693141,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1696536,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 1696660,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1698532,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 11",
+     "bill_id": 1698456,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 12",
+     "bill_id": 1698665,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1698599,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1663908,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 15",
+     "bill_id": 1706923,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 17",
+     "bill_id": 1716577,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 18",
+     "bill_id": 1716767,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 19",
+     "bill_id": 1716612,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1706535,
+     "title": "APPROPRIATION BILL",
+     "matched": false
+    },
+    {
+     "number": "HB 115",
+     "bill_id": 1634649,
+     "title": "Modifies provisions relating to licensing of health care professionals.",
+     "matched": false
+    },
+    {
+     "number": "HB 131",
+     "bill_id": 1634641,
+     "title": "Allows state employees to be paid biweekly",
+     "matched": false
+    },
+    {
+     "number": "HB 202",
+     "bill_id": 1634563,
+     "title": "Modifies provisions relating to environmental control.",
+     "matched": false
+    },
+    {
+     "number": "HB 402",
+     "bill_id": 1638241,
+     "title": "Modifies provisions relating to health care",
+     "matched": false
+    },
+    {
+     "number": "HB 417",
+     "bill_id": 1638393,
+     "title": "Creating incentives for the purpose of encouraging certain individuals to obtain employment-related skills.",
+     "matched": false
+    },
+    {
+     "number": "HB 447",
+     "bill_id": 1640361,
+     "title": "Modifies provisions relating to duties of the department of elementary and secondary education",
+     "matched": false
+    },
+    {
+     "number": "HB 802",
+     "bill_id": 1660778,
+     "title": "Authorizes the conveyance of certain state property",
+     "matched": false
+    },
+    {
+     "number": "SB 13",
+     "bill_id": 1635203,
+     "title": "Modifies provisions relating to financial institutions",
+     "matched": false
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 1635088,
+     "title": "Modifies provisions relating to retirement",
+     "matched": false
+    },
+    {
+     "number": "SB 24",
+     "bill_id": 1634939,
+     "title": "Creates new provisions relating to vulnerable persons",
+     "matched": false
+    },
+    {
+     "number": "SB 25",
+     "bill_id": 1635155,
+     "title": "Authorizes an income tax deduction for certain federal grant money",
+     "matched": false
+    },
+    {
+     "number": "SB 28",
+     "bill_id": 1635038,
+     "title": "Modifies provisions relating to access to public records of the Missouri highway patrol",
+     "matched": false
+    },
+    {
+     "number": "SB 34",
+     "bill_id": 1634982,
+     "title": "Authorizes school districts and charter schools to offer elective social studies courses on the Hebrew Scriptures and the New Testament",
+     "matched": false
+    },
+    {
+     "number": "SB 35",
+     "bill_id": 1634947,
+     "title": "Modifies provisions relating to child custody and child support enforcement",
+     "matched": false
+    },
+    {
+     "number": "SB 39",
+     "bill_id": 1635120,
+     "title": "Establishes guidelines for student participation in athletic contests organized by sex",
+     "matched": false
+    },
+    {
+     "number": "SB 40",
+     "bill_id": 1635032,
+     "title": "Modifies provisions relating to background checks",
+     "matched": false
+    },
+    {
+     "number": "SB 45",
+     "bill_id": 1635054,
+     "title": "Modifies provisions relating to health care",
+     "matched": false
+    },
+    {
+     "number": "SB 49",
+     "bill_id": 1635057,
+     "title": "Establishes the \"Missouri Save Adolescents from Experimentation (SAFE) Act\" and modifies provisions relating to public funding of certain gender transition procedures",
+     "matched": false
+    },
+    {
+     "number": "SB 51",
+     "bill_id": 1634931,
+     "title": "Modifies provisions relating to physical therapists",
+     "matched": false
+    },
+    {
+     "number": "SB 63",
+     "bill_id": 1635005,
+     "title": "Creates new provisions relating to financial institutions",
+     "matched": false
+    },
+    {
+     "number": "SB 70",
+     "bill_id": 1634910,
+     "title": "Modifies provisions relating to license reciprocity and adopts the Counseling Interstate Compact for professional counselors",
+     "matched": false
+    },
+    {
+     "number": "SB 75",
+     "bill_id": 1635063,
+     "title": "Modifies provisions relating to retirement systems",
+     "matched": false
+    },
+    {
+     "number": "SB 94",
+     "bill_id": 1635022,
+     "title": "Establishes tax credits for the production of certain entertainment",
+     "matched": false
+    },
+    {
+     "number": "SB 101",
+     "bill_id": 1635016,
+     "title": "Enacts provisions relating to property and casualty insurance",
+     "matched": false
+    },
+    {
+     "number": "SB 103",
+     "bill_id": 1635024,
+     "title": "Modifies provisions relating to judicial proceedings",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1635100,
+     "title": "Modifies provisions relating to public health",
+     "matched": false
+    },
+    {
+     "number": "SB 109",
+     "bill_id": 1634899,
+     "title": "Modifies provisions relating to mining",
+     "matched": false
+    },
+    {
+     "number": "SB 111",
+     "bill_id": 1635208,
+     "title": "Modifies provisions relating to the administration of state employees",
+     "matched": false
+    },
+    {
+     "number": "SB 116",
+     "bill_id": 1634981,
+     "title": "Modifies provisions relating to the disposition of the dead",
+     "matched": false
+    },
+    {
+     "number": "SB 127",
+     "bill_id": 1635139,
+     "title": "Enacts provisions relating to state designations marked by the Department of Transportation",
+     "matched": false
+    },
+    {
+     "number": "SB 138",
+     "bill_id": 1635023,
+     "title": "Modifies and creates new provisions relating to agriculture",
+     "matched": false
+    },
+    {
+     "number": "SB 139",
+     "bill_id": 1635205,
+     "title": "Enacts provisions relating to state designations",
+     "matched": false
+    },
+    {
+     "number": "SB 157",
+     "bill_id": 1635000,
+     "title": "Modifies provisions relating to professions requiring licensure",
+     "matched": false
+    },
+    {
+     "number": "SB 167",
+     "bill_id": 1635051,
+     "title": "Specifies the means by which a medical examiner's certificate may be provided to the state when applying for a commercial driver's license or instruction permit",
+     "matched": false
+    },
+    {
+     "number": "SB 186",
+     "bill_id": 1635050,
+     "title": "Modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "SB 190",
+     "bill_id": 1634952,
+     "title": "Modifies provisions relating to tax relief for seniors",
+     "matched": false
+    },
+    {
+     "number": "SB 227",
+     "bill_id": 1635184,
+     "title": "Modifies provisions relating to the culpable mental state necessary for a homicide offense",
+     "matched": false
+    },
+    {
+     "number": "SB 398",
+     "bill_id": 1642745,
+     "title": "Enacts provisions relating to motor vehicles",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2122,
+   "name": "2024 Regular Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 2324,
+   "title_screen_matches": 16,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 2000",
+     "bill_id": 1795686,
+     "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-05-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2039",
+     "bill_id": 1795900,
+     "title": "Modifies provisions for senior housing subsidies",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-05-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2150",
+     "bill_id": 1795955,
+     "title": "Allows the moving of manufactured housing on highways on Saturdays",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-05-17",
+     "matched": [
+      "title: housing",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "HB 2240",
+     "bill_id": 1796339,
+     "title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported Do Pass (H) - AYES: 5 NOES: 2 PRESENT: 0",
+     "last_action_date": "2024-05-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2251",
+     "bill_id": 1796263,
+     "title": "Modifies provisions relating to land bank agencies by requiring the land bank of Kansas City, Missouri to file quiet title actions",
+     "status": 1,
+     "passed": false,
+     "last_action": "Voted Do Pass (H)",
+     "last_action_date": "2024-04-30",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 2282",
+     "bill_id": 1797330,
+     "title": "Establishes the \"Building Permit Reform Act\"",
+     "status": 2,
+     "passed": false,
+     "last_action": "Public Hearing Held (S)",
+     "last_action_date": "2024-04-23",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 2325",
+     "bill_id": 1800505,
+     "title": "Modifies business dealings regarding the manufacture and distribution of manufactured homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-02-01",
+     "matched": [
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "HB 2407",
+     "bill_id": 1813691,
+     "title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Voted Do Pass (H)",
+     "last_action_date": "2024-02-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2666",
+     "bill_id": 1840896,
+     "title": "Prohibits the housing of undocumented migrants in airports and schools",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-05-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2870",
+     "bill_id": 1856156,
+     "title": "Establishes the \"Missouri Building Codes Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: General Laws(H)",
+     "last_action_date": "2024-05-17",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 2896",
+     "bill_id": 1857041,
+     "title": "Establishes an alternative remedy to remove persons who are unlawfully occupying a residential dwelling and establishes the offense of criminal mischief",
+     "status": 1,
+     "passed": false,
+     "last_action": "Placed Back on Third Reading Calendar (H)",
+     "last_action_date": "2024-05-08",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 795",
+     "bill_id": 1790478,
+     "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Voted Do Pass S Progress and Development Committee",
+     "last_action_date": "2024-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 954",
+     "bill_id": 1790669,
+     "title": "Enacts provisions relating to manufactured housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S General Laws Committee",
+     "last_action_date": "2024-01-25",
+     "matched": [
+      "title: housing",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "SB 1073",
+     "bill_id": 1789962,
+     "title": "Modifies the membership of the Missouri Housing Development Commission",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Economic Development and Tax Policy Committee",
+     "last_action_date": "2024-01-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1184",
+     "bill_id": 1790143,
+     "title": "Modifies provisions relating to the Missouri Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Health and Welfare Committee",
+     "last_action_date": "2024-01-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1336",
+     "bill_id": 1817978,
+     "title": "Modifies provisions relating to funding for housing programs",
+     "status": 1,
+     "passed": false,
+     "last_action": "SCS Voted Do Pass S Health and Welfare Committee (5109S.02C)",
+     "last_action_date": "2024-03-27",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 43,
+   "passed": [
+    {
+     "number": "HB 1495",
+     "bill_id": 1789952,
+     "title": "Tasks the Missouri veterans commission with expanding its efforts to prevent veteran suicide",
+     "matched": false
+    },
+    {
+     "number": "HB 1751",
+     "bill_id": 1790684,
+     "title": "Modifies provisions governing solid waste management permits",
+     "matched": false
+    },
+    {
+     "number": "HB 1803",
+     "bill_id": 1790156,
+     "title": "Increases aggregate investment amount that the state treasurer may invest in linked deposits and changes disbursement criteria for eligible parties",
+     "matched": false
+    },
+    {
+     "number": "HB 1909",
+     "bill_id": 1795710,
+     "title": "Removes the requirement for county and city committee meetings to take place in the county seat",
+     "matched": false
+    },
+    {
+     "number": "HB 1912",
+     "bill_id": 1795894,
+     "title": "Modifies provisions relating to the taxation of pass-through entities",
+     "matched": false
+    },
+    {
+     "number": "HB 2002",
+     "bill_id": 1849980,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the State Board of Education and Department of Elementary and Secondary Education",
+     "matched": false
+    },
+    {
+     "number": "HB 2003",
+     "bill_id": 1847275,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Higher Education and Workforce Development",
+     "matched": false
+    },
+    {
+     "number": "HB 2004",
+     "bill_id": 1850270,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Revenue and Department of Transportation",
+     "matched": false
+    },
+    {
+     "number": "HB 2005",
+     "bill_id": 1850174,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Office of Administration, the Department of Transportation, the Department of Conservation, the Department of Public Safety, and the Chief Executive's Office",
+     "matched": false
+    },
+    {
+     "number": "HB 2006",
+     "bill_id": 1850625,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Agriculture, the Department of Natural Resources, and the Department of Conservation",
+     "matched": false
+    },
+    {
+     "number": "HB 2007",
+     "bill_id": 1850539,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Economic Development, the Department of Commerce and Insurance, and the Department of Labor and Industrial Relations",
+     "matched": false
+    },
+    {
+     "number": "HB 2008",
+     "bill_id": 1850108,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Public Safety and the Department of National Guard",
+     "matched": false
+    },
+    {
+     "number": "HB 2009",
+     "bill_id": 1850319,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Corrections",
+     "matched": false
+    },
+    {
+     "number": "HB 2010",
+     "bill_id": 1847021,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Mental Health, the Department of Health and Senior Services, and the Missouri Health Facilities Review Committee",
+     "matched": false
+    },
+    {
+     "number": "HB 2011",
+     "bill_id": 1850011,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Social Services",
+     "matched": false
+    },
+    {
+     "number": "HB 2012",
+     "bill_id": 1850301,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of statewide elected officials, the Judiciary, the Office of the State Public Defender, and the General Assembly",
+     "matched": false
+    },
+    {
+     "number": "HB 2013",
+     "bill_id": 1850059,
+     "title": "Appropriates money for real property leases and related services",
+     "matched": false
+    },
+    {
+     "number": "HB 2015",
+     "bill_id": 1850044,
+     "title": "Appropriates money for supplemental purposes",
+     "matched": false
+    },
+    {
+     "number": "HB 2016",
+     "bill_id": 1851777,
+     "title": "Appropriates money for supplemental purposes",
+     "matched": false
+    },
+    {
+     "number": "HB 2017",
+     "bill_id": 1850657,
+     "title": "Appropriates money for capital improvement",
+     "matched": false
+    },
+    {
+     "number": "HB 2018",
+     "bill_id": 1850091,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2019",
+     "bill_id": 1850331,
+     "title": "Appropriates money for planning and capital improvements for the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2020",
+     "bill_id": 1850475,
+     "title": "Appropriates money for the expenses, grants, refunds, distributions, purchase of equipment, planning expenses, capital improvement projects, and equipment or systems of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2057",
+     "bill_id": 1795949,
+     "title": "Modifies provisions relating to video service providers",
+     "matched": false
+    },
+    {
+     "number": "HB 2062",
+     "bill_id": 1795774,
+     "title": "Establishes provisions relating to the use of real property",
+     "matched": false
+    },
+    {
+     "number": "HB 2111",
+     "bill_id": 1795849,
+     "title": "Modifies powers of the state auditor",
+     "matched": false
+    },
+    {
+     "number": "HB 2134",
+     "bill_id": 1795793,
+     "title": "Modifies permit requirements and exemptions in relation to Missouri fertilizer and clean water laws",
+     "matched": false
+    },
+    {
+     "number": "HB 2287",
+     "bill_id": 1797268,
+     "title": "Modifies provisions related to the virtual school program",
+     "matched": false
+    },
+    {
+     "number": "HB 2634",
+     "bill_id": 1837267,
+     "title": "Modifies provisions relating to public funding of abortion facilities and affiliates and provisions relating to MO HealthNet providers",
+     "matched": false
+    },
+    {
+     "number": "SB 727",
+     "bill_id": 1790477,
+     "title": "Creates and modifies provisions relating to elementary and secondary education",
+     "matched": false
+    },
+    {
+     "number": "SB 748",
+     "bill_id": 1790823,
+     "title": "Modifies provisions relating to reimbursement allowance taxes",
+     "matched": false
+    },
+    {
+     "number": "SB 754",
+     "bill_id": 1790160,
+     "title": "Modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "SB 756",
+     "bill_id": 1790342,
+     "title": "Modifies a property tax credit for certain seniors",
+     "matched": false
+    },
+    {
+     "number": "SB 802",
+     "bill_id": 1790582,
+     "title": "Modifies provisions relating to business investment incentives",
+     "matched": false
+    },
+    {
+     "number": "SB 872",
+     "bill_id": 1790338,
+     "title": "Modifies provisions relating to the taxation of utility infrastructure",
+     "matched": false
+    },
+    {
+     "number": "SB 894",
+     "bill_id": 1790660,
+     "title": "Modifies provisions relating to the promotion of business development",
+     "matched": false
+    },
+    {
+     "number": "SB 895",
+     "bill_id": 1789939,
+     "title": "Modifies provisions relating to landlord-tenant actions, including eviction proceeding moratoriums and filings for transfers of real property with outstanding collectible judgments",
+     "matched": false
+    },
+    {
+     "number": "SB 912",
+     "bill_id": 1789896,
+     "title": "Modifies provisions relating to military affairs",
+     "matched": false
+    },
+    {
+     "number": "SB 1111",
+     "bill_id": 1790237,
+     "title": "Modifies provisions relating to the regulation of child care",
+     "matched": false
+    },
+    {
+     "number": "SB 1296",
+     "bill_id": 1797314,
+     "title": "Conveys certain state property",
+     "matched": false
+    },
+    {
+     "number": "SB 1359",
+     "bill_id": 1827459,
+     "title": "Modifies provisions relating to financial institutions",
+     "matched": false
+    },
+    {
+     "number": "SB 1388",
+     "bill_id": 1839563,
+     "title": "Authorizes a sales tax exemption for certain nuclear facilities",
+     "matched": false
+    },
+    {
+     "number": "SB 1453",
+     "bill_id": 1854575,
+     "title": "Designates \"Dr Dan Brown Memorial Highway\" in Phelps County",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2169,
+   "name": "2025 Regular Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": false,
+   "verdict": "read",
+   "bills": 2426,
+   "title_screen_matches": 17,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 240",
+     "bill_id": 1893519,
+     "title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 245",
+     "bill_id": 1893881,
+     "title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Dropped from Calendar - Pursuant to House Rules (H)",
+     "last_action_date": "2025-05-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 279",
+     "bill_id": 1893719,
+     "title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 577",
+     "bill_id": 1897103,
+     "title": "Modifies provisions for senior housing subsidies",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 717",
+     "bill_id": 1901060,
+     "title": "Changes provisions governing land banks in certain areas",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed (H)",
+     "last_action_date": "2025-02-26",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 939",
+     "bill_id": 1923447,
+     "title": "Changes provisions governing the adoption of certain building codes or standards",
+     "status": 2,
+     "passed": false,
+     "last_action": "Placed on Informal Calendar",
+     "last_action_date": "2025-04-29",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 1058",
+     "bill_id": 1942467,
+     "title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Local Government(H)",
+     "last_action_date": "2025-04-09",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1242",
+     "bill_id": 1963732,
+     "title": "Modifies the low-income housing tax credit, allowing priority allocation for certain projects in federally declared natural disaster areas",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1256",
+     "bill_id": 1965001,
+     "title": "Establishes building permit issuance deadlines",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 1309",
+     "bill_id": 1969366,
+     "title": "Establishes the \"Building Permit Reform Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Reported Do Pass (H) - AYES: 7 NOES: 3 PRESENT: 0",
+     "last_action_date": "2025-04-17",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 1395",
+     "bill_id": 1976622,
+     "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the \"Missouri Fair Housing Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1564",
+     "bill_id": 1987201,
+     "title": "Establishes provisions relating to purpose-built student housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1583",
+     "bill_id": 1988359,
+     "title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-05-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 1893706,
+     "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Voted Do Pass S Progress and Development Committee",
+     "last_action_date": "2025-02-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 565",
+     "bill_id": 1919649,
+     "title": "Establishes the Workforce Housing Tax Incentives Program",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Economic and Workforce Development Committee",
+     "last_action_date": "2025-02-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 656",
+     "bill_id": 1946246,
+     "title": "Establishes the Rural Workforce Housing Investment Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Economic and Workforce Development Committee",
+     "last_action_date": "2025-03-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 743",
+     "bill_id": 1981722,
+     "title": "Establishes the \"Missouri Building Codes Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Hearing Conducted S General Laws Committee",
+     "last_action_date": "2025-04-29",
+     "matched": [
+      "title: building codes?"
+     ]
+    }
+   ],
+   "passed_bills": 64,
+   "passed": [
+    {
+     "number": "HB 2",
+     "bill_id": 1974757,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the State Board of Education and Department of Elementary and Secondary Education",
+     "matched": false
+    },
+    {
+     "number": "HB 3",
+     "bill_id": 1974938,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Higher Education and Workforce Development",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 1975019,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Revenue and Department of Transportation",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1975060,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Office of Administration, the Department of Transportation, the Department of Conservation, the Department of Public Safety, and the Chief Executive's Office",
+     "matched": false
+    },
+    {
+     "number": "HB 6",
+     "bill_id": 1974797,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Agriculture, the Department of Natural Resources, and the Department of Conservation",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1975100,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Economic Development, the Department of Commerce and Insurance, and the Department of Labor and Industrial Relations",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1974699,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Public Safety and the Department of National Guard",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 1974960,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Corrections",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1974818,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Mental Health, the Department of Health and Senior Services, and the Missouri Health Facilities Review Committee",
+     "matched": false
+    },
+    {
+     "number": "HB 11",
+     "bill_id": 1974659,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Social Services",
+     "matched": false
+    },
+    {
+     "number": "HB 12",
+     "bill_id": 1975140,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of statewide elected officials, the Judiciary, the Office of the State Public Defender, and the General Assembly",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1975200,
+     "title": "Appropriates money for real property leases and related services",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1968609,
+     "title": "Appropriates money for supplemental purposes",
+     "matched": false
+    },
+    {
+     "number": "HB 17",
+     "bill_id": 1974899,
+     "title": "Appropriates money for capital improvement",
+     "matched": false
+    },
+    {
+     "number": "HB 18",
+     "bill_id": 1975038,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1975081,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 105",
+     "bill_id": 1894064,
+     "title": "Authorizes the conveyance of certain state property in Miller County",
+     "matched": false
+    },
+    {
+     "number": "HB 121",
+     "bill_id": 1893846,
+     "title": "Establishes the \"Safe Place for Newborns Fund\" for the installation of newborn safety incubators",
+     "matched": false
+    },
+    {
+     "number": "HB 145",
+     "bill_id": 1893890,
+     "title": "Modifies provisions of the sunshine law",
+     "matched": false
+    },
+    {
+     "number": "HB 147",
+     "bill_id": 1893926,
+     "title": "Relating to retirement",
+     "matched": false
+    },
+    {
+     "number": "HB 169",
+     "bill_id": 1893892,
+     "title": "Modifies provisions relating to cotton trailers",
+     "matched": false
+    },
+    {
+     "number": "HB 199",
+     "bill_id": 1893707,
+     "title": "Modifies provisions relating to political subdivisions",
+     "matched": false
+    },
+    {
+     "number": "HB 225",
+     "bill_id": 1893891,
+     "title": "Allows the chief law enforcement executive in any jurisdiction to request assistance from another jurisdiction, including a jurisdiction outside the state of Missouri",
+     "matched": false
+    },
+    {
+     "number": "HB 262",
+     "bill_id": 1893780,
+     "title": "Creates provisions relating to alternative therapies for veterans with PTSD and traumatic brain injuries",
+     "matched": false
+    },
+    {
+     "number": "HB 296",
+     "bill_id": 1894196,
+     "title": "Modifies provisions relating to school bus endorsements",
+     "matched": false
+    },
+    {
+     "number": "HB 419",
+     "bill_id": 1894897,
+     "title": "Relating to education",
+     "matched": false
+    },
+    {
+     "number": "HB 495",
+     "bill_id": 1895757,
+     "title": "Modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "HB 516",
+     "bill_id": 1896195,
+     "title": "Modifies criteria of hazardous waste investigations and increases the hazardous waste fund appropriations",
+     "matched": false
+    },
+    {
+     "number": "HB 567",
+     "bill_id": 1896878,
+     "title": "Modifies provisions relating to employee compensation",
+     "matched": false
+    },
+    {
+     "number": "HB 594",
+     "bill_id": 1897079,
+     "title": "Relating to taxation",
+     "matched": false
+    },
+    {
+     "number": "HB 595",
+     "bill_id": 1897170,
+     "title": "Modifies provisions relating to real estate transactions",
+     "matched": false
+    },
+    {
+     "number": "HB 596",
+     "bill_id": 1897148,
+     "title": "Modifies a provision relating to brokerage services",
+     "matched": false
+    },
+    {
+     "number": "HB 737",
+     "bill_id": 1903695,
+     "title": "Modifies provisions relating to the protection of children",
+     "matched": false
+    },
+    {
+     "number": "HB 754",
+     "bill_id": 1903947,
+     "title": "Modifies standards for certain financial organizations",
+     "matched": false
+    },
+    {
+     "number": "HB 810",
+     "bill_id": 1908345,
+     "title": "Designates the \"Lloyd Memorial Highway\" in Newton County",
+     "matched": false
+    },
+    {
+     "number": "HB 974",
+     "bill_id": 1934104,
+     "title": "Establishes provisions relating to insurance for certain uses of motor vehicles",
+     "matched": false
+    },
+    {
+     "number": "HB 1041",
+     "bill_id": 1938027,
+     "title": "Modifies inspection and gauging fees imposed on barrels of malt liquor",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1893937,
+     "title": "Modifies provisions relating to county officials",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 1894181,
+     "title": "Modifies provisions relating to financial statements of certain local governments",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 1894106,
+     "title": "Modifies or enacts provisions relating to Department of Revenue fee offices",
+     "matched": false
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 1893715,
+     "title": "Modifies and creates new provisions relating to utilities",
+     "matched": false
+    },
+    {
+     "number": "SB 22",
+     "bill_id": 1893627,
+     "title": "Creates new provisions relating to the treatment of summary statements prepared by the General Assembly for ballot measures",
+     "matched": false
+    },
+    {
+     "number": "SB 28",
+     "bill_id": 1894194,
+     "title": "Modifies provisions relating to transportation",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1894029,
+     "title": "Modifies provisions relating to protection of vulnerable persons",
+     "matched": false
+    },
+    {
+     "number": "SB 47",
+     "bill_id": 1894143,
+     "title": "Amends Supreme Court Rule 52.08 relating to class actions",
+     "matched": false
+    },
+    {
+     "number": "SB 49",
+     "bill_id": 1893866,
+     "title": "Authorizes school districts and charter schools to employ or accept chaplains as volunteers",
+     "matched": false
+    },
+    {
+     "number": "SB 63",
+     "bill_id": 1893504,
+     "title": "Creates and modifies provisions relating to the participation of certain students in nontraditional educational settings",
+     "matched": false
+    },
+    {
+     "number": "SB 68",
+     "bill_id": 1894281,
+     "title": "Creates, repeals, and modifies provisions relating to elementary and secondary education",
+     "matched": false
+    },
+    {
+     "number": "SB 71",
+     "bill_id": 1893618,
+     "title": "Creates and modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "SB 79",
+     "bill_id": 1894191,
+     "title": "Modifies provisions relating to health care",
+     "matched": false
+    },
+    {
+     "number": "SB 81",
+     "bill_id": 1894078,
+     "title": "Modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "SB 82",
+     "bill_id": 1893659,
+     "title": "Creates provisions relating to water preservation in the state",
+     "matched": false
+    },
+    {
+     "number": "SB 98",
+     "bill_id": 1894229,
+     "title": "Modifies various provisions relating to financial institutions",
+     "matched": false
+    },
+    {
+     "number": "SB 105",
+     "bill_id": 1893873,
+     "title": "Modifies provisions relating to invasive plants",
+     "matched": false
+    },
+    {
+     "number": "SB 133",
+     "bill_id": 1893989,
+     "title": "Modifies and creates new provisions relating to underground facilities",
+     "matched": false
+    },
+    {
+     "number": "SB 145",
+     "bill_id": 1894126,
+     "title": "Modifies provisions relating to the taxation of certain businesses",
+     "matched": false
+    },
+    {
+     "number": "SB 150",
+     "bill_id": 1894066,
+     "title": "Creates, repeals, and modifies provisions relating to workforce development initiatives",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 1893797,
+     "title": "Creates new provisions relating to foreign spending in state ballot measure elections",
+     "matched": false
+    },
+    {
+     "number": "SB 160",
+     "bill_id": 1893883,
+     "title": "Establishes provisions relating to educational institutions",
+     "matched": false
+    },
+    {
+     "number": "SB 218",
+     "bill_id": 1893874,
+     "title": "Modifies provisions relating to court operations",
+     "matched": false
+    },
+    {
+     "number": "SB 221",
+     "bill_id": 1894295,
+     "title": "Modifies the standard of review for agency interpretation of statutes, rules, regulations, and subregulatory documents",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 1894104,
+     "title": "Modifies provisions relating to emergency services",
+     "matched": false
+    },
+    {
+     "number": "SB 348",
+     "bill_id": 1893968,
+     "title": "Enacts provisions relating to state designations",
+     "matched": false
+    },
+    {
+     "number": "SB 396",
+     "bill_id": 1894103,
+     "title": "Authorizes the board of trustees of a consolidated public library district to change the dates of the fiscal year",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2216,
+   "name": "2025 1st Special Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": true,
+   "verdict": "read",
+   "bills": 27,
+   "title_screen_matches": 3,
+   "passed_matches": 2,
+   "matches": [
+    {
+     "number": "HB 1",
+     "bill_id": 2036234,
+     "title": "Establishes building permit issuance deadlines",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2025-06-11",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 2035181,
+     "title": "To appropriate money to the Department of Economic Development for the Missouri Housing Development Commission",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor",
+     "last_action_date": "2025-06-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 2035160,
+     "title": "Authorizes the expedited disbursement of funds from the Missouri Housing Trust Fund for emergency aid",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor",
+     "last_action_date": "2025-06-14",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 2,
+   "passed": [
+    {
+     "number": "SB 1",
+     "bill_id": 2035181,
+     "title": "To appropriate money to the Department of Economic Development for the Missouri Housing Development Commission",
+     "matched": true
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 2035160,
+     "title": "Authorizes the expedited disbursement of funds from the Missouri Housing Trust Fund for emergency aid",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "session_id": 2226,
+   "name": "2025 2nd Special Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": true,
+   "verdict": "read",
+   "bills": 2,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 1,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 2043056,
+     "title": "Creates provisions for redistricting federal congressional seats",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2239,
+   "name": "2026 Regular Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 2899,
+   "title_screen_matches": 24,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 1715",
+     "bill_id": 2055078,
+     "title": "Establishes tax incentives in relation to workforce and disaster recovery housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1716",
+     "bill_id": 2054778,
+     "title": "Creates an opportunity for entities to establish a workforce housing investment fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "HCS Reported Do Pass (H) - AYES: 13 NOES: 0 PRESENT: 1",
+     "last_action_date": "2026-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 1791",
+     "bill_id": 2054821,
+     "title": "Establishes building permit issuance deadlines",
+     "status": 2,
+     "passed": false,
+     "last_action": "SCS Voted Do Pass (S)",
+     "last_action_date": "2026-05-07",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 1851",
+     "bill_id": 2054787,
+     "title": "Establishes the \"Building Permit Reform Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Government Efficiency(H)",
+     "last_action_date": "2026-01-08",
+     "matched": [
+      "title: building permits?"
+     ]
+    },
+    {
+     "number": "HB 2345",
+     "bill_id": 2058100,
+     "title": "Authorizes tax credits for developing or renting housing for victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2454",
+     "bill_id": 2059203,
+     "title": "Establishes provisions relating to discriminatory employment practices and discriminatory housing practices based on a person's private medical history or medical choices",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2455",
+     "bill_id": 2059172,
+     "title": "Modifies provisions relating to unlawful discriminatory practices and establishes the Missouri Fair Housing Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2491",
+     "bill_id": 2059560,
+     "title": "Modifies provisions for senior housing subsidies",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2499",
+     "bill_id": 2059508,
+     "title": "Establishes provisions relating to purpose-built student housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2599",
+     "bill_id": 2061113,
+     "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2830",
+     "bill_id": 2067317,
+     "title": "Changes a user fee collected by recorders of deeds for the Missouri housing trust fund from three dollars to nine dollars",
+     "status": 1,
+     "passed": false,
+     "last_action": "Placed Back on Formal Perfection Calendar (H)",
+     "last_action_date": "2026-04-29",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 2847",
+     "bill_id": 2067269,
+     "title": "Amends provisions governing changes made to local zoning regulations in certain home rule cities",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "HB 2898",
+     "bill_id": 2070903,
+     "title": "Modifies provisions relating to boards of directors of newly established land bank agencies",
+     "status": 2,
+     "passed": false,
+     "last_action": "Placed on Informal Calendar",
+     "last_action_date": "2026-05-07",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "HB 2991",
+     "bill_id": 2078492,
+     "title": "Establishes provisions governing municipal regulation of certain mixed-use and multifamily residential development projects and conversion of certain commercial buildings to mixed-use and multifamily residential occupancy",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: residential (?:construction|development|units?|building|zoning|parking|lots?)",
+      "title: multifamily"
+     ]
+    },
+    {
+     "number": "HB 3089",
+     "bill_id": 2090674,
+     "title": "Requires third-party home inspectors to identify building code standards in the home inspection report",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 3191",
+     "bill_id": 2107169,
+     "title": "Precludes a covered institutional investor or affiliate entities from purchasing or acquiring single-family residential real estate property",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "HB 3230",
+     "bill_id": 2111698,
+     "title": "Creates new provisions for zoning regulations for manufactured housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Placed Back on Formal Perfection Calendar (H)",
+     "last_action_date": "2026-05-07",
+     "matched": [
+      "title: housing",
+      "title: zoning",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    },
+    {
+     "number": "HB 3466",
+     "bill_id": 2125014,
+     "title": "Establishes the \"Missouri Building Codes Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Local Government(H)",
+     "last_action_date": "2026-04-13",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "HB 3523",
+     "bill_id": 2127000,
+     "title": "Establishes a work program within the department of corrections to build single-family homes and other residential structures",
+     "status": 1,
+     "passed": false,
+     "last_action": "Referred: Emerging Issues(H)",
+     "last_action_date": "2026-05-15",
+     "matched": [
+      "title: single-family"
+     ]
+    },
+    {
+     "number": "SB 873",
+     "bill_id": 2055720,
+     "title": "Authorizes a tax credit for providing housing to victims of domestic violence",
+     "status": 1,
+     "passed": false,
+     "last_action": "Voted Do Pass S Progress and Development Committee",
+     "last_action_date": "2026-02-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1105",
+     "bill_id": 2055485,
+     "title": "Establishes the Rural Workforce Housing Investment Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Hearing Conducted S Economic and Workforce Development Committee",
+     "last_action_date": "2026-01-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 1431",
+     "bill_id": 2058998,
+     "title": "Establishes the \"Missouri Building Codes Act\"",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S General Laws Committee",
+     "last_action_date": "2026-02-05",
+     "matched": [
+      "title: building codes?"
+     ]
+    },
+    {
+     "number": "SB 1556",
+     "bill_id": 2078885,
+     "title": "Modifies provisions relating to land banks",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S Local Government, Elections and Pensions Committee",
+     "last_action_date": "2026-02-05",
+     "matched": [
+      "title: land banks?"
+     ]
+    },
+    {
+     "number": "SB 1774",
+     "bill_id": 2125528,
+     "title": "Modifies provisions relating to manufactured housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Second Read and Referred S General Laws Committee",
+     "last_action_date": "2026-05-07",
+     "matched": [
+      "title: housing",
+      "title: manufactured (?:housing|homes?)"
+     ]
+    }
+   ],
+   "passed_bills": 96,
+   "passed": [
+    {
+     "number": "HB 1696",
+     "bill_id": 2055090,
+     "title": "Modifies provisions relating to the right of sepulcher",
+     "matched": false
+    },
+    {
+     "number": "HB 1740",
+     "bill_id": 2055012,
+     "title": "Modifies provisions relating to driving while intoxicated",
+     "matched": false
+    },
+    {
+     "number": "HB 1786",
+     "bill_id": 2054690,
+     "title": "Modifies provisions relating to highway patrol purchases of motor vehicles, watercraft, watercraft motors, and trailers",
+     "matched": false
+    },
+    {
+     "number": "HB 1825",
+     "bill_id": 2054786,
+     "title": "Removes the prosecuting attorney and the sheriff from the county salary commission",
+     "matched": false
+    },
+    {
+     "number": "HB 1827",
+     "bill_id": 2055041,
+     "title": "Adds licensed occupational therapists to the definition of \"other authorized health care practitioner\" for purposes of physician's statements required for disabled license plates and placards",
+     "matched": false
+    },
+    {
+     "number": "HB 1839",
+     "bill_id": 2054906,
+     "title": "Establishes provisions relating to civil liability for publishing or distributing material harmful to minors on the internet",
+     "matched": false
+    },
+    {
+     "number": "HB 1840",
+     "bill_id": 2054970,
+     "title": "Establishes an alert system to assist in the location of missing persons with developmental disabilities",
+     "matched": false
+    },
+    {
+     "number": "HB 1866",
+     "bill_id": 2055046,
+     "title": "Allows the director of the department of public safety to deny a peace officer license if an applicant has had a license permanently revoked or suspended",
+     "matched": false
+    },
+    {
+     "number": "HB 1867",
+     "bill_id": 2054819,
+     "title": "Authorizes Joplin to increase a transient guest tax for tourism to no more than six percent upon a vote of the people",
+     "matched": false
+    },
+    {
+     "number": "HB 1870",
+     "bill_id": 2055023,
+     "title": "Modifies provisions relating to garnishments",
+     "matched": false
+    },
+    {
+     "number": "HB 1871",
+     "bill_id": 2054748,
+     "title": "Modifies provisions relating to elections",
+     "matched": false
+    },
+    {
+     "number": "HB 1908",
+     "bill_id": 2054729,
+     "title": "Allows the court to enter a judgment of dissolution of marriage or legal separation if a person is pregnant",
+     "matched": false
+    },
+    {
+     "number": "HB 1940",
+     "bill_id": 2055051,
+     "title": "Changes the law regarding advertisements and orders of publication in newspapers",
+     "matched": false
+    },
+    {
+     "number": "HB 2002",
+     "bill_id": 2089158,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the State Board of Education and Department of Elementary and Secondary Education",
+     "matched": false
+    },
+    {
+     "number": "HB 2003",
+     "bill_id": 2089608,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Higher Education and Workforce Development",
+     "matched": false
+    },
+    {
+     "number": "HB 2004",
+     "bill_id": 2090614,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Revenue and Department of Transportation",
+     "matched": false
+    },
+    {
+     "number": "HB 2005",
+     "bill_id": 2090430,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Office of Administration, the Department of Transportation, the Department of Conservation, the Department of Public Safety, and the Chief Executive's Office",
+     "matched": false
+    },
+    {
+     "number": "HB 2006",
+     "bill_id": 2090387,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Agriculture, the Department of Natural Resources, and the Department of Conservation",
+     "matched": false
+    },
+    {
+     "number": "HB 2007",
+     "bill_id": 2090743,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Economic Development, the Department of Commerce and Insurance, and the Department of Labor and Industrial Relations",
+     "matched": false
+    },
+    {
+     "number": "HB 2008",
+     "bill_id": 2090510,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Public Safety and the Department of National Guard",
+     "matched": false
+    },
+    {
+     "number": "HB 2009",
+     "bill_id": 2090346,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Corrections",
+     "matched": false
+    },
+    {
+     "number": "HB 2010",
+     "bill_id": 2094505,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Mental Health, the Department of Health and Senior Services, and the Missouri Health Facilities Review Committee",
+     "matched": false
+    },
+    {
+     "number": "HB 2011",
+     "bill_id": 2090236,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the Department of Social Services",
+     "matched": false
+    },
+    {
+     "number": "HB 2012",
+     "bill_id": 2094496,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of statewide elected officials, the Judiciary, the Office of the State Public Defender, and the General Assembly",
+     "matched": false
+    },
+    {
+     "number": "HB 2013",
+     "bill_id": 2090637,
+     "title": "Appropriates money for real property leases and related services",
+     "matched": false
+    },
+    {
+     "number": "HB 2014",
+     "bill_id": 2081659,
+     "title": "Appropriates money for supplemental purposes",
+     "matched": false
+    },
+    {
+     "number": "HB 2017",
+     "bill_id": 2090553,
+     "title": "Appropriates money for capital improvements",
+     "matched": false
+    },
+    {
+     "number": "HB 2018",
+     "bill_id": 2090718,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2019",
+     "bill_id": 2090571,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2020",
+     "bill_id": 2094622,
+     "title": "Appropriates money for the expenses, grants, refunds, and distributions of the several departments and offices of state government",
+     "matched": false
+    },
+    {
+     "number": "HB 2057",
+     "bill_id": 2054738,
+     "title": "Modifies provisions relating to the establishment of certain entertainment districts",
+     "matched": false
+    },
+    {
+     "number": "HB 2061",
+     "bill_id": 2054891,
+     "title": "Provides protections against discrimination and antisemitism in public schools and public postsecondary educational institutions",
+     "matched": false
+    },
+    {
+     "number": "HB 2108",
+     "bill_id": 2055867,
+     "title": "Authorizes the conveyance of certain state property in Cole County",
+     "matched": false
+    },
+    {
+     "number": "HB 2180",
+     "bill_id": 2056748,
+     "title": "Modifies provisions relating to mail sent by state agencies",
+     "matched": false
+    },
+    {
+     "number": "HB 2273",
+     "bill_id": 2057385,
+     "title": "Modifies and establishes provisions relating to the protection of children and vulnerable persons",
+     "matched": false
+    },
+    {
+     "number": "HB 2292",
+     "bill_id": 2057608,
+     "title": "Modifies provisions relating to abuse and neglect reporting, including a requirement to report companion animal abuse",
+     "matched": false
+    },
+    {
+     "number": "HB 2366",
+     "bill_id": 2058235,
+     "title": "Modifies provisions relating to employment of unauthorized aliens",
+     "matched": false
+    },
+    {
+     "number": "HB 2372",
+     "bill_id": 2058358,
+     "title": "Modifies provisions relating to health care",
+     "matched": false
+    },
+    {
+     "number": "HB 2397",
+     "bill_id": 2058728,
+     "title": "Modifies requirements for a dissolution of a public water supply district",
+     "matched": false
+    },
+    {
+     "number": "HB 2423",
+     "bill_id": 2058923,
+     "title": "Revises statutory provisions under Division of Finance by creating a new fund for depositing moneys collected and paid from licensing fees",
+     "matched": false
+    },
+    {
+     "number": "HB 2474",
+     "bill_id": 2059469,
+     "title": "Modifies provisions governing design-build contracts",
+     "matched": false
+    },
+    {
+     "number": "HB 2508",
+     "bill_id": 2059766,
+     "title": "Allows for a search of the series LLC in the SoS Business Entity website and to obtain a certificate of good standing",
+     "matched": false
+    },
+    {
+     "number": "HB 2576",
+     "bill_id": 2060933,
+     "title": "Creates several new state designations",
+     "matched": false
+    },
+    {
+     "number": "HB 2586",
+     "bill_id": 2061051,
+     "title": "Revises the par value of membership shares and allows for participation in board meetings by telephone or electronic means",
+     "matched": false
+    },
+    {
+     "number": "HB 2593",
+     "bill_id": 2061106,
+     "title": "Modifies various provisions relating to military affairs",
+     "matched": false
+    },
+    {
+     "number": "HB 2596",
+     "bill_id": 2061101,
+     "title": "Modifies provisions relating to health benefit plans",
+     "matched": false
+    },
+    {
+     "number": "HB 2636",
+     "bill_id": 2064906,
+     "title": "Establishes the \"Uniform Mortgage Modification Act\"",
+     "matched": false
+    },
+    {
+     "number": "HB 2637",
+     "bill_id": 2064958,
+     "title": "Modifies and establishes provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "HB 2641",
+     "bill_id": 2064922,
+     "title": "Creates provisions relating to cannabis",
+     "matched": false
+    },
+    {
+     "number": "HB 2818",
+     "bill_id": 2066600,
+     "title": "Modifies provisions governing annexation of territory outside the boundaries of a city",
+     "matched": false
+    },
+    {
+     "number": "HB 2819",
+     "bill_id": 2066471,
+     "title": "Modifies provisions relating to certain cash transactions requiring rounding to the nearest five cent denomination",
+     "matched": false
+    },
+    {
+     "number": "HB 2885",
+     "bill_id": 2068999,
+     "title": "Requires all proceeds from boating registrations to be deposited in the water patrol division fund and used exclusively for the water patrol division",
+     "matched": false
+    },
+    {
+     "number": "HB 2896",
+     "bill_id": 2069045,
+     "title": "Modifies provisions relating to the governing bodies of certain public institutions of higher education",
+     "matched": false
+    },
+    {
+     "number": "HB 2934",
+     "bill_id": 2072254,
+     "title": "Modifies provisions governing the Regional Convention and Visitors Commission and the Regional Convention and Sports Complex Authority in St. Louis City and St. Louis County",
+     "matched": false
+    },
+    {
+     "number": "HB 2974",
+     "bill_id": 2078044,
+     "title": "Modifies provisions relating to licensure reciprocity",
+     "matched": false
+    },
+    {
+     "number": "HB 3080",
+     "bill_id": 2090122,
+     "title": "Modifies the historic preservation tax credit and includes an emergency clause",
+     "matched": false
+    },
+    {
+     "number": "HB 3231",
+     "bill_id": 2111617,
+     "title": "Establishes the \"Missouri Innovation, Public Safety, and Accountability Act\"",
+     "matched": false
+    },
+    {
+     "number": "HB 3279",
+     "bill_id": 2114064,
+     "title": "Modifies provisions relating to the Missouri community service commission",
+     "matched": false
+    },
+    {
+     "number": "SB 834",
+     "bill_id": 2055336,
+     "title": "Creates new provisions relating to mortgage modifications",
+     "matched": false
+    },
+    {
+     "number": "SB 835",
+     "bill_id": 2055363,
+     "title": "Modifies provisions relating to court procedures",
+     "matched": false
+    },
+    {
+     "number": "SB 863",
+     "bill_id": 2055634,
+     "title": "Establishes the \"Interscholastic Athletic Oversight Commission\", a board of directors appointed by the Governor to hear appeals of certain decisions made by statewide activities associations",
+     "matched": false
+    },
+    {
+     "number": "SB 878",
+     "bill_id": 2055804,
+     "title": "Modifies provisions relating to pharmaceutical drugs and devices",
+     "matched": false
+    },
+    {
+     "number": "SB 888",
+     "bill_id": 2055323,
+     "title": "Modifies provisions relating to the criminal systems",
+     "matched": false
+    },
+    {
+     "number": "SB 890",
+     "bill_id": 2055728,
+     "title": "Repeals expired, terminated, sunset, and obsolete sections of law",
+     "matched": false
+    },
+    {
+     "number": "SB 903",
+     "bill_id": 2055293,
+     "title": "Modifies and creates new provisions relating to telecommunications infrastructure",
+     "matched": false
+    },
+    {
+     "number": "SB 905",
+     "bill_id": 2055491,
+     "title": "Modifies language relating to school protection officers and creates Missouri Rangers training program",
+     "matched": false
+    },
+    {
+     "number": "SB 907",
+     "bill_id": 2055321,
+     "title": "Establishes the \"Act Against Abusive Website Access Litigation\" which establishes provisions relating to litigation alleging certain disability access violations",
+     "matched": false
+    },
+    {
+     "number": "SB 913",
+     "bill_id": 2055341,
+     "title": "Modifies provisions relating to tax credits",
+     "matched": false
+    },
+    {
+     "number": "SB 914",
+     "bill_id": 2055489,
+     "title": "Modifies provisions relating to sewage regulation",
+     "matched": false
+    },
+    {
+     "number": "SB 916",
+     "bill_id": 2055529,
+     "title": "Modifies provisions relating to sovereign immunity",
+     "matched": false
+    },
+    {
+     "number": "SB 937",
+     "bill_id": 2055365,
+     "title": "Conveys certain state property",
+     "matched": false
+    },
+    {
+     "number": "SB 938",
+     "bill_id": 2055346,
+     "title": "Modifies certain provisions relating to land surveying",
+     "matched": false
+    },
+    {
+     "number": "SB 953",
+     "bill_id": 2055279,
+     "title": "Modifies provisions relating to environmental programs within the Department of Natural Resources",
+     "matched": false
+    },
+    {
+     "number": "SB 959",
+     "bill_id": 2055629,
+     "title": "Creates the Missouri Geospatial Advisory Council",
+     "matched": false
+    },
+    {
+     "number": "SB 973",
+     "bill_id": 2055498,
+     "title": "Creates and modifies provisions relating to real estate transactions",
+     "matched": false
+    },
+    {
+     "number": "SB 975",
+     "bill_id": 2055284,
+     "title": "Modifies provisions relating to ambulance districts",
+     "matched": false
+    },
+    {
+     "number": "SB 977",
+     "bill_id": 2055382,
+     "title": "Establishes the \"No Foreign Laws Act\" which prohibits the application and enforceability of foreign law, legal codes, and systems",
+     "matched": false
+    },
+    {
+     "number": "SB 982",
+     "bill_id": 2055985,
+     "title": "Modifies provisions relating to the sex offender registry",
+     "matched": false
+    },
+    {
+     "number": "SB 999",
+     "bill_id": 2055444,
+     "title": "Modifies provisions relating to vulnerable persons",
+     "matched": false
+    },
+    {
+     "number": "SB 1000",
+     "bill_id": 2055681,
+     "title": "Modifies the Tourism Supplemental Revenue Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 1002",
+     "bill_id": 2055414,
+     "title": "Creates and modifies provisions relating to elections submitted to the people by a school board of any school district located in St. Charles County",
+     "matched": false
+    },
+    {
+     "number": "SB 1019",
+     "bill_id": 2055380,
+     "title": "Modifies several provisions relating to health care",
+     "matched": false
+    },
+    {
+     "number": "SB 1033",
+     "bill_id": 2055679,
+     "title": "Creates provisions relating to the regulation of air quality",
+     "matched": false
+    },
+    {
+     "number": "SB 1067",
+     "bill_id": 2055711,
+     "title": "Establishes the Uniform Public Expression Protection Act, which provides procedures for dismissal of actions based on public expression",
+     "matched": false
+    },
+    {
+     "number": "SB 1119",
+     "bill_id": 2055268,
+     "title": "Creates procedures for the appointment of commissioners to a convention called under Article V of the U.S. Constitution",
+     "matched": false
+    },
+    {
+     "number": "SB 1135",
+     "bill_id": 2055436,
+     "title": "Creates \"Bentley and Mason's Law\" relating to child maintenance orders for certain persons convicted of the offense of driving while intoxicated",
+     "matched": false
+    },
+    {
+     "number": "SB 1142",
+     "bill_id": 2055592,
+     "title": "Modifies provisions relating to series limited liability companies",
+     "matched": false
+    },
+    {
+     "number": "SB 1233",
+     "bill_id": 2055753,
+     "title": "Modifies provisions relating to activities requiring licensure",
+     "matched": false
+    },
+    {
+     "number": "SB 1408",
+     "bill_id": 2056905,
+     "title": "Increases the maximum speed limit from 70 to 75 miles per hour on rural interstates and freeways",
+     "matched": false
+    },
+    {
+     "number": "SB 1421",
+     "bill_id": 2057820,
+     "title": "Modifies provisions relating to public safety",
+     "matched": false
+    },
+    {
+     "number": "SB 1470",
+     "bill_id": 2061204,
+     "title": "Modifies duties and functions of the Joint Committee on Legislative Research",
+     "matched": false
+    },
+    {
+     "number": "SB 1544",
+     "bill_id": 2071919,
+     "title": "Modifies provisions relating to state designations",
+     "matched": false
+    },
+    {
+     "number": "SB 1553",
+     "bill_id": 2072600,
+     "title": "Authorizes incentives for producing certain critical materials and pharmaceuticals",
+     "matched": false
+    },
+    {
+     "number": "SB 1572",
+     "bill_id": 2087100,
+     "title": "Modifies provisions relating to public employee retirement systems",
+     "matched": false
+    },
+    {
+     "number": "SB 1576",
+     "bill_id": 2087055,
+     "title": "Establishes the Missouri Ireland Trade Commission",
+     "matched": false
+    },
+    {
+     "number": "SB 1629",
+     "bill_id": 2108632,
+     "title": "Modifies provisions relating to underground facilities",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {},
+ "texts": {
+  "2025-SB1": {
+   "number": "SB 1",
+   "session": "2025 1st Special Session",
+   "title": "To appropriate money to the Department of Economic Development for the Missouri Housing Development Commission",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MO/bill/SB1/2025/X1",
+   "state_url": "https://www.senate.mo.gov/25info/BTS_Web/Bill.aspx?SessionType=E1&BillID=18267452",
+   "history_last": [
+    {
+     "date": "2025-06-11",
+     "action": "Signed by Senate President Pro Tem"
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Signed by House Speaker"
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Delivered to Governor"
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Signed by Governor"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/intro/SB1.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/perf/SB1.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/tat/SB1.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-11",
+   "mime": "application/pdf",
+   "url": "https://www.senate.mo.gov/25info/pdf-bill/E1/tat/SB1.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2025-SB4": {
+   "number": "SB 4",
+   "session": "2025 1st Special Session",
+   "title": "Authorizes the expedited disbursement of funds from the Missouri Housing Trust Fund for emergency aid",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-06-14",
+   "legiscan_url": "https://legiscan.com/MO/bill/SB4/2025/X1",
+   "state_url": "https://www.senate.mo.gov/25info/BTS_Web/Bill.aspx?SessionType=E1&BillID=18267450",
+   "history_last": [
+    {
+     "date": "2025-06-11",
+     "action": "Signed by Senate President Pro Tem"
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Signed by House Speaker"
+    },
+    {
+     "date": "2025-06-11",
+     "action": "Delivered to Governor"
+    },
+    {
+     "date": "2025-06-14",
+     "action": "Signed by Governor"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-06-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/intro/SB4.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-06-05",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/perf/SB4.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-06-11",
+     "mime": "application/pdf",
+     "state_link": "https://www.senate.mo.gov/25info/pdf-bill/E1/tat/SB4.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-06-11",
+   "mime": "application/pdf",
+   "url": "https://www.senate.mo.gov/25info/pdf-bill/E1/tat/SB4.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  }
+ },
+ "finished_utc": "2026-12-13T01:19:10Z"
+}
