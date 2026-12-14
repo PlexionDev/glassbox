@@ -2030,3 +2030,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: forecast log page builder renders the range rule in four-of-five wording; bundle rebuilt | range-words test and forecast pytest pass | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/dataval; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: data_value model-run command written as a literal for the outbound guard | outbound guard: that finding cleared | None |
+| 2026-12-14 | Claude Code / Claude Opus 5.5 | Coordinator: forecast log registration check and dry-run clone entry (D-538 follow-up 3) | Protocol and outbound guard tests green, including a new test that each rule refuses a bad registration | None |
