@@ -77,6 +77,8 @@ GIT_REMOTE_ALLOW = {
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "tools/spread.py": "cmd = node cli/run.ts with the registry row's own arguments and a local --out-dir (local model runs for the "
+                       "spread section; offline) (D-542)",
     "tools/offline_record.py": "argv = node cli/run.ts plus the published run's own arguments (read from the committed quantile files), "
                                "run with GLASSBOX_OFFLINE=1 on the committed extracts; the data step is pipeline.run --fixtures (offline) (D-460)",
     "tests/python/test_make_data_offline.py": "python -c wrapper that disables sockets (pytest_socket) and then runs the two make data "
