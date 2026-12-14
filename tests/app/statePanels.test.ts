@@ -165,18 +165,18 @@ test("county counts say they count the counties the model fits, with the state's
     const p = panel(s);
     const w = want[s]!;
     const cc = p.data_mode.counties;
-    assert.equal(cc.state, w.state, s);
+    assert.equal(cc.in_state, w.state, s);
     assert.equal(cc.fitted, w.fitted, s);
     assert.equal(cc.fitted, p.baseline.counties.length, `${s}: fitted = the baseline's counties`);
     assert.equal(p.data_mode.measured_lots.of, cc.fitted, `${s}: the measured-lots count is out of the fitted counties`);
     assert.deepEqual([...cc.missing_year, ...cc.no_permit_rows].sort(), [...w.names].sort(), s);
     const t = p.data_mode.counted;
-    if (cc.fitted < cc.state) {
+    if (cc.fitted < cc.in_state) {
       assert.ok(t.startsWith(`${p.data_mode.measured_lots.n} of the ${cc.fitted} counties the model fits have eligible lots measured`), `${s}: ${t}`);
-      assert.match(t, new RegExp(`${p.state} has ${cc.state} counties`), s);
+      assert.match(t, new RegExp(`${p.state} has ${cc.in_state} counties`), s);
       for (const n of w.names) assert.ok(t.includes(n), `${s}: ${n} named`);
     } else {
-      assert.ok(t.startsWith(`${p.data_mode.measured_lots.n} of ${p.state}'s ${cc.state} counties have`), `${s}: ${t}`);
+      assert.ok(t.startsWith(`${p.data_mode.measured_lots.n} of ${p.state}'s ${cc.in_state} counties have`), `${s}: ${t}`);
     }
     for (const r of p.data_panel) assert.doesNotMatch(r.used, /\b\d+ of \d+ counties\b/, `${s} ${r.id}: a bare "n of m counties"`);
     assert.doesNotMatch(t, /[\u2013\u2014]/);
@@ -192,7 +192,7 @@ test("county coverage helpers: Gazetteer rows, fitted and left-out counties, and
   assert.deepEqual(all.map((c) => c.name), ["A County", "B County", "C County"]);
   const run = { baseline: { counties: [{ geoid: "99001" }] }, excluded_counties: [{ geoid: "99003", name: "B County" }] };
   const cc = countyCoverage(run, all);
-  assert.deepEqual([cc.state, cc.fitted, cc.missing_year, cc.no_permit_rows], [3, 1, ["B County"], ["C County"]]);
+  assert.deepEqual([cc.in_state, cc.fitted, cc.missing_year, cc.no_permit_rows], [3, 1, ["B County"], ["C County"]]);
   assert.equal(ofCounties(0, cc, "Test"), "0 of the 1 counties the model fits");
   assert.equal(coverageSentence(cc, "Test"), "Test has 3 counties; 2 are not fitted: B County has a year missing from its permit history in the years the model is fitted to; C County has no rows in the Census county permit files the model reads.");
   const full = countyCoverage({ baseline: { counties: [{ geoid: "99001" }] }, excluded_counties: [] }, all.slice(0, 1));

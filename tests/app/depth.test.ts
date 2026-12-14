@@ -2,11 +2,13 @@
  * D-535 (depth lane; funder item 3, house member item 4, senator item 6, econometrician item 5).
  *
  * 1. Five random working states: each shows a current-law baseline, figures for all five contest benchmarks, and House
- *    and Senate district figures with district maps (Nebraska: its one chamber; the District of Columbia: none). The
- *    seed is printed so a failing draw can be repeated (DEPTH_SEED=<n>); every listed state is also checked, so any
- *    five pass.
+ *    and Senate district figures with district maps (Nebraska: its one chamber; the District of Columbia: none). A
+ *    benchmark the state's run publishes with no figure (Colorado's transit benchmark: rail stop data missing) counts
+ *    only when the state's label names it with the run's own reason. The seed is printed so a failing draw can be
+ *    repeated (DEPTH_SEED=<n>); every listed state is also checked, so any five pass.
  * 2. The workspace opens for every state the front page lists (bundles/index.json): the workspace lists it, reads it
- *    back from its address, the front page's Full result sends it there, and the files the workspace reads exist and load.
+ *    back from its address, the front page's Full result sends it there, and the files the workspace reads exist and load
+ *    (public budgets where the index says the state has them; a state without them is labelled partial and says so).
  * 3. The A, B or C data grade: the rule, its thresholds and every listed state's grade worked out from its folder.
  * 4. The calm-and-bust table: every share and count is the committed record's, the start years named on screen are the
  *    records' own, and nothing was rescored (the figures come only from display_figures.json, built from the records).
@@ -15,7 +17,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BENCHMARKS, CHAMBER_NOTES, GRADE_RULE, HELD_DETAIL, dataGradeOf, gradeFromMissing, menuName, type CoverageIndex, type IndexState } from "../../app/lib/coverage.ts";
+import { BENCHMARKS, CHAMBER_NOTES, GRADE_RULE, HELD_DETAIL, dataGradeOf, fiscalFolderOf, gradeFromMissing, menuName, type CoverageIndex, type IndexState } from "../../app/lib/coverage.ts";
+import { parseFiscal } from "../../app/lib/fiscal.ts";
 import { buildIndex } from "../../app/scripts/build-index.ts";
 import { workspaceStates, levelsFor } from "../../app/lib/scope.ts";
 import { parseView, POLICIES_BY_STATE } from "../../app/lib/workspace.ts";
@@ -42,9 +45,12 @@ function shortfalls(s: IndexState): string[] {
   const a = existsSync(join(dir, "answers.json")) ? parseAnswers(readJ(join(dir, "answers.json"))) : null;
   if (!a) return ["no answer bundle"];
   if (!a.context?.baseline_five_year) out.push("no current-law baseline");
+  const published = new Set<string>(); // benchmarks the run publishes with no figure, named on the state's label
   for (const b of BENCHMARKS) {
     const c = a.choices.find((x) => b.scenarios.includes(x.scenario) && !x.not_available && x.conditions.typical);
-    if (!c) out.push(`no ${b.label} benchmark figure`);
+    const na = a.choices.find((x) => b.scenarios.includes(x.scenario) && x.not_available)?.not_available;
+    if (!c && na && s.coverage?.scenarios.missing.some((m) => m.id === b.id && m.reason === na)) published.add(b.id);
+    else if (!c) out.push(`no ${b.label} benchmark figure`);
   }
   const need = CHAMBER_NOTES[s.abbr]?.chambers ?? ["house", "senate"];
   if (need.length) {
@@ -55,7 +61,7 @@ function shortfalls(s: IndexState): string[] {
         const ds = Object.values((d.districts?.[ch] ?? {}) as Record<string, Record<string, unknown>>);
         if (!ds.length) out.push(`no ${ch} district figures`);
         // every state but Pennsylvania (whose districts carry its bills) carries all five benchmarks by district
-        if (s.abbr !== "PA") for (const id of BENCHMARKS.map((x) => x.id)) if (ds.some((x) => !x[id])) out.push(`${ch} districts lack the ${id} benchmark`);
+        if (s.abbr !== "PA") for (const id of BENCHMARKS.map((x) => x.id)) if (!published.has(id) && ds.some((x) => !x[id])) out.push(`${ch} districts lack the ${id} benchmark`);
       }
       if (!existsSync(join(dir, "districts", "shapes.json"))) out.push("no district maps");
     }
@@ -90,7 +96,12 @@ test("the workspace opens for every state the front page lists", async () => {
     const dir = join(B, s.folder);
     assert.ok(existsSync(join(dir, "answers.json")), `${s.name}: answers.json`);
     parseAnswers(readJ(join(dir, "answers.json")));
-    assert.ok(existsSync(join(dir, "fiscal.json")), `${s.name}: public budgets`);
+    if (fiscalFolderOf(s.abbr, index)) parseFiscal(readJ(join(dir, "fiscal.json")));
+    else {
+      assert.ok(!existsSync(join(dir, "fiscal.json")), `${s.name}: has public budgets the index does not list`);
+      assert.equal(s.coverage?.level, "partial", `${s.name}: no public budgets, so not complete`);
+      assert.ok(s.coverage?.missing.includes("No public budgets panel."), `${s.name}: its label says it has no public budgets`);
+    }
     if (s.abbr === "PA") for (const f of ["history.json", "workspace.json", "levers.json"]) assert.ok(existsSync(join(dir, f)), `PA: ${f}`);
     const levels = levelsFor(s.abbr, list);
     if (s.districts) {
