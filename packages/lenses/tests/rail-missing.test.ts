@@ -16,3 +16,17 @@ test("lens impact: no homes figure and no district places for a block the run pu
   assert.equal(imp.not_available, NA);
   assert.equal(imp.districts, null);
 });
+
+// D-544 (states lane, group 2): a state whose run has no transit figure anywhere (Ohio, D-448) still loads as lens input;
+// only the scenario's figures may be null, and a missing figure elsewhere is still refused.
+test("run-file schema: a scenario with no figure (null) is accepted; a null baseline is not", async () => {
+  const { validate } = await import("../src/jsonschema.ts");
+  const { SCHEMAS } = await import("../src/inputs.ts");
+  const ok = { state_fips: "39", baseline: { five_year_total: { p10: 1, p50: 2, p90: 3 } },
+    scenarios: [{ scenario: "tod_benchmark", not_available: NA, increment_vs_baseline: { by_year: null, five_year_total: null },
+      counties: [{ geoid: "39001", five_year_total: null, not_available: NA }] }] };
+  const errs = validate(SCHEMAS.run as never, ok).filter((e: string) => /five_year_total/.test(e));
+  assert.deepEqual(errs, []);
+  const bad = { ...ok, baseline: { five_year_total: null } };
+  assert.ok(validate(SCHEMAS.run as never, bad).some((e: string) => /baseline\/five_year_total/.test(e)));
+});

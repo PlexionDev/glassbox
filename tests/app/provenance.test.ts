@@ -168,8 +168,8 @@ test("the citation: plain text and BibTeX in a fixed form, with the model versio
   const pct = citation({ title: "t", figure: "f", what: "median and 50% range", tag: "freeze-5.1", modelCode: "641528e1316813cf", runIds: ["130d5b28db00"], link: "http://localhost:5173/", accessed: "2026-11-26" });
   assert.match(pct.bibtex, /50\\% range/, "special characters escaped in BibTeX");
   // every view's citation carries the current model version and each of its runs
-  const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "reform", lines: ["published run 130d5b28db00, /state/policy/hb2186/added_five_year/typical"] });
-  assert.match(v.citation.text, new RegExp(`Model version ${P.model.tag} \\(model code ${P.model.model_code}\\), run 130d5b28db00\\.`));
+  const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "reform", lines: ["published run 71dffcf468e1, /state/policy/hb2186/added_five_year/typical"] });
+  assert.match(v.citation.text, new RegExp(`Model version ${P.model.tag} \\(model code ${P.model.model_code}\\), run 71dffcf468e1\\.`));
   assert.equal(v.citation.link, BASE.link);
   assert.deepEqual(v.refs.map((r) => `${r.file}#${r.pointer}`), ["bundles/pa/workspace.json#/state/policy/hb2186/added_five_year/typical"], "a run and pointer resolve to the area bundle for the raw view");
 });
@@ -206,8 +206,13 @@ test("the app's run records: each committed reproduce block belongs to a file wh
   for (const r of rec.runs) {
     const hashes = wanted.filter((w) => w.run_id === r.run_id).map((w) => w.sha256);
     assert.ok(hashes.includes(r.sha256), `${r.run_id}: SHA-256 ${r.sha256} is not the one its bundle records`);
-    assert.ok(r.bytes > 5 * 1024 * 1024, `${r.run_id}: a file under 5 MB could be committed itself`);
     assert.ok(r.reproduce.command && r.reproduce.model_code_sha256, `${r.run_id}: command and model code`);
+    // the file is generated output (outputs/ is never committed, Rules Gate R4): the committed quantiles a rerun must match
+    const label = "app-" + r.path.split("/").slice(1, -1).filter((x) => x !== "app-runs" && x !== "runs").map((x) => x.replace("funnel_geo", "funnel")).join("-");
+    const q = join(ROOT, "validation", "repro", "quantiles", `${label}.json`);
+    assert.ok(existsSync(q), `${r.run_id}: no quantile file ${label}.json`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.run_id, r.run_id, `${r.run_id}: ${label}.json is for another run`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.full_run_sha256, r.sha256, `${r.run_id}: ${label}.json is for another file`);
   }
   assert.deepEqual([...new Set(wanted.map((w) => w.run_id))].sort(), [...rec.runs.map((r) => r.run_id), ...rec.not_found.map((r) => r.run_id)].sort(), "every run a bundle names is recorded or listed as not found");
   // where the run files are present, the record is exactly what they hold
@@ -248,11 +253,12 @@ test("the front door's map source: plain words in the dialog, the exact path and
   const c = readFileSync(join(ROOT, "app", "src", "components", "hero", "HeroDialogs.tsx"), "utf8");
   assert.doesNotMatch(c, /plain\(areas\.source\)|\{areas\.source\}/, "the dialog's paragraph no longer prints the raw source");
   assert.match(c, /rawSources: areas\?\.source \? \[areas\.source\]/);
-  const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run 130d5b28db00)";
+  // D-488: the HB 2186 app run after σ was drawn around its fitted value (was 130d5b28db00)
+  const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run 71dffcf468e1)";
   const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "bills", lines: [], rawSources: [raw] });
   assert.deepEqual(v.rawSources, [raw]);
   assert.ok(v.refs.some((r) => r.file === "bundles/pa/districts/draws.json"), "the path becomes a record for the raw view");
-  assert.ok(v.runs.some((r) => r.runId === "130d5b28db00"), "and its run resolves");
+  assert.ok(v.runs.some((r) => r.runId === "71dffcf468e1"), "and its run resolves");
   for (const s of visible(v)) assert.ok(!s.includes("draws.json"), `no path in the visible text: ${s}`);
 });
 

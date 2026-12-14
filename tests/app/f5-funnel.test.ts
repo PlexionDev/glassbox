@@ -21,6 +21,7 @@ import { f5Paths, generate, makeCtx, type Bundles } from "../../app/lib/outputs/
 import { bundles as realBundles } from "../../app/scripts/build-outputs.ts";
 import { decodeLensArea } from "../../app/lib/lensFormat.ts";
 import { decodeFunnelArea } from "../../app/lib/funnelPacked.ts";
+import { formatCount } from "../../app/lib/stats.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const FIX_ROOT = join(ROOT, "tests/app/fixtures/f5");
@@ -522,7 +523,7 @@ test("D-396 M6: homes added are the headline, the gross count the detail, and th
   const p = funnelView({ index: s.fi, area, pIndex: s.pi, pArea: J(fileOf(FIX, "pencils", a)) as PencilsArea, policy: "hb2186", settingKey: "official", paths: { funnel: "F", pencils: "P" } });
   assert.ok(p.ok);
   const [u, f] = p.view.stages;
-  const fc = (n: number) => n.toLocaleString("en-US");
+  const fc = formatCount; // D-537: home counts shown to people are rounded
   assert.equal(u!.headline, `${fc(b.unlocked.homes.p50)} homes (range ${fc(b.unlocked.homes.p10)} to ${fc(b.unlocked.homes.p90)}) added`);
   assert.match(u!.detail ?? "", new RegExp(`; ${fc(gross.p50)} homes \\(range ${fc(gross.p10)} to ${fc(gross.p90)}\\) in all, including the existing house$`));
   assert.deepEqual(u!.notes.map((n) => n.text), ["Lots estimated from a fixture note."]);

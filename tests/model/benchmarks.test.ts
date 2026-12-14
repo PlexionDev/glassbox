@@ -86,7 +86,9 @@ test("ADU county noise (E-065): wider county range, median about the same, indep
   const run = (p: typeof params, counties: CountyContext[]) => runAduBenchmark({ counties, reference: ref, treasury10y: 0.043, years, draws: D, params: p, minSqft: 600, calibration, seed: 5 });
   const quiet = run(params, [county()]), loud = run(noisy, [county()]);
   const w = (r: typeof quiet) => Math.log(r.state.total.p90 / r.state.total.p10);
-  assert.ok(w(loud) > w(quiet) + 1, `log width ${w(quiet)} -> ${w(loud)}`);
+  // D-488: independent log noise of sd 0.61 adds its own P10 to P90 width (2 x 1.2816 x 0.61) in quadrature; the old fixed
+  // "+1" held only while σ's draws sat high (median 0.89), which left the no-noise width small
+  assert.ok(w(loud) > 0.9 * Math.hypot(w(quiet), 2 * 1.2816 * 0.61) && w(loud) > w(quiet) + 0.5, `log width ${w(quiet)} -> ${w(loud)}`);
   assert.ok(Math.abs(Math.log(loud.state.total.p50 / quiet.state.total.p50)) < 0.15, "median about unchanged");
   // Same seed and county = same draws; another county draws its own noise.
   const off = run(zero, [county()]);

@@ -20,9 +20,9 @@ import { namedCodes } from "../../../lib/plain.ts";
 const SHOW = 12;
 const CHORO = ["ws-choro-0", "ws-choro-1", "ws-choro-2", "ws-choro-3", "ws-choro-4"];
 
-export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeasure, focus, rows, selId, onPickArea, places, placeKey, onPickPlace, context, caveats, source, levelNote }: {
+export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeasure, focus, rows, selId, onPickArea, places, placeKey, onPickPlace, context, caveats, source, levelNote, focusName }: {
   geo: WsGeo; areas: GFC; levels: MapLevel[]; level: MapLevel; onLevel: (l: MapLevel) => void;
-  measure: Measure; onMeasure: (m: Measure) => void; focus: StateAbbr; rows: AreaRow[]; selId: string | null;
+  measure: Measure; onMeasure: (m: Measure) => void; focus: StateAbbr; focusName?: string; rows: AreaRow[]; selId: string | null;
   onPickArea: (id: string) => void; places: Place[]; placeKey: string; onPickPlace: (p: Place) => void;
   /** What the figures are: policy, economy, period. */
   context: string; caveats: CaveatSet | null; source: string; levelNote: string | null;
@@ -53,7 +53,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
     else if (e.key === "End") { e.preventDefault(); focusOption(Infinity); }
   };
   const shown = all ? ranked : ranked.slice(0, SHOW);
-  const mapLabel = `Map of ${level === "states" ? "the 50 states and DC" : `${focus === "PA" ? "Pennsylvania" : "New Hampshire"} ${levelLabel.toLowerCase()}`}, shaded by ${m.short.toLowerCase()}${sel ? `; ${sel.name} outlined` : ""}. The same figures are in the ranked list, and every area can be chosen from the place list.`;
+  const mapLabel = `Map of ${level === "states" ? "the 50 states and DC" : `${focus === "PA" ? "Pennsylvania" : focusName ?? focus} ${levelLabel.toLowerCase()}`}, shaded by ${m.short.toLowerCase()}${sel ? `; ${sel.name} outlined` : ""}. The same figures are in the ranked list, and every area can be chosen from the place list.`;
 
   return (
     <div className="ws-scope">

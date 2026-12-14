@@ -33,6 +33,7 @@ import { ECONOMIES, dataGrade, validationGrade, type AnswersFile, type Assumptio
 import { type RunDistrict, type RunWithLongRange } from "./long-range-lib.ts";
 import { loadMaskedStates } from "./no-inspection-check.ts";
 import { buildIndex } from "./build-index.ts";
+import { districtCountyShares } from "../../cli/demographics-county.ts";
 import { CODE_PATHS, freezeTagAtHead, treeClean } from "../../cli/freeze-tag.ts";
 import { range } from "../../model/src/stats.ts";
 import { LENS_NAMES, OUTCOME_WORDS, type LensArea } from "../lib/funnel.ts";
@@ -131,6 +132,25 @@ const q3 = (x: AnyRec | undefined | null): Quant | null => {
   return out;
 };
 const fmt = (n: number, d = 0): string => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+/** A per-home count in plain words: a run writes it as a number or as a range ({p10, p50, p90}); never "[object Object]". */
+export const perHome = (x: unknown): string => {
+  if (typeof x === "number") return fmt(x, 2);
+  const r = x as { p10?: unknown; p50?: unknown; p90?: unknown } | null | undefined;
+  if (r && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${fmt(r.p50, 2)} (range ${fmt(r.p10, 2)} to ${fmt(r.p90, 2)})` : fmt(r.p50, 2);
+  return "not recorded";
+};
+/** Dollars per home in plain words: a number, a range ({p10, p50, p90}) or a table by kind (urban, suburban, rural). */
+export const dollarsPerHome = (x: unknown): string => {
+  const d = (n: number) => `$${fmt(n)}`;
+  if (typeof x === "number") return d(x);
+  const r = x as Record<string, unknown> | null | undefined;
+  if (r && typeof r === "object" && typeof r.p50 === "number") return typeof r.p10 === "number" && typeof r.p90 === "number" ? `${d(r.p50)} (range ${d(r.p10)} to ${d(r.p90)})` : d(r.p50);
+  if (r && typeof r === "object") {
+    const parts = Object.entries(r).map(([k, v]) => { const t = dollarsPerHome(v); return t === "not recorded" ? null : `${k.replace(/_/g, " ")}: ${t}`; }).filter((t): t is string => t !== null);
+    if (parts.length) return parts.join("; ");
+  }
+  return "not recorded";
+};
 const rangeText = (x: Quant): string => `range ${fmt(x.p10)} to ${fmt(x.p90)}, median ${fmt(x.p50)}`;
 
 // The parts of an all-types ADU headline (D-175; Paul, 2026-10-18): detached ADUs (the benchmark) and the ADU-types
@@ -283,7 +303,7 @@ export function readFirst(mechanism: string): string | null {
   if (mechanism === "adu") {
     const fa = (JSON.parse(readFileSync(join(ROOT, "validation", "final_accuracy.json"), "utf8")) as { adu_uptake: { pooled: { observed_over_estimated: number }; rule: { band: [number, number] } } }).adu_uptake;
     const g = (x: number) => String(Number(x.toPrecision(2)));
-    return `Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). ${REFORM_TEST_LINE}`;
+    return `Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about ${g(fa.pooled.observed_over_estimated)} times the estimate, inside the band registered before scoring (${g(fa.rule.band[0])} to ${g(fa.rule.band[1])}). ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`;
   }
   return READ_FIRST[mechanism] ?? null;
 }
@@ -333,7 +353,7 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   steps.push({ label: "Result: added homes over five years, relative to current law", value: rangeText(five), source: `run JSON ${path}.increment_vs_baseline.five_year_total (state draws summed draw by draw)` });
   if (five.quantiles) steps.push({ label: "Full distribution (5th to 95th percentile)", value: Object.entries(five.quantiles).map(([k, v]) => `${k.toUpperCase()} ${fmt(v)}`).join(" · "), source: `${path}.increment_vs_baseline.five_year_total.quantiles` });
   const by = (sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? [];
-  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)}–${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
+  if (by.length) steps.push({ label: "By year (range, median)", value: by.map((y, i) => `${run.forecast_years?.[i] ?? i + 1}: ${fmt(y.p10)} to ${fmt(y.p90)}, median ${fmt(y.p50)}`).join(" · "), source: `${path}.increment_vs_baseline.by_year` });
   const base = q3(run.baseline?.five_year_total);
   if (base) steps.push({ label: "Current law (baseline): homes likely permitted over the same five years", value: rangeText(base), source: `baseline.five_year_total (${run.method?.baseline ?? "baseline"}; Census BPS county permits)` });
   if (run.treasury_10y_used) steps.push({ label: "10-year Treasury yield used (required return = yield + risk premium)", value: `${run.treasury_10y_used.pct}% (${run.treasury_10y_used.year} average)`, source: "fed_h15 / treasury_yields_annual" });
@@ -358,14 +378,14 @@ function mathFor(run: AnyRec, sc: AnyRec, c: ChoiceConfig): Choice["math"] {
   }
   const da2 = sc.decisive_assumption as AnyRec | undefined;
   if (da2?.five_year_total_p50_at) steps.push({ label: "Decisive assumption, median with it pinned", value: Object.entries(da2.five_year_total_p50_at).map(([k, v]) => `${k.replace(/_/g, " ")}: ${fmt(v as number)}`).join(" · "), source: String(da2.assumption).split(":")[0] });
-  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: JSON.stringify(sc.saving_per_home).replace(/[{}"]/g, "").replace(/,/g, ", ").replace(/:/g, ": "), source: `${path}.saving_per_home` });
-  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${sc.spaces_required_per_home} required, ${sc.spaces_built_anyway_per_home} built anyway`, source: `${path}` });
-  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)}–${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
+  if (sc.saving_per_home) steps.push({ label: "Saving per home", value: dollarsPerHome(sc.saving_per_home), source: `${path}.saving_per_home` });
+  if (sc.spaces_required_per_home !== undefined) steps.push({ label: "Parking spaces required vs built anyway, per home", value: `${perHome(sc.spaces_required_per_home)} required; ${perHome(sc.spaces_built_anyway_per_home)} built anyway`, source: `${path}` });
+  if (sc.effect?.cost_cut_share_of_total_cost) steps.push({ label: "Cost cut as a share of total cost", value: `${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p50, 1)}% (range ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p10, 1)} to ${fmt(100 * sc.effect.cost_cut_share_of_total_cost.p90, 1)}%)`, source: `${path}.effect` });
   const notes = [...((sc.notes as string[] | undefined) ?? [])];
   if (typeof sc.method === "string") notes.push(`Method: ${sc.method}`);
   if (typeof sc.headline_basis === "string") notes.push(`Headline: ${sc.headline_basis}`);
   if (run.note) notes.push(run.note);
-  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10–29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
+  return { equation: c.scenario === "single_stair_scenario" ? "Added homes = baseline × share in buildings of 2+ homes × share in small buildings (10 to 29 homes) × coverage × pencil uplift from the stair-and-corridor saving, ramped, × demand absorption (E-086, cost channel)" : EQUATION, steps, notes };
 }
 
 function assumptionsFor(run: AnyRec, key: string | undefined): AssumptionRow[] {
@@ -422,7 +442,7 @@ function separateLines(run: AnyRec, c: ChoiceConfig, sc: AnyRec): SeparateLine[]
     if (f) out.push({ id: "site_feasibility", label: `${p.label}: ${p.channel} (not in the headline)`, five_year: f, note: "Reported apart from the cost-only headline (D-126).",
       steps: [
         { label: "This figure: added homes over five years from site feasibility alone", value: rangeText(f), source: "run JSON single_stair_scenario.possible_additional_effect.five_year" },
-        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : JSON.stringify(p.evidence_grade) }] : []),
+        ...(p.evidence_grade ? [{ label: "Evidence grade", value: typeof p.evidence_grade === "string" ? p.evidence_grade : Object.entries(p.evidence_grade as AnyRec).map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`).join("; ") }] : []),
         ...(typeof sc.method === "string" ? [{ label: "Method", value: sc.method }] : []),
       ] });
   }
@@ -521,6 +541,11 @@ export function zoningCounts(run: AnyRec): { assumed: number; borrowed: number; 
   return rows ? { assumed: rows.filter((c) => /no sibling/.test(String(c.basis))).length, borrowed: rows.filter((c) => /^borrowed\b/.test(String(c.basis))).length, of: rows.length } : null;
 }
 
+/** D-543 (statesa lane): beside a transit figure of zero because the run found no homes near a major transit stop. */
+export function todNoStops(name: string): string {
+  return `${name} has no major transit stop in the model's data: no rail or light-rail station, and no bus route running every 15 minutes in both weekday peaks. The transit-oriented benchmark reaches no homes here, so its figure is zero.`;
+}
+
 export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<string, { run: AnyRec; json: string }>, created: string, districtsFolder: string | null, labels: LabelInputs): AnswersFile {
   const refs: Record<string, RunRef> = {};
   for (const [k, { run, json }] of Object.entries(runs)) {
@@ -565,7 +590,9 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       lenses: lensesFor(s.abbr, c),
       // D-271 (Paul, 2026-10-22): odds are shown only for results whose method was back-tested (retrocasts for its mechanism).
       back_tested: backTested(labels.rules, mechanism),
-      reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text : null,
+      // D-543 (statesa lane): a state with no station-area homes says why its transit figure is zero (the run's own count).
+      reach_note: c.bill === "hb2185" ? (JSON.parse(readFileSync(join(ROOT, "docs/generated/runs/pa_hb2185_reach_uncertain.json"), "utf8")) as { app_text: string }).app_text
+        : !na && c.scenario === "tod_benchmark" && sc.station_area_homes === 0 ? todNoStops(s.name) : null,
       conditions: economyResults(r.run, c.scenario),
       by_year: ((sc.increment_vs_baseline?.by_year as AnyRec[] | undefined) ?? []).map((y) => q3(y)!),
       separate_lines: separateLines(r.run, c, sc),
@@ -604,7 +631,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       manufactured_steps: mh ? [
         { label: "This figure: manufactured homes placed over the five years (current law; not in permit counts)", value: rangeText(q3(mh.five_year)!), source: "run JSON value_gap.net_homes_five_year.manufactured_homes_placed_not_in_permit_counts.five_year" },
         { label: "Definition", value: String(mh.definition ?? "") },
-        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021–2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
+        ...(mh.shipments_per_year_2021_2025 !== undefined ? [{ label: "Shipments to the state per year, 2021 to 2025 mean", value: fmt(mh.shipments_per_year_2021_2025, 1), source: "Census Manufactured Housing Survey" }] : []),
         ...(mh.placements_to_shipments_ratio ? [{ label: `Placements ÷ shipments, ${mh.region ?? "region"} (min / mode / max)`, value: `${mh.placements_to_shipments_ratio.min} / ${mh.placements_to_shipments_ratio.mode} / ${mh.placements_to_shipments_ratio.max}` }] : []),
       ] : [],
       manufactured_note: mh ? "Manufactured homes placed are not in building-permit counts (Census BPS leaves them out) and are never added to the figures above; Census Manufactured Housing Survey shipments × the region's placement ratio." : null,
@@ -643,6 +670,37 @@ export function shareGap(lr: Record<"upper" | "lower", RunDistrict[]>, cw: Recor
 }
 
 export const SHARE_GAP_LIMIT = 0.05;
+
+/** D-461 (states lane): the split the run used, read from the run when it says (district_increments.share_source),
+ *  otherwise the ACS district estimates (the split in cli/demographics-county.ts districtCountyShares before version 6). */
+export const SPLIT_ACS = "ACS 5-year district population estimates";
+export const SPLIT_BLOCKS = "2020 census block crosswalk";
+export type ShareCheck = {
+  split: string;
+  cross_check: { sources: string; max_points: number; at: string; pairs: number; over_limit: boolean } | null;
+  figures_vs_shapes: { max_points: number; at: string; over_limit: boolean } | null;
+  limit_points: number;
+};
+const pts = (x: number) => Math.round(1000 * x) / 10;
+export function acsAsRunDistricts(a: Record<"upper" | "lower", { district: string; parts: { county: string; share: number }[] }[]>): Record<"upper" | "lower", RunDistrict[]> {
+  const conv = (xs: { district: string; parts: { county: string; share: number }[] }[]) => xs.map((d) => ({ district: d.district, counties: d.parts.map((p) => ({ geoid: p.county, share_of_county: p.share })), variants: {}, panel_note: null, panel_note_with_reform: null }));
+  return { upper: conv(a.upper), lower: conv(a.lower) };
+}
+export function shareCheck(run: AnyRec, lr: Record<"upper" | "lower", RunDistrict[]>, crosswalk: Record<Chamber, Record<string, Record<string, number>>> | null,
+  acs: Record<"upper" | "lower", RunDistrict[]> | null): ShareCheck {
+  const src = (run.district_increments as AnyRec | undefined)?.share_source;
+  const split = typeof src === "string" && src ? src : SPLIT_ACS;
+  // the ACS rows: read from the data directory when given, else the run's own shares when the run split by them
+  const acsRows = acs ?? (split === SPLIT_ACS ? lr : null);
+  const c = crosswalk && acsRows ? shareGap(acsRows, crosswalk) : null;
+  const f = crosswalk ? shareGap(lr, crosswalk) : null;
+  return {
+    split,
+    cross_check: c ? { sources: `${SPLIT_ACS} and the ${SPLIT_BLOCKS}`, max_points: pts(c.max), at: c.at, pairs: c.pairs, over_limit: c.max > SHARE_GAP_LIMIT } : null,
+    figures_vs_shapes: f ? { max_points: pts(f.max), at: f.at, over_limit: f.max > SHARE_GAP_LIMIT } : null,
+    limit_points: 100 * SHARE_GAP_LIMIT,
+  };
+}
 
 /** D-205: the run file's per-district increments (cli/district-increments.ts). */
 type RunDistrictInc = { district: string; homes_added_five_year: Record<string, { reached: boolean; homes_added_five_year: Summary | null }>;
@@ -707,7 +765,7 @@ export function districtNote(alloc: { experiment: string; decision?: string } | 
 
 /** D-246: the district shortage balance is shown as "not assessed", never as a figure or a count. */
 export const NOT_ASSESSED_BALANCE = {
-  measure: "District shortage balance 2027–2031 (household growth against new homes)",
+  measure: "District shortage balance 2027 to 2031 (household growth against new homes)",
   reason: "Not assessed: the five-year market balance failed its registered sanity check (D-246), so no district balance and no count of districts short of homes is shown.",
 };
 
@@ -765,7 +823,7 @@ export function shareWords(run: AnyRec): string {
 }
 
 export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRec }>, answers: AnswersFile, created: string, shapes: { dir: string; countyShares: Record<Chamber, Record<string, Record<string, number>>> } | null,
-  drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null) {
+  drawsFor: (runKey: string) => DistrictDrawsDoc | null = () => null, acs: Record<"upper" | "lower", RunDistrict[]> | null = null) {
   const d = s.districts!;
   const geo = runs[d.run]!.run as AnyRec & RunWithLongRange;
   const lr = geo.long_range_context?.districts as Record<"upper" | "lower", RunDistrict[]> | undefined;
@@ -779,6 +837,9 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   for (const sd of d.scenarios) {
     const ch = answers.choices.find((c) => c.id === sd.choice);
     if (!ch) throw new Error(`${s.abbr} districts: no choice ${sd.choice}`);
+    // D-488 (sigma lane, found by the regeneration): a result the run publishes no figure for (for example transit where the
+    // state's rail stations have no coordinates, D-448) has no district figures either, so it is left out of the district bundle
+    if (!ch.conditions.typical) continue;
     const run = runs[ch.run]!.run;
     const ref = answers.runs[ch.run]!;
     runIds.add(ref.run_id);
@@ -807,11 +868,14 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
   if (ids.size > 1) throw new Error(`${s.abbr} districts: the runs behind the bundle carry different district splits (${[...ids].map((x) => x || "none").join(", ")})`);
   const alloc = allocs[0] ?? null;
   const differences = (d.differences ?? []).map((x) => pairedDifference(s, x, runs, answers, drawsFor));
+  // D-461 (states lane; lead decision 2026-12-10): the share gap is a disclosed cross-check, never a refusal. The model
+  // splits counties to districts inside the run (cli/run.ts); the split it used is recorded, with two comparisons: the
+  // ACS district estimates against the 2020 census block crosswalk (the districts lane's county_shares.json), and the
+  // run's own shares against the shapes' crosswalk. Over SHARE_GAP_LIMIT either one is shown in the coverage note.
+  const share_check = shareCheck(geo, lr, shapes?.countyShares ?? null, acs);
   const gap = shapes ? shareGap(lr, shapes.countyShares) : null;
-  // A district-id or vintage mismatch would show as a large gap: refuse rather than publish shapes for other districts.
-  if (gap && gap.max > SHARE_GAP_LIMIT) throw new Error(`${s.abbr}: the run's district shares differ from the D-081 crosswalk by ${(100 * gap.max).toFixed(1)} share points (${gap.at}), over the ${100 * SHARE_GAP_LIMIT}-point limit`);
   const shapeNote = shapes
-    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${shareWords(geo)}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
+    ? `District boundaries: Census TIGER/Line 2026 state legislative districts (the plans for the 2026 session; public domain), simplified for display (about 50 m; not for legal boundary use), from make districts (D-081). The county shares used here (${share_check.split === SPLIT_ACS ? "ACS, by legislative district" : share_check.split}) differ from the 2020-block crosswalk of the drawn plans by at most ${(100 * gap!.max).toFixed(1)} percentage points (${gap!.at}; ${gap!.pairs} district-county pairs).`
     : "District shapes are not in this bundle (make districts, then uv run python -m districts.app_shapes, builds them).";
   const manifest = {
     schema_version: "0.1", fixture: false, run_id: ref.run_id, model_version: ref.model_code_sha256, freeze_tag: (treeClean(ROOT, CODE_PATHS) ? freezeTagAtHead(ROOT) : null) ?? "not frozen (development run before the model freeze)", // D-229: the tag once frozen, code unchanged from it
@@ -824,6 +888,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
     ...(answers.ranges ? { ranges: answers.ranges } : {}), // D-336, D-341 (none since D-345)
     // D-246: measures shown as "not assessed", never as a value
     not_assessed: [NOT_ASSESSED_BALANCE],
+    share_check,
     ...(differences.length ? { differences: differences.map(({ districts: _d, ...x }) => x) } : {}),
   };
   // D-460 (states lane): a one-chamber legislature (Nebraska) has no districts in the run's other chamber; that chamber is
@@ -837,7 +902,7 @@ export function buildDistricts(s: StateConfig, runs: Record<string, { run: AnyRe
 }
 
 // ------------------------------------------------------------------ main
-function main(): void {
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const cfg = JSON.parse(readFileSync(join(ROOT, "app", "bundles.config.json"), "utf8")) as BundlesConfig;
   const oi = args.indexOf("--only");
@@ -924,19 +989,14 @@ function main(): void {
       const sd = s.districts.shapes ? join(ROOT, s.districts.shapes) : null;
       const haveShapes = !!sd && existsSync(join(sd, "shapes.json")) && existsSync(join(sd, "districts.json")) && existsSync(join(sd, "county_shares.json"));
       if (sd && !haveShapes) console.warn(`${s.abbr}: no district shapes in ${s.districts.shapes} (make districts, then uv run python -m districts.app_shapes --state ${s.abbr}); the map page will say so`);
-      let shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
-      // D-460 (states lane): with --drop-mismatched-shapes, shapes whose crosswalk is over the limit are left out (the state
-      // reads partial: no district shapes) instead of stopping the whole rollout; they are never published.
-      if (shapes && args.includes("--drop-mismatched-shapes")) {
-        const lr = (runs[s.districts.run]!.run.long_range_context?.districts) as Record<"upper" | "lower", RunDistrict[]> | undefined;
-        const g = lr ? shareGap(lr, shapes.countyShares) : null;
-        if (g && g.max > SHARE_GAP_LIMIT) { console.warn(`${s.abbr}: district shapes left out: the crosswalk differs from the run's shares by ${(100 * g.max).toFixed(1)} share points (${g.at})`); shapes = null; }
-      }
+      const shapes = haveShapes ? { dir: sd!, countyShares: (JSON.parse(readFileSync(join(sd!, "county_shares.json"), "utf8")) as { chambers: Record<Chamber, Record<string, Record<string, number>>> }).chambers } : null;
+      // D-461 (states lane): the ACS district rows for the cross-check, read from the data directory when it is there
+      const acs = shapes && existsSync(join(ROOT, "data/processed/acs5_households_age.parquet")) ? acsAsRunDistricts(await districtCountyShares(join(ROOT, "data/processed"), s.fips)) : null;
       const drawsFor = (key: string): DistrictDrawsDoc | null => {
         const f = join(runFolder(cfg, s, key), `district_draws_${s.fips}.json`);
         return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as DistrictDrawsDoc : null;
       };
-      const b = buildDistricts(s, runs, answers, created, shapes, drawsFor);
+      const b = buildDistricts(s, runs, answers, created, shapes, drawsFor, acs);
       mkdirSync(join(dir, "districts"), { recursive: true });
       if (shapes) for (const f of ["shapes.json", "districts.json"]) copyFileSync(join(shapes.dir, f), join(dir, "districts", f));
       writeFileSync(join(dir, "districts", "manifest.json"), JSON.stringify(stripPlanningDeep(b.manifest)) + "\n");
@@ -957,4 +1017,4 @@ function main(): void {
   writeFileSync(join(outRoot, "index.json"), JSON.stringify(buildIndex(ROOT)) + "\n");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

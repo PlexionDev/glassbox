@@ -66,10 +66,10 @@
    "glassbox": {
     "label": "No-reform baseline",
     "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
-    "p10": 120694,
-    "p50": 138620,
-    "p90": 169533,
-    "run_id": "c5abf58fb399",
+    "p10": 120183,
+    "p50": 138064,
+    "p90": 168972,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -80,7 +80,7 @@
      "conversion_to_2027_2031": "26,500 a year x 5",
      "comparable_five_year": 132500,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 1.046,
+     "ratio_glassbox_p50_to_published": 1.042,
      "comparability": "converted",
      "gap_kind": "agreement",
      "gap_explanation": "Agree within about 5%, but not independently: both carry recent building forward (the plan's 26,500 a year; Glassbox's recent 25,280 permits a year, with its median about 10% above that pace since E-117 moved each county's median onto its recent level). If limit 23's low bias holds, actual permits would run above the plan's current-rate path."
@@ -92,7 +92,7 @@
      "conversion_to_2027_2031": "450,000 / 10 years x 5",
      "comparable_five_year": 225000,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.616,
+     "ratio_glassbox_p50_to_published": 0.614,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Definition: a need target, not a forecast; current law reaches about 62% of the needed pace, a five-year gap of about 86,000, close to the plan's own shortfall (about 92,500 per five years; this follows from the 1.05 ratio above)."
@@ -113,7 +113,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 137478
+   "golden_live_p50_at_build": 136759
   },
   {
    "id": "PA-net-homes",
@@ -123,10 +123,10 @@
    "glassbox": {
     "label": "Net homes (new permitted + long-term vacant returned, net)",
     "measure": "net additions to homes in use, 2027-2031",
-    "p10": 148542,
-    "p50": 166725,
-    "p90": 198078,
-    "run_id": "c5abf58fb399",
+    "p10": 148082,
+    "p50": 166269,
+    "p90": 197579,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [
@@ -137,7 +137,7 @@
      "conversion_to_2027_2031": "450,000 / 10 years x 5",
      "comparable_five_year": 225000,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.741,
+     "ratio_glassbox_p50_to_published": 0.739,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Definition: net homes add vacant homes returned to use and subtract demolitions, which the plan's need counts as replacement; current law reaches about 74% of the needed pace (a target, not a forecast)."
@@ -146,7 +146,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 165227
+   "golden_live_p50_at_build": 164549
   },
   {
    "id": "PA-adu_benchmark",
@@ -156,10 +156,10 @@
    "glassbox": {
     "label": "ADU benchmark (one detached ADU per single-family lot, no parking)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2034,
-    "p50": 3912,
-    "p90": 6961,
-    "run_id": "c5abf58fb399",
+    "p10": 1431,
+    "p50": 3298,
+    "p90": 6669,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -177,10 +177,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.042,
+    "share_of_plan_gap": 0.036,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 3770
+   "golden_live_p50_at_build": 3150
   },
   {
    "id": "PA-missing_middle_benchmark",
@@ -190,10 +190,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2882,
-    "p50": 5608,
-    "p90": 9390,
-    "run_id": "c5abf58fb399",
+    "p10": 2014,
+    "p50": 5165,
+    "p90": 9495,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -211,10 +211,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.061,
+    "share_of_plan_gap": 0.056,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 5726
+   "golden_live_p50_at_build": 5309
   },
   {
    "id": "PA-parking_benchmark",
@@ -224,10 +224,10 @@
    "glassbox": {
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 802,
-    "p50": 2272,
-    "p90": 6000,
-    "run_id": "c5abf58fb399",
+    "p10": 490,
+    "p50": 1923,
+    "p90": 8312,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -245,10 +245,10 @@
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.025,
+    "share_of_plan_gap": 0.021,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 2306
+   "golden_live_p50_at_build": 2015
   },
   {
    "id": "PA-tod_benchmark",
@@ -258,10 +258,10 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3964,
-    "p50": 11080,
-    "p90": 19962,
-    "run_id": "c5abf58fb399",
+    "p10": 2038,
+    "p50": 7740,
+    "p90": 20058,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -279,10 +279,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.12,
+    "share_of_plan_gap": 0.084,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 11594
+   "golden_live_p50_at_build": 7817
   },
   {
    "id": "PA-fee_benchmark",
@@ -292,10 +292,10 @@
    "glassbox": {
     "label": "Fee benchmark ($50,000 to $25,000 per home)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 4004,
-    "p50": 7393,
-    "p90": 14668,
-    "run_id": "c5abf58fb399",
+    "p10": 3674,
+    "p50": 10193,
+    "p90": 20874,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -313,10 +313,10 @@
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.08,
+    "share_of_plan_gap": 0.11,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 7340
+   "golden_live_p50_at_build": 9668
   },
   {
    "id": "PA-fee_companion_documented_fees",
@@ -326,10 +326,10 @@
    "glassbox": {
     "label": "Fee companion (50% cut of documented-or-pooled county fees, E-101)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 738,
-    "p50": 1583,
-    "p90": 3580,
-    "run_id": "c5abf58fb399",
+    "p10": 701,
+    "p50": 2031,
+    "p90": 5130,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -347,10 +347,10 @@
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.017,
+    "share_of_plan_gap": 0.022,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year (92,500 per five years)."
    },
-   "golden_live_p50_at_build": 1596
+   "golden_live_p50_at_build": 2093
   },
   {
    "id": "PA-HB2186",
@@ -358,13 +358,14 @@
    "headline": "adu_benchmark",
    "bill": "HB 2186",
    "glassbox": {
-    "label": "HB 2186 (ADU by right, all municipalities): detached ADUs only (its headline counts all ADU types, D-175)",
+    "label": "HB 2186 (ADU by right, all municipalities): all ADU types, the bill's headline",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2034,
-    "p50": 3912,
-    "p90": 6961,
-    "run_id": "c5abf58fb399",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "p10": 3872,
+    "p50": 7501,
+    "p90": 13477,
+    "run_id": "9dca9260bbef",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
+    "source": "docs/generated/runs/pa_hb2186.json"
    },
    "comparisons": [
     {
@@ -394,10 +395,19 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.042,
+    "share_of_plan_gap": 0.036,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3770
+   "golden_live_p50_at_build": 3150,
+   "like_for_like": {
+    "label": "HB 2186, detached ADUs only, to match the outside study",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 1431,
+    "p50": 3298,
+    "p90": 6669,
+    "run_id": "a1c908a4dc5d",
+    "command": "make setup && make data-live && node cli/run.ts --state 42"
+   }
   },
   {
    "id": "PA-SB1346",
@@ -405,13 +415,14 @@
    "headline": "adu_benchmark",
    "bill": "SB 1346",
    "glassbox": {
-    "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel)",
+    "label": "SB 1346 (ADU by right; the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel): all ADU types, the bill's headline",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 1974,
-    "p50": 3807,
-    "p90": 6769,
-    "run_id": "3ef2c5bfa496",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+    "p10": 3772,
+    "p50": 7269,
+    "p90": 13086,
+    "run_id": "07c17bd9636c",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+    "source": "docs/generated/runs/pa_sb1346.json"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -428,10 +439,19 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.041,
+    "share_of_plan_gap": 0.035,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 3770
+   "golden_live_p50_at_build": 3150,
+   "like_for_like": {
+    "label": "SB 1346, detached ADUs only, to match the outside study",
+    "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
+    "p10": 1402,
+    "p50": 3208,
+    "p90": 6489,
+    "run_id": "9fdce3f4184b",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003"
+   }
   },
   {
    "id": "PA-HB2185",
@@ -441,10 +461,10 @@
    "glassbox": {
     "label": "HB 2185 (duplex to quadplex by right, no parking minimums for them), on its own section 602(d) reading: homes allowed by town size (the bill's official run)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 2698,
-    "p50": 4758,
-    "p90": 7694,
-    "run_id": "7e910ffa1cab",
+    "p10": 2117,
+    "p50": 4381,
+    "p90": 7609,
+    "run_id": "d9e850e5cb6c",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185"
    },
    "comparisons": [],
@@ -462,10 +482,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.051,
+    "share_of_plan_gap": 0.047,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 5726
+   "golden_live_p50_at_build": 5309
   },
   {
    "id": "PA-HB2185statewide",
@@ -473,12 +493,12 @@
    "headline": "missing_middle_benchmark",
    "bill": null,
    "glassbox": {
-    "label": "HB 2185 applied in every municipality (a what-if, not the bill's reading)",
+    "label": "HB 2185 applied in every municipality (a what-if, not the bill's reading); no published extract; a what-if",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 3365,
-    "p50": 6051,
-    "p90": 9887,
-    "run_id": "c3684e4760d1",
+    "p10": 2583,
+    "p50": 5539,
+    "p90": 9791,
+    "run_id": "e6df5ffffcb6",
     "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market"
    },
    "comparisons": [],
@@ -496,10 +516,10 @@
    "limit_23": null,
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.065,
+    "share_of_plan_gap": 0.06,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 5726
+   "golden_live_p50_at_build": 5309
   },
   {
    "id": "PA-HB2155",
@@ -509,10 +529,10 @@
    "glassbox": {
     "label": "HB 2155 (no municipal parking minimums): parking benchmark unchanged",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 802,
-    "p50": 2272,
-    "p90": 6000,
-    "run_id": "c5abf58fb399",
+    "p10": 490,
+    "p50": 1923,
+    "p90": 8312,
+    "run_id": "a1c908a4dc5d",
     "command": "make setup && make data-live && node cli/run.ts --state 42"
    },
    "comparisons": [],
@@ -530,10 +550,10 @@
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": {
     "plan_added_production_five_year": 92500,
-    "share_of_plan_gap": 0.025,
+    "share_of_plan_gap": 0.021,
     "note": "Context only, not a benchmark: the increment as a share of the Housing Action Plan's +18,500 homes a year."
    },
-   "golden_live_p50_at_build": 2306
+   "golden_live_p50_at_build": 2015
   },
   {
    "id": "NH-baseline",
@@ -543,10 +563,10 @@
    "glassbox": {
     "label": "No-reform baseline",
     "measure": "homes permitted (Census Building Permits Survey units), statewide, 2027-2031",
-    "p10": 21278,
-    "p50": 26678,
-    "p90": 37232,
-    "run_id": "2d97e2389f80",
+    "p10": 22354,
+    "p50": 27889,
+    "p90": 38389,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -557,7 +577,7 @@
      "conversion_to_2027_2031": "4,000 x 1.36 x 5",
      "comparable_five_year": 27200,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.981,
+     "ratio_glassbox_p50_to_published": 1.025,
      "comparability": "converted",
      "gap_kind": "agreement",
      "gap_explanation": "Close (ratio about 0.98): recent permits (about 4,850 a year) are about 89% of the required pace; Glassbox's median (about 5,340 a year) sits about 10% above recent pace, which brings it near. Not an independent check: the published figure is a target. The requirement runs to 2030, Glassbox covers 2027-2031."
@@ -569,7 +589,7 @@
      "conversion_to_2027_2031": "59,934 / 10 years x 5",
      "comparable_five_year": 29967,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.89,
+     "ratio_glassbox_p50_to_published": 0.931,
      "comparability": "converted",
      "gap_kind": "horizon",
      "gap_explanation": "Horizon and definition: the 2020s need front-loads growth that the 2030s do not repeat; permits also include seasonal homes the need excludes, so year-round supply falls short by more than the ratio shows."
@@ -584,7 +604,7 @@
       25550,
       27925
      ],
-     "ratio_glassbox_p50_to_published": 0.998,
+     "ratio_glassbox_p50_to_published": 1.043,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Current law meets the twenty-year average need including seasonal homes (ratio about 1.00; a target, not a forecast); the year-round-only figure (22,099 per five years) is below the baseline because it averages in a slower 2030s."
@@ -605,7 +625,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual permits are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 28051
+   "golden_live_p50_at_build": 27823
   },
   {
    "id": "NH-net-homes",
@@ -615,10 +635,10 @@
    "glassbox": {
     "label": "Net homes (new permitted + long-term vacant returned, net)",
     "measure": "net additions to homes in use, 2027-2031",
-    "p10": 20526,
-    "p50": 25942,
-    "p90": 36487,
-    "run_id": "2d97e2389f80",
+    "p10": 21593,
+    "p50": 27145,
+    "p90": 37627,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [
@@ -629,7 +649,7 @@
      "conversion_to_2027_2031": "59,934 / 10 years x 5",
      "comparable_five_year": 29967,
      "comparable_five_year_range": null,
-     "ratio_glassbox_p50_to_published": 0.866,
+     "ratio_glassbox_p50_to_published": 0.906,
      "comparability": "converted",
      "gap_kind": "definition",
      "gap_explanation": "Current law falls about 13% short of the 2020s year-round need (a target, not a forecast); permits include seasonal homes the need excludes, so year-round additions are likely lower still."
@@ -638,7 +658,7 @@
    "no_comparable_published_projection": false,
    "searched": [],
    "limit_23": "Limit 23 applies to the permitted component: the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json), so in an expansion actual net additions are more likely above this figure than below it.",
-   "golden_live_p50_at_build": 27297
+   "golden_live_p50_at_build": 27090
   },
   {
    "id": "NH-adu_benchmark",
@@ -648,10 +668,10 @@
    "glassbox": {
     "label": "ADU benchmark (increment over current law RSA 674:71-73)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 11,
-    "p50": 21,
-    "p90": 43,
-    "run_id": "2d97e2389f80",
+    "p10": 9,
+    "p50": 20,
+    "p90": 41,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -665,7 +685,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 21
+   "golden_live_p50_at_build": 19
   },
   {
    "id": "NH-missing_middle_benchmark",
@@ -675,10 +695,10 @@
    "glassbox": {
     "label": "Missing-middle benchmark (2-6 homes on single-family lots)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 304,
-    "p50": 685,
-    "p90": 1281,
-    "run_id": "2d97e2389f80",
+    "p10": 187,
+    "p50": 580,
+    "p90": 1277,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -692,7 +712,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 703
+   "golden_live_p50_at_build": 595
   },
   {
    "id": "NH-parking_benchmark",
@@ -702,10 +722,10 @@
    "glassbox": {
     "label": "Parking benchmark (minimums removed for 2+ home buildings)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 110,
-    "p50": 301,
-    "p90": 859,
-    "run_id": "2d97e2389f80",
+    "p10": 70,
+    "p50": 270,
+    "p90": 1201,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -719,7 +739,7 @@
    ],
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": null,
-   "golden_live_p50_at_build": 338
+   "golden_live_p50_at_build": 296
   },
   {
    "id": "NH-tod_benchmark",
@@ -729,10 +749,10 @@
    "glassbox": {
     "label": "TOD benchmark (density near major transit stops)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 19,
-    "p50": 60,
-    "p90": 115,
-    "run_id": "2d97e2389f80",
+    "p10": 7,
+    "p50": 39,
+    "p90": 116,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -746,7 +766,7 @@
    ],
    "limit_23": null,
    "context": null,
-   "golden_live_p50_at_build": 65
+   "golden_live_p50_at_build": 39
   },
   {
    "id": "NH-fee_benchmark",
@@ -756,10 +776,10 @@
    "glassbox": {
     "label": "Fee benchmark ($50,000 to $25,000 per home)",
     "measure": "additional homes permitted vs the no-reform baseline, 2027-2031",
-    "p10": 611,
-    "p50": 1167,
-    "p90": 2421,
-    "run_id": "2d97e2389f80",
+    "p10": 597,
+    "p50": 1678,
+    "p90": 3557,
+    "run_id": "d3142160b6ad",
     "command": "make setup && make data-live && node cli/run.ts --state 33"
    },
    "comparisons": [],
@@ -773,7 +793,7 @@
    ],
    "limit_23": "Parking and fee effects could run high or low. Higher parking costs would make the effects larger; fee savings that partly go into land prices would make them smaller. Net direction uncertain. Limit 23 applies: this increment is computed on baseline homes and carries the baseline's errors (the no-reform baseline's median county five-year total ran about 17% under the actual in expansion-year back-tests (start years 2010–2014, 2016 and 2018–2019, the E-058 back-test's) and neither under nor over the actual: about 0% over the full cycle (start years 2005–2020; validation/baseline_cycle_bias.json)).",
    "context": null,
-   "golden_live_p50_at_build": 1312
+   "golden_live_p50_at_build": 1726
   }
  ]
 }

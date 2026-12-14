@@ -517,7 +517,7 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
     // D-396: an area with no municipality in the Building Permits Survey says so, as on screen, never "0 buildings"
     : f.pa.observed.covered === false && f.pa.observed.office_note ? [`${PB}. ${OBSERVED_LABEL}: `, c.r.q("pa", "/observed/office_note"), "."]
     : f.pa.observed.covered === false ? [`${PB}. ${OBSERVED_LABEL}: not in the Building Permits Survey `, year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"), ", so there is no count for this area."]
-    : [`${PB}. ${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
+    : [`${PB}. ${OBSERVED_LABEL}: `, c.r.n("pa", "/observed/buildings", "int"), " buildings with two to four homes (", c.r.n("pa", "/observed/homes", "int"), " homes) permitted from ", year(c.r, "pi", "/observed/first_year"), " to ", year(c.r, "pi", "/observed/last_year"),
       ...(gate ? [". The model's test of whether buildings pay (the builder test) passed, but this area has no modelled figure for this stage in the bundle; this observed count stands in its place."] as Seg[]
         : [". The model's own test of whether buildings pay (the builder test) has not passed, so its figure for this stage is not shown; this observed count stands in its place."] as Seg[]),
       ...(f.pa.observed.office_note ? [" ", c.r.q("pa", "/observed/office_note"), "."] as Seg[] : [])];

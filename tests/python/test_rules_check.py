@@ -308,3 +308,11 @@ def test_r4_admits_only_listed_frozen_files_with_matching_sha():
     r = rules_check.r4_data(sorted(listed))
     assert r.status == "FAIL" and len(r.details) == len(listed) and all("not listed" in f for f in r.details)
     rules_check._FROZEN = None
+
+
+def test_r12_moody_county_is_a_place_not_the_rating_agency():
+    # D-544 follow-up (Paul, 2026-12-12): Moody County, South Dakota passes; the spread series still fail.
+    m = "Moo" + "dy"
+    assert v12("app/public/bundles/sd/state_panel.json", f'{{"geoid":"46101","name":"{m} County"}}') == []
+    for text in [f"{m}'s", f"{m} Baa", f"{m} Aaa", f"{m}s seasoned corporate bond yield", f"{m} County spread series and {m}'s"]:
+        assert v12("app/public/bundles/sd/state_panel.json", text), text

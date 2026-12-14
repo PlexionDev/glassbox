@@ -1,0 +1,216 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "OH",
+ "state_fips": "39",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/oh-current/run_39.json",
+   "run_id": "6ba8ffa02258",
+   "run_json_sha256": "867b24b83cd813fa5de8ee15c7cff745fb72b2665ffaf57b57ba57c2585fe3da"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/oh.json",
+  "sha256": "5eb58798c9dd9e0e7cf3fd6c6bc57b90523addc4d97fac4d5d63865c02e74a13",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 135th General Assembly of 2023 and 2024 with its 2024 first special session, and the 136th General Assembly of 2025 and 2026 to date): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    143298,
+    170577,
+    222061
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    143298,
+    170577,
+    222061
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "OH-HB33-2023-WHO",
+   "law": "Am. Sub. HB 33 (2023), Welcome Home Ohio program",
+   "citation": "Am. Sub. HB 33, 135th General Assembly (enrolled); enacts R.C. 122.631 to 122.633; appropriation item 1956H3",
+   "effective": "2023-10-03",
+   "effective_basis": "Signed July 4, 2023; operating appropriations effective July 4, 2023 and other provisions generally effective October 3, 2023 (LegiScan record); Section 812.10 of the act makes codified sections effective the ninety-first day after filing with the Secretary of State.",
+   "reach": "electing counties, townships and municipalities and county land banks that apply (statewide); eligible developers for the credit",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Grants let a land bank or electing local government buy, rehabilitate or build single family homes of at least 1,000 square feet (including units in buildings of ten or fewer, but not manufactured homes), with up to $30,000 per home for rehabilitation or construction, for sale to buyers at or below 80 percent of median income who must live there; a builder that sells such a home may claim a credit of $90,000 or one third of the cost, whichever is less, capped at $25 million a year and ending June 30, 2025. The act puts $50 million in each of fiscal years 2024 and 2025 into the program and moves $100 million cash into its fund.",
+   "reason": "A state grant and credit program for income restricted owner homes, much of it rehabilitation of existing homes; the model has no Ohio funding variant. Likely bias: down (small; some added or restored homes from late 2023).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/06_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB33-2023-LIHTC",
+   "law": "Am. Sub. HB 33 (2023), Ohio low income housing tax credit",
+   "citation": "Am. Sub. HB 33, 135th General Assembly (enrolled); enacts R.C. 175.16",
+   "effective": "2023-10-03",
+   "effective_basis": "Signed July 4, 2023; other provisions generally effective October 3, 2023 (LegiScan record), under Section 812.10 of the act.",
+   "reach": "rental buildings that also get the federal low income housing tax credit, reserved by the Ohio Housing Finance Agency (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A new state credit for qualified low income buildings in Ohio placed in service on or after July 1, 2023 and reserved before July 1, 2027, sized with the federal credit to make the project feasible; reservations may total no more than $100 million a year plus unused and recaptured amounts, and must go to projects that create units that would not otherwise be built.",
+   "reason": "A state housing tax credit for affordable rentals; the model has no Ohio credit variant. Likely bias: down (more subsidized rental homes from 2024).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/06_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB33-2023-SFHTC",
+   "law": "Am. Sub. HB 33 (2023), single family housing tax credit",
+   "citation": "Am. Sub. HB 33, 135th General Assembly (enrolled); enacts R.C. 175.17",
+   "effective": "2023-10-03",
+   "effective_basis": "Signed July 4, 2023; other provisions generally effective October 3, 2023 (LegiScan record), under Section 812.10 of the act.",
+   "reach": "single family projects owned by a county, township, municipality, land bank, port authority or other unit of government (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The Ohio Housing Finance Agency may reserve a ten year credit for a project of new single family homes owned by a unit of government, up to the gap between development cost and the appraised value of the finished homes; reservations may total no more than $50 million a year plus unused amounts and end after June 30, 2027, and buyers must live in the homes through a ten year affordability period.",
+   "reason": "A state credit that fills the cost gap on new single family homes; the model has no Ohio credit variant. Likely bias: down (more new owner homes from 2024).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_135/legislation/hb33/06_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB96-2025-WHO",
+   "law": "Am. Sub. HB 96 (2025), Welcome Home Ohio changes",
+   "citation": "Am. Sub. HB 96, 136th General Assembly (enrolled); amends R.C. 122.631 to 122.633; appropriation item 1956H3",
+   "effective": "2025-09-30",
+   "effective_basis": "Operating appropriations effective June 30, 2025 and other provisions generally effective September 30, 2025 (LegiScan record); Section 820.30 of the act makes codified sections effective the ninety-first day after filing with the Secretary of State.",
+   "reach": "electing counties, townships and municipalities, county land banks and qualified nonprofit developers that apply (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Welcome Home Ohio grants may now go to qualified nonprofit developers too, rise to $100,000 per home, and cover manufactured homes and homes of at least 800 square feet, for buyers at or below 120 percent of median income; the builder credit becomes $90,000 or 90 percent of the cost, whichever is less, and runs to June 30, 2027. The act puts $45,625,000 in each of fiscal years 2026 and 2027 into the program and moves $50 million cash into its fund.",
+   "reason": "A larger state grant and credit program for income restricted owner homes; the model has no Ohio funding variant. Likely bias: down (small; more added or restored homes from late 2025).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB96-2025-REDD",
+   "law": "Am. Sub. HB 96 (2025), Residential Economic Development District grants",
+   "citation": "Am. Sub. HB 96, 136th General Assembly (enrolled); enacts R.C. 122.636; appropriation item 1954A7",
+   "effective": "2025-09-30",
+   "effective_basis": "Operating appropriations effective June 30, 2025 and other provisions generally effective September 30, 2025 (LegiScan record), under Section 820.30 of the act.",
+   "reach": "counties, townships and municipalities within 20 miles of a major economic development project that apply (700 or more jobs or $700 million of investment)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A local government near a major job site may get a state grant if it adopts pro housing policies and approves a project of at least 100 homes; the policies may include faster permits, lower impact and review fees, zoning for higher density, small lots and small setbacks, no or minimal parking for homes, and modular or manufactured homes, and grants are scored higher for denser projects, smaller lots and lower fees. The money may go to housing capital, site readying and infrastructure; the act appropriates $10 million for fiscal year 2026 and $15 million for fiscal year 2027.",
+   "reason": "A state grant that rewards pro housing local rules near large job sites; the model has no Ohio funding or zoning variant, and the rules are adopted only by places that apply. Likely bias: down (more homes near new plants from 2026).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB96-2025-RDLOAN",
+   "law": "Am. Sub. HB 96 (2025), Residential Development Revolving Loan Program",
+   "citation": "Am. Sub. HB 96, 136th General Assembly (enrolled); enacts R.C. 122.98 and 122.981; appropriation item 1956B8",
+   "effective": "2025-09-30",
+   "effective_basis": "Operating appropriations effective June 30, 2025 and other provisions generally effective September 30, 2025 (LegiScan record), under Section 820.30 of the act; applications open by January 1, 2026.",
+   "reach": "counties of 75,000 people or fewer with below average building permits, and their townships and municipalities, that borrow (statewide)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Low interest state loans to small, low permit counties and their townships and municipalities for water, sewer, road, power and gas lines serving single family subdivisions of at least four homes per acre that are zoned only for single family homes and use no federal low income credit, up to half the cost or $30,000 per home. A borrower must exempt the subdivision from its local building and road standards stricter than state law and from its minimum home size, off street parking and garage rules, and finish traffic reviews within 45 days; the act appropriates $100 million for fiscal year 2026.",
+   "reason": "A state loan for subdivision infrastructure that comes with local parking and home size waivers; the model has no Ohio funding or parking variant. Likely bias: down (more single family homes in rural counties from 2026).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-HB96-2025-REFERENDUM",
+   "law": "Am. Sub. HB 96 (2025), zoning referendum petition thresholds",
+   "citation": "Am. Sub. HB 96, 136th General Assembly (enrolled); amends R.C. 303.12, 519.12 and 731.29 and enacts R.C. 731.291",
+   "effective": "2025-09-30",
+   "effective_basis": "Other provisions generally effective September 30, 2025 (LegiScan record), under Section 820.30 of the act.",
+   "reach": "statutory municipalities (any ordinance), townships (zoning amendments) and counties (planned unit development amendments); charter municipalities' own referendum rules are not addressed",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A petition to put a township zoning amendment to a referendum now needs signatures equal to 35 percent of the area's last vote for governor, and a petition against a municipal ordinance under the general referendum law needs 35 percent rather than 10 percent; a county zoning amendment that sets or changes planned unit development rules needs 35 percent of the vote in the affected territory. Boards of elections must rule on these petitions within 30 days, and township rezonings for megaprojects take effect at once without referendum.",
+   "reason": "Harder voter referendums against rezonings; the model has no referendum lever. Likely bias: down (small; fewer approved rezonings undone from late 2025).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb96/07_EN/pdf/",
+   "part": null
+  },
+  {
+   "id": "OH-SB6-2025",
+   "law": "SB 6 (2025), expedited building appeals",
+   "citation": "SB 6, 136th General Assembly (enrolled); amends R.C. 3781.19 and 3781.20 and enacts R.C. 3781.21",
+   "effective": "2025-09-30",
+   "effective_basis": "Signed by the governor July 1, 2025 and effective September 30, 2025 (LegiScan record), the ninety-first day after filing under the Ohio Constitution.",
+   "reach": "the state board of building appeals and every certified municipal or county board of building appeals (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A person appealing a building code order may ask for an expedited appeal, which the board must start within one business day and hear within five business days, with a follow up hearing within five days after a continuance; the board may charge up to $500 a day and $1,000 in all, and may hear it by video.",
+   "reason": "Faster building code appeals; the model has no appeal lever, and few homes go through such appeals. Likely bias: down (very small).",
+   "source_url": "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb6/05_EN/pdf/",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. HB 96 (2025) scores district grants higher for denser projects and smaller lots, but sets no rule.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. HB 96 (2025) waives off street parking rules only for subdivisions funded by its rural loan program, and its district grants reward low parking rules; neither removes parking minimums generally.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. HB 96 (2025) district grants reward lower impact and review fees but do not cap them.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

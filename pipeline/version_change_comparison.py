@@ -51,7 +51,7 @@ def reason_for(rules: list[dict], state: str, figure: str) -> str:
     return ""
 
 
-def compare(before: Path, after: Path, rules: list[dict]) -> dict:
+def compare(before: Path, after: Path, rules: list[dict], decision: str = "D-452") -> dict:
     rows, problems = [], []
     names = sorted({p.name for p in before.glob("*.json")} | {p.name for p in after.glob("*.json")})
     for n in names:
@@ -73,7 +73,7 @@ def compare(before: Path, after: Path, rules: list[dict]) -> dict:
                     problems.append(f"{n} {k}: {old} -> {new} has no reason")
             rows.append(row)
     moved = [r for r in rows if r["old"] != r["new"]]
-    return {"decision": "D-452", "what": "every published headline figure (five-year P10, P50, P90) before and after the model version change, with the reason for each move",
+    return {"decision": decision, "what": "every published headline figure (five-year P10, P50, P90) before and after the model version change, with the reason for each move",
             "figures": len(rows), "moved": len(moved), "unchanged": len(rows) - len(moved), "problems": problems, "rows": moved,
             "unchanged_figures": [f"{r['file']}#{r['figure']}" for r in rows if r["old"] == r["new"]]}
 
@@ -84,8 +84,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--before", default="outputs/freeze_regenerate/previous/docs/generated/runs")
     ap.add_argument("--after", default="docs/generated/runs")
     a = ap.parse_args(argv)
-    rules = json.loads((OUT_DIR / f"{a.name}_reasons.json").read_text())["rules"]
-    res = compare(ROOT / a.before, ROOT / a.after, rules)
+    reasons = json.loads((OUT_DIR / f"{a.name}_reasons.json").read_text())
+    # D-488: the comparison names the reasons file's own decision (v6's is D-452)
+    res = compare(ROOT / a.before, ROOT / a.after, reasons["rules"], reasons.get("decision", "D-452"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{a.name}_comparison.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(f"{res['figures']} published headline figures, {res['moved']} moved, {len(res['problems'])} problem(s)")

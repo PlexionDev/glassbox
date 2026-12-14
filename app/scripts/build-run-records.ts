@@ -1,13 +1,16 @@
 /**
  * The app's own run files' reproduce blocks, committed (D-443): validation/app_run_records.json.
  *
- * What: the runs the app's bundles were built from live under outputs/ (git-ignored; each 6 to 14 MB, over the Rules
- *       Gate's 5 MB file limit, so the files themselves cannot be committed). For every run a bundle names (the answer
+ * What: the runs the app's bundles were built from live under outputs/, which is generated output and is not committed
+ *       (git-ignored; Rules Gate R4), whatever a file's size. Each is recorded here by its SHA-256, with the command that
+ *       rebuilds it; its committed quantiles (validation/repro/quantiles, tools/repro_quantiles.py) are what a rerun must
+ *       match. For every run a bundle names (the answer
  *       bundles' runs, the state pages' runs, the funnel's run, the area bundle's runs), this finds its run file under
  *       outputs/app-runs/ or outputs/funnel_geo/runs/ by run ID, checks the file's SHA-256 against the hash the bundle
  *       already records for that run, and copies, only when they match, the path, size, SHA-256 and the file's own
- *       reproduce block (command, model code, assumption versions, data mode, data versions). A run with no file or no
- *       matching hash is listed under `not_found` with the reason. Nothing is computed.
+ *       reproduce block (command, model code, assumption versions, data mode, data versions). A run whose file is not in
+ *       this checkout keeps its committed entry when that entry's SHA-256 is still the one its bundle records. A run with
+ *       no file or no matching hash is listed under `not_found` with the reason. Nothing is computed.
  * Run:  node app/scripts/build-run-records.ts            (writes the record; needs outputs/)
  *       node app/scripts/build-run-records.ts --check    (fails when the record differs from the run files present)
  */
@@ -67,11 +70,16 @@ export function buildRunRecords(): RunRecordFile {
     const m = /"run_id"\s*:\s*"([0-9a-f]{12})"/.exec(text.subarray(0, 4096).toString("utf8")) ?? /"run_id"\s*:\s*"([0-9a-f]{12})"/.exec(text.toString("utf8"));
     if (m && ids.includes(m[1]!)) byId.set(m[1]!, [...(byId.get(m[1]!) ?? []), { path: f, text }]);
   }
+  // a checkout without some run files (a worktree holding only its own lane's runs) keeps the committed entry of a run
+  // whose file is absent here, as long as its SHA-256 is still the one its bundle records (copied, never recomputed)
+  const committed = existsSync(join(ROOT, RUN_RECORDS)) ? (J(RUN_RECORDS) as unknown as RunRecordFile).runs : [];
   const runs: RunRecordFile["runs"] = [], notFound: RunRecordFile["not_found"] = [];
   for (const id of ids) {
     const named = wanted.filter((w) => w.run_id === id);
     const hashes = new Set(named.map((w) => w.sha256).filter(Boolean));
     const hit = (byId.get(id) ?? []).map((c) => ({ ...c, sha: createHash("sha256").update(c.text).digest("hex") })).find((c) => hashes.has(c.sha));
+    const kept = !hit && !byId.has(id) ? committed.find((r) => r.run_id === id && hashes.has(r.sha256) && !existsSync(join(ROOT, r.path))) : undefined;
+    if (kept) { runs.push({ ...kept, named_by: named.map((w) => w.where) }); continue; }
     if (!hit) {
       notFound.push({ run_id: id, named_by: named.map((w) => w.where), reason: byId.has(id) ? "a run file with this run ID exists, but its SHA-256 matches no hash a bundle records" : "no run file with this run ID under outputs/" });
       continue;
@@ -82,7 +90,7 @@ export function buildRunRecords(): RunRecordFile {
     runs.push({ run_id: id, path: hit.path, bytes: hit.text.length, sha256: hit.sha, named_by: named.map((w) => w.where), reproduce: keep });
   }
   return {
-    about: "The app's run files' reproduce blocks (app/scripts/build-run-records.ts, D-443). Each run file is over the 5 MB file limit, so only its path, size, SHA-256 (matching the hash its bundle records) and its own reproduce block are committed; the command rebuilds the file.",
+    about: "The app's run files' reproduce blocks (app/scripts/build-run-records.ts, D-443). Run files under outputs/ are generated output and are not committed; each is recorded by its path, size, SHA-256 (matching the hash its bundle records) and its own reproduce block, whose command rebuilds it, and its committed quantiles in validation/repro/quantiles are what a rerun must match.",
     runs, not_found: notFound,
   };
 }

@@ -59,7 +59,8 @@ restricted_patterns:
     why: "National Zoning Atlas / Mercatus atlas files: no license for reuse"
   - pattern: '\bSP500\b'
     why: "S&P 500 via FRED is copyrighted"
-  - pattern: '\bBAML[A-Z0-9]+|\bMoody'
+  # D-544 follow-up (Paul, 2026-12-12): Moody County, South Dakota (FIPS 46101) is a place name, not the rating agency
+  - pattern: '\bBAML[A-Z0-9]+|\bMoody(?!\s+County\b)'
     why: "ICE BofA / Moody's spread series are third-party copyrighted"
   - pattern: '\bNAHB\b'
     why: "NAHB/Wells Fargo HMI is proprietary"
@@ -134,7 +135,7 @@ copy_plain_english: ["docs/POLICY_SCENARIO_COMPARISON.md", "docs/generated/**"]
 copy_allow_technical_patterns: ['\bprediction intervals?\b']
 
 # R16 — page limits for generated brief PDFs (docs/generated/<brief>/; D-170): the Brief is one page by definition.
-generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4, "hb2186.pdf": 1, "sb1346.pdf": 1, "hb2185.pdf": 1, "hb2155.pdf": 1}  # comparison: the Policy Scenario Comparison (at most 4 pages); D-486: the hearing cards (docs/generated/hearing-cards/) are one page each
+generated_pdf_page_limits: {"brief.pdf": 1, "full.pdf": 10, "comparison.pdf": 4, "hb2186.pdf": 1, "sb1346.pdf": 1, "hb2185.pdf": 1, "hb2155.pdf": 1, "legislator-table.pdf": 1}  # D-531: the legislator one-table comparison is one page; comparison: the Policy Scenario Comparison (at most 4 pages); D-486: the hearing cards (docs/generated/hearing-cards/) are one page each
 # R16 (D-371): the dashboard output samples printed by make briefs-pdf (docs/generated/outputs/<area>/<kind>.pdf): the
 # briefing memo is "One to two pages for staff" (app/lib/outputs/generate.ts DOC_KINDS); the outputs page states no
 # length for the other kinds, so they are listed with null (page count reported, no limit).
