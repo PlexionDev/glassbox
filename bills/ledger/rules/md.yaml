@@ -1,0 +1,583 @@
+state: Maryland
+state_fips: "24"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions; no special session passed a bill in the window): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then all 3,583 passed titles read by hand for housing laws the rule missed; each of the 88 passed matches and 18 more passed texts found by hand read in their chaptered form, and 5 more read by the review (HB 38 of 2024, SB 371 of 2023, HB 222 and HB 272 of 2025, HB 254 of 2026, with HB 805 of 2026 rechecked). Committee amendments in the chaptered texts were read from the drawn strike rules of the PDF, since the text layer mixes struck and inserted words."
+  result: "Twenty nine enacted acts touch a housing lever; none maps to a model variant, so all are not modelled. The main ones are HB 538 (2024, density bonuses for qualified projects and manufactured or modular homes in single family zones), HB 1466 and SB 891 (2025, local ADU laws), HB 548 and SB 325 (2026, vesting, completeness clock and deferred impact fee collection) and HB 894 (2026, no parking minimums near rail stations and mixed use near stations); the review added HB 38 (2024, no parking minimums near rail in Baltimore City), SB 371 (2023, apartments as commercial use on Baltimore's waterfront near rail), SB 471 (2023, a longer notice step for large construction sites) and HB 258 (2026, adjacency for growth in the critical area). Enacted but change no lever: studies, task forces and reports (HB 239 and SB 382 of 2023 on ADUs; HB 489 and SB 436 of 2025 on single stair buildings; HB 1137 of 2026 on residential use in commercial zones; HB 1252 of 2026 on Montgomery County housing; HB 577 and SB 1107 of 2024 on shelters; HB 131 of 2024 and HB 1193 of 2025 on permit reporting; HB 698 and SB 814 of 2025 on impact fee reporting; HB 870 of 2026, notice of large building permits; HB 581 of 2024, a catalog of state permits); planning text with no binding supply rule (HB 17 and SB 274 of 2024, fair housing in the housing element; HB 243 and SB 197 of 2026, plan elements; HB 286 of 2025, planning principles; HB 272 of 2025, Department of Planning duties); program administration and eligibility (HB 127 and SB 238, HB 585 and SB 598 of 2025; HB 168, HB 226 and SB 22, HB 235, HB 343, HB 1466 of 2026; HB 599, HB 860, HB 424, HB 1334, HB 241 and SB 308, HB 283 and SB 333 of 2024; HB 764 of 2023); ownership forms and sales (HB 23 and SB 746, HB 844 of 2023; HB 13 and SB 199, HB 309 and SB 15 of 2024; HB 292 and SB 63 of 2025; HB 85 of 2026); local fee revenue use (HB 569 and SB 833 of 2026); annexation, utility contracts and eminent domain (HB 1178 of 2026; HB 872 and HB 1026 of 2023); climate adaptation grants (HB 254 of 2026); unrelated building or use rules (HB 505 and HB 169 of 2023, HB 62 and SB 62 of 2023, HB 785 and HB 275 and SB 522 of 2025, HB 850 and SB 872 of 2026; HB 35 of 2024; HB 222 of 2025, gas tubing); and owner property tax relief (SB 32 of 2023; HB 63 and SB 6, HB 66 of 2024; HB 805, HB 889 and SB 847, HB 1611 of 2026)."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the General Assembly's chaptered texts on mgaleg.maryland.gov (robots read, root allowed)."
+laws:
+  - id: MD-HB538-2024
+    reach: "every county, Baltimore City and every municipality with planning and zoning powers (statewide); the density bonus applies only to qualified projects"
+    mandate: mandate
+    law: "HB 538 (2024), the Housing Expansion and Affordability Act of 2024"
+    citation: "2024 Md. Laws ch. 122 (HB 538); amends Land Use 1-401, 4-104 and 10-103 and Housing and Community Development 2-201, adds Land Use 7-501 to 7-509 and Housing and Community Development 2-204"
+    session_law: "HB 538 (2024), ch. 122"
+    status: enacted
+    enacted: "2024-04-25"
+    effective_date: "2025-01-01"
+    effective_basis: "Sec. 3 as amended: October 1, 2024 is struck and January 1, 2025 inserted, and the 15 year limit on Sec. 2 is struck (read from the drawn strike and underline rules of the chaptered PDF). Approved 2024-04-25, chapter 122 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use, manufactured_housing, approval_process]
+    treatment: not_modelled
+    text: "2024-HB538"
+    reading: "Zoning may not bar a new modular dwelling, or a new manufactured home converted to real property or sited on a former federal military reservation of over 80 acres, in a zone that allows single family homes. A qualified project gets a density bonus: former State land with more than one building, one over 50 years old, found fit for redevelopment, or a former federal military reservation, with 25% of units affordable at 60% of area median income for 40 years; land within three quarters of a mile of a rail station with 15% affordable (20% where local rules already required as much by the end of 2024; stations on campuses, parcels partly outside the radius and areas zoned single family on January 1, 2024 are excluded); or land owned or controlled by a nonprofit with 25% affordable. The bonus allows middle housing in single family zones (in effect State and nonprofit land only), 30% more density in multifamily zones, and mixed use up to the highest multifamily density in nonresidential zones once a public health impact assessment is approved by the Department of Housing and Community Development. Localities may not impose unreasonable limits, may require at most two public hearings before each of the governing body and the planning commission and one before each of a historic commission and the board of appeals. Not on agricultural or conservation land."
+    reason: "A targeted density bonus and a manufactured housing rule; the model has no lever for project scale bonuses tied to affordability. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "manufactured and modular homes", quote: "NEW MANUFACTURED HOM E OR MODULAR DWELLING IN A ZONE THAT ALLOW S"}
+      - {what: "rail station radius", quote: "MILE OF A RAIL STATION LOCATED IN THE STATE;"}
+      - {what: "hearing limit", quote: "BEFORE EACH OF THE FOLLOWING: (1) THE LOCAL GOVERNING BODY; AND"}
+      - {what: "effective date (inserted by amendment)", quote: "January 1, 2025."}
+  - id: MD-HB1466-2025
+    reach: "every county and municipal legislative body (statewide), and every covenant or homeowners association rule on ADUs"
+    mandate: mandate
+    law: "HB 1466 (2025) and SB 891 (2025), accessory dwelling units"
+    citation: "2025 Md. Laws ch. 197 (HB 1466) and ch. 196 (SB 891), identical; adds Land Use 4-501 to 4-504 and Real Property 2-126"
+    session_law: "HB 1466 (2025), ch. 197; SB 891 (2025), ch. 196"
+    status: enacted
+    enacted: "2025-04-22"
+    effective_date: "2025-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2025; local laws are due by October 1, 2026. Both approved 2025-04-22 (LegiScan's record of the General Assembly's history)."
+    levers: [adu, parking]
+    treatment: not_modelled
+    text: "2025-HB1466"
+    reading: "By October 1, 2026 each legislative body must adopt a local law allowing an ADU on land with a single family detached home, with the ADU at most 75% of the home's size. The local law must apply health and safety rules including building codes and adequate public facilities, must leave the ADU out of density and growth limits, may not set side or rear setbacks above those for existing accessory structures, and may require more off street parking only after a parking study and with a waiver process; it may bar converting an accessory structure reached only from an alley. The act does not require ADUs on every such lot and keeps local zoning power. Covenants and association rules may not unreasonably limit building or renting an ADU, where unreasonable means barring ADUs outright or in effect; short term rental limits and historic properties are excepted. The bill's by right approval clock, fee limits, lot size and parking caps were struck by amendment."
+    reason: "A required local ADU law, not by right; the model has no ADU lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "local law required", quote: "SHALL ADOPT A LOCAL LAW AUTHORIZING THE DEVELOPMENT OF ACCES SORY"}
+      - {what: "left out of density", quote: "FROM THE CALCULAT ION OF DENSITY AND T HE APPLICATION OF AN Y MEASURES"}
+      - {what: "parking waiver", quote: "PROVIDE FOR A WAIVER PROCESS FROM THE PARKING REQUIREMENTS."}
+      - {what: "covenants", quote: "AN UNREASONABLE LIMI TATION ON THE ABILIT Y OF THE PROPERTY OW NER TO"}
+  - id: MD-HB548-2026
+    reach: "every local regulatory authority and the Maryland National Capital Park and Planning Commission deciding housing development applications, and every county or municipality imposing development impact fees or excise taxes (statewide)"
+    mandate: mandate
+    law: "HB 548 (2026) and SB 325 (2026), the Maryland Housing Certainty Act"
+    citation: "2026 Md. Laws ch. 591 (HB 548) and ch. 590 (SB 325), identical; adds Land Use Title 12, amends Local Government 20-128"
+    session_law: "HB 548 (2026), ch. 591; SB 325 (2026), ch. 590"
+    status: enacted
+    enacted: "2026-05-26"
+    effective_date: "2026-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2026. Both approved 2026-05-26 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process, approval_clock, fees]
+    treatment: not_modelled
+    text: "2026-HB548"
+    reading: "A housing development application is governed only by the laws in effect when a complete application (all required materials, minor errors allowed) is submitted; the bill's looser substantially complete test was struck by amendment. The authority must decide completeness within 30 days, and an application is deemed complete if no notice is given within 35 days. After all required approvals the project has a vested right for the longer of 5 years or the local period. Development impact fees and excise taxes on residential projects may not be collected until construction is complete and occupancy requirements are met, though they may be collected up to 30 days before final inspection; fees financing county debt incurred by January 1, 2026 are excluded."
+    reason: "Vesting, a completeness clock and deferred fee collection; the model has no lever for vesting or fee timing. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "rules frozen at application", quote: "SHALL BE GOVERNED ON LY BY THE DULY ADOPT ED LAWS"}
+      - {what: "vested right", quote: "REQUIRED APPROVALS, THE PROPONENT OF THE PROJECT SHALL HAVE A VESTED"}
+      - {what: "fee timing", quote: "MAY NOT BE COLLECTED UNTIL AFTER:"}
+      - {what: "collection before final inspection", quote: "CONDUCTING A FINAL I NSPECTION, BUT NOT MORE THAN 30 DAYS BEFORE THE"}
+  - id: MD-HB894-2026
+    reach: "every legislative body or local agency with land use authority over land near a rail transit station with at least hourly weekday service (statewide)"
+    mandate: mandate
+    law: "HB 894 (2026), the Maryland Transit and Housing Opportunity Act"
+    citation: "2026 Md. Laws ch. 592 (HB 894); amends Land Use 1-401, 4-104 and 10-103 and Economic Development 5-701, 5-707 and 10-134, adds Economic Development 5-709 (enterprise zones). Its Local Government 20-128 fee section (Sec. 3) was void because chapters 590 and 591 took effect, and its Transportation 7-1204 change was struck by amendment"
+    session_law: "HB 894 (2026), ch. 592"
+    status: enacted
+    enacted: "2026-05-26"
+    effective_date: "2026-10-01"
+    effective_basis: "Sec. 6: except as provided in Sec. 5, effective October 1, 2026; Sec. 5 makes Sec. 3 null if chapter 590 or 591 of 2026 (SB 325, HB 548) takes effect, which both do on October 1, 2026. Sec. 4: the mixed use rule applies only to rezonings or actions on or after that date. Approved 2026-05-26, chapter 592 (LegiScan's record of the General Assembly's history)."
+    levers: [parking, tod]
+    treatment: not_modelled
+    text: "2026-HB894"
+    reading: "No minimum off street parking may be imposed on residential or mixed use development within 0.25 miles of a rail transit station with at least hourly service from 8 a.m. to 6 p.m. on weekdays, unless the local body did an adequate parking study within 3 years before the application and the Department of Transportation concurs (silence for 45 days counts as concurrence). Zoning must allow mixed use development on residential or suitable commercial land within 0.5 miles of such a station, for zoning actions on or after the effective date. Land of the State, Baltimore City or the Washington Metropolitan Area Transit Authority in transportation use next to such a station, under a transit plan the Department of Transportation approved, may not be limited in use classification, height or setback. Stations on campuses, parcels partly outside the radius and areas zoned single family on January 1, 2026 are excluded; environmental, health and safety and public facilities rules still apply."
+    reason: "Parking minimums removed and mixed use required near rail stations; the model has no parking or transit area lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "no parking minimum", quote: "A UTHORITY MAY NOT IMPOSE A MINIMUM"}
+      - {what: "service level", quote: "MONDAY THROUGH FRIDAY. (3)"}
+      - {what: "mixed use near stations", quote: "DEVELOPMENT ON L AND DESIGNA TED FOR RESIDENTIAL USE OR"}
+      - {what: "effective date", quote: "this Act shall take effect October 1, 2026."}
+  - id: MD-HB12-2023
+    reach: "local jurisdictions applying for transit oriented development grants and loans (statewide)"
+    mandate: opt-in
+    law: "HB 12 (2023), Transit Oriented Development Capital Grant and Revolving Loan Fund"
+    citation: "2023 Md. Laws ch. 512 (HB 12); amends Transportation 7-101 to 7-103, adds Transportation 7-1201 to 7-1205"
+    session_law: "HB 12 (2023), ch. 512"
+    status: enacted
+    enacted: "2023-05-08"
+    effective_date: "2023-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2023. Approved 2023-05-08, chapter 512 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding, tod]
+    treatment: not_modelled
+    text: "2023-HB12"
+    reading: "Creates a fund for grants and loans to local jurisdictions for transit oriented development design, infrastructure and gap funding for public or private development; the Governor must budget enough to keep at least $5,000,000 in the fund at the start of each fiscal year."
+    reason: "A capital fund; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "gap funding", quote: "GAP FUNDING FOR PUBLI C OR PRIVATE DEVELOP MENT"}
+      - {what: "fund balance", quote: "$5,000,000 AT THE START OF THE FISCAL YEAR."}
+  - id: MD-HB150-2023
+    reach: "borrowers from Department of Housing and Community Development loan programs (statewide)"
+    mandate: opt-in
+    law: "HB 150 (2023) and SB 166 (2023), adaptive reuse as an eligible use of loan proceeds"
+    citation: "2023 Md. Laws ch. 174 (HB 150) and ch. 175 (SB 166), identical; amends Housing and Community Development 1-102"
+    session_law: "HB 150 (2023), ch. 174; SB 166 (2023), ch. 175"
+    status: enacted
+    enacted: "2023-04-24"
+    effective_date: "2023-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2023. Both approved 2023-04-24 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding, office_conversion]
+    treatment: not_modelled
+    text: "2023-HB150"
+    reading: "Retrofitting an existing building to create affordable multifamily housing is an eligible use of the proceeds of a loan from the Department, which must tell applicants so."
+    reason: "Widens what state loans may fund; the model has no public funding or conversion lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "eligible use", quote: "MULTIFAMILY HOUSING IS AN ELIGIBLE USE OF THE PROCEEDS OF A LOAN COVERED"}
+  - id: MD-HB7-2024
+    reach: "housing authorities and counties borrowing from the Housing Innovation Fund (statewide)"
+    mandate: opt-in
+    law: "HB 7 (2024), Housing Innovation Pilot Program and Housing Innovation Fund"
+    citation: "2024 Md. Laws ch. 212 (HB 7); adds Housing and Community Development 4-3001 to 4-3005"
+    session_law: "HB 7 (2024), ch. 212"
+    status: enacted
+    enacted: "2024-04-25"
+    effective_date: "2024-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2024, for 5 years, ending June 30, 2029. Approved 2024-04-25, chapter 212 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2024-HB7"
+    reading: "Creates a pilot fund for low or no interest loans to housing authorities or counties building mixed income housing (at least 20% of units at 50% of area median income or 40% at 60%), for up to three projects."
+    reason: "A small loan pilot; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "the fund", quote: "(B) THERE IS A HOUSING INNOVATION FUND."}
+      - {what: "the program", quote: "SUBTITLE 30. HOUSING INNOVATION PILOT PROGRAM."}
+  - id: MD-HB765-2024
+    reach: "any county or municipality that chooses to grant the credit (statewide)"
+    mandate: opt-in
+    law: "HB 765 (2024) and SB 321 (2024), property tax credit for affordable residential projects"
+    citation: "2024 Md. Laws ch. 149 (HB 765) and ch. 150 (SB 321), identical; adds Tax Property 9-268, repeals 9-324(d)"
+    session_law: "HB 765 (2024), ch. 149; SB 321 (2024), ch. 150"
+    status: enacted
+    enacted: "2024-04-25"
+    effective_date: "2024-06-01"
+    effective_basis: "Sec. 3: effective June 1, 2024, for taxable years after June 30, 2024. Both approved 2024-04-25 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2024-HB765"
+    reading: "A county or municipality may grant a property tax credit for new or substantially rehabilitated residential projects of at least 20 units with at least 15% of units affordable to households under 80% of area median income."
+    reason: "An optional tax abatement; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "project size", quote: "(1) INCLUDE AT LEAST 20 RESIDENTIAL UNITS"}
+      - {what: "affordable share", quote: "HAVE AT LEAST 15% OF ALL RESIDENTIAL U NITS WITHIN THE"}
+  - id: MD-HB507-2024
+    reach: "Allegany and Garrett counties and their municipalities, if they choose to grant the credit"
+    mandate: opt-in
+    law: "HB 507 (2024), property tax credit for new owner occupied homes in Allegany and Garrett counties"
+    citation: "2024 Md. Laws ch. 974 (HB 507); adds Tax Property 9-327"
+    session_law: "HB 507 (2024), ch. 974"
+    status: enacted
+    enacted: "2024-05-16"
+    effective_date: "2024-06-01"
+    effective_basis: "Sec. 2: effective June 1, 2024, for taxable years after June 30, 2024. Approved 2024-05-16, chapter 974 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2024-HB507"
+    reading: "The two counties and their municipalities may grant a property tax credit of up to $10,000 over 5 years for newly built owner occupied homes permitted on or after June 1, 2024 that install a sprinkler system, septic system or broadband; the income tax credit in the bill was struck."
+    reason: "A local optional credit for new homes; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "sprinkler", quote: "A SPRINKLER SYSTEM INSTALLED IN ACCORDANCE WITH TITLE 9,"}
+      - {what: "cap", quote: "MAY NOT EXCEED $10,000; AND"}
+  - id: MD-HB390-2025
+    reach: "any county that chooses to exempt rental housing in exchange for a payment in lieu of taxes (statewide)"
+    mandate: opt-in
+    law: "HB 390 (2025) and SB 327 (2025), payments in lieu of taxes for affordable rental housing"
+    citation: "2025 Md. Laws ch. 107 (HB 390) and ch. 106 (SB 327), identical; adds Tax Property 7-522"
+    session_law: "HB 390 (2025), ch. 107; SB 327 (2025), ch. 106"
+    status: enacted
+    enacted: "2025-04-22"
+    effective_date: "2025-06-01"
+    effective_basis: "Sec. 2: effective June 1, 2025, for taxable years after June 30, 2025. Both approved 2025-04-22 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2025-HB390"
+    reading: "Rental housing may be exempt from county property tax, with a negotiated payment in lieu of taxes, if the owner keeps at least 25% of units affordable at 60% of area median income for at least 15 years."
+    reason: "An optional tax abatement for affordable rentals; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "affordability term", quote: "AFFORDABLE DWELLING UNITS FOR A PERIOD OF AT LEAST 15 YEARS."}
+  - id: MD-HB444-2023
+    reach: "Prince George's County, if it agrees a payment in lieu of taxes"
+    mandate: opt-in
+    law: "HB 444 (2023), Prince George's County payments in lieu of taxes for lower income rental housing"
+    citation: "2023 Md. Laws ch. 208 (HB 444); amends Tax Property 7-506.3"
+    session_law: "HB 444 (2023), ch. 208"
+    status: enacted
+    enacted: "2023-04-24"
+    effective_date: "2023-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2023. Approved 2023-04-24, chapter 208 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2023-HB444"
+    reading: "Extends the county's payment in lieu of taxes exemption to rental housing financed under its right of first refusal program and to property acquired, built or rehabilitated to operate rental housing for lower income persons."
+    reason: "A local optional tax abatement; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "right of first refusal", quote: "is acquired OR FINANCED under the Right of First Refusal"}
+      - {what: "lower income rentals", quote: "FOR THE PURPOSE OF OPERATING RENTAL HOUSING FOR LOWER INCOME PERSONS;"}
+  - id: MD-HB1357-2024
+    reach: "Howard County, if it agrees a payment in lieu of taxes"
+    mandate: opt-in
+    law: "HB 1357 (2024), Howard County payments in lieu of taxes for moderate income housing"
+    citation: "2024 Md. Laws ch. 967 (HB 1357); adds Tax Property 7-521"
+    session_law: "HB 1357 (2024), ch. 967"
+    status: enacted
+    enacted: "2024-05-16"
+    effective_date: "2024-06-01"
+    effective_basis: "Sec. 2: effective June 1, 2024, for taxable years after June 30, 2024. Approved 2024-05-16, chapter 967 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2024-HB1357"
+    reading: "Property in Howard County may be exempt from county property tax, with a payment in lieu of taxes, for moderate income units beyond the number local zoning requires."
+    reason: "A local optional tax abatement; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "units beyond zoning minimum", quote: "FOR MODERATE INCOME HOUSEHOLDS THAT EXCEEDS THE MIN IMUM NUMBER OF"}
+  - id: MD-HB1085-2025
+    reach: "property of housing authority entities and their subsidiaries (statewide)"
+    mandate: mandate
+    law: "HB 1085 (2025), tax exemption for housing authority entities"
+    citation: "2025 Md. Laws ch. 169 (HB 1085); amends Housing and Community Development 12-104"
+    session_law: "HB 1085 (2025), ch. 169"
+    status: enacted
+    enacted: "2025-04-22"
+    effective_date: "2025-06-01"
+    effective_basis: "Sec. 2: effective June 1, 2025, for taxable years after June 30, 2025. Approved 2025-04-22, chapter 169 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2025-HB1085"
+    reading: "Housing for persons of eligible income owned in whole or in part through subsidiaries of any housing authority entity, including projects planned or under construction on authority land, is exempt from state and local taxes, with a payment in lieu of taxes set by agreement; before, only named county entities had this."
+    reason: "A tax exemption for public housing developers; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "subsidiaries", quote: "MORE WHOLLY OR PARTI ALLY OWNED SUBSIDIAR Y ENTITIES OF A HOUS ING"}
+  - id: MD-HB571-2026
+    reach: "property of nonprofit housing corporations and their subsidiaries, outside Baltimore City (statewide)"
+    mandate: mandate
+    law: "HB 571 (2026), tax exemption for nonprofit housing corporations"
+    citation: "2026 Md. Laws ch. 727 (HB 571); amends Housing and Community Development 12-104"
+    session_law: "HB 571 (2026), ch. 727"
+    status: enacted
+    enacted: "2026-05-26"
+    effective_date: "2026-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2026. Approved 2026-05-26, chapter 727 (LegiScan's record of the General Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2026-HB571"
+    reading: "Extends the housing authority tax exemption, with a payment in lieu of taxes, to eligible income housing owned through nonprofit housing corporations and their subsidiaries, except property in Baltimore City and projects that received certain local financing before July 1, 2026."
+    reason: "A tax exemption for nonprofit housing; the model has no tax abatement lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "nonprofit subsidiaries", quote: "ENTITIES OF A NONPROFIT HOUSING CORPORATION; OR"}
+      - {what: "Baltimore City excluded", quote: "(I) PROPERTY IN BALTIMORE CITY THAT:"}
+  - id: MD-HB453-2025
+    reach: "Anne Arundel County, if its council chooses to grant exemptions or credits"
+    mandate: opt-in
+    law: "HB 453 (2025) and SB 572 (2025), Anne Arundel County impact fee exemptions and credits"
+    citation: "2025 Md. Laws ch. 473 (HB 453) and ch. 472 (SB 572), identical; amends Anne Arundel County Code 17-11-215 (public local law)"
+    session_law: "HB 453 (2025), ch. 473; SB 572 (2025), ch. 472"
+    status: enacted
+    enacted: "2025-05-13"
+    effective_date: "2025-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2025. Both approved 2025-05-13 (LegiScan's record of the General Assembly's history)."
+    levers: [fees]
+    treatment: not_modelled
+    text: "2025-HB453"
+    reading: "The county council may grant exemptions from or credits against development impact fees for moderately priced dwelling units, accessory dwelling units, workforce housing and land or construction conveyed to the county."
+    reason: "An optional local impact fee cut; the model has no fee lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "ADUs", quote: "IS AN ACCESSORY DWEL LING UNIT, AS DEFINED IN §"}
+      - {what: "workforce housing", quote: "FOR WORKFORCE HOUSING; OR"}
+  - id: MD-HB1230-2025
+    reach: "Montgomery and Prince George's county councils setting the Washington Suburban Sanitary Commission system development charge"
+    mandate: mandate
+    law: "HB 1230 (2025), Washington Suburban Sanitary Commission system development charge exemptions"
+    citation: "2025 Md. Laws ch. 594 (HB 1230); amends Public Utilities 25-403"
+    session_law: "HB 1230 (2025), ch. 594"
+    status: enacted
+    enacted: "2025-05-13"
+    effective_date: "2025-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2025. Approved 2025-05-13, chapter 594 (LegiScan's record of the General Assembly's history)."
+    levers: [fees]
+    treatment: not_modelled
+    text: "2025-HB1230"
+    reading: "For property in Montgomery County the councils must grant a full or partial exemption from the water and sewer system development charge for listed uses, including homes in planned retirement communities and other elderly housing, on a first come basis up to an annual limit; the exemption for affordable housing stays in both counties."
+    reason: "A utility connection charge exemption for some housing; the model has no fee lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "Montgomery only", quote: "FOR PROPERTIES LOCATED IN MONTGOMERY COUNTY ONLY ,"}
+      - {what: "elderly housing", quote: "ELDERLY HOUSING OTHER THAN THAT INCLUDED IN"}
+  - id: MD-SB654-2024
+    reach: "Prince George's County school facilities surcharge"
+    mandate: mandate
+    law: "SB 654 (2024), extension of Prince George's County school facilities surcharge reductions"
+    citation: "2024 Md. Laws ch. 304 (SB 654); amends Chapter 291 of 2019 (Sec. 4), Public Local Laws of Prince George's County 10-192.01"
+    session_law: "SB 654 (2024), ch. 304"
+    status: enacted
+    enacted: "2024-04-25"
+    effective_date: "2024-07-01"
+    effective_basis: "Sec. 2 of the act: effective July 1, 2024; it extends the 2019 provisions from 5 to 10 years. Approved 2024-04-25, chapter 304 (LegiScan's record of the General Assembly's history)."
+    levers: [fees]
+    treatment: not_modelled
+    text: "2024-SB654"
+    reading: "Keeps in force through June 30, 2029 the 50% cut in the school facilities surcharge for multifamily projects in transit district overlay zones or within a quarter mile of a Metro or MARC station, and the exemption for studio and efficiency units in those areas."
+    reason: "Keeps a local fee cut near transit; the model has no fee lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "studio exemption", quote: "surcharge under this section does not apply to a"}
+      - {what: "extension to 2029", quote: "2029, Sections 2 and 3 of this Act, with no further action"}
+  - id: MD-HB1321-2024
+    reach: "code counties of the Southern Maryland class, if they choose"
+    mandate: opt-in
+    law: "HB 1321 (2024), Southern Maryland code counties, recreation land dedication or fee in lieu"
+    citation: "2024 Md. Laws ch. 675 (HB 1321); adds Land Use 1-403"
+    session_law: "HB 1321 (2024), ch. 675"
+    status: enacted
+    enacted: "2024-05-09"
+    effective_date: "2024-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2024. Approved 2024-05-09, chapter 675 (LegiScan's record of the General Assembly's history)."
+    levers: [fees, site_development]
+    treatment: not_modelled
+    text: "2024-HB1321"
+    reading: "These counties may require in subdivision regulations the dedication of land for recreation or a fee in lieu of dedication."
+    reason: "An optional new subdivision exaction; the model has no fee lever for Maryland. Likely bias: up."
+    bias: up
+    quotes:
+      - {what: "scope", quote: "THIS SECTION APPLIES IN CODE COUNTIES ONLY IN THE SOUTHERN"}
+      - {what: "fee in lieu", quote: "IN LIEU OF DEDICATION, THE PAYMENT OF A FEE TO BE USED BY"}
+  - id: MD-HB989-2024
+    reach: "the Montgomery County Planning Board"
+    mandate: opt-in
+    law: "HB 989 (2024), Montgomery County tentative approval of subdivision plats"
+    citation: "2024 Md. Laws ch. 695 (HB 989); amends Land Use 23-207"
+    session_law: "HB 989 (2024), ch. 695"
+    status: enacted
+    enacted: "2024-05-09"
+    effective_date: "2024-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2024. Approved 2024-05-09, chapter 695 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process]
+    treatment: not_modelled
+    text: "2024-HB989"
+    reading: "The Planning Board may tentatively approve a subdivision plat subject to conditions before improvements are installed, and no further hearing is needed once the conditions are met."
+    reason: "A local plat approval step; the model has no approval process lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "tentative approval", quote: "PLANNING BOARD, MAY TENTATIVELY APPROVE A SUBDIVISION PLAT SUBJECT TO"}
+  - id: MD-HB1167-2025
+    reach: "municipalities in Montgomery County that adopt building requirements"
+    mandate: mandate
+    law: "HB 1167 (2025), Montgomery County municipalities, building requirements for homes of up to four units"
+    citation: "2025 Md. Laws ch. 780 (HB 1167); amends Land Use 20-509"
+    session_law: "HB 1167 (2025), ch. 780"
+    status: enacted
+    enacted: "2025-05-20"
+    effective_date: "2025-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2025. Approved 2025-05-20, chapter 780 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2025-HB1167"
+    reading: "These municipalities may regulate setbacks, height, bulk, lot coverage and similar features for buildings of four or fewer units, not only single family houses, but rules for buildings of two to four units may not be more restrictive than those for single family houses and must apply without regard to housing type."
+    reason: "A parity rule for small multifamily buildings in a few municipalities; the model has no missing middle lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "four or fewer units", quote: "WITH FOUR OR FEWER D WELLING UNITS, INCLUDING SINGLE"}
+      - {what: "no more restrictive", quote: "MAY NOT BE MORE REST RICTIVE THAN A BUILD ING"}
+  - id: MD-HB830-2023
+    reach: "every new single family home, duplex or town house built under the residential code with a garage, carport or driveway (statewide)"
+    mandate: mandate
+    law: "HB 830 (2023), electric vehicle charging in new homes"
+    citation: "2023 Md. Laws ch. 582 (HB 830); amends Public Safety 12-205"
+    session_law: "HB 830 (2023), ch. 582"
+    status: enacted
+    enacted: "2023-05-08"
+    effective_date: "2023-10-01"
+    effective_basis: "Sec. 4: effective October 1, 2023. Approved 2023-05-08, chapter 582 (LegiScan's record of the General Assembly's history)."
+    levers: [building_code]
+    treatment: not_modelled
+    text: "2023-HB830"
+    reading: "Each such new home must include one parking space with charging equipment installed or one space ready for it; counties may require more."
+    reason: "A building code cost on new homes; the model has no building code lever. Likely bias: up."
+    bias: up
+    quotes:
+      - {what: "the requirement", quote: "PARKING SPACE capable of providing at least Level 2 charging;"}
+  - id: MD-HB723-2023
+    reach: "every forest conservation program, state and local, covering development that clears forest (statewide)"
+    mandate: mandate
+    law: "HB 723 (2023) and SB 526 (2023), Forest Preservation and Retention Act; its start delayed by HB 1511 (2024)"
+    citation: "2023 Md. Laws ch. 541 (HB 723) and ch. 542 (SB 526); amends Natural Resources 5-1601 to 5-1610; Sec. 10 amended by 2024 Md. Laws ch. 457 (HB 1511)"
+    session_law: "HB 723 (2023), ch. 541; SB 526 (2023), ch. 542; HB 1511 (2024), ch. 457"
+    status: enacted
+    enacted: "2023-05-08"
+    effective_date: "2026-07-01"
+    effective_basis: "Sec. 10 of HB 723 made Sections 1 to 3 (the forest rules) effective July 1, 2024; HB 1511 (2024, ch. 457, approved 2024-05-09) changed that to July 1, 2026 and moved the grandfather date for approved plans to the same day. The rest took effect July 1, 2023. HB 723 approved 2023-05-08 (LegiScan's record of the General Assembly's history)."
+    levers: [site_development, land_use]
+    treatment: not_modelled
+    text: "2023-HB723"
+    reading: "Replaces the threshold based reforestation rule (a quarter acre planted per acre cleared above the local forest conservation threshold, 2 acres per acre below it, with credit for forest retained) with 1 acre planted per acre cleared in general and half an acre per acre in priority funding areas outside priority retention areas; it also changes afforestation rules, local alternative programs, notice and appeal steps. Plans approved before the start date are grandfathered."
+    reason: "A site development cost on projects that clear forest, higher for some sites and lower for others; the model has no such lever. Likely bias: unknown."
+    bias: unknown
+    quotes:
+      - {what: "general rule, whose quarter acre ratio is struck for 1 acre", quote: "(I) EXCEPT AS PROVIDED IN ITEM (II) OF THIS PARAGRAPH, for"}
+      - {what: "priority funding areas", quote: "BE REFORESTED AT A RATIO OF 1/2 ACRE PLANTED FOR EVERY 1 ACRE REMOVED."}
+  - id: MD-HB233-2024
+    reach: "every local critical area program along the Chesapeake and Atlantic Coastal Bays"
+    mandate: mandate
+    law: "HB 233 (2024), Chesapeake and Atlantic Coastal Bays Critical Area Protection Program changes"
+    citation: "2024 Md. Laws ch. 424 (HB 233); amends Natural Resources 8-1801 to 8-1815"
+    session_law: "HB 233 (2024), ch. 424"
+    status: enacted
+    enacted: "2024-05-09"
+    effective_date: "2024-10-01"
+    effective_basis: "Sec. 4: effective October 1, 2024, except Sec. 2 (base map adoption), which starts 7 days after notice that the statewide base map is complete. Approved 2024-05-09, chapter 424 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-HB233"
+    reading: "In resource conservation areas, private wetlands count toward the one unit per 20 acres density only when transferring development rights, and an extra dwelling unit may count with the main home only if it needs no variance; lot coverage limits may be exceeded for development using approved pervious materials; growth allocation must weigh climate change and effects on underserved communities."
+    reason: "Mixed changes to critical area density and coverage rules; the model has no critical area lever. Likely bias: unknown."
+    bias: unknown
+    quotes:
+      - {what: "wetlands and transfers", quote: "ONLY WHEN USING TRANSFER OF"}
+      - {what: "pervious materials", quote: "LIMITS ESTABLISHED IN ITEMS (2) AND (3) OF THIS SUBSECTION MAY BE EXCEEDED"}
+  - id: MD-HB247-2026
+    reach: "every local jurisdiction hearing critical area variances"
+    mandate: mandate
+    law: "HB 247 (2026), critical area variances"
+    citation: "2026 Md. Laws ch. 79 (HB 247); amends Natural Resources 8-1808(d)"
+    session_law: "HB 247 (2026), ch. 79"
+    status: enacted
+    enacted: "2026-04-14"
+    effective_date: "2026-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2026. Approved 2026-04-14, chapter 79 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2026-HB247"
+    reading: "A local jurisdiction may not accept a variance application to allow a use the critical area land class does not allow, to adjust required mitigation, or for relief available through an administrative process; applicants for some variances must show a substantial need not based on convenience or financial advantage. New additional or accessory dwelling units are excepted from some of the new tests."
+    reason: "Tighter variance rules for building in the critical area; the model has no critical area lever. Likely bias: up."
+    bias: up
+    quotes:
+      - {what: "applications barred", quote: "(V) A LOCAL JURISDICTION MAY NOT ACCEPT AN APPLICATION"}
+  - id: MD-HB1267-2026
+    reach: "land of the Patuxent Research Refuge if it leaves federal ownership"
+    mandate: mandate
+    law: "HB 1267 (2026), zoning of the Patuxent Research Refuge"
+    citation: "2026 Md. Laws ch. 541 (HB 1267); amends Land Use 1-401, 4-217 and 25-211"
+    session_law: "HB 1267 (2026), ch. 541"
+    status: enacted
+    enacted: "2026-05-12"
+    effective_date: "2026-06-01"
+    effective_basis: "Sec. 2: effective June 1, 2026. Approved 2026-05-12, chapter 541 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2026-HB1267"
+    reading: "Refuge land must be zoned for open space or resource conservation and may not be zoned to permit commercial, industrial or residential use."
+    reason: "A zoning restriction on federal land not now available for housing; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "open space zoning", quote: "A ZONING CLASSIFICATION THAT RESTRICTS THE USES TO OPEN SPACE, RESERVED"}
+      - {what: "no residential", quote: "USES; AND (2) DOES NOT PERMIT COMM ERCIAL, INDUSTRIAL, OR RESIDENTIAL"}
+  - id: MD-HB38-2024
+    reach: "Baltimore City"
+    mandate: mandate
+    law: "HB 38 (2024), Baltimore City motor vehicle off street parking near mass transit stations"
+    citation: "2024 Md. Laws ch. 651 (HB 38); adds Land Use 10-104"
+    session_law: "HB 38 (2024), ch. 651"
+    status: enacted
+    enacted: "2024-05-09"
+    effective_date: "2024-10-01"
+    effective_basis: "Sec. 2: effective October 1, 2024. Approved 2024-05-09, chapter 651 (LegiScan's record of the General Assembly's history)."
+    levers: [parking]
+    treatment: not_modelled
+    text: "2024-HB38"
+    reading: "Baltimore City may not adopt or enforce a law requiring new motor vehicle off street parking for a development that includes residential use within 0.25 miles of a present or planned MARC, Light Rail, Red Line or Metro station."
+    reason: "Parking minimums removed near rail stations in one city; the model has no parking lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "the bar", quote: "COUNCIL OF BALTIMORE CITY MAY NOT ADOPT OR ENFORCE A LOCAL LAW THAT"}
+      - {what: "parking", quote: "REQUIRES THE CREATION OF NEW MOTOR VEHICLE"}
+      - {what: "radius", quote: "RADIUS OF A PRESENT OR PLANNED: (1) MARC STATION;"}
+  - id: MD-SB371-2023
+    reach: "Baltimore City"
+    mandate: mandate
+    law: "SB 371 (2023), Baltimore City definition of commercial use"
+    citation: "2023 Md. Laws ch. 524 (SB 371); amends Land Use 10-101"
+    session_law: "SB 371 (2023), ch. 524"
+    status: enacted
+    enacted: "2023-05-08"
+    effective_date: "2023-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2023. Approved 2023-05-08, chapter 524 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use, tod]
+    treatment: not_modelled
+    text: "2023-SB371"
+    reading: "For Baltimore City's land use title, commercial use includes multifamily residential development in a waterfront commercial zoning district within 0.5 miles of a commuter rail station."
+    reason: "A definition that lets apartments count as commercial use in a few waterfront districts near rail; the model has no land use lever for Maryland. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "definition", quote: "(C) “COMMERCIAL USE ” INCLUDES MULTIFAMILY RESIDENT IAL"}
+      - {what: "where", quote: "RADIUS OF A COMMUTER RAIL STATION."}
+  - id: MD-SB471-2023
+    reach: "construction sites of 5 acres or more statewide that disturb land draining to high quality waters, in the critical area buffer or in the 100 year floodplain, and the Department of the Environment's sediment control rules for all construction"
+    mandate: mandate
+    law: "SB 471 (2023), sediment control plans and stormwater discharge permits for construction"
+    citation: "2023 Md. Laws ch. 547 (SB 471); amends Environment 4-105(a), adds Environment 9-323.1"
+    session_law: "SB 471 (2023), ch. 547"
+    status: enacted
+    enacted: "2023-05-08"
+    effective_date: "2023-10-01"
+    effective_basis: "Sec. 3 as amended: effective October 1, 2023. Approved 2023-05-08, chapter 547 (LegiScan's record of the General Assembly's history)."
+    levers: [site_development, approval_process]
+    treatment: not_modelled
+    text: "2023-SB471"
+    reading: "For such sites the Department may not authorize stormwater discharge under the general construction permit until its notice step is done; on a written request it must extend public notice to 60 days and may require sediment control plan updates. The Department must also update sediment control specifications by December 1, 2025 and every 5 years, not applied to projects already approved and under way. The bill's individual permit rule and penalties were struck by amendment."
+    reason: "A permit delay and future control standards on larger sites; the model has no site development lever. Likely bias: up."
+    bias: up
+    quotes:
+      - {what: "site size", quote: "PROPOSED DISTURBED A REA OF 5 ACRES OR MORE , THE DEPARTMENT MAY NOT"}
+      - {what: "longer notice", quote: "THE PUBLIC NOTICE PERIOD TO 60 DAYS TO PROVIDE THE REQUESTOR AN"}
+  - id: MD-HB258-2026
+    reach: "every local critical area program along the Chesapeake and Atlantic Coastal Bays"
+    mandate: mandate
+    law: "HB 258 (2026), Critical Area Protection Program standards and procedures"
+    citation: "2026 Md. Laws ch. 274 (HB 258); adds Natural Resources 8-1802(a)(2), amends 8-1806, 8-1809 and 8-1815.1"
+    session_law: "HB 258 (2026), ch. 274"
+    status: enacted
+    enacted: "2026-04-28"
+    effective_date: "2026-10-01"
+    effective_basis: "Sec. 3 as amended: effective October 1, 2026. Approved 2026-04-28, chapter 274 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2026-HB258"
+    reading: "Defines adjacent, for siting new intensely developed and limited development areas by growth allocation next to existing ones, to include areas separated by a street, road, right of way or easement; the bill's narrower contiguous and adjoining test was struck by amendment. It also dates map mistake corrections in the Atlantic Coastal Bays to June 1, 2002, moves local program reviews to every 10 years and changes replanting and approval procedures."
+    reason: "A siting definition for growth in the critical area whose effect against prior practice the text does not show; the model has no critical area lever. Likely bias: unknown."
+    bias: unknown
+    quotes:
+      - {what: "adjacent defined", quote: "(II) SEPARATED BY A PUBLIC OR PRIVATE STREET , ROAD,"}
+      - {what: "effective date", quote: "October 1, 2026."}
+benchmark_register:
+  adu: {status: partial_state_law, ledger_id: MD-HB1466-2025, differs: "Each locality must adopt a law authorizing ADUs on land with a single family detached home by October 1, 2026, but the act does not require them on every such lot or set a number, approval is not by right, local zoning power stays, building codes and adequate public facilities rules apply, and extra parking may be required after a parking study."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB 538 (2024) allows middle housing in single family zones only for qualified projects on former state land or nonprofit land; HB 1167 (2025) covers only building rules in Montgomery County municipalities."}
+  tod: {status: partial_state_law, ledger_id: MD-HB894-2026, differs: "Zoning must allow mixed use within 0.5 miles of rail stations with at least hourly weekday service, only for rezonings or actions from October 1, 2026, outside areas zoned single family on January 1, 2026, and with no height or density floor except on State, Baltimore City or transit authority land in transportation use next to a station under an approved plan; HB 538 (2024) adds a 30% density bonus within three quarters of a mile only for projects with 15% affordable units."}
+  parking: {status: partial_state_law, ledger_id: MD-HB894-2026, differs: "No parking minimums only within 0.25 miles of rail stations with at least hourly weekday service, outside areas zoned single family on January 1, 2026, and a locality may keep them with a parking study from the last 3 years the Department of Transportation concurs in; HB 38 (2024) bars them within 0.25 miles of rail stations in Baltimore City only."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB 548 and SB 325 (2026) defer when impact fees are collected but do not cut them; the fee exemptions found (HB 453 of 2025, HB 1230 of 2025, SB 654 of 2024) are local."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Rendered every chaptered PDF read (111) with its drawn strike and underline rules marked word by word, and checked every quote against the text with struck words removed and for bracketed deleted law. Read HB 538, HB 1466, HB 548, HB 894, HB 723, HB 830, HB 765 and SB 654 line by line against their entries, and HB 258 (2026) and SB 471 (2023) in full; spot checked the numbers in the other readings (HB 7, HB 12, HB 390, HB 1167 and others) against the marked text. Passed titles were read by keyword nets over all 3,583 and a compact skim of the rest; five more texts were read through the guard (HB 38 of 2024, SB 371 of 2023, HB 222 and HB 272 of 2025, HB 254 of 2026) and HB 805 of 2026 was rechecked. Checked the five benchmark rows and the wording rules; no register_id is used."
+  corrections:
+    - "HB 538: the hearing limit and effective date quotes held struck words; re-quoted from inserted text only. January 1, 2025 is confirmed (October 1, 2024 struck). Reading now gives the limits per body (two before each of the governing body and planning commission, one before a historic commission and board of appeals), the conversion and 80 acre conditions for manufactured homes, the State land conditions, the 20% rail case and the health impact assessment for nonresidential zones; citation adds Housing and Community Development 2-201 and 2-204."
+    - "HB 1466: reading now notes the alley access exception, that the act does not require ADUs on every lot, and what counts as an unreasonable covenant limit; the ADU benchmark no longer says one ADU on lots."
+    - "HB 548: substantially complete was struck by amendment; the reading now says complete application, and the frozen rules and fee timing quotes, which held struck words, were replaced."
+    - "HB 894: citation corrected (Economic Development 5-707, 10-134 and new 5-709; the Local Government 20-128 section is void because chapters 590 and 591 took effect, and the Transportation change was struck); effective basis and the TOD and parking benchmarks now give the prospective rule and the single family exclusion."
+    - "HB 723: the threshold system was struck and replaced by 1 acre planted per acre cleared (half in priority funding areas); reading rewritten, bias changed from up to unknown, and the ratio quote, which held struck words, replaced."
+    - "HB 830, HB 765 and SB 654: quotes held struck or bracketed words and were replaced."
+    - "Added MD-SB471-2023 (larger construction sites: notice step before general permit coverage, 60 day notice on request; bias up) and MD-HB258-2026 (adjacent defined for critical area growth allocation; bias unknown), both set aside in the draft as changing no lever."
+    - "Added MD-HB38-2024 (no parking minimums near rail in Baltimore City; bias down) and MD-SB371-2023 (apartments count as commercial use in Baltimore waterfront districts near rail; bias down), found in the title read."
+    - "Screen result updated to twenty nine laws and the newly read texts."
+  verdict: passed

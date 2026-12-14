@@ -23,6 +23,7 @@ import { BustCoverage } from "./workspace/RangeContext.tsx";
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
+import { DataGradeCard, DataGradeTable, RangeHoldTable } from "./DataGrade.tsx";
 
 /** The public-budget scenarios a state page offers (current law and the five benchmarks). */
 const FISCAL_CHOICES: { id: string; label: string }[] = [
@@ -91,6 +92,7 @@ export function StatePanels() {
         </select>
       </label>
       {entry?.coverage && <p className="step-note" data-coverage={entry.coverage.level}>Coverage: {coverageText(entry.coverage)}</p>}
+      {!away && entry?.grade && <DataGradeCard name={entry.name} abbr={entry.abbr} grade={entry.grade} />}
       {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false}>{index?.not_covered?.find((x) => x.abbr === away) && <p data-coverage="not yet">{index.not_covered.find((x) => x.abbr === away)!.reason}</p>}</NotCovered>}
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
@@ -105,6 +107,7 @@ export function StatePanels() {
           {backtests(figs) && <p className="step-note">{FACT_LABELS.track}: {trackFact({ kind: "baseline", level: "state" }, { backtests: backtests(figs) })}</p>}
           <BustCoverage line={bustCoverage(figs)} className="step-note" />
           <BustCoverage line={stateCoverage(figs)} className="step-note" />
+          {figs && <p className="step-note"><a href="#range-hold">How the ranges held in calm and bust years</a>, in a table below.</p>}
           <FigureSources label="Show sources" meta={{
             id: "baseline", topic: "baseline",
             title: `${p.state}: homes likely permitted under current law`,
@@ -196,6 +199,8 @@ export function StatePanels() {
           }} />
         </section>
       </>}
+      <RangeHoldTable figs={figs} />
+      {index && <DataGradeTable index={index} base={BASE} />}
     </div>
   );
 }

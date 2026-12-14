@@ -1,0 +1,1248 @@
+{
+ "schema_version": 1,
+ "state": "Massachusetts",
+ "state_fips": "25",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 193rd General Court, 2023 to 2024, and the 194th General Court, 2025 to 2026): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title (868: 489 in the 193rd and 379 in the 194th General Court) read by hand for housing laws the rule missed. LegiScan links only introduced texts, which are not the law, so each passed match's chapter number was taken from LegiScan's history and its enacted session law read on the Legislature's own page (malegislature.gov/Laws/SessionLaws/Acts/<year>/Chapter<N>); no entry rests on an introduced text.",
+  "result": "No enacted act touches a lever the model runs for Massachusetts. Enacted acts that touch a housing lever the model does not run: H 4977 (Chapter 150 of the Acts of 2024, the Affordable Homes Act: ADUs by right in single family districts, lot merger relief, appeal standing and bonds, seasonal community bylaws, surplus state land for housing by right, conversion and homeownership credits, housing bonds); H 4104 (Chapter 50 of the Acts of 2023: larger housing credit caps and a local option tax exemption for affordable rentals); H 5077 (Chapter 248 of the Acts of 2024: the chapter 40V program opened to new construction and unused housing credits carried forward); H 5555 (Chapter 137 of the Acts of 2026, the fiscal 2027 budget: zoning changes to chapter 40A on nonconforming homes, permit protection and variances). Enacted but change no lever: the economic development act H 5100 (Chapter 238 of the Acts of 2024; capital items only, MassWorks grants limited to section 3A compliant towns); the climate act S 2967 (Chapter 239 of the Acts of 2024; energy facility siting, no housing rule); S 2954 (Chapter 214 of the Acts of 2024, a federal matching fund); H 62 (Chapter 2 of the Acts of 2025, extended pandemic measures); H 5005 (Chapter 285 of the Acts of 2026, a nature fund); H 43 (Chapter 7 of the Acts of 2023, the reorganization creating the housing executive office); H 4761 (Chapter 73 of the Acts of 2025; its section 68 rewrites the governance of the former South Weymouth air station, one site in three towns); the supplemental budgets H 58 (Chapter 2 of 2023), H 4033 (Chapter 26 of 2023), H 4204 (Chapter 77 of 2023), H 4582 (Chapter 88 of 2024), H 4799 (Chapter 206 of 2024), H 58 (Chapter 1 of 2025), H 4100 (Chapter 3 of 2025), H 4227 (Chapter 7 of 2025), H 4530 (Chapter 33 of 2025), S 2521 (Chapter 4 of 2025), S 2575 (Chapter 14 of 2025), H 5348 (Chapter 55 of 2026) and H 5470 (Chapter 101 of 2026), read with no housing rule found; and local acts for one city or town: H 2740 (Chapter 378 of 2024, a Lexington commercial linkage fee), H 4252 (Chapter 58 of 2025, Medford linkage), S 2714 (Chapter 315 of 2024, a Rochester liquor license matter despite its title), H 4679 (Chapter 370 of 2024), H 4076 (Chapter 126 of 2024), H 4439 (Chapter 85 of 2025), S 2141 (Chapter 72 of 2025), H 5552 (Chapter 272 of 2026), H 3722 (Chapter 228 of 2024, a Salem condominium conversion rule), H 1341 (Chapter 11 of 2024), H 3775 (Chapter 192 of 2024), H 4842 (Chapter 84 of 2026), H 3810 (Chapter 34 of 2024), H 3827 (Chapter 95 of 2024), H 3862 (Chapter 13 of 2023), H 3971 (Chapter 121 of 2024), H 4042 (Chapter 142 of 2024), H 4234 (Chapter 287 of 2024), H 4683 (Chapter 301 of 2024), H 4880 (Chapter 368 of 2024), H 4532 (Chapter 40 of 2025), H 5442 (Chapter 110 of 2026), H 4646 (Chapter 160 of 2024), H 5639 (Chapter 181 of 2026), H 3909 (Chapter 251 of 2026), H 4139 (Chapter 24 of 2025), H 4186 and H 4378 (Chapters 223 and 224 of 2026), S 2652 (Chapter 80 of 2026). Gap: the general appropriation acts for fiscal 2024, 2025 and 2026 (H 4040, Chapter 28 of 2023; H 4800, Chapter 140 of 2024; H 4000, Chapter 9 of 2025, chapter numbers from the reviewer's knowledge, not from a record) are not among LegiScan's passed bills for the window, so the guard refused them: fetch-extra (not a passed bill in the kept master lists) and fetch-url on their session law pages (no bill record). Their outside sections were not read, a refusal recorded as final; the fiscal 2027 act was read."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "malegislature.gov": {
+    "host": "malegislature.gov",
+    "robots_url": "https://malegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T21:55:26Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 57,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "193rd General Court",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 8177,
+    "passed_bills": 489,
+    "title_screen_matches": 226,
+    "passed_matches": 14
+   },
+   {
+    "name": "194th General Court",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 9049,
+    "passed_bills": 379,
+    "title_screen_matches": 266,
+    "passed_matches": 10
+   }
+  ],
+  "texts_read": {
+   "2023-H1341": {
+    "number": "H 1341",
+    "title": "Authorizing the town of Reading to dissolve its Affordable Housing Trust Fund",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter11"
+   },
+   "2023-H2740": {
+    "number": "H 2740",
+    "title": "To establish a surcharge on specific commercial development activities for the purpose of funding the creation of community housing",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law, a surcharge on commercial development for community housing (fee)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter378"
+   },
+   "2023-H320": {
+    "number": "H 320",
+    "title": "To amend special legislation to pursue five (5) additional alcohol pouring licenses in Hudson's C-1 Zoning District",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Bills/193/H320.pdf"
+   },
+   "2023-H3722": {
+    "number": "H 3722",
+    "title": "Relative to a condominium conversion ordinance in the city of Salem",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, condominium conversion ordinance",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter228"
+   },
+   "2023-H3775": {
+    "number": "H 3775",
+    "title": "Reorganizing the Lexington Housing Assistance Board, Inc",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter192"
+   },
+   "2023-H3810": {
+    "number": "H 3810",
+    "title": "Dissolving the Hampshire County Regional Housing Authority and incorporating its functions into the Northampton Housing Authority",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter34"
+   },
+   "2023-H3827": {
+    "number": "H 3827",
+    "title": "Amending the membership of the Housing Commission in the town of Lincoln",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter95"
+   },
+   "2023-H3862": {
+    "number": "H 3862",
+    "title": "Providing for the terms of certain bonds to provide for a program of housing, community development, economic opportunities, support for local governments, increased innovation and job creation to be issued by the Commonwealth",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter13"
+   },
+   "2023-H3971": {
+    "number": "H 3971",
+    "title": "Establishing attainable housing and Chatham elementary school special revenue accounts for the town of Chatham",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter121"
+   },
+   "2023-H4033": {
+    "number": "H 4033",
+    "title": "Making appropriations for the fiscal year 2023 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter26"
+   },
+   "2023-H4042": {
+    "number": "H 4042",
+    "title": "Facilitating the appropriation and expenditure of community preservation funds for community housing purposes in the town of Wellesley",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter142"
+   },
+   "2023-H4076": {
+    "number": "H 4076",
+    "title": "Enhancing the Historic Beacon Hill District",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, historic district rules (land use)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter126"
+   },
+   "2023-H4104": {
+    "number": "H 4104",
+    "title": "To improve the Commonwealth’s competitiveness, affordability, and equity",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law of the 2023 tax act (housing tax credits)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter50"
+   },
+   "2023-H4204": {
+    "number": "H 4204",
+    "title": "Making appropriations for the fiscal year 2023 for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter77"
+   },
+   "2023-H4234": {
+    "number": "H 4234",
+    "title": "Relative to the fair housing ordinance of the city of Cambridge",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter287"
+   },
+   "2023-H43": {
+    "number": "H 43",
+    "title": "To create the executive office of housing and livable communities and to rename the Executive Office of Economic Development",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter7"
+   },
+   "2023-H4582": {
+    "number": "H 4582",
+    "title": "Making appropriations for the fiscal year 2024 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter88"
+   },
+   "2023-H4646": {
+    "number": "H 4646",
+    "title": "Authorizing the town of Nantucket to convey certain land situated in the town of Nantucket held for open space, recreational or conservation purposes to the Nantucket Islands Land Bank for the purposes pursuant to its legislation",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter160"
+   },
+   "2023-H4679": {
+    "number": "H 4679",
+    "title": "Relative to bidding requirements for certain affordable projects in the town of Westborough",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, bidding rules for affordable housing projects",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter370"
+   },
+   "2023-H4683": {
+    "number": "H 4683",
+    "title": "Amending the town charter in the town of Grafton relative to the town school committee and the Grafton housing authority",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter301"
+   },
+   "2023-H4799": {
+    "number": "H 4799",
+    "title": "Making appropriations for the fiscal year 2024 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter206"
+   },
+   "2023-H4880": {
+    "number": "H 4880",
+    "title": "Relative to the expansion of a branch of the Boston Public Library within an affordable housing development in the West End Neighborhood of the downtown sections of the city of Boston",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter368"
+   },
+   "2023-H4977": {
+    "number": "H 4977",
+    "title": "Relative to the Affordable Homes Act",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law of the Affordable Homes Act (ADUs, zoning, housing programs)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150"
+   },
+   "2023-H5077": {
+    "number": "H 5077",
+    "title": "Making appropriations for the fiscal year 2024 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter248"
+   },
+   "2023-H5100": {
+    "number": "H 5100",
+    "title": "Relative to strengthening Massachusetts’ economic leadership",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law of the 2024 economic development act (possible housing sections)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter238"
+   },
+   "2023-H58": {
+    "number": "H 58",
+    "title": "Making appropriations for the Fiscal Year 2023 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter2"
+   },
+   "2023-S2714": {
+    "number": "S 2714",
+    "title": "Amending the Cranberry Highway Smart Growth Overlay District",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, a smart growth overlay district (zoning)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter315"
+   },
+   "2023-S2954": {
+    "number": "S 2954",
+    "title": "To provide for competitiveness and infrastructure investment in Massachusetts",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, possible housing or land use sections",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter214"
+   },
+   "2023-S2967": {
+    "number": "S 2967",
+    "title": "Promoting a clean energy grid, advancing equity and protecting ratepayers",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law of the 2024 climate act (possible siting or building code sections)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter239"
+   },
+   "2025-H3909": {
+    "number": "H 3909",
+    "title": "Authorizing the Provincetown year-round market rate rental housing trust to acquire year-round housing occupancy restrictions",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter251"
+   },
+   "2025-H4100": {
+    "number": "H 4100",
+    "title": "Making appropriations for the fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects.",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter3"
+   },
+   "2025-H4139": {
+    "number": "H 4139",
+    "title": "Authorizing the town of Wellesley to dissolve its Housing Development Corporation",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter24"
+   },
+   "2025-H4186": {
+    "number": "H 4186",
+    "title": "Relative to Affordable Housing Trust Fund of the town of Edgartown",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter223"
+   },
+   "2025-H4227": {
+    "number": "H 4227",
+    "title": "Making appropriations for the fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter7"
+   },
+   "2025-H4252": {
+    "number": "H 4252",
+    "title": "Updating the linkage exaction program in the city of Medford",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, a linkage exaction (development fee)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter58"
+   },
+   "2025-H4378": {
+    "number": "H 4378",
+    "title": "Relative to affordable housing trust fund of the town of West Tisbury",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter224"
+   },
+   "2025-H4439": {
+    "number": "H 4439",
+    "title": "Providing a simplified procedure for the layout and acceptance of subdivision roads in the City of Marlborough",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, subdivision road acceptance",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter85"
+   },
+   "2025-H4530": {
+    "number": "H 4530",
+    "title": "Making appropriations for fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter33"
+   },
+   "2025-H4532": {
+    "number": "H 4532",
+    "title": "Relative to certain affordable housing and branch library space in the Dorchester section of the city of Boston",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter40"
+   },
+   "2025-H4761": {
+    "number": "H 4761",
+    "title": "Making appropriations for the fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter73"
+   },
+   "2025-H4842": {
+    "number": "H 4842",
+    "title": "To clarify the organization of the Lexington Housing Assistance Board",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter84"
+   },
+   "2025-H5005": {
+    "number": "H 5005",
+    "title": "To protect water and nature",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted law, check for land use effects",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter285"
+   },
+   "2025-H5348": {
+    "number": "H 5348",
+    "title": "Making appropriations for the fiscal year 2026 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter55"
+   },
+   "2025-H5442": {
+    "number": "H 5442",
+    "title": "Relative to certain affordable housing and cultural space in the Brighton section of the city of Boston",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter110"
+   },
+   "2025-H5470": {
+    "number": "H 5470",
+    "title": "Making appropriations for the fiscal year 2026 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter101"
+   },
+   "2025-H5552": {
+    "number": "H 5552",
+    "title": "Releasing certain land use restrictions held by the commonwealth in the city of Revere",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law, release of land use restrictions",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter272"
+   },
+   "2025-H5555": {
+    "number": "H 5555",
+    "title": "Making appropriations for the fiscal year 2027 for the maintenance of the departments, boards, commissions, institutions, and certain activities of the commonwealth, for interest, sinking fund, and serial bond requirements, and for certain permanent improvements",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137"
+   },
+   "2025-H5639": {
+    "number": "H 5639",
+    "title": "Authorizing the town of Nantucket conservation commission to convey a certain parcel of land situated in the town for purposes of conveyance to the town of Nantucket under the care, custody, management and control of the select board and the town of Nantucket to convey certain land in the town of Nantucket held for open space, passive recreation or conservation purposes to the Nantucket Islands Land Bank for the purposes pursuant to its enabling legislation for open space, conservation and passive recreation purposes",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter181"
+   },
+   "2025-H58": {
+    "number": "H 58",
+    "title": "Making appropriations for fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter1"
+   },
+   "2025-H62": {
+    "number": "H 62",
+    "title": "Relative to extending certain COVID-19 measures adopted during the state of emergency",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, extension of COVID-era measures (possible permit extensions)",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter2"
+   },
+   "2025-S2141": {
+    "number": "S 2141",
+    "title": "Relative to amending certain use restrictions for the Foxborough State Hospital",
+    "screened_by": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number; final text from the legislature's own page: enacted session law, use restrictions on former state hospital land",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter72"
+   },
+   "2025-S2521": {
+    "number": "S 2521",
+    "title": "Making appropriations for the fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter4"
+   },
+   "2025-S2575": {
+    "number": "S 2575",
+    "title": "Making appropriations for the fiscal year 2025 to provide for supplementing certain existing appropriations and for certain other activities and projects",
+    "screened_by": "budget acts: check outside sections for zoning or housing supply rules; final text from the legislature's own page: enacted budget act: check outside sections for housing supply rules",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter14"
+   },
+   "2025-S2652": {
+    "number": "S 2652",
+    "title": "Authorizing the city of Taunton to establish a separate billing rate for water supplied to manufactured housing communities",
+    "screened_by": "title screen; final text from the legislature's own page: enacted session law of a screened housing title, to judge whether it changes a supply lever",
+    "verdict": "read",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter80"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T00:24:13Z",
+    "bills": [
+     "2023-H4977",
+     "2023-H4104",
+     "2023-H5100",
+     "2023-S2954",
+     "2023-S2967",
+     "2023-S2714",
+     "2023-H4679",
+     "2023-H4076",
+     "2025-H4252",
+     "2025-H4439",
+     "2025-H5005",
+     "2025-S2141",
+     "2023-H3722",
+     "2025-H62",
+     "2025-H5555"
+    ],
+    "why": "passed titles that may touch housing supply (zoning, ADUs, fees, tax credits, land use); need the bill record and chapter number"
+   },
+   {
+    "utc": "2026-12-13T00:24:51Z",
+    "bills": [
+     "2023-H4977"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150",
+    "why": "enacted session law of the Affordable Homes Act (ADUs, zoning, housing programs)"
+   },
+   {
+    "utc": "2026-12-13T00:25:02Z",
+    "bills": [
+     "2023-H4104"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter50",
+    "why": "enacted session law of the 2023 tax act (housing tax credits)"
+   },
+   {
+    "utc": "2026-12-13T00:25:08Z",
+    "bills": [
+     "2023-H5100"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter238",
+    "why": "enacted session law of the 2024 economic development act (possible housing sections)"
+   },
+   {
+    "utc": "2026-12-13T00:25:13Z",
+    "bills": [
+     "2023-S2954"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter214",
+    "why": "enacted session law, possible housing or land use sections"
+   },
+   {
+    "utc": "2026-12-13T00:25:18Z",
+    "bills": [
+     "2023-S2967"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter239",
+    "why": "enacted session law of the 2024 climate act (possible siting or building code sections)"
+   },
+   {
+    "utc": "2026-12-13T00:25:24Z",
+    "bills": [
+     "2023-S2714"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter315",
+    "why": "enacted session law, a smart growth overlay district (zoning)"
+   },
+   {
+    "utc": "2026-12-13T00:25:28Z",
+    "bills": [
+     "2023-H4679"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter370",
+    "why": "enacted session law, bidding rules for affordable housing projects"
+   },
+   {
+    "utc": "2026-12-13T00:25:34Z",
+    "bills": [
+     "2023-H4076"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter126",
+    "why": "enacted session law, historic district rules (land use)"
+   },
+   {
+    "utc": "2026-12-13T00:25:39Z",
+    "bills": [
+     "2025-H4252"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter58",
+    "why": "enacted session law, a linkage exaction (development fee)"
+   },
+   {
+    "utc": "2026-12-13T00:25:47Z",
+    "bills": [
+     "2025-H4439"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter85",
+    "why": "enacted session law, subdivision road acceptance"
+   },
+   {
+    "utc": "2026-12-13T00:25:58Z",
+    "bills": [
+     "2025-H5005"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter285",
+    "why": "enacted law, check for land use effects"
+   },
+   {
+    "utc": "2026-12-13T00:26:08Z",
+    "bills": [
+     "2025-S2141"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter72",
+    "why": "enacted session law, use restrictions on former state hospital land"
+   },
+   {
+    "utc": "2026-12-13T00:26:15Z",
+    "bills": [
+     "2023-H3722"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter228",
+    "why": "enacted session law, condominium conversion ordinance"
+   },
+   {
+    "utc": "2026-12-13T00:26:24Z",
+    "bills": [
+     "2025-H62"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter2",
+    "why": "enacted session law, extension of COVID-era measures (possible permit extensions)"
+   },
+   {
+    "utc": "2026-12-13T00:26:33Z",
+    "bills": [
+     "2023-H2740"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter378",
+    "why": "enacted session law, a surcharge on commercial development for community housing (fee)"
+   },
+   {
+    "utc": "2026-12-13T00:26:45Z",
+    "bills": [
+     "2025-H5552"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter272",
+    "why": "enacted session law, release of land use restrictions"
+   },
+   {
+    "utc": "2026-12-13T00:28:11Z",
+    "bills": [
+     "2023-H1341"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter11",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:17Z",
+    "bills": [
+     "2023-H3775"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter192",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:23Z",
+    "bills": [
+     "2023-H3810"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter34",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:28Z",
+    "bills": [
+     "2023-H3827"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter95",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:34Z",
+    "bills": [
+     "2023-H3862"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter13",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:40Z",
+    "bills": [
+     "2023-H3971"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter121",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:46Z",
+    "bills": [
+     "2023-H4042"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter142",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:51Z",
+    "bills": [
+     "2023-H4234"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter287",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:28:58Z",
+    "bills": [
+     "2023-H4683"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter301",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:03Z",
+    "bills": [
+     "2023-H4880"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter368",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:08Z",
+    "bills": [
+     "2023-H4646"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter160",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:15Z",
+    "bills": [
+     "2025-H3909"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter251",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:22Z",
+    "bills": [
+     "2025-H4139"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter24",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:27Z",
+    "bills": [
+     "2025-H4186"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter223",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:36Z",
+    "bills": [
+     "2025-H4378"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter224",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:41Z",
+    "bills": [
+     "2025-H4532"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter40",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:46Z",
+    "bills": [
+     "2025-H4842"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter84",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:51Z",
+    "bills": [
+     "2025-H5442"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter110",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:29:58Z",
+    "bills": [
+     "2025-H5639"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter181",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:30:04Z",
+    "bills": [
+     "2025-S2652"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter80",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:30:09Z",
+    "bills": [
+     "2023-H43"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter7",
+    "why": "enacted session law of a screened housing title, to judge whether it changes a supply lever"
+   },
+   {
+    "utc": "2026-12-13T00:32:24Z",
+    "bills": [
+     "2023-H58",
+     "2023-H4033",
+     "2023-H4204",
+     "2023-H4582",
+     "2023-H4799",
+     "2023-H5077",
+     "2025-H58",
+     "2025-H4100",
+     "2025-H4227",
+     "2025-H4530",
+     "2025-H4761",
+     "2025-H5348",
+     "2025-H5470",
+     "2025-S2521",
+     "2025-S2575"
+    ],
+    "why": "budget acts: check outside sections for zoning or housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:32:41Z",
+    "bills": [
+     "2023-H58"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter2",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:32:46Z",
+    "bills": [
+     "2023-H4033"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter26",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:32:51Z",
+    "bills": [
+     "2023-H4204"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter77",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:32:57Z",
+    "bills": [
+     "2023-H4582"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter88",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:02Z",
+    "bills": [
+     "2023-H4799"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter206",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:08Z",
+    "bills": [
+     "2023-H5077"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter248",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:13Z",
+    "bills": [
+     "2025-H58"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter1",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:18Z",
+    "bills": [
+     "2025-H4100"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter3",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:23Z",
+    "bills": [
+     "2025-H4227"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter7",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:28Z",
+    "bills": [
+     "2025-H4530"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter33",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:34Z",
+    "bills": [
+     "2025-H4761"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter73",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:39Z",
+    "bills": [
+     "2025-H5348"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter55",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:44Z",
+    "bills": [
+     "2025-H5470"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter101",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:49Z",
+    "bills": [
+     "2025-S2521"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter4",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:33:54Z",
+    "bills": [
+     "2025-S2575"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2025/Chapter14",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   },
+   {
+    "utc": "2026-12-13T00:34:00Z",
+    "bills": [
+     "2025-H5555"
+    ],
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
+    "why": "enacted budget act: check outside sections for housing supply rules"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the enacted session laws on malegislature.gov; no site refused a read. On 2026-12-13 the guard itself refused three reads asked by the reviewer (the fiscal 2024 to 2026 general appropriation acts, which have no bill record in the kept lists)."
+ },
+ "laws": [
+  {
+   "id": "MA-H4977-2024",
+   "law": "H 4977 (2024), the Affordable Homes Act",
+   "citation": "Chapter 150 of the Acts of 2024 (H 4977); the ADU rule is added to section 3 of chapter 40A by section 8 and the ADU definition to section 1A by section 7",
+   "session_law": "Chapter 150 of the Acts of 2024",
+   "status": "enacted",
+   "enacted": "2024-08-06",
+   "effective_date": "2025-02-02",
+   "effective_basis": "Signed August 6, 2024 (LegiScan history and the session law's approval line), an emergency law in force on approval under its preamble. Section 143 puts section 8, the ADU rule, in force 180 days after the act's effective date, which is February 2, 2025, the date used here. The conversion and homeownership credits apply to tax years from January 1, 2025 (section 140).",
+   "reach": "every city and town for the ADU rule (zoning in single family residential districts statewide); seasonal communities designated under the act for the undersized lot and tiny house bylaws; cities and towns where the state conveys surplus land for housing; the credits and programs are statewide by application",
+   "mandate": "mandate",
+   "levers": [
+    "adu",
+    "parking",
+    "land_use",
+    "approval_process",
+    "housing_tax_credit",
+    "office_conversion",
+    "public_land",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From February 2, 2025 no zoning ordinance or bylaw may prohibit, unreasonably restrict or require a special permit for one ADU (no larger than half the main home or 900 square feet) in a single family district; towns may apply reasonable rules on site plans, setbacks, bulk, height and short term rentals, may not require owner occupancy, and may require at most one parking space, none within half a mile of a rail, subway, ferry or bus station. The act also protects some adjacent lots from merger, tightens standing for appeals of permits with an optional bond, requires designated seasonal communities to allow undersized lots and tiny houses, allows housing by right on surplus state land it conveys, and creates conversion and homeownership credits and housing programs.",
+   "source": {
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150",
+    "retrieved": "2026-12-13",
+    "sha256": "7cff5e2a7f5c892a12c5dce186d44371150de9ed4eaaf23e90a3212cd9461547",
+    "text_path": "bills/sources/MA_2023_H4977_excerpt_MA-H4977-2024_w.txt",
+    "text_sha256": "4e421eec5ebe4bf3b028b425b985263c2066653bda8c90ab9a218ba201c2a4a4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 240 of 842 lines (any line holding a word the repository rules keep out is left out)",
+    "full_text_sha256": "8d7f37f746a7b686eb40659823b2743a4b4b2ced046b8adb11026c2cf1b7b9e0"
+   },
+   "quotes": [
+    {
+     "what": "ADU by right",
+     "citation": {
+      "page": 1,
+      "line": 320,
+      "page_end": 1,
+      "line_end": 320,
+      "quote": "No zoning ordinance or by-law shall prohibit, unreasonably restrict or require a special permit"
+     }
+    },
+    {
+     "what": "no owner occupancy",
+     "citation": {
+      "page": 1,
+      "line": 320,
+      "page_end": 1,
+      "line_end": 320,
+      "quote": "shall not require owner occupancy of either the accessory dwelling unit"
+     }
+    },
+    {
+     "what": "parking cap",
+     "citation": {
+      "page": 1,
+      "line": 320,
+      "page_end": 1,
+      "line_end": 320,
+      "quote": "not more than 1 additional parking space shall be required"
+     }
+    },
+    {
+     "what": "ADU rule start",
+     "citation": {
+      "page": 1,
+      "line": 704,
+      "page_end": 1,
+      "line_end": 704,
+      "quote": "Sections 8, 46, 48 and 49 shall take effect 180 days"
+     }
+    }
+   ],
+   "reason": "The model has no ADU lever for Massachusetts, and the act's other parts (lot merger relief, appeal standing and bonds, seasonal community bylaws, surplus state land by right, conversion and homeownership credits, bond funded programs) match no lever the model runs. Likely bias: down (one ADU allowed by right on single family lots statewide from February 2025, which the trend shows only in part).",
+   "bias": "down"
+  },
+  {
+   "id": "MA-H4104-2023",
+   "law": "H 4104 (2023), the tax relief act",
+   "citation": "Chapter 50 of the Acts of 2023 (H 4104); amends section 6 (subsection (q)) and section 6I of chapter 62, sections 31H and 38BB of chapter 63, and adds section 5O to chapter 59",
+   "session_law": "Chapter 50 of the Acts of 2023",
+   "status": "enacted",
+   "enacted": "2023-10-04",
+   "effective_date": "2024-01-01",
+   "effective_basis": "Signed October 4, 2023 (LegiScan history and the session law's approval line). Section 49 applies the act to taxable years from January 1, 2023 except as otherwise specified, and section 45 puts the new credit cap of section 19 in force on January 1, 2024, the date used here; section 42 sets the 2023 amount.",
+   "reach": "housing projects awarded state credits (statewide, by application); the property tax exemption only in cities and towns that accept it",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit",
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Raises the yearly cap of the housing development credit under subsection (q) of section 6 of chapter 62 and section 38BB of chapter 63 to $30 million from 2024 ($57 million in 2023) and the yearly figure of the credit in section 6I of chapter 62 and section 31H of chapter 63 from $40 million to $60 million. It also lets a city or town that accepts it exempt from property tax homes rented year round at affordable rates to households at or below 200 percent of area median income.",
+   "source": {
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter50",
+    "retrieved": "2026-12-13",
+    "sha256": "94ec38675f64f5b35fa3de8fe1e9484465a05683d49ed05d3d13b2879afd515d",
+    "text_path": "bills/sources/MA_2023_H4104.txt",
+    "text_sha256": "bbc71134eec02a96f8dedb3ae112e0488dd77fd1b837de04cce0e4a918c76ff7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "credit cap",
+     "citation": {
+      "page": 1,
+      "line": 219,
+      "page_end": 1,
+      "line_end": 219,
+      "quote": "(5) EOHLC may authorize not more than $30,000,000 in credits annually under this subsection"
+     }
+    },
+    {
+     "what": "local option exemption",
+     "citation": {
+      "page": 1,
+      "line": 200,
+      "page_end": 1,
+      "line_end": 200,
+      "quote": "may establish a property tax exemption for real property classified as Class One"
+     }
+    },
+    {
+     "what": "cap start",
+     "citation": {
+      "page": 1,
+      "line": 321,
+      "page_end": 1,
+      "line_end": 321,
+      "quote": "SECTION 45. Sections 19, 22 and 33 shall take effect on January 1, 2024."
+     }
+    }
+   ],
+   "reason": "State housing credits the model's housing tax credit line does not include (that line is built but not adopted), and a local option tax exemption; the model has no tax abatement lever. Likely bias: down (small: larger yearly credit caps).",
+   "bias": "down"
+  },
+  {
+   "id": "MA-H5077-2024",
+   "law": "H 5077 (2024), fiscal 2024 closeout supplemental budget",
+   "citation": "Chapter 248 of the Acts of 2024 (H 5077); sections 11 and 12 amend sections 1 and 4 of chapter 40V, sections 13 and 16 amend section 6 (q)(5) of chapter 62 and section 38BB (5) of chapter 63",
+   "session_law": "Chapter 248 of the Acts of 2024",
+   "status": "enacted",
+   "enacted": "2024-12-04",
+   "effective_date": "2024-12-04",
+   "effective_basis": "Signed December 4, 2024 (LegiScan history and the session law's approval line), an emergency law in force on approval under its preamble.",
+   "reach": "housing projects in the chapter 40V program and those awarded the housing development credit (statewide, by application)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Opens the chapter 40V housing program to residential new construction as well as rehabilitation, and lets housing development credits not authorized in one year be added to the amount the housing office may authorize in later years.",
+   "source": {
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter248",
+    "retrieved": "2026-12-13",
+    "sha256": "122f3769b53406d8a316f4302c0a4bda0ac5761c957b45513fce1513e75306fa",
+    "text_path": "bills/sources/MA_2023_H5077_excerpt_MA-H5077-2024_w.txt",
+    "text_sha256": "9cac1451648b50986b8ca7ee2738b087b72484b5e3eb66f9429ccef4a93e875b",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 243 of 663 lines (any line holding a word the repository rules keep out is left out)",
+    "full_text_sha256": "f89978a1b4ed68bf8753f0c659ba3fdc163d567b3f8e3db3d9f04d4969db7df4"
+   },
+   "quotes": [
+    {
+     "what": "40V new construction",
+     "citation": {
+      "page": 1,
+      "line": 358,
+      "page_end": 1,
+      "line_end": 358,
+      "quote": "SECTION 11. Section 1 of chapter 40V of the General Laws"
+     }
+    },
+    {
+     "what": "credit carryover",
+     "citation": {
+      "page": 1,
+      "line": 360,
+      "page_end": 1,
+      "line_end": 360,
+      "quote": "SECTION 13. Paragraph (5) of subsection (q) of section 6 of chapter 62"
+     }
+    },
+    {
+     "what": "approval",
+     "citation": {
+      "page": 1,
+      "line": 528,
+      "page_end": 1,
+      "line_end": 528,
+      "quote": "Approved, December 4, 2024."
+     }
+    }
+   ],
+   "reason": "A wider set of projects for the chapter 40V program and a carryover of unused housing credits; the model's housing tax credit line does not include them (that line is built but not adopted). Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "MA-H5555-2026",
+   "law": "H 5555 (2026), fiscal 2027 general appropriation act, outside sections 40 to 49",
+   "citation": "Chapter 137 of the Acts of 2026 (H 5555); sections 40 to 49 amend sections 5, 6, 10 and 11 of chapter 40A",
+   "session_law": "Chapter 137 of the Acts of 2026",
+   "status": "enacted",
+   "enacted": "2026-07-09",
+   "effective_date": "2026-07-01",
+   "effective_basis": "Signed July 9, 2026 (LegiScan history and the session law's approval line), an emergency law; section 135 makes the act take effect on July 1, 2026 except as otherwise provided, the date used here. No veto of sections 40 to 49 shows on the Legislature's page.",
+   "reach": "every city and town's zoning under chapter 40A (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Homes that do not conform to zoning only because of lot size or shape, frontage, lot coverage or floor area ratio may be extended or altered as of right if the work meets current height, story and setback rules, and building permits are protected from later zoning changes if work starts within 24 months of the last permit, tolled while other permits are sought. A variance may now be granted for a practical difficulty, weighing the interest in housing production, and a use variance for residential use no longer needs a local bylaw that allows use variances. Older lots protected from later increases in lot area and frontage rules are no longer limited to single and two family use, and notices may be sent electronically.",
+   "source": {
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2026/Chapter137",
+    "retrieved": "2026-12-13",
+    "sha256": "48d308a7440f48b432d1b0fde543ab1a19bc21433c3e90ac01343bafb3b5fdf5",
+    "text_path": "bills/sources/MA_2025_H5555_excerpt_MA-H5555-2026_w.txt",
+    "text_sha256": "438388b4288edaa4e7c042bb84edcd7248c143eb04269ab8cc86d6719744fc87",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 248 of 5257 lines (any line holding a word the repository rules keep out is left out)",
+    "full_text_sha256": "c094bc3132f34f096bed256bd7806cbb4b3f9525dbf99d2822ae485ad2141be8"
+   },
+   "quotes": [
+    {
+     "what": "nonconforming homes",
+     "citation": {
+      "page": 1,
+      "line": 4899,
+      "page_end": 1,
+      "line_end": 4899,
+      "quote": "may be extended or altered as of right, without the need for a finding"
+     }
+    },
+    {
+     "what": "permit protection",
+     "citation": {
+      "page": 1,
+      "line": 4902,
+      "page_end": 1,
+      "line_end": 4902,
+      "quote": "commenced not more than 24 months after the issuance of the last permit"
+     }
+    },
+    {
+     "what": "variance standard",
+     "citation": {
+      "page": 1,
+      "line": 4906,
+      "page_end": 1,
+      "line_end": 4906,
+      "quote": "including the interest in supporting the production of housing"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 1,
+      "line": 5121,
+      "page_end": 1,
+      "line_end": 5121,
+      "quote": "Except as otherwise provided, this act shall take effect on July 1, 2026."
+     }
+    }
+   ],
+   "reason": "Zoning procedure changes (nonconforming homes altered as of right, a longer and tolled permit protection period, a variance standard that weighs housing and allows residential use variances, wider protection of older lots) the model has no lever for. Likely bias: down (small, in force after the trend years).",
+   "bias": "down"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-13",
+  "checked": "Every passed title of the window (868) read again by hand; every enacted session law text searched for amendments to chapters 40A, 40B, 40R, 40V and 40Y, accessory dwelling units, section 3A and the housing credits, and each hit read. Every entry rests on the enacted session law on malegislature.gov, not an introduced text (the only introduced text kept, H 320 of 2023, is a liquor license act and no entry). Each reading and quote checked against its session law: Chapter 150 of 2024 sections 7, 8, 140 and 143 (ADU size half the home or 900 square feet, no owner occupancy, one parking space at most and none within 0.5 miles of a station, in force 180 days after August 6, 2024, which is February 2, 2025); Chapter 50 of 2023 sections 3, 19, 23, 30, 33, 42 and 45 ($30 million cap from 2024, $57 million in 2023, $40 million to $60 million, the 200 percent of median income limit); Chapter 248 of 2024 sections 11 to 16; Chapter 137 of 2026 sections 40 to 49 and 135. The ADU benchmark stays state_law: the rule binds every city and town's single family districts, wider than Washington's HB 1337 (urban growth areas only), which its review also kept as state_law, while Colorado and Rhode Island used partial for laws limited to some places or lots. The fiscal 2024, 2025 and 2026 general appropriation acts were tried through fetch-extra and fetch-url and refused by the guard (no bill record).",
+  "verdict": "passed",
+  "corrections": [
+   "MA-H5555-2026: the reading left out that the new section 10 allows use variances for residential use without a local bylaw allowing them, and that section 46 widens the protection of older lots beyond single and two family use; both added, with electronic notice.",
+   "Screen result and access_reading: recorded that the fiscal 2024 to 2026 general appropriation acts were refused by the guard (fetch-extra: not a passed bill in the kept master lists; fetch-url: no bill record), so their outside sections remain unread.",
+   "Checked and left as drafted: MA-H4977-2024, MA-H4104-2023 and MA-H5077-2024 readings, dates and quotes match their session laws; Chapter 88 of 2024 (H 4582) adds only outdoor dining approvals to chapter 40A and stays in the no lever list."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "state_law",
+   "ledger_id": "MA-H4977-2024",
+   "differs": "One ADU by right in single family residential districts statewide from February 2, 2025, no larger than half the main home or 900 square feet; towns may still apply reasonable site plan, setback, bulk, height and short term rental rules, and a second ADU needs a special permit.",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Chapter 150 of the Acts of 2024 (H 4977); the ADU rule is added to section 3 of chapter 40A by section 8 and the ADU definition to section 1A by section 7",
+   "effective_date": "2025-02-02",
+   "fetched": true,
+   "source_url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. Chapter 150 of 2024 protects some adjacent lots from merger for single family homes and asks designated seasonal communities to allow undersized lots; neither allows two to four units on residential lots generally."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. Chapter 150 of 2024 caps parking for ADUs only (one space, none within half a mile of a station)."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "applied_laws": []
+ }
+}

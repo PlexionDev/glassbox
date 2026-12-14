@@ -158,6 +158,9 @@ TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new
                     r"""|import\(\s*["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']\s*\)""")
 TS_ALLOW = {
     "tests/app/record-lane.test.ts": ("names sendBeacon only to assert the record pages never send anything", None),
+    "app/public/sw.js": ("offline mode: the service worker passes through GET requests for the app's own origin and path only "
+                         "(it returns early for any other origin), caching each reply for offline use; no custom headers, no telemetry", ["fetch(", "fetch("]),
+    "tests/app/offline.test.ts": ("names sendBeacon only to assert the offline worker never sends anything", None),
     "app/lib/loader.ts": ("fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom "
                           "headers; the browser sets its own agent; no telemetry", ["fetch("]),
     "app/src/components/MarketContext.tsx": ("the market context tab reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "

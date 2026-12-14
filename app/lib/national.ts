@@ -12,19 +12,19 @@
  * Inputs/outputs: plain JSON values; no I/O.
  */
 import type { HeroBundle } from "./hero.ts";
-import { formatCount } from "./stats.ts";
-import type { Coverage, CoverageIndex } from "./coverage.ts";
+import { formatCount, formatWhole } from "./stats.ts";
+import type { Coverage, CoverageIndex, DataGrade } from "./coverage.ts";
 
 /** Lower bounds of classes 1 to 4 (class 0 is everything below the first). Fixed: they do not follow the data. */
 export const NATIONAL_BREAKS = [25_000, 50_000, 100_000, 250_000] as const;
 
 export interface NationalClass { index: number; label: string }
 export const NATIONAL_CLASSES: NationalClass[] = [
-  { index: 0, label: `Under ${formatCount(NATIONAL_BREAKS[0])}` },
-  { index: 1, label: `${formatCount(NATIONAL_BREAKS[0])} to ${formatCount(NATIONAL_BREAKS[1] - 1)}` },
-  { index: 2, label: `${formatCount(NATIONAL_BREAKS[1])} to ${formatCount(NATIONAL_BREAKS[2] - 1)}` },
-  { index: 3, label: `${formatCount(NATIONAL_BREAKS[2])} to ${formatCount(NATIONAL_BREAKS[3] - 1)}` },
-  { index: 4, label: `${formatCount(NATIONAL_BREAKS[3])} or more` },
+  { index: 0, label: `Under ${formatWhole(NATIONAL_BREAKS[0])}` },
+  { index: 1, label: `${formatWhole(NATIONAL_BREAKS[0])} to ${formatWhole(NATIONAL_BREAKS[1] - 1)}` },
+  { index: 2, label: `${formatWhole(NATIONAL_BREAKS[1])} to ${formatWhole(NATIONAL_BREAKS[2] - 1)}` },
+  { index: 3, label: `${formatWhole(NATIONAL_BREAKS[2])} to ${formatWhole(NATIONAL_BREAKS[3] - 1)}` },
+  { index: 4, label: `${formatWhole(NATIONAL_BREAKS[3])} or more` },
 ];
 
 export function classOf(median: number): number {
@@ -44,6 +44,8 @@ export interface NationalRow {
   hasPages: boolean;
   /** D-460 (states lane): the state's coverage label from bundles/index.json, or why it has none (not covered). */
   coverage?: Coverage | null; notCovered?: string | null;
+  /** D-535: the state's A, B or C data grade from bundles/index.json (null when not covered). */
+  grade?: DataGrade | null;
 }
 
 export function nationalRows(h: HeroBundle, index?: CoverageIndex | null): NationalRow[] {
@@ -54,7 +56,7 @@ export function nationalRows(h: HeroBundle, index?: CoverageIndex | null): Natio
       abbr: b.abbr, name: b.name, p10: b.p10, p50: b.p50, p90: b.p90, cls: classOf(b.p50),
       path: r.path, runId: r.run_id, pointer: b.pointer, sha256: r.sha256, draws: r.draws,
       hasPages: index ? index.states.some((s) => s.abbr === b.abbr) : (STATES_WITH_PAGES as readonly string[]).includes(b.abbr),
-      ...(index ? { coverage: index.states.find((s) => s.abbr === b.abbr)?.coverage ?? null, notCovered: index.not_covered?.find((s) => s.abbr === b.abbr)?.reason ?? null } : {}),
+      ...(index ? { coverage: index.states.find((s) => s.abbr === b.abbr)?.coverage ?? null, grade: index.states.find((s) => s.abbr === b.abbr)?.grade ?? null, notCovered: index.not_covered?.find((s) => s.abbr === b.abbr)?.reason ?? null } : {}),
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }

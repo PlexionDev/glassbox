@@ -1,0 +1,1245 @@
+{
+ "schema_version": 1,
+ "state": "South Dakota",
+ "state_fips": "46",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 98th Legislature, 2023; the 99th, 2024; the 100th, 2025, with its 2025 special session; the 101st, 2026): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "All 894 passed titles read by hand (209 of 2023, 233 of 2024, 211 of 2025, 1 of the 2025 special session, SB 2 on a prison facility, and 240 of 2026). Texts were read for 37 acts (SB 41, HB 1029, HB 1108, SB 174, HB 1239, HB 1049 and SB 210 of 2023; HB 1041, HB 1132, HB 1194, HB 1240, SB 81, HB 1259, SB 52 and HB 1128 of 2024; SB 6, SB 24, HB 1046, SB 25, SB 31, SB 167, SB 220 and HB 1173 of 2025; SB 3, SB 76, SB 91, SB 129, SB 204, HB 1245, SB 165, SB 228, SB 237, HB 1326, SB 78, SB 231, HB 1107 and HB 1260 of 2026). The Legislature served the 2023 to 2025 enrolled PDFs gzip compressed; the 21 texts of those years first fetched were rebuilt from the stored bytes by the repository's reader with no new request, SB 24 of 2025 was fetched in this redraft, and HB 1128 of 2024 was fetched in review. South Dakota's enrolled acts print each amended section whole, without struck or underlined words, so a text shows the law as amended but not which words are new; a change is stated only where a text says so (an act creating a new section) or where an earlier act read here prints the same section.",
+  "result": "No act maps to a model variant for South Dakota, so every housing law found is not modelled. Fourteen enacted acts, each read in full, touch a housing lever and are entered: the housing infrastructure fund acts SB 41 (2023, the fund created for loans and grants of up to one third of project cost), HB 1041 (2024, tribal infrastructure made eligible), SB 6 (2025, a loan of up to $15,000,000 to a school district next to a military base), SB 204 (2026, loans up to one half of project cost, with site work and land for housing) and SB 76 (2026, loans to large airports); HB 1029 (2023, county conditional uses, special permitted uses and time limits tolled during appeals); the codes SB 25 (2025, the 2024 plumbing code) and SB 129 (2026, the 2024 building and residential codes, with local residential codes no stricter); the state fee ceilings SB 24 (2025, plumbing permit fees) and SB 31 (2025, electrical inspection fees); and the general appropriations acts SB 210 (2023), HB 1259 (2024), SB 220 (2025) and HB 1326 (2026), each with $4,080,000 for the SD Housing Opportunity budget unit. Read and enacted but change no lever: bans on local bans of fuel gas service and appliances, which leave generally applicable zoning, building and fire codes in force (SB 174 and HB 1239 of 2023); the sale of abandoned mobile homes left on leased land (HB 1108 of 2023); the budget revisions HB 1049 (2023), SB 52 (2024), HB 1046 (2025) and SB 78 (2026), which carry no housing line; municipal incorporation and government (HB 1132 of 2024, SB 167 of 2025 and SB 165 of 2026); tax increment district rules (HB 1194 of 2024 and SB 228 of 2026); owner votes to change restrictive covenants (HB 1240 of 2024); owners wiring their own homes without an electrician's license, a licensing rule printed whole that leaves code, inspection and fee rules as they are (SB 81 of 2024); wells that zoning decisions may rely on (HB 1128 of 2024); township road assessments (HB 1173 of 2025); residential exterior repairs that need no building permit (SB 3 of 2026); county petition hearings for plan and zoning changes and township notice of conditional uses (SB 91 and SB 237 of 2026); capital improvement funding (HB 1245 of 2026); rural water grants and loans (SB 231 of 2026); court changes to land restricted to public purposes (HB 1107 of 2026); and municipal property tax rebates for owner occupied homes (HB 1260 of 2026). No passed bill read in the window sets ADU, missing middle, transit area, parking or impact fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "mylrc.sdlegislature.gov": {
+    "host": "mylrc.sdlegislature.gov",
+    "robots_url": "https://mylrc.sdlegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:18:06Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 43,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Regular Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 451,
+    "passed_bills": 209,
+    "title_screen_matches": 7,
+    "passed_matches": 3
+   },
+   {
+    "name": "2024 Regular Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 479,
+    "passed_bills": 233,
+    "title_screen_matches": 4,
+    "passed_matches": 1
+   },
+   {
+    "name": "2025 Regular Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 489,
+    "passed_bills": 211,
+    "title_screen_matches": 10,
+    "passed_matches": 1
+   },
+   {
+    "name": "2025 1st Special Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": true,
+    "verdict": "read",
+    "bills": 2,
+    "passed_bills": 1,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 Regular Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 571,
+    "passed_bills": 240,
+    "title_screen_matches": 15,
+    "passed_matches": 4
+   }
+  ],
+  "texts_read": {
+   "2023-HB1029": {
+    "number": "HB 1029",
+    "title": "Revise certain provisions regarding the county zoning and appeals process.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/250085.pdf"
+   },
+   "2023-HB1049": {
+    "number": "HB 1049",
+    "title": "Revise the General Appropriations Act for fiscal year 2023.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/251411.pdf"
+   },
+   "2023-HB1108": {
+    "number": "HB 1108",
+    "title": "Revise provisions related to abandoned mobile or manufactured homes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/250817.pdf"
+   },
+   "2023-HB1239": {
+    "number": "HB 1239",
+    "title": "Prohibit a ban of fuel gas appliances used by consumers.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/251211.pdf"
+   },
+   "2023-SB174": {
+    "number": "SB 174",
+    "title": "Prohibit the enactment or implementation of an ordinance, resolution, or policy that prohibits the use of an energy utility service.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/251244.pdf"
+   },
+   "2023-SB210": {
+    "number": "SB 210",
+    "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and for common schools.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/251413.pdf"
+   },
+   "2023-SB41": {
+    "number": "SB 41",
+    "title": "Establish a program for housing infrastructure loans and grants, make an appropriation therefor, and to declare an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/245611.pdf"
+   },
+   "2024-HB1041": {
+    "number": "HB 1041",
+    "title": "Modify the definition of public infrastructure to allow a federally recognized Indian tribe to be eligible for housing infrastructure grants and loans and to declare an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/262675.pdf"
+   },
+   "2024-HB1128": {
+    "number": "HB 1128",
+    "title": "Require a zoning authority to determine that a well is an established well that has not been abandoned in making a permitting decision.",
+    "screened_by": "review: zoning permit decision on established wells may touch land use rules",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/265041.pdf"
+   },
+   "2024-HB1132": {
+    "number": "HB 1132",
+    "title": "Revise certain provisions pertaining to municipal government.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/266603.pdf"
+   },
+   "2024-HB1194": {
+    "number": "HB 1194",
+    "title": "Clarify provisions pertaining to tax increment finance districts.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/266619.pdf"
+   },
+   "2024-HB1240": {
+    "number": "HB 1240",
+    "title": "Permit a homeowner's association, development, or incorporated community to modify a restrictive covenant.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/267140.pdf"
+   },
+   "2024-HB1259": {
+    "number": "HB 1259",
+    "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and for common schools.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/267379.pdf"
+   },
+   "2024-SB52": {
+    "number": "SB 52",
+    "title": "Revise the General Appropriations Act for fiscal year 2024.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/267374.pdf"
+   },
+   "2024-SB81": {
+    "number": "SB 81",
+    "title": "Expand permission on installing electric wiring in a residence.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/266262.pdf"
+   },
+   "2025-HB1046": {
+    "number": "HB 1046",
+    "title": "Revise the General Appropriations Act for fiscal year 2025.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/284537.pdf"
+   },
+   "2025-HB1173": {
+    "number": "HB 1173",
+    "title": "Eliminate the cap on assessment amounts for road improvements.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/282984.pdf"
+   },
+   "2025-SB167": {
+    "number": "SB 167",
+    "title": "Revise certain provisions pertaining to municipal government.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283278.pdf"
+   },
+   "2025-SB220": {
+    "number": "SB 220",
+    "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and common schools.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/284540.pdf"
+   },
+   "2025-SB24": {
+    "number": "SB 24",
+    "title": "Revise provisions relating to the promulgation of rules to set licensing and inspection fees for plumbers and related professions.",
+    "screened_by": "law ledger: SB 24 of 2025 sets rules for plumbing inspection fees, a possible permit fee lever on new homes",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283816.pdf"
+   },
+   "2025-SB25": {
+    "number": "SB 25",
+    "title": "Clarify the adoption and use of the plumbing code.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283635.pdf"
+   },
+   "2025-SB31": {
+    "number": "SB 31",
+    "title": "Revise amounts for inspection fees for electrical installations.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283818.pdf"
+   },
+   "2025-SB6": {
+    "number": "SB 6",
+    "title": "Authorize a loan from the South Dakota housing infrastructure fund to a school district adjoining a federal military installation for the construction or expansion of a school building.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/284464.pdf"
+   },
+   "2026-HB1107": {
+    "number": "HB 1107",
+    "title": "Modify restrictions on lands for certain public purposes.",
+    "screened_by": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/305665.pdf"
+   },
+   "2026-HB1245": {
+    "number": "HB 1245",
+    "title": "Authorize municipalities to establish a local funding mechanism for capital improvement projects.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306449.pdf"
+   },
+   "2026-HB1260": {
+    "number": "HB 1260",
+    "title": "Authorize the establishment of municipal property tax rebate programs.",
+    "screened_by": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/305095.pdf"
+   },
+   "2026-HB1326": {
+    "number": "HB 1326",
+    "title": "Appropriate money for the ordinary expenses of the legislative, judicial, and executive departments of the state, the current expenses of state institutions, interest on the public debt, and common schools.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306741.pdf"
+   },
+   "2026-SB129": {
+    "number": "SB 129",
+    "title": "Update references in certain statutes to the 2024 standard building codes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/304390.pdf"
+   },
+   "2026-SB165": {
+    "number": "SB 165",
+    "title": "Revise certain provisions pertaining to municipal government.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/304398.pdf"
+   },
+   "2026-SB204": {
+    "number": "SB 204",
+    "title": "Revise certain criteria for loans from the South Dakota housing infrastructure fund.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306475.pdf"
+   },
+   "2026-SB228": {
+    "number": "SB 228",
+    "title": "Modify provisions for a tax increment financing district.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306314.pdf"
+   },
+   "2026-SB231": {
+    "number": "SB 231",
+    "title": "Create the water infrastructure development fund, to provide an appropriation, to provide for the awarding of grants and loans from the fund for certain rural water projects and to declare an emergency.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/305995.pdf"
+   },
+   "2026-SB237": {
+    "number": "SB 237",
+    "title": "Require that counties provide written notice to township supervisors of conditional use applications and appeals.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/305651.pdf"
+   },
+   "2026-SB3": {
+    "number": "SB 3",
+    "title": "Limit the types of residential improvements for which counties, municipalities, and townships may require a permit.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306508.pdf"
+   },
+   "2026-SB76": {
+    "number": "SB 76",
+    "title": "Authorize loans from the South Dakota housing infrastructure fund for airport infrastructure.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306472.pdf"
+   },
+   "2026-SB78": {
+    "number": "SB 78",
+    "title": "Revise the General Appropriations Act for fiscal year 2026.",
+    "screened_by": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306732.pdf"
+   },
+   "2026-SB91": {
+    "number": "SB 91",
+    "title": "Clarify the procedure for petitioning a board of county commissioners for a change to the comprehensive plan or zoning ordinances.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/302968.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T01:30:10Z",
+    "bills": [
+     "2023-SB174",
+     "2023-HB1239",
+     "2023-HB1049",
+     "2023-SB210",
+     "2024-HB1132",
+     "2024-HB1194",
+     "2024-HB1240",
+     "2024-SB81",
+     "2024-HB1259",
+     "2024-SB52",
+     "2025-HB1046",
+     "2025-SB25",
+     "2025-SB31",
+     "2025-SB167",
+     "2025-SB220",
+     "2025-HB1173",
+     "2026-SB3",
+     "2026-HB1245",
+     "2026-SB165",
+     "2026-SB228",
+     "2026-SB237",
+     "2026-HB1326",
+     "2026-SB78",
+     "2026-SB231"
+    ],
+    "why": "law ledger: passed titles that may touch housing permits, building codes, municipal land use, TIF or budget housing money"
+   },
+   {
+    "utc": "2026-12-13T01:44:31Z",
+    "bills": [
+     "2026-HB1260",
+     "2026-HB1107"
+    ],
+    "why": "review: titles may touch housing incentives or land use (municipal property tax rebate programs; restrictions on lands for public purposes)"
+   },
+   {
+    "utc": "2026-12-13T02:11:18Z",
+    "bills": [
+     "2025-SB24"
+    ],
+    "why": "law ledger: SB 24 of 2025 sets rules for plumbing inspection fees, a possible permit fee lever on new homes"
+   },
+   {
+    "utc": "2026-12-13T02:24:22Z",
+    "bills": [
+     "2024-HB1128"
+    ],
+    "why": "review: zoning permit decision on established wells may touch land use rules"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records, and the Legislature's enrolled PDFs on mylrc.sdlegislature.gov; no request was refused, and the 2023 to 2025 PDFs, served gzip compressed, were read from the stored bytes with no other copy used."
+ },
+ "laws": [
+  {
+   "id": "SD-SB41-2023",
+   "law": "SB 41 (2023), housing infrastructure loans and grants",
+   "citation": "SB 41 (2023); new sections in title 11 creating the South Dakota housing infrastructure fund (later acts read here cite the chapter as SDCL 11-15), amends sections 1 to 3 and repeals sections 4 and 5 of chapter 238 of the 2022 Session Laws",
+   "session_law": "SB 41 (2023), 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-02-03",
+   "effective_date": "2023-02-03",
+   "effective_basis": "Section 15 declares an emergency, so the act took effect on passage and approval. Signed by the Governor on February 3, 2023 (LegiScan's record of the Legislature's history).",
+   "reach": "loans and grants from the new South Dakota housing infrastructure fund, made by the South Dakota Housing Development Authority for public infrastructure owned, maintained or provided by a political subdivision (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates, in new sections, the South Dakota housing infrastructure fund, run by the South Dakota Housing Development Authority, to lend and grant money for public infrastructure (water, sewer, streets and the like, with excavation, compaction or land for them) that supports single family or multifamily housing; a loan or a grant may not exceed one third of the project's total cost, 30 percent of the money goes to municipalities of 50,000 or more and 70 percent elsewhere, and loan repayments stay in the fund for new loans. An amended section of chapter 238 of the 2022 Session Laws, printed whole without marks, transfers $150,000,000 from the general fund to the new fund ($100,000,000 for loans and $50,000,000 for grants), and another amended section appropriates $50,000,000 of federal American Rescue Plan Act authority for grants of up to one third of a project's cost; a new section directs the treasurer to adjust the balances of the housing opportunity fund and the new fund in line with the transfer, and since the 2022 wording is not printed, how much of the $150,000,000 is new money rather than moved from the housing opportunity fund is not shown.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/245611.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "ad9b1cb8d028e10207794400bf515ea288a6ecf1759be9d3dcd00149aaeab361",
+    "text_path": "bills/sources/SD_2023_SB41.txt",
+    "text_sha256": "b268d6376c7ec86e28939ef84b8ae95b0d9e2b61582edf36951c34721e6e6947",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "fund created",
+     "citation": {
+      "page": 2,
+      "line": 29,
+      "page_end": 2,
+      "line_end": 29,
+      "quote": "There is hereby created the South Dakota housing infrastructure fund, to be"
+     }
+    },
+    {
+     "what": "loan money",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "(1) Loans in the sum of $100,000,000 for the construction of housing infrastructure;"
+     }
+    },
+    {
+     "what": "loan cap",
+     "citation": {
+      "page": 3,
+      "line": 20,
+      "page_end": 3,
+      "line_end": 20,
+      "quote": "of a loan may not exceed one-third of the total cost"
+     }
+    },
+    {
+     "what": "emergency clause",
+     "citation": {
+      "page": 4,
+      "line": 11,
+      "page_end": 4,
+      "line_end": 11,
+      "quote": "full force and effect from and after its passage and approval."
+     }
+    }
+   ],
+   "reason": "A state fund that pays for the public infrastructure of new housing; the model has no public funding lever. Likely bias: down (cheaper infrastructure for new homes).",
+   "bias": "down"
+  },
+  {
+   "id": "SD-HB1029-2023",
+   "law": "HB 1029 (2023), the county zoning and appeals process",
+   "citation": "HB 1029 (2023); amends SDCL 11-2-17.3, 11-2-17.5 and 11-2-65.1",
+   "session_law": "HB 1029 (2023), 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-03-07",
+   "effective_date": "2023-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 7, 2023 (LegiScan's record of the Legislature's history).",
+   "reach": "every county zoning ordinance adopted under SDCL chapter 11-2 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county ordinance that allows conditional uses must name the approving authority, the uses, districts and criteria, and approval needs a majority of the members present and voting; a use certified as a special permitted use must be approved if the applicant shows every stated criterion is met; and a time limit to start or finish an approved special permitted use, conditional use or variance is tolled so building may start within two years after any final appeal. The act prints the three sections whole, so which of these terms are new is not shown.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/250085.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "38865ee5eddd49b463fa91ff10574974e45c7630c70bc1a4f451da5196e869df",
+    "text_path": "bills/sources/SD_2023_HB1029.txt",
+    "text_sha256": "b64a9cbc9f39d838acef03840e048bac458d9ef5409215f67a02a7384e80e9cc",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "vote needed",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "majority vote of the members of the approving authority who are present and voting."
+     }
+    },
+    {
+     "what": "special permitted uses",
+     "citation": {
+      "page": 1,
+      "line": 23,
+      "page_end": 1,
+      "line_end": 23,
+      "quote": "approved if the applicant demonstrates that all specified criteria are met."
+     }
+    },
+    {
+     "what": "tolling during appeal",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "is tolled to allow commencement within a period of two years"
+     }
+    }
+   ],
+   "reason": "County approval rules for conditional and special permitted uses; the model has no approval process lever. Likely bias: unknown (the text does not show which terms changed).",
+   "bias": "unknown"
+  },
+  {
+   "id": "SD-HB1041-2024",
+   "law": "HB 1041 (2024), tribal eligibility for housing infrastructure grants and loans",
+   "citation": "HB 1041 (2024); amends SDCL 11-15-1",
+   "session_law": "HB 1041 (2024), 2024 Session Laws",
+   "status": "enacted",
+   "enacted": "2024-02-01",
+   "effective_date": "2024-02-01",
+   "effective_basis": "Section 2 declares an emergency, so the act took effect on passage and approval. Signed by the Governor on February 1, 2024 (LegiScan's record of the Legislature's history).",
+   "reach": "the South Dakota housing infrastructure fund, opened to public infrastructure owned or provided by a federally recognized Indian tribe (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Public infrastructure that the housing infrastructure fund may finance is infrastructure located in the state and owned, maintained or provided by a political subdivision or a federally recognized Indian tribe. The definition as enacted by SB 41 of 2023 names only a political subdivision and has no words on location in the state, so those words are the ones that differ.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/262675.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8fdcc3b60e98fb76d26ad0f5a0ae761ddc0b89eeb49f9d3164fa7cfc3499029d",
+    "text_path": "bills/sources/SD_2024_HB1041.txt",
+    "text_sha256": "e0dacefbe238405765e98c6016a7f06d74ed9902eb304108bca022b6f23f4c33",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "tribes eligible",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "a political subdivision of this state or federally recognized Indian tribe;"
+     }
+    },
+    {
+     "what": "emergency clause",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "full force and effect from and after its passage and approval."
+     }
+    }
+   ],
+   "reason": "Wider eligibility for the same state fund; the model has no public funding lever. Likely bias: none (moves fund money among borrowers without changing the total).",
+   "bias": "none"
+  },
+  {
+   "id": "SD-SB6-2025",
+   "law": "SB 6 (2025), a housing infrastructure fund loan to a school district next to a military installation",
+   "citation": "SB 6 (2025); amends SDCL 11-15-6 and adds a section to chapter 11-15",
+   "session_law": "SB 6 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-03-31",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 31, 2025 (LegiScan's record of the Legislature's history).",
+   "reach": "a school district adjoining a federal military installation, through a loan from the South Dakota housing infrastructure fund",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In a new section, the housing authority may lend up to $15,000,000 from the housing infrastructure fund, at zero interest and without collateral, to a school district adjoining a federal military installation to build or expand a school building, repaid over 20 years and issued before June 30, 2029; 30 percent comes from the share for municipalities of 50,000 or more and 70 percent from the rest, and repayments return to the fund for new loans.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/284464.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "318aaf158d91fbf4b12cff32e665f86d50c32ae622c06623acea4bdc4560daa1",
+    "text_path": "bills/sources/SD_2025_SB6.txt",
+    "text_sha256": "ecc42a5f14296e894112a1d1bb8b4a5e7827a85f9449f9e4d3b7a1fa1698e621",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "school loan",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "to a school district adjoining a federal military installation for the purpose of constructing"
+     }
+    },
+    {
+     "what": "loan size",
+     "citation": {
+      "page": 1,
+      "line": 22,
+      "page_end": 1,
+      "line_end": 22,
+      "quote": "The loan may not exceed an aggregate of fifteen million dollars."
+     }
+    },
+    {
+     "what": "deadline",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "issued prior to June 30, 2029."
+     }
+    }
+   ],
+   "reason": "Housing infrastructure money may be lent for a school; the model has no public funding lever. Likely bias: up (less fund money free for housing until the loan is repaid).",
+   "bias": "up"
+  },
+  {
+   "id": "SD-SB25-2025",
+   "law": "SB 25 (2025), adoption and use of the plumbing code",
+   "citation": "SB 25 (2025); amends SDCL 36-25-15",
+   "session_law": "SB 25 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-03-13",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 13, 2025 (LegiScan's record of the Legislature's history).",
+   "reach": "all plumbing and plumbing systems in the state, under the plumbing commission's rules (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "All plumbing must be designed, built and installed in substantial accord with the 2024 Uniform Plumbing Code and any amendments the commission adopts by rule. The act prints the section whole, so the edition or wording it replaced is not shown.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283635.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "9e6a66a05bcbde5a3ac8a0421c75b771770a64c48508b455639ed9f19878d17a",
+    "text_path": "bills/sources/SD_2025_SB25.txt",
+    "text_sha256": "b34be8d2a6e2f0b5c6f548f55b79d81d14c31837eae66eb87d47683b9dc45544",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "2024 plumbing code",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "altered in substantial accord with the requirements of the 2024 Uniform Plumbing Code,"
+     }
+    }
+   ],
+   "reason": "A plumbing code edition for every building; the model has no building code cost lever. Likely bias: unknown (the text does not show what changed).",
+   "bias": "unknown"
+  },
+  {
+   "id": "SD-SB24-2025",
+   "law": "SB 24 (2025), rules for licensing and inspection fees for plumbers and related trades",
+   "citation": "SB 24 (2025); amends SDCL 36-25-19, 36-25-19.1, 36-25-21, 36-25-24 and 36-25-24.1",
+   "session_law": "SB 24 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-03-31",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 31, 2025 (LegiScan's record of the Legislature's history).",
+   "reach": "plumbing permit, certificate and license fees set by rule of the plumbing commission (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Whoever installs plumbing pays an inspection fee set by rule: a plumbing permit fee of at most $125 for a single family dwelling unit and $325 for a multiple dwelling or public building, plus an installation certificate fee of at most $25, with three inspections per permit and up to $100 for each more; license and exam fees for plumbers, mobile home installers and related trades are capped too. The sections are printed whole, so how the caps changed is not shown.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283816.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "fdffed8ba23c4a5ea244df07d70d13ad029aa13ec27b32bdb6726c26847b8c96",
+    "text_path": "bills/sources/SD_2025_SB24.txt",
+    "text_sha256": "6b83c6e8da48e78f84d21ecf54fb57f9e25d387cf61cc20633100e593e79699c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "single family permit fee",
+     "citation": {
+      "page": 2,
+      "line": 14,
+      "page_end": 2,
+      "line_end": 14,
+      "quote": "The plumbing permit fee for a single -family dwelling unit may not exceed one"
+     }
+    },
+    {
+     "what": "multiple dwelling permit fee",
+     "citation": {
+      "page": 2,
+      "line": 16,
+      "page_end": 2,
+      "line_end": 16,
+      "quote": "public building may not exceed three hundred twenty -five dollars."
+     }
+    }
+   ],
+   "reason": "State ceilings on plumbing permit fees for new homes; the model has no fee lever for South Dakota. Likely bias: unknown (the text does not show whether the ceilings rose or fell).",
+   "bias": "unknown"
+  },
+  {
+   "id": "SD-SB31-2025",
+   "law": "SB 31 (2025), inspection fees for electrical installations",
+   "citation": "SB 31 (2025); amends SDCL 36-16-30",
+   "session_law": "SB 31 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-03-31",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 31, 2025 (LegiScan's record of the Legislature's history).",
+   "reach": "electrical installation inspection fees set by rule of the State Electrical Commission (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The State Electrical Commission sets inspection fees by rule within ceilings: up to $390 plus a circuit fee for a new residential installation, $150 per apartment unit, $100 per mobile home service, $210 a day plus travel for modular homes built out of state, and a $150 minimum fee. The act's title says it revises the amounts; the section is printed whole, so the earlier amounts are not shown.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/283818.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "641ac2ead6454dd5fa0e49ae38ae652b626474d99e11df193ebbaa9575b050a2",
+    "text_path": "bills/sources/SD_2025_SB31.txt",
+    "text_sha256": "86fa960cac09aebea5bb393a4f1bd3faa1aead49dda88a3f4792b674d94b2199",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "new homes",
+     "citation": {
+      "page": 1,
+      "line": 11,
+      "page_end": 1,
+      "line_end": 11,
+      "quote": "(1) New residential installations, which are tiered based on ampere capacity, not to"
+     }
+    },
+    {
+     "what": "apartments",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "(5) Apartment buildings, not to exceed one hundred fifty dollars per unit;"
+     }
+    },
+    {
+     "what": "minimum fee",
+     "citation": {
+      "page": 2,
+      "line": 3,
+      "page_end": 2,
+      "line_end": 3,
+      "quote": "A minimum fee of one hundred fifty dollars must be imposed"
+     }
+    }
+   ],
+   "reason": "State ceilings on electrical inspection fees for new homes; the model has no fee lever for South Dakota. Likely bias: unknown (the text does not show whether the ceilings rose or fell).",
+   "bias": "unknown"
+  },
+  {
+   "id": "SD-SB210-2023",
+   "law": "SB 210 (2023), General Appropriations Act for fiscal year 2024, SD Housing Opportunity",
+   "citation": "SB 210 (2023), section 2, Office of the Governor, item (10)",
+   "session_law": "SB 210 (2023), 2023 Session Laws",
+   "status": "enacted",
+   "enacted": "2023-03-27",
+   "effective_date": "2023-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Section 1 appropriates for the fiscal year ending June 30, 2024, which begins that day. Signed by the Governor on March 27, 2023 (LegiScan's record of the Legislature's history).",
+   "reach": "state housing money appropriated to the SD Housing Opportunity budget unit (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Appropriates $1,040,000 of general funds and $3,040,000 of other funds, $4,080,000 in all, to the SD Housing Opportunity budget unit for fiscal 2024; the later budget acts in the window give it the same amount.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/251413.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "a2e1c6e41c2b0b46bd4f718b2ebe3c6244cc3f994aaae1bf32cabbe0a30356b0",
+    "text_path": "bills/sources/SD_2023_SB210.txt",
+    "text_sha256": "adf98f33977f1c034b4a96f63eacf935b65fa3ef1028957076c23dc6f82134ef",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "fiscal year",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "year ending June 30, 2024."
+     }
+    },
+    {
+     "what": "budget unit",
+     "citation": {
+      "page": 2,
+      "line": 28,
+      "page_end": 2,
+      "line_end": 28,
+      "quote": "(10) SD Housing Opportunity"
+     }
+    },
+    {
+     "what": "amount",
+     "citation": {
+      "page": 2,
+      "line": 29,
+      "page_end": 2,
+      "line_end": 29,
+      "quote": "Operating Expenses $1,040,000 $0 $3,040,000 $4,080,000"
+     }
+    }
+   ],
+   "reason": "Steady state housing money; the model has no public funding lever. Likely bias: none (the same amount each year, so already in the history).",
+   "bias": "none"
+  },
+  {
+   "id": "SD-HB1259-2024",
+   "law": "HB 1259 (2024), General Appropriations Act for fiscal year 2025, SD Housing Opportunity",
+   "citation": "HB 1259 (2024), section 2, Office of the Governor, item (10)",
+   "session_law": "HB 1259 (2024), 2024 Session Laws",
+   "status": "enacted",
+   "enacted": "2024-03-26",
+   "effective_date": "2024-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Section 1 appropriates for the fiscal year ending June 30, 2025, which begins that day. Signed by the Governor on March 26, 2024 (LegiScan's record of the Legislature's history).",
+   "reach": "state housing money appropriated to the SD Housing Opportunity budget unit (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Appropriates $1,040,000 of general funds and $3,040,000 of other funds, $4,080,000 in all, to the SD Housing Opportunity budget unit for fiscal 2025, the same as the fiscal 2024 act.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/267379.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "23ac3b549002659a808c4b5015ac0f3764092ebe964612beedabce82608b24d0",
+    "text_path": "bills/sources/SD_2024_HB1259.txt",
+    "text_sha256": "e6eabf4dd5122127258cd930f907ff5555429e7875ed5bb9b03d70a145c82a1d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "fiscal year",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "year ending June 30, 2025."
+     }
+    },
+    {
+     "what": "budget unit",
+     "citation": {
+      "page": 2,
+      "line": 28,
+      "page_end": 2,
+      "line_end": 28,
+      "quote": "(10) SD Housing Opportunity"
+     }
+    },
+    {
+     "what": "amount",
+     "citation": {
+      "page": 2,
+      "line": 29,
+      "page_end": 2,
+      "line_end": 29,
+      "quote": "Operating Expenses $1,040,000 $0 $3,040,000 $4,080,000"
+     }
+    }
+   ],
+   "reason": "Steady state housing money; the model has no public funding lever. Likely bias: none (the same amount each year, so already in the history).",
+   "bias": "none"
+  },
+  {
+   "id": "SD-SB220-2025",
+   "law": "SB 220 (2025), General Appropriations Act for fiscal year 2026, SD Housing Opportunity",
+   "citation": "SB 220 (2025), section 2, Office of the Governor, item (10)",
+   "session_law": "SB 220 (2025), 2025 Session Laws",
+   "status": "enacted",
+   "enacted": "2025-03-31",
+   "effective_date": "2025-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Section 1 appropriates for the fiscal year ending June 30, 2026, which begins that day. Signed by the Governor on March 31, 2025 (LegiScan's record of the Legislature's history).",
+   "reach": "state housing money appropriated to the SD Housing Opportunity budget unit (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Appropriates $1,040,000 of general funds and $3,040,000 of other funds, $4,080,000 in all, to the SD Housing Opportunity budget unit for fiscal 2026, the same as the fiscal 2024 and 2025 acts.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/284540.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "a121b11f4505b7645c4a3ef0aba777f85930425575a782c4542723670f885e08",
+    "text_path": "bills/sources/SD_2025_SB220.txt",
+    "text_sha256": "b9934f101520f70f4c0e9e31a0481a960f7e59d88389c98394c8f2e3084ea6d9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "fiscal year",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "year ending June 30, 2026."
+     }
+    },
+    {
+     "what": "budget unit",
+     "citation": {
+      "page": 2,
+      "line": 28,
+      "page_end": 2,
+      "line_end": 28,
+      "quote": "(10) SD Housing Opportunity"
+     }
+    },
+    {
+     "what": "amount",
+     "citation": {
+      "page": 2,
+      "line": 29,
+      "page_end": 2,
+      "line_end": 29,
+      "quote": "Operating Expenses $1,040,000 $0 $3,040,000 $4,080,000"
+     }
+    }
+   ],
+   "reason": "Steady state housing money; the model has no public funding lever. Likely bias: none (the same amount each year, so already in the history).",
+   "bias": "none"
+  },
+  {
+   "id": "SD-SB204-2026",
+   "law": "SB 204 (2026), loans from the South Dakota housing infrastructure fund",
+   "citation": "SB 204 (2026); amends SDCL 11-15-1 and 11-15-4",
+   "session_law": "SB 204 (2026), 2026 Session Laws",
+   "status": "enacted",
+   "enacted": "2026-03-30",
+   "effective_date": "2026-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 30, 2026 (LegiScan's record of the Legislature's history).",
+   "reach": "loans from the South Dakota housing infrastructure fund for public infrastructure owned, maintained or provided by a political subdivision or a federally recognized Indian tribe (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "As amended, a loan from the housing infrastructure fund may cover up to one half of the total cost of a housing infrastructure project, and public infrastructure includes excavation, necessary site work, compaction and the acquisition of land for support of a single family or multifamily housing project. The enrolled text prints both sections whole; the same sections as enacted by SB 41 of 2023 and HB 1041 of 2024 cap a loan at one third of the cost, do not name site work and cover land only for such purposes, so those are the terms that differ.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306475.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "48032605dc2d84246be7566dfbaf8ed43711426e99fe6777f8bdc72f2fb90685",
+    "text_path": "bills/sources/SD_2026_SB204.txt",
+    "text_sha256": "1272016888c8440e338738178caa5450cca3ca6f5cf458aa207eff63398b4b32",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "loan cap",
+     "citation": {
+      "page": 1,
+      "line": 24,
+      "page_end": 1,
+      "line_end": 24,
+      "quote": "may not exceed one -half of the total cost of the housing infrastructure"
+     }
+    },
+    {
+     "what": "site work and land",
+     "citation": {
+      "page": 1,
+      "line": 20,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "or acquisition of land for support of a single family or multi-family housing project."
+     }
+    }
+   ],
+   "reason": "State loans for housing infrastructure and site work, revised; the model has no public funding lever. Likely bias: down (more of each project's infrastructure financed).",
+   "bias": "down"
+  },
+  {
+   "id": "SD-SB76-2026",
+   "law": "SB 76 (2026), housing infrastructure fund loans for airport infrastructure",
+   "citation": "SB 76 (2026); amends SDCL 11-15-6 and adds sections to chapter 11-15",
+   "session_law": "SB 76 (2026), 2026 Session Laws",
+   "status": "enacted",
+   "enacted": "2026-03-30",
+   "effective_date": "2026-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Signed by the Governor on March 30, 2026 (LegiScan's record of the Legislature's history).",
+   "reach": "the South Dakota housing infrastructure fund, opened to loans to airports in large metropolitan areas",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The housing authority may lend money from the housing infrastructure fund to the owner of an airport with scheduled service in a metropolitan area of at least 125,000 people, up to $15,000,000 per recipient at two percent interest over 20 years, closed by June 30, 2030; repayments go back to the fund for new housing infrastructure loans.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306472.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "585e674f42267a0a00bc339f8198ce325f8a39988f1469f8a90de8330f591021",
+    "text_path": "bills/sources/SD_2026_SB76.txt",
+    "text_sha256": "36874d434278337340b8569eeba5e5abc73ea31e4f274800b07e78f9e1e701c6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "airport loans",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "loans from the South Dakota housing infrastructure fund, created in § 11-15-2, to the"
+     }
+    },
+    {
+     "what": "loan size",
+     "citation": {
+      "page": 1,
+      "line": 25,
+      "page_end": 1,
+      "line_end": 25,
+      "quote": "(2) May not exceed fifteen million dollars per recipient; and"
+     }
+    }
+   ],
+   "reason": "Housing infrastructure money may be lent for airports for a time; the model has no public funding lever. Likely bias: up (less fund money free for housing until the loans are repaid).",
+   "bias": "up"
+  },
+  {
+   "id": "SD-SB129-2026",
+   "law": "SB 129 (2026), references to the 2024 standard building codes",
+   "citation": "SB 129 (2026); amends SDCL 11-10-5, 11-10-6, 11-10-11 and 11-10-12",
+   "session_law": "SB 129 (2026), 2026 Session Laws",
+   "status": "enacted",
+   "enacted": "2026-03-04",
+   "effective_date": "2026-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. The text itself applies the state design standard to buildings commenced after July 1, 2026. Signed by the Governor on March 4, 2026 (LegiScan's record of the Legislature's history).",
+   "reach": "every municipality and county that adopts building codes, and buildings in places without one",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Local building ordinances for buildings other than one and two family homes and townhouses must comply with the 2024 International Building Code (with local amendments allowed), and a municipality may adopt the 2024 International Residential Code for one and two family homes and townhouses of up to three stories but may not require sprinklers in them or impose rules stricter than that code. The act's title says it updates references to the 2024 codes; the enrolled text prints the sections whole, so whether the no stricter rule is new cannot be told from this text.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/304390.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "70af742f6c2b2ca378132c9605334cf5257579ca5e771bc070f24574b026045e",
+    "text_path": "bills/sources/SD_2026_SB129.txt",
+    "text_sha256": "601f4c6bced92f78bae8b0f9dc8cf27a15880ad515cff11736ee3e8f84c452d6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "2024 residential code",
+     "citation": {
+      "page": 3,
+      "line": 9,
+      "page_end": 3,
+      "line_end": 9,
+      "quote": "the 2024 edition of the International Residential Code, as published by the International"
+     }
+    },
+    {
+     "what": "no stricter local rules",
+     "citation": {
+      "page": 3,
+      "line": 13,
+      "page_end": 3,
+      "line_end": 13,
+      "quote": "stringent than the requirements in the 2024 edition of the International Residential Code."
+     }
+    }
+   ],
+   "reason": "A newer code edition for homes, with a ceiling on local residential rules; the model has no building code lever. Likely bias: unknown (the act's net effect on building costs is not shown by the text).",
+   "bias": "unknown"
+  },
+  {
+   "id": "SD-HB1326-2026",
+   "law": "HB 1326 (2026), General Appropriations Act for fiscal year 2027, SD Housing Opportunity",
+   "citation": "HB 1326 (2026), section 3, Office of the Governor, budget unit (010574)",
+   "session_law": "HB 1326 (2026), 2026 Session Laws",
+   "status": "enacted",
+   "enacted": "2026-03-30",
+   "effective_date": "2026-07-01",
+   "effective_basis": "The enrolled text has no emergency clause and no date of its own. The date given rests on South Dakota's general rule that such acts take effect on July 1 after the session; that rule is not printed in any text read here, and LegiScan's record gives no effective date. Section 1 appropriates for the fiscal year ending June 30, 2027, which begins that day. Signed by the Governor on March 30, 2026 (LegiScan's record of the Legislature's history).",
+   "reach": "state housing money appropriated to the SD Housing Opportunity budget unit (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Appropriates $1,040,000 of general funds and $3,040,000 of other funds, $4,080,000 in all, to the SD Housing Opportunity budget unit for fiscal 2027, with no change from its base. The budget acts for fiscal 2024 to 2026 (SB 210, HB 1259 and SB 220) gave the unit the same amount.",
+   "source": {
+    "url": "https://mylrc.sdlegislature.gov/api/Documents/306741.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "8c5ded22ea1872f8b966c9fa16f9e4d47fbe2e4324e08c2891e5032c73f39535",
+    "text_path": "bills/sources/SD_2026_HB1326_excerpt_SD-HB1326-2026.txt",
+    "text_sha256": "703aaa7ba1ba8ac85efb93b82590bf2f00df9ba0ee1f6300030a398358cba7df",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 71 of 2597 lines",
+    "full_text_sha256": "19ea1be7fe8a2065b18a965f40519f4e6cd3430d54530ee3e18dca36febd32c1"
+   },
+   "quotes": [
+    {
+     "what": "fiscal year",
+     "citation": {
+      "page": 1,
+      "line": 10,
+      "page_end": 1,
+      "line_end": 10,
+      "quote": "There is appropriated for the fiscal year ending June 30, 2027,"
+     }
+    },
+    {
+     "what": "budget unit",
+     "citation": {
+      "page": 3,
+      "line": 10,
+      "page_end": 3,
+      "line_end": 10,
+      "quote": "(010574) SD Housing Opportunity"
+     }
+    },
+    {
+     "what": "amount",
+     "citation": {
+      "page": 3,
+      "line": 13,
+      "page_end": 3,
+      "line_end": 13,
+      "quote": "Appropriation $1,040,000 - $3,040,000 $4,080,000 -"
+     }
+    }
+   ],
+   "reason": "Steady state housing money; the model has no public funding lever. Likely bias: none (the same amount as its base year, so already in the history).",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-13",
+  "checked": "All 894 passed titles in the window read (209 of 2023, 233 of 2024, 211 of 2025, 1 of the 2025 special session, 240 of 2026); HB 1128 of 2024 fetched and read. Every ledger entry was read against its numbered repository text (SB 41, HB 1029, HB 1041, SB 6, SB 25, SB 24, SB 31, SB 210, HB 1259, SB 220, SB 204, SB 76, SB 129, HB 1326), and SB 81, HB 1240, HB 1194, SB 228, SB 3, SB 91, SB 237, HB 1245, HB 1132, SB 167 and SB 165 were read for the no lever calls; enactment against LegiScan's history, effective dates, reach, quotes and wording were checked.",
+  "verdict": "passed",
+  "corrections": [
+   "SB 81 (2024) removed as a ledger law and listed as enacted but changing no lever: it is an exemption from electrician licensing for owners, printed whole, with code, inspection and fee rules unchanged in the text, so no change to a building code can be shown.",
+   "HB 1128 (2024, wells in county zoning decisions) fetched, read and listed as enacted but changing no lever; text count raised to 37.",
+   "SB 41 reading: only section 1 of chapter 238 of 2022 transfers the $150,000,000; the treasurer's balance adjustment is a new section of the act, not an amended one; added the $50,000,000 federal grant authority of the amended 2022 section 2; citation now notes the repeal of 2022 sections 4 and 5 and no longer asserts a section number range.",
+   "SB 41 and SB 204 reach no longer names municipalities, counties and developers as borrowers, which the texts do not say.",
+   "SB 6 and SB 76 set to opt-in: each only allows the authority to lend.",
+   "SB 24 citation adds SDCL 36-25-24.1, which section 5 amends.",
+   "HB 1326 citation corrected from section 1 to section 3, budget unit (010574).",
+   "Effective basis of the four general appropriations acts now says the July 1 date rests on South Dakota's general rule, as for the other July 1 entries.",
+   "HB 1041 reading now says the tribe and location words differ from the SB 41 version, rather than claiming only the tribe words are new."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "applied_laws": []
+ }
+}

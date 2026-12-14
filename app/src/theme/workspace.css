@@ -373,3 +373,23 @@ html { scroll-padding-top: 150px; }
 .upl-side { background: var(--hero-card); border: 1px solid var(--hero-line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 6px; align-content: start; }
 .upl-side-set { font-weight: 600; color: var(--hero-ink); }
 .upl-avail a { font-weight: 600; }
+
+/* the amendment bench (AmendBench.tsx) */
+.amend-area { margin: 10px 0 0; }
+.amend-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.amend-tabs .amend-on { background: var(--hero-primary); color: var(--hero-primary-fg); border-color: var(--hero-primary); }
+.amend-terms { border: 1px solid var(--hero-line); border-radius: 10px; padding: 8px 12px 10px; margin: 12px 0 0; }
+.amend-terms legend { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-muted); padding: 0 4px; }
+.amend-kind { margin: 8px 0 0; }
+.amend-kind .ws-lever-name { display: block; margin: 0 0 2px; }
+.amend-term { display: block; font-size: 14px; line-height: 1.5; padding: 2px 0; }
+.amend-card { border-top: 1px solid var(--hero-line); margin: 14px 0 0; padding: 6px 0 0; }
+.amend-changed { border-collapse: collapse; font-size: 13.5px; margin: 10px 0 0; width: 100%; }
+.amend-changed caption { text-align: left; font-weight: 600; color: var(--hero-ink-soft); padding: 0 0 4px; }
+.amend-changed th, .amend-changed td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--hero-line); vertical-align: top; }
+.amend-runs code { font-size: 12.5px; }
+
+/* the offline copy (OfflineStatus.tsx) */
+.offline-status { margin: 6px 0 0; }
+.offline-status p { font-size: 13px; color: var(--hero-muted); margin: 0; line-height: 1.45; }
+.offline-status-off .offline-line { background: var(--hero-badge-medium-bg); color: var(--hero-ink-soft); border-radius: 10px; padding: 8px 12px; margin: 0 0 4px; font-weight: 600; }

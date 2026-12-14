@@ -2,7 +2,7 @@
 // not cover gets a calm availability panel, never the red "could not be used" box; that box stays for a covered
 // state whose files fail their checks. fetch is replaced by an in-memory stub inside each test: no network.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BundleError, MissingFileError, fetchReader, loadBundle } from "../../app/lib/loader.ts";
@@ -27,8 +27,10 @@ async function withHost<T>(files: Record<string, string>, missing: "html" | "404
 
 const index = JSON.parse(read("app/public/bundles/index.json")) as { states: { abbr: string; districts: boolean }[] };
 
-test("New Jersey has no district files on the site: the index does not list it", () => {
-  assert.ok(!index.states.some((s) => s.abbr === "NJ"));
+test("New Jersey, once blank, is now listed in the index with its district files on the site", () => {
+  const nj = index.states.find((s) => s.abbr === "NJ");
+  assert.ok(nj, "the index lists New Jersey");
+  if (nj.districts) assert.ok(existsSync(join(ROOT, "app", "public", "bundles", "nj", "districts", "manifest.json")));
   assert.ok(index.states.length >= 5 && index.states.every((s) => /^[A-Z]{2}$/.test(s.abbr)));
 });
 
@@ -65,9 +67,11 @@ test("every page, for an uncovered state (NJ): the availability panel, not an er
   assert.match(read("app/src/entries/chamber.tsx"), /<BundleGate page="The chamber view">/);
   // workspace: the State menu and the panel, instead of silently opening Pennsylvania
   const ws = read("app/src/components/workspace/Workspace.tsx");
-  assert.match(ws, /return a && !WORKSPACE_STATES\.some\(\(s\) => s\.abbr === a\) \? a : null;/);
+  // D-535: the workspace's states are the site index's (workspaceStates), so "covered" is read from that list
+  assert.match(ws, /const list = workspaceStates\(index\);/);
+  assert.match(ws, /const away = asked && !list\.some\(\(s\) => s\.abbr === asked\) \? asked : null;/);
   assert.match(ws, /<NotCovered abbr=\{away\} page="The workspace"/);
-  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*\{WORKSPACE_STATES\.map/);
+  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*\{list\.map/);
   // compare and guided answer: the panel replaces the red "No results" box; their State menus stay
   for (const f of ["Compare.tsx", "GuidedAnswer.tsx"]) {
     const s = read(`app/src/components/${f}`);

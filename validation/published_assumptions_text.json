@@ -1,0 +1,13 @@
+{
+ "what": "SHA-256 of each assumptions/*.yaml file's full text (comments included) as of the published runs; every run ID hashes this text. Regenerate every published run before updating this record.",
+ "decision": "D-488 (sigma lane) follow-up 2",
+ "files": {
+  "assumptions/baseline.yaml": "b46d5bdc7f043f3ceace4e0318903e5b644207b3ca0bb6e4de277403ae48275f",
+  "assumptions/benchmarks.yaml": "1aa3cec2b80482909cd9249d1484316325bd5c8683b821ee3f19890b7cb0eb9b",
+  "assumptions/demographics.yaml": "d43b8f4f2e39f8e17417cb9d51301fa8a489376558f14c1b398a1aa2ad33caf4",
+  "assumptions/eligibility.yaml": "711212807c9f90d585debf4fcd81ca90f849be5c85736851c03de50061bb7bd6",
+  "assumptions/hazards.yaml": "8e7a8c9030071560cfcd878bc00ab262518a5b0da21ae5f305668cc1e8790000",
+  "assumptions/scenarios.yaml": "45d79b17cffd4a18cec03d9c0fe5bc471bc1b970520e5cf71eacd0121947a656",
+  "assumptions/value_gap.yaml": "5259706a6a5a3d47a452179bf61b0292659572566864c5565ebc85930474669f"
+ }
+}

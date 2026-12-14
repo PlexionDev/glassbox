@@ -1,0 +1,218 @@
+state: Minnesota
+state_fips: "27"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 93rd Legislature, 2023 to 2024; the 94th Legislature, 2025 to 2026, with its First Special Session of 2025): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "All 274 passed titles read by hand (128 of the 93rd Legislature, 131 of the 94th Legislature and 15 of the 2025 First Special Session) for housing laws, then the texts of 43 passed bills fetched through the guard. LegiScan links only introduced and engrossed texts for Minnesota, which are not the law, so the engrossed texts served only to find each act's chapter (from LegiScan's history) and to screen; every entry rests on the act's session law read on the Revisor's own page (www.revisor.mn.gov/laws/<year>/<session>/<chapter>/): chapters 37, 53, 64, 71 and 72 of 2023; chapters 76, 96 and 127 of 2024; chapter 32 of 2025 and chapters 6, 13, 14 and 15 of the 2025 First Special Session; chapters 43, 100, 128 and 129 of 2026. The session laws print struck words between deleted text markers and new words between new text markers; no quote includes struck words."
+  result: "No act maps to a model variant for Minnesota, so every housing law found is not modelled. Eleven enacted acts touch a housing lever: chapter 37 of 2023 (HF 2335, the housing act: about $792 million of housing money in fiscal year 2024 and $273 million in 2025, a metropolitan sales tax for housing aid and rent assistance, and modular homes added to the homes zoning may not prohibit); chapter 64 of 2023 (HF 1938, the tax act: statewide local housing aid, $40,000,000 for workforce and affordable homeownership, and a lower property tax class rate for income restricted rentals); chapter 53 of 2023 (SF 3035, micro units in sacred communities as a conditional use, and a commercial energy code path to an 80 percent cut by 2036); chapter 72 of 2023 (HF 669, bonds for greater Minnesota housing infrastructure); chapter 127 of 2024 (HF 5247, $50,000,000 more housing infrastructure bonds, 2023 housing money moved between programs, larger greater Minnesota infrastructure grants, metropolitan comprehensive plans freed from state environmental review and first class city plans from environmental rights suits, and a residential energy code path to a 70 percent cut by 2038); chapter 32 of 2025 (SF 2298, the housing budget, $50,000,000 more housing infrastructure bonds and scoring points for places that remove barriers); chapter 13 of the 2025 First Special Session (HF 9, the charitable property tax exemption narrowed for income based rental housing); chapters 14 and 15 of that session (HF 17, a local public housing program; HF 18, cooperative manufactured housing infrastructure grants); and chapter 100 of 2026 (HF 1141, $100,000,000 more housing infrastructure bonds and $25,000,000 for housing programs). Enacted but change no lever: public housing rehabilitation bonds and a $1,000,000 grant for one Minneapolis housing project (HF 670 of 2023, chapter 71); bonding with no housing supply money (HF 2484 of 2025, chapter 129 of 2026); local housing aid definitions and tribal aid (HF 2757, chapter 76 of 2024); housing cooperative law (HF 3800, chapter 96 of 2024); supportive housing service grants (HF 3425, chapter 43 of 2026; HF 1440 of 2023, homeless prevention); a tax act that only restates the 2026 housing money item (HF 2438, chapter 128 of 2026); state plan review fees for modular and prefabricated buildings put in statute (SF 17 of the 2025 First Special Session, chapter 6); and, screened on their engrossed texts, state government, environment, transportation, commerce, energy, economic development and labor acts with no housing supply money (HF 1830, HF 2310, HF 2887, SF 2369, SF 2744, SF 3852, SF 4097, SF 4942, SF 5289 and HF 3631 of the 93rd Legislature; HF 4, HF 4188, HF 4591, HF 1143, SF 2, SF 3045 and SF 1075 of the 94th), a tax forfeited land settlement (HF 5246), homebuyer assistance scope (HF 1163), common interest community law (SF 1750, SF 3622), service dogs in housing (HF 688), and landlord, tenant and utility billing rules (SF 3492, SF 4579, SF 4171). No passed bill in the window sets ADU, missing middle, transit area zoning, parking or fee rules as the benchmark does; SF 2298 only gives scoring points to places that have such rules."
+access_reading: "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, the engrossed texts LegiScan links on www.revisor.mn.gov, and the session laws on www.revisor.mn.gov; no request was refused."
+laws:
+  - id: MN-HF2335-2023
+    reach: "the Housing Finance Agency's programs (statewide); the metropolitan sales tax and housing aid in the seven metropolitan counties; the modular home zoning rule in every municipality"
+    mandate: mandate
+    law: "HF 2335 (2023), the housing finance and policy act"
+    citation: "Laws of Minnesota 2023, chapter 37 (HF 2335); article 1 appropriations; article 5 adds sections 297A.9925 and 477A.35; article 6, section 7 amends section 462.357, subdivision 1"
+    session_law: "Laws of Minnesota 2023, chapter 37"
+    status: enacted
+    enacted: "2023-05-15"
+    effective_date: "2023-07-01"
+    effective_basis: "Article 1 appropriates for the fiscal year beginning July 1, 2023 (the date used here). The metropolitan sales tax is effective for sales after October 1, 2023, and the metropolitan housing aid with aids payable in 2024. Article 6, section 7 (modular homes in zoning) sets no date of its own, so Minnesota's general rule for acts (August 1 after passage, Minnesota Statutes, section 645.02) applies; that rule is stated here, not in the act. Signed by the governor May 15, 2023 (the session law's own line)."
+    levers: [public_funding, modular_housing]
+    treatment: not_modelled
+    text: "2023-HF2335"
+    reading: "The Housing Finance Agency receives $792,098,000 for fiscal year 2024 and $273,298,000 for 2025, among them the challenge program, $100,000,000 in each year for the housing infrastructure program (bond eligible purposes), $5,000,000 for a new greater Minnesota housing infrastructure grant program (up to half the public infrastructure cost of workforce housing), supportive housing, first generation homebuyers and community stabilization. The Metropolitan Council must impose a 0.25 percent sales tax in the seven metropolitan counties, split 25 percent to state rent assistance, 25 percent to city aid and 50 percent to county aid for affordable housing projects. Zoning may no longer prohibit industrialized or modular buildings for residential use built to the state rule that comply with other zoning (new words)."
+    reason: "Large one time housing money and a dedicated housing sales tax; the model has no funding or modular home variant for Minnesota. Likely bias: down (more subsidized construction from 2024 than the model's path shows)."
+    bias: down
+    quotes:
+      - {what: "housing infrastructure money", quote: "This appropriation is for the housing infrastructure program for the eligible purposes"}
+      - {what: "metropolitan housing sales tax", quote: "metropolitan region sales and use tax at a rate of 0.25 percent"}
+      - {what: "county housing aid share", quote: "(3) 50 percent to the metropolitan county aid account in the housing assistance fund"}
+      - {what: "modular homes in zoning (new words)", quote: "industrialized or modular buildings for residential use built in conformance"}
+  - id: MN-HF1938-2023
+    reach: "every county, tier I city outside the metropolitan counties and eligible Tribal Nation for the aid; grants to small cities; income restricted rental property statewide for the class rate"
+    mandate: mandate
+    law: "HF 1938 (2023), the tax act"
+    citation: "Laws of Minnesota 2023, chapter 64 (HF 1938); adds section 477A.36; amends sections 273.128 and 273.13, subdivision 25; appropriates to the workforce and affordable homeownership development program (section 462A.38)"
+    session_law: "Laws of Minnesota 2023, chapter 64"
+    status: enacted
+    enacted: "2023-05-24"
+    effective_date: "2023-07-01"
+    effective_basis: "The $40,000,000 homeownership appropriation is for fiscal year 2024, which begins July 1, 2023 (the date used here). The statewide local housing aid is effective beginning with aids payable in calendar year 2023, and the class 4d(1) rate beginning with assessment year 2024. Signed by the governor May 24, 2023 (the session law's own line)."
+    levers: [public_funding, tax_abatement]
+    treatment: not_modelled
+    text: "2023-HF1938"
+    reading: "A statewide local housing aid pays counties, tier I cities outside the metropolitan counties and Tribal Nations each year ($6,800,000, $2,000,000 and $1,200,000, plus $8,500,000, $2,500,000 and $1,500,000 more in fiscal years 2024 and 2025) to spend on qualifying projects such as gap financing for affordable homes, with grants of at least $25,000 to smaller (fourth class) cities. $40,000,000 goes in fiscal year 2024 to the workforce and affordable homeownership development account. Income restricted rental property certified as class 4d(1) is taxed at a 0.25 percent class rate (the 0.75 percent first tier is struck), and a city or town must approve a property by resolution before its first application."
+    reason: "Housing aid, homeownership money and a lower property tax rate on income restricted rentals; the model has none of these for Minnesota. Likely bias: down (more and cheaper to run affordable homes)."
+    bias: down
+    quotes:
+      - {what: "the aid", quote: "[477A.36] STATEWIDE LOCAL HOUSING AID."}
+      - {what: "county aid amount", quote: "$6,800,000 is annually appropriated from the general fund to the commissioner of revenue"}
+      - {what: "lower class rate (new words)", quote: "Class 4d(1) property has a classification rate of 0.25 percent."}
+      - {what: "homeownership money", quote: "$40,000,000 in fiscal year 2024 is appropriated from the general fund to the"}
+  - id: MN-SF3035-2023
+    reach: "religious institutions' grounds in every municipality for micro units; the state commercial energy code (statewide)"
+    mandate: mandate
+    law: "SF 3035 (2023), the jobs, economic development, labor and industry act"
+    citation: "Laws of Minnesota 2023, chapter 53 (SF 3035); adds section 327.30 (sacred communities and micro units); amends section 326B.106, subdivision 1"
+    session_law: "Laws of Minnesota 2023, chapter 53"
+    status: enacted
+    enacted: "2023-05-24"
+    effective_date: "2024-01-01"
+    effective_basis: "The sacred communities section is effective January 1, 2024 by its own words (the date used here). The energy code paragraph sets no date of its own, so Minnesota's general rule for acts (August 1 after passage, Minnesota Statutes, section 645.02) applies; that rule is stated here, not in the act. Signed by the governor May 24, 2023 (the session law's own line)."
+    levers: [land_use, approval_process, building_code]
+    treatment: not_modelled
+    text: "2023-SF3035"
+    reading: "Religious institutions may house chronically homeless, extremely low income people and designated volunteers in micro units (no more than 400 gross square feet, built to the ANSI 119.5 standard) on or next to their main worship site; unless a municipality lists them as permitted uses, such a sacred community must be approved as a conditional use without standards beyond the section, and single units need no further permit. The commissioner must adopt each new ASHRAE 90.1 edition or a more efficient standard from 2024, reaching an 80 percent cut in annual net energy use (against 90.1-2004) for the commercial code in effect in 2036."
+    reason: "A narrow use permission and a path for the commercial energy code; the model has no variant for either. Likely bias: unknown (a few micro units on one side, costlier larger buildings over time on the other)."
+    bias: unknown
+    quotes:
+      - {what: "conditional use", quote: "a sacred community meeting the requirements of this section shall be approved"}
+      - {what: "unit size", quote: "(1) be no more than 400 gross square feet;"}
+      - {what: "energy code goal", quote: "The commercial energy code in effect in 2036 and thereafter must achieve"}
+  - id: MN-HF669-2023
+    reach: "the Housing Finance Agency's bond financed grants (statewide)"
+    mandate: mandate
+    law: "HF 669 (2023), the general obligation bonding act"
+    citation: "Laws of Minnesota 2023, chapter 72 (HF 669), article 1, section 24 (Minnesota Housing Finance Agency)"
+    session_law: "Laws of Minnesota 2023, chapter 72"
+    status: enacted
+    enacted: "2023-06-01"
+    effective_date: "2023-06-02"
+    effective_basis: "Article 1 is effective the day following final enactment by its own words; signed by the governor June 1, 2023 (the session law's own line)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-HF669"
+    reading: "The Housing Finance Agency receives $44,868,000 of bond money: $41,868,000 to rehabilitate and preserve existing public housing and $3,000,000 for the greater Minnesota housing infrastructure grant program created by chapter 37 of 2023 (public infrastructure for workforce housing)."
+    reason: "Bond money for housing infrastructure and public housing repair; the model has no funding variant for Minnesota. Likely bias: down (small, through the $3,000,000 of infrastructure grants; the rest repairs existing homes)."
+    bias: down
+    quotes:
+      - {what: "infrastructure grants", quote: "housing development fund for the greater Minnesota housing infrastructure grant program under"}
+      - {what: "public housing repair", quote: "Rehabilitation to Preserve Public Housing"}
+  - id: MN-HF5247-2023
+    reach: "the Housing Finance Agency's programs and bonds (statewide); comprehensive plans in the seven metropolitan counties; the state residential energy code (statewide)"
+    mandate: mandate
+    law: "HF 5247 (2024), the omnibus act with the 2024 housing articles"
+    citation: "Laws of Minnesota 2024, chapter 127 (HF 5247); article 14 (housing appropriations) and article 15 (housing policy, including sections 462A.37, subdivisions 2 and 2j, 462A.395 and 473.145, and section 51 on first class city comprehensive plans); article 6, section 1 amends section 326B.106, subdivision 1"
+    session_law: "Laws of Minnesota 2024, chapter 127"
+    status: enacted
+    enacted: "2024-05-24"
+    effective_date: "2024-05-25"
+    effective_basis: "The challenge program change (article 14, section 7), the section 473.145 change and the comprehensive plan section (article 15, section 51) are effective the day following final enactment by their own words (the date used here); signed by the governor May 24, 2024 (the session law's own line). The other article 14 changes to the 2023 housing money, the bond authorization, the greater Minnesota grant changes and the energy code paragraph set no date of their own, so Minnesota's general rule for acts (August 1 after passage, Minnesota Statutes, section 645.02) applies to the policy sections; that rule is stated here, not in the act."
+    levers: [public_funding, approval_process, building_code]
+    treatment: not_modelled
+    text: "2023-HF5247"
+    reading: "The Housing Finance Agency may issue $50,000,000 more housing infrastructure bonds, with state payments from 2026, and their uses add cooperative housing. The 2023 housing money is moved rather than cut: the challenge program's fiscal year 2025 amount falls to $53,425,000 (from $60,425,000), and the fiscal year 2024 amounts for workforce homeownership to $17,250,000 (from $20,250,000) and for supportive housing to $10,000,000 (from $25,000,000), while community stabilization rises to $70,000,000 (from $45,000,000) in fiscal year 2025. Greater Minnesota housing infrastructure grants are opened to counties, and their cap rises to $40,000 (from $30,000) per lot for one to four unit homes, with $60,000 per manufactured housing lot. In the metropolitan counties a decision adopting or authorizing a comprehensive plan is not subject to state environmental review (chapter 116D), though projects still are, and the plans of first class cities authorized in the last decennial review are declared not to be conduct that causes pollution under the environmental rights act (section 116B.02). The commissioner must adopt each new IECC edition or a more efficient standard from 2026, reaching a 70 percent cut in annual net energy use for the residential code in effect in 2038."
+    reason: "Bond money, moved housing money, larger infrastructure grants, protection of metropolitan comprehensive plans from environmental review and suits, and an energy code path; the model has no variant for any. Likely bias: unknown (more bonds and grants and less plan litigation against costlier homes under later energy codes)."
+    bias: unknown
+    quotes:
+      - {what: "more bonds", quote: "the agency may issue up to $50,000,000 in one or more series"}
+      - {what: "plan review exemption", quote: "no decision adopting or authorizing a comprehensive plan shall be subject"}
+      - {what: "residential energy code goal", quote: "The residential energy code in effect in 2038 and thereafter must achieve"}
+  - id: MN-SF2298-2025
+    reach: "the Housing Finance Agency's programs and bonds (statewide); the scoring points favor projects in places that remove barriers"
+    mandate: mandate
+    law: "SF 2298 (2025), the housing and homelessness prevention act"
+    citation: "Laws of Minnesota 2025, chapter 32 (SF 2298); article 1 appropriations; article 2 adds section 462A.37, subdivision 2k; article 3, section 13 (local actions to support housing); article 4, section 14 (prevailing wage rate for wood frame carpenter work)"
+    session_law: "Laws of Minnesota 2025, chapter 32"
+    status: enacted
+    enacted: "2025-05-23"
+    effective_date: "2025-05-24"
+    effective_basis: "The bond authorization, the scoring points section and the prevailing wage section are effective the day following final enactment by their own words; signed by the governor May 23, 2025 (the session law's own line). The appropriations are for fiscal years 2026 and 2027, from July 1, 2025."
+    levers: [public_funding, land_use]
+    treatment: not_modelled
+    text: "2025-SF2298"
+    reading: "The Housing Finance Agency receives $101,148,000 for fiscal year 2026 and $82,798,000 for 2027 and may issue $50,000,000 more housing infrastructure bonds. Until December 31, 2029, where practicable, competitive capital programs give up to five percent of points to projects in places that allow multifamily housing on half their commercial land, duplexes, ADUs or townhomes on half their single family land, parking mandates of no more than one stall per unit, lots no larger than one eighth acre, no aesthetic mandates, an affordable density bonus or inclusionary zoning. The act requires none of these rules. Until December 31, 2027, an allocating agency may also let wood frame residential projects of up to six stories financed only by housing tax credits pay the federal residential carpenter wage rate."
+    reason: "Housing money and points for local reforms; the model has no funding variant for Minnesota and the points change no local rule. Likely bias: down (small, through the bonds and grants)."
+    bias: down
+    quotes:
+      - {what: "more bonds", quote: "the agency may issue up to $50,000,000 in one or more series to"}
+      - {what: "scoring points", quote: "to proposals in competitive capital development programs if the proposed project"}
+      - {what: "parking point", quote: "(4) the jurisdiction does not have parking mandates greater than one stall"}
+  - id: MN-HF9-2025
+    reach: "rental housing of charitable owners and class 4d(1) income restricted rentals (statewide)"
+    mandate: mandate
+    law: "HF 9 (2025 First Special Session), the tax act"
+    citation: "Laws of Minnesota 2025, First Special Session chapter 13 (HF 9); amends sections 272.02, subdivision 7, and 273.128, subdivision 1"
+    session_law: "Laws of Minnesota 2025, First Special Session chapter 13"
+    status: enacted
+    enacted: "2025-06-14"
+    effective_date: "2026-01-01"
+    effective_basis: "The charitable exemption change is effective for property taxes payable in 2026 by its own words, and the class 4d(1) change beginning with assessment year 2026; the act names the year but no day, so January 1, 2026, the start of that year, is used here. Signed by the governor June 14, 2025 (the session law's own line)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2025-HF9"
+    reading: "Rental housing of a charity no longer qualifies for the purely public charity property tax exemption unless its use furthers the charity's exempt purpose and does not do so only by housing people on the basis of their income (new paragraph). The class 4d(1) section moves its existing limits (income at or below 60 percent of median at first occupancy, rents within 30 percent of that) into the clause for units restricted by public financial assistance, from assessment year 2026."
+    reason: "Narrower property tax relief for some income restricted rentals; the model has no tax variant for Minnesota. Likely bias: up (slightly higher costs for some nonprofit rental housing)."
+    bias: up
+    quotes:
+      - {what: "narrower exemption", quote: "(c) Rental housing property does not qualify for an exemption under this subdivision"}
+      - {what: "start", quote: "This section is effective for property taxes payable in 2026 and thereafter."}
+  - id: MN-HF17-2025
+    reach: "cities, counties and Tribal entities that apply to the Housing Finance Agency (statewide)"
+    mandate: opt-in
+    law: "HF 17 (2025 First Special Session), the cash bonding act"
+    citation: "Laws of Minnesota 2025, First Special Session chapter 14 (HF 17); section 7 appropriates; section 9 adds section 462A.44"
+    session_law: "Laws of Minnesota 2025, First Special Session chapter 14"
+    status: enacted
+    enacted: "2025-06-14"
+    effective_date: "2025-06-15"
+    effective_basis: "The act is effective the day following final enactment by its own words; signed by the governor June 14, 2025 (the session law's own line)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-HF17"
+    reading: "A local public housing program lets cities and counties (grants) and Tribal entities (loans) develop or acquire housing they own for at least 50 years; in multifamily properties at least 30 percent of units go to households at or below 50 percent of median income, and single family homes to households at or below 80 percent. The act appropriates $2,439,000 to it."
+    reason: "A small new program for publicly owned housing; the model has no funding variant for Minnesota. Likely bias: down (small)."
+    bias: down
+    quotes:
+      - {what: "the program", quote: "A local public housing program is established for the agency to award funding"}
+      - {what: "50 year ownership", quote: "must maintain ownership of housing funded under this section for at least 50 years"}
+  - id: MN-HF18-2025
+    reach: "counties and cities that apply to the Housing Finance Agency (statewide)"
+    mandate: opt-in
+    law: "HF 18 (2025 First Special Session), the general obligation bonding act"
+    citation: "Laws of Minnesota 2025, First Special Session chapter 15 (HF 18); section 22 (Minnesota Housing Finance Agency) and the new section 462A.2036"
+    session_law: "Laws of Minnesota 2025, First Special Session chapter 15"
+    status: enacted
+    enacted: "2025-06-14"
+    effective_date: "2025-06-15"
+    effective_basis: "Except as otherwise specified, the article is effective the day following final enactment by its own words; signed by the governor June 14, 2025 (the session law's own line)."
+    levers: [public_funding, manufactured_housing]
+    treatment: not_modelled
+    text: "2025-HF18"
+    reading: "The Housing Finance Agency receives $29,000,000 of bond money: $26,000,000 to rehabilitate and preserve public housing and $3,000,000 for a new cooperative manufactured housing infrastructure grant program, which pays up to half the cost of public infrastructure (sewer, water, streets) for manufactured housing cooperatives, at most $60,000 per lot."
+    reason: "Bond money for manufactured housing infrastructure and public housing repair; the model has no variant for Minnesota. Likely bias: down (small; manufactured homes are mostly outside the permits counted)."
+    bias: down
+    quotes:
+      - {what: "the program", quote: "[462A.2036] COOPERATIVE MANUFACTURED HOUSING INFRASTRUCTURE GRANT PROGRAM."}
+      - {what: "lot cap", quote: "A county or city may receive no more than $60,000 per manufactured housing lot."}
+  - id: MN-HF1141-2025
+    reach: "the Housing Finance Agency's programs and bonds (statewide)"
+    mandate: mandate
+    law: "HF 1141 (2026), the supplemental housing act"
+    citation: "Laws of Minnesota 2026, chapter 100 (HF 1141); article 1, section 2 (appropriations, amended by chapter 128 of 2026, section 10); article 2 adds section 462A.37, subdivision 2l; article 3, section 9 adds section 462A.20, subdivision 5"
+    session_law: "Laws of Minnesota 2026, chapter 100"
+    status: enacted
+    enacted: "2026-05-18"
+    effective_date: "2026-05-19"
+    effective_basis: "The bond authorization is effective the day following final enactment by its own words; signed by the governor May 18, 2026 (the session law's own line). The $25,000,000 is for fiscal year 2027, from July 1, 2026."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-HF1141"
+    reading: "The Housing Finance Agency may issue $100,000,000 more housing infrastructure bonds, with state payments from 2028. From investment earnings of the housing development fund, $25,000,000 in fiscal year 2027 goes to programs including $14,275,000 for workforce housing development, $4,000,000 for supportive housing and $4,000,000 for manufactured home park infrastructure. From then on, each biennium the agency must spend 25 percent of the investment earnings on state appropriations that exceed its projected costs, for purposes like those of the original appropriations."
+    reason: "Bond and program money; the model has no funding variant for Minnesota. Likely bias: down (more subsidized construction from 2027)."
+    bias: down
+    quotes:
+      - {what: "more bonds", quote: "the agency may issue up to $100,000,000 in one or more series"}
+      - {what: "workforce housing money", quote: "(1) $14,275,000 is for the workforce housing development program"}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow ADUs."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow duplexes or townhomes."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places with low parking mandates."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-13"
+  checked: "Read all 274 passed titles by hand; no further text needed fetching. Every ledger entry rests on its session law from revisor.mn.gov, read with the inline new and deleted text marks; every appropriation amount and every effective date clause was checked against those texts, including the 2024 chapter 127 housing articles (articles 6, 14 and 15) and the 2025 HF 9 tax article."
+  corrections: ["HF 2335 reading: $100,000,000 in each of fiscal years 2024 and 2025 for the housing infrastructure program.", "HF 1938 reading: adds the Tribal set asides ($8,500,000, $2,500,000 and $1,500,000) and says smaller (fourth class) cities.", "HF 5247 citation: the housing changes are in articles 14 and 15 and the energy code change in article 6, section 1 (article 7 is Bureau of Mediation Services).", "HF 5247 effective basis: only article 14, section 7, the section 473.145 change and article 15, section 51 carry their own day following final enactment; the other sections set no date of their own.", "HF 5247 reading: the 2023 housing money was moved among programs, not cut (challenge, workforce homeownership and supportive housing down; community stabilization up), greater Minnesota infrastructure grants opened to counties with a $40,000 per lot cap and $60,000 per manufactured home lot, the section 116D exemption for metropolitan plans and the first class city plan protection from section 116B.02 claims.", "SF 2298 citation: the local actions section is article 3, section 13, not article 4; adds the prevailing wage section (article 4, section 14) and its optional federal residential carpenter rate for tax credit only wood frame projects of up to six stories through 2027.", "HF 9 reading: the class 4d(1) section moves existing limits into the clause for units with public financial assistance and adds no new requirement; the basis now says the act names the year but no day.", "HF 1141 reading and citation: adds section 462A.20, subdivision 5 (25 percent of excess investment earnings each biennium).", "Effective bases resting on section 645.02 now say the section sets no date of its own; result text for HF 5247 and HF 670 corrected."]
+  verdict: passed

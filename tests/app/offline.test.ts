@@ -1,0 +1,59 @@
+// The offline copy (app/public/sw.js, app/scripts/offline-plugin.ts, app/public/manifest.webmanifest): the app installs
+// from the browser, saves this site's own files, and works with no network showing the same figures and run IDs; the
+// data date is on screen. The built worker's file list is checked in build.test.ts after the build.
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { PER_AREA, dataDate, offlineFiles, offlineVersion } from "../../app/scripts/offline-plugin.ts";
+import { OFFLINE_LINE, dataDateLine } from "../../app/lib/offline.ts";
+
+const APP = join(import.meta.dirname, "..", "..", "app");
+
+test("the worker saves pages and bundles, keeps per-area detail to the index and statewide files, and skips itself", () => {
+  const d = mkdtempSync(join(tmpdir(), "gb-offline-"));
+  const put = (f: string, s = "x") => { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), s); };
+  for (const f of ["index.html", "workspace/index.html", "assets/a.js", "sw.js", "assets/a.js.map", "bundles/pa/answers.json", "bundles/pa/amend.json", "bundles/pa/amend_pairs/x_00.json",
+    "bundles/pa/lenses/index.json", "bundles/pa/lenses/state/42.json", "bundles/pa/lenses/house/001.json", "bundles/pa/funnel_geo/county/42003.json", "bundles/pa/places/index.json", "bundles/pa/pencils/house/9.json"]) put(f);
+  const files = offlineFiles(d);
+  for (const f of ["index.html", "workspace/index.html", "assets/a.js", "bundles/pa/answers.json", "bundles/pa/amend.json", "bundles/pa/amend_pairs/x_00.json", "bundles/pa/lenses/index.json", "bundles/pa/lenses/state/42.json", "bundles/pa/places/index.json"]) assert.ok(files.includes(f), f);
+  for (const f of ["sw.js", "assets/a.js.map", "bundles/pa/lenses/house/001.json", "bundles/pa/funnel_geo/county/42003.json", "bundles/pa/pencils/house/9.json"]) assert.ok(!files.includes(f), f);
+  assert.ok(PER_AREA.test("bundles/pa/lenses/house/001.json"));
+  // a changed byte in any saved file is a new version, so the browser replaces the copy when next online
+  const v1 = offlineVersion(d, files);
+  put("bundles/pa/answers.json", "y");
+  assert.notEqual(offlineVersion(d, files), v1);
+});
+
+test("the worker reads and stores only this site's own files and sends nothing", () => {
+  const sw = readFileSync(join(APP, "public", "sw.js"), "utf8");
+  for (const k of ["__GLASSBOX_OFFLINE_VERSION__", "__GLASSBOX_OFFLINE_BASE__", "__GLASSBOX_OFFLINE_FILES__"]) assert.ok(sw.includes(k), k);
+  assert.match(sw, /url\.origin !== self\.location\.origin/);
+  assert.match(sw, /req\.method !== "GET"/);
+  assert.doesNotMatch(sw, /https?:\/\//, "no outside address");
+  assert.doesNotMatch(sw, /sendBeacon|postMessage|method:\s*"POST"/);
+});
+
+test("the app installs: a manifest with a start page, a light theme and icons that exist", () => {
+  const m = JSON.parse(readFileSync(join(APP, "public", "manifest.webmanifest"), "utf8"));
+  assert.equal(m.display, "standalone");
+  assert.equal(m.start_url, "./", "the installed app opens on the home page, the site's front door");
+  assert.equal(m.scope, "./");
+  assert.equal(m.background_color, "#ffffff");
+  for (const i of m.icons) assert.ok(existsSync(join(APP, "public", i.src)), i.src);
+  assert.ok(m.icons.some((i: { sizes: string }) => i.sizes === "512x512") && m.icons.some((i: { sizes: string }) => i.sizes === "192x192"));
+  const vite = readFileSync(join(APP, "vite.config.ts"), "utf8");
+  assert.match(vite, /offline\(root\)/);
+  assert.match(vite, /__GLASSBOX_DATA_DATE__/);
+});
+
+test("the data date on screen is the newest data read date of Pennsylvania's published runs", () => {
+  const a = JSON.parse(readFileSync(join(APP, "public", "bundles", "pa", "answers.json"), "utf8"));
+  const all = Object.values(a.runs as Record<string, { data_versions: { fetched_at?: string }[] }>).flatMap((r) => r.data_versions.map((x) => x.fetched_at ?? "")).filter(Boolean).sort();
+  const d = dataDate(join(APP, "public"));
+  assert.equal(d, all.at(-1)!.slice(0, 10));
+  assert.match(dataDateLine(d), /^Data as of [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
+  assert.match(OFFLINE_LINE, /same figures and run IDs/);
+  assert.doesNotMatch(OFFLINE_LINE + dataDateLine(d), /[–—]/);
+});

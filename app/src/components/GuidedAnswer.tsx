@@ -38,13 +38,14 @@ function WorkspaceLink({ state, stateName, choice, economy }: { state: string; s
       </aside>
     );
   }
-  const where = WORKSPACE_STATES.find((s) => s.abbr === state)?.levels.includes("county") ? "every county and district" : "every House and Senate district";
+  // D-535: only Pennsylvania has permit history and counties in the workspace; every other state has its districts
+  const where = state === "PA" ? "permit history and every county and district" : "the map and every House and Senate district";
   return (
     <aside className="workspace-cta" aria-label="Workspace" data-workspace-link={link.carried ? "carried" : "current"}>
       <p className="workspace-cta-text">
         {link.carried
-          ? <><strong>See this on maps and charts.</strong> The workspace opens with {stateName}, this {choice.kind === "bill" ? "bill" : "reform"} and the {ECONOMY_LABEL[economy].toLowerCase()} economy chosen, and adds permit history and {where}.</>
-          : <><strong>The workspace does not carry {choice.label}.</strong> It opens {stateName} at current law, with permit history and {where}.</>}
+          ? <><strong>See this on maps and charts.</strong> The workspace opens with {stateName}, this {choice.kind === "bill" ? "bill" : "reform"} and the {ECONOMY_LABEL[economy].toLowerCase()} economy chosen, and adds {where}.</>
+          : <><strong>The workspace does not carry {choice.label}.</strong> It opens {stateName} at current law, with {where}.</>}
       </p>
       <a className="button button-primary workspace-cta-button" href={`${BASE}workspace/${link.query}`}>{link.carried ? "Open in the workspace" : `Open ${stateName} in the workspace`}</a>
     </aside>
@@ -102,7 +103,7 @@ export function GuidedAnswer() {
         </ul>
         <div className="landing-cta">
           <a className="button button-primary" href={`${BASE}workspace/`}>Open the workspace</a>
-          <p className="text-small">The full tool for {WORKSPACE_NAMES}: permit history, five-year ranges, maps and every district on one screen. Or answer the three questions below.</p>
+          <p className="text-small">The full tool for {index ? andList(index.states.map((s) => s.name)) : WORKSPACE_NAMES}: five-year ranges, maps and every district on one screen, with permit history for Pennsylvania. Or answer the three questions below.</p>
         </div>
       </section>
 
