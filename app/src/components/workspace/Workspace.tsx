@@ -621,7 +621,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
           {choice?.mechanism === "tod" && <p className="ws-caveat" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
-          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
+          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : st === "PA" && na && !triple(forecast?.addedFive ?? null) ? <span className="ws-na" data-not-available="figure">{na}</span> : <>{st === "PA"
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />

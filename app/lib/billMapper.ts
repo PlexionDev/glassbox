@@ -116,6 +116,12 @@ const FEE_KIND = /\b(?:impact|development|connection|capacity|tap|system develop
 /** Why an ADU fee waiver is read but not counted (the fee lever cuts fees on every new home). */
 export const ADU_FEE_WHY = "a fee waiver for ADUs (a fee change that makes ADUs easier to build, not a ban on them): the fee lever cuts fees on every new home, not on ADUs alone, so this clause is not counted; leaving it out keeps the ADU figure on the low side on this point";
 
+/** demofix: a town's power to bar an ADU's separate sale or conveyance, or its rental for short periods: a tenure rule, never a ban on ADUs. */
+const TENURE = /\b(?:shall|may|must)\s+(?:prohibit|ban|forbid|bar)\s+(?:the\s+)?(?:separate\s+)?(?:sale|conveyance|transfer)\b(?:\s+or\s+(?:other\s+)?(?:sale|conveyance|transfer))?|\b(?:shall|may|must)\s+(?:prohibit|ban|forbid|bar)\s+(?:an?\s+|the\s+)?(?:accessory dwelling units?|ADUs?)\s+from\s+being\s+(?:sold|conveyed|transferred|rented\s+for\s+(?:a\s+period\s+of\s+)?(?:less|fewer)\s+than)\b/i;
+export const ADU_TENURE_NOTE = "already the model's setting: every ADU run prices the ADU as a long-term rental, so a rule on renting it separately, selling it separately or short-term rentals changes nothing in the run";
+/** demofix: a clause that bars requiring parking spaces a conversion or a demolition removes to be replaced. */
+const PARKING_REPLACE = /\b(?:may not|shall not|cannot|must not)\s+(?:require|mandate|impose)\b[^.;]*\bparking\b[^.;]*\b(?:be\s+)?replaced\b|\b(?:may not|shall not|cannot|must not)\s+(?:require|mandate|impose)\b[^.;]*\breplacement\b[^.;]*\bparking\b|\bparking\b[^.;]*\b(?:need not|shall not|may not)\s+be\s+replaced\b/i;
+
 /** The written rules, applied to every clause in order. */
 export const MAP_RULES: Rule[] = [
   // a pure effective-date clause and nothing else: set by the bill, not modelled, shown as a note (as in the encoded bills'
@@ -126,6 +132,19 @@ export const MAP_RULES: Rule[] = [
   // only a clause that bars requiring parking for an ADU (a clause that requires spaces is caught before the rules run)
   { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b/i,
     note: "already the model's setting: every ADU run requires no parking for an ADU", read: () => null },
+  // demofix: who may rent or buy an ADU (rented separately from the house; a town's power to bar its separate sale or
+  // rentals under 30 days) is a rule on tenure, not on whether ADUs may be built. Every ADU run prices the unit as a
+  // long-term rental and has no input for sale or short-term rental rules (bills/definitions/hb2186.json, rental,
+  // separate_sale, short_term_rental), so such a clause needs no setting. Only for a clause naming ADUs.
+  { id: "adu_tenure", base: "adu", lever: null, stop: true, re: new RegExp(`${TENURE.source}|\\b(?:may|shall|can)\\s+be\\s+rented\\s+separate\\w*|\\b(?:shall|must)\\s+(?:allow|permit)\\b[^.;]*\\bto\\s+be\\s+rented\\b|\\b(?:may|shall|must)\\s+not\\s+be\\s+(?:sold|conveyed)\\b`, "i"),
+    note: ADU_TENURE_NOTE, read: () => null },
+  // demofix: parking lost when a garage is converted to (or torn down for) an ADU need not be replaced: the same no-parking
+  // ADU every ADU run prices, never a statewide repeal of parking minimums for new homes
+  { id: "adu_parking_replace", base: "adu", lever: null, stop: true, re: PARKING_REPLACE,
+    note: "already the model's setting: every ADU run requires no parking for an ADU, including spaces lost to a converted garage", read: () => null },
+  // the same clause without ADUs (parking lost to a conversion or a demolition) is not a minimum for new homes either
+  { id: "parking_replace", base: "parking", lever: "parking_per_home", stop: true, re: PARKING_REPLACE,
+    read: () => ({ nm: "a rule on replacing parking spaces that a conversion or a demolition removes: not a parking minimum for new homes, which is what the parking lever sets" }) },
   { id: "adu_per_lot", base: "adu", lever: "adu_per_lot", re: /\b(one|two|1|2)\s+accessory dwelling units?\s+(?:per|on (?:each|a|any|every))\s+(?:residential\s+)?lot\b/i,
     read: (m) => String(num(m[1])) },
   { id: "adu_min_size", base: "adu", lever: "adu_min_size", re: /accessory dwelling units?\b[^.;]*?\b(?:at least|a minimum of|no less than|not less than)\s+([\d,]+)\s+square feet/i,
@@ -214,7 +233,9 @@ const sharedBase = (c: string): string => (ADU_WORDS.test(c) ? "adu" : MIDDLE_WO
 const MIDDLE_WORDS = /\b(?:duplex|triplex|quadplex|fourplex|two-family|three-family|four-family|middle housing|multifamily|multi-family)(?:es)?\b/i;
 const HOUSING_WORDS = /\b(?:duplex(?:es)?|triplex(?:es)?|quadplex(?:es)?|fourplex(?:es)?|two-family|three-family|four-family|multifamily|multi-family|dwelling units?|homes?|housing)\b/i;
 /** A ban or a limit on what is allowed: never read as a lever that widens what is allowed. "May not prohibit" is not one. */
-export function isRestriction(c: string): boolean {
+export function isRestriction(c0: string): boolean {
+  // demofix: a town's power to bar an ADU's separate sale or short rentals limits who may own or rent it, not whether it is built
+  const c = c0.replace(new RegExp(TENURE.source, "gi"), " ");
   return /\b(?:shall|may|must|will)\s+not\s+(?:be\s+)?(?:permit|allow|authoriz|approv)\w*/i.test(c)
     || /\b(?:is|are)\s+not\s+(?:a\s+)?(?:permitted|allowed|authorized)\b/i.test(c)
     || /\b(?:is|are|shall be|be|remain)\s+(?:hereby\s+)?(?:prohibited|banned|forbidden)\b/i.test(c)
@@ -283,6 +304,7 @@ export function mapBill(text: string): Mapping {
       if (r.lever === "tod_radius" && (!DENSITY_WORDS.test(c) || /\bparking\b/i.test(c))) continue;
       // an ADU clause names house types only to say where ADUs go; it is never a homes-per-lot setting
       if (r.lever === "homes_per_lot" && /\baccessory dwelling/i.test(c)) continue;
+      if ((r.id === "adu_tenure" || r.id === "adu_parking_replace") && !adu) continue;
       const m = r.re.exec(c);
       if (!m) continue;
       const v = r.read(m);

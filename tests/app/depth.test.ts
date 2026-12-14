@@ -17,7 +17,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BENCHMARKS, CHAMBER_NOTES, GRADE_RULE, HELD_DETAIL, dataGradeOf, fiscalFolderOf, gradeFromMissing, menuName, type CoverageIndex, type IndexState } from "../../app/lib/coverage.ts";
+import { BENCHMARKS, CHAMBER_NOTES, GRADE_RULE, HELD_DETAIL, basisText, dataGradeOf, fiscalFolderOf, gradeFromMissing, gradeShort, menuName, type CoverageIndex, type IndexState } from "../../app/lib/coverage.ts";
 import { parseFiscal } from "../../app/lib/fiscal.ts";
 import { buildIndex } from "../../app/scripts/build-index.ts";
 import { workspaceStates, levelsFor } from "../../app/lib/scope.ts";
@@ -116,9 +116,10 @@ test("the workspace opens for every state the front page lists", async () => {
 
 test("data grade: the rule in plain words, its thresholds, and each listed state's grade from its own folder", () => {
   assert.equal(gradeFromMissing(0), "A"); assert.equal(gradeFromMissing(1), "A");
-  assert.equal(gradeFromMissing(2), "B"); assert.equal(gradeFromMissing(3), "B");
-  assert.equal(gradeFromMissing(4), "C"); assert.equal(gradeFromMissing(7), "C");
-  assert.match(GRADE_RULE, /A: all but at most one are shown\. B: all but two or three are shown\. C: four or more are not shown\./);
+  assert.equal(gradeFromMissing(2), "B"); assert.equal(gradeFromMissing(3), "C");
+  assert.equal(gradeFromMissing(4), "C"); assert.equal(gradeFromMissing(5), "C");
+  assert.match(GRADE_RULE, /A: all but at most one are used\. B: all but two are used\. C: three or more are not used\./);
+  assert.match(GRADE_RULE, /District figures and figures for the five contest benchmarks are results, not data/);
   assert.match(GRADE_RULE, /include outcomes held back for future tests of the model/);
   assert.doesNotMatch(GRADE_RULE, /missing/, "a held kind is never called missing data");
   assert.match(GRADE_RULE, /not the state, its laws or its housing market/);
@@ -127,6 +128,14 @@ test("data grade: the rule in plain words, its thresholds, and each listed state
   const dc = dataGradeOf({ abbr: "DC", coverage: dcCoverage, counties: { fitted: 1, of: 1 }, parcelCounties: 0, lawLedger: false, history: false, towns: 0 });
   assert.equal(dc.layers.find((l) => l.id === "districts")!.status, "n/a");
   assert.equal(dc.missing, 4); assert.equal(dc.grade, "C");
+  // demofix: district and benchmark figures are results, shown and never counted; only local data inputs count
+  assert.deepEqual(dc.layers.filter((l) => !l.counted).map((l) => l.id), ["districts", "benchmarks"]);
+  const thin = dataGradeOf({ abbr: "KS", coverage: { ...dcCoverage, chambers: ["house", "senate"], districts_note: null }, counties: { fitted: 105, of: 105 }, parcelCounties: 0, lawLedger: true, history: false, towns: 0 });
+  assert.equal(thin.layers.find((l) => l.id === "districts")!.status, "yes");
+  assert.equal(thin.missing, 3, "no parcels, history and towns held: three of five local inputs not used");
+  assert.equal(thin.grade, "C", "district maps and benchmark figures do not lift a thin state's grade");
+  assert.equal(gradeShort(thin), "Data grade C: 2 of 5 kinds of local data");
+  assert.match(basisText(thin), /^uses each county's own permit history and the state's housing laws already in force; does not use eligible lots from county parcel records/);
   // outside Pennsylvania, history and town figures are held for testing, with the plain reason, not called missing
   for (const id of ["history", "towns"]) {
     const l = dc.layers.find((x) => x.id === id)!;
@@ -140,12 +149,17 @@ test("data grade: the rule in plain words, its thresholds, and each listed state
     assert.ok(s.grade, `${s.name} has a grade`);
     assert.deepEqual(s.grade, JSON.parse(JSON.stringify(built.states.find((x) => x.abbr === s.abbr)!.grade)));
     assert.equal(s.grade!.layers.length, 7);
-    assert.equal(s.grade!.missing, s.grade!.layers.filter((l) => l.status === "no" || l.status === "held").length);
+    assert.equal(s.grade!.layers.filter((l) => l.counted).length, 5);
+    assert.equal(s.grade!.missing, s.grade!.layers.filter((l) => l.counted && (l.status === "no" || l.status === "held")).length);
     assert.match(menuName(s), new RegExp(`data grade ${s.grade!.grade}\\)$`));
   }
   // facts about the files, checked one by one for the five states built before the rollout
   const g = Object.fromEntries(index.states.map((s) => [s.abbr, s.grade!.grade]));
   assert.equal(g.PA, "A", "Pennsylvania: every kind present");
+  assert.equal(g.KS, "C", "Kansas: no county parcel data; only its county permits and its law list are local inputs");
+  // the page shows what each grade is based on
+  const ui = readFileSync(join(ROOT, "app/src/components/DataGrade.tsx"), "utf8");
+  assert.match(ui, /Counted in the grade\?/); assert.match(ui, /data-grade-basis/);
   for (const s of index.states) {
     const dir = join(B, s.folder);
     const lay = Object.fromEntries(s.grade!.layers.map((l) => [l.id, l.status]));

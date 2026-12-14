@@ -439,3 +439,40 @@ test("PDF pastes: margin line numbers, page footers and wrap hyphens are formatt
   // the plain text with no margin numbers is unaffected by the rule (fewer than five numbered lines: nothing stripped)
   assert.equal(normalizeBillText("12 apples and\n3 pears"), "12 apples and 3 pears");
 });
+
+// demofix (rehearsal): two misreadings of the ADU bills' printed texts, fixed in the written rules (no bill is special-cased).
+// 1. A rental clause ("shall allow an ADU to be rented separate ..., but may prohibit the sale or other conveyance") is a
+//    rule on who may rent or buy the ADU, not a ban on ADUs, so it raises no contradiction.
+// 2. A garage-conversion clause ("may not require those off-street parking spaces to be replaced") is the no-parking ADU
+//    every ADU run prices, never a statewide repeal of parking minimums for new homes.
+test("bill reader: a rental or sale clause is not a ban, and a garage-conversion parking clause is not a parking repeal", () => {
+  const hb = mapBill(SOURCE("HB2186_PN3373.txt"));
+  const gh = figureGate(hb, {}, F);
+  assert.deepEqual(gh.contradictions, [], "HB 2186: the rental clause raises no contradiction");
+  assert.ok(gh.show, "HB 2186: the bill's own text gives a figure");
+  assert.ok(!hb.notModelled.some((n) => /rented separate/.test(n.quote)), "the rental clause is read");
+  assert.ok(hb.proposals.some((p) => p.rule === "adu_tenure" && /rented separate/.test(p.quote)));
+  for (const [name, m] of [["HB 2186", hb], ["SB 1346", mapBill(SOURCE("SB1346_PN1747.txt"))]] as const) {
+    assert.ok(!m.proposals.some((p) => p.lever === "parking_per_home"), `${name}: no parking-minimum setting read`);
+    assert.ok(m.proposals.some((p) => p.rule === "adu_parking_replace" && /replaced/.test(p.quote)), `${name}: the garage clause is the ADU's own parking rule`);
+    const parts = partsOf(m, {});
+    assert.deepEqual(parts.map((p) => p.base), ["adu"], `${name}: one ADU part, no parking part`);
+  }
+  // SB 1346: its ADU part (the 14-day clause with Philadelphia and Pittsburgh covered) stays outside the stored grid: no figure
+  const sb = mapBill(SOURCE("SB1346_PN1747.txt"));
+  const r = ownResult(F, partsOf(sb, {})[0]!, STATE, "Pennsylvania");
+  assert.equal(r.kind, "none");
+  assert.equal(r.figure, null, "SB 1346: no figure for a part outside the stored grid");
+  // the rules, not the bills: a real ban, a sale ban without ADUs, a non-ADU replacement rule and a real repeal
+  const one = (t: string) => mapBill(t);
+  assert.ok(one("A municipality may prohibit accessory dwelling units in any residential zone.").notModelled.some((n) => n.conflicts === "adu"), "a ban on ADUs is still a ban");
+  assert.ok(!one("A municipality shall allow accessory dwelling units by right, but may prohibit the separate sale of an accessory dwelling unit.").notModelled.some((n) => n.conflicts), "a sale rule is not a ban");
+  assert.ok(!one("A municipality may prohibit an accessory dwelling unit from being rented for a period of less than 30 consecutive days.").notModelled.some((n) => n.conflicts), "a short-term rental rule is not a ban");
+  const garage = one("If a garage is converted to a dwelling, a municipality may not require those off-street parking spaces to be replaced.");
+  assert.ok(!garage.proposals.some((p) => p.lever === "parking_per_home" && p.value !== null), "replacement parking without ADUs is not a repeal");
+  assert.ok(garage.notModelled.some((n) => /replacing parking spaces/.test(n.why)), "and is listed as not modelled, with why");
+  const repeal = one("A municipality may not require minimum off-street parking for any dwelling unit.");
+  assert.ok(repeal.proposals.some((p) => p.lever === "parking_per_home" && p.value === "0"), "a real repeal still reads as no minimum");
+  for (const p of [...hb.proposals, ...sb.proposals]) if (p.note) clean(p.note);
+  for (const n of garage.notModelled) clean(n.why);
+});
