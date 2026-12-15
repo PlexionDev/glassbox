@@ -13,7 +13,7 @@ const APP = join(import.meta.dirname, "..", "..", "app");
 const src = (...p: string[]) => readFileSync(join(APP, ...p), "utf8");
 
 test("the site links: the home page (the 3D map, front lane) first, then the pages from before D-436 in their order and the workspace, each built into the app", () => {
-  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["3D map", "Guided answer", "Your town", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Methods and evidence", "Check a number", "Presenter mode", "Workspace"]);
+  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["3D map", "Guided answer", "Your town", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Promise and delivery", "New bills", "Methods and evidence", "Check a number", "Presenter mode", "Workspace"]);
   assert.deepEqual(SITE_LINKS[0], ["", "3D map"], "the home page is the 3D map again (front lane, Paul 2026-12-10)");
   assert.ok(SITE_LINKS.some(([p, l]) => p === "guided/" && l === "Guided answer"));
   // D-540 (coordinator, 2026-12-12): the constituent town page is a deliberate addition to the menu

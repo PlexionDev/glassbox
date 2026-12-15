@@ -157,6 +157,7 @@ TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new
                     r"""|from\s+["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']|require\(\s*["'](?:node:)?(?:http|https|net|tls|http2)["']\s*\)"""
                     r"""|import\(\s*["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']\s*\)""")
 TS_ALLOW = {
+    "tests/app/record-lane.test.ts": ("names sendBeacon only to assert the record pages never send anything", None),
     "app/public/sw.js": ("offline mode: the service worker passes through GET requests for the app's own origin and path only "
                          "(it returns early for any other origin), caching each reply for offline use; no custom headers, no telemetry", ["fetch(", "fetch("]),
     "tests/app/offline.test.ts": ("names sendBeacon only to assert the offline worker never sends anything", None),

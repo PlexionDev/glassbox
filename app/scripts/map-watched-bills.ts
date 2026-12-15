@@ -6,7 +6,9 @@
  *       bills/watch/mapped.json: per bill, the text's SHA-256, the proposals (lever, setting, the quoted words), and the
  *       clauses not modelled (the first 25 and the total). The file records the mapper file's SHA-256, so a change to
  *       the rules shows as stale (python -m bills.watch check). Then `python -m bills.watch app` folds it into the app file.
- * Run:  node app/scripts/map-watched-bills.ts   (part of make bill-watch; no network)
+ *       With --next (f7/record, bills/first_reading.py): the same for the next-session files in bills/watch/next/,
+ *       written to bills/watch/next/mapped.json.
+ * Run:  node app/scripts/map-watched-bills.ts [--next]   (part of make bill-watch; no network)
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -18,6 +20,7 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const MAPPER = "app/lib/billMapper.ts";
 const sha = (s: string | Buffer) => createHash("sha256").update(s).digest("hex");
 const KEEP = 25;
+const DIR = process.argv.includes("--next") ? join("bills", "watch", "next") : join("bills", "watch");
 // A quote that holds a phrase the Rules Gate's R13 keeps out of committed files is left to the official text (null).
 const R13 = ((parse(readFileSync(join(ROOT, "tools", "rules", "config.yaml"), "utf8")) as { strategy_patterns: string[] }).strategy_patterns)
   .map((p) => new RegExp(p.replace(/\(\?i\)/g, ""), "i"));
@@ -29,8 +32,8 @@ const out: { about: string; mapper: { file: string; sha256: string }; bills: Rec
   mapper: { file: MAPPER, sha256: sha(readFileSync(join(ROOT, MAPPER))) },
   bills: {},
 };
-for (const st of readdirSync(join(ROOT, "bills", "watch")).filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).sort()) {
-  const p = join(ROOT, "bills", "watch", `${st}.json`);
+for (const st of (existsSync(join(ROOT, DIR)) ? readdirSync(join(ROOT, DIR)) : []).filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2)).sort()) {
+  const p = join(ROOT, DIR, `${st}.json`);
   if (!existsSync(p)) continue;
   const w = JSON.parse(readFileSync(p, "utf8")) as { state: string; bills: WatchBill[] };
   const rows: Record<string, unknown> = {};
@@ -47,5 +50,5 @@ for (const st of readdirSync(join(ROOT, "bills", "watch")).filter((f) => /^[a-z]
   }
   out.bills[w.state] = rows;
 }
-writeFileSync(join(ROOT, "bills", "watch", "mapped.json"), JSON.stringify(out, null, 1) + "\n");
-console.log("wrote bills/watch/mapped.json:", Object.entries(out.bills).map(([s, r]) => `${s} ${Object.keys(r).length}`).join(", "));
+writeFileSync(join(ROOT, DIR, "mapped.json"), JSON.stringify(out, null, 1) + "\n");
+console.log(`wrote ${DIR}/mapped.json:`, Object.entries(out.bills).map(([s, r]) => `${s} ${Object.keys(r).length}`).join(", "));

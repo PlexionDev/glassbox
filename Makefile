@@ -226,9 +226,10 @@ bills-bundle:
 # With an Open States key in the Keychain (glassbox-openstates; README step 10), the states whose own sites refuse the
 # guard are read from Open States, a third party, labelled so on screen; every other state keeps its official channel.
 bill-watch:
-	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline; else \
+	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline && uv run --frozen python -m bills.first_reading build; else \
 	  uv run --frozen python -m bills.watch run && \
-	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app; fi
+	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app && \
+	  uv run --frozen python -m bills.first_reading run; fi
 
 # Legislators by district (D-442, bills/members.py): the Open States people repository (CC0) through the source guard,
 # then app/public/bundles/members/<st>.json. state-channels: each legislature's robots and recorded terms

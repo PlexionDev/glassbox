@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "state": "PA",
+ "state_name": "Pennsylvania",
+ "checked_utc": "2026-12-12T22:18:43Z",
+ "check_date": "2026-12-12",
+ "verdict": "checked by hand",
+ "reason": "not yet in LegiScan's session list",
+ "reason_plain": "the record could not be read under the project's access rules",
+ "access": {
+  "legiscan_session_list": {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=PA",
+   "accessed_utc": "2026-12-12T22:18:43Z",
+   "verdict": "read",
+   "bytes": 4721,
+   "sha256": "3d0f958e0bc4fe530c2636f55c4d808554e9f98de9bd0921e96e936fce5c8c96",
+   "note": "not yet in LegiScan's session list"
+  }
+ },
+ "bills": [],
+ "encoded_checks": [],
+ "last_read": null,
+ "summary": "Pennsylvania's official legislative record was not read: refused under the project access rules. Its bills are checked by hand; none is listed or guessed.",
+ "session": {
+  "name": "2027-2028 Regular Session"
+ }
+}
