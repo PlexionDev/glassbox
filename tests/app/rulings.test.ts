@@ -58,3 +58,13 @@ test("every committed bundle keeps the rulings", () => {
     assert.deepEqual(rulingsProblems(a, { requireLabels: !EARLIER.has(s) }), [], s);
   }
 });
+
+test("parking needs only the no-past-reform phrase; transit needs the full phrase with the study", () => {
+  assert.equal(REQUIRED_LABEL_PHRASES.parking, "no past reform to test against");
+  assert.match(REQUIRED_LABEL_PHRASES.tod, /no past reform to test against; the one direct US study found no effect/);
+  const b = good();
+  b.choices[2]!.headline_caution = "No past reform to test against yet: no past reform to test against.";
+  assert.deepEqual(rulingsProblems(b, { requireLabels: true }), []);
+  b.choices[3]!.headline_caution = "no past reform to test against.";
+  assert.match(rulingsProblems(b, { requireLabels: true }).join("\n"), /tod.*required label/);
+});

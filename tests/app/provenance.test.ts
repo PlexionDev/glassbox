@@ -206,8 +206,13 @@ test("the app's run records: each committed reproduce block belongs to a file wh
   for (const r of rec.runs) {
     const hashes = wanted.filter((w) => w.run_id === r.run_id).map((w) => w.sha256);
     assert.ok(hashes.includes(r.sha256), `${r.run_id}: SHA-256 ${r.sha256} is not the one its bundle records`);
-    assert.ok(r.bytes > 5 * 1024 * 1024, `${r.run_id}: a file under 5 MB could be committed itself`);
     assert.ok(r.reproduce.command && r.reproduce.model_code_sha256, `${r.run_id}: command and model code`);
+    // the file is generated output (outputs/ is never committed, Rules Gate R4): the committed quantiles a rerun must match
+    const label = "app-" + r.path.split("/").slice(1, -1).filter((x) => x !== "app-runs" && x !== "runs").map((x) => x.replace("funnel_geo", "funnel")).join("-");
+    const q = join(ROOT, "validation", "repro", "quantiles", `${label}.json`);
+    assert.ok(existsSync(q), `${r.run_id}: no quantile file ${label}.json`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.run_id, r.run_id, `${r.run_id}: ${label}.json is for another run`);
+    assert.equal(J<{ run: { run_id: string; full_run_sha256: string } }>(q).run.full_run_sha256, r.sha256, `${r.run_id}: ${label}.json is for another file`);
   }
   assert.deepEqual([...new Set(wanted.map((w) => w.run_id))].sort(), [...rec.runs.map((r) => r.run_id), ...rec.not_found.map((r) => r.run_id)].sort(), "every run a bundle names is recorded or listed as not found");
   // where the run files are present, the record is exactly what they hold
@@ -248,7 +253,7 @@ test("the front door's map source: plain words in the dialog, the exact path and
   const c = readFileSync(join(ROOT, "app", "src", "components", "hero", "HeroDialogs.tsx"), "utf8");
   assert.doesNotMatch(c, /plain\(areas\.source\)|\{areas\.source\}/, "the dialog's paragraph no longer prints the raw source");
   assert.match(c, /rawSources: areas\?\.source \? \[areas\.source\]/);
-  // D-486: the HB 2186 app run after σ was drawn around its fitted value (was 130d5b28db00)
+  // D-488: the HB 2186 app run after σ was drawn around its fitted value (was 130d5b28db00)
   const raw = "app/public/bundles/pa/districts/draws.json, districts.house.<district>.hb2186 (run 71dffcf468e1)";
   const v = provenanceView({ ...BASE, title: "t", figure: "f", what: "w", topic: "bills", lines: [], rawSources: [raw] });
   assert.deepEqual(v.rawSources, [raw]);

@@ -72,6 +72,8 @@ def test_the_run_log_and_table_hold_no_key(tmp_path, monkeypatch):
         log.append({"state": "oh", "verdict": "failed", "reason": f"HTTPError 401 for key {FAKE} and {k}"})
 
     monkeypatch.setattr(watch, "run", fake_run)
+    from bills import first_reading  # f7/record: the first reading step reads the network; a stand-in here
+    monkeypatch.setattr(first_reading, "run", lambda log=None: log.append({"state": "pa", "verdict": "read", "bills": 0}))
     monkeypatch.setattr(daily.subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0, f"mapped {FAKE}", ""))
     assert daily.main([]) == 0
     out = list((tmp_path / "runs").iterdir())

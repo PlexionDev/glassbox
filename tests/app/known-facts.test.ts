@@ -44,7 +44,7 @@ const plainText = (where: string, s: string) => {
 // ---------------------------------------------------------------- wording branches
 
 test("range line: the range as a statement about the simulated futures, not a promised hit rate", () => {
-  assert.equal(rangeFact({ p10: 4583, p90: 14160 }), "Between 4,583 and 14,160 in four of every five of the model's simulated futures.");
+  assert.equal(rangeFact({ p10: 4583, p90: 14160 }), "Between 4,600 and 14,200 in four of every five of the model's simulated futures.");
   assert.equal(RANGE_CHANCE, "in four of every five of the model's simulated futures");
 });
 
@@ -107,7 +107,7 @@ test("track record: past reforms re-run, not yet conclusive, matched, or against
 test("the three lines and the notes for areas and your own settings", () => {
   const b = baselineFacts({ p10: 120694, p90: 169533 }, BT);
   assert.deepEqual(b.lines.map((l) => l.label), [FACT_LABELS.range, FACT_LABELS.data, FACT_LABELS.track]);
-  assert.equal(b.lines[0]!.text, "Between 120,694 and 169,533 in four of every five of the model's simulated futures.");
+  assert.equal(b.lines[0]!.text, "Between 121,000 and 170,000 in four of every five of the model's simulated futures.");
   assert.match(b.lines[2]!.text, /state ranges held the real count 94\.0%/);
   assert.equal(b.lines[1]!.text, BASELINE_DATA);
   const pa = bundle("pa");

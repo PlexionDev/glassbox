@@ -369,7 +369,7 @@ OLD_NUMBERS_SHA = {  # D-406 (freeze-5 regeneration): re-pinned; the budgets rea
     # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
     # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
     # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
-    # D-486 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
+    # D-488 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
     # rate multipliers move in all three states. Was 7c44f606..., b924d224..., a03a8d09... and 4d5eb0bd..., 621e7226..., e6a30e2b...
     "42": "4ae23fda3d471fb01e160a540c3d16da69ba3cc495b8757c2a0d4b1ee39dbcc2",
     "18": "ef34e03b4e0f333a49f06aef8470ed2ba024ec4aecef943830b53fb6a9efc4a7",
@@ -409,7 +409,7 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # D-452 (model version 6 rerun): re-pinned; the budgets read the remade runs and inputs. Only scenarios whose homes moved
     # change (PA missing middle, parking, HB 2185, HB 2186, SB 1346; IN missing middle and parking; KS current law, fee,
     # missing middle and parking). Was 8ac8e762..., 1f8a188f..., ffb6faaa... and 2885b231..., fa97c9f8..., d414adb1...
-    # D-486 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
+    # D-488 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
     # rate multipliers move in all three states. Was 7c44f606..., b924d224..., a03a8d09... and 4d5eb0bd..., 621e7226..., e6a30e2b...
     "42": "3e8ae91caa9e0a3ab016f45186c44002acfcb204cc8757395e818e1cec32bcd8",
     "18": "dcb47e7f12b1a2735670869ad30b15064cf968ba50f39b15ca188f9ace443600",  # D-545: House and Senate district figures added (was 72c200b4..., which still holds without them)

@@ -12,39 +12,76 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "12b1a2029e6a818ad3aea5b8a648916b2654679286f029b595072861ee05babc",
+   "source_sha256": "2d4bed8749868733400c738d08406bf1649e035922470c49a1c2dd6739ef41be",
    "pages": 25,
    "limit": 25,
    "within_limit": true
   },
   "comparison": {
    "source": "docs/generated/policy-scenario-comparison/comparison.html",
-   "source_sha256": "dae2a1cae3ddac7be89cd9003185d972e4293c6ad709f83952abc4a774968f5f",
+   "source_sha256": "ed4e5906362e24abc093dd6eebbbfd989e33435bee49f0e89d73248b6cc82bec",
    "pages": 4,
    "limit": 4,
    "within_limit": true
   }
  },
+ "one_page_documents": {
+  "hearing-card-hb2186": {
+   "source": "docs/generated/hearing-cards/hb2186.html",
+   "source_sha256": "ece9777e4078b1303e82752d6e96d9171bd9f4a66f566a7e528da249a3168dab",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-sb1346": {
+   "source": "docs/generated/hearing-cards/sb1346.html",
+   "source_sha256": "a0b804a851d387fc92e3c6690e59f215e24544bbdb17da3d3ff1481ad554f289",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-hb2185": {
+   "source": "docs/generated/hearing-cards/hb2185.html",
+   "source_sha256": "38d6d1d2da49d9d1f394cc40c7add7503055ad3615d50264c27a4ffbcba337e0",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "hearing-card-hb2155": {
+   "source": "docs/generated/hearing-cards/hb2155.html",
+   "source_sha256": "1915847f10667f0fcb75081327844830a47032dfc555dc18cca891e836f8140c",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  },
+  "legislator-table": {
+   "source": "docs/generated/legislator-comparison/legislator-table.html",
+   "source_sha256": "ad53ffe9297ad0b6d18ec4e9110b867fc2cb6faf9fbc3f31d5551f981f534eb3",
+   "pages": 1,
+   "limit": 1,
+   "within_limit": true
+  }
+ },
  "anchored_numbers": {
-  "total": 1283816,
-  "files": 165,
-  "pdfs": 81,
+  "total": 6199241,
+  "files": 641,
+  "pdfs": 86,
   "problems": 0,
   "by_check": {
    "accuracy_problems": 142,
-   "answer_bundle_problems": 4104,
+   "answer_bundle_problems": 97218,
    "combos_problems": 10563,
-   "display_figures_problems": 19,
-   "documents": 2449,
-   "fiscal_bundle_problems": 431767,
-   "generated": 32282,
+   "display_figures_problems": 31,
+   "documents": 2499,
+   "fiscal_bundle_problems": 5102583,
+   "generated": 32521,
    "hero_problems": 753,
    "levers_problems": 529314,
    "market_bundle_problems": 736,
    "next_funnel_problems": 12990,
    "place_problems": 130712,
    "scorecard_problems": 69,
-   "state_panel_problems": 16841,
+   "state_panel_problems": 168035,
    "workspace_problems": 111075
   },
   "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 (place and workspace checks read them where present; D-417); this record was made with the full local data setup."

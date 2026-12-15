@@ -1,0 +1,98 @@
+/* "What it means for my town" (D-540): the town page, its street drawing, its QR code and its one-page handout. Light only. */
+.town-page { max-width: 760px; margin: 0 auto; color: var(--hero-ink); }
+.town-lang { text-align: right; margin: 0; font-weight: 600; }
+.town-title { font-size: 1.9rem; line-height: 1.2; margin: var(--space-2) 0; }
+.town-intro { font-size: 1.1rem; line-height: 1.5; }
+.town-search { display: grid; gap: var(--space-2); margin: var(--space-4) 0; }
+.town-search label { font-weight: 600; }
+.town-search-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.town-search-row input { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 1.05rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hero-line); border-radius: var(--hero-radius-control); background: var(--hero-card); color: var(--hero-ink); }
+.town-search-row .button { min-height: 44px; }
+.town-suggest { list-style: none; margin: 0; padding: 0; border: 1px solid var(--hero-line); border-radius: 10px; background: var(--hero-card); }
+.town-suggest li + li { border-top: 1px solid var(--hero-line); }
+.town-suggest-btn { font: inherit; width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; min-height: 44px; cursor: pointer; color: var(--hero-ink); }
+.town-suggest-btn:hover, .town-suggest-btn:focus-visible { background: var(--hero-well); }
+.town-pick select { font: inherit; max-width: 100%; min-height: 44px; margin-top: var(--space-1); }
+.town-bills { border: 1px solid var(--hero-line); border-radius: 10px; padding: var(--space-2) var(--space-3); margin: var(--space-3) 0; display: grid; gap: var(--space-1); }
+.town-bills legend { font-weight: 600; padding: 0 var(--space-1); }
+.town-bill { display: flex; gap: var(--space-2); align-items: flex-start; min-height: 36px; line-height: 1.4; }
+.town-bill input { margin-top: 4px; }
+.town-result { background: var(--hero-card); border: 1px solid var(--hero-line); border-radius: 14px; padding: var(--space-3) var(--space-4); margin: var(--space-3) 0; }
+.town-result-title { font-size: 1.45rem; margin: 0 0 var(--space-2); }
+.town-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.town-section h2 { font-size: 1.15rem; margin: var(--space-4) 0 var(--space-1); }
+.town-line { font-size: 1.05rem; line-height: 1.55; margin: var(--space-1) 0; }
+.town-line-status { font-weight: 600; }
+.town-line-reach { font-size: 1.1rem; }
+.town-line-figure { font-size: 1.15rem; font-weight: 700; }
+.town-line-range { color: var(--hero-ink-soft); }
+.town-line-note, .town-line-privacy { font-size: 0.95rem; color: var(--hero-ink-soft); }
+.town-line-label { background: var(--hero-well); border-left: 4px solid var(--hero-cobalt); padding: var(--space-2) var(--space-3); border-radius: 6px; font-size: 0.98rem; }
+.town-line-review { background: var(--color-notice-bg); color: var(--color-notice-fg); border: 1px solid var(--hero-line); border-left: 4px solid var(--hero-cobalt); padding: var(--space-2) var(--space-3); border-radius: 6px; font-weight: 600; }
+.town-sources { margin-top: var(--space-4); }
+.town-sources li { overflow-wrap: anywhere; }
+.town-novoice { margin: 0; flex-basis: 100%; }
+
+/* the street drawing: simple shapes, labelled as a drawing */
+.street { margin: var(--space-2) 0; }
+.street-svg { width: 100%; height: auto; display: block; border: 1px solid var(--hero-line); border-radius: 10px; }
+.street-sky { fill: var(--hero-card); }
+.street-lawn { fill: var(--hero-well); }
+.street-road { fill: var(--hero-line); }
+.street-road-line { stroke: var(--hero-card); stroke-width: 2; stroke-dasharray: 10 8; }
+.street-lot-line { stroke: var(--hero-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.street-wall { fill: var(--hero-card-soft); stroke: var(--hero-ink-soft); stroke-width: 1.2; }
+.street-roof { fill: var(--hero-muted); stroke: var(--hero-ink-soft); stroke-width: 1.2; }
+.street-window { fill: var(--hero-well); stroke: var(--hero-ink-soft); stroke-width: 0.8; }
+.street-door { fill: var(--hero-ink-soft); }
+.street-new .street-wall { fill: var(--hero-cobalt-soft); stroke: var(--hero-cobalt); }
+.street-new .street-roof { fill: var(--hero-cobalt-track); stroke: var(--hero-cobalt); }
+.street-tag circle { fill: var(--hero-ink); }
+.street-tag text { fill: var(--hero-card); font-size: 11px; font-weight: 700; font-family: var(--font-body); }
+.street-badge rect { fill: var(--hero-ink); }
+.street-badge text { fill: var(--hero-card); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; font-family: var(--font-body); }
+.street-key { margin: var(--space-2) 0 var(--space-1); padding-left: 1.6em; line-height: 1.5; }
+.street-key-new { font-weight: 600; }
+.street-caption { font-size: 0.92rem; color: var(--hero-ink-soft); }
+
+/* QR code */
+.town-qr { width: 120px; height: 120px; display: block; }
+.town-qr-bg { fill: var(--hero-card); }
+.town-qr-dark { fill: var(--hero-ink); }
+.town-url { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.8em; }
+
+/* the one-page handout: hidden on screen until asked for; the only thing printed */
+.town-handout { display: none; }
+.town-handout-shown { display: block; background: var(--hero-card); border: 1px dashed var(--hero-muted); border-radius: 10px; padding: var(--space-3); margin: var(--space-3) 0; }
+.town-handout-kicker { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 700; margin: 0; color: var(--hero-ink-soft); }
+.town-handout-title { font-size: 1.4rem; margin: var(--space-1) 0 var(--space-2); }
+.town-handout h2 { font-size: 1rem; margin: var(--space-2) 0 2px; }
+.town-handout .town-line { font-size: 0.92rem; line-height: 1.4; margin: 2px 0; }
+.town-handout-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+.town-handout-qr { display: flex; gap: var(--space-2); align-items: center; }
+.town-handout-foot { margin-top: var(--space-2); }
+
+@media (max-width: 480px) {
+  .town-title { font-size: 1.55rem; }
+  .town-result { padding: var(--space-2) var(--space-3); }
+  .town-search-row .button { flex: 1 1 100%; }
+  .town-tools .button { flex: 1 1 auto; }
+}
+
+@media print {
+  @page { size: letter; margin: 0.45in; }
+  html, body, .page-main { background: var(--hero-card) !important; }
+  .skip-link, .site-nav, .site-footer, .town-screen { display: none !important; }
+  .page-main { padding: 0; margin: 0; max-width: none; }
+  .town-page { max-width: none; }
+  .town-handout, .town-handout-shown { display: block; border: 0; padding: 0; margin: 0; font-size: 10pt; }
+  .town-handout-title { font-size: 16pt; }
+  .town-handout h2 { font-size: 10.5pt; margin: 6pt 0 1pt; }
+  .town-handout .town-line { font-size: 9.5pt; line-height: 1.3; margin: 1pt 0; }
+  .town-handout .town-line-label { padding: 3pt 6pt; }
+  .town-handout-grid { grid-template-columns: 1.45fr 1fr; gap: 14pt; }
+  .town-handout .street-key, .town-handout .street-caption { font-size: 8.5pt; }
+  .town-handout .town-qr { width: 1.3in; height: 1.3in; }
+  .town-handout-qr { flex-direction: column; align-items: flex-start; }
+  .town-handout-foot { font-size: 8pt; }
+}

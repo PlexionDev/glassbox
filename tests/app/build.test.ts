@@ -13,7 +13,7 @@ const have = existsSync(join(APP, "node_modules", "vite"));
 test("static build writes the home, compare, chamber and map pages and the market context data", { skip: have ? false : "app dependencies not installed: run `npm --prefix app ci`", timeout: 300_000 }, () => {
   const r = spawnSync("npm", ["run", "build"], { cwd: APP, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const f of ["index.html", "compare/index.html", "chamber/index.html", "map/index.html", "national/index.html", "workspace/index.html", "states/index.html", "scorecard/index.html", "bundles/scorecard.json", "bundles/ks/state_panel.json", "bundles/in/districts/manifest.json", "bundles/pa/history.json", "bundles/pa/workspace.json", "hero/geo.json", "pulse/pulse.json", "bundles/index.json", "bundles/pa/answers.json", "bundles/pa/districts/manifest.json", "bundles/nh/answers.json", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
+  for (const f of ["index.html", "compare/index.html", "chamber/index.html", "map/index.html", "national/index.html", "workspace/index.html", "states/index.html", "scorecard/index.html", "town/index.html", "bundles/pa/town.json", "bundles/scorecard.json", "feeds/first-reading.xml", "bundles/first_reading.json", "bundles/promise.json", "bundles/precedents.json", "new-bills/index.html", "record/index.html", "bundles/ks/state_panel.json", "bundles/in/districts/manifest.json", "bundles/pa/history.json", "bundles/pa/workspace.json", "hero/geo.json", "pulse/pulse.json", "bundles/index.json", "bundles/pa/answers.json", "bundles/pa/districts/manifest.json", "bundles/nh/answers.json", "fixtures/frozen-run-fixture/manifest.json", "vendor/maplibre-gl-worker.mjs"]) {
     assert.ok(existsSync(join(APP, "dist", f)), `dist/${f} missing`);
   }
   // D-432: the national map prototype is not a finished page, so the build does not ship it
@@ -43,4 +43,16 @@ test("static build writes the home, compare, chamber and map pages and the marke
   walk(join(APP, "dist"));
   assert.ok(files.length > 1000, `built files read: ${files.length}`);
   assert.deepEqual(distPlanningHits(files), []);
+  // the offline copy: every page links the manifest and registers the worker; the built worker names its version and
+  // the files it saves (pages, the Pennsylvania answers, levers and amendment bench), never a per-area detail file
+  for (const page of ["index.html", "workspace/index.html", "compare/index.html", "guided/index.html"]) {
+    const html = readFileSync(join(APP, "dist", page), "utf8");
+    assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/, `${page}: manifest link`);
+    assert.match(html, /serviceWorker\.register\("\/sw\.js"/, `${page}: worker`);
+  }
+  const sw = readFileSync(join(APP, "dist", "sw.js"), "utf8");
+  assert.doesNotMatch(sw, /__GLASSBOX_OFFLINE_/, "placeholders filled");
+  const saved = JSON.parse(/const FILES = (\[.*?\]);/.exec(sw)![1]!) as string[];
+  for (const f of ["workspace/index.html", "bundles/pa/answers.json", "bundles/pa/workspace.json", "bundles/pa/levers.json", "bundles/pa/amend.json", "bundles/pa/fiscal_notes.json", "manifest.webmanifest", "icons/glassbox-192.png"]) assert.ok(saved.includes(f), `the worker saves ${f}`);
+  assert.ok(!saved.some((f) => /^bundles\/pa\/lenses\/house\//.test(f)), "per-area detail is saved as opened, not on install");
 });

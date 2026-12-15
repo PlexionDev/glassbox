@@ -1,0 +1,2767 @@
+{
+ "schema_version": 1,
+ "state": "Oregon",
+ "state_fips": "41",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions and the 2024 and 2025 special sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text read by hand, and 25 more enrolled texts read through the guard for titles the rule missed; the review read all 1,507 passed titles again and 15 more enrolled texts (HB 3409, HB 2507, HB 2737, SB 835 and HB 5019 of 2023; SB 1530 and HB 4040 of 2024; HB 3232, SB 99, SB 1099, SB 830 and SB 1182 of 2025; SB 1510, HB 4084 and HB 4086 of 2026)",
+  "result": "Thirty-three enacted acts touch a housing lever, none of them run by the model for Oregon: the 2023 housing package (HB 2001, HB 3197, HB 2984, HB 3442, HB 3151, HB 3395, SB 406, SB 644, SB 70, SB 919, HB 2127, HB 3215) and SB 835 (2023, ADUs sharing a septic system), the 2024 acts HB 4063, HB 4134, SB 1564 and SB 1537, the 2025 acts HB 2138, HB 2258, SB 974, HB 2316, HB 3144, HB 3505, HB 2964, HB 3031, HB 3145, HB 3589 and SB 83, and the 2026 acts HB 4037, HB 4082, SB 1521, SB 1567 and SB 1561 (approval of rebuilt homes after a disaster). Amendments read with the acts they amend: HB 2889 (2023, to HB 2001), SB 80 (2023, narrowed where the wildfire building rules apply, before SB 83 repealed the map), SB 48 (2025, to the adjustment and land supply parts of SB 1537), HB 2347 (2025, mostly wording changes to the housing statutes, including SB 1537's adjustment rule and HB 4063's rule on which standards apply), HB 2647 (2025, a site addition for Monmouth under SB 1537), SB 75 (2025, the rural ADU and replacement dwelling rules after SB 83) and HB 4035 (2026, to the land supply part of SB 1537). Enacted but change no lever: state housing agency, finance and budget acts (HB 2761, HB 5028, HB 5019, SB 5511 and SB 892 of 2023; SB 1530 of 2024, one-time money for shelters, named housing projects and the HB 4134 infrastructure grants; HB 5011 and SB 5529 of 2025; SB 684 of 2025, a report and lending plan; HB 4036 of 2026, a fund to keep existing affordable homes), tenancy, preservation and resident aid acts (HB 3042 of 2023; SB 1529 of 2024; HB 3034, HB 3506, SB 32, SB 51, SB 586 and SB 973 of 2025), owner property tax and lodging tax acts (HB 2074, HB 2077, HB 2078 and HB 3232 of 2025, which extend existing local exemptions; HB 4148 of 2026), and other acts with no supply rule: HB 3309 (2023, accessibility reporting), HB 3409 (2023, energy goals for future code updates and energy standards for existing large buildings), HB 3458 (2023, review of plan amendments at the land use board, not limited to housing), HB 3462 (2023, temporary housing safety), SB 643 (2023, home food businesses), HB 2192 (2023, eligibility of replacement dwellings on farm and forest land, no added homes), HB 3362, HB 3440 and HB 2898 (2023), SB 931 (2023, septic permits and a temporary sewer distance rule), SB 1566 (2024), HB 2698, HB 2658, HB 3136, HB 3194, HB 3175, HB 2256, HB 2356, SB 967, SB 817, SB 829 and SB 1129 (2025), SB 49 (2025, building codes board members), HB 3746 (2025, time limits on construction defect claims by condominium and homeowners associations), HB 3921 (2025, one city's boundary), HB 4020, HB 4108 (one city's annexation), HB 4128, HB 4130, SB 1551 and SB 1585 (2026), and SB 1576 (2026, accessibility standards for state subsidized rentals and a power for the building codes director to adopt stricter ones)."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "olis.oregonlegislature.gov": {
+    "host": "olis.oregonlegislature.gov",
+    "robots_url": "https://olis.oregonlegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:17:43Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 135,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Legislative Measures",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 2836,
+    "passed_bills": 614,
+    "title_screen_matches": 118,
+    "passed_matches": 23
+   },
+   {
+    "name": "2024 Legislative Measures",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 266,
+    "passed_bills": 115,
+    "title_screen_matches": 12,
+    "passed_matches": 5
+   },
+   {
+    "name": "2024 1st Special Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": true,
+    "verdict": "read",
+    "bills": 1,
+    "passed_bills": 1,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2025 Legislative Measures",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 3304,
+    "passed_bills": 633,
+    "title_screen_matches": 133,
+    "passed_matches": 28
+   },
+   {
+    "name": "2025 1st Special Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": true,
+    "verdict": "read",
+    "bills": 3,
+    "passed_bills": 2,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 Legislative Measures",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 286,
+    "passed_bills": 142,
+    "title_screen_matches": 13,
+    "passed_matches": 9
+   }
+  ],
+  "texts_read": {
+   "2023-HB2001": {
+    "number": "HB 2001",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2001/Enrolled"
+   },
+   "2023-HB2127": {
+    "number": "HB 2127",
+    "title": "Relating to land use; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2127/Enrolled"
+   },
+   "2023-HB2192": {
+    "number": "HB 2192",
+    "title": "Relating to existing dwellings on resource lands.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2192/Enrolled"
+   },
+   "2023-HB2507": {
+    "number": "HB 2507",
+    "title": "Relating to property tax exemption; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2507/Enrolled"
+   },
+   "2023-HB2737": {
+    "number": "HB 2737",
+    "title": "Relating to transfers of state property.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2737/Enrolled"
+   },
+   "2023-HB2761": {
+    "number": "HB 2761",
+    "title": "Relating to financing of affordable housing by Housing and Community Services Department.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2761/Enrolled"
+   },
+   "2023-HB2889": {
+    "number": "HB 2889",
+    "title": "Relating to housing development; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2889/Enrolled"
+   },
+   "2023-HB2898": {
+    "number": "HB 2898",
+    "title": "Relating to use of recreational vehicles while abating natural disaster damages.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2898/Enrolled"
+   },
+   "2023-HB2984": {
+    "number": "HB 2984",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2984/Enrolled"
+   },
+   "2023-HB3042": {
+    "number": "HB 3042",
+    "title": "Relating to preservation of publicly supported housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3042/Enrolled"
+   },
+   "2023-HB3151": {
+    "number": "HB 3151",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3151/Enrolled"
+   },
+   "2023-HB3197": {
+    "number": "HB 3197",
+    "title": "Relating to standards applicable to development of housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3197/Enrolled"
+   },
+   "2023-HB3215": {
+    "number": "HB 3215",
+    "title": "Relating to residential units destroyed by disasters; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3215/Enrolled"
+   },
+   "2023-HB3309": {
+    "number": "HB 3309",
+    "title": "Relating to housing accessibility; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3309/Enrolled"
+   },
+   "2023-HB3362": {
+    "number": "HB 3362",
+    "title": "Relating to validation of unit of land acquired by innocent purchaser.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3362/Enrolled"
+   },
+   "2023-HB3395": {
+    "number": "HB 3395",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3395/Enrolled"
+   },
+   "2023-HB3409": {
+    "number": "HB 3409",
+    "title": "Relating to climate; and declaring an emergency.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3409/Enrolled"
+   },
+   "2023-HB3440": {
+    "number": "HB 3440",
+    "title": "Relating to county property sales.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3440/Enrolled"
+   },
+   "2023-HB3442": {
+    "number": "HB 3442",
+    "title": "Relating to land use planning for affordable housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3442/Enrolled"
+   },
+   "2023-HB3458": {
+    "number": "HB 3458",
+    "title": "Relating to the Land Use Board of Appeals; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3458/Enrolled"
+   },
+   "2023-HB3462": {
+    "number": "HB 3462",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3462/Enrolled"
+   },
+   "2023-HB5019": {
+    "number": "HB 5019",
+    "title": "Relating to state financial administration; and declaring an emergency.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB5019/Enrolled"
+   },
+   "2023-HB5028": {
+    "number": "HB 5028",
+    "title": "Relating to the financial administration of the Land Use Board of Appeals; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB5028/Enrolled"
+   },
+   "2023-SB406": {
+    "number": "SB 406",
+    "title": "Relating to housing in Tillamook County.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB406/Enrolled"
+   },
+   "2023-SB5511": {
+    "number": "SB 5511",
+    "title": "Relating to the financial administration of the Housing and Community Services Department; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB5511/Enrolled"
+   },
+   "2023-SB643": {
+    "number": "SB 643",
+    "title": "Relating to food establishments in residential dwellings.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB643/Enrolled"
+   },
+   "2023-SB644": {
+    "number": "SB 644",
+    "title": "Relating to accessory dwelling units on lands zoned for rural residential use; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB644/Enrolled"
+   },
+   "2023-SB70": {
+    "number": "SB 70",
+    "title": "Relating to residential land use in Eastern Oregon Border Economic Development Region.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB70/Enrolled"
+   },
+   "2023-SB80": {
+    "number": "SB 80",
+    "title": "Relating to wildfire; and declaring an emergency.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB80/Enrolled"
+   },
+   "2023-SB835": {
+    "number": "SB 835",
+    "title": "Relating to subsurface sewage disposal.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB835/Enrolled"
+   },
+   "2023-SB892": {
+    "number": "SB 892",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB892/Enrolled"
+   },
+   "2023-SB919": {
+    "number": "SB 919",
+    "title": "Relating to housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB919/Enrolled"
+   },
+   "2023-SB931": {
+    "number": "SB 931",
+    "title": "Relating to sewage disposal system permits; and prescribing an effective date.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB931/Enrolled"
+   },
+   "2024-HB4040": {
+    "number": "HB 4040",
+    "title": "Relating to economic development; declaring an emergency.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/HB4040/Enrolled"
+   },
+   "2024-HB4063": {
+    "number": "HB 4063",
+    "title": "Relating to housing; prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/HB4063/Enrolled"
+   },
+   "2024-HB4134": {
+    "number": "HB 4134",
+    "title": "Relating to housing; declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/HB4134/Enrolled"
+   },
+   "2024-SB1529": {
+    "number": "SB 1529",
+    "title": "Relating to housing; declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1529/Enrolled"
+   },
+   "2024-SB1530": {
+    "number": "SB 1530",
+    "title": "Relating to state financial administration; declaring an emergency.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1530/Enrolled"
+   },
+   "2024-SB1537": {
+    "number": "SB 1537",
+    "title": "Relating to housing; prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled"
+   },
+   "2024-SB1564": {
+    "number": "SB 1564",
+    "title": "Relating to housing; declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1564/Enrolled"
+   },
+   "2024-SB1566": {
+    "number": "SB 1566",
+    "title": "Relating to county permitting; declaring an emergency.",
+    "screened_by": "passed titles that may touch land use, permits, fees or housing supply; read to decide whether they change a housing lever",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1566/Enrolled"
+   },
+   "2025-HB2074": {
+    "number": "HB 2074",
+    "title": "Relating to property tax exemption for vertical housing development projects; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2074/Enrolled"
+   },
+   "2025-HB2077": {
+    "number": "HB 2077",
+    "title": "Relating to property tax exemption for nonprofit corporation low income housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2077/Enrolled"
+   },
+   "2025-HB2078": {
+    "number": "HB 2078",
+    "title": "Relating to property tax exemption for multiunit rental housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2078/Enrolled"
+   },
+   "2025-HB2138": {
+    "number": "HB 2138",
+    "title": "Relating to land use; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled"
+   },
+   "2025-HB2256": {
+    "number": "HB 2256",
+    "title": "Relating to sales of units of land not lawfully established for conservation purposes.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2256/Enrolled"
+   },
+   "2025-HB2258": {
+    "number": "HB 2258",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2258/Enrolled"
+   },
+   "2025-HB2316": {
+    "number": "HB 2316",
+    "title": "Relating to lands designated for housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2316/Enrolled"
+   },
+   "2025-HB2347": {
+    "number": "HB 2347",
+    "title": "Relating to land use planning.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2347/Enrolled"
+   },
+   "2025-HB2356": {
+    "number": "HB 2356",
+    "title": "Relating to a metropolitan service district boundaries.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2356/Enrolled"
+   },
+   "2025-HB2647": {
+    "number": "HB 2647",
+    "title": "Relating to urban growth boundaries.",
+    "screened_by": "passed titles that may touch land use, permits, fees or housing supply; read to decide whether they change a housing lever",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2647/Enrolled"
+   },
+   "2025-HB2658": {
+    "number": "HB 2658",
+    "title": "Relating to conditions of development.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2658/Enrolled"
+   },
+   "2025-HB2698": {
+    "number": "HB 2698",
+    "title": "Relating to homeownership goal; and declaring an emergency.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2698/Enrolled"
+   },
+   "2025-HB2964": {
+    "number": "HB 2964",
+    "title": "Relating to affordable housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2964/Enrolled"
+   },
+   "2025-HB3031": {
+    "number": "HB 3031",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3031/Enrolled"
+   },
+   "2025-HB3034": {
+    "number": "HB 3034",
+    "title": "Relating to the Emergency Housing Account.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3034/Enrolled"
+   },
+   "2025-HB3136": {
+    "number": "HB 3136",
+    "title": "Relating to composition of planning commissions.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3136/Enrolled"
+   },
+   "2025-HB3144": {
+    "number": "HB 3144",
+    "title": "Relating to dwellings.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3144/Enrolled"
+   },
+   "2025-HB3145": {
+    "number": "HB 3145",
+    "title": "Relating to factory-produced housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3145/Enrolled"
+   },
+   "2025-HB3175": {
+    "number": "HB 3175",
+    "title": "Relating to county recording fees.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3175/Enrolled"
+   },
+   "2025-HB3194": {
+    "number": "HB 3194",
+    "title": "Relating to farmworker camps.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3194/Enrolled"
+   },
+   "2025-HB3232": {
+    "number": "HB 3232",
+    "title": "Relating to exemption of property owned by a limited equity cooperative; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3232/Enrolled"
+   },
+   "2025-HB3505": {
+    "number": "HB 3505",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3505/Enrolled"
+   },
+   "2025-HB3506": {
+    "number": "HB 3506",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3506/Enrolled"
+   },
+   "2025-HB3589": {
+    "number": "HB 3589",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3589/Enrolled"
+   },
+   "2025-HB3746": {
+    "number": "HB 3746",
+    "title": "Relating to real property.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3746/Enrolled"
+   },
+   "2025-HB3921": {
+    "number": "HB 3921",
+    "title": "Relating to urban growth boundaries; and declaring an emergency.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3921/Enrolled"
+   },
+   "2025-HB5011": {
+    "number": "HB 5011",
+    "title": "Relating to the financial administration of the Housing and Community Services Department; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB5011/Enrolled"
+   },
+   "2025-SB1099": {
+    "number": "SB 1099",
+    "title": "Relating to use of real property for education; and declaring an emergency.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB1099/Enrolled"
+   },
+   "2025-SB1129": {
+    "number": "SB 1129",
+    "title": "Relating to urban reserves; and declaring an emergency.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB1129/Enrolled"
+   },
+   "2025-SB1182": {
+    "number": "SB 1182",
+    "title": "Relating to disposition of surplus real property of the Interstate 5 Rose Quarter Project.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB1182/Enrolled"
+   },
+   "2025-SB32": {
+    "number": "SB 32",
+    "title": "Relating to housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB32/Enrolled"
+   },
+   "2025-SB48": {
+    "number": "SB 48",
+    "title": "Relating to housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB48/Enrolled"
+   },
+   "2025-SB49": {
+    "number": "SB 49",
+    "title": "Relating to housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB49/Enrolled"
+   },
+   "2025-SB51": {
+    "number": "SB 51",
+    "title": "Relating to housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB51/Enrolled"
+   },
+   "2025-SB5529": {
+    "number": "SB 5529",
+    "title": "Relating to the financial administration of the Land Use Board of Appeals; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB5529/Enrolled"
+   },
+   "2025-SB586": {
+    "number": "SB 586",
+    "title": "Relating to termination of tenancy due to sale of dwelling unit; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB586/Enrolled"
+   },
+   "2025-SB684": {
+    "number": "SB 684",
+    "title": "Relating to housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB684/Enrolled"
+   },
+   "2025-SB75": {
+    "number": "SB 75",
+    "title": "Relating to wildfire hazard requirements for nonurban dwellings.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB75/Enrolled"
+   },
+   "2025-SB817": {
+    "number": "SB 817",
+    "title": "Relating to Land Use Board of Appeals fees.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB817/Enrolled"
+   },
+   "2025-SB829": {
+    "number": "SB 829",
+    "title": "Relating to affordable housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB829/Enrolled"
+   },
+   "2025-SB83": {
+    "number": "SB 83",
+    "title": "Relating to wildfire; and declaring an emergency.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB83/Enrolled"
+   },
+   "2025-SB830": {
+    "number": "SB 830",
+    "title": "Relating to on-site septic systems; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB830/Enrolled"
+   },
+   "2025-SB967": {
+    "number": "SB 967",
+    "title": "Relating to local improvements.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB967/Enrolled"
+   },
+   "2025-SB973": {
+    "number": "SB 973",
+    "title": "Relating to publicly supported housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB973/Enrolled"
+   },
+   "2025-SB974": {
+    "number": "SB 974",
+    "title": "Relating to the timeline for reviewing land use applications for housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB974/Enrolled"
+   },
+   "2025-SB99": {
+    "number": "SB 99",
+    "title": "Relating to property tax incentive benefit programs for brownfields; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB99/Enrolled"
+   },
+   "2026-HB4020": {
+    "number": "HB 4020",
+    "title": "Relating to permits; and prescribing an effective date.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4020/Enrolled"
+   },
+   "2026-HB4035": {
+    "number": "HB 4035",
+    "title": "Relating to land use; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4035/Enrolled"
+   },
+   "2026-HB4036": {
+    "number": "HB 4036",
+    "title": "Relating to affordable housing; and declaring an emergency.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4036/Enrolled"
+   },
+   "2026-HB4037": {
+    "number": "HB 4037",
+    "title": "Relating to housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4037/Enrolled"
+   },
+   "2026-HB4082": {
+    "number": "HB 4082",
+    "title": "Relating to housing for older persons; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4082/Enrolled"
+   },
+   "2026-HB4084": {
+    "number": "HB 4084",
+    "title": "Relating to economic development; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4084/Enrolled"
+   },
+   "2026-HB4086": {
+    "number": "HB 4086",
+    "title": "Relating to economic development; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4086/Enrolled"
+   },
+   "2026-HB4108": {
+    "number": "HB 4108",
+    "title": "Relating to annexation of land noncontiguous to a city.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4108/Enrolled"
+   },
+   "2026-HB4128": {
+    "number": "HB 4128",
+    "title": "Relating to sale of single-family residences.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4128/Enrolled"
+   },
+   "2026-HB4130": {
+    "number": "HB 4130",
+    "title": "Relating to farm use.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4130/Enrolled"
+   },
+   "2026-HB4148": {
+    "number": "HB 4148",
+    "title": "Relating to local taxation; and prescribing an effective date.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4148/Enrolled"
+   },
+   "2026-SB1510": {
+    "number": "SB 1510",
+    "title": "Relating to taxation; and prescribing an effective date.",
+    "screened_by": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1510/Enrolled"
+   },
+   "2026-SB1521": {
+    "number": "SB 1521",
+    "title": "Relating to local requirements to develop affordable housing.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1521/Enrolled"
+   },
+   "2026-SB1551": {
+    "number": "SB 1551",
+    "title": "Relating to fire hardening of residential properties; and prescribing an effective date.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1551/Enrolled"
+   },
+   "2026-SB1561": {
+    "number": "SB 1561",
+    "title": "Relating to restoration of dwellings damaged by involuntary causes.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1561/Enrolled"
+   },
+   "2026-SB1567": {
+    "number": "SB 1567",
+    "title": "Relating to mixed income housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1567/Enrolled"
+   },
+   "2026-SB1576": {
+    "number": "SB 1576",
+    "title": "Relating to accessibility standards for housing; and prescribing an effective date.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1576/Enrolled"
+   },
+   "2026-SB1585": {
+    "number": "SB 1585",
+    "title": "Relating to matching grants for cities; and prescribing an effective date.",
+    "screened_by": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply",
+    "verdict": "read",
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1585/Enrolled"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T23:10:11Z",
+    "bills": [
+     "2024-SB1566",
+     "2025-HB2647",
+     "2025-HB2658",
+     "2025-HB3136",
+     "2025-HB3921",
+     "2025-SB1129",
+     "2025-HB3194",
+     "2025-SB83",
+     "2026-HB4020",
+     "2026-HB4108",
+     "2026-SB1551",
+     "2026-HB4148",
+     "2023-HB3362",
+     "2025-HB2698",
+     "2025-HB3746",
+     "2025-HB3175",
+     "2023-SB931",
+     "2023-HB2898",
+     "2025-HB2256",
+     "2026-SB1585",
+     "2025-SB967",
+     "2023-SB80",
+     "2025-HB2356",
+     "2026-HB4130",
+     "2023-HB3440"
+    ],
+    "why": "passed titles that may touch land use, permits, fees or housing supply; read to decide whether they change a housing lever"
+   },
+   {
+    "utc": "2026-12-12T23:12:21Z",
+    "bills": [
+     "2025-HB2658",
+     "2025-HB3136",
+     "2025-HB3921",
+     "2025-SB1129",
+     "2025-HB3194",
+     "2025-SB83",
+     "2026-HB4020",
+     "2026-HB4108",
+     "2026-SB1551",
+     "2026-HB4148",
+     "2023-HB3362",
+     "2025-HB2698",
+     "2025-HB3746",
+     "2025-HB3175",
+     "2023-SB931",
+     "2023-HB2898",
+     "2025-HB2256",
+     "2026-SB1585",
+     "2025-SB967",
+     "2023-SB80",
+     "2025-HB2356",
+     "2026-HB4130",
+     "2023-HB3440"
+    ],
+    "why": "retry after a DNS lookup failure: passed titles that may touch land use, permits, fees or housing supply"
+   },
+   {
+    "utc": "2026-12-12T23:29:32Z",
+    "bills": [
+     "2023-HB3409",
+     "2023-HB2507",
+     "2023-HB2737",
+     "2023-SB835",
+     "2023-HB5019",
+     "2024-SB1530",
+     "2024-HB4040",
+     "2025-HB3232",
+     "2025-SB99",
+     "2025-SB1099",
+     "2025-SB830",
+     "2025-SB1182",
+     "2026-SB1510",
+     "2026-HB4084",
+     "2026-HB4086"
+    ],
+    "why": "independent review: passed titles that may touch housing supply levers (energy code, land transfers, septic permits, housing appropriations, coop and brownfield tax rules, economic development land)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's enrolled measures on olis.oregonlegislature.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "OR-HB2001-2023",
+   "law": "HB 2001 (2023), the Oregon Housing Needs Analysis and housing production",
+   "citation": "2023 Or. Laws ch. 13 (HB 2001)",
+   "session_law": "HB 2001 (2023), ch. 13",
+   "status": "enacted",
+   "enacted": "2023-03-29",
+   "effective_date": "2023-03-29",
+   "effective_basis": "Sec. 106: an emergency clause, so the act took effect on passage. Signed 2023-03-29 and assigned chapter 13 (LegiScan's record of the Legislature's history).",
+   "reach": "the state's housing needs analysis and housing production targets for every city of 10,000 or more and the unincorporated urban areas inside Metro, with state housing grants and loans (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "public_funding",
+    "modular_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state builds a housing needs analysis and allocates housing production targets to each city of 10,000 or more and to the urban unincorporated areas inside Metro, to be met within six years inside Metro and eight years outside; cities plan against them and the land use commission enforces. The act also funds grants or loans to start or expand modular housing production and loans for the costs before building.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2001/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "49d7a450d93fbeab862636b44557ff5c179c0b61216e600f6660c571f62ffb7c",
+    "text_path": "bills/sources/OR_2023_HB2001_excerpt_OR-HB2001-2023.txt",
+    "text_sha256": "a8d643513e4d667c369578a8d800600f86c490ddde247a3c0a9d80e19a371982",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 125 of 3296 lines",
+    "full_text_sha256": "4473987a490c665553f882fc3c9c2212441601ddadac981320d1e8aaaabe6cbf"
+   },
+   "quotes": [
+    {
+     "what": "production targets",
+     "citation": {
+      "page": 2,
+      "line": 38,
+      "page_end": 2,
+      "line_end": 38,
+      "quote": "production targets to each city with a population of 10,000 or greater"
+     }
+    },
+    {
+     "what": "modular grants",
+     "citation": {
+      "page": 32,
+      "line": 32,
+      "page_end": 32,
+      "line_end": 32,
+      "quote": "begin or expand production capacity for the development of modular"
+     }
+    },
+    {
+     "what": "effective on passage",
+     "citation": {
+      "page": 65,
+      "line": 3,
+      "page_end": 65,
+      "line_end": 3,
+      "quote": "an emergency is declared to exist, and this 2023 Act takes effect"
+     }
+    }
+   ],
+   "reason": "A planning and enforcement frame plus housing grants and loans; the model has no lever for production targets or state housing funds. Likely bias: down (planning duties and funds that raise supply after the years the trend shows).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB3197-2023",
+   "law": "HB 3197 (2023), clear and objective standards for housing",
+   "citation": "2023 Or. Laws ch. 533 (HB 3197); amends ORS 197.307 and 215.277",
+   "session_law": "HB 3197 (2023), ch. 533",
+   "status": "enacted",
+   "enacted": "2023-07-31",
+   "effective_date": "2023-07-31",
+   "effective_basis": "Emergency clause; the extension to rural areas is operative July 1, 2025 (Sec. 4). Signed 2023-07-31 and assigned chapter 533; LegiScan's record gives the effective date July 31, 2023.",
+   "reach": "every local government's rules for housing in unincorporated communities, nonresource land and rural residential areas, and every county's rules for accessory farmworker housing (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From July 1, 2025 the rule that local governments may apply only clear and objective standards to housing reaches unincorporated communities, nonresource lands and areas zoned for rural residential use, and county standards for accessory farmworker housing beyond state rules must be clear and objective.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3197/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "d1d4847ec4f0bb403a682f7b843349293a380de535b587c22115fe27f0c83479",
+    "text_path": "bills/sources/OR_2023_HB3197.txt",
+    "text_sha256": "25b64f26c8e995c5a48939e0a408d9aad01dbfb533e315e117ee10c5c319c214",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rural reach",
+     "citation": {
+      "page": 2,
+      "line": 28,
+      "page_end": 2,
+      "line_end": 28,
+      "quote": "nonresource lands and areas zoned for rural residential use as defined in ORS 215.501"
+     }
+    },
+    {
+     "what": "farmworker housing",
+     "citation": {
+      "page": 3,
+      "line": 10,
+      "page_end": 3,
+      "line_end": 10,
+      "quote": "County land use regulations may not establish standards for accessory farmworker"
+     }
+    },
+    {
+     "what": "operative date",
+     "citation": {
+      "page": 3,
+      "line": 34,
+      "page_end": 3,
+      "line_end": 34,
+      "quote": "Act become operative on July 1, 2025."
+     }
+    }
+   ],
+   "reason": "A rule on the kind of standards applied to housing; the model has no lever for it. Likely bias: down (small: mostly rural land, from the middle of 2025).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB2984-2023",
+   "law": "HB 2984 (2023), conversion of commercial buildings to housing",
+   "citation": "2023 Or. Laws ch. 521 (HB 2984); amends ORS 197.308",
+   "session_law": "HB 2984 (2023), ch. 521",
+   "status": "enacted",
+   "enacted": "2023-07-31",
+   "effective_date": "2024-01-01",
+   "effective_basis": "No effective date clause; LegiScan's record of the Legislature's history gives the effective date January 1, 2024. Signed 2023-07-31 and assigned chapter 521. Section 1a, the version in force because HB 3442 also became law, repeats the conversion rule word for word, so the quotes cite pages 3 and 4, where Section 1a stands.",
+   "reach": "every local government inside the urban growth boundary of a city of 10,000 or more, for buildings on land not zoned for industry (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "office_conversion",
+    "parking",
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government must allow a commercial building, or part of one, to be converted to housing without a zone change or conditional use permit, inside the urban growth boundary of a city of 10,000 or more and not on land zoned for industry. It may charge a system development charge only under a conversion policy adopted by the end of 2023, or a water or sewer charge with full credit for charges paid at first construction, and may not require more parking than the lesser of the commercial or residential requirement.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2984/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "6a03a2aabe5dcdd4f574255a8443119d86bf33e7c65e7bf31de2344e26b857e4",
+    "text_path": "bills/sources/OR_2023_HB2984_excerpt_pp3-4.txt",
+    "text_sha256": "03122b211ebf9d8b6dc42b40ab6a2ae485ca529e30f0634745afed47a5028e2d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     3,
+     4
+    ],
+    "excerpt_label": "pages 3 to 4 of 5",
+    "full_text_sha256": "0e5e6fae466577cc7e64d1a413bf7c9eb03949e1c23fca2c820686f54577c89d"
+   },
+   "quotes": [
+    {
+     "what": "operative version",
+     "citation": {
+      "page": 3,
+      "line": 10,
+      "page_end": 3,
+      "line_end": 10,
+      "quote": "If House Bill 3442 becomes law, section 1 of this 2023 Act"
+     }
+    },
+    {
+     "what": "conversion allowed",
+     "citation": {
+      "page": 3,
+      "line": 38,
+      "page_end": 3,
+      "line_end": 38,
+      "quote": "shall allow the conversion of a building or a portion of a building"
+     }
+    },
+    {
+     "what": "city size",
+     "citation": {
+      "page": 4,
+      "line": 22,
+      "page_end": 4,
+      "line_end": 22,
+      "quote": "urban growth boundary of a city with a population of 10,000"
+     }
+    },
+    {
+     "what": "parking cap",
+     "citation": {
+      "page": 4,
+      "line": 33,
+      "page_end": 4,
+      "line_end": 33,
+      "quote": "minimum number of parking spaces that is greater than the lesser of:"
+     }
+    }
+   ],
+   "reason": "The model has no lever for conversions of commercial buildings. Likely bias: down (small: conversions add homes from 2024 that the trend shows only in part).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB3442-2023",
+   "law": "HB 3442 (2023), affordable housing on commercial and public land in coastal hazard areas",
+   "citation": "2023 Or. Laws ch. 548 (HB 3442); amends ORS 197.308",
+   "session_law": "HB 3442 (2023), ch. 548",
+   "status": "enacted",
+   "enacted": "2023-07-31",
+   "effective_date": "2023-07-31",
+   "effective_basis": "Emergency clause. Signed 2023-07-31 and assigned chapter 548; LegiScan's record gives the effective date July 31, 2023.",
+   "reach": "local governments in coastal urban growth boundaries within 10 miles of the ocean where most land lies in a tsunami zone or much of it in a floodplain (statewide rule, coastal reach)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The rule that affordable housing must be allowed on public, religious and commercial land now also applies in floodplain and hazard areas of a coastal urban growth boundary when more than 60 percent of its land is in a tsunami zone or more than 30 percent in a 100-year floodplain, under flood rules and other conditions.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3442/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "3a3002518c638e6fe21e33075640d41cfafc5ef04f84d84cea7b99346d92f904",
+    "text_path": "bills/sources/OR_2023_HB3442.txt",
+    "text_sha256": "67a974f475735a2770cc00961a71d812743d68f7f27bd55e5bb091983f83417e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "coastal test",
+     "citation": {
+      "page": 2,
+      "line": 15,
+      "page_end": 2,
+      "line_end": 15,
+      "quote": "within are located within a tsunami inundation zone"
+     }
+    }
+   ],
+   "reason": "A narrow siting rule for affordable housing on the coast; the model has no lever for it. Likely bias: none (a few coastal sites).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB3151-2023",
+   "law": "HB 3151 (2023), affordable housing on nonprofit and housing authority land",
+   "citation": "2023 Or. Laws ch. 334 (HB 3151); amends ORS 197.308",
+   "session_law": "HB 3151 (2023), ch. 334",
+   "status": "enacted",
+   "enacted": "2023-07-18",
+   "effective_date": "2024-01-01",
+   "effective_basis": "No effective date clause; LegiScan's record of the Legislature's history gives the effective date January 1, 2024. Signed 2023-07-18 and assigned chapter 334.",
+   "reach": "every local government inside an urban growth boundary, for affordable housing on land owned by housing nonprofits, housing authorities and park cooperatives (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The rule that local governments must allow affordable housing on certain land, inside an urban growth boundary, is extended to land owned by nonprofits whose main purpose is affordable housing, by housing authorities and by manufactured dwelling park cooperatives.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3151/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "6238e41a0b501c8a9ceda44f9d2353a809b261b140e31823c7f895cba8029362",
+    "text_path": "bills/sources/OR_2023_HB3151_excerpt_pp3.txt",
+    "text_sha256": "e248dacb2a0dd85071c5709d921282dd275bce7ca2ed4aa841d03f127b5b2ef7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     3
+    ],
+    "excerpt_label": "pages 3 of 5",
+    "full_text_sha256": "872e1f6a2f5dcbae1fe421c7005e31506ec01387554d84378e5a3b552618ccc2"
+   },
+   "quotes": [
+    {
+     "what": "park cooperatives",
+     "citation": {
+      "page": 3,
+      "line": 1,
+      "page_end": 3,
+      "line_end": 1,
+      "quote": "(E) A manufactured dwelling park nonprofit cooperative, as defined in ORS 62.803; or"
+     }
+    },
+    {
+     "what": "inside the boundary",
+     "citation": {
+      "page": 3,
+      "line": 7,
+      "page_end": 3,
+      "line_end": 7,
+      "quote": "Does not apply to the development of housing not within an urban growth boundary."
+     }
+    }
+   ],
+   "reason": "A siting rule for affordable housing; the model has no lever for it. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB3395-2023",
+   "law": "HB 3395 (2023), housing on commercial land, single room occupancies and other housing rules",
+   "citation": "2023 Or. Laws ch. 223 (HB 3395)",
+   "session_law": "HB 3395 (2023), ch. 223",
+   "status": "enacted",
+   "enacted": "2023-06-30",
+   "effective_date": "2023-06-30",
+   "effective_basis": "Emergency clause; most sections, including the commercial land and single room occupancy rules, are operative January 1, 2024. Signed 2023-06-30 and assigned chapter 223; LegiScan's record gives the effective date June 30, 2023.",
+   "reach": "every local government inside an urban growth boundary (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right",
+    "missing_middle",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Inside an urban growth boundary, a local government must allow on land zoned only for commercial use (not industrial) housing kept affordable at 60 percent of median income, or mixed-use buildings with moderate income homes over ground floor shops, with limits on vacant and recently added land; and it must allow single room occupancies of up to six units on any lot zoned for a detached home.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3395/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "f2e9c36a0cea75ef5a85aee2a50a146e91dde923f2f0761758494e4e5622b8fa",
+    "text_path": "bills/sources/OR_2023_HB3395.txt",
+    "text_sha256": "289ac63602487234672fecea2900e6dcabb1be600b1ffa0191021553e8a4b158",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "commercial land",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "allow only commercial uses and not industrial uses, the siting and development of:"
+     }
+    },
+    {
+     "what": "single room occupancy",
+     "citation": {
+      "page": 21,
+      "line": 36,
+      "page_end": 21,
+      "line_end": 36,
+      "quote": "(a) With up to six units on each lot or parcel zoned"
+     }
+    }
+   ],
+   "reason": "The model has no lever for housing on commercial land or for single room occupancies. Likely bias: down (small: subsidized and shared housing from 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-SB406-2023",
+   "law": "SB 406 (2023), middle housing in Tillamook County",
+   "citation": "2023 Or. Laws ch. 283 (SB 406); amends ORS 197.286 and 197.758",
+   "session_law": "SB 406 (2023), ch. 283",
+   "status": "enacted",
+   "enacted": "2023-07-13",
+   "effective_date": "2024-01-01",
+   "effective_basis": "No effective date clause, so the act takes effect on January 1 of the year after passage under Oregon's general rule (ORS 171.022, not in the texts read); LegiScan's record of the Legislature's history gives the same date, January 1, 2024. Signed 2023-07-13 and assigned chapter 283.",
+   "reach": "the cities and named coastal communities of Tillamook County (one county)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Every city in Tillamook County and eight named communities are treated as cities of 25,000 or more for the middle housing rules, whatever their size, and as cities of 10,000 or more for housing needs planning; they must adopt middle housing rules by July 1, 2025.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB406/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "61a143acf5bb7562bed99ba108aa01fad4389f0ada3c6608dd4b49f8d5bfd9a8",
+    "text_path": "bills/sources/OR_2023_SB406.txt",
+    "text_sha256": "b6260c173cfe8c72be0076f87ad6ec3614b0c6d718324b5057404ef3ad41b0ea",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "Tillamook as large city",
+     "citation": {
+      "page": 2,
+      "line": 8,
+      "page_end": 2,
+      "line_end": 8,
+      "quote": "“city with a population of 25,000 or greater” includes, regardless of size, any"
+     }
+    }
+   ],
+   "reason": "A middle housing rule for one county; the model has no lever for it. Likely bias: none (one small county).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB644-2023",
+   "law": "SB 644 (2023), wildfire conditions on rural accessory dwelling units",
+   "citation": "2023 Or. Laws ch. 76 (SB 644); amends ORS 215.495",
+   "session_law": "SB 644 (2023), ch. 76",
+   "status": "enacted",
+   "enacted": "2023-05-08",
+   "effective_date": "2023-05-08",
+   "effective_basis": "Emergency clause, so the act took effect on passage. Signed 2023-05-08 and assigned chapter 76 (LegiScan's record of the Legislature's history).",
+   "reach": "counties that choose to allow accessory dwelling units in rural residential zones (county option)",
+   "mandate": "opt-in",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county that allows one accessory dwelling unit on a rural residential lot of two acres or more may do so once the unit meets the wildfire construction provisions of section R327 of the residential code where the state wildfire map shows high or extreme risk or no map has been adopted, in place of waiting for approved state wildfire maps.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB644/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "adf6c99486641237bc68e00713a2f190c9c4add45d966f04140394de2163273d",
+    "text_path": "bills/sources/OR_2023_SB644.txt",
+    "text_sha256": "9df26956ceb6e90b4a4511f84ab15f7d2935afa851895cbe152e7802e4ab1162",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "county option",
+     "citation": {
+      "page": 1,
+      "line": 17,
+      "page_end": 1,
+      "line_end": 17,
+      "quote": "Consistent with a county’s comprehensive plan, a county may allow an owner"
+     }
+    },
+    {
+     "what": "wildfire code",
+     "citation": {
+      "page": 2,
+      "line": 9,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "(B) No statewide map of wildfire risk has been adopted; and"
+     }
+    }
+   ],
+   "reason": "A county option for rural ADUs; the model has no lever for it. Likely bias: none (rural lots, county choice; SB 75 of 2025 later dropped the wildfire conditions).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB70-2023",
+   "law": "SB 70 (2023), rezoning farm land for homes in the Eastern Oregon Border region",
+   "citation": "2023 Or. Laws ch. 566 (SB 70)",
+   "session_law": "SB 70 (2023), ch. 566",
+   "status": "enacted",
+   "enacted": "2023-07-31",
+   "effective_date": "2024-01-01",
+   "effective_basis": "No effective date clause, so the act takes effect on January 1 of the year after passage under Oregon's general rule (ORS 171.022, not in the texts read); LegiScan's record of the Legislature's history gives the same date, January 1, 2024. Signed 2023-07-31 and assigned chapter 566.",
+   "reach": "counties in the Eastern Oregon Border Economic Development Region with a review board (regional county option)",
+   "mandate": "opt-in",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Amends the 2021 program under which a county in the Eastern Oregon Border region may rezone exclusive farm use land not farmed in the prior three years for one home per lot of two acres or more, under a 200-acre cumulative cap: the act lets the county divide the land by any division rather than only by partition, and adds conditions requiring a rural fire district and barring 100-year floodplains.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB70/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "6738a410f85592ad0e10f6f15da9b04b89a97cc517ee95285ce3c7dcf3827fa6",
+    "text_path": "bills/sources/OR_2023_SB70.txt",
+    "text_sha256": "365e52c48b5b3c1efd786b8f302e231ca582a347eb8824b456eda2017f4f81dc",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "one home per two acres",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "for the development of one residential unit per lot or parcel of two acres"
+     }
+    },
+    {
+     "what": "acreage cap",
+     "citation": {
+      "page": 1,
+      "line": 37,
+      "page_end": 1,
+      "line_end": 37,
+      "quote": "not result in a cumulative total of more than 200 acres rezoned"
+     }
+    }
+   ],
+   "reason": "A regional county option; the model has no lever for it. Likely bias: none (few rural lots).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB2127-2023",
+   "law": "HB 2127 (2023), the Pendleton affordable housing pilot",
+   "citation": "2023 Or. Laws ch. 221 (HB 2127)",
+   "session_law": "HB 2127 (2023), ch. 221",
+   "status": "enacted",
+   "enacted": "2023-06-30",
+   "effective_date": "2023-06-30",
+   "effective_basis": "Emergency clause. Signed 2023-06-30 and assigned chapter 221; LegiScan's record gives the effective date June 30, 2023.",
+   "reach": "the City of Pendleton (one city)",
+   "mandate": "opt-in",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The land use commission may still select a Pendleton pilot project that adds land to the urban growth boundary for affordable housing; the June 30, 2023 deadline is removed.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB2127/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "956c2cf1aabd83adf1c499381bba905c7ec32bc5dcb4bfc72817a0f82c7679be",
+    "text_path": "bills/sources/OR_2023_HB2127.txt",
+    "text_sha256": "41d124bfb214894beb12d213d1dba9c7d0e51b07d8e6ab0a564fba67385ddd4e",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "Pendleton",
+     "citation": {
+      "page": 2,
+      "line": 10,
+      "page_end": 2,
+      "line_end": 10,
+      "quote": "(a) Is submitted by the City of Pendleton; and"
+     }
+    }
+   ],
+   "reason": "A single city's boundary pilot; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB919-2023",
+   "law": "SB 919 (2023), local property tax exemption for new ADUs and plex conversions",
+   "citation": "2023 Or. Laws ch. 583 (SB 919)",
+   "session_law": "SB 919 (2023), ch. 583",
+   "status": "enacted",
+   "enacted": "2023-07-31",
+   "effective_date": "2023-09-24",
+   "effective_basis": "Sec. 6: effective on the 91st day after the 2023 session adjourned, September 24, 2023 (the date LegiScan gives for other 91st-day acts of the session). Signed 2023-07-31 and assigned chapter 583.",
+   "reach": "cities and counties that adopt the exemption (local option)",
+   "mandate": "opt-in",
+   "levers": [
+    "tax_abatement",
+    "adu",
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city or county may adopt a property tax exemption for a newly built accessory dwelling unit, or a single-family home newly converted to a duplex, triplex or quadplex, while it is used as a primary residence and not as short-term lodging.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB919/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "9e907a30678c81bb341408894cb24010c30e6e577e079e0df1d1f8f72e6389ee",
+    "text_path": "bills/sources/OR_2023_SB919.txt",
+    "text_sha256": "382505fac7338bbdad080ff5e4c77404096481534cd2c105eb9040ce8f4e191a",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "local option",
+     "citation": {
+      "page": 1,
+      "line": 15,
+      "page_end": 1,
+      "line_end": 15,
+      "quote": "The governing body of a city or county may adopt by ordinance or resolution"
+     }
+    },
+    {
+     "what": "what qualifies",
+     "citation": {
+      "page": 1,
+      "line": 21,
+      "page_end": 1,
+      "line_end": 21,
+      "quote": "(a)(A) A newly constructed accessory dwelling unit as defined in ORS 215.501; or"
+     }
+    }
+   ],
+   "reason": "An optional tax exemption; the model has no lever for it and no adoption is known from the texts read. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "OR-HB3215-2023",
+   "law": "HB 3215 (2023), the Disaster Housing Recovery Fund",
+   "citation": "2023 Or. Laws ch. 435 (HB 3215)",
+   "session_law": "HB 3215 (2023), ch. 435",
+   "status": "enacted",
+   "enacted": "2023-07-27",
+   "effective_date": "2023-07-27",
+   "effective_basis": "Emergency clause. Signed 2023-07-27 and assigned chapter 435; LegiScan's record gives the effective date July 27, 2023.",
+   "reach": "the state housing department's disaster housing fund (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a state fund, continuously appropriated to the housing department, for housing recovery after disasters.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/HB3215/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "66022c702aac894da15fd179f53f64c4ec82496873d531b2dee482a9bf630783",
+    "text_path": "bills/sources/OR_2023_HB3215.txt",
+    "text_sha256": "731d6760906b1a16486377fb432f8d98c4c3aa78aaf6bda8243eb6e7965adb56",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the fund",
+     "citation": {
+      "page": 1,
+      "line": 31,
+      "page_end": 1,
+      "line_end": 31,
+      "quote": "SECTION 3. (1) The Disaster Housing Recovery Fund is established in the State Treas-"
+     }
+    }
+   ],
+   "reason": "A state housing fund; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB835-2023",
+   "law": "SB 835 (2023), ADUs connected to the home's septic system",
+   "citation": "2023 Or. Laws ch. 371 (SB 835); amends ORS 454.605",
+   "session_law": "SB 835 (2023), ch. 371",
+   "status": "enacted",
+   "enacted": "2023-07-18",
+   "effective_date": "2024-01-01",
+   "effective_basis": "No effective date clause; LegiScan's record of the Legislature's history gives the effective date January 1, 2024. Signed 2023-07-18 and assigned chapter 371.",
+   "reach": "the state environmental quality commission's septic rules, for ADUs on lots with a single-family home (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The environmental quality commission must adopt rules setting the conditions for approving a permanent connection of an accessory dwelling unit to the same septic system as the single-family home on its lot.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Downloads/MeasureDocument/SB835/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "6f5797351900734c1ce9442add34ed3bd527b372af4a9e3530906ef50eea88f8",
+    "text_path": "bills/sources/OR_2023_SB835.txt",
+    "text_sha256": "5e9332a4b78f127a936b1c39cba5f32bc5eb21dae373de7f1756fc869a8a4f48",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule duty",
+     "citation": {
+      "page": 2,
+      "line": 22,
+      "page_end": 2,
+      "line_end": 22,
+      "quote": "conditions for approving a proposal to permanently connect an accessory dwelling unit"
+     }
+    }
+   ],
+   "reason": "A rule duty on septic connections for ADUs, mostly outside sewer service; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB4063-2024",
+   "law": "HB 4063 (2024), housing application standards and land divisions",
+   "citation": "2024 Or. Laws ch. 102 (HB 4063); amends ORS 92.031, 215.427 and 227.178, among others",
+   "session_law": "HB 4063 (2024), ch. 102",
+   "status": "enacted",
+   "enacted": "2024-04-17",
+   "effective_date": "2024-06-06",
+   "effective_basis": "Sec. 46: effective on the 91st day after the 2024 session adjourned; LegiScan's record gives the effective date June 6, 2024. Signed 2024-04-17 and assigned chapter 102.",
+   "reach": "every city and county deciding housing applications and middle housing land divisions (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "missing_middle"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A housing applicant may ask to be judged under the standards in force at the time of the request instead of those in force when the application was filed (the review clocks then restart), and a city or county may let a vacant parcel from a partition be divided again in the same year into up to three parcels through a middle housing land division.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/HB4063/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "dce1b20070999fad1b67979c7d2d5a8321f33c94cacf553f7b7dc953ab8d4cf0",
+    "text_path": "bills/sources/OR_2024_HB4063.txt",
+    "text_sha256": "5a74a0e0fffb60995ca4c63143c2fe39921f21d95960ce7193fa0453f514566d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "applicant's request for current standards (county text)",
+     "citation": {
+      "page": 4,
+      "line": 38,
+      "page_end": 4,
+      "line_end": 38,
+      "quote": "(C) A county may deny a request under paragraph (a)(B) of this subsection if:"
+     }
+    },
+    {
+     "what": "same-year division",
+     "citation": {
+      "page": 9,
+      "line": 32,
+      "page_end": 9,
+      "line_end": 32,
+      "quote": "a city or county may allow one of the resulting vacant parcels"
+     }
+    }
+   ],
+   "reason": "Procedure rules the model has no lever for. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB4134-2024",
+   "law": "HB 4134 (2024), infrastructure grants for housing developments",
+   "citation": "2024 Or. Laws ch. 103 (HB 4134)",
+   "session_law": "HB 4134 (2024), ch. 103",
+   "status": "enacted",
+   "enacted": "2024-04-17",
+   "effective_date": "2024-04-17",
+   "effective_basis": "Emergency clause. Signed 2024-04-17 and assigned chapter 103; LegiScan's record gives the effective date April 17, 2024.",
+   "reach": "cities receiving state grants for housing infrastructure (named projects)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state business development department grants money to cities for named infrastructure projects serving housing developments of multifamily, middle and single-family homes, and the owner must build a set number of homes within set times. SB 1530 (2024) appropriates the project money.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/HB4134/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "bc0f6ac4b66d77ad37e2a72407ca28215d3ea431e672b2ea892e9af15c051295",
+    "text_path": "bills/sources/OR_2024_HB4134.txt",
+    "text_sha256": "c3d122a37e77f32555fda54621d6be3d32396d8bb746c33bd846b1d1b2764497",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the grants",
+     "citation": {
+      "page": 1,
+      "line": 40,
+      "page_end": 1,
+      "line_end": 40,
+      "quote": "(2) The Oregon Business Development Department shall provide grants to cities for the"
+     }
+    }
+   ],
+   "reason": "State infrastructure grants; the model has no lever for them. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-SB1564-2024",
+   "law": "SB 1564 (2024), model clear and objective ordinances",
+   "citation": "2024 Or. Laws ch. 111 (SB 1564); amends ORS 197A.400 and 227.175",
+   "session_law": "SB 1564 (2024), ch. 111",
+   "status": "enacted",
+   "enacted": "2024-04-17",
+   "effective_date": "2024-04-17",
+   "effective_basis": "Emergency clause, so the act took effect on passage. Signed 2024-04-17 and assigned chapter 111 (LegiScan's record of the Legislature's history).",
+   "reach": "cities that adopt the state's model ordinances (local option)",
+   "mandate": "opt-in",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "By January 1, 2026 the land use commission adopts three model ordinances of clear and objective housing standards; a city may adopt one in whole or in part, and an adopted model is presumed clear and objective.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1564/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "30963acff777d41d22d0585c40a4ed1c469b8849f21fbba1de40336220b3e699",
+    "text_path": "bills/sources/OR_2024_SB1564.txt",
+    "text_sha256": "74fd249f58365f975ce53794518f8ae1051d1766026f4f1f44b977ea892e9de5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "model ordinances",
+     "citation": {
+      "page": 1,
+      "line": 13,
+      "page_end": 1,
+      "line_end": 13,
+      "quote": "Commission shall adopt three model ordinances providing clear and objective standards for"
+     }
+    },
+    {
+     "what": "presumption",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "A model ordinance adopted under this section is presumed to have clear and objective"
+     }
+    }
+   ],
+   "reason": "An optional set of model codes; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB1537-2024",
+   "law": "SB 1537 (2024), housing adjustments, the Housing Accountability and Production Office and one-time boundary additions",
+   "citation": "2024 Or. Laws ch. 110 (SB 1537)",
+   "session_law": "SB 1537 (2024), ch. 110",
+   "status": "enacted",
+   "enacted": "2024-04-17",
+   "effective_date": "2024-06-06",
+   "effective_basis": "Sec. 68: effective on the 91st day after the 2024 session adjourned, June 6, 2024 (the date LegiScan gives for other 91st-day acts of the session); the adjustment rule (Secs. 38 to 41) is operative January 1, 2025 and repealed January 2, 2032. Signed 2024-04-17 and assigned chapter 110.",
+   "reach": "every local government deciding housing applications inside an urban growth boundary, and cities that choose to add land under the one-time boundary process (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "parking",
+    "land_use",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From 2025 a local government must grant a housing applicant up to 10 adjustments to listed development standards inside an urban growth boundary, including setbacks of up to 10 percent, lot sizes of up to 10 percent and parking minimums, unless the state housing office exempts its own adjustment process. The act creates the Housing Accountability and Production Office, lets each city outside Metro add one site to its urban growth boundary for housing without the usual need showing, and funds housing infrastructure and project loans. SB 48 (2025), HB 2347 (2025), HB 2647 (2025) and HB 4035 (2026) amend it.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "ad66f8887b8a9708cda7589f0d15ea713e9cbe9b06d20605d9364b3be575c8f4",
+    "text_path": "bills/sources/OR_2024_SB1537_excerpt_pp19-20_22_26.txt",
+    "text_sha256": "dd976eca8dabb631069512292c57dafd276df4bfa87bffaaa993517e5525d076",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_pages": [
+     19,
+     20,
+     22,
+     26
+    ],
+    "excerpt_label": "pages 19 to 20, 22 and 26 of 37",
+    "full_text_sha256": "dfd9b15b584d1588d0e77640f650c04abc15afa92f8733efc4a184b5f9bda4b4"
+   },
+   "quotes": [
+    {
+     "what": "adjustments must be granted",
+     "citation": {
+      "page": 19,
+      "line": 9,
+      "page_end": 19,
+      "line_end": 10,
+      "quote": "shall grant a request for an adjustment in an application to develop housing"
+     }
+    },
+    {
+     "what": "setbacks",
+     "citation": {
+      "page": 20,
+      "line": 11,
+      "page_end": 20,
+      "line_end": 11,
+      "quote": "(a) Side or rear setbacks, for an adjustment of not more than 10 percent."
+     }
+    },
+    {
+     "what": "parking",
+     "citation": {
+      "page": 20,
+      "line": 15,
+      "page_end": 20,
+      "line_end": 15,
+      "quote": "(c) Parking minimums."
+     }
+    },
+    {
+     "what": "operative date",
+     "citation": {
+      "page": 22,
+      "line": 21,
+      "page_end": 22,
+      "line_end": 22,
+      "quote": "Sections 38 to 41 of this 2024 Act become operative on January 1, 2025."
+     }
+    },
+    {
+     "what": "boundary additions",
+     "citation": {
+      "page": 26,
+      "line": 35,
+      "page_end": 26,
+      "line_end": 35,
+      "quote": "a city outside of Metro may add a site to the city’s urban growth"
+     }
+    }
+   ],
+   "reason": "Adjustments, enforcement and a land supply path the model has no lever for. Likely bias: down (more approvals and more land from 2025, which the trend cannot show).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB2138-2025",
+   "law": "HB 2138 (2025), middle housing and single room occupancy",
+   "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
+   "session_law": "HB 2138 (2025), ch. 476",
+   "status": "enacted",
+   "enacted": "2025-07-17",
+   "effective_date": "2025-07-17",
+   "effective_basis": "Emergency clause. Signed 2025-07-17 and assigned chapter 476; LegiScan's record gives the effective date July 17, 2025. Cities must conform to the new middle housing rules by January 1, 2027 (some by January 1, 2028).",
+   "reach": "every county, every city of 25,000 or more, every city of 1,000 or more in Metro (all middle housing), and every city outside Metro of 2,500 to 25,000 (duplexes) (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "parking",
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Rewrites the middle housing rule: every county, every city of 25,000 or more and every Metro city of 1,000 or more must allow every middle housing type on each lot zoned for residential use (before, counties only inside Metro and only where detached homes were allowed), and cities outside Metro of 2,500 to 25,000 must allow a duplex on each such lot. Where a unit is accessible or affordable, a city must allow one or two more units, up to five or six. A local government may not require a traffic impact analysis for middle housing on traffic grounds, and for single room occupancies may require no more parking per three units than for one home or one apartment.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "ff2895a23c9d0af61e1cae14ba974adf7987a8754475c7e62dd1177807adc370",
+    "text_path": "bills/sources/OR_2025_HB2138_excerpt_OR-HB2138-2025.txt",
+    "text_sha256": "306b05baa03e1224a9754f44d8b223879b0b4cc151ab0aaa9e164587663e7149",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 207 of 2270 lines",
+    "full_text_sha256": "71390eb0b6291ee3d2dafc63585a600eed38b5c32afc871b2427c89316ca642d"
+   },
+   "quotes": [
+    {
+     "what": "who must allow",
+     "citation": {
+      "page": 2,
+      "line": 23,
+      "page_end": 2,
+      "line_end": 23,
+      "quote": "Metro, shall allow the development of"
+     }
+    },
+    {
+     "what": "duplex cities",
+     "citation": {
+      "page": 2,
+      "line": 29,
+      "page_end": 2,
+      "line_end": 29,
+      "quote": "Metro with a population of 2,500 or greater and less than 25,000"
+     }
+    },
+    {
+     "what": "bonus units",
+     "citation": {
+      "page": 3,
+      "line": 42,
+      "page_end": 3,
+      "line_end": 42,
+      "quote": "is an accessible or affordable unit, a city shall allow"
+     }
+    },
+    {
+     "what": "SRO parking",
+     "citation": {
+      "page": 7,
+      "line": 17,
+      "page_end": 7,
+      "line_end": 17,
+      "quote": "(3)(a) For a single room occupancy, a local government may not require more parking"
+     }
+    },
+    {
+     "what": "deadline",
+     "citation": {
+      "page": 5,
+      "line": 19,
+      "page_end": 5,
+      "line_end": 20,
+      "quote": "January 1, 2027, for cities to conform with section 3 of this 2025 Act"
+     }
+    }
+   ],
+   "reason": "The model runs middle housing rules only as a scenario lever; no variant carries Oregon's own law, so the current-law path leaves it out. Likely bias: down (wider middle housing from 2027, which the trend does not show).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB2258-2025",
+   "law": "HB 2258 (2025), state rules approving small housing types on small lots",
+   "citation": "2025 Or. Laws ch. 479 (HB 2258)",
+   "session_law": "HB 2258 (2025), ch. 479",
+   "status": "enacted",
+   "enacted": "2025-07-17",
+   "effective_date": "2025-07-17",
+   "effective_basis": "Emergency clause. Signed 2025-07-17 and assigned chapter 479; LegiScan's record gives the effective date July 17, 2025. The commission must adopt initial rules by January 1, 2027 (Sec. 3).",
+   "reach": "lots of 1,500 to 20,000 square feet zoned for housing inside urban growth boundaries, if the land use commission adopts rules (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The land use commission may adopt rules, with initial rules due by January 1, 2027, requiring local governments to approve listed housing types, notwithstanding local plans and codes, on vacant lawful lots of 1,500 to 20,000 square feet zoned for housing inside an urban growth boundary: homes and plexes of up to 2,200 square feet, cottage clusters and buildings of 7 to 11 units with smaller average units, and plans approved by the state.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2258/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "6d54c0f9e53df1b9bc23d8649af6d83b5d4c7fb8fd6245b331cf0283217a99cf",
+    "text_path": "bills/sources/OR_2025_HB2258.txt",
+    "text_sha256": "7625a12c203e77c1fe5699e6cff258c48ad26ee06b282a603028cf4498370299",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rule power",
+     "citation": {
+      "page": 1,
+      "line": 12,
+      "page_end": 1,
+      "line_end": 12,
+      "quote": "(2) The Land Conservation and Development Commission may adopt rules requiring local"
+     }
+    },
+    {
+     "what": "lot size",
+     "citation": {
+      "page": 1,
+      "line": 21,
+      "page_end": 1,
+      "line_end": 21,
+      "quote": "(e) Not larger than 20,000 square feet;"
+     }
+    },
+    {
+     "what": "small units",
+     "citation": {
+      "page": 2,
+      "line": 2,
+      "page_end": 2,
+      "line_end": 2,
+      "quote": "A size of not more than 2,200 square feet for a single-unit dwelling"
+     }
+    }
+   ],
+   "reason": "A rule power whose reach depends on rules not yet adopted; the model has no lever for it. Likely bias: unknown.",
+   "bias": "unknown"
+  },
+  {
+   "id": "OR-SB974-2025",
+   "law": "SB 974 (2025), review clocks for infrastructure plans and limits on design standards",
+   "citation": "2025 Or. Laws ch. 330 (SB 974)",
+   "session_law": "SB 974 (2025), ch. 330",
+   "status": "enacted",
+   "enacted": "2025-06-16",
+   "effective_date": "2025-09-26",
+   "effective_basis": "Effective on the 91st day after the 2025 session adjourned, September 26, 2025 (the date LegiScan gives for other 91st-day acts of the session); Secs. 1 and 3 are operative July 1, 2026 and Sec. 8 is repealed January 2, 2033. Signed 2025-06-16 and assigned chapter 330.",
+   "reach": "every local government reviewing infrastructure plans for housing inside an urban growth boundary, and housing applications subject to design rules (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock",
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From July 1, 2026 a local government must say within 30 days whether final infrastructure plans for housing inside an urban growth boundary are complete and decide the site development permits within 120 days, with a writ of mandamus if it does not. Residential design standards may apply only to a multifamily structure or an application of fewer than 20 units.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB974/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "9d2c3af40a3f48fd0cb6d4aa17f80897e9932d29efd2d1cf8d10b0c7882e9a14",
+    "text_path": "bills/sources/OR_2025_SB974.txt",
+    "text_sha256": "40854435209b22769ba05adec1a1ea30443a20e4a55b44fceec0f95cb93059f5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "completeness",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "(a) Within 30 days, confirm that the application was complete when submitted or specify"
+     }
+    },
+    {
+     "what": "120-day clock",
+     "citation": {
+      "page": 1,
+      "line": 23,
+      "page_end": 1,
+      "line_end": 23,
+      "quote": "of all public and private infrastructure improvements, within 120 days after the date on"
+     }
+    },
+    {
+     "what": "design standards",
+     "citation": {
+      "page": 8,
+      "line": 6,
+      "page_end": 8,
+      "line_end": 6,
+      "quote": "SECTION 8. (1) A local government may not apply residential design standards to an"
+     }
+    },
+    {
+     "what": "operative date",
+     "citation": {
+      "page": 8,
+      "line": 4,
+      "page_end": 8,
+      "line_end": 4,
+      "quote": "by sections 4 and 5 of this 2025 Act become operative July 1, 2026."
+     }
+    }
+   ],
+   "reason": "The model's approval clock runs only for listed states' own laws, and it has no lever for design standards. Likely bias: down (faster site permits from the middle of 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB2316-2025",
+   "law": "HB 2316 (2025), home start lands",
+   "citation": "2025 Or. Laws ch. 481 (HB 2316)",
+   "session_law": "HB 2316 (2025), ch. 481",
+   "status": "enacted",
+   "enacted": "2025-07-17",
+   "effective_date": "2025-09-26",
+   "effective_basis": "Signed 2025-07-17 and assigned chapter 481; LegiScan's record gives the effective date September 26, 2025.",
+   "reach": "land the state designates as home start lands inside urban growth boundaries (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state may designate state land, and land local governments nominate under 30-year affordable covenants, as home start lands; local governments must allow them to be divided and built for single-family, middle or denser housing as zoned.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2316/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "d48606c7d605309d029359e87f486785db4ae1a4a73ed55dbc8d1afd142b96c1",
+    "text_path": "bills/sources/OR_2025_HB2316.txt",
+    "text_sha256": "9fe30adbb03ffcc7f1ee81397fa5fc70f8b68b1a89c47172de9bda8049979db4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "local duty",
+     "citation": {
+      "page": 2,
+      "line": 45,
+      "page_end": 2,
+      "line_end": 45,
+      "quote": "Planning and uses of home start lands. (1) A local government shall allow"
+     }
+    }
+   ],
+   "reason": "A path for designated sites; the model has no lever for it. Likely bias: none (few sites so far).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB3144-2025",
+   "law": "HB 3144 (2025), manufactured and prefabricated homes under covenants",
+   "citation": "2025 Or. Laws ch. 274 (HB 3144)",
+   "session_law": "HB 3144 (2025), ch. 274",
+   "status": "enacted",
+   "enacted": "2025-06-05",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Signed 2025-06-05 and assigned chapter 274; LegiScan's record gives the effective date January 1, 2026.",
+   "reach": "covenants and association documents on residential land (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A provision in a recorded instrument executed after the act takes effect that allows a single-family home but bars a manufactured dwelling or prefabricated structure is not enforceable, and association documents adopted or amended after the act may not unreasonably restrict siting them.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3144/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "486a4a2e15aa1067418e2cc86ca8915cc22766d979c9d80267d6d39e369c5963",
+    "text_path": "bills/sources/OR_2025_HB3144.txt",
+    "text_sha256": "823f4d4dac09f23fff87f89eb97219901ecd09b1efbace413c7067c29fbdc3e5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "prefabricated",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "(d) A prefabricated structure, as defined in ORS 197A.015."
+     }
+    },
+    {
+     "what": "association documents",
+     "citation": {
+      "page": 1,
+      "line": 34,
+      "page_end": 1,
+      "line_end": 34,
+      "quote": "unreasonably restricting the siting of a manufactured dwelling"
+     }
+    }
+   ],
+   "reason": "Manufactured homes are largely outside the permit measure, and the model's manufactured housing lever is not run for any state's own law. Likely bias: none for permits.",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB3505-2025",
+   "law": "HB 3505 (2025), no system development charges for home fire sprinklers",
+   "citation": "2025 Or. Laws ch. 83 (HB 3505); amends ORS 223.299",
+   "session_law": "HB 3505 (2025), ch. 83",
+   "status": "enacted",
+   "enacted": "2025-05-14",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Signed 2025-05-14 and assigned chapter 83; LegiScan's record gives the effective date January 1, 2026.",
+   "reach": "every local government that imposes system development charges (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government may not impose or raise a system development charge for a residential fire sprinkler system or for the larger water meter it needs.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3505/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "19674d51fd2f55288ae0aab0bc66e75a7ae44b3b9a3e1ea71e9e1489d2697dac",
+    "text_path": "bills/sources/OR_2025_HB3505.txt",
+    "text_sha256": "93d5155fae3570b888627f9d9e8a044fa6dba64f3a77985eaa6c40b16d56b485",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 25,
+      "page_end": 1,
+      "line_end": 25,
+      "quote": "(5) A local government may not impose or increase a system development charge for:"
+     }
+    },
+    {
+     "what": "sprinklers",
+     "citation": {
+      "page": 1,
+      "line": 26,
+      "page_end": 1,
+      "line_end": 26,
+      "quote": "(a) The installation of a National Fire Protection Association 13D residential fire sprin-"
+     }
+    }
+   ],
+   "reason": "A narrow fee rule; the model's fee lever is a broad cut, not this. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB2964-2025",
+   "law": "HB 2964 (2025), predevelopment loans for new housing",
+   "citation": "2025 Or. Laws ch. 380 (HB 2964)",
+   "session_law": "HB 2964 (2025), ch. 380",
+   "status": "enacted",
+   "enacted": "2025-06-24",
+   "effective_date": "2025-06-24",
+   "effective_basis": "Emergency clause. Signed 2025-06-24 and assigned chapter 380; LegiScan's record gives the effective date June 24, 2025.",
+   "reach": "the state housing department's predevelopment loans (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state housing department makes loans for the costs of preparing new housing before construction.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2964/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "e7b68fe9d2a4a2b1ea4e2906badd5fa29828dd16c731a0131240e95607f0bc5d",
+    "text_path": "bills/sources/OR_2025_HB2964.txt",
+    "text_sha256": "f41d2d07d0f43aabdb38d18ee66892768e64de20371628a616387732e9f15827",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the loans",
+     "citation": {
+      "page": 1,
+      "line": 12,
+      "page_end": 1,
+      "line_end": 12,
+      "quote": "SECTION 2. (1) The Housing and Community Services Department shall award loans to"
+     }
+    }
+   ],
+   "reason": "A state loan program; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB3031-2025",
+   "law": "HB 3031 (2025), housing infrastructure financing",
+   "citation": "2025 Or. Laws ch. 497 (HB 3031)",
+   "session_law": "HB 3031 (2025), ch. 497",
+   "status": "enacted",
+   "enacted": "2025-07-17",
+   "effective_date": "2025-07-17",
+   "effective_basis": "Emergency clause. Signed 2025-07-17 and assigned chapter 497; LegiScan's record gives the effective date July 17, 2025.",
+   "reach": "local governments, districts and tribes receiving state housing infrastructure money (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state infrastructure finance authority runs a program of grants, loans and forgivable loans for infrastructure serving housing.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3031/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "9cc579279d8fe25fae1ae9118b69c019cdb55b5a7dc4e28d012f83265b371103",
+    "text_path": "bills/sources/OR_2025_HB3031.txt",
+    "text_sha256": "5fde1cae8d076271945b68ebbbdf524b02de3e0bce1307c55c5bcbf766bfc9bc",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the program",
+     "citation": {
+      "page": 1,
+      "line": 13,
+      "page_end": 1,
+      "line_end": 13,
+      "quote": "infrastructure financing program through which the authority may provide financial assist-"
+     }
+    }
+   ],
+   "reason": "State infrastructure money; the model has no lever for it. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB3145-2025",
+   "law": "HB 3145 (2025), factory-produced housing for low income households",
+   "citation": "2025 Or. Laws ch. 501 (HB 3145)",
+   "session_law": "HB 3145 (2025), ch. 501",
+   "status": "enacted",
+   "enacted": "2025-07-17",
+   "effective_date": "2025-09-26",
+   "effective_basis": "Signed 2025-07-17 and assigned chapter 501; LegiScan's record gives the effective date September 26, 2025.",
+   "reach": "up to five recipients of state money for factory-built housing (statewide program)",
+   "mandate": "mandate",
+   "levers": [
+    "modular_housing",
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state housing department funds the purchase or building of factory-produced housing, including manufactured and modular homes, for low income households at up to five recipients or locations.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3145/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "704e548a92325ff604a19308f5b577b50e7b2bc293be3a545fafa95fc537fd37",
+    "text_path": "bills/sources/OR_2025_HB3145.txt",
+    "text_sha256": "7c69887269b9dbf3eb47aebfaf2bf56cc48f01a0877867272a5c153f643e2853",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the funding",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "Local Innovation and Fast Track Housing Program Fund to provide funding to acquire or"
+     }
+    },
+    {
+     "what": "five recipients",
+     "citation": {
+      "page": 1,
+      "line": 22,
+      "page_end": 1,
+      "line_end": 22,
+      "quote": "(3) The department may provide funding for up to five separate recipients or locations"
+     }
+    }
+   ],
+   "reason": "A small state program; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB3589-2025",
+   "law": "HB 3589 (2025), senior housing development initiative",
+   "citation": "2025 Or. Laws ch. 576 (HB 3589)",
+   "session_law": "HB 3589 (2025), ch. 576",
+   "status": "enacted",
+   "enacted": "2025-07-24",
+   "effective_date": "2026-01-01",
+   "effective_basis": "Signed 2025-07-24 and assigned chapter 576; LegiScan's record gives the effective date January 1, 2026.",
+   "reach": "the state housing department's senior housing initiative (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state housing department runs an initiative for housing for older adults and people with disabilities, with $23.5 million for building, rehabilitating or keeping such housing.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB3589/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "4daa842322d2db39f1d0d5b3ef7b9a7efd0e1ffaca99f436876f4a670ed7c993",
+    "text_path": "bills/sources/OR_2025_HB3589.txt",
+    "text_sha256": "1456c5a5daa1774b8b249db40d1002c5860caeed97adcbbadb84633815370d39",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the initiative",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "maintain a senior housing development initiative to incentivize housing targeted to older"
+     }
+    },
+    {
+     "what": "the money",
+     "citation": {
+      "page": 2,
+      "line": 1,
+      "page_end": 2,
+      "line_end": 1,
+      "quote": "(1) $23,500,000 for deposit into the General Housing Account under ORS 458.620, to fund"
+     }
+    }
+   ],
+   "reason": "A state housing fund; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB83-2025",
+   "law": "SB 83 (2025), repeal of the statewide wildfire hazard map and its building rules",
+   "citation": "2025 Or. Laws ch. 590 (SB 83); repeals ORS 455.612, 455.614, 477.490 and other sections",
+   "session_law": "SB 83 (2025), ch. 590",
+   "status": "enacted",
+   "enacted": "2025-07-24",
+   "effective_date": "2025-07-24",
+   "effective_basis": "Emergency clause, so the act took effect on passage. Signed 2025-07-24 and assigned chapter 590 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code and wildfire rules for homes (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Repeals the statewide wildfire hazard map and the statutes tied to it, voids orders assigning property to wildfire hazard zones, and makes the wildfire hazard code standards of section R327 a local option for new buildings that the state may not require.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB83/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "828e46d516e80a0bb3e3c87ce78876457747ae2dd2320d57312e30a11f3f5912",
+    "text_path": "bills/sources/OR_2025_SB83.txt",
+    "text_sha256": "ee73e228d02b8b542cff93d78055c9878a9db2732490bc3ce8beeb782831aa87",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "hazard zones voided",
+     "citation": {
+      "page": 6,
+      "line": 42,
+      "page_end": 6,
+      "line_end": 42,
+      "quote": "that assigns property to a wildfire hazard zone is null and void."
+     }
+    },
+    {
+     "what": "new buildings only",
+     "citation": {
+      "page": 6,
+      "line": 35,
+      "page_end": 6,
+      "line_end": 35,
+      "quote": "section may only be applied to new construction of new buildings."
+     }
+    },
+    {
+     "what": "local option",
+     "citation": {
+      "page": 6,
+      "line": 36,
+      "page_end": 6,
+      "line_end": 36,
+      "quote": "The department may not require a local government to adopt code standards"
+     }
+    }
+   ],
+   "reason": "A building code change the model has no lever for. Likely bias: none (a small cost effect in some rural areas).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-HB4037-2026",
+   "law": "HB 4037 (2026), housing review procedure and project funding",
+   "citation": "2026 Or. Laws ch. 108 (HB 4037); amends ORS 197A.400, 197A.445, 307.213 to 307.237 and other sections",
+   "session_law": "HB 4037 (2026), ch. 108",
+   "status": "enacted",
+   "enacted": "2026-04-07",
+   "effective_date": "2026-06-05",
+   "effective_basis": "Sec. 31: effective on the 91st day after the 2026 session adjourned; LegiScan's record gives the effective date June 5, 2026. The review changes are operative July 1, 2026 (Sec. 18). Signed 2026-04-07 and assigned chapter 108.",
+   "reach": "every local government deciding housing applications under clear and objective standards, and cities and counties using the housing project funding program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process",
+    "public_funding",
+    "office_conversion"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From July 1, 2026, for housing applications under clear and objective standards a local government may give notice only to owners within 100 feet (500 feet for 20 or more units), may not require a public hearing, and may allow a local appeal only by the applicant; only the applicant may appeal to the land use board. Plan review may be skipped for any one or two family dwelling designed by a registered design professional the state certifies to examine such plans, not only one of conventional light frame construction. The local housing project funding program now covers projects that build housing or convert nonresidential buildings to it.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4037/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "8b70b3805f62b77c4010c93f8661ade989e13ab2c9fd3dad9c88163f71cb68c7",
+    "text_path": "bills/sources/OR_2026_HB4037.txt",
+    "text_sha256": "31ffab6add7245b39f352db4ba8b0834d676d7afd85d5462aee179bd82fc8f06",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "no hearing",
+     "citation": {
+      "page": 13,
+      "line": 22,
+      "page_end": 13,
+      "line_end": 22,
+      "quote": "May not require a public hearing prior to making a decision on the application"
+     }
+    },
+    {
+     "what": "appeals",
+     "citation": {
+      "page": 13,
+      "line": 23,
+      "page_end": 13,
+      "line_end": 23,
+      "quote": "(c) May provide an opportunity for a local appeal only to the applicant."
+     }
+    },
+    {
+     "what": "operative date",
+     "citation": {
+      "page": 13,
+      "line": 26,
+      "page_end": 13,
+      "line_end": 26,
+      "quote": "The amendments to ORS 197A.400 by section 17 of this 2026 Act become"
+     }
+    },
+    {
+     "what": "conversions funded",
+     "citation": {
+      "page": 1,
+      "line": 16,
+      "page_end": 1,
+      "line_end": 17,
+      "quote": "“eligible housing project” means a project to construct housing, or to convert"
+     }
+    }
+   ],
+   "reason": "A review procedure and a funding program the model has no lever for. Likely bias: down (fewer hearings and appeals from the middle of 2026, which the trend cannot show).",
+   "bias": "down"
+  },
+  {
+   "id": "OR-HB4082-2026",
+   "law": "HB 4082 (2026), boundary additions for older persons' housing and manufactured homes",
+   "citation": "2026 Or. Laws ch. 49 (HB 4082)",
+   "session_law": "HB 4082 (2026), ch. 49",
+   "status": "enacted",
+   "enacted": "2026-03-31",
+   "effective_date": "2026-06-05",
+   "effective_basis": "Sec. 5: effective on the 91st day after the 2026 session adjourned; LegiScan's record gives the effective date June 5, 2026. Section 2 applies as amended by Section 2a, since HB 4035 (2026) became law, and is repealed January 2, 2033. Signed 2026-03-31 and assigned chapter 49.",
+   "reach": "cities and Metro that choose to add land for older persons' housing or manufactured homes (local option)",
+   "mandate": "opt-in",
+   "levers": [
+    "land_use",
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A city or Metro may add a site of up to 100 net buildable acres (50 in cities under 25,000) to its urban growth boundary for housing for older persons, manufactured dwellings, prefabricated structures or parks, without showing need, if at least 80 percent of the units other than manufactured or prefabricated homes are kept affordable at 120 percent of median income for 30 years.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/HB4082/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "a0557c3b0c7f88fdb08827c76c14da9df1de1bbdb3c9b7d4b392397e5711a129",
+    "text_path": "bills/sources/OR_2026_HB4082.txt",
+    "text_sha256": "c5454453dd3203b8e7d92b49a266aca1c89bb1e8f288e1a31fbec4e12635092f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the addition",
+     "citation": {
+      "page": 2,
+      "line": 48,
+      "page_end": 2,
+      "line_end": 48,
+      "quote": "may add a site for housing for older persons or manufactured dwellings, pre-"
+     }
+    },
+    {
+     "what": "version in force",
+     "citation": {
+      "page": 2,
+      "line": 43,
+      "page_end": 2,
+      "line_end": 43,
+      "quote": "If House Bill 4035 becomes law, section 2 of this 2026 Act is amended"
+     }
+    },
+    {
+     "what": "acreage",
+     "citation": {
+      "page": 3,
+      "line": 2,
+      "page_end": 3,
+      "line_end": 3,
+      "quote": "buildable acres; or (b) For a city with a population of less"
+     }
+    }
+   ],
+   "reason": "An optional land supply path the model has no lever for. Likely bias: none (few sites, from the middle of 2026).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB1521-2026",
+   "law": "SB 1521 (2026), local affordable housing requirements",
+   "citation": "2026 Or. Laws ch. 79 (SB 1521); amends ORS 197A.465 and 320.195",
+   "session_law": "SB 1521 (2026), ch. 79",
+   "status": "enacted",
+   "enacted": "2026-03-31",
+   "effective_date": "2027-01-01",
+   "effective_basis": "No effective date clause, so the act takes effect on January 1 of the year after passage under Oregon's general rule (ORS 171.022, not in the texts read); LegiScan's record of the Legislature's history gives the same date, January 1, 2027. Secs. 2 and 3 are operative January 1, 2028, and the wider offset rule of Sec. 4 on January 1, 2029 (Sec. 14). Signed 2026-03-31 and assigned chapter 79.",
+   "reach": "cities and counties that require affordable units in new buildings of 20 or more units (10 or more in the Portland area outside Portland) (local option)",
+   "mandate": "opt-in",
+   "levers": [
+    "inclusionary_zoning"
+   ],
+   "treatment": "not_modelled",
+   "reading": "From 2028 a city or county may require new buildings of 20 or more units (10 or more in the Portland area outside Portland) to set prices or hold affordable units, but must let developers pay a fee instead; in the Portland area a rental requirement is enforceable only with offsets such as cash, tax exemptions or fee waivers that cover the loss in value its own study finds, and from 2029 a sales requirement too.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1521/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "86ad3b7ef0005dc9c87200ee4708156b9e0eee6b73be76ac606dc6e77a10dfbc",
+    "text_path": "bills/sources/OR_2026_SB1521.txt",
+    "text_sha256": "5305e43004f01b058d9c2250efa5d76fdf51f128319a1e22161e88b48fdb4d34",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the option",
+     "citation": {
+      "page": 1,
+      "line": 30,
+      "page_end": 1,
+      "line_end": 30,
+      "quote": "227.178, that has the effect of establishing the sales or rental price"
+     }
+    },
+    {
+     "what": "fee in lieu",
+     "citation": {
+      "page": 1,
+      "line": 33,
+      "page_end": 1,
+      "line_end": 34,
+      "quote": "provide developers with the op- tion to pay an in-lieu fee"
+     }
+    },
+    {
+     "what": "size threshold",
+     "citation": {
+      "page": 2,
+      "line": 18,
+      "page_end": 2,
+      "line_end": 18,
+      "quote": "(a) Twenty or more dwelling units; and"
+     }
+    }
+   ],
+   "reason": "A local option for affordable unit requirements; the model has no lever for it. Likely bias: unknown (it widens where requirements may apply and adds offsets and a fee choice).",
+   "bias": "unknown"
+  },
+  {
+   "id": "OR-SB1567-2026",
+   "law": "SB 1567 (2026), the Mixed Income Development Loan Fund",
+   "citation": "2026 Or. Laws ch. 91 (SB 1567)",
+   "session_law": "SB 1567 (2026), ch. 91",
+   "status": "enacted",
+   "enacted": "2026-03-31",
+   "effective_date": "2026-06-05",
+   "effective_basis": "Sec. 9: effective on the 91st day after the 2026 session adjourned, June 5, 2026 (the date LegiScan gives for other 91st-day acts of the session). Signed 2026-03-31 and assigned chapter 91.",
+   "reach": "the state housing department's mixed income loans (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state housing department makes below-market short-term loans for mixed income housing from a new fund, with $20 million moved into it from an existing loan fund.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1567/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "553a1d1c2f566b13958549907faa829aa9c1d304d129899b6691e65172b7da17",
+    "text_path": "bills/sources/OR_2026_SB1567.txt",
+    "text_sha256": "033391131fa0e7e94afa592a5afeb4051597dc1eaf35f652a1782485dbb50f2b",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the loans",
+     "citation": {
+      "page": 1,
+      "line": 20,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "program to provide below-market, short-term loans for the development of mixed income"
+     }
+    },
+    {
+     "what": "the money",
+     "citation": {
+      "page": 3,
+      "line": 34,
+      "page_end": 3,
+      "line_end": 34,
+      "quote": "SECTION 8. Notwithstanding ORS 307.237, the amount of $20 million is transferred from"
+     }
+    }
+   ],
+   "reason": "A state loan fund; the model has no lever for it. Likely bias: none (small).",
+   "bias": "none"
+  },
+  {
+   "id": "OR-SB1561-2026",
+   "law": "SB 1561 (2026), approval of homes rebuilt after damage",
+   "citation": "2026 Or. Laws ch. 89 (SB 1561); amends ORS 215.213, 215.283 and 215.755",
+   "session_law": "SB 1561 (2026), ch. 89",
+   "status": "enacted",
+   "enacted": "2026-03-31",
+   "effective_date": "2027-01-01",
+   "effective_basis": "No effective date clause; LegiScan's record of the Legislature's history gives the effective date January 1, 2027. Signed 2026-03-31 and assigned chapter 89.",
+   "reach": "every local government deciding applications to restore or replace homes damaged or destroyed by a natural or involuntary event (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A local government must approve an application to restore or replace a lawful home damaged or destroyed by a natural or involuntary event, filed within three years, if the new home is no more than 25 percent larger, is served by water, sanitation and roads and sits mostly on the old footprint; it may add no conditions except for flood insurance, and the decision is not a land use decision.",
+   "source": {
+    "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1561/Enrolled",
+    "retrieved": "2026-12-12",
+    "sha256": "361d0ba468b64c06a79f7ae385249ec1e5ac7dc62130bd3d31de2156eca46bcf",
+    "text_path": "bills/sources/OR_2026_SB1561.txt",
+    "text_sha256": "89a20379cfdcc7f996e44ffe1b86abcb3e1d9a5e36f8d693f20f2e040e99a533",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "must approve",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "The local government shall approve an application to restore or replace"
+     }
+    },
+    {
+     "what": "size limit",
+     "citation": {
+      "page": 1,
+      "line": 28,
+      "page_end": 1,
+      "line_end": 28,
+      "quote": "Not exceed the floor area of the former dwelling by more than 25 percent;"
+     }
+    },
+    {
+     "what": "no added conditions",
+     "citation": {
+      "page": 1,
+      "line": 35,
+      "page_end": 1,
+      "line_end": 35,
+      "quote": "may not add conditions to the approval or siting of a dwelling"
+     }
+    }
+   ],
+   "reason": "A by-right rule for replacement homes; the model has no lever for it, and replacements add few net homes. Likely bias: none (rebuilding after disasters, from 2027).",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 1,507 passed titles of the 2023 to 2026 regular and special sessions by hand and read 15 more enrolled texts through the guard (named in the screen). Read each ledger law's enrolled text against its entry (enactment, chapter and effective date against LegiScan's history, reach, mandate, levers, reading, quotes) and every set aside text named as borderline (HB 3458, HB 2192, SB 1561, HB 3746, SB 931, SB 1576, HB 2347), and checked every quote for uniqueness and for words inside the bracketed deletions.",
+  "verdict": "passed",
+  "corrections": [
+   "HB 2984: Sections 1 and 1a repeat the conversion rule word for word, so the act's quotes now cite pages 3 and 4 (Section 1a, the version in force) and quote the conversion rule, the city size test and the parking cap; the title quote was dropped.",
+   "SB 1561 (2026) added as a ledger law: a statewide duty to approve restored or replaced homes after damage, with no added conditions; it had been set aside.",
+   "SB 835 (2023) added as a ledger law: the septic rule duty for ADUs, found by the review in a title the screen missed.",
+   "HB 2347 (2025) moved from no supply rule to the amendments read with SB 1537 and HB 4063; SB 80 (2023) moved likewise to the amendments read with SB 83, since it narrowed where the wildfire building rules applied.",
+   "SB 406: eight named communities, not nine; the July 1, 2025 deadline added.",
+   "SB 70: the reading now says the act amends the 2021 rezoning program (division of the land and new fire district and floodplain conditions) rather than creating it.",
+   "SB 406, SB 70 and SB 1521: the effective basis now says plainly that the January 1 date rests on Oregon's general rule and that LegiScan's record gives the same date; SB 1521 also gives the 2029 operative date of Sec. 4.",
+   "HB 4063: the quote on the 180-day completeness wording (existing law, later removed by HB 2347) was replaced by a quote of the new request rule; the 91st day basis and the restart of review clocks added.",
+   "HB 4037: the sentence on tree removal was removed (tree removal codes were already covered; only the word codes was struck), and the wider plan review exemption for one and two family homes (Sec. 16) added.",
+   "HB 2138: the reading now says it rewrites the earlier middle housing rule and what it widens; HB 3144: covenants are unenforceable only in instruments executed after the act; HB 4082: the affordability share is at least 80 percent of units other than manufactured or prefabricated homes; HB 2258: initial rules are required by January 1, 2027 and only vacant lots qualify; HB 4134: the home building duty and SB 1530's money added.",
+   "Emergency clauses added to the effective basis of HB 2127, HB 3215, HB 4134, HB 2258, HB 2964 and HB 3031.",
+   "Screen: SB 1530 and HB 5019 named among budget acts, HB 3232 among owner tax acts, HB 3409 among acts with no supply rule; SB 49 moved out of the tenancy group (it changes the building codes board); short descriptions added for the borderline set asides kept (HB 3458, HB 2192, SB 931, HB 3746, SB 1576)."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SB 644 (2023) changes a county option for rural ADUs and SB 919 (2023) allows a local tax exemption for new ADUs, and SB 835 (2023) directs septic rules for ADUs; none is the benchmark's ADU rule."
+  },
+  "missing_middle": {
+   "status": "partial_state_law",
+   "ledger_id": "OR-HB2138-2025",
+   "differs": "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027.",
+   "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
+   "effective_date": "2025-07-17",
+   "fetched": true,
+   "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled"
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "OR-SB1537-2024",
+   "differs": "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies.",
+   "citation": "2024 Or. Laws ch. 110 (SB 1537)",
+   "effective_date": "2024-06-06",
+   "fetched": true,
+   "source_url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. HB 2984 (2023) limits system development charges on commercial conversions and HB 3505 (2025) bars them for home fire sprinklers; neither cuts fees as the benchmark does."
+  },
+  "applied_laws": []
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "about": "Bill facts and clause lists for the housing impact note (laid out as a Pennsylvania fiscal note); figures are read from answers.json and fiscal.json.",
+ "layout_basis": [
+  {
+   "url": "https://www.palegis.us/WU01/LI/BI/FN/2025/0/HB2186P3373.pdf",
+   "what": "House fiscal note on HB 2186, printer's number 3373",
+   "sha256": "fc4747773c48bdbb65062ba5b5a8c159fb4e83dcdb6f2b027326e59029895204",
+   "read": "2026-12-12"
+  },
+  {
+   "url": "https://www.palegis.us/WU01/LI/BI/FN/2025/0/SB0160P0529.pdf",
+   "what": "House fiscal note on SB 160, printer's number 529 (as amended)",
+   "sha256": "dfe3973cc7a59c35958ce2b3d5bb221e81ba3c8bb30329725db63f4813bc1484",
+   "read": "2026-12-12"
+  },
+  {
+   "url": "https://www.palegis.us/WU01/LI/BI/FN/2025/0/SB0160P1309.pdf",
+   "what": "House fiscal note on SB 160, printer's number 1309",
+   "sha256": "51c01842347ebfb1f614c54ddcfc3ea86910366c46a24352d5aec95a68e63bab",
+   "read": "2026-12-12"
+  }
+ ],
+ "bills": {
+  "hb2186": {
+   "policy": "hb2186",
+   "number": "HB 2186",
+   "chamber": "House",
+   "printers_number": 3373,
+   "sponsor": "Rep. John Inglis (House District 38)",
+   "title": "Amends Title 53 (Municipalities Generally): adds Chapter 63, Accessory Dwelling Units",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/hb2186",
+   "clauses": {
+    "total": 25,
+    "modelled": [
+     "One ADU per lot or parcel (added by the PN 3373 amendment).",
+     "The ADU is a permitted use by right, no hearing or special exception.",
+     "Applies wherever a residential building is a permitted use, single-family lots and also lots with attached or multi-home residential buildings.",
+     "Every city (all classes, so Philadelphia and Pittsburgh), borough, incorporated town, township and home rule or optional plan municipality. No class of municipality is excluded in the project reading (D-175, not a court decision); whether the cities' home rule charters yield to it is a question for counsel.",
+     "An ADU may be a unit in an accessory structure, including a detached garage.",
+     "A municipality may not require an ADU larger than 200 sq ft.",
+     "A municipality may cap ADU size, but not below 50% of the house's floor area or 850 sq ft, whichever is less (or a whole basement or attic floor).",
+     "No owner-occupancy requirement for the house or the ADU.",
+     "No family-relationship requirement for ADU occupants.",
+     "The ADU may be rented separately from the house.",
+     "No added parking; spaces lost to a garage conversion need not be replaced.",
+     "A conforming ADU does not count against density limits and is consistent with the plan and zoning."
+    ],
+    "flagged": [
+     "Attached, within the house, or detached on the same lot."
+    ],
+    "not_modelled": [
+     "Deed restrictions, covenants and planned-community documents still apply.",
+     "Applications and inspections follow section 502 of the Construction Code Act; no new deadline.",
+     "A height limit may not be lower than 25 feet or the house's height, whichever is less.",
+     "Building or impervious cover allowances for an ADU may not be under 200 sq ft.",
+     "No stricter stormwater or water-quality standards than for the house.",
+     "No setback for conversions; at most four feet from side and rear lines for new ADUs.",
+     "Design and material rules may not be stricter than for the house.",
+     "No passageway between ADU and house beyond building or fire code.",
+     "Approval may not depend on fixing a nonconforming lot or use; no sprinklers unless the house needs them.",
+     "A municipality may (not must) bar selling the ADU separately.",
+     "A municipality may bar rentals shorter than 30 consecutive days (added by amendment).",
+     "Effective 60 days after enactment."
+    ]
+   }
+  },
+  "sb1346": {
+   "policy": "sb1346",
+   "number": "SB 1346",
+   "chamber": "Senate",
+   "printers_number": 1747,
+   "sponsor": "Sen. Greg Rothman (Senate District 34)",
+   "title": "Amends the Pennsylvania Municipalities Planning Code (Act 247 of 1968): definitions, subdivision ordinances, zoning; adds section 603.2, Accessory Dwelling Units",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/sb1346",
+   "clauses": {
+    "total": 25,
+    "modelled": [
+     "Municipalities must permit at least one ADU per single-family detached home, subject to reasonable regulation.",
+     "ADUs are a permitted use by right in every zoning district where single-family detached homes are permitted.",
+     "Applies to lots with (or able to hold) a single-family dwelling; section 603.2 ties it to single-family detached homes.",
+     "An ADU may be a unit in an accessory structure, including a detached garage.",
+     "A municipality may cap ADU size, but not below 50% of the house's floor area or 1,250 sq ft, whichever is less.",
+     "No owner-occupancy requirement for the house or the ADU.",
+     "The ADU may be rented separately from the house.",
+     "No added parking; spaces lost to a garage conversion need not be replaced.",
+     "A conforming ADU does not count against density limits and is consistent with the plan and zoning."
+    ],
+    "flagged": [
+     "The bill amends the Municipalities Planning Code, which governs cities of the second class A and third class, boroughs, incorporated towns, townships and counties of the second through eighth classes. It leaves out Philadelphia (a city of the first class) and Pittsburgh (a city of the second class): the MPC's § 107 does not name first- or second-class cities, so Philadelphia and Pittsburgh are treated as excluded; whether \"home rule municipality\" brings them in is a question for counsel.",
+     "Decision within 14 days of a complete application, or it is deemed approved.",
+     "Attached, within the house, or detached on the same lot."
+    ],
+    "not_modelled": [
+     "Municipalities without zoning may use subdivision ordinances to regulate all single-family detached forms (ADUs included) uniformly.",
+     "Deed restrictions, covenants and planned-community documents still apply.",
+     "Ministerial approval, no discretionary review or hearing.",
+     "Review fees limited to cost reimbursement; no permit renewals.",
+     "A denial must list the defects and how to fix them.",
+     "A municipality may not require an ADU larger than 150 sq ft.",
+     "A height limit may not be lower than 25 feet or the house's height, whichever is less.",
+     "No setback for conversions; at most four feet from side and rear lines for new ADUs.",
+     "No passageway between ADU and house beyond building or fire code.",
+     "Approval may not depend on fixing a nonconforming lot or use; no sprinklers unless the house needs them.",
+     "Municipalities, authorities and utilities may not treat an ADU as a new residential use for connection fees or capacity charges, or require a separate connection (unless built with a new house).",
+     "The ADU may not be sold or conveyed separately from the house (statewide rule).",
+     "Effective 60 days after enactment."
+    ]
+   }
+  },
+  "hb2185": {
+   "policy": "hb2185",
+   "number": "HB 2185",
+   "chamber": "House",
+   "printers_number": 2841,
+   "sponsor": "Rep. John Inglis (House District 38)",
+   "title": "Amends Title 53 (Municipalities Generally): adds Chapter 6, Special Provisions Relating to Ordinances (duplex, triplex and quadplex housing)",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/hb2185",
+   "clauses": {
+    "total": 21,
+    "modelled": [
+     "Duplex, triplex or quadplex housing is a permitted use by right.",
+     "Every lot where a single-family residence is permitted by right.",
+     "The largest building type allowed is a quadplex (four homes).",
+     "The smallest building type is a duplex (two homes).",
+     "Zoning, subdivision and design rules for 2 to 4 home buildings must be objective and no stricter than for houses.",
+     "Triplexes apply from 10,000 residents or zoning districts over 400 residents per square mile.",
+     "Quadplexes apply from 20,000 residents or zoning districts over 500 residents per square mile.",
+     "No requirement that the owner live on the property.",
+     "Generally applicable sewer and water, building code, storm water and historic preservation rules still apply.",
+     "Cities (all classes, so Philadelphia and Pittsburgh), boroughs, incorporated towns and townships. Home rule municipalities are not named separately."
+    ],
+    "flagged": [
+     "Duplexes apply in municipalities of at least 5,000 residents or zoning districts over 300 residents per square mile.",
+     "No minimum parking for 2 to 4 home buildings."
+    ],
+    "not_modelled": [
+     "A county or regional planning agency, on a municipality's petition, may require infrastructure improvements.",
+     "A municipality may require proof that water, sewer, storm water, roads and emergency services can serve the project.",
+     "Rules may not keep any home from having at least 500 sq ft.",
+     "Permitting and licensing no stricter than for a similar house.",
+     "Municipalities must make reasonable accommodations to allow these homes.",
+     "Compliant applications are approved administratively, with no board or governing-body appearance.",
+     "Decision within 60 days, or the application is deemed approved.",
+     "No park land or park fees, no transportation impact study, and limits on other impact fees and studies.",
+     "Effective 180 days after enactment."
+    ]
+   }
+  },
+  "hb2155": {
+   "policy": "hb2155",
+   "number": "HB 2155",
+   "chamber": "House",
+   "printers_number": 2789,
+   "sponsor": "Rep. Greg Scott (House District 54)",
+   "title": "Amends Title 53 (Municipalities Generally): Chapter 5 retitled Municipal Prohibitions; adds § 511, Parking minimums",
+   "outcome": "died at the end of the 2025 to 2026 session; analyzed as a proposal",
+   "status_as_of": "2026-12-01",
+   "page": "https://www.palegis.us/legislation/bills/2025/hb2155",
+   "clauses": {
+    "total": 5,
+    "modelled": [
+     "No municipality or county may require a minimum number of parking spaces.",
+     "Counties, cities (all classes), boroughs, incorporated towns, townships, home rule and optional plan municipalities."
+    ],
+    "flagged": [],
+    "not_modelled": [
+     "Applies to every land development or structure, whatever its use.",
+     "Accessible spaces required by the ADA still apply.",
+     "Effective one year after enactment."
+    ]
+   }
+  }
+ }
+}

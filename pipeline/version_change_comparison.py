@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--after", default="docs/generated/runs")
     a = ap.parse_args(argv)
     reasons = json.loads((OUT_DIR / f"{a.name}_reasons.json").read_text())
-    # D-486: the comparison names the reasons file's own decision (v6's is D-452)
+    # D-488: the comparison names the reasons file's own decision (v6's is D-452)
     res = compare(ROOT / a.before, ROOT / a.after, reasons["rules"], reasons.get("decision", "D-452"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{a.name}_comparison.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")

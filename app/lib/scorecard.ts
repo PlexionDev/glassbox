@@ -125,3 +125,8 @@ export function tally(f: ScorecardFile): Record<Shown, number> & { waiting: numb
 export const FILE_LABEL: Record<ScoreFile["role"], string> = {
   result: "Result", registration: "Registration (written before scoring)", record: "Published record", forecast: "Forecast, fixed before scoring",
 };
+/** demofix: a file's paths carry internal test numbers, so the screen shows plain words; the path is the link target and the copy button's text. */
+export const FILE_LINK_TEXT = "open the file in the code repository";
+export const FILE_COPY_TEXT = "Copy file path";
+/** What "Check it yourself" shows for a file: plain words only, never the path. */
+export const fileShown = (x: ScoreFile): string => `${FILE_LABEL[x.role]}: ${FILE_LINK_TEXT}`;
