@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildPrecedents } from "../../app/scripts/build-precedents.ts";
 import { buildPromise } from "../../app/scripts/build-promise.ts";
-import { anchorValue, kindOf, parsePrecedents, pointer, precedentsFor, rowText } from "../../app/lib/precedents.ts";
+import { anchorValue, countText, kindOf, parsePrecedents, pointer, precedentsFor, rowText } from "../../app/lib/precedents.ts";
 import { deliveryFor, dueFallback, latestRows, monthText, parsePromise, parseScoreLines, type ScoreRow } from "../../app/lib/promise.ts";
 import { forList, parseFirstReading, readList, touches, writeList, LIST_KEY, type FirstReadingFile, type ReadBill } from "../../app/lib/firstReading.ts";
 import { bannedPatterns, insideWords } from "../../app/lib/outputs/banned.ts";
@@ -51,9 +51,9 @@ test("precedents: every figure re-reads from its record file by JSON Pointer, an
   const list = json("bills/precedents/precedents.json") as { places: { id: string; before: { parts: Parameters<typeof anchorValue>[1][] } | null; after: { total: Parameters<typeof anchorValue>[1] } }[] };
   for (const p of pre.places) {
     const src = list.places.find((x) => x.id === p.id)!;
-    assert.equal(p.after.total.text, Math.round(anchorValue(docs[src.after.total.src], src.after.total)).toLocaleString("en-US"));
-    for (const [i, part] of (src.before?.parts ?? []).entries()) assert.equal(p.before!.anchors[i]!.text, Math.round(anchorValue(docs[part.src], part)).toLocaleString("en-US"));
-    for (const k of ["p10", "p50", "p90"] as const) assert.equal(p.forecast[k].text, (pointer(docs[p.forecast[k].src], p.forecast[k].ptr) as number).toLocaleString("en-US"));
+    assert.equal(p.after.total.text, countText(Math.round(anchorValue(docs[src.after.total.src], src.after.total))));
+    for (const [i, part] of (src.before?.parts ?? []).entries()) assert.equal(p.before!.anchors[i]!.text, countText(Math.round(anchorValue(docs[part.src], part))));
+    for (const k of ["p10", "p50", "p90"] as const) assert.equal(p.forecast[k].text, countText(pointer(docs[p.forecast[k].src], p.forecast[k].ptr) as number));
     assert.equal(p.inside, pointer(docs[p.inside_src.src], p.inside_src.ptr));
     for (const a of [p.after.total, p.forecast.p10, ...(p.before?.anchors ?? [])]) assert.ok(!/locked_test_set/.test(a.ptr), `${p.id}: the locked set is never shown`);
   }
@@ -103,7 +103,7 @@ const prom = parsePromise(json("app/public/bundles/promise.json"));
 
 test("promise: the committed bundle is the builder's output; one page per enacted law the model carries, none for Pennsylvania or Montana", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(buildPromise())), prom);
-  assert.deepEqual(prom.laws.map((l) => l.id).sort(), ["KS-HB2088-2025", "KS-SB418-2026", "NH-RSA674-80-2025", "NH-SB282-2025"]);
+  assert.deepEqual(prom.laws.map((l) => l.id).sort(), ["CO-HB25-1273-2025", "FL-SB102-2023", "KS-HB2088-2025", "KS-SB418-2026", "ME-LD1829-2025", "NH-RSA674-80-2025", "NH-SB282-2025", "WY-HB2-2026"]);
   for (const l of prom.laws) {
     assert.ok(!["PA", "MT"].includes(l.state));
     const bl = json(l.part.src);

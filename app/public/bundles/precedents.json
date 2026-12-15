@@ -78,7 +78,7 @@
     "first": 2018,
     "last": 2019,
     "total": {
-     "text": "21,618",
+     "text": "21,600",
      "src": "card",
      "ptr": "/retrocasts/0/actual"
     },
@@ -87,17 +87,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "6,848",
+     "text": "6,800",
      "src": "card",
      "ptr": "/retrocasts/0/forecast_80pct/p10"
     },
     "p50": {
-     "text": "12,618",
+     "text": "12,600",
      "src": "card",
      "ptr": "/retrocasts/0/forecast_80pct/p50"
     },
     "p90": {
-     "text": "22,442",
+     "text": "22,400",
      "src": "card",
      "ptr": "/retrocasts/0/forecast_80pct/p90"
     }
@@ -226,7 +226,7 @@
     "first": 2020,
     "last": 2024,
     "total": {
-     "text": "266",
+     "text": "270",
      "src": "card",
      "ptr": "/retrocasts/1/actual"
     },
@@ -259,17 +259,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "118",
+     "text": "120",
      "src": "card",
      "ptr": "/retrocasts/1/forecast_80pct/p10"
     },
     "p50": {
-     "text": "378",
+     "text": "380",
      "src": "card",
      "ptr": "/retrocasts/1/forecast_80pct/p50"
     },
     "p90": {
-     "text": "1,304",
+     "text": "1,300",
      "src": "card",
      "ptr": "/retrocasts/1/forecast_80pct/p90"
     }
@@ -316,7 +316,7 @@
     "first": 2021,
     "last": 2025,
     "total": {
-     "text": "315",
+     "text": "320",
      "src": "card",
      "ptr": "/retrocasts/3/actual"
     },
@@ -349,17 +349,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "992",
+     "text": "990",
      "src": "card",
      "ptr": "/retrocasts/3/forecast_80pct/p10"
     },
     "p50": {
-     "text": "2,508",
+     "text": "2,500",
      "src": "card",
      "ptr": "/retrocasts/3/forecast_80pct/p50"
     },
     "p90": {
-     "text": "13,533",
+     "text": "13,500",
      "src": "card",
      "ptr": "/retrocasts/3/forecast_80pct/p90"
     }
@@ -391,10 +391,10 @@
    "test": "Tuning case scored on two of its five years, so it shows direction only.",
    "quantity": "homes in new buildings of two to four homes, City of Austin (Census Bureau building permits)",
    "before": {
-    "text": "About 222 a year in the five years before (2018 to 2022)",
+    "text": "About 220 a year in the five years before (2018 to 2022)",
     "anchors": [
      {
-      "text": "222",
+      "text": "220",
       "src": "card",
       "ptr": "/retrocasts/5/no_reform_comparator/what"
      }
@@ -405,18 +405,18 @@
     "first": 2024,
     "last": 2025,
     "total": {
-     "text": "507",
+     "text": "510",
      "src": "card",
      "ptr": "/retrocasts/5/actual"
     },
     "by_year": [
      {
       "year": 2024,
-      "text": "152"
+      "text": "150"
      },
      {
       "year": 2025,
-      "text": "355"
+      "text": "360"
      }
     ],
     "by_year_src": {
@@ -426,17 +426,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "502",
+     "text": "500",
      "src": "card",
      "ptr": "/retrocasts/5/forecast_80pct/p10"
     },
     "p50": {
-     "text": "1,174",
+     "text": "1,200",
      "src": "card",
      "ptr": "/retrocasts/5/forecast_80pct/p50"
     },
     "p90": {
-     "text": "5,319",
+     "text": "5,300",
      "src": "card",
      "ptr": "/retrocasts/5/forecast_80pct/p90"
     }
@@ -474,7 +474,7 @@
     "first": 2021,
     "last": 2025,
     "total": {
-     "text": "301",
+     "text": "300",
      "src": "card",
      "ptr": "/fresh_cases/cases/0/actual"
     },
@@ -483,17 +483,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "616",
+     "text": "620",
      "src": "card",
      "ptr": "/fresh_cases/cases/0/forecast_80pct/p10"
     },
     "p50": {
-     "text": "1,055",
+     "text": "1,100",
      "src": "card",
      "ptr": "/fresh_cases/cases/0/forecast_80pct/p50"
     },
     "p90": {
-     "text": "2,146",
+     "text": "2,100",
      "src": "card",
      "ptr": "/fresh_cases/cases/0/forecast_80pct/p90"
     }
@@ -524,7 +524,7 @@
     "first": 2019,
     "last": 2023,
     "total": {
-     "text": "117",
+     "text": "120",
      "src": "card",
      "ptr": "/fresh_cases/cases/1/actual"
     },
@@ -533,17 +533,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "103",
+     "text": "100",
      "src": "card",
      "ptr": "/fresh_cases/cases/1/forecast_80pct/p10"
     },
     "p50": {
-     "text": "224",
+     "text": "220",
      "src": "card",
      "ptr": "/fresh_cases/cases/1/forecast_80pct/p50"
     },
     "p90": {
-     "text": "443",
+     "text": "440",
      "src": "card",
      "ptr": "/fresh_cases/cases/1/forecast_80pct/p90"
     }
@@ -583,7 +583,7 @@
     "first": 2023,
     "last": 2025,
     "total": {
-     "text": "302",
+     "text": "300",
      "src": "e196",
      "ptr": "/readings/actual"
     },
@@ -592,12 +592,12 @@
    },
    "forecast": {
     "p10": {
-     "text": "106",
+     "text": "110",
      "src": "e196fc",
      "ptr": "/forecast_80pct/p10"
     },
     "p50": {
-     "text": "225",
+     "text": "230",
      "src": "e196fc",
      "ptr": "/forecast_80pct/p50"
     },
@@ -639,10 +639,10 @@
    "test": "Tuning case: the model's settings may reflect general knowledge of Houston's small-lot reputation, so this is not an independent test.",
    "quantity": "homes in new single-home buildings, City of Houston (Census Bureau building permits)",
    "before": {
-    "text": "About 3,465 a year in the five years before (2007 to 2011)",
+    "text": "About 3,500 a year in the five years before (2007 to 2011)",
     "anchors": [
      {
-      "text": "3,465",
+      "text": "3,500",
       "src": "card",
       "ptr": "/retrocasts/4/no_reform_comparator/last5_average_x_years/value"
      }
@@ -653,30 +653,30 @@
     "first": 2014,
     "last": 2018,
     "total": {
-     "text": "25,422",
+     "text": "25,400",
      "src": "card",
      "ptr": "/retrocasts/4/actual"
     },
     "by_year": [
      {
       "year": 2014,
-      "text": "5,398"
+      "text": "5,400"
      },
      {
       "year": 2015,
-      "text": "5,112"
+      "text": "5,100"
      },
      {
       "year": 2016,
-      "text": "4,169"
+      "text": "4,200"
      },
      {
       "year": 2017,
-      "text": "5,326"
+      "text": "5,300"
      },
      {
       "year": 2018,
-      "text": "5,417"
+      "text": "5,400"
      }
     ],
     "by_year_src": {
@@ -686,17 +686,17 @@
    },
    "forecast": {
     "p10": {
-     "text": "7,891",
+     "text": "7,900",
      "src": "card",
      "ptr": "/retrocasts/4/forecast_80pct/p10"
     },
     "p50": {
-     "text": "15,653",
+     "text": "15,700",
      "src": "card",
      "ptr": "/retrocasts/4/forecast_80pct/p50"
     },
     "p90": {
-     "text": "33,908",
+     "text": "33,900",
      "src": "card",
      "ptr": "/retrocasts/4/forecast_80pct/p90"
     }
