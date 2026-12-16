@@ -168,14 +168,15 @@ test("judge texts (round 1): each misreading is fixed; out of range, contradicti
   // the realistic ADU draft: four clauses the model cannot run; no figure (before: HB 2186's stored run, unlabelled)
   const adu = mapBill(FIX("judge_adu.txt"));
   // bill reader lane: "(b) may be attached to, detached from, or located within the principal dwelling" now reads the kinds of ADU lever
-  assert.deepEqual(by(adu), { adu_per_lot: "1", adu_types: "all", owner_occupancy: "barred", adu_clock: "30_days" });
+  // reader lane 2: the by-right grant is counted under the by-right setting (what every ADU run models)
+  assert.deepEqual(by(adu), { adu_per_lot: "1", by_right: "by_right", adu_types: "all", owner_occupancy: "barred", adu_clock: "30_days" });
   const ag = figureGate(adu, {}, F);
   assert.equal(ag.show, false);
   assert.deepEqual(ag.outOfRange.map((o) => o.lever), ["adu_clock"]);
   assert.ok(whyOf(adu, /gross floor area/), "the size floor is not modelled");
   // the contradictory bill: the two-space requirement is a requirement, the ban is a ban; both contradict what is allowed
   const con = mapBill(FIX("judge_contradict.txt"));
-  assert.deepEqual(by(con), { adu_per_lot: "1" });
+  assert.deepEqual(by(con), { adu_per_lot: "1", by_right: "by_right" });
   assert.match(whyOf(con, /may require two off-street parking/)!.why, /parking requirement/);
   assert.match(whyOf(con, /shall be prohibited/)!.why, /a ban or a limit on ADUs/);
   const cg = figureGate(con, {}, F);
@@ -264,7 +265,8 @@ test("a mapping equal to a stored bill's settings says so", () => {
   assert.equal(sameStored({ base: "fees", user: { fee_cut: 0.5 } }), "the contest's fee benchmark");
   assert.equal(sameStored({ base: "fees", user: { fee_cut: 0.4 } }), null);
   // the previous fixtures keep their mappings
-  assert.deepEqual(by(mapBill(FIX("adu_test_bill.txt"))), { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" });
+  // (reader lane 2: the 4-foot setback cap is read as the reviewed encodings read it, not counted)
+  assert.deepEqual(by(mapBill(FIX("adu_test_bill.txt"))), { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "on" });
   assert.deepEqual(by(mapBill(FIX("middle_test_bill.txt"))), { homes_per_lot: 4, parking_per_home: "1", max_stories: "3", fee_cut: 0.4 });
   assert.ok(figureGate(mapBill(CLEAN), {}, F).show);
   // the workspace keeps the upload open when the text is cleared; a refused PDF says what to do instead
@@ -327,16 +329,17 @@ test("same bill: the reviewed answer only for the bill's own text and number; on
   // exact: the bill's text as pasted (page and line tags gone), headed by its number
   const exact = await matchStoredBill(`HOUSE BILL No. 2186 Printer's No. 3373\n${body}`, TEXTS);
   assert.equal(exact?.policy, "hb2186");
-  assert.equal(sameBillLine(exact!.number), "This is HB 2186's text; this is its reviewed answer.");
+  assert.equal(sameBillLine(exact!), "This text matches HB 2186 as reviewed by Glassbox (Printer's No. 3373, 2025 to 2026 session), word for word. The figure is HB 2186's own published figure, the same as its answer card.");
   assert.equal((await matchStoredBill(`HB 2186\n${SOURCE("HB2186_PN3373.txt")}`, TEXTS))?.number, "HB 2186", "the source file itself, tags and all");
   // one word changed: no match, so the no-figure rule holds
   const changed = body.replace(/\bresidential living unit\b/, "residential sleeping unit");
   assert.notEqual(changed, body);
   assert.equal(await matchStoredBill(`House Bill 2186\n${changed}`, TEXTS), null);
-  // the right number with the wrong text; the right text with the wrong number; the text with no number
+  // the right number with the wrong text; the right text with only another bill's number
   assert.equal(await matchStoredBill(`House Bill 2186\n${SOURCE("HB2155_PN2789.txt")}`, TEXTS), null);
   assert.equal(await matchStoredBill(`House Bill 2155\n${body}`, TEXTS), null);
-  assert.equal(await matchStoredBill(body, TEXTS), null);
+  // reader lane 2 (judging panel, round 5): the printed text alone, with no number in it, is the bill's own text
+  assert.equal((await matchStoredBill(body, TEXTS))?.policy, "hb2186");
   assert.deepEqual(billNumbersIn("HOUSE BILL No. 2186; see also S.B. 1346 and HB2155"), ["HB 2186", "SB 1346", "HB 2155"]);
   // for the bill's own text the reviewed answer is the only figure: the written rules' reading beside it renders none
   assert.match(SRC("BillUpload.tsx"), /figureAllowed\(f, gate, clausesOnly \|\| sameBill !== null\)/);

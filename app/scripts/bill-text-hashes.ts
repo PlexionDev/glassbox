@@ -18,11 +18,17 @@ const BILLS: [string, string, string, string][] = [
   ["hb2155", "HB 2155", "2789", "bills/sources/HB2155_PN2789.txt"],
 ];
 const out = {
-  about: "SHA-256 of each reviewed Pennsylvania bill's text after normalization (app/scripts/bill-text-hashes.ts). A pasted text shows that bill's reviewed answer only when its normalized hash matches and it names the bill's number.",
-  normalization: "app/lib/billText.ts normalizeBillText: page and line tags, the PDF's margin line numbers and page footers, hyphens at line wraps and inside words, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed",
-  bills: BILLS.map(([policy, number, pn, source]) => ({ policy, number, pn, source, sha256: createHash("sha256").update(normalizeBillText(readFileSync(join(ROOT, source), "utf8"))).digest("hex"),
-    // Paul's ruling: the bill's outcome in his exact words, from its rules file (bills/rules/<bill>.yaml status.outcome)
-    outcome: (parse(readFileSync(join(ROOT, "bills", "rules", `${policy}.yaml`), "utf8")) as { status?: { outcome?: string } }).status?.outcome ?? null })),
+  about: "SHA-256 of each reviewed Pennsylvania bill's text after normalization (app/scripts/bill-text-hashes.ts). A pasted text shows that bill's reviewed answer only when its normalized hash matches and it names no other bill's number instead.",
+  normalization: "app/lib/billText.ts normalizeBillText: page and line tags, the PDF's margin line numbers, page footers and margin arrows, hyphens at line wraps and inside words, bill and printer's number phrases removed; quotes and dashes unified; lowercased; whitespace collapsed, with no space before punctuation",
+  bills: BILLS.map(([policy, number, pn, source]) => {
+    const status = (parse(readFileSync(join(ROOT, "bills", "rules", `${policy}.yaml`), "utf8")) as { status?: { outcome?: string; source_url?: string } }).status;
+    // the session the printing belongs to, from the official record's address (".../bills/2025/hb2186": the 2025 to 2026 session)
+    const y = Number(/\/bills\/(\d{4})\//.exec(status?.source_url ?? "")?.[1] ?? Number.NaN);
+    return { policy, number, pn, source, sha256: createHash("sha256").update(normalizeBillText(readFileSync(join(ROOT, source), "utf8"))).digest("hex"),
+      ...(Number.isFinite(y) ? { session: `${y} to ${y + 1}` } : {}),
+      // Paul's ruling: the bill's outcome in his exact words, from its rules file (bills/rules/<bill>.yaml status.outcome)
+      outcome: status?.outcome ?? null };
+  }),
 };
 const path = join(ROOT, "app", "public", "bundles", "pa", "bill_texts.json");
 const text = JSON.stringify(out, null, 1) + "\n";

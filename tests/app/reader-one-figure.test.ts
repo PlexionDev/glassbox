@@ -46,14 +46,18 @@ test("SB 1346's settings: the same, and a county reads the county figure from th
   assert.equal(c.figure!.level, "county");
 });
 
-test("a text whose settings differ from every stored bill keeps its own stored run and says nothing about being the same", () => {
-  // HB 2186's printed text without its number line: the written rules read the bill's 4-foot setback cap, which the
-  // bill as encoded (and its published run) does not set, so this is not the encoded bill's settings
+test("HB 2186's printed text reads as the bill is encoded: the setback cap is read and kept at local rules, so its settings are HB 2186's", () => {
+  // reader lane 2: the encoding reads the 4-foot cap and does not model it (bills/definitions/hb2186.json, clause
+  // setbacks); the written rules now read the same text the same way, so the reading's settings are the encoded bill's
   const m = mapBill(readFileSync(join(ROOT, "bills", "sources", "HB2186_PN3373.txt"), "utf8"));
   const part = partsOf(m, {}).find((p) => p.base === "adu")!;
-  assert.equal(part.user.setbacks, "bill_4ft");
-  assert.equal(sameStored(part), null);
-  assert.notEqual(ownResult(F, part, STATE, "Pennsylvania").run, null);
+  assert.equal(part.user.setbacks, undefined);
+  assert.equal(sameStored(part), "HB 2186");
+  // a text whose settings differ from every stored bill keeps its own stored run and says nothing about being the same
+  const two = partsOf(mapBill(readFileSync(join(ROOT, "bills", "sources", "HB2186_PN3373.txt"), "utf8").replace("ONE ACCESSORY DWELLING UNIT PER", "TWO ACCESSORY DWELLING UNITS PER")), {}).find((p) => p.base === "adu")!;
+  assert.equal(two.user.adu_per_lot, "2");
+  assert.equal(sameStored(two), null);
+  assert.notEqual(ownResult(F, two, STATE, "Pennsylvania").run, null);
 });
 
 const strs = (x: unknown): string[] => typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(strs) : x && typeof x === "object" ? Object.values(x).flatMap(strs) : [];
@@ -92,15 +96,20 @@ test("a text that names HB 2186 but is not its stored text, with other settings:
   const { namedBillDiff, namedDiffLine } = await import("../../app/lib/billMapper.ts");
   const { matchStoredBill } = await import("../../app/lib/billText.ts");
   const printed = readFileSync(join(ROOT, "bills", "sources", "HB2186_PN3373.txt"), "utf8");
-  // the printed text with its number line, lightly reworded so the full-text hash does not match
-  const text = `HOUSE BILL No. 2186\n${printed.replace("hereby enacts as follows", "enacts as follows")}`;
+  // the printed text with its number line, lightly edited (two ADUs per lot) so the full-text hash does not match
+  const text = `HOUSE BILL No. 2186\n${printed.replace("hereby enacts as follows", "enacts as follows").replace("ONE ACCESSORY DWELLING UNIT PER", "TWO ACCESSORY DWELLING UNITS PER")}`;
   assert.equal(await matchStoredBill(text, J(join(PA, "bill_texts.json"))), null);
   const part = partsOf(mapBill(text), {}).find((p) => p.base === "adu")!;
   const d = namedBillDiff(text, part)!;
   assert.equal(d.name, "HB 2186");
-  assert.deepEqual(d.rows.map((r) => r.label), ["Setbacks and lot coverage"]);
-  assert.equal(namedDiffLine(d), "This text names HB 2186. Its settings differ from HB 2186 as reviewed by Glassbox in one place: setbacks and lot coverage (this text: 4 ft side and rear (HB 2186, SB 1346); as reviewed: local rules). The figure below is this text's own.");
+  assert.deepEqual(d.rows.map((r) => r.label), ["ADUs per lot (0, 1 or 2)"]);
+  assert.equal(namedDiffLine(d), `This text names HB 2186. Its settings differ from HB 2186 as reviewed by Glassbox in one place: ADUs per lot (this text: ${d.rows[0]!.text}; as reviewed: ${d.rows[0]!.reviewed}). The figure below is this text's own.`);
   assert.equal(sameStored(part), null, "never the reviewed bill's figure");
+  // reworded only (no setting changed): the same settings as HB 2186, so no line, and the figure is HB 2186's own
+  const reworded = `HOUSE BILL No. 2186\n${printed.replace("hereby enacts as follows", "enacts as follows")}`;
+  const rp = partsOf(mapBill(reworded), {}).find((p) => p.base === "adu")!;
+  assert.equal(namedBillDiff(reworded, rp), null);
+  assert.equal(sameStored(rp), "HB 2186");
   // HB 2186's own settings named as HB 2186: nothing differs, so no line (the same-settings note says so instead)
   const same = partsOf(mapBill(`HB 2186\n${readFileSync(join(ROOT, "tests", "fixtures", "bill_mapper", "judge_adu_hb2186_levers.txt"), "utf8")}`), {}).find((p) => p.base === "adu")!;
   assert.equal(namedBillDiff("HB 2186", same), null);
