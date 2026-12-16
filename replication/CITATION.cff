@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  If you use these figures or this archive, please cite it as below. Cite the
+  version you used: each version's tables and figures are fixed by the SHA-256
+  checksums in its MANIFEST.json.
+type: dataset
+title: >-
+  Glassbox Housing: state housing-reform scenarios, five-year ranges for every
+  working state, with the replication archive that rebuilds them
+version: 1.0.0
+authors:
+  - family-names: Martinez
+    given-names: Paul
+    affiliation: Plexion
+license: Apache-2.0
+abstract: >-
+  Homes permitted over five years under current law, and homes added by five
+  benchmark reforms (accessory dwelling units, missing middle, parking
+  minimums removed, transit-oriented density, development fees cut by half),
+  for 49 states and the District of Columbia. Each figure is the 10th, 50th
+  and 90th percentile of the model's simulated futures, with the plain label
+  the tool shows before the number. The archive holds the exact public input
+  tables behind every published state run, so any state's figures can be
+  rebuilt offline and checked quantile by quantile. Input tables keep their
+  publishers' terms (LICENSES.md).
+keywords:
+  - housing supply
+  - zoning reform
+  - building permits
+  - accessory dwelling units
+  - replication

@@ -27,7 +27,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from "hyparquet";
-import { assertAduTuningRows } from "./adu-lock.ts";
+import { assertAduTuningRows, loadAduUptakeHoldout } from "./adu-lock.ts";
 import { parse as parseYaml } from "yaml";
 import { BASE_YEAR as DEMO_BASE_YEAR, DEMO_DRAWS, bedroomMismatch, countyDemographics, districtCountyShares, districtPyramids } from "./demographics-county.ts";
 import { isWithdrawn, WITHDRAWN_VARIANTS } from "./withdrawn-variants.ts";
@@ -1992,7 +1992,8 @@ async function main(): Promise<void> {
     return { geoid: c.geoid, basis: z.basis, confidence: z.confidence, share: { p10: Number(r.p10.toFixed(3)), p50: Number(r.p50.toFixed(3)), p90: Number(r.p90.toFixed(3)) } };
   });
   // ADU uptake levels by county type (D-051, D-057): California counties and years used for tuning only.
-  const lockedUptake = new Set((JSON.parse(readFileSync("validation/locked_test_set.json", "utf8")) as { locked: Record<string, string[]> }).locked.adu_uptake ?? []);
+  // D-536: read only through the named hold-out input (cli/adu-lock.ts aduHoldoutFile, GLASSBOX_ADU_HOLDOUT_FILE).
+  const lockedUptake = new Set(loadAduUptakeHoldout());
   const caByName = new Map([...Map.groupBy(ref.filter((r) => Number(r.year) >= lastYear - COST_YEARS + 1), (r) => r.geoid)].map(([g, rows]) => {
     const v1 = valuation(rows, lastYear, "1");
     return [rows[0]!.county_name.replace(/ County$/, ""), { geoid: g, scaler: Number.isFinite(v1) && v1 > 0 ? v1 / refValuation1 : 1 }];

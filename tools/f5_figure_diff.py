@@ -21,6 +21,16 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+try:
+    from tools.published_names import held_back
+except ImportError:  # run as a script (python tools/<name>.py)
+    from published_names import held_back
+
+
+def _sealed(f: str) -> bool:
+    """D-536 follow-up: a held-back state's run file is sealed; skipped by name, never opened."""
+    return f.startswith("docs/generated/runs/") and held_back(f)
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "validation/freeze5"
 PUBLISHED = ("docs/generated/runs", "app/public/bundles", "bills/results", "bills/definitions")
@@ -73,6 +83,7 @@ def build(a) -> int:
     load(rule)
     before = set(files_at(a.before))
     now = {str(q.relative_to(ROOT)) for d in PUBLISHED for q in (ROOT / d).rglob("*.json")}
+    before, now = {f for f in before if not _sealed(f)}, {f for f in now if not _sealed(f)}
     changes, by = [], defaultdict(lambda: {"rows": "", "why": "", "numbers": 0, "files": set(), "added_files": 0, "removed_files": 0})
     unexplained = []
     for f in sorted(before | now):

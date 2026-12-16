@@ -1,0 +1,277 @@
+{
+  "about": "Register of the replication archive (D-536): every input table a published state run reads from data/processed (found by tracing every working state's published run), its sources, and whether its terms allow redistribution. A table with redistribute false is not copied into the archive; its fetch command is listed instead. tools/replication_archive.py reads this file; tests/python/test_replication_archive.py checks it against the source registry.",
+  "version": "1.0.0",
+  "sealed_input": {
+    "name": "ADU uptake hold-out list",
+    "input": "GLASSBOX_ADU_HOLDOUT_FILE (default: the locked test set in validation/)",
+    "what": "The California counties, and county-years, kept out of every ADU fit so that the held-back ADU test stays a test: the locked set's adu_uptake county names and its adu_uptake_final_test entry (counties, years, all_counties_years).",
+    "why_sealed": "It is part of the locked test set, which is sealed until its one scoring and is not published (Paul's ruling). Publishing the names would let anyone, the team included, see which counties the held-back test uses.",
+    "effect": "Every published state run reads it to leave those counties out of the ADU calibration. Without it a run stops with a message naming this input; with it, every other input comes from the archive and the run is fully offline.",
+    "in_archive": false
+  },
+  "tables": [
+    {
+      "file": "acs5_households_age.parquet",
+      "sources": [
+        "census_acs5_households"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_acs5_households"
+    },
+    {
+      "file": "acs5_housing.parquet",
+      "sources": [
+        "census_acs5_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_acs5_county"
+    },
+    {
+      "file": "acs5_housing_2021.parquet",
+      "sources": [
+        "census_acs5_county_2021"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_acs5_county_2021"
+    },
+    {
+      "file": "acs5_place_housing.parquet",
+      "sources": [
+        "census_acs5_place"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_acs5_place"
+    },
+    {
+      "file": "ca_adu_county_year.parquet",
+      "sources": [
+        "hcd_apr_adu_county"
+      ],
+      "redistribute": true,
+      "terms_note": "California HCD via data.ca.gov: rights stated as \"No restrictions on public use\" (licence field not specified). County and year sums only; the project already commits the same sums in data/frozen/hcd_apr_adu/. The scripted fetch is now refused by the site's robots rules, so this archive is the way to get the exact table.",
+      "fetch": "uv run --frozen python -m pipeline.run --only hcd_apr_adu_county"
+    },
+    {
+      "file": "climate_zone_county.parquet",
+      "sources": [
+        "pnnl_climate_zones_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Federally funded report (PNNL, U.S. Department of Energy) with no copyright notice; county-to-zone assignments are facts.",
+      "fetch": "uv run --frozen python -m pipeline.run --only pnnl_climate_zones_county"
+    },
+    {
+      "file": "county_land_area.parquet",
+      "sources": [
+        "census_gazetteer_counties"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_gazetteer_counties"
+    },
+    {
+      "file": "districts/sld_block_assignment.parquet",
+      "sources": [
+        "census_tiger_sld",
+        "census_pl_blocks"
+      ],
+      "redistribute": true,
+      "terms_note": "Census TIGER/Line 2026 boundaries and 2020 block populations: public domain (U.S. Government work).",
+      "fetch": "make districts"
+    },
+    {
+      "file": "flood_insurance_county.parquet",
+      "sources": [
+        "openfema_nfip_policies"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work); OpenFEMA terms ask for attribution and allow redistribution. The scripted fetch is now refused (robots rules), so this archive is the way to get the exact table.",
+      "fetch": "uv run --frozen python -m pipeline.run --only openfema_nfip_policies"
+    },
+    {
+      "file": "frequent_bus_stops.parquet",
+      "sources": [
+        "gtfs_frequent_stops"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain: FTA requires the reporting agencies to keep a public domain GTFS dataset at the weblinks it publishes; only those feeds are used.",
+      "fetch": "uv run --frozen python -m pipeline.run --only gtfs_frequent_stops"
+    },
+    {
+      "file": "hazard_flood_county.parquet",
+      "sources": [
+        "fema_nfhl_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only fema_nfhl_county"
+    },
+    {
+      "file": "hazard_seismic_county.parquet",
+      "sources": [
+        "usgs_seismic_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (USGS-authored data; credit requested).",
+      "fetch": "uv run --frozen python -m pipeline.run --only usgs_seismic_county"
+    },
+    {
+      "file": "homeowners_insurance_county.parquet",
+      "sources": [
+        "treasury_fio_homeowners_zip"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only treasury_fio_homeowners_zip"
+    },
+    {
+      "file": "hpi_county_annual.parquet",
+      "sources": [
+        "fhfa_hpi_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only fhfa_hpi_county"
+    },
+    {
+      "file": "hud_zones_county.parquet",
+      "sources": [
+        "hud_mh_zones_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only hud_mh_zones_county"
+    },
+    {
+      "file": "laus_county_annual.parquet",
+      "sources": [
+        "bls_laus_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only bls_laus_county"
+    },
+    {
+      "file": "life_tables_state.parquet",
+      "sources": [
+        "nchs_state_life_tables"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work); CDC asks for NCHS attribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only nchs_state_life_tables"
+    },
+    {
+      "file": "nri_county.parquet",
+      "sources": [
+        "fema_nri_county"
+      ],
+      "redistribute": true,
+      "terms_note": "U.S. Government Works; FEMA terms ask for attribution with version and date. The scripted fetch is now refused (robots rules), so this archive is the way to get the exact table.",
+      "fetch": "uv run --frozen python -m pipeline.run --only fema_nri_county"
+    },
+    {
+      "file": "permits_county_annual.parquet",
+      "sources": [
+        "census_bps_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_bps_county"
+    },
+    {
+      "file": "population_county_age_sex.parquet",
+      "sources": [
+        "census_popest_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_popest_county"
+    },
+    {
+      "file": "projection_inputs_national.parquet",
+      "sources": [
+        "census_popproj_national"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_popproj_national"
+    },
+    {
+      "file": "provenance.json",
+      "sources": [
+        "glassbox_provenance"
+      ],
+      "redistribute": true,
+      "terms_note": "The project's own record of every source file (address, date, SHA-256, licence); Apache-2.0 with the code.",
+      "fetch": "make data-live"
+    },
+    {
+      "file": "pums_bedrooms_household_size.parquet",
+      "sources": [
+        "census_pums_bedrooms"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_pums_bedrooms"
+    },
+    {
+      "file": "qcew_county_annual.parquet",
+      "sources": [
+        "bls_qcew_county"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only bls_qcew_county"
+    },
+    {
+      "file": "rail_station_coverage.parquet",
+      "sources": [
+        "ntd_facility_rail_stations"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only ntd_facility_rail_stations"
+    },
+    {
+      "file": "rail_stops.parquet",
+      "sources": [
+        "ntd_facility_rail_stations"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only ntd_facility_rail_stations"
+    },
+    {
+      "file": "tract_housing.parquet",
+      "sources": [
+        "census_tract_housing"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only census_tract_housing"
+    },
+    {
+      "file": "treasury_yields_annual.parquet",
+      "sources": [
+        "fed_h15_treasury",
+        "treasury_daily_yields"
+      ],
+      "redistribute": true,
+      "terms_note": "Public domain (U.S. Government work): no restriction on copying or redistribution.",
+      "fetch": "uv run --frozen python -m pipeline.run --only treasury_daily_yields"
+    },
+    {
+      "file": "wildfire_county.parquet",
+      "sources": [
+        "usfs_wildfire_county"
+      ],
+      "redistribute": true,
+      "terms_note": "USDA Forest Service Research Data Archive: usable without additional permission or fees; released under Creative Commons Attribution (credit the Forest Service).",
+      "fetch": "uv run --frozen python -m pipeline.run --only usfs_wildfire_county"
+    }
+  ]
+}

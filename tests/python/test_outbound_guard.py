@@ -79,6 +79,8 @@ GIT_REMOTE_ALLOW = {
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "tools/replication_archive.py": "cmd = node cli/run.ts with the state's published run arguments, --data-dir on the archive's own "
+                                    "checksummed tables and a local --out-dir (offline rebuild from the archive) (D-536)",
     "tools/spread.py": "cmd = node cli/run.ts with the registry row's own arguments and a local --out-dir (local model runs for the "
                        "spread section; offline) (D-542)",
     "pipeline/fiscal_parts.py": "cmd = node cli/run.ts with the published run's own remake arguments (read from its committed extract), "
