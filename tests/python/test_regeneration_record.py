@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from pipeline import regeneration_record as rr
+from tools.published_names import held_back
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,7 +25,8 @@ def test_record_matches_the_tree():
 
 def test_record_lists_every_run_with_the_production_code_hash():
     rec = json.loads((ROOT / rr.RECORD).read_text())
-    files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / rr.RUNS).glob("*.json"))
+    # D-536 follow-up: a held-back state's run file is sealed and left out of the record (skipped by name, never opened)
+    files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / rr.RUNS).glob("*.json") if not held_back(p.name))
     assert [r["file"] for r in rec["run_files"]] == files
     # D-363: built before the coordinator cuts freeze-3.3 at the merge, the record may say the tag is pending; once the
     # tag exists, check() (test above) requires the record rebuilt against it.

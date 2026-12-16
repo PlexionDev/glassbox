@@ -41,6 +41,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.published_names import held_back
+
 from pipeline import freeze_manifest
 from pipeline.freeze_tag import require_freeze_tag, tree_clean
 
@@ -170,6 +172,11 @@ def _hashes(x, path=""):
             yield from _hashes(v, f"{path}/{i}")
 
 
+def _sealed(rel: str) -> bool:
+    """D-536 follow-up: a held-back state's file in docs/generated/runs/ is sealed; it is neither opened nor expected."""
+    return Path(rel).as_posix().startswith("docs/generated/runs/") and held_back(rel)
+
+
 def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = None, before: list[str] | None = None) -> dict:
     """Every code hash in the published runs and bundles equals `expected` (a published set with no hash at all fails);
     every bundle answers file carries `tag`; every file published before (`before`) was remade."""
@@ -177,6 +184,8 @@ def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = N
     now = []
     for d in dirs:
         for f in sorted((root / d).rglob("*.json")):
+            if _sealed(str(f.relative_to(root))):
+                continue  # D-536 follow-up: a held-back state's run file is sealed; skipped by name, never opened
             now.append(str(f.relative_to(root)))
             doc = json.loads(f.read_text())
             for ptr, v in _hashes(doc):
@@ -187,7 +196,7 @@ def verify(expected: str, root: Path = ROOT, dirs=PUBLISHED, tag: str | None = N
                 untagged.append(str(f.relative_to(root)))
             if tag is not None and f.name == "manifest.json" and doc.get("freeze_tag") != tag:
                 untagged.append(str(f.relative_to(root)))
-    missing = sorted(set(before or []) - set(now))
+    missing = sorted(set(x for x in before or [] if not _sealed(x)) - set(now))
     return {"expected_model_code_sha256": expected, "hashes_checked": checked, "mismatched": bad, "not_tagged": untagged,
             "not_regenerated": missing, "pass": checked > 0 and not bad and not untagged and not missing}
 

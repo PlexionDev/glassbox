@@ -18,10 +18,44 @@ def test_every_published_run_has_quantiles_that_agree_with_its_extract():
     assert Q.verify() == []
 
 
+def _quantile_files() -> list[Path]:
+    """The published runs' quantile files, by label (never a listing of the folder: a held-back state's file is sealed)."""
+    return [Q.OUT / f"{r['label']}.json" for r in Q.published()]
+
+
 def test_quantile_files_stay_compact():
-    total = sum(f.stat().st_size for f in Q.OUT.glob("*.json"))
+    files = _quantile_files()
+    total = sum(f.stat().st_size for f in files)
     assert total < 4_000_000, f"{total:,} bytes: the quantile files are meant to replace 13 MB full runs, not copy them"
-    assert all(f.stat().st_size < 1_000_000 for f in Q.OUT.glob("*.json"))
+    assert all(f.stat().st_size < 1_000_000 for f in files)
+
+
+def test_published_runs_come_from_the_config_and_leave_out_held_back_states(monkeypatch):
+    """D-536 follow-up: verify, build and check read files by the configuration's names only (working states, the bill
+    runs, the app run records); no held-back state's file is opened and neither folder is listed."""
+    from tools import published_names as N
+    cfg = json.loads((ROOT / "app/bundles.config.json").read_text())
+    held = {s["abbr"].lower() for s in cfg["held_back"]}
+    working = [s["abbr"].lower() for s in cfg["states"] if s["abbr"].lower() not in held]
+    assert held and N.held_back_abbrs() == held and N.working_states() == working
+    assert N.published_run_stems() == working + list(N.BILL_RUNS)
+    assert all(N.held_back(f"{a}.json") and N.held_back(f"{a}_lenses.json") for a in held) and not N.held_back("pa.json")
+
+    def no_listing(self, *a, **k):
+        raise AssertionError(f"{self}: a folder was listed")
+    monkeypatch.setattr(Path, "glob", no_listing)
+    monkeypatch.setattr(Path, "iterdir", no_listing)
+    opened: list[str] = []
+    real = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: (opened.append(self.name), real(self, *a, **k))[1])
+    runs = Q.published()
+    labels = {r["label"] for r in runs}
+    assert set(working) <= labels and not labels & held
+    assert Q.verify() == []
+    seen = list(opened)  # a copy: held_back() reads the config through the patched read_text, which appends to opened
+    assert not any(N.held_back(n) for n in seen), "a held-back state's file was opened"
+    src = (ROOT / "tools/repro_quantiles.py").read_text() + (ROOT / "tools/offline_record.py").read_text()
+    assert "RUNS.glob" not in src and "OUT.glob" not in src
 
 
 def test_house_district_12_range_under_hb2186_is_committed():

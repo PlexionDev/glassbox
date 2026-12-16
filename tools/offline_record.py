@@ -88,7 +88,11 @@ def _state(cmd: str) -> str | None:
 
 def offline_runs() -> list[dict]:
     out = []
-    for f in sorted(Q.OUT.glob("*.json")):
+    # D-536 follow-up: the published runs' quantile files by label, never a listing of the folder (held-back states sealed)
+    for lab in sorted(r["label"] for r in Q.published()):
+        f = Q.OUT / f"{lab}.json"
+        if not f.is_file():
+            continue
         run = json.loads(f.read_text())["run"]
         if _state(run["command"]) in OFFLINE_STATES:
             out.append(run)
@@ -233,7 +237,7 @@ def record() -> int:
         })
     tolerances = benchmark_tolerances(runs)
     labels = {x["label"] for x in runs} | {x["label"] for x in need_live}
-    other = sorted({json.loads(f.read_text())["run"]["label"] for f in Q.OUT.glob("*.json")} - labels)
+    other = sorted({r["label"] for r in Q.published() if (Q.OUT / f"{r['label']}.json").is_file()} - labels)
     def _worst(fips: str) -> float:
         return max((x["largest_statewide_reform_p50_difference"] for x in runs if _state(x["offline_command"]) == fips), default=0.0)
     same_law = [st for fips, st in OFFLINE_STATES.items() if all(x["current_law_identical"] for x in runs if _state(x["offline_command"]) == fips)]

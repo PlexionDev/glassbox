@@ -95,6 +95,8 @@ One input of a published run is not in the archive: **the ADU uptake hold-out li
 
 A run reads the list through one named input, the environment variable `GLASSBOX_ADU_HOLDOUT_FILE` (default: its place in the repository; `cli/adu-lock.ts`). Where the list is present (the project's own checkout), `make rebuild-state` runs as written. Without it, a run stops with a message naming this input; nothing is guessed or filled in. Everything else every published state figure needs is in the archive or committed in the repository, and rebuilds offline.
 
+The 114 held-out county-years are dropped from the back-tests and the fits only. The state forecasts still read them when fitting each county's current-law path, as every published run has. Sealing them there too would be a change to the model, and model changes are stopped for this version.
+
 ## How to report back
 
 Copy `validation/replications/TEMPLATE.json` to `validation/replications/<date>_<label>.json`. Fill it in, attach `outputs/replication/e058_compare.json`, and send it to the project lead (contact in your invitation) or open a pull request. The short form:

@@ -40,6 +40,11 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+try:
+    from tools.published_names import held_back
+except ImportError:  # run as a script (python tools/<name>.py)
+    from published_names import held_back
+
 GENERATED = "docs/generated"
 SOURCE_PREFIXES = ("docs/generated/runs/", "bills/definitions/", "validation/experiments/", "validation/baseline_cycle_bias.json",
                    "validation/calibration_card.json",  # D-222: the Portland retrocast in the missing-middle limits
@@ -665,6 +670,8 @@ def panel_problems(root: Path) -> list[str]:
     (reproduce.panel_flags). A panel computed in the run itself has no cache path and needs no check."""
     out = []
     for path in sorted((root / GENERATED / "runs").glob("*.json")):
+        if held_back(path.name):  # D-536 follow-up: a held-back state's run file is sealed; skipped by name, never opened
+            continue
         try:
             d = json.loads(path.read_text())
         except (json.JSONDecodeError, UnicodeDecodeError):
@@ -961,6 +968,8 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
     for path in sorted(gen.rglob("*")):
         if not path.is_file() or path.suffix not in (".md", ".html"):
             continue
+        if path.parent == gen / "runs" and held_back(path.name):  # D-536 follow-up: sealed; skipped by name, never opened
+            continue
         cited = set()
         p, n, vis = check_text_file(root, path, cache, cited=cited)
         problems += p + bias_problems(path.relative_to(root).as_posix(), cited, False)
@@ -969,7 +978,7 @@ def check_tree(root: Path) -> tuple[list[str], dict]:
         stats["numbers"] += n
         stats["by_check"]["generated"] = stats["by_check"].get("generated", 0) + n
         visible[path.relative_to(root).as_posix()] = vis
-    pdfs = sorted(gen.rglob("*.pdf"))
+    pdfs = sorted(p for p in gen.rglob("*.pdf") if not (p.parent == gen / "runs" and held_back(p.name)))
     if pdfs:
         rec_path = root / PDF_SOURCES
         recorded = json.loads(rec_path.read_text()) if rec_path.is_file() else {}
