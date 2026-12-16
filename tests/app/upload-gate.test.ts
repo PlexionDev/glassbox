@@ -281,7 +281,8 @@ test("Paul's ruling: pasted text computes its own figure from its own reading, e
   assert.ok(figureAllowed(F, g, false));
   assert.deepEqual(partsOf(one, {}), [{ base: "adu", user: { adu_per_lot: "1" } }]);
   assert.ok(ownResult(F, partsOf(one, {})[0]!, STATE, "Pennsylvania").figure, "a figure from the text's own settings");
-  assert.match(sameNote("HB 2186"), /^The settings read from this text are the same as HB 2186's as encoded, so this figure, computed from this text's own settings, equals that bill's\.$/);
+  // D-550 follow-up (coordinator): the figure shown for those settings is the bill's own published figure, the same as its answer card
+  assert.match(sameNote("HB 2186"), /^The settings read from this text are the same as HB 2186's as encoded, so the figure shown is HB 2186's own published figure, the same as its answer card\.$/);
   clean(sameNote("HB 2186")); clean(sameNote("the contest's fee benchmark"));
   // a fee cut equal to the contest's benchmark: its own figure too
   const fee = figureGate(mapBill("Section 1. A municipality shall reduce its impact fees by 50 percent."), {}, F);

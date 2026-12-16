@@ -13,6 +13,9 @@ import "../theme/hero.css";
 
 const BASE = import.meta.env.BASE_URL;
 if (new URLSearchParams(window.location.search).has("choice")) {
+  // a page that only passes the visitor on does not offer the app for install: without this the browser starts reading
+  // the manifest's icons here and the move to the next page cuts that download off (an error in the console)
+  document.querySelector('link[rel="manifest"]')?.remove();
   window.location.replace(`${BASE}guided/${window.location.search}${window.location.hash}`);
 } else {
   createRoot(document.getElementById("root")!).render(

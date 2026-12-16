@@ -15,5 +15,6 @@ export interface BaselineLawsFile {
 export function parseBaselineLaws(x: unknown): BaselineLawsFile {
   const b = x as BaselineLawsFile;
   if (!b || b.schema_version !== 1 || !Array.isArray(b.laws) || !b.path?.five_year || !b.benchmarks) throw new Error("baseline_laws.json: unexpected shape");
+  for (const [k, r] of Object.entries(b.benchmarks)) if (!Array.isArray(r.differs)) throw new Error(`baseline_laws.json: benchmark ${k} differs is not a list`);
   return b;
 }

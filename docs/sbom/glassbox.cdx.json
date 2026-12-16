@@ -2,7 +2,7 @@
  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:5c48743d-be25-5f25-8c9e-6e0b2ae38588",
+ "serialNumber": "urn:uuid:d3233f59-6350-59b0-ab38-a941a58bf44e",
  "version": 1,
  "metadata": {
   "tools": {
@@ -38,7 +38,7 @@
    },
    {
     "name": "glassbox:lockfile-sha256:app/package-lock.json",
-    "value": "e0368ac68498b4aa74373665aea12ec950e6273049d745f80c7bf1b1f0f281b7"
+    "value": "36b8b0892e92a5b5b69ab03b9d6a8423abb9e2accee0bdf1aec2fd6a51f03e1d"
    }
   ]
  },
@@ -7736,7 +7736,7 @@
    "type": "library",
    "bom-ref": "npm:app:node_modules/vite",
    "name": "vite",
-   "version": "7.3.7",
+   "version": "7.3.8",
    "scope": "excluded",
    "licenses": [
     {
@@ -7745,17 +7745,17 @@
      }
     }
    ],
-   "purl": "pkg:npm/vite@7.3.7",
+   "purl": "pkg:npm/vite@7.3.8",
    "hashes": [
     {
      "alg": "SHA-512",
-     "content": "0071334ce44c6e2effeda5e9ef0eca679f8309475278bb09cf482b63cc47a5cf431dd61bd2f42ee83a897e6dad3b0de00c4c4d80f8272535f133ab326051da08"
+     "content": "ded4e2efc3002a1564f61f986555cc43c3ce9a7789b84f7b4143c05ad260847ce11fb040ca2a90382d8a661d4358eb2efd4481d9c4578739cf07269a6ef6177f"
     }
    ],
    "externalReferences": [
     {
      "type": "distribution",
-     "url": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz"
+     "url": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz"
     }
    ],
    "properties": [

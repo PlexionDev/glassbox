@@ -9,7 +9,8 @@
  *         Every figure is a cite { run, ptr, q } into the run file (R14). Refuses a run whose law parts do not match the
  *         ledger (a run made before the ledger, or with --baseline-laws none), and a run whose path is not the trend
  *         plus its law parts at the median of each part's own range is not checked here (that identity is draw by draw
- *         in the run: tests/model/law-ledger.test.ts).
+ *         in the run: tests/model/law-ledger.test.ts). Every sentence the panel shows goes through plainCodes (no
+ *         decision or experiment number on screen; the ledger keeps its codes).
  * Run:    node app/scripts/build-baseline-laws.ts [--only PA,NH,KS]   (after the state's current run is made)
  */
 import { createHash } from "node:crypto";
@@ -17,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deadBills } from "./build-bundles.ts";
+import { plainCodes } from "../lib/plain.ts";
 
 type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -47,20 +49,21 @@ export function buildBaselineLaws(abbr: string, fips: string, run: { doc: J; pat
     schema_version: 1, decision: "D-439", experiment: "E-198", state: abbr, state_fips: fips,
     runs: { current: { path: run.path, run_id: run.doc.run_id, run_json_sha256: run.sha256 } },
     ledger: { path: `bills/ledger/${abbr.toLowerCase()}.json`, sha256: sha(ledgerText), as_of: ledger.as_of, screen: ledger.screen.window },
-    rule: ledger.rule.text, not_validated: NOT_VALIDATED,
+    rule: plainCodes(ledger.rule.text), not_validated: NOT_VALIDATED,
     path: { label: "Current-law path, five years", five_year: total },
     trend: { label: "Trend part (the permit history carried forward)", five_year: trend },
     laws: (ledger.laws as J[]).map((l) => {
       const i = applied.findIndex((a) => a.id === l.id);
-      return { id: l.id, law: l.law, citation: l.citation, effective: l.effective_date ?? "not established", effective_basis: l.effective_basis, reach: l.reach,
-        mandate: l.mandate, placement: PLACEMENT_TEXT[l.treatment], treatment: l.treatment, reading: l.reading, reason: l.reason ?? null,
+      return { id: l.id, law: plainCodes(l.law), citation: l.citation, effective: l.effective_date ?? "not established", effective_basis: l.effective_basis ? plainCodes(l.effective_basis) : l.effective_basis, reach: plainCodes(l.reach),
+        mandate: l.mandate, placement: PLACEMENT_TEXT[l.treatment], treatment: l.treatment, reading: plainCodes(l.reading), reason: l.reason ? plainCodes(l.reason) : null,
         source_url: l.source?.url ?? null,
         part: i >= 0 ? cite(`/baseline_laws/laws/${i}/five_year_total`, bl!.laws[i].five_year_total) : null };
     }),
     already_state_law: (reg.applied_laws as J[]).map((a) => ({ id: a.id, lever: a.lever, label: `Already state law: ${a.citation}`, effective: a.effective_date })),
+    // differs is always a list (the register stores one sentence for some states; the panel joins the list)
     benchmarks: Object.fromEntries(Object.entries(reg.levers as J).map(([k, r]) => [k, {
       status: r.status, label: r.status === "state_law" || r.status === "partial_state_law" ? `${REGISTER_TEXT[r.status]}: ${r.citation}` : REGISTER_TEXT[r.status],
-      differs: r.differs ?? [], note: r.note ?? null, citation: r.citation ?? null, effective: r.effective_date ?? null, fetched: !!r.fetched }])),
+      differs: (Array.isArray(r.differs) ? r.differs as string[] : typeof r.differs === "string" ? [r.differs] : []).map(plainCodes), note: r.note ? plainCodes(r.note) : null, citation: r.citation ?? null, effective: r.effective_date ?? null, fetched: !!r.fetched }])),
   };
 }
 

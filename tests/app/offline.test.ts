@@ -41,7 +41,14 @@ test("the app installs: a manifest with a start page, a light theme and icons th
   assert.equal(m.start_url, "./", "the installed app opens on the home page, the site's front door");
   assert.equal(m.scope, "./");
   assert.equal(m.background_color, "#ffffff");
-  for (const i of m.icons) assert.ok(existsSync(join(APP, "public", i.src)), i.src);
+  for (const i of m.icons) {
+    assert.ok(existsSync(join(APP, "public", i.src)), i.src);
+    // each icon is the declared type at the declared size (PNG signature, then the IHDR width and height)
+    const b = readFileSync(join(APP, "public", i.src));
+    assert.equal(i.type, "image/png", i.src);
+    assert.equal(b.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${i.src} is a PNG`);
+    assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, `${i.src} is ${i.sizes}`);
+  }
   assert.ok(m.icons.some((i: { sizes: string }) => i.sizes === "512x512") && m.icons.some((i: { sizes: string }) => i.sizes === "192x192"));
   const vite = readFileSync(join(APP, "vite.config.ts"), "utf8");
   assert.match(vite, /offline\(root\)/);
@@ -56,4 +63,14 @@ test("the data date on screen is the newest data read date of Pennsylvania's pub
   assert.match(dataDateLine(d), /^Data as of [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
   assert.match(OFFLINE_LINE, /same figures and run IDs/);
   assert.doesNotMatch(OFFLINE_LINE + dataDateLine(d), /[–—]/);
+});
+
+test("a page that only passes the visitor on drops the manifest link first, so no icon download is cut off", () => {
+  // the live check found "Error while trying to use the following icon from the Manifest" on /3d-map/ and on /?choice=..:
+  // the browser began reading the icons on the page that was about to leave, and the move cut the download off
+  for (const f of ["src/entries/map3d.tsx", "src/entries/home.tsx"]) {
+    const src = readFileSync(join(APP, f), "utf8");
+    const drop = src.indexOf(`document.querySelector('link[rel="manifest"]')?.remove();`), move = src.indexOf("window.location.replace(");
+    assert.ok(move > 0 && drop > 0 && drop < move, `${f}: the manifest link is removed before the page moves on`);
+  }
 });

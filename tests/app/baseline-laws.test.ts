@@ -38,3 +38,17 @@ test("New Hampshire's ADU benchmark reads as already state law with its citation
   const b = buildBaselineLaws("NH", "33", { doc, path: "x", sha256: "y" }, l, t, reg);
   assert.equal(b.benchmarks.adu.label, "Already state law: RSA 674:71 to 674:73");
 });
+
+test("no decision or experiment code reaches the panel's sentences (the live check found Kansas HB 2088's reading ending in a code)", async () => {
+  const { hasCode } = await import("../../app/lib/plain.ts");
+  const b = buildBaselineLaws("KS", "20", run(true), ledger, ledgerText, reg);
+  assert.ok(ledger.laws.some((l: { reading: string }) => hasCode(l.reading)), "the ledger keeps its codes");
+  const { readdirSync, existsSync } = await import("node:fs");
+  const shipped = readdirSync("app/public/bundles").map((d) => `app/public/bundles/${d}/baseline_laws.json`).filter((p) => existsSync(p));
+  assert.ok(shipped.length > 20, `bundles checked: ${shipped.length}`);
+  for (const x of [b, ...shipped.map((p) => parseBaselineLaws(JSON.parse(readFileSync(p, "utf8"))))]) {
+    const shown = [x.rule, x.not_validated, x.path.label, x.trend.label, ...x.laws.flatMap((l) => [l.law, l.citation, l.reach, l.reading, l.placement, l.reason ?? ""]),
+      ...Object.values(x.benchmarks).flatMap((r) => [r.label, r.note ?? "", ...[r.differs].flat()])];
+    for (const s of shown) assert.ok(!hasCode(s) && !/\bsealed\b/.test(s), `${x.state}: ${s}`);
+  }
+});

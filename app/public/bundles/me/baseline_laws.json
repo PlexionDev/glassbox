@@ -395,7 +395,9 @@
   "adu": {
    "status": "state_law",
    "label": "Already state law: P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
-   "differs": "One ADU on a lot whose principal structure is a single-family home, wherever residential uses are allowed, from January 1 or July 1, 2024; lots under the state subsurface wastewater lot size law are excepted; shoreland zoning rules still apply; an attached ADU takes the main home's setbacks. LD 1829 and LD 2173 (from July 1, 2027) bar owner residence rules, exempt one ADU from density limits and allow ADUs beside 2-unit and 3-unit buildings.",
+   "differs": [
+    "One ADU on a lot whose principal structure is a single-family home, wherever residential uses are allowed, from January 1 or July 1, 2024; lots under the state subsurface wastewater lot size law are excepted; shoreland zoning rules still apply; an attached ADU takes the main home's setbacks. LD 1829 and LD 2173 (from July 1, 2027) bar owner residence rules, exempt one ADU from density limits and allow ADUs beside 2-unit and 3-unit buildings."
+   ],
    "note": "Screen: every session from 2023 to 2026.",
    "citation": "P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
    "effective": "2023-06-16",
@@ -404,7 +406,9 @@
   "missing_middle": {
    "status": "state_law",
    "label": "Already state law: P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
-   "differs": "At least three units per lot where residential uses are allowed, four in a designated growth area or on a lot with public water and sewer, ADUs included in the count, from July 1, 2027 (LD 2173); lots under the state subsurface wastewater lot size law and the Lewiston and Auburn watershed are excepted and towns may exempt coastal barrier, flood hazard and sand dune lots. Until then LD 1706 requires two units on a vacant lot (four in growth areas).",
+   "differs": [
+    "At least three units per lot where residential uses are allowed, four in a designated growth area or on a lot with public water and sewer, ADUs included in the count, from July 1, 2027 (LD 2173); lots under the state subsurface wastewater lot size law and the Lewiston and Auburn watershed are excepted and towns may exempt coastal barrier, flood hazard and sand dune lots. Until then LD 1706 requires two units on a vacant lot (four in growth areas)."
+   ],
    "note": "Screen: every session from 2023 to 2026.",
    "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
    "effective": "2027-07-01",
@@ -422,7 +426,9 @@
   "parking": {
    "status": "partial_state_law",
    "label": "Partly state law: P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
-   "differs": "A cap of one off-street space per home, not removal, and only for residential development in designated growth areas, not near transit; off-site parking within 0.25 miles must be accepted; applies from July 1, 2027.",
+   "differs": [
+    "A cap of one off-street space per home, not removal, and only for residential development in designated growth areas, not near transit; off-site parking within 0.25 miles must be accepted; applies from July 1, 2027."
+   ],
    "note": "Screen: every session from 2023 to 2026.",
    "citation": "P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
    "effective": "2027-07-01",

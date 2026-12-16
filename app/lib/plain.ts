@@ -256,6 +256,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-540": d("what a bill means for a town: the constituent page, in English and Spanish"),
   "D-545": d("public budget effects for every working state: revenue and service costs by district"),
   "D-549": d("home counts rounded the same way in the documents as in the tool"),
+  "D-550": d("live page checks: every state page loads, and the bill reader shows one figure for one bill"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -373,6 +374,8 @@ export function codesIn(s: string): string[] {
  * applied wherever plainCodes is, and tests/app/headline-honesty.test.ts checks no screen text still says "sealed".
  */
 export const PUBLIC_WORDS: [RegExp, string][] = [
+  // a law's own term (North Carolina S.L. 2023-142: building plans bearing a design professional's seal), not test handling
+  [/\bwith sealed plans\b/g, "with plans under a licensed design professional's seal"],
   [/\ba sealed tuning case\b/g, "a tuning case kept back for a later test"],
   [/\bfigures held in the sealed note\b/g, "its figures kept outside the repository until that test is scored"],
   [/\bwith the sealed-case material\b/g, "with the other material kept back for testing"],
@@ -380,6 +383,9 @@ export const PUBLIC_WORDS: [RegExp, string][] = [
   [/\bsealed test data\b/g, "data kept back for later tests"],
   [/\bsealed county-years\b/g, "county-years kept back for later tests"],
   [/\bsealed\b/g, "kept back for testing"],
+  // a law's own term for rules that run until a later act (North Carolina's triplex rules, Vermont's Act 250 exemptions)
+  [/\binterim\b/g, "temporary"],
+  [/\bInterim\b/g, "Temporary"],
 ];
 export function publicWords(s: string): string {
   for (const [a, b] of PUBLIC_WORDS) s = s.replace(a, b);
