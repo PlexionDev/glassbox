@@ -1,0 +1,10797 @@
+{
+ "identity": {
+  "max_relative_gap": 9.740633173365296e-08,
+  "median_sums_for_information": {
+   "lower:02013": {
+    "median_of_county_draws": 0.0,
+    "sum_of_part_medians": 0.0
+   },
+   "lower:02016": {
+    "median_of_county_draws": 0.7,
+    "sum_of_part_medians": 0.7
+   },
+   "lower:02020": {
+    "median_of_county_draws": 56.3,
+    "sum_of_part_medians": 29.1
+   },
+   "lower:02050": {
+    "median_of_county_draws": 0.8,
+    "sum_of_part_medians": 0.8
+   },
+   "lower:02060": {
+    "median_of_county_draws": 0.1,
+    "sum_of_part_medians": 0.1
+   },
+   "lower:02063": {
+    "median_of_county_draws": 1.8,
+    "sum_of_part_medians": 1.1
+   },
+   "lower:02090": {
+    "median_of_county_draws": 14.6,
+    "sum_of_part_medians": 12.0
+   },
+   "lower:02100": {
+    "median_of_county_draws": 0.5,
+    "sum_of_part_medians": 0.5
+   },
+   "lower:02110": {
+    "median_of_county_draws": 13.2,
+    "sum_of_part_medians": 12.1
+   },
+   "lower:02122": {
+    "median_of_county_draws": 10.1,
+    "sum_of_part_medians": 7.4
+   },
+   "lower:02130": {
+    "median_of_county_draws": 2.2,
+    "sum_of_part_medians": 2.2
+   },
+   "lower:02150": {
+    "median_of_county_draws": 2.1,
+    "sum_of_part_medians": 2.1
+   },
+   "lower:02170": {
+    "median_of_county_draws": 25.3,
+    "sum_of_part_medians": 21.1
+   },
+   "lower:02180": {
+    "median_of_county_draws": 1.0,
+    "sum_of_part_medians": 1.0
+   },
+   "lower:02185": {
+    "median_of_county_draws": 0.3,
+    "sum_of_part_medians": 0.3
+   },
+   "lower:02188": {
+    "median_of_county_draws": 1.4,
+    "sum_of_part_medians": 1.4
+   },
+   "lower:02220": {
+    "median_of_county_draws": 4.0,
+    "sum_of_part_medians": 4.0
+   },
+   "lower:02282": {
+    "median_of_county_draws": 0.2,
+    "sum_of_part_medians": 0.2
+   },
+   "lower:02290": {
+    "median_of_county_draws": 0.1,
+    "sum_of_part_medians": 0.1
+   },
+   "upper:02013": {
+    "median_of_county_draws": 0.0,
+    "sum_of_part_medians": 0.0
+   },
+   "upper:02016": {
+    "median_of_county_draws": 0.7,
+    "sum_of_part_medians": 0.7
+   },
+   "upper:02020": {
+    "median_of_county_draws": 56.3,
+    "sum_of_part_medians": 36.3
+   },
+   "upper:02050": {
+    "median_of_county_draws": 0.8,
+    "sum_of_part_medians": 0.8
+   },
+   "upper:02060": {
+    "median_of_county_draws": 0.1,
+    "sum_of_part_medians": 0.1
+   },
+   "upper:02063": {
+    "median_of_county_draws": 1.8,
+    "sum_of_part_medians": 1.1
+   },
+   "upper:02090": {
+    "median_of_county_draws": 14.6,
+    "sum_of_part_medians": 13.2
+   },
+   "upper:02100": {
+    "median_of_county_draws": 0.5,
+    "sum_of_part_medians": 0.5
+   },
+   "upper:02110": {
+    "median_of_county_draws": 13.2,
+    "sum_of_part_medians": 13.2
+   },
+   "upper:02122": {
+    "median_of_county_draws": 10.1,
+    "sum_of_part_medians": 8.7
+   },
+   "upper:02130": {
+    "median_of_county_draws": 2.2,
+    "sum_of_part_medians": 2.2
+   },
+   "upper:02150": {
+    "median_of_county_draws": 2.1,
+    "sum_of_part_medians": 2.1
+   },
+   "upper:02170": {
+    "median_of_county_draws": 25.3,
+    "sum_of_part_medians": 20.9
+   },
+   "upper:02180": {
+    "median_of_county_draws": 1.0,
+    "sum_of_part_medians": 1.0
+   },
+   "upper:02185": {
+    "median_of_county_draws": 0.3,
+    "sum_of_part_medians": 0.3
+   },
+   "upper:02188": {
+    "median_of_county_draws": 1.4,
+    "sum_of_part_medians": 1.4
+   },
+   "upper:02220": {
+    "median_of_county_draws": 4.0,
+    "sum_of_part_medians": 4.0
+   },
+   "upper:02282": {
+    "median_of_county_draws": 0.2,
+    "sum_of_part_medians": 0.2
+   },
+   "upper:02290": {
+    "median_of_county_draws": 0.1,
+    "sum_of_part_medians": 0.1
+   }
+  },
+  "pass": true,
+  "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+ },
+ "label": "shared from the county by the district's share of added homes",
+ "lower": {
+  "001": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 1778,
+      "p50": 5999,
+      "p90": 16662
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2335,
+      "p50": 7880,
+      "p90": 21887
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -4915,
+     "p50": -1561,
+     "p90": -355
+    },
+    "municipality": {
+     "p10": -487,
+     "p50": -27,
+     "p90": 307
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 1334,
+      "p50": 4290,
+      "p90": 11863
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2389,
+      "p50": 7826,
+      "p90": 21488
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 3463,
+      "p50": 11173,
+      "p90": 30957
+     },
+     "municipality": {
+      "p10": 4549,
+      "p50": 14677,
+      "p90": 40665
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -13905,
+      "p50": -5040,
+      "p90": -1538
+     },
+     "municipality": {
+      "p10": -2864,
+      "p50": -1027,
+      "p90": -313
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 1914,
+      "p50": 6178,
+      "p90": 17186
+     },
+     "municipality": {
+      "p10": 4242,
+      "p50": 13615,
+      "p90": 37897
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 2,
+    "p90": 6
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "002": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 440,
+      "p50": 1178,
+      "p90": 3192
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 7780,
+      "p50": 20513,
+      "p90": 53002
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -1093,
+     "p50": -387,
+     "p90": -137
+    },
+    "municipality": {
+     "p10": 1096,
+     "p50": 2741,
+     "p90": 7040
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 295,
+      "p50": 782,
+      "p90": 2068
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 9006,
+      "p50": 23329,
+      "p90": 59195
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 853,
+      "p50": 2228,
+      "p90": 5968
+     },
+     "municipality": {
+      "p10": 15564,
+      "p50": 38725,
+      "p90": 97466
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -2343,
+      "p50": -888,
+      "p90": -339
+     },
+     "municipality": {
+      "p10": 1183,
+      "p50": 2984,
+      "p90": 7631
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 513,
+      "p50": 1342,
+      "p90": 3569
+     },
+     "municipality": {
+      "p10": 16800,
+      "p50": 41758,
+      "p90": 104675
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 4,
+    "p90": 11
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "003": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 573,
+      "p50": 1705,
+      "p90": 4797
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2217,
+      "p50": 29871,
+      "p90": 101479
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -737,
+     "p50": -195,
+     "p90": -10
+    },
+    "municipality": {
+     "p10": -153,
+     "p50": 892,
+     "p90": 4949
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 505,
+      "p50": 1484,
+      "p90": 4204
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2342,
+      "p50": 31454,
+      "p90": 104989
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 1093,
+      "p50": 3222,
+      "p90": 8736
+     },
+     "municipality": {
+      "p10": 4166,
+      "p50": 58096,
+      "p90": 187788
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -2436,
+      "p50": -893,
+      "p90": -296
+     },
+     "municipality": {
+      "p10": -11555,
+      "p50": -3362,
+      "p90": -254
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 793,
+      "p50": 2332,
+      "p90": 6381
+     },
+     "municipality": {
+      "p10": 3898,
+      "p50": 54453,
+      "p90": 176014
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 6,
+    "p90": 19
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "004": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 4197,
+      "p50": 35226,
+      "p90": 119130
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": -211,
+     "p50": 1058,
+     "p90": 5673
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 4526,
+      "p50": 36800,
+      "p90": 122690
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 7760,
+      "p50": 67522,
+      "p90": 219176
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -13419,
+      "p50": -3908,
+      "p90": -470
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 7280,
+      "p50": 63275,
+      "p90": 207342
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 6,
+    "p90": 21
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "005": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2652,
+      "p50": 11695,
+      "p90": 50397
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 3439,
+      "p50": 13088,
+      "p90": 41659
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 573,
+     "p50": 2638,
+     "p90": 9239
+    },
+    "municipality": {
+     "p10": -6822,
+     "p50": -94,
+     "p90": 2901
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3530,
+      "p50": 14806,
+      "p90": 59598
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 3963,
+      "p50": 13114,
+      "p90": 36744
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 5108,
+      "p50": 22418,
+      "p90": 91363
+     },
+     "municipality": {
+      "p10": 6866,
+      "p50": 25599,
+      "p90": 76373
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -1685,
+      "p50": -151,
+      "p90": 1966
+     },
+     "municipality": {
+      "p10": -16415,
+      "p50": -1228,
+      "p90": 4192
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 4760,
+      "p50": 21896,
+      "p90": 92314
+     },
+     "municipality": {
+      "p10": 7178,
+      "p50": 23947,
+      "p90": 64267
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 5,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "006": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 306,
+      "p50": 18195,
+      "p90": 77663
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 79,
+      "p50": 4688,
+      "p90": 20010
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 46,
+     "p50": 2431,
+     "p90": 10964
+    },
+    "municipality": {
+     "p10": 15,
+     "p50": 905,
+     "p90": 3849
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 374,
+      "p50": 20670,
+      "p90": 88822
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 101,
+      "p50": 5583,
+      "p90": 23969
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 597,
+      "p50": 34550,
+      "p90": 146952
+     },
+     "municipality": {
+      "p10": 154,
+      "p50": 8902,
+      "p90": 37863
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 21,
+      "p50": 1176,
+      "p90": 5354
+     },
+     "municipality": {
+      "p10": 21,
+      "p50": 1200,
+      "p90": 5099
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 624,
+      "p50": 35705,
+      "p90": 151551
+     },
+     "municipality": {
+      "p10": 176,
+      "p50": 10103,
+      "p90": 42954
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 4,
+    "p90": 15
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "007": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 173,
+      "p50": 12049,
+      "p90": 65422
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 45,
+      "p50": 3105,
+      "p90": 16856
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 24,
+     "p50": 1707,
+     "p90": 8860
+    },
+    "municipality": {
+     "p10": 9,
+     "p50": 617,
+     "p90": 3160
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 201,
+      "p50": 13733,
+      "p90": 73972
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 53,
+      "p50": 3727,
+      "p90": 20179
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 361,
+      "p50": 23312,
+      "p90": 119719
+     },
+     "municipality": {
+      "p10": 93,
+      "p50": 6006,
+      "p90": 30846
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 12,
+      "p50": 814,
+      "p90": 4320
+     },
+     "municipality": {
+      "p10": 12,
+      "p50": 827,
+      "p90": 4176
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 369,
+      "p50": 24269,
+      "p90": 124083
+     },
+     "municipality": {
+      "p10": 105,
+      "p50": 6837,
+      "p90": 35097
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 12
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "008": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "009": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 236,
+      "p50": 9169,
+      "p90": 42622
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": -3120,
+     "p50": 977,
+     "p90": 13982
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 326,
+      "p50": 10461,
+      "p90": 52447
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 485,
+      "p50": 17896,
+      "p90": 81791
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -13057,
+      "p50": -1743,
+      "p90": -14
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 421,
+      "p50": 14436,
+      "p90": 68101
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "010": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 15,
+      "p50": 4336,
+      "p90": 32828
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 5,
+     "p50": 1831,
+     "p90": 14063
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 22,
+      "p50": 6382,
+      "p90": 45484
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 27,
+      "p50": 8366,
+      "p90": 59538
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4076,
+      "p50": -399,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 27,
+      "p50": 7680,
+      "p90": 55566
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 13
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "011": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 17,
+      "p50": 4486,
+      "p90": 32737
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 5,
+     "p50": 1736,
+     "p90": 14675
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 25,
+      "p50": 6582,
+      "p90": 47652
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 33,
+      "p50": 8567,
+      "p90": 62063
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3908,
+      "p50": -392,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 31,
+      "p50": 8080,
+      "p90": 58197
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 13
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "012": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 16,
+      "p50": 3920,
+      "p90": 32786
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 5,
+     "p50": 1598,
+     "p90": 14454
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 22,
+      "p50": 5617,
+      "p90": 48084
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 30,
+      "p50": 7509,
+      "p90": 62087
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3957,
+      "p50": -350,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 27,
+      "p50": 6914,
+      "p90": 58438
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "013": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 12,
+      "p50": 4436,
+      "p90": 32973
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 3,
+     "p50": 1736,
+     "p90": 14240
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 18,
+      "p50": 6405,
+      "p90": 47545
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 23,
+      "p50": 8400,
+      "p90": 60420
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4247,
+      "p50": -359,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 20,
+      "p50": 7800,
+      "p90": 57769
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "014": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 29,
+      "p50": 4280,
+      "p90": 33751
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 9,
+     "p50": 1677,
+     "p90": 15486
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 40,
+      "p50": 6208,
+      "p90": 50312
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 54,
+      "p50": 8077,
+      "p90": 64641
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4199,
+      "p50": -358,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 47,
+      "p50": 7462,
+      "p90": 60575
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "015": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 39,
+      "p50": 4354,
+      "p90": 32174
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 15,
+     "p50": 1757,
+     "p90": 14605
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 59,
+      "p50": 6505,
+      "p90": 46174
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 77,
+      "p50": 8643,
+      "p90": 61889
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3867,
+      "p50": -394,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 74,
+      "p50": 8076,
+      "p90": 56713
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 13
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "016": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 37,
+      "p50": 4526,
+      "p90": 32320
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 12,
+     "p50": 1736,
+     "p90": 14767
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 53,
+      "p50": 6469,
+      "p90": 46701
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 69,
+      "p50": 8475,
+      "p90": 62061
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3933,
+      "p50": -387,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 64,
+      "p50": 7966,
+      "p90": 58152
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "017": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 11,
+      "p50": 4012,
+      "p90": 32860
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 3,
+     "p50": 1596,
+     "p90": 15176
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 15,
+      "p50": 5780,
+      "p90": 47748
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 20,
+      "p50": 7486,
+      "p90": 61993
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4001,
+      "p50": -369,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 18,
+      "p50": 7071,
+      "p90": 58509
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "018": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 13,
+      "p50": 4034,
+      "p90": 37304
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 5,
+     "p50": 1629,
+     "p90": 15224
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 19,
+      "p50": 5934,
+      "p90": 52101
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 24,
+      "p50": 7597,
+      "p90": 66636
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4465,
+      "p50": -339,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 23,
+      "p50": 7106,
+      "p90": 63513
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 15
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "019": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 39,
+      "p50": 4621,
+      "p90": 32158
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 15,
+     "p50": 1753,
+     "p90": 14415
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 61,
+      "p50": 6728,
+      "p90": 46520
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 79,
+      "p50": 8553,
+      "p90": 60570
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3806,
+      "p50": -387,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 75,
+      "p50": 8021,
+      "p90": 57901
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "020": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 23,
+      "p50": 4040,
+      "p90": 32990
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 7,
+     "p50": 1684,
+     "p90": 14853
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 31,
+      "p50": 5962,
+      "p90": 48220
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 42,
+      "p50": 7723,
+      "p90": 62013
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3768,
+      "p50": -337,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 38,
+      "p50": 7315,
+      "p90": 58216
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "021": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 20,
+      "p50": 4371,
+      "p90": 31317
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 6,
+     "p50": 1904,
+     "p90": 13904
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 29,
+      "p50": 6606,
+      "p90": 44667
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 41,
+      "p50": 8554,
+      "p90": 58013
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3849,
+      "p50": -380,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 37,
+      "p50": 8070,
+      "p90": 54431
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 13
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "022": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 30,
+      "p50": 4594,
+      "p90": 34166
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 11,
+     "p50": 1897,
+     "p90": 15286
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 44,
+      "p50": 7099,
+      "p90": 50756
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 54,
+      "p50": 9219,
+      "p90": 65198
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4071,
+      "p50": -387,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 53,
+      "p50": 8491,
+      "p90": 61638
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 15
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "023": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 23,
+      "p50": 4437,
+      "p90": 34463
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 9,
+     "p50": 1793,
+     "p90": 14354
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 32,
+      "p50": 6535,
+      "p90": 49477
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 42,
+      "p50": 8460,
+      "p90": 64921
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4142,
+      "p50": -394,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 41,
+      "p50": 7944,
+      "p90": 60823
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "024": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 19,
+      "p50": 4070,
+      "p90": 32558
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 7,
+     "p50": 1590,
+     "p90": 14551
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 28,
+      "p50": 5802,
+      "p90": 48780
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 38,
+      "p50": 7592,
+      "p90": 62148
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -4345,
+      "p50": -342,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 35,
+      "p50": 7029,
+      "p90": 58705
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "025": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 531,
+      "p50": 9466,
+      "p90": 41820
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 84,
+      "p50": 1498,
+      "p90": 6618
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -82,
+     "p50": 1476,
+     "p90": 9509
+    },
+    "municipality": {
+     "p10": 40,
+     "p50": 692,
+     "p90": 2966
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 674,
+      "p50": 11708,
+      "p90": 49965
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 125,
+      "p50": 2177,
+      "p90": 9459
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 1018,
+      "p50": 18287,
+      "p90": 75753
+     },
+     "municipality": {
+      "p10": 161,
+      "p50": 2894,
+      "p90": 11989
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -21245,
+      "p50": -4976,
+      "p90": -289
+     },
+     "municipality": {
+      "p10": 41,
+      "p50": 720,
+      "p90": 3072
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 742,
+      "p50": 13021,
+      "p90": 55817
+     },
+     "municipality": {
+      "p10": 203,
+      "p50": 3612,
+      "p90": 15066
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 6,
+    "p90": 26
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "026": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "027": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2724,
+      "p50": 19269,
+      "p90": 68713
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 431,
+      "p50": 3050,
+      "p90": 10874
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -315,
+     "p50": 3144,
+     "p90": 17263
+    },
+    "municipality": {
+     "p10": 193,
+     "p50": 1415,
+     "p90": 4810
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3265,
+      "p50": 24088,
+      "p90": 81695
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 624,
+      "p50": 4482,
+      "p90": 15603
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 5087,
+      "p50": 37280,
+      "p90": 126921
+     },
+     "municipality": {
+      "p10": 805,
+      "p50": 5900,
+      "p90": 20086
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -36261,
+      "p50": -10228,
+      "p90": -1424
+     },
+     "municipality": {
+      "p10": 198,
+      "p50": 1473,
+      "p90": 5001
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 3607,
+      "p50": 26801,
+      "p90": 90469
+     },
+     "municipality": {
+      "p10": 1016,
+      "p50": 7384,
+      "p90": 25062
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 13,
+    "p90": 42
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "028": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "029": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 20,
+      "p50": 6462,
+      "p90": 33208
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": -10667,
+     "p50": -2044,
+     "p90": -7
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 14,
+      "p50": 4369,
+      "p90": 22337
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 35,
+      "p50": 12393,
+      "p90": 59907
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -22468,
+      "p50": -4647,
+      "p90": -13
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 22,
+      "p50": 7788,
+      "p90": 37877
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 1,
+    "p90": 3
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "030": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 3861,
+      "p90": 20708
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 611,
+      "p90": 3277
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -45,
+     "p50": 479,
+     "p90": 4999
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 273,
+     "p90": 1429
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 4577,
+      "p90": 24142
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 883,
+      "p90": 4659
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 7243,
+      "p90": 37384
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1146,
+      "p90": 5916
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -10698,
+      "p50": -1980,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 285,
+      "p90": 1488
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 5199,
+      "p90": 27179
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1432,
+      "p90": 7368
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 12
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "031": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 2566,
+      "p90": 14063
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 757,
+      "p90": 4150
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 1021,
+     "p90": 5788
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 185,
+     "p90": 964
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 3792,
+      "p90": 19739
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 939,
+      "p90": 4996
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 4805,
+      "p90": 25657
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1418,
+      "p90": 7572
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -2874,
+      "p50": -455,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 37,
+      "p90": 266
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 4329,
+      "p90": 22773
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1474,
+      "p90": 7702
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 10
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "032": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 2359,
+      "p90": 12427
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 696,
+      "p90": 3667
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 935,
+     "p90": 5966
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 171,
+     "p90": 945
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 3463,
+      "p90": 18348
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 888,
+      "p90": 4561
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 4485,
+      "p90": 23292
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1323,
+      "p90": 6874
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -2633,
+      "p50": -418,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 33,
+      "p90": 251
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 3995,
+      "p90": 20870
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 1375,
+      "p90": 7087
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 2,
+    "p90": 9
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "033": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 1283,
+      "p50": 11569,
+      "p90": 37763
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 379,
+      "p50": 3414,
+      "p90": 11145
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 389,
+     "p50": 4673,
+     "p90": 16462
+    },
+    "municipality": {
+     "p10": 90,
+     "p50": 824,
+     "p90": 2695
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 1878,
+      "p50": 17270,
+      "p90": 53101
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 487,
+      "p50": 4300,
+      "p90": 13724
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 2401,
+      "p50": 22131,
+      "p90": 69891
+     },
+     "municipality": {
+      "p10": 708,
+      "p50": 6531,
+      "p90": 20626
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -8068,
+      "p50": -2140,
+      "p90": -149
+     },
+     "municipality": {
+      "p10": 7,
+      "p50": 177,
+      "p90": 757
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 2158,
+      "p50": 19728,
+      "p90": 60456
+     },
+     "municipality": {
+      "p10": 731,
+      "p50": 6782,
+      "p90": 21102
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 8,
+    "p90": 26
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "034": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "035": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "036": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 40,
+      "p50": 290,
+      "p90": 1390
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 30,
+     "p50": 217,
+     "p90": 1039
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 70,
+      "p50": 511,
+      "p90": 2404
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 78,
+      "p50": 562,
+      "p90": 2544
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 30,
+      "p50": 218,
+      "p90": 1041
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 111,
+      "p50": 781,
+      "p90": 3587
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "037": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 265,
+      "p50": 930,
+      "p90": 2925
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 1828,
+      "p50": 4716,
+      "p90": 12221
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -377,
+     "p50": -96,
+     "p90": -11
+    },
+    "municipality": {
+     "p10": 304,
+     "p50": 790,
+     "p90": 2037
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 236,
+      "p50": 821,
+      "p90": 2570
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2135,
+      "p50": 5511,
+      "p90": 14366
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 505,
+      "p50": 1755,
+      "p90": 5420
+     },
+     "municipality": {
+      "p10": 3479,
+      "p50": 8945,
+      "p90": 22538
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -1073,
+      "p50": -354,
+      "p90": -96
+     },
+     "municipality": {
+      "p10": 289,
+      "p50": 734,
+      "p90": 1895
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 405,
+      "p50": 1388,
+      "p90": 4354
+     },
+     "municipality": {
+      "p10": 3755,
+      "p50": 9751,
+      "p90": 24360
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 1,
+    "p90": 2
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "038": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 426,
+      "p50": 1226,
+      "p90": 3436
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 40,
+     "p50": 124,
+     "p90": 355
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 477,
+      "p50": 1358,
+      "p90": 3728
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 846,
+      "p50": 2304,
+      "p90": 6228
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -40,
+      "p50": -3,
+      "p90": 22
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 842,
+      "p50": 2302,
+      "p90": 6211
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 1,
+    "p90": 2
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "039": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 1183,
+      "p50": 3383,
+      "p90": 9522
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 201,
+     "p50": 684,
+     "p90": 2001
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 1481,
+      "p50": 4129,
+      "p90": 11360
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 2341,
+      "p50": 6440,
+      "p90": 17389
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -621,
+      "p50": -121,
+      "p90": 106
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 2282,
+      "p50": 6288,
+      "p90": 16804
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 1,
+    "p90": 3
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "040": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 7089,
+      "p50": 17832,
+      "p90": 44514
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 985,
+      "p50": 2572,
+      "p90": 6758
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -27493,
+     "p50": -8728,
+     "p90": -2472
+    },
+    "municipality": {
+     "p10": -143,
+     "p50": 8,
+     "p90": 163
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3437,
+      "p50": 8097,
+      "p90": 19366
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 959,
+      "p50": 2548,
+      "p90": 6870
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 14042,
+      "p50": 33951,
+      "p90": 83041
+     },
+     "municipality": {
+      "p10": 1955,
+      "p50": 4881,
+      "p90": 12360
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -53511,
+      "p50": -17237,
+      "p90": -5359
+     },
+     "municipality": {
+      "p10": -276,
+      "p50": 13,
+      "p90": 297
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 6189,
+      "p50": 14447,
+      "p90": 33672
+     },
+     "municipality": {
+      "p10": 1874,
+      "p50": 4848,
+      "p90": 12521
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 2,
+    "p90": 5
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  }
+ },
+ "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+ "method": "each district's homes from each county part in each draw (the run's own split, E-181) times that county's per-home revenue and cost draws, paired by draw index (the first fiscal-draws run draws); P10, P50 and P90 across draws",
+ "parts_source": {
+  "draws_file_sha256": "ed6875912037a6521367993defdacab30679490173ea5f81e032af9811fc8f93",
+  "draws_used": 2000,
+  "run": "official_current",
+  "run_id": "73b2d8211658",
+  "scenario": "adu_benchmark"
+ },
+ "scenario": "adu_benchmark",
+ "state_fips": "02",
+ "upper": {
+  "00A": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2855,
+      "p50": 7733,
+      "p90": 18551
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 14226,
+      "p50": 31374,
+      "p90": 70326
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -5634,
+     "p50": -2106,
+     "p90": -661
+    },
+    "municipality": {
+     "p10": 940,
+     "p50": 2693,
+     "p90": 7106
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2072,
+      "p50": 5445,
+      "p90": 13064
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 15704,
+      "p50": 34198,
+      "p90": 77095
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 5618,
+      "p50": 14367,
+      "p90": 34633
+     },
+     "municipality": {
+      "p10": 28217,
+      "p50": 59493,
+      "p90": 128601
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -15305,
+      "p50": -6317,
+      "p90": -2431
+     },
+     "municipality": {
+      "p10": -406,
+      "p50": 1763,
+      "p90": 6365
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 3212,
+      "p50": 8085,
+      "p90": 19165
+     },
+     "municipality": {
+      "p10": 29148,
+      "p50": 61102,
+      "p90": 133062
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 4,
+    "p50": 7,
+    "p90": 15
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00B": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 573,
+      "p50": 1705,
+      "p90": 4797
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 26913,
+      "p50": 70548,
+      "p90": 197329
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -737,
+     "p50": -195,
+     "p90": -10
+    },
+    "municipality": {
+     "p10": -579,
+     "p50": 2591,
+     "p90": 9854
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 505,
+      "p50": 1484,
+      "p90": 4204
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 28717,
+      "p50": 74898,
+      "p90": 203779
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 1093,
+      "p50": 3222,
+      "p90": 8736
+     },
+     "municipality": {
+      "p10": 52256,
+      "p50": 136542,
+      "p90": 358100
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -2436,
+      "p50": -893,
+      "p90": -296
+     },
+     "municipality": {
+      "p10": -22060,
+      "p50": -7984,
+      "p90": -3043
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 793,
+      "p50": 2332,
+      "p90": 6381
+     },
+     "municipality": {
+      "p10": 49287,
+      "p50": 128204,
+      "p90": 336077
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 6,
+    "p50": 14,
+    "p90": 35
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00C": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 4914,
+      "p50": 32412,
+      "p90": 107794
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 5380,
+      "p50": 19725,
+      "p90": 55426
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 1057,
+     "p50": 5469,
+     "p90": 17134
+    },
+    "municipality": {
+     "p10": -5962,
+     "p50": 494,
+     "p90": 5147
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 6235,
+      "p50": 38384,
+      "p90": 125256
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 5921,
+      "p50": 20201,
+      "p90": 55295
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 9230,
+      "p50": 61238,
+      "p90": 197474
+     },
+     "municipality": {
+      "p10": 10864,
+      "p50": 37548,
+      "p90": 104201
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -847,
+      "p50": 842,
+      "p90": 5962
+     },
+     "municipality": {
+      "p10": -15159,
+      "p50": -388,
+      "p90": 6848
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 9003,
+      "p50": 62301,
+      "p90": 201003
+     },
+     "municipality": {
+      "p10": 10676,
+      "p50": 36456,
+      "p90": 96850
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 9,
+    "p90": 26
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00D": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 327,
+      "p50": 16154,
+      "p90": 66268
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 84,
+      "p50": 4162,
+      "p90": 17074
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 44,
+     "p50": 2219,
+     "p90": 9430
+    },
+    "municipality": {
+     "p10": 17,
+     "p50": 815,
+     "p90": 3355
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 359,
+      "p50": 18485,
+      "p90": 75433
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 99,
+      "p50": 4951,
+      "p90": 20156
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 666,
+      "p50": 30714,
+      "p90": 125002
+     },
+     "municipality": {
+      "p10": 171,
+      "p50": 7913,
+      "p90": 32207
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 22,
+      "p50": 1076,
+      "p90": 4602
+     },
+     "municipality": {
+      "p10": 23,
+      "p50": 1088,
+      "p90": 4375
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 691,
+      "p50": 31970,
+      "p90": 128769
+     },
+     "municipality": {
+      "p10": 195,
+      "p50": 9016,
+      "p90": 36461
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 3,
+    "p90": 13
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00E": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 790,
+      "p50": 15837,
+      "p90": 82485
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": -1659,
+     "p50": 3408,
+     "p90": 29901
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 1016,
+      "p50": 19486,
+      "p90": 108385
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 1363,
+      "p50": 30633,
+      "p90": 148009
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -17540,
+      "p50": -2828,
+      "p90": -36
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 1239,
+      "p50": 25311,
+      "p90": 132529
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 5,
+    "p90": 30
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00F": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 214,
+      "p50": 10995,
+      "p90": 64539
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 81,
+     "p50": 4434,
+     "p90": 29442
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 301,
+      "p50": 16015,
+      "p90": 93475
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 394,
+      "p50": 20752,
+      "p90": 123190
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -7780,
+      "p50": -950,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 377,
+      "p50": 19579,
+      "p90": 114610
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 5,
+    "p90": 27
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00G": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 116,
+      "p50": 10306,
+      "p90": 63890
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 43,
+     "p50": 4097,
+     "p90": 28938
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 171,
+      "p50": 14779,
+      "p90": 92407
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 227,
+      "p50": 19063,
+      "p90": 120316
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -7660,
+      "p50": -931,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 213,
+      "p50": 17871,
+      "p90": 112550
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 4,
+    "p90": 27
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00H": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 140,
+      "p50": 10837,
+      "p90": 70779
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 50,
+     "p50": 4312,
+     "p90": 30963
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 221,
+      "p50": 15913,
+      "p90": 101697
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 291,
+      "p50": 20755,
+      "p90": 134737
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -7888,
+      "p50": -942,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 271,
+      "p50": 19557,
+      "p90": 126640
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 5,
+    "p90": 29
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00I": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 193,
+      "p50": 11295,
+      "p90": 73014
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 75,
+     "p50": 4421,
+     "p90": 32381
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 284,
+      "p50": 16408,
+      "p90": 106524
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 375,
+      "p50": 21426,
+      "p90": 140417
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -8811,
+      "p50": -985,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 356,
+      "p50": 20017,
+      "p90": 130320
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 5,
+    "p90": 31
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00J": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 183,
+      "p50": 10259,
+      "p90": 69538
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 66,
+     "p50": 4223,
+     "p90": 30509
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 276,
+      "p50": 14929,
+      "p90": 101543
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 362,
+      "p50": 19843,
+      "p90": 130600
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -8934,
+      "p50": -953,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 339,
+      "p50": 18251,
+      "p90": 124457
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 4,
+    "p90": 29
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00K": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 388,
+      "p50": 11635,
+      "p90": 70302
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 135,
+     "p50": 4841,
+     "p90": 30598
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 570,
+      "p50": 17082,
+      "p90": 100585
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 713,
+      "p50": 22255,
+      "p90": 130316
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -8409,
+      "p50": -1048,
+      "p90": -1
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 668,
+      "p50": 20811,
+      "p90": 122750
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 5,
+    "p90": 29
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00L": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 195,
+      "p50": 10458,
+      "p90": 69575
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 81,
+     "p50": 4373,
+     "p90": 29593
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 304,
+      "p50": 15578,
+      "p90": 102172
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 393,
+      "p50": 20332,
+      "p90": 133141
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -8437,
+      "p50": -959,
+      "p90": 0
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 379,
+      "p50": 18924,
+      "p90": 123135
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 4,
+    "p90": 29
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00M": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 471,
+      "p50": 9629,
+      "p90": 38524
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 75,
+      "p50": 1524,
+      "p90": 6097
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -107,
+     "p50": 1429,
+     "p90": 9408
+    },
+    "municipality": {
+     "p10": 33,
+     "p50": 690,
+     "p90": 2769
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 559,
+      "p50": 11809,
+      "p90": 46735
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 109,
+      "p50": 2226,
+      "p90": 8817
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 845,
+      "p50": 18090,
+      "p90": 72776
+     },
+     "municipality": {
+      "p10": 134,
+      "p50": 2863,
+      "p90": 11517
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -20403,
+      "p50": -5046,
+      "p90": -240
+     },
+     "municipality": {
+      "p10": 34,
+      "p50": 719,
+      "p90": 2880
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 611,
+      "p50": 13068,
+      "p90": 52192
+     },
+     "municipality": {
+      "p10": 166,
+      "p50": 3567,
+      "p90": 14448
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 6,
+    "p90": 24
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00N": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2955,
+      "p50": 19876,
+      "p90": 67600
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 468,
+      "p50": 3145,
+      "p90": 10698
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -324,
+     "p50": 3001,
+     "p90": 16991
+    },
+    "municipality": {
+     "p10": 207,
+     "p50": 1449,
+     "p90": 4798
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3524,
+      "p50": 24496,
+      "p90": 81138
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 670,
+      "p50": 4611,
+      "p90": 15577
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 5427,
+      "p50": 37805,
+      "p90": 126720
+     },
+     "municipality": {
+      "p10": 859,
+      "p50": 5983,
+      "p90": 20055
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -35420,
+      "p50": -10489,
+      "p90": -1472
+     },
+     "municipality": {
+      "p10": 213,
+      "p50": 1504,
+      "p90": 4979
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 3885,
+      "p50": 27365,
+      "p90": 90519
+     },
+     "municipality": {
+      "p10": 1076,
+      "p50": 7495,
+      "p90": 25042
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 13,
+    "p90": 42
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00O": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 9,
+      "p50": 3759,
+      "p90": 20486
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 804,
+      "p50": 7820,
+      "p90": 31673
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -40,
+     "p50": 496,
+     "p90": 4725
+    },
+    "municipality": {
+     "p10": -9280,
+     "p50": -1573,
+     "p90": 474
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 10,
+      "p50": 4567,
+      "p90": 24630
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 828,
+      "p50": 6280,
+      "p90": 23125
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 16,
+      "p50": 6928,
+      "p90": 37957
+     },
+     "municipality": {
+      "p10": 1548,
+      "p50": 15580,
+      "p90": 58249
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -10650,
+      "p50": -1908,
+      "p90": -5
+     },
+     "municipality": {
+      "p10": -20007,
+      "p50": -4304,
+      "p90": 305
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 11,
+      "p50": 5067,
+      "p90": 27419
+     },
+     "municipality": {
+      "p10": 1435,
+      "p50": 11047,
+      "p90": 38582
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 3,
+    "p90": 14
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00P": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 143,
+      "p50": 5437,
+      "p90": 21716
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 42,
+      "p50": 1605,
+      "p90": 6409
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 52,
+     "p50": 2107,
+     "p90": 9358
+    },
+    "municipality": {
+     "p10": 11,
+     "p50": 384,
+     "p90": 1525
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 222,
+      "p50": 8037,
+      "p90": 30732
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 55,
+      "p50": 2040,
+      "p90": 7973
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 288,
+      "p50": 10368,
+      "p90": 39305
+     },
+     "municipality": {
+      "p10": 85,
+      "p50": 3060,
+      "p90": 11600
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -4564,
+      "p50": -1012,
+      "p90": -10
+     },
+     "municipality": {
+      "p10": 0,
+      "p50": 79,
+      "p90": 404
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 253,
+      "p50": 9230,
+      "p90": 34821
+     },
+     "municipality": {
+      "p10": 87,
+      "p50": 3171,
+      "p90": 11933
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 4,
+    "p90": 15
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00Q": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 2170,
+      "p50": 12630,
+      "p90": 38850
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 640,
+      "p50": 3727,
+      "p90": 11465
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 634,
+     "p50": 5206,
+     "p90": 17855
+    },
+    "municipality": {
+     "p10": 146,
+     "p50": 917,
+     "p90": 2868
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3250,
+      "p50": 18516,
+      "p90": 54751
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 810,
+      "p50": 4723,
+      "p90": 14122
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 4149,
+      "p50": 24049,
+      "p90": 69856
+     },
+     "municipality": {
+      "p10": 1225,
+      "p50": 7097,
+      "p90": 20616
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -8325,
+      "p50": -2383,
+      "p90": -277
+     },
+     "municipality": {
+      "p10": 13,
+      "p50": 199,
+      "p90": 777
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 3713,
+      "p50": 21472,
+      "p90": 62202
+     },
+     "municipality": {
+      "p10": 1266,
+      "p50": 7351,
+      "p90": 21220
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 2,
+    "p50": 9,
+    "p90": 27
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00R": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 40,
+      "p50": 290,
+      "p90": 1390
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    },
+    "municipality": {
+     "p10": 30,
+     "p50": 217,
+     "p90": 1039
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 70,
+      "p50": 511,
+      "p90": 2404
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 78,
+      "p50": 562,
+      "p90": 2544
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 30,
+      "p50": 218,
+      "p90": 1041
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": 111,
+      "p50": 781,
+      "p90": 3587
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00S": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 265,
+      "p50": 930,
+      "p90": 2925
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2837,
+      "p50": 6336,
+      "p90": 14802
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -377,
+     "p50": -96,
+     "p90": -11
+    },
+    "municipality": {
+     "p10": 419,
+     "p50": 960,
+     "p90": 2294
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 236,
+      "p50": 821,
+      "p90": 2570
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 3334,
+      "p50": 7358,
+      "p90": 16926
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 505,
+      "p50": 1755,
+      "p90": 5420
+     },
+     "municipality": {
+      "p10": 5617,
+      "p50": 12070,
+      "p90": 27435
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -1073,
+      "p50": -354,
+      "p90": -96
+     },
+     "municipality": {
+      "p10": 273,
+      "p50": 723,
+      "p90": 1889
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 405,
+      "p50": 1388,
+      "p90": 4354
+     },
+     "municipality": {
+      "p10": 5942,
+      "p50": 12807,
+      "p90": 29101
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 2,
+    "p90": 4
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  },
+  "00T": {
+   "annual_costs_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 7089,
+      "p50": 17832,
+      "p90": 44514
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 2912,
+      "p50": 6703,
+      "p90": 14957
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "annual_net_by_level_at_build_out": {
+    "county": {
+     "p10": -27493,
+     "p50": -8728,
+     "p90": -2472
+    },
+    "municipality": {
+     "p10": 212,
+     "p50": 708,
+     "p90": 1963
+    },
+    "school_district": {
+     "p10": 0,
+     "p50": 0,
+     "p90": 0
+    }
+   },
+   "annual_revenue_at_build_out": {
+    "county": {
+     "total": {
+      "p10": 3437,
+      "p50": 8097,
+      "p90": 19366
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 3294,
+      "p50": 7481,
+      "p90": 16639
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "gross_reading": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "p10": 14042,
+      "p50": 33951,
+      "p90": 83041
+     },
+     "municipality": {
+      "p10": 5814,
+      "p50": 12614,
+      "p90": 27467
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_net_at_build_out": {
+     "county": {
+      "p10": -53511,
+      "p50": -17237,
+      "p90": -5359
+     },
+     "municipality": {
+      "p10": -779,
+      "p50": -110,
+      "p90": 256
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "p10": 6189,
+      "p50": 14447,
+      "p90": 33672
+     },
+     "municipality": {
+      "p10": 5689,
+      "p50": 12505,
+      "p90": 27238
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "state": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   },
+   "homes_five_year": {
+    "p10": 1,
+    "p50": 3,
+    "p90": 7
+   },
+   "one_time_five_year": {
+    "county": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "municipality": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "school_district": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "state": {
+     "total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    }
+   }
+  }
+ }
+}

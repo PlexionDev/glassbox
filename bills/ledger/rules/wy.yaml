@@ -1,0 +1,85 @@
+state: Wyoming
+state_fips: "56"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023 and 2025 general sessions, the 2024 and 2026 budget sessions): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text read by hand"
+  result: "One enacted act touches a model lever: HB 2 (2026), the Fast Track Permits Act (a 30-day clock on residential building permits), found by the hand reading of the passed titles. Two enacted acts touch a housing lever the model does not have: SF 140 (2023), a building code rule on refrigerants (the only passed match of the title rule), and SF 137 (2023), perimeter fences required of subdividers next to open range. Enacted but change no lever: HB 142 (2023, annexation notice), HB 126 (2024, child care as a residential use under covenants), HB 64 (2024, electrical inspection fee shares), SF 114 (2024, local contractor license reciprocity), HB 86 (2025, public buildings), SF 171 (2025, town boundary surveys), SF 6 (2025, removal of unlawful occupants), and the owner property tax relief acts HB 99 and HB 174 (2023), HB 3, HB 4 and HB 45 (2024), HB 39, HB 279 and SF 69 (2025), and HB 45 (2026). No passed bill in the window sets ADU, missing-middle, transit-area, parking or fee rules."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's enrolled texts on wyoleg.gov (robots read, root allowed)."
+laws:
+  - id: WY-HB2-2026
+    reach: "every board of county commissioners that zones for residence (W.S. 18-5-201) or has adopted a version of the International Residential Code, and every city or town that zones (W.S. 15-1-601) and has adopted one; it covers only applications regulated under that code (statewide)"
+    mandate: mandate
+    law: "HB 2 (2026), the Fast Track Permits Act"
+    citation: "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102"
+    session_law: "HB 2 (2026), ch. 42"
+    status: enacted
+    enacted: "2026-03-05"
+    effective_date: "2026-07-01"
+    effective_basis: "Sec. 3: effective July 1, 2026; Sec. 2 applies it to applications filed on or after that day. Signed 2026-03-05 and assigned chapter 42 (LegiScan's record of the Legislature's history)."
+    levers: [approval_clock]
+    treatment: applied
+    lever_flag: {flag: approval-clock, value: wy_hb2}
+    register_id: WY-HB2-2026
+    text: "2026-HB2"
+    reading: "A completed residential building permit application for a dwelling of one or two units, at most three stories and at most 3,000 square feet of finished floor area per unit, must be approved or denied within 30 calendar days or it is deemed approved the next day; the clock pauses while clarification or a state or federal approval is pending and may be extended by written agreement. The local government must say within 10 business days whether an application is complete."
+    quotes:
+      - {what: "30-day clock", quote: "an applicant's completed application not later than thirty"}
+      - {what: "deemed approval", quote: "deemed approved as submitted on the day after the deadline"}
+      - {what: "size limit", quote: "(3,000) square feet of finished floor area per dwelling"}
+      - {what: "effective date", quote: "This act is effective July 1, 2026."}
+  - id: WY-SF140-2023
+    reach: "the state building code rules on refrigerants (statewide)"
+    mandate: mandate
+    law: "SF 140 (2023), building code requirements for refrigerants"
+    citation: "2023 Wyo. Sess. Laws ch. 134 (SF 140, Enrolled Act No. 57); creates W.S. 35-33-101"
+    session_law: "SF 140 (2023), ch. 134"
+    status: enacted
+    enacted: "2023-02-28"
+    effective_date: "2023-07-01"
+    effective_basis: "Sec. 2: effective July 1, 2023. Signed 2023-02-28 and assigned chapter 134 (LegiScan's record of the Legislature's history)."
+    levers: [building_code]  # no model lever
+    treatment: not_modelled
+    text: "2023-SF140"
+    reading: "No state or local code may prohibit or regulate a refrigerant that federal rules designate acceptable (creates W.S. 35-33-101)."
+    reason: "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the rule", quote: "not be prohibited or regulated by any code, ordinance, rule"}
+  - id: WY-SF137-2023
+    reach: "every subdivider seeking a county subdivision permit for land next to lands where livestock may lawfully run at large (statewide)"
+    mandate: mandate
+    law: "SF 137 (2023), fencing requirements for subdivision permits"
+    citation: "2023 Wyo. Sess. Laws ch. 173 (SF 137, Enrolled Act No. 91); creates W.S. 18-5-319, amends W.S. 18-5-306(a), repeals W.S. 11-28-106(b)"
+    session_law: "SF 137 (2023), ch. 173"
+    status: enacted
+    enacted: "2023-03-09"
+    effective_date: "2023-07-01"
+    effective_basis: "Sec. 4: effective July 1, 2023. Signed 2023-03-09 and assigned chapter 173 (LegiScan's record of the Legislature's history)."
+    levers: [land_use]  # no model lever
+    treatment: not_modelled
+    text: "2023-SF137"
+    reading: "A subdivider must build, at its own cost, a lawful perimeter fence where the subdivision adjoins open range, unless one exists or every adjoining owner agrees none is needed, and must show the fence plans before a subdivision permit issues."
+    reason: "A subdivision cost on land next to open range; the model has no lever for subdivision rules, and the act was in force for most of the 2023 to 2025 permit years the trend already shows. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "who is covered", quote: "Each subdivider seeking to create or divide a subdivision"}
+      - {what: "the cost", quote: "The subdivider shall be responsible for all costs of the original construction"}
+      - {what: "effective date", quote: "This act is effective July 1, 2023."}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. HB 2 cuts a permit's fee by 10% only when conditions are added after approval; it does not cut fees as the benchmark does."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 576 passed titles of the 2023 to 2026 sessions; read seven more enrolled texts through the guard (SF 137, HB 142 of 2023; HB 126, HB 64, SF 114 of 2024; HB 86, SF 171 of 2025). Read HB 2 (2026) and SF 140 (2023) line by line against their entries (reach, mandate, reading, quotes, effective dates, chapters and signing dates from LegiScan's history) and HB 2 against its statute register row; checked the five benchmark rows and the wording rules."
+  corrections:
+    - "Added SF 137 (2023), perimeter fences required of subdividers next to open range, as a not modelled land use law; the draft had missed it."
+    - "HB 2 reach corrected: counties are covered if they zone for residence or have adopted the residential code, cities and towns only if they zone and have adopted it."
+    - "HB 2 reading now states the clock is in calendar days, that it pauses for clarification or state or federal approvals and may be extended by written agreement, and that the floor area limit is finished floor area."
+    - "SF 140 citation and effective basis now name its enrolled act number, signing date and chapter."
+    - "Screen result rewritten: SF 140 changes a housing lever the model lacks (it is a ledger law), and it now names the passed bills read and set aside, including the owner property tax relief acts."
+  verdict: passed

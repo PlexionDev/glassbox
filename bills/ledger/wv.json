@@ -1,0 +1,792 @@
+{
+ "schema_version": 1,
+ "state": "West Virginia",
+ "state_fips": "54",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions, the 2023 first special session and the 2024 first and second special sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then all 1,227 passed titles read by hand (332 of the 2023 regular session, 35 of the 2023 first special session, 271 of the 2024 regular session, 15 and 37 of the 2024 first and second special sessions, 243 of the 2025 regular session and 294 of the 2026 regular session); the 4 texts the rule's passed matches gave (HB 3215 of 2023, HB 4782 and SB 530 of 2024, SB 659 of 2026) and 22 more fetched through the guard were read by hand (HB 3036, HB 3340, HB 3443, HB 3370 and SB 591 of 2023; SB 782, SB 261, SB 475 and HB 4822 of 2024; HB 2002, HB 2451, SB 459, SB 538, SB 907, HB 3133 and HB 2961 of 2025; HB 4028, HB 5382, HB 4484 and HB 5622 of 2026). The enrolled texts on wvlegislature.gov print each amended section as it reads after the act, with no strike or underline marks, so no quote holds struck words, and where an act amends an existing section the reading states the section as enacted rather than which words are new. In review, the four budget bills (HB 2024 of 2023, SB 200 of 2024, HB 2026 of 2025 and SB 250 of 2026), SB 587 of 2024 and SB 1 of 2026 were also fetched through the guard and read: the budgets fund no housing program beyond the manufactured housing administration fund and the standing backstop for the mortgage finance bond insurance fund. The supplemental appropriation bills, whose titles name no housing program, were not read.",
+  "result": "No act maps to a model variant for West Virginia, so every housing law found is not modelled. Six enacted acts touch a housing lever: SB 659 (2026, ADUs by right in every municipality, with no added parking, a $250 cap on ADU impact and application fees, and manufactured homes allowed as ADUs); SB 782 (2024, a 60 day clock on every local development permit, after which the request is approved); HB 3215 (2023, subdivision and land development review steps and staff approval); SB 530 (2024, a county no longer needs a zoning ordinance to levy impact fees); HB 3036 (2023, BUILD WV districts without a number limit and a $150 million yearly cap on approved project costs); and HB 3443 (2023, state historic review of development held to what federal law requires). Enacted but change no lever: HB 4782 (2024, firearms businesses in municipal zoning); HB 3340 (2023, tax increment financing district terms); SB 591 (2023, joint county and municipal economic development projects); HB 3370 (2023, a state parks loan insurance program); SB 261 (2024, a veterans home loan fund of up to $8 million for buyers, not builders); SB 475 (2024, recovery residence certification); HB 4822 (2024, certified sites grants for economic development); HB 2002 (2025, a one stop permitting dashboard and late permit refunds for state agencies, not local housing approvals); HB 2451 (2025, home based businesses as a permitted use and small business license rules); SB 459 (2025, planning commission residency); SB 538 (2025, land bank first refusal on tax delinquent property); SB 907 (2025, high impact development projects); HB 3133 (2025, demolition agreements); HB 2961 (2025, foreign adversary land ownership); HB 4028 (2026, sales tax exemption for public school construction materials); HB 5382 (2026, the Neighborhood Investment Program tax credit extended); HB 4484 (2026, county property sales); HB 5622 (2026, city charter amendments); SB 587 (2024, State Fire Commission powers); SB 1 (2026, small business growth funds); and the four budget bills. No passed bill in the window sets missing middle, transit area or general parking or fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "www.wvlegislature.gov": {
+    "host": "www.wvlegislature.gov",
+    "robots_url": "https://www.wvlegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:37:53Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 38,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 Regular Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 2317,
+    "passed_bills": 332,
+    "title_screen_matches": 13,
+    "passed_matches": 1
+   },
+   {
+    "name": "2023 1st Special Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": true,
+    "verdict": "read",
+    "bills": 88,
+    "passed_bills": 35,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2024 Regular Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2575,
+    "passed_bills": 271,
+    "title_screen_matches": 15,
+    "passed_matches": 2
+   },
+   {
+    "name": "2024 1st Special Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": true,
+    "verdict": "read",
+    "bills": 31,
+    "passed_bills": 15,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2024 2nd Special Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": true,
+    "verdict": "read",
+    "bills": 89,
+    "passed_bills": 37,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "2025 Regular Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 2462,
+    "passed_bills": 243,
+    "title_screen_matches": 14,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 Regular Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 2777,
+    "passed_bills": 294,
+    "title_screen_matches": 22,
+    "passed_matches": 1
+   }
+  ],
+  "texts_read": {
+   "2023-HB2024": {
+    "number": "HB 2024",
+    "title": "Budget Bill, making appropriations of public money out of the treasury in accordance with section fifty-one, article six of the Constitution",
+    "screened_by": "review: read the operating budget bills for housing programs",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2024%20sub%20enr.htm&yr=2023&sesstype=RS&i=2024"
+   },
+   "2023-HB3036": {
+    "number": "HB 3036",
+    "title": "Increasing the number of districts and the limit on approved costs under the BUILD WV Act",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3036%20sub%20enr.htm&yr=2023&sesstype=RS&i=3036"
+   },
+   "2023-HB3215": {
+    "number": "HB 3215",
+    "title": "Relating to land use",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3215%20enr.htm&yr=2023&sesstype=RS&i=3215"
+   },
+   "2023-HB3340": {
+    "number": "HB 3340",
+    "title": "To revise the West Virginia Tax Increment Financing Act",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3340%20enr.htm&yr=2023&sesstype=RS&i=3340"
+   },
+   "2023-HB3370": {
+    "number": "HB 3370",
+    "title": "Creating loan program for certain properties and developments on U. S. Army Corps of Engineers land, state parks and resorts",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3370%20sub%20enr.htm&yr=2023&sesstype=RS&i=3370"
+   },
+   "2023-HB3443": {
+    "number": "HB 3443",
+    "title": "Relating to a development or improvement on land subject to review by the State Historic Preservation Office",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3443%20enr.htm&yr=2023&sesstype=RS&i=3443"
+   },
+   "2023-SB591": {
+    "number": "SB 591",
+    "title": "Allowing counties and municipalities to jointly undertake development projects",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb591%20enr.htm&yr=2023&sesstype=RS&i=591"
+   },
+   "2024-HB4782": {
+    "number": "HB 4782",
+    "title": "Preventing municipalities from targeting protected businesses with planning and zoning ordinances more restrictive than those placed upon other businesses.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb4782%20sub%20enr.htm&yr=2024&sesstype=RS&i=4782"
+   },
+   "2024-HB4822": {
+    "number": "HB 4822",
+    "title": "Creating the Certified Sites and Development Readiness Program",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb4822%20enr.htm&yr=2024&sesstype=RS&i=4822"
+   },
+   "2024-SB200": {
+    "number": "SB 200",
+    "title": "Budget Bill",
+    "screened_by": "review: read the operating budget bills for housing programs",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb200%20sub1%20enr.htm&yr=2024&sesstype=RS&i=200"
+   },
+   "2024-SB261": {
+    "number": "SB 261",
+    "title": "WV Veterans' Home Loan Mortgage Program of 2024",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb261%20sub1%20enr.htm&yr=2024&sesstype=RS&i=261"
+   },
+   "2024-SB475": {
+    "number": "SB 475",
+    "title": "Relating to recovery residences",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb475%20sub1%20enr.htm&yr=2024&sesstype=RS&i=475"
+   },
+   "2024-SB530": {
+    "number": "SB 530",
+    "title": "Removing requirement for counties to draft and adopt zoning ordinances",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb530%20enr.htm&yr=2024&sesstype=RS&i=530"
+   },
+   "2024-SB587": {
+    "number": "SB 587",
+    "title": "Enabling State Fire Commission to propose legislative rules",
+    "screened_by": "review: check whether the State Fire Commission rule act or the Small Business Growth Act touches the state building code or local development rules",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb587%20sub1%20enr.htm&yr=2024&sesstype=RS&i=587"
+   },
+   "2024-SB782": {
+    "number": "SB 782",
+    "title": "Defining deadlines for local permits and extensions for property development or improvement",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb782%20enr.htm&yr=2024&sesstype=RS&i=782"
+   },
+   "2025-HB2002": {
+    "number": "HB 2002",
+    "title": "Establishing One Stop Shop Permitting Process",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2002%20sub2%20enr.htm&yr=2025&sesstype=RS&i=2002"
+   },
+   "2025-HB2026": {
+    "number": "HB 2026",
+    "title": "Budget Bill",
+    "screened_by": "review: read the operating budget bills for housing programs",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2026%20sub1%20enr.htm&yr=2025&sesstype=RS&i=2026"
+   },
+   "2025-HB2451": {
+    "number": "HB 2451",
+    "title": "To facilitate the creation of home-based businesses",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2451%20sub%20enr.htm&yr=2025&sesstype=RS&i=2451"
+   },
+   "2025-HB2961": {
+    "number": "HB 2961",
+    "title": "To amend the law concerning ownership and possession of real property",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb2961%20sub1%20enr.htm&yr=2025&sesstype=RS&i=2961"
+   },
+   "2025-HB3133": {
+    "number": "HB 3133",
+    "title": "Permitting counties and municipalities to enter into memoranda of understanding for demolition of dilapidated structures",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3133%20sub1%20enr.htm&yr=2025&sesstype=RS&i=3133"
+   },
+   "2025-SB459": {
+    "number": "SB 459",
+    "title": "Requiring county planning commission members be state residents",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb459%20sub1%20enr.htm&yr=2025&sesstype=RS&i=459"
+   },
+   "2025-SB538": {
+    "number": "SB 538",
+    "title": "Allowing certain entities to purchase qualifying tax-delinquent properties before they are offered at public auction",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb538%20sub1%20enr.htm&yr=2025&sesstype=RS&i=538"
+   },
+   "2025-SB907": {
+    "number": "SB 907",
+    "title": "Relating to high impact development projects",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb907%20enr.htm&yr=2025&sesstype=RS&i=907"
+   },
+   "2026-HB4028": {
+    "number": "HB 4028",
+    "title": "Relating to sales tax on construction materials",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb4028%20sub1%20enr.htm&yr=2026&sesstype=RS&i=4028"
+   },
+   "2026-HB4484": {
+    "number": "HB 4484",
+    "title": "To expand each county commission’s ability to sell or lease property.",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb4484%20sub1%20enr.htm&yr=2026&sesstype=RS&i=4484"
+   },
+   "2026-HB5382": {
+    "number": "HB 5382",
+    "title": "Relating to the Neighborhood Investment Program.",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb5382%20enr.htm&yr=2026&sesstype=RS&i=5382"
+   },
+   "2026-HB5622": {
+    "number": "HB 5622",
+    "title": "Amendments to city charters.",
+    "screened_by": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb5622%20sub1%20enr.htm&yr=2026&sesstype=RS&i=5622"
+   },
+   "2026-SB1": {
+    "number": "SB 1",
+    "title": "Small Business Growth Act",
+    "screened_by": "review: check whether the State Fire Commission rule act or the Small Business Growth Act touches the state building code or local development rules",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb1%20sub1%20enr.htm&yr=2026&sesstype=RS&i=1"
+   },
+   "2026-SB250": {
+    "number": "SB 250",
+    "title": "Budget Bill",
+    "screened_by": "review: read the operating budget bills for housing programs",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb250%20sub1%20enr.htm&yr=2026&sesstype=RS&i=250"
+   },
+   "2026-SB659": {
+    "number": "SB 659",
+    "title": "Prohibiting certain restrictions on regulation of accessory dwelling units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T02:26:05Z",
+    "bills": [
+     "2023-HB3036",
+     "2023-HB3340",
+     "2023-HB3443",
+     "2023-SB591",
+     "2023-HB3370",
+     "2024-SB782",
+     "2024-SB261",
+     "2024-SB475",
+     "2024-HB4822",
+     "2025-HB2002",
+     "2025-HB2451",
+     "2025-SB459",
+     "2025-SB538",
+     "2025-SB907",
+     "2025-HB3133",
+     "2025-HB2961",
+     "2026-HB4028",
+     "2026-HB5382",
+     "2026-HB4484",
+     "2026-HB5622"
+    ],
+    "why": "law ledger hand reading: passed titles that may touch housing supply levers (permit clocks, zoning, development districts, construction costs)"
+   },
+   {
+    "utc": "2026-12-13T02:50:04Z",
+    "bills": [
+     "2024-SB587",
+     "2026-SB1"
+    ],
+    "why": "review: check whether the State Fire Commission rule act or the Small Business Growth Act touches the state building code or local development rules"
+   },
+   {
+    "utc": "2026-12-13T02:53:38Z",
+    "bills": [
+     "2023-HB2024",
+     "2024-SB200",
+     "2025-HB2026",
+     "2026-SB250"
+    ],
+    "why": "review: read the operating budget bills for housing programs"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12 and 2026-12-13 (UTC): LegiScan's session lists, master lists and bill records on api.legiscan.com, and the enrolled texts on www.wvlegislature.gov; no request was refused."
+ },
+ "laws": [
+  {
+   "id": "WV-SB659-2026",
+   "law": "SB 659 (2026), accessory dwelling units",
+   "citation": "Committee Substitute for SB 659, 2026 Regular Session (enrolled); adds W. Va. Code §§ 8-40-1 to 8-40-3",
+   "session_law": "Committee Substitute for SB 659, 2026 Regular Session",
+   "status": "enacted",
+   "enacted": "2026-03-14",
+   "effective_date": "2026-06-04",
+   "effective_basis": "Passed March 6, 2026, in effect 90 days from passage (June 4, 2026), the text's own line; § 8-40-3(c) makes a conflicting local rule invalid on and after January 1, 2027. Approved by the governor March 14, 2026 (LegiScan record).",
+   "reach": "every municipality (statewide); counties are not named and are not covered",
+   "mandate": "mandate",
+   "levers": [
+    "adu",
+    "parking",
+    "fees",
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipality may not restrict, prohibit or otherwise regulate at least one ADU by right on a lot with a single family home; an attached or detached ADU may be no larger than 75 percent of the home or 1,000 square feet, whichever is less. A municipality may not require added parking, ADU impact fees above $250, street improvements, design matching outside historic districts, stricter height, setback, lot size or coverage rules than for the home, or separate water and sewer, and its review fee is capped at $250. A manufactured home on a permanent foundation may be used as an ADU by right where ADUs are permitted; conflicting rules are invalid from January 1, 2027.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659",
+    "retrieved": "2026-12-12",
+    "sha256": "d5bf8a1dfb08e8443ba20fd2b93d84eb26c5e9b1775c2f2a91b532e809e06884",
+    "text_path": "bills/sources/WV_2026_SB659.txt",
+    "text_sha256": "3fbeea10ed52264823d5a3c22ad6d7ef8d0dcf097d31ef885bf3cd0b07445fdd",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "by right",
+     "citation": {
+      "page": 1,
+      "line": 107,
+      "page_end": 1,
+      "line_end": 107,
+      "quote": "regulates the use of at least one accessory dwelling unit by right on a"
+     }
+    },
+    {
+     "what": "size cap",
+     "citation": {
+      "page": 1,
+      "line": 109,
+      "page_end": 1,
+      "line_end": 109,
+      "quote": "single-family dwelling or 1,000 square feet, whichever is less."
+     }
+    },
+    {
+     "what": "no added parking",
+     "citation": {
+      "page": 1,
+      "line": 111,
+      "page_end": 1,
+      "line_end": 111,
+      "quote": "Require that a lot or parcel have additional parking to accommodate an"
+     }
+    },
+    {
+     "what": "impact fee cap",
+     "citation": {
+      "page": 1,
+      "line": 114,
+      "page_end": 1,
+      "line_end": 114,
+      "quote": "Assess development impact fees in excess of $250 on the construction"
+     }
+    }
+   ],
+   "reason": "A statewide municipal ADU rule with parking and fee limits for ADUs; the model has no ADU variant for West Virginia. Likely bias: down (more ADUs allowed by right in towns and cities from 2026).",
+   "bias": "down"
+  },
+  {
+   "id": "WV-SB782-2024",
+   "law": "SB 782 (2024), local permitting deadlines",
+   "citation": "Chapter 70, Acts, Regular Session, 2024 (SB 782); adds W. Va. Code §§ 8A-13-1 to 8A-13-4",
+   "session_law": "Chapter 70, Acts, Regular Session, 2024",
+   "status": "enacted",
+   "enacted": "2024-03-27",
+   "effective_date": "2024-06-02",
+   "effective_basis": "Passed March 4, 2024, in effect 90 days from passage (the text's own line), which is June 2, 2024. Approved by the governor March 27, 2024 (LegiScan record).",
+   "reach": "every governing body and planning commission of a municipality or county (statewide); not state agencies",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipal or county governing body or planning commission must approve or deny any request for a permit, license, variance or other prior approval for developing or improving property within 60 days of receiving it, or the request is approved; a denial must state its reasons in writing. The clock is extended to 60 days after any required state or federal approval, and an applicant may ask for an extension.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb782%20enr.htm&yr=2024&sesstype=RS&i=782",
+    "retrieved": "2026-12-13",
+    "sha256": "8535a1d747c1a18511e826708f70510adc34b98953ba88fc476557d075eae3cd",
+    "text_path": "bills/sources/WV_2024_SB782.txt",
+    "text_sha256": "e72e38b2c7b7d8fc25b405afb39f0cc726136ec2e220795a0ea33dcee977db20",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "60 day clock",
+     "citation": {
+      "page": 1,
+      "line": 85,
+      "page_end": 1,
+      "line_end": 85,
+      "quote": "must approve or deny the applicant's request within 60 days."
+     }
+    },
+    {
+     "what": "deemed approval",
+     "citation": {
+      "page": 1,
+      "line": 86,
+      "page_end": 1,
+      "line_end": 86,
+      "quote": "or deny the applicant's request within 60 days, then the request is approved."
+     }
+    },
+    {
+     "what": "scope",
+     "citation": {
+      "page": 1,
+      "line": 83,
+      "page_end": 1,
+      "line_end": 83,
+      "quote": "\"request\" means an application for a permit, license, variance, or any"
+     }
+    }
+   ],
+   "reason": "A statewide deemed approval clock on local development approvals; the model's approval clock lever has no West Virginia variant. Likely bias: down (faster local approvals from mid 2024).",
+   "bias": "down"
+  },
+  {
+   "id": "WV-HB3215-2023",
+   "law": "HB 3215 (2023), land use planning",
+   "citation": "Chapter 196, Acts, Regular Session, 2023 (HB 3215); amends W. Va. Code §§ 8A-1-2, 8A-2-7, 8A-4-2, 8A-5-1, 8A-5-3, 8A-5-6, 8A-5-8, 8A-8-4 and 8A-8-5",
+   "session_law": "Chapter 196, Acts, Regular Session, 2023",
+   "status": "enacted",
+   "enacted": "2023-03-23",
+   "effective_date": "2023-05-31",
+   "effective_basis": "Passed March 2, 2023, in effect ninety days from passage (the text's own line), which is May 31, 2023. Approved by the governor March 23, 2023 (LegiScan record).",
+   "reach": "every municipal, county, multicounty, regional and joint planning commission (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "As enacted, a planning commission may approve minor subdivisions and may let its staff approve them, approve preliminary plats that meet adopted final plat standards, and review major applications for completeness and changes, so long as staff review takes no longer than the commission's; staff must offer to meet a minor applicant within seven days and classify the proposal within ten days. A major application is reviewed for completeness within 45 days and heard within 45 days of being found complete. The enrolled text does not mark which of these words are new; the act's title says it clarifies the minor process and modifies the major approval process.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3215%20enr.htm&yr=2023&sesstype=RS&i=3215",
+    "retrieved": "2026-12-12",
+    "sha256": "f1ddf1ac6eaf57a32e1999ff3a27b8979c60eeaafa925cb502578f266effef8f",
+    "text_path": "bills/sources/WV_2023_HB3215.txt",
+    "text_sha256": "8fb59ef5288a4362abb4f3c373c0cd68bda36b254d2a46bc5b3f18c85aaebff9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "staff approval",
+     "citation": {
+      "page": 1,
+      "line": 167,
+      "page_end": 1,
+      "line_end": 167,
+      "quote": "The staff of a planning commission has the authority to approve a minor"
+     }
+    },
+    {
+     "what": "staff review time",
+     "citation": {
+      "page": 1,
+      "line": 170,
+      "page_end": 1,
+      "line_end": 170,
+      "quote": "That a staff review does not take longer than would a planning commission review."
+     }
+    },
+    {
+     "what": "act title",
+     "citation": {
+      "page": 1,
+      "line": 81,
+      "page_end": 1,
+      "line_end": 81,
+      "quote": "clarifying process for minor proposals; modifying provisions related to approval of major proposals;"
+     }
+    }
+   ],
+   "reason": "Local subdivision review steps; the model has no subdivision review lever. Likely bias: unknown (the enrolled text does not show which steps changed).",
+   "bias": "unknown"
+  },
+  {
+   "id": "WV-SB530-2024",
+   "law": "SB 530 (2024), county impact fee prerequisites",
+   "citation": "Chapter 65, Acts, Regular Session, 2024 (SB 530); amends W. Va. Code § 7-20-6",
+   "session_law": "Chapter 65, Acts, Regular Session, 2024",
+   "status": "enacted",
+   "enacted": "2024-03-22",
+   "effective_date": "2024-06-05",
+   "effective_basis": "Passed March 7, 2024, in effect 90 days from passage (the text's own line), which is June 5, 2024. Approved by the governor March 22, 2024 (LegiScan record).",
+   "reach": "every county that levies impact fees under W. Va. Code § 7-20 (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A county no longer has to draft and adopt a comprehensive zoning ordinance before it may levy impact fees for population growth and public services; it must still meet the growth test, adopt and update a countywide comprehensive plan, adopt a subdivision ordinance, keep a building permit system under the state building code and keep a capital improvement program.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb530%20enr.htm&yr=2024&sesstype=RS&i=530",
+    "retrieved": "2026-12-12",
+    "sha256": "5a4b668b09dde2a4c2a0b9629b87dcc044304bfe107bd94395a766ea13afaf03",
+    "text_path": "bills/sources/WV_2024_SB530.txt",
+    "text_sha256": "6b3f311089e2502a0a27b96b523f959638a68cb00403849ceda72b813f6d9aa3",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "act title",
+     "citation": {
+      "page": 1,
+      "line": 79,
+      "page_end": 1,
+      "line_end": 79,
+      "quote": "removing the requirement for counties to draft and adopt comprehensive zoning ordinances."
+     }
+    },
+    {
+     "what": "impact fee prerequisites",
+     "citation": {
+      "page": 1,
+      "line": 83,
+      "page_end": 1,
+      "line_end": 83,
+      "quote": "As a prerequisite to authorizing counties to levy impact fees related to"
+     }
+    }
+   ],
+   "reason": "Easier county impact fees on new homes; the model has no fee lever for West Virginia. Likely bias: up (a county may now charge fees without zoning, so leaving the act out overstates homes, slightly).",
+   "bias": "up"
+  },
+  {
+   "id": "WV-HB3036-2023",
+   "law": "HB 3036 (2023), BUILD WV Act districts and cost limit",
+   "citation": "Chapter 121, Acts, Regular Session, 2023 (HB 3036); amends W. Va. Code §§ 5B-2L-14 and 5B-2L-16",
+   "session_law": "Chapter 121, Acts, Regular Session, 2023",
+   "status": "enacted",
+   "enacted": "2023-03-29",
+   "effective_date": "2023-06-07",
+   "effective_basis": "Passed March 9, 2023, in effect ninety days from passage (the text's own line), which is June 7, 2023. Approved by the governor March 29, 2023 (LegiScan record).",
+   "reach": "BUILD WV districts and projects certified by the state (statewide); developers apply",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The number of certified BUILD WV districts is left to three cabinet secretaries, with housing needs among the criteria, subject to a $150 million cap on the approved costs of all projects in a fiscal year; a project must have approved costs of at least $3 million or at least six residential units or houses. The incentives a certified project receives are in other sections of the BUILD WV Act that this act does not print.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3036%20sub%20enr.htm&yr=2023&sesstype=RS&i=3036",
+    "retrieved": "2026-12-13",
+    "sha256": "d35a6876d3bb938a2ac7b78983f4cb002ff04a59ce894d9395b810a605be4e9b",
+    "text_path": "bills/sources/WV_2023_HB3036.txt",
+    "text_sha256": "e7c1b10fab10e5da398b5402824f37c25afe6e7e2ed6fbf29b5425e23488600f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "act title",
+     "citation": {
+      "page": 1,
+      "line": 84,
+      "page_end": 1,
+      "line_end": 84,
+      "quote": "removing the limit on the number of certified BUILD WV districts"
+     }
+    },
+    {
+     "what": "yearly cap",
+     "citation": {
+      "page": 1,
+      "line": 110,
+      "page_end": 1,
+      "line_end": 110,
+      "quote": "for all projects for any fiscal year shall not exceed $150 million."
+     }
+    },
+    {
+     "what": "six homes",
+     "citation": {
+      "page": 1,
+      "line": 110,
+      "page_end": 1,
+      "line_end": 110,
+      "quote": "the proposed project includes at least six residential units or houses."
+     }
+    }
+   ],
+   "reason": "A state certification program for housing projects; the model has no West Virginia funding variant, and the act does not state the incentive. Likely bias: down (small; more certified housing projects possible from 2023).",
+   "bias": "down"
+  },
+  {
+   "id": "WV-HB3443-2023",
+   "law": "HB 3443 (2023), state historic review of development",
+   "citation": "Chapter 197, Acts, Regular Session, 2023 (HB 3443); adds W. Va. Code § 29-1-15",
+   "session_law": "Chapter 197, Acts, Regular Session, 2023",
+   "status": "enacted",
+   "enacted": "2023-03-28",
+   "effective_date": "2023-06-09",
+   "effective_basis": "Passed March 11, 2023, in effect ninety days from passage (the text's own line), which is June 9, 2023. Approved by the governor March 28, 2023 (LegiScan record).",
+   "reach": "development reviewed by the State Historic Preservation Office or the Division of Culture and History (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Development or improvement on land that the State Historic Preservation Office or the Division of Culture and History reviews must be reviewed in the most expedient manner possible, the division may add no impediment beyond what federal law requires, and it may not comment on or regulate that activity, except for primacy or continued federal funding.",
+   "source": {
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=hb3443%20enr.htm&yr=2023&sesstype=RS&i=3443",
+    "retrieved": "2026-12-13",
+    "sha256": "fe7d621adcc1e707d1276dc60f236ad633d7aa0c9cb94c108425e343f0f4b24c",
+    "text_path": "bills/sources/WV_2023_HB3443.txt",
+    "text_sha256": "35cfe6cd3bcf1414871cb33ba655a6d56b6da747db4e3d6a2b72d779c0c33ee9",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "expedient review",
+     "citation": {
+      "page": 1,
+      "line": 83,
+      "page_end": 1,
+      "line_end": 83,
+      "quote": "shall be conducted in the most expedient manner possible."
+     }
+    },
+    {
+     "what": "no added impediment",
+     "citation": {
+      "page": 1,
+      "line": 83,
+      "page_end": 1,
+      "line_end": 83,
+      "quote": "The division shall not add any additional impediment to such review"
+     }
+    }
+   ],
+   "reason": "State historic review of development cut to the federal minimum; the model has no such lever, and few homes go through this review. Likely bias: down (very small).",
+   "bias": "down"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-13",
+  "checked": "All 1,227 passed titles read; every entry checked against the enrolled text for reach, mandate, dates (each 90 day count recomputed) and quotes, and the HTML of the amended sections checked for change marks, which it does not carry.",
+  "verdict": "passed",
+  "corrections": [
+   "Fetched and read the four operating budget bills, SB 587 of 2024 and SB 1 of 2026; none touches a housing lever, and the screen now says so",
+   "SB 659 basis: conflicting local rules are invalid on and after January 1, 2027, stated plainly"
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "partial_state_law",
+   "ledger_id": "WV-SB659-2026",
+   "differs": [
+    "Binds municipalities only; counties, which zone much of the state's unincorporated land, are not covered",
+    "One ADU by right on a single family lot, attached, detached or internal, no larger than 75 percent of the home or 1,000 square feet",
+    "In effect June 4, 2026, with conflicting local rules invalid from January 1, 2027; short term rental rules and water and sewer will serve letters may still apply"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "Committee Substitute for SB 659, 2026 Regular Session (enrolled); adds W. Va. Code §§ 8-40-1 to 8-40-3",
+   "effective_date": "2026-06-04",
+   "fetched": true,
+   "source_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659"
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SB 659 (2026) bars added parking only for an ADU; it does not remove or cap parking minimums."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. SB 659 (2026) caps impact and review fees only for an ADU, and SB 530 (2024) eases the county prerequisites for impact fees; neither cuts fees on homes generally."
+  },
+  "applied_laws": []
+ }
+}

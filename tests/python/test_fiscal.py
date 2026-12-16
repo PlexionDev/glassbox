@@ -277,7 +277,26 @@ def test_deterministic_small_run():
 def test_committed_output_reproduces(st):
     """The committed file is exactly what the committed inputs and runs give (Kansas: the quickest full rebuild)."""
     committed = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())
-    again = F.build(st, n=committed["draws"])
+    parts = ROOT / "outputs/fiscal_district_parts"
+    if "district_parts" in committed and (parts / "official_current" / f"district_parts_{st}.json").is_file():
+        # D-545: with the run's district parts (outputs/, made by pipeline/fiscal_parts.py), each district block must equal
+        # its committed district file, and the rest the committed output
+        again = F.build(st, n=committed["draws"], parts_dir=parts)
+        for key, sc in again["scenarios"].items():
+            blk = sc.pop("districts", None)
+            ref = committed["scenarios"][key].get("districts")
+            assert (blk is None) == (ref is None), key
+            if blk:
+                assert {"scenario": key, "state_fips": st, **blk} == json.loads((ROOT / ref["file"]).read_text())
+                sc["districts"] = ref
+    else:  # without the parts (a fresh checkout): everything but the district blocks
+        again = F.build(st, n=committed["draws"])
+        for sc in committed["scenarios"].values():
+            sc.pop("districts", None)
+        for k in ("district_parts", "built_by"):
+            committed.pop(k, None), again.pop(k, None)
+        committed["not_available"] = [x for x in committed["not_available"]]
+        again["not_available"] = [x for x in again["not_available"] if not x.startswith("Legislative district amounts")]
     assert json.dumps(again, sort_keys=True) == json.dumps(committed, sort_keys=True)
 
 
@@ -393,9 +412,21 @@ NUMBERS_SHA_C66453E4 = {  # D-406: re-pinned with OLD_NUMBERS_SHA at the freeze-
     # D-488 (sigma lane): re-pinned; σ's draws now centre on its fitted value, so every scenario's homes and the current-law
     # rate multipliers move in all three states. Was 7c44f606..., b924d224..., a03a8d09... and 4d5eb0bd..., 621e7226..., e6a30e2b...
     "42": "3e8ae91caa9e0a3ab016f45186c44002acfcb204cc8757395e818e1cec32bcd8",
-    "18": "72c200b46cd3a08951bc8df7e5fe0183d43556d1e2ec385c8fd19cfe0b4a9aa4",
-    "20": "441626314391499a5a97195a9498b482f7700a4906f5d4b62a64e5140e5ae90c",  # D-417: county sales tax from Publication KS-1700 (was 8c1d9c85..., Kansas income tax by both brackets after D-402)
+    "18": "dcb47e7f12b1a2735670869ad30b15064cf968ba50f39b15ca188f9ace443600",  # D-545: House and Senate district figures added (was 72c200b4..., which still holds without them)
+    "20": "99a59f5f5ba42ed60f921b4bf558ee37ab6a11261a638ec28da2ecd825a064c4",  # D-545: district figures added (was 44162631..., D-417, which still holds without them)
 }
+# D-545: the pins before the district figures were added; every earlier value is unchanged
+NUMBERS_SHA_BEFORE_DISTRICTS = {"18": "72c200b46cd3a08951bc8df7e5fe0183d43556d1e2ec385c8fd19cfe0b4a9aa4",
+                                "20": "441626314391499a5a97195a9498b482f7700a4906f5d4b62a64e5140e5ae90c"}
+
+
+@pytest.mark.parametrize("st", sorted(NUMBERS_SHA_BEFORE_DISTRICTS))
+def test_district_figures_leave_every_earlier_number_identical(st):
+    out = json.loads((ROOT / f"validation/fiscal/fiscal_{st}.json").read_text())
+    for sc in out["scenarios"].values():
+        sc.pop("districts", None)
+    out.pop("district_parts", None)
+    assert _numbers_sha(out) == NUMBERS_SHA_BEFORE_DISTRICTS[st]
 
 
 @pytest.mark.parametrize("st", ["42", "18", "20"])

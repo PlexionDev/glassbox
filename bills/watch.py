@@ -164,6 +164,7 @@ def parse_pa(xml_bytes: bytes) -> list[dict]:
             "chamber": "House" if body == "H" else "Senate",
             "last_action": re.sub(r"\s+,", ",", full[-1]) if full else None,
             "last_action_date": _pa_date(last.findtext("date")) if last is not None else None,
+            "introduced": _pa_date(acts[0].findtext("date")) if acts else None,
             "last_action_chamber": {"H": "House", "S": "Senate"}.get(last.get("actionChamber")) if last is not None else None,
             "printers_numbers": pns,
             "final": "enacted" if enacted else "vetoed" if vetoed else None,
@@ -733,6 +734,7 @@ def parse_ks(rows: list[dict], biennium: str) -> list[dict]:
             "status_text": x.get("STATUS"),
             "last_action": last.get("status"), "last_action_date": last.get("session_date"),
             "last_action_chamber": last.get("chamber"),
+            "introduced": hist[0].get("session_date") if hist else None,
             "printers_numbers": [], "final": "enacted" if state == "enacted" else "ended" if state == "dead" else None,
             "subjects": [], "url": KS_BILL.format(bien=biennium, no=no.lower()), "record_updated": None,
         })
@@ -795,6 +797,7 @@ def build_watch(abbr: str, records: list[dict], rule: dict, check: dict, previou
             if row[k] and any(p.search(row[k]) for p in strategy):
                 row[k], row["title_on_official_page"] = None, True
         row |= {"status": status, "no_final_action": open_, "last_action": r.get("last_action"), "last_action_date": r.get("last_action_date"),
+                **({"introduced": r["introduced"]} if r.get("introduced") else {}),
                 "printers_numbers": r.get("printers_numbers", []), "official_url": r["url"], "text_url": r.get("text_url"), "matched": why or ["encoded bill"],
                 **({"inline_text": r["inline_text"]} if r.get("inline_text") else {}),
                 "encoded": encoded.get(r["id"], {}).get("definition")}
@@ -1556,6 +1559,7 @@ def parse_openstates(bills: list[dict]) -> list[dict]:
             "title": re.sub(r"\s+", " ", b.get("title") or "").strip(), "plain_title": None,
             "sponsor": prime, "chamber": {"upper": "Senate", "lower": "House"}.get(org, "Legislature"),
             "last_action": b.get("latest_action_description"), "last_action_date": (b.get("latest_action_date") or "")[:10] or None,
+            "introduced": next(((a.get("date") or "")[:10] for a in acts if "introduction" in (a.get("classification") or [])), (acts[0].get("date") or "")[:10] if acts else None) or None,
             "last_action_chamber": None, "printers_numbers": [],
             "final": "enacted" if kinds & {"became-law", "executive-signature"} else "vetoed" if "executive-veto" in kinds else None,
             "subjects": list(b.get("subject") or []), "url": src or b.get("openstates_url"), "record_updated": b.get("updated_at"),

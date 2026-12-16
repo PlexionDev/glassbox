@@ -1,7 +1,7 @@
 {
  "decision": "D-362",
  "what": "Regeneration record (D-362, D-363): the published run files tied to a commit, the current freeze tag and the model code hash",
- "built_from_commit": "644af3ffd9dc4749fe40875d5b266146cab841b6",
+ "built_from_commit": "4a85dce58157e0a13ddff8fec2873b2affd6cd92",
  "model_code_sha256": "f8f9e6babeabb1b4",
  "tag": {
   "tag": "freeze-6",
@@ -19,12 +19,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ak_lenses.json",
+   "sha256": "831e9db59a7f69700fdbe6bd73ef541411b1b57cb21a308c3243d025fd98b9cc",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/al.json",
    "sha256": "f67a8c0d8026f37b67b4fbac07fc684a0a2e45522398e1e8161ae93bcff7d2a1",
    "run_id": "b648f28954af",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/al_lenses.json",
+   "sha256": "7153ba345a6ea75181f0acff352fc3e5bc658996ff515de143873c2e5b13b93b",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ar.json",
@@ -35,12 +47,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ar_lenses.json",
+   "sha256": "0fbc8054bff53b62a64c926aa74c544a1363ce5d91a51d82a7126b1bcbea6c01",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/az.json",
    "sha256": "4630b336305bb882931cce0d3f2533301ffe317af21f5987ab491f2d92dac7c3",
    "run_id": "0581c2f981da",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/az_lenses.json",
+   "sha256": "0a874ebbb2345f0a684793ff0ae1e32d452890824288eb7494cbbdf47b86fa6a",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ca.json",
@@ -51,12 +75,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ca_lenses.json",
+   "sha256": "a67e50e103fc6e602b6b49850e6f4ec953c126d2107563f119b5d57820e8ed20",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/co.json",
-   "sha256": "c534f86c80f1ae7f0472a528145672896601f349481e99acc428135460167db0",
-   "run_id": "52dae5bb451f",
+   "sha256": "123fdccffdb205552498b9f50c9aa709b68a7508d2d7b303220a0cf81c77fcfe",
+   "run_id": "03c54509952a",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/co_lenses.json",
+   "sha256": "cc1ba0fd9a1a08e7ea1bd10557420d4bfa4a243603c8260f3e786abeb288094e",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ct.json",
@@ -67,12 +103,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ct_lenses.json",
+   "sha256": "3bea66f50a43138d1e9a781ca6bdf4ac4ba5d918217a6a3a09816719c9c87486",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/dc.json",
    "sha256": "c95fdcef1110d0a9be4949534bfd1205aea84d7234cefb3759251a9c9e7dbec5",
    "run_id": "cadd3d97ab49",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/dc_lenses.json",
+   "sha256": "47a78ea9b750f0e93015d12dd9ef6e718fb1a59a8005259ed37aee48ced9657a",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/de.json",
@@ -83,12 +131,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/de_lenses.json",
+   "sha256": "88d0aea7c9aa48225af11427cdc10462ea898929e3f7f35a24843eec684bc8c2",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/fl.json",
-   "sha256": "edd834b53fe3e94fa0ad9a0374ae10f8c46043a0f50cbecbefa2a7e67ad7daa4",
-   "run_id": "966f1c917389",
+   "sha256": "5ac43a1c964bfb83351f939648f8a39e44d8a460fd5e758249cbb9258b6493c5",
+   "run_id": "2adc4f46e33e",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/fl_lenses.json",
+   "sha256": "21f92181c58f69bbe46e36a5c9e651f47845ee7e52639c11d0a2a68b45773cd8",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ga.json",
@@ -99,12 +159,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ga_lenses.json",
+   "sha256": "a922f2fde9d0a88db6d265f957ed09989b7f8b31fc3ff241241fcabe016b6b86",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/hi.json",
    "sha256": "591d4704f178e4fa29e6fc729dd19db4ee1cdfe1618649525f304d109e94a218",
    "run_id": "e4b7ce50e482",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/hi_lenses.json",
+   "sha256": "e74e4c200ad26a295d60c1dd9adae47dc1f09b295da3aa220300936e342fe31c",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ia.json",
@@ -115,6 +187,12 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ia_lenses.json",
+   "sha256": "b07e1f035e0bc03b44a27ea0f2309b27f40c546805a2313627ee7c301b13e2ca",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/id.json",
    "sha256": "cc5bc744db43f848e422aaf9b7e7c5764ae95f83d518ab2b6986b8ad8b281fba",
    "run_id": "e0fdc5a851b5",
@@ -123,12 +201,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/id_lenses.json",
+   "sha256": "3c0bf374323ed02d61e95dbc6dad6d2ca08666627d0b130a33ad5aabd0b99cdc",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/il.json",
    "sha256": "557bf72f4de508f340e5bb93b93b5a9e6663a5086cfc8afa35452152f9d26293",
    "run_id": "154fb9ac4228",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/il_lenses.json",
+   "sha256": "f7ef2a82c302192b3b08c6d0c4437acb6712b659b594d84b6ba37e4dc3760c16",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/in.json",
@@ -155,12 +245,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ky_lenses.json",
+   "sha256": "3c609e65772ec4aa3c854b79b489c3e0f478684cfb0d0011ac7e581392c2901b",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/la.json",
    "sha256": "ce0abcb2327a09c40b6953b33cfd70f6c3313b759030a92e753f56d52b3a37ea",
    "run_id": "5fcd1b1b81cd",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/la_lenses.json",
+   "sha256": "48d80793bac6929cffe9609b16e9695fc45b4decb810ef5ef2fb023b131fd07e",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/lever_pins_42.json",
@@ -177,6 +279,12 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ma_lenses.json",
+   "sha256": "489407e789b1afa630592075f2cbf847cc4912d8110bdb0f7d8ea23574be3a35",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/md.json",
    "sha256": "7c43778cb7b82dbea4be14cca79c40d5dca1ffd7278ce941ee6e33a64eeeea0c",
    "run_id": "a1aa8e2460c4",
@@ -185,12 +293,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/md_lenses.json",
+   "sha256": "c74dd8e5e1fd093812f082e70840797b780079ddf90d4b0bc585877c09fdca19",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/me.json",
-   "sha256": "fc46e69c2fc984d832505a1f978d84c867d98d29d2d3180ebedb548bcefb28db",
-   "run_id": "fab3e4ac5855",
+   "sha256": "fd1ed33c1dc0005061de9d566bfdb01f738f5fea493882f76722c3efe1ce879c",
+   "run_id": "0c67367fe078",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/me_lenses.json",
+   "sha256": "9cdae110d7f5f7246a90f93d6372cc61710dcbd9081c5660724f00ea0462234c",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/mi.json",
@@ -201,12 +321,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/mi_lenses.json",
+   "sha256": "a5766a2a38dfc202923f2284a838c3a60b879062ffc5b4a365437d697b003a2e",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/mn.json",
    "sha256": "cadde68d5918b1e43cecacbc9de53258a8a251e807faeb399699499e2a18ee91",
    "run_id": "b440b11aa117",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/mn_lenses.json",
+   "sha256": "9b871712fe76f257a93dba85ce7a5019abe45e06940b6e4a21a32f11a9a1e540",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/mo.json",
@@ -217,12 +349,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/mo_lenses.json",
+   "sha256": "d067bbcbd4b2ec6ac628f355f5f101dfa70f1887d75c4d4611fd660074a03fd2",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/ms.json",
    "sha256": "afe09da25b5c96e0ed87cb839aa8ae96dbfadcd1b2e832b0cf7e09865a51ab0a",
    "run_id": "365e90ed4941",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/ms_lenses.json",
+   "sha256": "ca24dc6347874127dff7ec2bf37919404d25e9b05ab61a347511babc7e9c4d8a",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/mt.json",
@@ -241,6 +385,12 @@
    ]
   },
   {
+   "file": "docs/generated/runs/nc_lenses.json",
+   "sha256": "ccddd9a2132080cafbfdbf1255fca4d5e8f696e0f603e563506b3170ec5d658a",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/nd.json",
    "sha256": "380a0aefafc629ea90470e399ef603d0320db4fa50d71d177a12f46e1bf67c1e",
    "run_id": "bdb297ff2047",
@@ -249,12 +399,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/nd_lenses.json",
+   "sha256": "774a8ba91d2cd2747a4527ff5c5d3f862fdbe1bff8d3c2fda48df9c2fa07a069",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/ne.json",
    "sha256": "680fcd6c8c55a2f1e93e55d7d895024d2f723b5dd5a70570be5eb4fe488c9245",
    "run_id": "0ca43cbddf2b",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/ne_lenses.json",
+   "sha256": "a898b42adeaba6231752d51129ebe742d0bc5233968a9ae3d19916a3859c5c82",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/nh.json",
@@ -279,12 +441,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/nj_lenses.json",
+   "sha256": "ed0708442c61c3ccb3a03555772a26a3dc2c989f653df72aade09a07a21d3dbc",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/nm.json",
    "sha256": "5556800b7ff2fb8f4017a6dc5e8432fd532dcbd8c5287444331bbefeee97598b",
    "run_id": "32538ebcb5a5",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/nm_lenses.json",
+   "sha256": "fe3d844d3e296ef3cf3254e4282bf500ccd5460ffae875aef1df42fe4c6bf499",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/nv.json",
@@ -295,6 +469,12 @@
    ]
   },
   {
+   "file": "docs/generated/runs/nv_lenses.json",
+   "sha256": "9f34d9212f5fbbc389a69cb8edc8ba74650fb6e96550a8494f0862eb6a51770c",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/ny.json",
    "sha256": "da6aaa6022d6f4b9921149e5f43aa8d458e41eb0c40421f1fb2abde25e4bf859",
    "run_id": "6be667c56ce1",
@@ -303,12 +483,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ny_lenses.json",
+   "sha256": "57b4ff9b5b5f3fcb1ddd2f3efcac79ef202acea1f7539c01b8cbf9ff976eb1f6",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/oh.json",
    "sha256": "8f8c003944d30e0d53c1c35cc1029156905b828b28a9e84c8b0f60034f0d7e54",
    "run_id": "4b96944ebbce",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/oh_lenses.json",
+   "sha256": "0bc12a1023c3e64bc3984fa8aa4076f3c632e40bf9212b3f17bf2b7eb3bfa357",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/ok.json",
@@ -325,6 +517,12 @@
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/or_lenses.json",
+   "sha256": "42569c3a5dac6edc887ec776eaf6b1d791cb4d0500f1629139894709d159aa58",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/pa.json",
@@ -395,12 +593,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/ri_lenses.json",
+   "sha256": "44aa8be819aac0d7077ac9c7a9cb810d76aa66dec4bc47be9abd5358863c38b7",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/sc.json",
    "sha256": "2f389ba85d77003b309bc04b02f9c0a6e19879da5720755fe631c7f9ccd95a52",
    "run_id": "ee71de7d2106",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/sc_lenses.json",
+   "sha256": "0fe2c9ddbfd03903a918a6a62b2cae9fdd57deca0d2648c2cb3438e1a8a7c0f3",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/sd.json",
@@ -411,12 +621,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/sd_lenses.json",
+   "sha256": "e795463b28a590b786a32fcd562839297333c4b690b7106c12c6e81894aaa29b",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/tn.json",
    "sha256": "ed9b60801df6c8d225573dcbf91de152a339a077fb8fc1909e30913e3d69fadb",
    "run_id": "c3f9cbb846e8",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/tn_lenses.json",
+   "sha256": "11543231b7597b8510f359f5902cc230bd429ebdcfbfb619b0111ca58e9b6bb1",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/tx.json",
@@ -427,12 +649,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/tx_lenses.json",
+   "sha256": "05093b6605ed98336ad85c7ec4c0456e031173c297c10c61e0750231b56e4279",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/ut.json",
    "sha256": "2d7e7f29665dda5ed330197eb97e6c4ea61a949f917db48848796827ca2da0a0",
    "run_id": "90218a9287ff",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/ut_lenses.json",
+   "sha256": "c2e37a3650dc6a87d973a9a9a787695195e0912dad27a01ef607cb266476b59c",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/va.json",
@@ -443,12 +677,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/va_lenses.json",
+   "sha256": "c8978f7ac129a0bb794708feebac68910bbd2084ffdfc4c3dc484dc4d4d92f5f",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/vt.json",
    "sha256": "9e7699ed62d1428f62a3ed3582f7e94607a285ae50f7d0894cb5d1f3b7421295",
    "run_id": "bc258627bdc3",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/vt_lenses.json",
+   "sha256": "e217013027889cf59e1f27e01a3ed554e256fa7783340c2c92da050f7da41ec3",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/wa.json",
@@ -459,12 +705,24 @@
    ]
   },
   {
+   "file": "docs/generated/runs/wa_lenses.json",
+   "sha256": "82b611b1ccf05430b26f453c8e6f7a3977ed6644313ee5f2afe7d183fae73f98",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/wi.json",
    "sha256": "37556317c01bbc1c7171d2937cc15575dc9bf41ce5cb512a1974f3e1d7aa6b8d",
    "run_id": "aca1c4cabfb0",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/wi_lenses.json",
+   "sha256": "326fe1e26b27e33560ce1056c0e8937b8758e88072c0a918d36ec75da4600c2c",
+   "run_id": null,
+   "model_code_sha256": []
   },
   {
    "file": "docs/generated/runs/wv.json",
@@ -475,16 +733,28 @@
    ]
   },
   {
+   "file": "docs/generated/runs/wv_lenses.json",
+   "sha256": "3d06e97fb641dc3021e12df99dcb86d1e28f9403f783105b109151d4f185063d",
+   "run_id": null,
+   "model_code_sha256": []
+  },
+  {
    "file": "docs/generated/runs/wy.json",
-   "sha256": "308ba47be4b575e8d38e0d969c4625b5e218de8efa5745e731c0386d140fe9ab",
-   "run_id": "b613aba3585f",
+   "sha256": "68ec9889ecdfa8322837d4cd912169ad621fbfbf552d716540834889489b2645",
+   "run_id": "33e0860836b3",
    "model_code_sha256": [
     "f8f9e6babeabb1b4"
    ]
+  },
+  {
+   "file": "docs/generated/runs/wy_lenses.json",
+   "sha256": "bc80d202c0185e9250557884db98f0e81a1e17c4c8013a8f6551826e74a33423",
+   "run_id": null,
+   "model_code_sha256": []
   }
  ],
  "bundles": {
-  "model_code_hashes": 17,
+  "model_code_hashes": 107,
   "distinct": [
    "f8f9e6babeabb1b4"
   ]

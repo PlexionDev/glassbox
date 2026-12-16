@@ -40,7 +40,7 @@ export function gradeFacts(dir: string, answers: J): { counties: { fitted: numbe
   const read = (f: string): J | null => (existsSync(join(dir, f)) ? JSON.parse(readFileSync(join(dir, f), "utf8")) as J : null);
   const panel = read("state_panel.json");
   let counties: { fitted: number; of: number } | null = null;
-  if (panel?.data_mode?.counties) counties = { fitted: Number(panel.data_mode.counties.fitted), of: Number(panel.data_mode.counties.state) };
+  if (panel?.data_mode?.counties) counties = { fitted: Number(panel.data_mode.counties.fitted), of: Number(panel.data_mode.counties.in_state) };
   else {
     const ws = read("workspace.json"), hist = read("history.json");
     if (ws && hist) counties = { fitted: Object.values(ws.counties as Record<string, J>).filter((c) => c.current?.five_year).length, of: Object.keys(hist.counties).length };

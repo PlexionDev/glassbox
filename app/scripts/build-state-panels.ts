@@ -116,10 +116,10 @@ export function gazetteerCounties(fips: string, text?: string): { geoid: string;
 }
 /**
  * D-432: what a county count on screen counts. The model fits the counties with a full permit history in its fit
- * window; the state may have more. state: the Gazetteer's count; fitted: the run's baseline counties; the rest are named
+ * window; the state may have more. in_state: the Gazetteer's count; fitted: the run's baseline counties; the rest are named
  * with the reason they are not fitted (a year missing from their permit history, or no rows in the permit files).
  */
-export interface CountyCoverage { state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string }
+export interface CountyCoverage { in_state: number; fitted: number; missing_year: string[]; no_permit_rows: string[]; source: string }
 export function countyCoverage(run: J, all: { geoid: string; name: string }[]): CountyCoverage {
   // D-488 (sigma lane, found by the regeneration): a statewide pseudo-county (geoid <state>000: permits the Census files
   // keep outside any county, as in Maine, Michigan, New Mexico and Oregon) is fitted but is not a county, so it is not counted
@@ -127,7 +127,7 @@ export function countyCoverage(run: J, all: { geoid: string; name: string }[]): 
   const excluded = run.excluded_counties as J[];
   const inRun = new Set([...fitted, ...excluded.map((c) => String(c.geoid))]);
   if (all.length && !fitted.every((g) => all.some((c) => c.geoid === g))) throw new Error("a fitted county is not in the Gazetteer");
-  return { state: all.length || inRun.size, fitted: fitted.length, missing_year: excluded.map((c) => String(c.name)),
+  return { in_state: all.length || inRun.size, fitted: fitted.length, missing_year: excluded.map((c) => String(c.name)),
     no_permit_rows: all.filter((c) => !inRun.has(c.geoid)).map((c) => c.name), source: GAZETTEER };
 }
 const names = (xs: string[]) => xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
@@ -141,12 +141,12 @@ export function notFittedText(cc: CountyCoverage): string {
 }
 /** "n of the 102 counties the model fits" (or "n of Kansas's 105 counties" when it fits them all), then what the rest are. */
 export function ofCounties(n: number, cc: CountyCoverage, name: string): string {
-  return cc.fitted === cc.state ? `${n} of ${name}'s ${cc.state} counties` : `${n} of the ${cc.fitted} counties the model fits`;
+  return cc.fitted === cc.in_state ? `${n} of ${name}'s ${cc.in_state} counties` : `${n} of the ${cc.fitted} counties the model fits`;
 }
 export function coverageSentence(cc: CountyCoverage, name: string): string {
-  if (cc.fitted === cc.state) return `The model fits all ${cc.state}.`;
-  const rest = cc.state - cc.fitted;
-  return `${name} has ${cc.state} counties; ${rest === 1 ? "one is" : `${rest} are`} not fitted: ${notFittedText(cc)}.`;
+  if (cc.fitted === cc.in_state) return `The model fits all ${cc.in_state}.`;
+  const rest = cc.in_state - cc.fitted;
+  return `${name} has ${cc.in_state} counties; ${rest === 1 ? "one is" : `${rest} are`} not fitted: ${notFittedText(cc)}.`;
 }
 
 export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], register: J[], cc?: CountyCoverage): J[] {
@@ -178,11 +178,11 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
   return [
     { id: "permits", input: "Building permits by county (the outcome measure and the current-law path)",
       available: "Census Building Permits Survey, county files 2000 to 2025 (public domain), every county.",
-      used: cov.fitted === cov.state ? `Fitted for all ${cov.state} of ${def.name}'s counties.` : `Fitted for ${nCounties} of ${def.name}'s ${cov.state} counties.`,
+      used: cov.fitted === cov.in_state ? `Fitted for all ${cov.in_state} of ${def.name}'s counties.` : `Fitted for ${nCounties} of ${def.name}'s ${cov.in_state} counties.`,
       counts: { fitted: { n: nCounties, of: nCounties + excluded.length, ptr: "/baseline/counties", field: "", values: [] } },
-      missing: cov.fitted === cov.state ? "None." : `${cov.state - cov.fitted} ${cov.state - cov.fitted === 1 ? "county is" : "counties are"} not fitted: ${notFittedText(cov)}.`,
-      filled: cov.fitted === cov.state ? "measured" : "not filled",
-      how: cov.fitted === cov.state ? "Measured for every county." : "Left out of the path and of every scenario, so the state totals leave out their permits (stated beside the totals)." },
+      missing: cov.fitted === cov.in_state ? "None." : `${cov.in_state - cov.fitted} ${cov.in_state - cov.fitted === 1 ? "county is" : "counties are"} not fitted: ${notFittedText(cov)}.`,
+      filled: cov.fitted === cov.in_state ? "measured" : "not filled",
+      how: cov.fitted === cov.in_state ? "Measured for every county." : "Left out of the path and of every scenario, so the state totals leave out their permits (stated beside the totals)." },
     { id: "eligible_lots", input: "Eligible single-family lots",
       available: usable.some((c) => c.data_type === "parcels") ? `Open statewide parcel layer: ${usable.filter((c) => c.data_type === "parcels").map((c) => c.title).join("; ")}.` : "No open parcel layer for the state (see the state's own data below).",
       used: `${ofCounties(lots.n, cov, def.name)} measured from open parcel counts; ${lotsNat.n} from the national estimate.`, counts: { measured: lots, borrowed: lotsNat },
@@ -221,7 +221,7 @@ export function dataPanel(run: J, def: StateDef, ledger: J, catalog: J[], regist
       filled: laws.length || aduLaw ? "measured" : "not filled",
       how: laws.length || aduLaw ? "Each law's effect comes from its own stored run, on the same simulated futures as the path; a law with no stored run shows no effect figure." : "Not filled: the path is the state's permit trend through 2025 and carries the laws in force in those years only implicitly." },
     { id: "demand", input: "Demand (jobs, labour force, vacancy, households)", available: "BLS QCEW and LAUS, Census ACS and population estimates (public domain), every county.",
-      used: cov.fitted === cov.state ? `All ${demand} counties.` : `The ${demand} counties the model fits.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
+      used: cov.fitted === cov.in_state ? `All ${demand} counties.` : `The ${demand} counties the model fits.`, missing: "None.", filled: "measured", how: "Measured for every county the run fits." },
     { id: "prices", input: "Home values, rents, property tax and insurance", available: "FHFA house price index, Census ACS values, rents and taxes paid, Treasury FIO insurance (public domain).",
       used: `${tax.length} counties with a value gap; each county's property tax rate is partly pooled with the state's (weight on its own rate stored per county).`,
       missing: "None at county level.", filled: "measured", how: "Measured; within-county land prices are not modelled (a stated limit)." },

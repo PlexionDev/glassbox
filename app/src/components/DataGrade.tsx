@@ -8,7 +8,7 @@
  * RangeHoldTable (D-535; econometrician item 5): how the state and county ranges held in calm and bust years, from
  * results already on record (app/lib/rangeHold.ts).
  */
-import { GRADE_RULE, GRADE_WORDS, gradeShort, paOnlyNote, type CoverageIndex, type DataGrade, type IndexState } from "../../lib/coverage.ts";
+import { GRADE_RULE, GRADE_WORDS, basisText, gradeShort, paOnlyNote, type CoverageIndex, type DataGrade, type IndexState } from "../../lib/coverage.ts";
 import type { DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { holdSummary, rangeHold } from "../../lib/rangeHold.ts";
 import { namedCodes } from "../../lib/plain.ts";
@@ -20,10 +20,11 @@ export function DataGradeCard({ name, abbr, grade }: { name: string; abbr: strin
     <section className="panel data-grade" aria-labelledby="grade-title" data-grade={grade.grade}>
       <h2 id="grade-title">Data grade {grade.grade}: {name}</h2>
       <p><strong>{gradeShort(grade)}</strong> ({GRADE_WORDS[grade.grade]}).</p>
+      <p data-grade-basis>Based on: {basisText(grade)}.</p>
       <div className="table-wrap"><table className="data-table">
         <caption>Local data under {name}'s figures</caption>
-        <thead><tr><th scope="col">Kind of local data</th><th scope="col">Under the figures?</th><th scope="col">What the files hold</th></tr></thead>
-        <tbody>{grade.layers.map((l) => <tr key={l.id} data-layer={l.id} data-status={l.status}><th scope="row">{l.label}</th><td>{MARK[l.status]}</td><td>{l.detail}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">What sits under the figures</th><th scope="col">Under the figures?</th><th scope="col">Counted in the grade?</th><th scope="col">What the files hold</th></tr></thead>
+        <tbody>{grade.layers.map((l) => <tr key={l.id} data-layer={l.id} data-status={l.status} data-counted={l.counted ? "yes" : "no"}><th scope="row">{l.label}</th><td>{MARK[l.status]}</td><td>{l.counted ? "Yes: local data" : "No: a result, not data"}</td><td>{l.detail}</td></tr>)}</tbody>
       </table></div>
       {abbr !== "PA" && <p data-pa-only>{paOnlyNote(name)}</p>}
       <p className="step-note">{GRADE_RULE}</p>
@@ -34,7 +35,7 @@ export function DataGradeCard({ name, abbr, grade }: { name: string; abbr: strin
 export function DataGradeTable({ index, base }: { index: CoverageIndex; base: string }) {
   const states = index.states.filter((s): s is IndexState & { grade: DataGrade } => !!s.grade);
   if (!states.length) return null;
-  const kinds = states[0]!.grade.layers.map((l) => ({ id: l.id, label: l.label }));
+  const kinds = states[0]!.grade.layers.map((l) => ({ id: l.id, label: l.counted ? l.label : `${l.label} (a result, not counted)` }));
   return (
     <section className="panel data-grades" aria-labelledby="grades-title" id="data-grades">
       <h2 id="grades-title">Data grades for every state with results</h2>
@@ -44,7 +45,7 @@ export function DataGradeTable({ index, base }: { index: CoverageIndex; base: st
         <thead><tr><th scope="col">State</th><th scope="col">Grade</th>{kinds.map((k) => <th scope="col" key={k.id}>{k.label}</th>)}</tr></thead>
         <tbody>{states.map((s) => <tr key={s.abbr} data-state={s.abbr} data-grade={s.grade.grade}>
           <th scope="row"><a href={s.abbr === "PA" ? `${base}workspace/?state=PA` : `${base}states/?state=${s.abbr}`}>{s.name}</a></th>
-          <td><strong>{s.grade.grade}</strong></td>
+          <td><strong>{s.grade.grade}</strong><br /><span className="step-note" data-grade-basis>{gradeShort(s.grade).replace(/^Data grade \w: /, "")}</span></td>
           {s.grade.layers.map((l) => <td key={l.id} title={l.detail}>{MARK[l.status]}</td>)}
         </tr>)}</tbody>
       </table></div>

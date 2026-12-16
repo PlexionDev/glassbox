@@ -1,0 +1,4325 @@
+{
+ "state": "NM",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-13T01:19:59Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=NM",
+   "accessed_utc": "2026-12-13T01:19:59Z",
+   "verdict": "read",
+   "bytes": 10612,
+   "sha256": "6fa3b1d24bc72c3bb8bab1637e9e6e5034dc29ee810f4e66271d89a13b80cbd9"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2030",
+   "accessed_utc": "2026-12-13T01:20:00Z",
+   "verdict": "read",
+   "bytes": 487276,
+   "sha256": "7120f4bce53588ab3b9c06dbed30fa93ca110089a619124faa5dff51f2324bb3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1700767",
+   "accessed_utc": "2026-12-13T01:20:01Z",
+   "verdict": "read",
+   "bytes": 4395,
+   "sha256": "bebcd9766d4e37904a9f742fe927e697e7d9b0b77c8fd57a7067909d6bdd2605"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2126",
+   "accessed_utc": "2026-12-13T01:20:02Z",
+   "verdict": "read",
+   "bytes": 278227,
+   "sha256": "19d45c6d043bc6700824ed605a54d971e33cc1a8b5ce08b7f110dc8c22e7d0d6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1823965",
+   "accessed_utc": "2026-12-13T01:20:03Z",
+   "verdict": "read",
+   "bytes": 15099,
+   "sha256": "c5d34a277fec3d280a9981ba57d81568df1522b66a040357597294427851e23b"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1828940",
+   "accessed_utc": "2026-12-13T01:20:04Z",
+   "verdict": "read",
+   "bytes": 7154,
+   "sha256": "286c85c5fe435bd3046b94473b3dfdb12215ee2625b02ef8d878cebea47626a3"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2150",
+   "accessed_utc": "2026-12-13T01:20:05Z",
+   "verdict": "read",
+   "bytes": 6306,
+   "sha256": "8f8a5d98f44673f2a042e9431c3e68af749f2e8c5cd8b27126b745921304a6ca"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2187",
+   "accessed_utc": "2026-12-13T01:20:06Z",
+   "verdict": "read",
+   "bytes": 486224,
+   "sha256": "7ea20993055fe32838050d3a421aa62828aba510d86f24ccbe950f02a482b71f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1952615",
+   "accessed_utc": "2026-12-13T01:20:07Z",
+   "verdict": "read",
+   "bytes": 15014,
+   "sha256": "76ac8ba72734a2bc3a50b142de4c424086c5b2884f44eea051a87d628fff7e76"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2227",
+   "accessed_utc": "2026-12-13T01:20:08Z",
+   "verdict": "read",
+   "bytes": 4120,
+   "sha256": "5441cbbaf65949f3c4b77b8e0825d4157cebd50a5ef985997bec8565461aa9f0"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2232",
+   "accessed_utc": "2026-12-13T01:20:09Z",
+   "verdict": "read",
+   "bytes": 994,
+   "sha256": "1a05b34ad364ce448d5e6c4f53e6769b78cc439901605903e1fcc765b87bb1c6"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2251",
+   "accessed_utc": "2026-12-13T01:20:10Z",
+   "verdict": "read",
+   "bytes": 294746,
+   "sha256": "1a441bef231458cb9a15d988f4d03be7009f2a8d353f05370cd112dd98b8df84"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2091311",
+   "accessed_utc": "2026-12-13T01:20:11Z",
+   "verdict": "read",
+   "bytes": 13442,
+   "sha256": "827e90dbe95736ad19ec4835c19e80896fad7a7bf84da047842e2e7da4da79f9"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 2030,
+   "name": "2023 Regular Session",
+   "year_start": 2023,
+   "year_end": 2023,
+   "special": false,
+   "verdict": "read",
+   "bills": 1084,
+   "title_screen_matches": 13,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 6",
+     "bill_id": 1704321,
+     "title": "Housing & Rent Changes",
+     "status": 1,
+     "passed": false,
+     "last_action": "HJC: Reported by committee with Do Pass recommendation with amendment(s)",
+     "last_action_date": "2023-03-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 241",
+     "bill_id": 1689120,
+     "title": "Construction Of Certain Dwelling Units",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HCPAC - Referrals: HCPAC/HCEDC",
+     "last_action_date": "2023-01-31",
+     "matched": [
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "HB 358",
+     "bill_id": 1700836,
+     "title": "Housing & Behavioral Health Svcs.",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HAFC - Referrals: HAFC",
+     "last_action_date": "2023-02-08",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 414",
+     "bill_id": 1707421,
+     "title": "Create Housing Department",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HGEIC - Referrals: HGEIC/HAFC",
+     "last_action_date": "2023-02-14",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 425",
+     "bill_id": 1707451,
+     "title": "Additional Housing Dwelling Units",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HGEIC - Referrals: HGEIC/HJC",
+     "last_action_date": "2023-02-14",
+     "matched": [
+      "title: dwelling units?",
+      "title: dwellings?",
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 140",
+     "bill_id": 1670119,
+     "title": "Nm Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "SHPAC: Reported by committee with Do Pass recommendation",
+     "last_action_date": "2023-01-30",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 162",
+     "bill_id": 1670150,
+     "title": "Behavioral Health Transitional Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "SHPAC: Reported by committee with Do Pass recommendation",
+     "last_action_date": "2023-02-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 298",
+     "bill_id": 1690830,
+     "title": "Mobile Home Park Act Changes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/SJC",
+     "last_action_date": "2023-02-01",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "SB 333",
+     "bill_id": 1695509,
+     "title": "Multigenerational Housing & Zoning",
+     "status": 1,
+     "passed": false,
+     "last_action": "SHPAC: Reported by committee with Do Pass recommendation",
+     "last_action_date": "2023-02-25",
+     "matched": [
+      "title: housing",
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 381",
+     "bill_id": 1700767,
+     "title": "Nm Housing Trust Fund Bonding",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor - Chapter 9 - Mar. 15",
+     "last_action_date": "2023-03-15",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 398",
+     "bill_id": 1702592,
+     "title": "Housing Authority Commissioner Employment",
+     "status": 5,
+     "passed": false,
+     "last_action": "Pocket Veto",
+     "last_action_date": "2023-03-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 411",
+     "bill_id": 1705750,
+     "title": "Housing & Rent Changes",
+     "status": 1,
+     "passed": false,
+     "last_action": "SHPAC: Reported by committee with Do Pass recommendation",
+     "last_action_date": "2023-03-02",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 495",
+     "bill_id": 1711781,
+     "title": "Affordable Housing Act Oversight",
+     "status": 1,
+     "passed": false,
+     "last_action": "SHPAC: Reported by committee with Do Pass recommendation",
+     "last_action_date": "2023-03-02",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 206,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1664721,
+     "title": "Feed Bill",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 1670080,
+     "title": "General Appropriation Act Of 2023",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 1684804,
+     "title": "Voting Rights Protections",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1681105,
+     "title": "Reproductive & Gender-affirming Health Care",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1676221,
+     "title": "Creative Industries Division In Edd",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 1654597,
+     "title": "Unlawful Access To Firearm By Minor",
+     "matched": false
+    },
+    {
+     "number": "HB 15",
+     "bill_id": 1711849,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1643170,
+     "title": "No Publication Required For Name Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 1643222,
+     "title": "Free Cultural Services For Foster Families",
+     "matched": false
+    },
+    {
+     "number": "HB 40",
+     "bill_id": 1645601,
+     "title": "Nontraditional Communication Registry",
+     "matched": false
+    },
+    {
+     "number": "HB 53",
+     "bill_id": 1651788,
+     "title": "Delivery Of Necessary Diabetic Resources",
+     "matched": false
+    },
+    {
+     "number": "HB 62",
+     "bill_id": 1651464,
+     "title": "Limit Car Sale Locations & Sellers",
+     "matched": false
+    },
+    {
+     "number": "HB 73",
+     "bill_id": 1657390,
+     "title": "Biomarker Testing Insurance Requirements",
+     "matched": false
+    },
+    {
+     "number": "HB 75",
+     "bill_id": 1657666,
+     "title": "Chiropractic Services Insurance Coverage",
+     "matched": false
+    },
+    {
+     "number": "HB 76",
+     "bill_id": 1657600,
+     "title": "Judicial Education Svcs Fund & Admin",
+     "matched": false
+    },
+    {
+     "number": "HB 78",
+     "bill_id": 1657530,
+     "title": "Aviation Fund Grt Distribution Sunset",
+     "matched": false
+    },
+    {
+     "number": "HB 79",
+     "bill_id": 1657460,
+     "title": "3-year Insurance Premium Rate Hearings",
+     "matched": false
+    },
+    {
+     "number": "HB 83",
+     "bill_id": 1659348,
+     "title": "Podiatry Licensure Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 90",
+     "bill_id": 1659046,
+     "title": "Controllable Electronic Records",
+     "matched": false
+    },
+    {
+     "number": "HB 106",
+     "bill_id": 1669857,
+     "title": "Increase Public Employee Pension Max",
+     "matched": false
+    },
+    {
+     "number": "HB 115",
+     "bill_id": 1670406,
+     "title": "Home Inspector Licensing Examination Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 116",
+     "bill_id": 1670755,
+     "title": "Active Duty Nat'l Guard As State Employees",
+     "matched": false
+    },
+    {
+     "number": "HB 130",
+     "bill_id": 1670371,
+     "title": "K-12 Plus Program",
+     "matched": false
+    },
+    {
+     "number": "HB 131",
+     "bill_id": 1669911,
+     "title": "Prosthetic & Custom Orthotic Device Coverage",
+     "matched": false
+    },
+    {
+     "number": "HB 134",
+     "bill_id": 1676243,
+     "title": "Menstrual Products In School Bathrooms",
+     "matched": false
+    },
+    {
+     "number": "HB 139",
+     "bill_id": 1676178,
+     "title": "Eliminating Court Fees",
+     "matched": false
+    },
+    {
+     "number": "HB 141",
+     "bill_id": 1676228,
+     "title": "Concerns Of Police Survivors License Plate",
+     "matched": false
+    },
+    {
+     "number": "HB 142",
+     "bill_id": 1676021,
+     "title": "Generating Facility And Mine Remediation",
+     "matched": false
+    },
+    {
+     "number": "HB 145",
+     "bill_id": 1676433,
+     "title": "Nmmi Legislative Scholarship Program",
+     "matched": false
+    },
+    {
+     "number": "HB 148",
+     "bill_id": 1676154,
+     "title": "Early Childhood Dept. Tribal Agreements",
+     "matched": false
+    },
+    {
+     "number": "HB 160",
+     "bill_id": 1676232,
+     "title": "Broadband Infrastructure",
+     "matched": false
+    },
+    {
+     "number": "HB 161",
+     "bill_id": 1676033,
+     "title": "Intertribal Indian Ceremonial Association",
+     "matched": false
+    },
+    {
+     "number": "HB 169",
+     "bill_id": 1678582,
+     "title": "Disclosure Of Legislative Ethics Complaints",
+     "matched": false
+    },
+    {
+     "number": "HB 170",
+     "bill_id": 1678694,
+     "title": "Telecomm Act \"cramming\" Definition",
+     "matched": false
+    },
+    {
+     "number": "HB 175",
+     "bill_id": 1678522,
+     "title": "Crime Reduction Act Changes & Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 179",
+     "bill_id": 1678670,
+     "title": "Filing Of Liens With Property Owner",
+     "matched": false
+    },
+    {
+     "number": "HB 180",
+     "bill_id": 1678418,
+     "title": "Electronic Storage Of State Records",
+     "matched": false
+    },
+    {
+     "number": "HB 181",
+     "bill_id": 1678595,
+     "title": "National Board Certified Program Units",
+     "matched": false
+    },
+    {
+     "number": "HB 182",
+     "bill_id": 1678729,
+     "title": "Add Camino Real As Official Spanish Paper",
+     "matched": false
+    },
+    {
+     "number": "HB 186",
+     "bill_id": 1680743,
+     "title": "Disabled Veteran Property Tax Proof",
+     "matched": false
+    },
+    {
+     "number": "HB 191",
+     "bill_id": 1686185,
+     "title": "Increase Early Childhood Fund Transfer",
+     "matched": false
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 1681166,
+     "title": "Forest Conservation Act Amendments",
+     "matched": false
+    },
+    {
+     "number": "HB 197",
+     "bill_id": 1681126,
+     "title": "Increase Free Fishing Days",
+     "matched": false
+    },
+    {
+     "number": "HB 198",
+     "bill_id": 1680789,
+     "title": "Career Tech Funds For Indian Ed Schools",
+     "matched": false
+    },
+    {
+     "number": "HB 199",
+     "bill_id": 1680868,
+     "title": "Increase School At-risk Index",
+     "matched": false
+    },
+    {
+     "number": "HB 201",
+     "bill_id": 1680546,
+     "title": "Extend Certain Board Sunset Dates",
+     "matched": false
+    },
+    {
+     "number": "HB 207",
+     "bill_id": 1683360,
+     "title": "Expand Human Rights Act Scope",
+     "matched": false
+    },
+    {
+     "number": "HB 209",
+     "bill_id": 1683431,
+     "title": "Health Professional Loan Repayment",
+     "matched": false
+    },
+    {
+     "number": "HB 226",
+     "bill_id": 1684646,
+     "title": "Instructional Materials & Procurement Code",
+     "matched": false
+    },
+    {
+     "number": "HB 228",
+     "bill_id": 1686231,
+     "title": "Improvement Special Assessment Act",
+     "matched": false
+    },
+    {
+     "number": "HB 229",
+     "bill_id": 1685993,
+     "title": "Insurance Adjuster Bond Exclusion",
+     "matched": false
+    },
+    {
+     "number": "HB 232",
+     "bill_id": 1685955,
+     "title": "Disclosure Of Certain Info",
+     "matched": false
+    },
+    {
+     "number": "HB 234",
+     "bill_id": 1686097,
+     "title": "Robbery & Organized Retail Crime",
+     "matched": false
+    },
+    {
+     "number": "HB 240",
+     "bill_id": 1689023,
+     "title": "Acequia & Community Ditch License Plates",
+     "matched": false
+    },
+    {
+     "number": "HB 250",
+     "bill_id": 1689162,
+     "title": "Corrections Of Real Property Recordings",
+     "matched": false
+    },
+    {
+     "number": "HB 253",
+     "bill_id": 1688828,
+     "title": "Nonprofit Gaming Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 255",
+     "bill_id": 1689148,
+     "title": "Employee Leasing Benefit Plans",
+     "matched": false
+    },
+    {
+     "number": "HB 262",
+     "bill_id": 1691128,
+     "title": "Transfer Connect Nm Grant Program",
+     "matched": false
+    },
+    {
+     "number": "HB 267",
+     "bill_id": 1691041,
+     "title": "Restricted License Experts",
+     "matched": false
+    },
+    {
+     "number": "HB 268",
+     "bill_id": 1689049,
+     "title": "Arroyo Hondo Arriba Land Grant",
+     "matched": false
+    },
+    {
+     "number": "HB 269",
+     "bill_id": 1691107,
+     "title": "Fed Info For Commercial Driver's Licenses",
+     "matched": false
+    },
+    {
+     "number": "HB 270",
+     "bill_id": 1691159,
+     "title": "Emergency Suspension Of Trucking Laws",
+     "matched": false
+    },
+    {
+     "number": "HB 274",
+     "bill_id": 1690953,
+     "title": "American Asian, Pac. Islander & Hawaiian Day",
+     "matched": false
+    },
+    {
+     "number": "HB 280",
+     "bill_id": 1691066,
+     "title": "American Indian Ed Tech Assistance Centers",
+     "matched": false
+    },
+    {
+     "number": "HB 287",
+     "bill_id": 1690981,
+     "title": "Driver Safety Awareness License Plates",
+     "matched": false
+    },
+    {
+     "number": "HB 299",
+     "bill_id": 1693658,
+     "title": "Elevator Safety Act",
+     "matched": false
+    },
+    {
+     "number": "HB 304",
+     "bill_id": 1696791,
+     "title": "Public Employee Retirement Needs Trusts",
+     "matched": false
+    },
+    {
+     "number": "HB 306",
+     "bill_id": 1696641,
+     "title": "Purchase Of Firearms For Another",
+     "matched": false
+    },
+    {
+     "number": "HB 314",
+     "bill_id": 1696650,
+     "title": "Cannabis Record Expungement",
+     "matched": false
+    },
+    {
+     "number": "HB 337",
+     "bill_id": 1698554,
+     "title": "Early Childhood Dept. Background Checks",
+     "matched": false
+    },
+    {
+     "number": "HB 353",
+     "bill_id": 1698478,
+     "title": "South Campus Tax Increment Development Dist.",
+     "matched": false
+    },
+    {
+     "number": "HB 357",
+     "bill_id": 1700662,
+     "title": "Law Enforcement Workforce Building Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 360",
+     "bill_id": 1702503,
+     "title": "National Ffa License Plate Support",
+     "matched": false
+    },
+    {
+     "number": "HB 364",
+     "bill_id": 1702440,
+     "title": "Alcohol Delivery, Licenses & Ad Money",
+     "matched": false
+    },
+    {
+     "number": "HB 366",
+     "bill_id": 1702538,
+     "title": "Additional Disabled Veteran License Plates",
+     "matched": false
+    },
+    {
+     "number": "HB 368",
+     "bill_id": 1702618,
+     "title": "Pass-through Entity Tax Credit",
+     "matched": false
+    },
+    {
+     "number": "HB 370",
+     "bill_id": 1702610,
+     "title": "Surprise Billing Protection Act Sunset Date",
+     "matched": false
+    },
+    {
+     "number": "HB 377",
+     "bill_id": 1704444,
+     "title": "Tourism Dept. Marketing Excellence Bureau",
+     "matched": false
+    },
+    {
+     "number": "HB 379",
+     "bill_id": 1704218,
+     "title": "Local Gov't & Refrigerant Use Bans",
+     "matched": false
+    },
+    {
+     "number": "HB 384",
+     "bill_id": 1704262,
+     "title": "Social Worker & Veterinarian Licensure",
+     "matched": false
+    },
+    {
+     "number": "HB 389",
+     "bill_id": 1705759,
+     "title": "No Id Card Fee For Homeless Individuals",
+     "matched": false
+    },
+    {
+     "number": "HB 395",
+     "bill_id": 1705767,
+     "title": "Dev. Disability Support Provider Employees",
+     "matched": false
+    },
+    {
+     "number": "HB 400",
+     "bill_id": 1705772,
+     "title": "State-administered Health Coverage Plan",
+     "matched": false
+    },
+    {
+     "number": "HB 401",
+     "bill_id": 1705773,
+     "title": "Rename Technology For Education Act",
+     "matched": false
+    },
+    {
+     "number": "HB 407",
+     "bill_id": 1707445,
+     "title": "Disposition Of Deceased Next Of Kin",
+     "matched": false
+    },
+    {
+     "number": "HB 411",
+     "bill_id": 1707472,
+     "title": "Engineer & Surveyor Licensure",
+     "matched": false
+    },
+    {
+     "number": "HB 424",
+     "bill_id": 1707442,
+     "title": "Apprenticeship Council Appointive Authority",
+     "matched": false
+    },
+    {
+     "number": "HB 446",
+     "bill_id": 1709624,
+     "title": "Long-term Care Facility Dementia Training",
+     "matched": false
+    },
+    {
+     "number": "HB 449",
+     "bill_id": 1711582,
+     "title": "Displaced Worker Eligibility",
+     "matched": false
+    },
+    {
+     "number": "HB 459",
+     "bill_id": 1711549,
+     "title": "Horse Breeder Fee Distributions",
+     "matched": false
+    },
+    {
+     "number": "HB 462",
+     "bill_id": 1711613,
+     "title": "Nuisance Penalties & Procedures",
+     "matched": false
+    },
+    {
+     "number": "HB 466",
+     "bill_id": 1711383,
+     "title": "Ethics Commission Jurisdiction",
+     "matched": false
+    },
+    {
+     "number": "HB 481",
+     "bill_id": 1711320,
+     "title": "Align School Reading Materials",
+     "matched": false
+    },
+    {
+     "number": "HB 505",
+     "bill_id": 1711695,
+     "title": "Capital Outlay Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 525",
+     "bill_id": 1711804,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "HB 527",
+     "bill_id": 1711868,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "HB 533",
+     "bill_id": 1711802,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "HB 547",
+     "bill_id": 1711834,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1664708,
+     "title": "Regional Water System Resiliency",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 1664627,
+     "title": "Family Income Index Distributions Flexibility",
+     "matched": false
+    },
+    {
+     "number": "SB 4",
+     "bill_id": 1664727,
+     "title": "Healthy Universal School Meals",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 1664715,
+     "title": "Hermits Peak-calf Canyon Fire Recovery Funds",
+     "matched": false
+    },
+    {
+     "number": "SB 7",
+     "bill_id": 1669883,
+     "title": "Rural Health Care Delivery Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1678370,
+     "title": "Create Legacy Permanent Funds",
+     "matched": false
+    },
+    {
+     "number": "SB 13",
+     "bill_id": 1707427,
+     "title": "Reproductive Health Provider Protections",
+     "matched": false
+    },
+    {
+     "number": "SB 16",
+     "bill_id": 1705770,
+     "title": "Create Health Care Authority Department",
+     "matched": false
+    },
+    {
+     "number": "SB 17",
+     "bill_id": 1705753,
+     "title": "Dental Insurance Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 19",
+     "bill_id": 1680877,
+     "title": "Law Enforcement & Public Safety Telecomm",
+     "matched": false
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 1664683,
+     "title": "Educational Retirement Board Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 21",
+     "bill_id": 1664576,
+     "title": "Prohibit Prescribed Burning During Red Flags",
+     "matched": false
+    },
+    {
+     "number": "SB 26",
+     "bill_id": 1664657,
+     "title": "Excess Oil & Gas Funds To Severance Tax Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 1664733,
+     "title": "Medical And Geriatric Parole",
+     "matched": false
+    },
+    {
+     "number": "SB 31",
+     "bill_id": 1664695,
+     "title": "Guardianship Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 35",
+     "bill_id": 1664601,
+     "title": "Anesthesiologist Assistants Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 41",
+     "bill_id": 1666756,
+     "title": "Local Telecomm Carrier Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 1667373,
+     "title": "Intimidation Of Election Officials",
+     "matched": false
+    },
+    {
+     "number": "SB 47",
+     "bill_id": 1666776,
+     "title": "Driver\u2019s License Suspension Penalties",
+     "matched": false
+    },
+    {
+     "number": "SB 50",
+     "bill_id": 1684669,
+     "title": "Right To Repair Act",
+     "matched": false
+    },
+    {
+     "number": "SB 51",
+     "bill_id": 1667250,
+     "title": "Cost-sharing Contributions For Prescriptions",
+     "matched": false
+    },
+    {
+     "number": "SB 53",
+     "bill_id": 1666941,
+     "title": "Storage Of Certain Radioactive Waste",
+     "matched": false
+    },
+    {
+     "number": "SB 58",
+     "bill_id": 1666689,
+     "title": "Interstate Stream Commission Members",
+     "matched": false
+    },
+    {
+     "number": "SB 64",
+     "bill_id": 1666507,
+     "title": "No Life Sentence For Juveniles",
+     "matched": false
+    },
+    {
+     "number": "SB 68",
+     "bill_id": 1666484,
+     "title": "Electronic Motor Vehicle Documents",
+     "matched": false
+    },
+    {
+     "number": "SB 69",
+     "bill_id": 1667494,
+     "title": "Electric-assisted Bicycle Definitions",
+     "matched": false
+    },
+    {
+     "number": "SB 71",
+     "bill_id": 1667188,
+     "title": "Organ Donation Discrimination",
+     "matched": false
+    },
+    {
+     "number": "SB 72",
+     "bill_id": 1667393,
+     "title": "Create Wildlife Corridors Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 81",
+     "bill_id": 1666546,
+     "title": "Immunization Info Certification",
+     "matched": false
+    },
+    {
+     "number": "SB 92",
+     "bill_id": 1667023,
+     "title": "Pharmacist Scope Of Practice",
+     "matched": false
+    },
+    {
+     "number": "SB 102",
+     "bill_id": 1670225,
+     "title": "Improper Use Of Travel Lane",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1670188,
+     "title": "Pharmacists & Pas As Health Care Practioners",
+     "matched": false
+    },
+    {
+     "number": "SB 107",
+     "bill_id": 1670296,
+     "title": "Custody Hearings Within 72 Hours",
+     "matched": false
+    },
+    {
+     "number": "SB 120",
+     "bill_id": 1670000,
+     "title": "Open Enrollment For Military Children",
+     "matched": false
+    },
+    {
+     "number": "SB 131",
+     "bill_id": 1669966,
+     "title": "Public School Funding Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 132",
+     "bill_id": 1670828,
+     "title": "Sti Prevention & Treatment",
+     "matched": false
+    },
+    {
+     "number": "SB 133",
+     "bill_id": 1670680,
+     "title": "Catalytic Converter Sales Records",
+     "matched": false
+    },
+    {
+     "number": "SB 143",
+     "bill_id": 1670056,
+     "title": "Nonprofit Gaming Machine Payouts",
+     "matched": false
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 1670044,
+     "title": "Santa Fe State Office Building",
+     "matched": false
+    },
+    {
+     "number": "SB 145",
+     "bill_id": 1670780,
+     "title": "State Police Retirement Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 146",
+     "bill_id": 1670363,
+     "title": "Tax Administration Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 147",
+     "bill_id": 1670688,
+     "title": "Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 153",
+     "bill_id": 1670181,
+     "title": "Publication Of Supplemental Appropriations",
+     "matched": false
+    },
+    {
+     "number": "SB 155",
+     "bill_id": 1669866,
+     "title": "Use Of Telecomm Fund For Broadband",
+     "matched": false
+    },
+    {
+     "number": "SB 160",
+     "bill_id": 1670425,
+     "title": "Transfer Transportation Functions From Prc",
+     "matched": false
+    },
+    {
+     "number": "SB 168",
+     "bill_id": 1676186,
+     "title": "Death Pronouncements By Nurses",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 1678344,
+     "title": "Acequia Fund For Disaster Response",
+     "matched": false
+    },
+    {
+     "number": "SB 180",
+     "bill_id": 1676056,
+     "title": "Election Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 181",
+     "bill_id": 1676096,
+     "title": "Opioid Antagonist Warning Requirements",
+     "matched": false
+    },
+    {
+     "number": "SB 188",
+     "bill_id": 1676191,
+     "title": "Official State Aroma",
+     "matched": false
+    },
+    {
+     "number": "SB 192",
+     "bill_id": 1676083,
+     "title": "Additional Appropriations & Confidentiality",
+     "matched": false
+    },
+    {
+     "number": "SB 200",
+     "bill_id": 1678712,
+     "title": "Regional Water Project Procurement",
+     "matched": false
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 1678660,
+     "title": "County Hospital Gross Receipts Tax",
+     "matched": false
+    },
+    {
+     "number": "SB 206",
+     "bill_id": 1678353,
+     "title": "Forestry Division Procurement Exemption",
+     "matched": false
+    },
+    {
+     "number": "SB 210",
+     "bill_id": 1681066,
+     "title": "Nat'l Guard Death Benefit Act",
+     "matched": false
+    },
+    {
+     "number": "SB 215",
+     "bill_id": 1680944,
+     "title": "Establish Crime Of Bestiality",
+     "matched": false
+    },
+    {
+     "number": "SB 216",
+     "bill_id": 1680889,
+     "title": "Bankruptcy Exemptions",
+     "matched": false
+    },
+    {
+     "number": "SB 219",
+     "bill_id": 1680911,
+     "title": "College Student Athlete Endorsements",
+     "matched": false
+    },
+    {
+     "number": "SB 223",
+     "bill_id": 1681023,
+     "title": "Child Support Schedule Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 224",
+     "bill_id": 1680724,
+     "title": "Medicaid As Mandatory Medical Child Support",
+     "matched": false
+    },
+    {
+     "number": "SB 232",
+     "bill_id": 1681221,
+     "title": "Health Insurer Provider Info & Reimbursement",
+     "matched": false
+    },
+    {
+     "number": "SB 240",
+     "bill_id": 1681148,
+     "title": "Tax Exempt Organization Tax Audits",
+     "matched": false
+    },
+    {
+     "number": "SB 242",
+     "bill_id": 1680897,
+     "title": "Medical Cannabis Id And Renewal",
+     "matched": false
+    },
+    {
+     "number": "SB 245",
+     "bill_id": 1680599,
+     "title": "Rural Emergency Hospital Licensure",
+     "matched": false
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 1683307,
+     "title": "Uniform Law On Notarial Acts",
+     "matched": false
+    },
+    {
+     "number": "SB 248",
+     "bill_id": 1683342,
+     "title": "Probate Court Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 250",
+     "bill_id": 1683563,
+     "title": "Firefighter Survivor Benefits",
+     "matched": false
+    },
+    {
+     "number": "SB 251",
+     "bill_id": 1683582,
+     "title": "Metro Development Act Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 260",
+     "bill_id": 1683235,
+     "title": "Developmental Disability References",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 1686212,
+     "title": "Equine Definition",
+     "matched": false
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 1686197,
+     "title": "Health Insurance Mental Health Coverage",
+     "matched": false
+    },
+    {
+     "number": "SB 280",
+     "bill_id": 1685999,
+     "title": "Cybersecurity Act",
+     "matched": false
+    },
+    {
+     "number": "SB 302",
+     "bill_id": 1691010,
+     "title": "Judicial Standards Commission Oversight",
+     "matched": false
+    },
+    {
+     "number": "SB 307",
+     "bill_id": 1690861,
+     "title": "Licensed Teacher Prep Affordability",
+     "matched": false
+    },
+    {
+     "number": "SB 309",
+     "bill_id": 1691073,
+     "title": "Capital Outlay Reauthorizations",
+     "matched": false
+    },
+    {
+     "number": "SB 310",
+     "bill_id": 1690897,
+     "title": "Crisis Triage Centers",
+     "matched": false
+    },
+    {
+     "number": "SB 315",
+     "bill_id": 1693840,
+     "title": "Interstate Compact On Child Placement",
+     "matched": false
+    },
+    {
+     "number": "SB 324",
+     "bill_id": 1695658,
+     "title": "County Assessor Certification Pay",
+     "matched": false
+    },
+    {
+     "number": "SB 327",
+     "bill_id": 1695554,
+     "title": "Approval Of Econ Development Projects",
+     "matched": false
+    },
+    {
+     "number": "SB 332",
+     "bill_id": 1695672,
+     "title": "Nmfa Public Project Revolving Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "SB 335",
+     "bill_id": 1695572,
+     "title": "Delay Part Of Local Election Act",
+     "matched": false
+    },
+    {
+     "number": "SB 336",
+     "bill_id": 1695580,
+     "title": "Use Of Racetrack Funds For Insurance",
+     "matched": false
+    },
+    {
+     "number": "SB 337",
+     "bill_id": 1695536,
+     "title": "Water Security Planning Act",
+     "matched": false
+    },
+    {
+     "number": "SB 351",
+     "bill_id": 1696572,
+     "title": "Legislative Council Members In Interim Comms",
+     "matched": false
+    },
+    {
+     "number": "SB 364",
+     "bill_id": 1698525,
+     "title": "Legislative Stationery Prohibitions",
+     "matched": false
+    },
+    {
+     "number": "SB 368",
+     "bill_id": 1698708,
+     "title": "Law Enforcement Body Cam Exceptions",
+     "matched": false
+    },
+    {
+     "number": "SB 378",
+     "bill_id": 1700584,
+     "title": "Severance Tax Fund Minimum Distribution",
+     "matched": false
+    },
+    {
+     "number": "SB 381",
+     "bill_id": 1700767,
+     "title": "Nm Housing Trust Fund Bonding",
+     "matched": true
+    },
+    {
+     "number": "SB 383",
+     "bill_id": 1700846,
+     "title": "Public Ed. Background Check Process",
+     "matched": false
+    },
+    {
+     "number": "SB 388",
+     "bill_id": 1700855,
+     "title": "Age Limit For Children In Custody",
+     "matched": false
+    },
+    {
+     "number": "SB 389",
+     "bill_id": 1700734,
+     "title": "Tourism Dept. Sports Authority Division",
+     "matched": false
+    },
+    {
+     "number": "SB 392",
+     "bill_id": 1702584,
+     "title": "Game & Fish Outdoor Youth Programs",
+     "matched": false
+    },
+    {
+     "number": "SB 396",
+     "bill_id": 1702627,
+     "title": "Motorcycle Registration Fee & Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 397",
+     "bill_id": 1702565,
+     "title": "School-based Health Centers",
+     "matched": false
+    },
+    {
+     "number": "SB 402",
+     "bill_id": 1704373,
+     "title": "Nmfa Venture Capital Program",
+     "matched": false
+    },
+    {
+     "number": "SB 417",
+     "bill_id": 1705749,
+     "title": "Teacher Vocational Ed Licensure Track",
+     "matched": false
+    },
+    {
+     "number": "SB 423",
+     "bill_id": 1705760,
+     "title": "Nmfa Operating Capital",
+     "matched": false
+    },
+    {
+     "number": "SB 425",
+     "bill_id": 1705762,
+     "title": "County Detention Facility Treatment Programs",
+     "matched": false
+    },
+    {
+     "number": "SB 433",
+     "bill_id": 1707448,
+     "title": "Expand Rural Air Passenger Capacity",
+     "matched": false
+    },
+    {
+     "number": "SB 442",
+     "bill_id": 1707478,
+     "title": "Increase Elected Official Salaries",
+     "matched": false
+    },
+    {
+     "number": "SB 450",
+     "bill_id": 1709636,
+     "title": "School Coach Cpr & Aed Training",
+     "matched": false
+    },
+    {
+     "number": "SB 452",
+     "bill_id": 1709684,
+     "title": "Broadband Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 468",
+     "bill_id": 1709643,
+     "title": "Dolores Huerta Day",
+     "matched": false
+    },
+    {
+     "number": "SB 471",
+     "bill_id": 1711299,
+     "title": "Refusal Of End-of-life Options Act",
+     "matched": false
+    },
+    {
+     "number": "SB 474",
+     "bill_id": 1711633,
+     "title": "School District In-lieu-of-taxes Payments",
+     "matched": false
+    },
+    {
+     "number": "SB 485",
+     "bill_id": 1711441,
+     "title": "Non-emergency Medical Transportation",
+     "matched": false
+    },
+    {
+     "number": "SB 491",
+     "bill_id": 1711532,
+     "title": "Health Premium Tax For Law Enforcement",
+     "matched": false
+    },
+    {
+     "number": "SB 523",
+     "bill_id": 1711593,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2126,
+   "name": "2024 Regular Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 658,
+   "title_screen_matches": 11,
+   "passed_matches": 2,
+   "matches": [
+    {
+     "number": "HB 139",
+     "bill_id": 1821672,
+     "title": "Recruitment & Retention Housing Loans For Svc",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-18",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 1823965,
+     "title": "Housing Fund & Changes",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor - Chapter 8 - Feb. 28",
+     "last_action_date": "2024-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 202",
+     "bill_id": 1824073,
+     "title": "Zoning Of Child Care Homes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-22",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "HB 260",
+     "bill_id": 1829678,
+     "title": "Mfa Affordable Housing Study",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 261",
+     "bill_id": 1829676,
+     "title": "Affordable Housing Tax Credit Change",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-26",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 7",
+     "bill_id": 1817638,
+     "title": "Nm Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 31",
+     "bill_id": 1817093,
+     "title": "Mfa Affordable Housing Act Funds",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-23",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 71",
+     "bill_id": 1819260,
+     "title": "Create Office Of Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-02-08",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 207",
+     "bill_id": 1827271,
+     "title": "Lodgers' Tax, Affordable Housing & Rentals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-24",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 212",
+     "bill_id": 1828879,
+     "title": "Regional Affordable Housing Plans",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2024-01-25",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 216",
+     "bill_id": 1828940,
+     "title": "Nmfa Affordable Housing Projects",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor - Chapter 15 - Feb. 28",
+     "last_action_date": "2024-02-28",
+     "matched": [
+      "title: housing"
+     ]
+    }
+   ],
+   "passed_bills": 69,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1817001,
+     "title": "Feed Bill",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 1821691,
+     "title": "General Appropriation Act Of 2024",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1798451,
+     "title": "Workforce Development & Apprenticeship Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1811755,
+     "title": "Health Care Affordability Fund Distribution",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 1798463,
+     "title": "Public Project Revolving Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 29",
+     "bill_id": 1798432,
+     "title": "Public Project Fund Appropriations",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1798450,
+     "title": "Prescription Drug Price Transparency Act",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 1798431,
+     "title": "Clean Transportation Fuel Standards",
+     "matched": false
+    },
+    {
+     "number": "HB 91",
+     "bill_id": 1810223,
+     "title": "Geothermal Resources Project Funds",
+     "matched": false
+    },
+    {
+     "number": "HB 98",
+     "bill_id": 1810295,
+     "title": "Accounts For Disabled Eligibility",
+     "matched": false
+    },
+    {
+     "number": "HB 129",
+     "bill_id": 1813127,
+     "title": "Firearm Sale Waiting Period Crimes",
+     "matched": false
+    },
+    {
+     "number": "HB 141",
+     "bill_id": 1821519,
+     "title": "Supreme Court Justice Salary Increase",
+     "matched": false
+    },
+    {
+     "number": "HB 148",
+     "bill_id": 1821601,
+     "title": "Water Project Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 151",
+     "bill_id": 1821515,
+     "title": "Post-secondary Affirmative Consent Policies",
+     "matched": false
+    },
+    {
+     "number": "HB 165",
+     "bill_id": 1821802,
+     "title": "Pharmacy Provider Reimbursement",
+     "matched": false
+    },
+    {
+     "number": "HB 171",
+     "bill_id": 1821615,
+     "title": "School Graduation Requirements",
+     "matched": false
+    },
+    {
+     "number": "HB 177",
+     "bill_id": 1821562,
+     "title": "Nm Match Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 181",
+     "bill_id": 1821505,
+     "title": "Life & Health Insurance Guaranty Act Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 182",
+     "bill_id": 1824028,
+     "title": "Election Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 193",
+     "bill_id": 1824261,
+     "title": "Law Enforcement Retention Disbursements",
+     "matched": false
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 1823965,
+     "title": "Housing Fund & Changes",
+     "matched": true
+    },
+    {
+     "number": "HB 196",
+     "bill_id": 1824217,
+     "title": "Gov't Accountability Trust & Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 207",
+     "bill_id": 1825867,
+     "title": "Public School Capital Outlay Grants",
+     "matched": false
+    },
+    {
+     "number": "HB 211",
+     "bill_id": 1825815,
+     "title": "Water Project Prioritization",
+     "matched": false
+    },
+    {
+     "number": "HB 232",
+     "bill_id": 1827502,
+     "title": "Infrastructure Planning & Dev. Division",
+     "matched": false
+    },
+    {
+     "number": "HB 236",
+     "bill_id": 1827476,
+     "title": "Public Safety Retirees Returning To Work",
+     "matched": false
+    },
+    {
+     "number": "HB 239",
+     "bill_id": 1827298,
+     "title": "Cannabis As Prison Contraband",
+     "matched": false
+    },
+    {
+     "number": "HB 251",
+     "bill_id": 1828884,
+     "title": "Special License Plate Procedures",
+     "matched": false
+    },
+    {
+     "number": "HB 252",
+     "bill_id": 1828827,
+     "title": "Adjust Income Tax Brackets",
+     "matched": false
+    },
+    {
+     "number": "HB 253",
+     "bill_id": 1828789,
+     "title": "Capital Outlay Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 270",
+     "bill_id": 1831000,
+     "title": "Higher Ed Tech Enhancement Fund Provisions",
+     "matched": false
+    },
+    {
+     "number": "HB 298",
+     "bill_id": 1832543,
+     "title": "Service Members Suicide Prevention",
+     "matched": false
+    },
+    {
+     "number": "HB 302",
+     "bill_id": 1834329,
+     "title": "Dept. Of Defense Military Recommendations",
+     "matched": false
+    },
+    {
+     "number": "HB 303",
+     "bill_id": 1834455,
+     "title": "Tanf Funds Workforce Pilot Program",
+     "matched": false
+    },
+    {
+     "number": "HB 308",
+     "bill_id": 1834532,
+     "title": "General Obligation Bonds",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1815279,
+     "title": "Firearms Near Polling Places",
+     "matched": false
+    },
+    {
+     "number": "SB 6",
+     "bill_id": 1821629,
+     "title": "Cannabis Regulation Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 14",
+     "bill_id": 1827379,
+     "title": "Health Care Authority",
+     "matched": false
+    },
+    {
+     "number": "SB 15",
+     "bill_id": 1827389,
+     "title": "Health Care Consolidation Oversight Act",
+     "matched": false
+    },
+    {
+     "number": "SB 17",
+     "bill_id": 1829693,
+     "title": "Health Care Delivery & Access Act",
+     "matched": false
+    },
+    {
+     "number": "SB 37",
+     "bill_id": 1816548,
+     "title": "Meat Inspection Act",
+     "matched": false
+    },
+    {
+     "number": "SB 76",
+     "bill_id": 1819143,
+     "title": "School Local Share Adjustment Waiver",
+     "matched": false
+    },
+    {
+     "number": "SB 88",
+     "bill_id": 1819430,
+     "title": "Electronic Driver's License Credentials",
+     "matched": false
+    },
+    {
+     "number": "SB 96",
+     "bill_id": 1821092,
+     "title": "Increase Attempted Murder Penalty",
+     "matched": false
+    },
+    {
+     "number": "SB 106",
+     "bill_id": 1821336,
+     "title": "Declaration Of Independence Anniversary",
+     "matched": false
+    },
+    {
+     "number": "SB 108",
+     "bill_id": 1821459,
+     "title": "Distribution To Election Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 116",
+     "bill_id": 1821354,
+     "title": "Tobacco Fund Is Not A Reserve Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 127",
+     "bill_id": 1824019,
+     "title": "Professional Psychologist Act Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 128",
+     "bill_id": 1823943,
+     "title": "State Fire Retirement",
+     "matched": false
+    },
+    {
+     "number": "SB 135",
+     "bill_id": 1824198,
+     "title": "Step Therapy Guidelines",
+     "matched": false
+    },
+    {
+     "number": "SB 137",
+     "bill_id": 1823980,
+     "title": "School Board Training",
+     "matched": false
+    },
+    {
+     "number": "SB 142",
+     "bill_id": 1824057,
+     "title": "Behavioral Health Facility Notification",
+     "matched": false
+    },
+    {
+     "number": "SB 148",
+     "bill_id": 1823973,
+     "title": "Tax & Fee Admin Fees",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 1824003,
+     "title": "Premium Tax To Emergency Services Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 1824050,
+     "title": "Cyfd Investigations & Background Checks",
+     "matched": false
+    },
+    {
+     "number": "SB 153",
+     "bill_id": 1824116,
+     "title": "Early Childhood Fund Transfers",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 1824079,
+     "title": "Higher Education Trust Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 161",
+     "bill_id": 1824178,
+     "title": "Acute Care Facilities Subsidies",
+     "matched": false
+    },
+    {
+     "number": "SB 165",
+     "bill_id": 1824231,
+     "title": "Legislative Retirement Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 1825825,
+     "title": "Land & Water Conservation Fund Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 176",
+     "bill_id": 1825961,
+     "title": "Athletic Competition Act Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 216",
+     "bill_id": 1828940,
+     "title": "Nmfa Affordable Housing Projects",
+     "matched": true
+    },
+    {
+     "number": "SB 230",
+     "bill_id": 1829701,
+     "title": "Disclosure Of Certain Health Info",
+     "matched": false
+    },
+    {
+     "number": "SB 236",
+     "bill_id": 1830851,
+     "title": "Metro Development Project Grt Increments",
+     "matched": false
+    },
+    {
+     "number": "SB 239",
+     "bill_id": 1830898,
+     "title": "Lottery & Opportunity Scholarship Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 241",
+     "bill_id": 1830750,
+     "title": "Aging Dept. Background Checks",
+     "matched": false
+    },
+    {
+     "number": "SB 246",
+     "bill_id": 1832306,
+     "title": "Capital Outlay Reauthorizations",
+     "matched": false
+    },
+    {
+     "number": "SB 271",
+     "bill_id": 1834520,
+     "title": "Repeat Felony Offender No Bond Hold",
+     "matched": false
+    },
+    {
+     "number": "SB 275",
+     "bill_id": 1834441,
+     "title": "Capital Outlay Projects",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2150,
+   "name": "2024 1st Special Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": true,
+   "verdict": "read",
+   "bills": 16,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 1,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1884564,
+     "title": "Feed Bill, Fire Relief & Court Treatment",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2187,
+   "name": "2025 Regular Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": false,
+   "verdict": "read",
+   "bills": 1182,
+   "title_screen_matches": 31,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 43",
+     "bill_id": 1902989,
+     "title": "Housing Income To Rent Screening Calculations",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HCPAC - Referrals: HCPAC/HGEIC",
+     "last_action_date": "2025-01-22",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 88",
+     "bill_id": 1916203,
+     "title": "Electric Vehicle Charging Station Zoning Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HTPWC - Referrals: HTPWC/HJC",
+     "last_action_date": "2025-01-23",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "HB 135",
+     "bill_id": 1928392,
+     "title": "Housing Study Requirement For Leda Funds",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HRDLC - Referrals: HRDLC/HCEDC",
+     "last_action_date": "2025-01-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 325",
+     "bill_id": 1963119,
+     "title": "Housing Construction Tax Credit",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-02-27",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 338",
+     "bill_id": 1963186,
+     "title": "Housing Construction Curriculum",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HEC - Referrals: HEC/HAFC",
+     "last_action_date": "2025-02-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 420",
+     "bill_id": 1967765,
+     "title": "Housing Stabilization Program",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-01",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 426",
+     "bill_id": 1970116,
+     "title": "Mobile Home Park Sale Notices",
+     "status": 2,
+     "passed": false,
+     "last_action": "Sent to SJC - Referrals: SJC",
+     "last_action_date": "2025-03-17",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "HB 448",
+     "bill_id": 1972930,
+     "title": "Office Of Housing Planning & Production",
+     "status": 2,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-17",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 453",
+     "bill_id": 1974017,
+     "title": "Housing Creditworthiness Assistance Program",
+     "status": 2,
+     "passed": false,
+     "last_action": "Withdrawn from committee or daily calendar for subsequent action",
+     "last_action_date": "2025-03-21",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 529",
+     "bill_id": 1978166,
+     "title": "Funding For Housing Civil Legal Services",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HJC - Referrals: HJC/HAFC",
+     "last_action_date": "2025-02-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 554",
+     "bill_id": 1978403,
+     "title": "Residential Home Building Authorization",
+     "status": 2,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC",
+     "last_action_date": "2025-03-11",
+     "matched": [
+      "title: homes? (?:builders?|building|construction)"
+     ]
+    },
+    {
+     "number": "HB 561",
+     "bill_id": 1978334,
+     "title": "Migrant Worker Housing Requirements",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to HHHC - Referrals: HHHC/HJC",
+     "last_action_date": "2025-02-20",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 571",
+     "bill_id": 1978204,
+     "title": "Building Housing Communities",
+     "status": 5,
+     "passed": false,
+     "last_action": "Pocket Veto",
+     "last_action_date": "2025-03-18",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 112",
+     "bill_id": 1938557,
+     "title": "Higher Ed Housing Facility Property Tax",
+     "status": 2,
+     "passed": false,
+     "last_action": "Failed to Pass in House",
+     "last_action_date": "2025-03-21",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 1942969,
+     "title": "Affordable Housing Act Funding",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 145",
+     "bill_id": 1943022,
+     "title": "Housing Trust Fund & Affordable Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 186",
+     "bill_id": 1947389,
+     "title": "Multifamily Housing Valuation",
+     "status": 1,
+     "passed": false,
+     "last_action": "Failed to Pass in the Senate, Bill Has Died",
+     "last_action_date": "2025-03-04",
+     "matched": [
+      "title: housing",
+      "title: multifamily"
+     ]
+    },
+    {
+     "number": "SB 205",
+     "bill_id": 1949368,
+     "title": "State Office Of Housing Planning & Production",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-06",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 223",
+     "bill_id": 1951134,
+     "title": "Housing Study For Leda Support",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/STBTC",
+     "last_action_date": "2025-01-31",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 232",
+     "bill_id": 1951150,
+     "title": "Abq Affordable Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 267",
+     "bill_id": 1952615,
+     "title": "Housing Application Fees",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor - Chapter 122 - Apr. 8",
+     "last_action_date": "2025-04-08",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 1952590,
+     "title": "Veteran Transitional Housing",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-02-12",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 293",
+     "bill_id": 1958211,
+     "title": "Housing Study For Some Development Projects",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/STBTC",
+     "last_action_date": "2025-02-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 310",
+     "bill_id": 1963298,
+     "title": "Building & Zoning Changes",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/SJC",
+     "last_action_date": "2025-02-07",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 312",
+     "bill_id": 1963020,
+     "title": "Zoning Decision Appeals",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/SJC",
+     "last_action_date": "2025-02-07",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 313",
+     "bill_id": 1963054,
+     "title": "No Parking Mandates",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/SJC",
+     "last_action_date": "2025-02-07",
+     "matched": [
+      "title: parking (?:requirements?|minimums?|mandates?)"
+     ]
+    },
+    {
+     "number": "SB 320",
+     "bill_id": 1963067,
+     "title": "Mobile Home Replacement Initiatives",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-12",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "SB 350",
+     "bill_id": 1965492,
+     "title": "Housing Support Needs & Stabilization",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-05",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 422",
+     "bill_id": 1972651,
+     "title": "Affordable Housing Organization Support",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2025-03-08",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SB 446",
+     "bill_id": 1976214,
+     "title": "Research Zoning Matters Speakers",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to SHPAC - Referrals: SHPAC/SFC",
+     "last_action_date": "2025-02-19",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 451",
+     "bill_id": 1976094,
+     "title": "Minimum Building Code Requirements",
+     "status": 1,
+     "passed": false,
+     "last_action": "Sent to STBTC - Referrals: STBTC/SJC",
+     "last_action_date": "2025-02-19",
+     "matched": [
+      "title: building codes?"
+     ]
+    }
+   ],
+   "passed_bills": 160,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1933030,
+     "title": "Feed Bill",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 1933085,
+     "title": "General Appropriation Act Of 2025",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1967957,
+     "title": "Office Of Child Advocate Act",
+     "matched": false
+    },
+    {
+     "number": "HB 6",
+     "bill_id": 1931954,
+     "title": "Irb Project Minimum Wage",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1964164,
+     "title": "Criminal Competency & Treatment",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1936321,
+     "title": "Rld Cannabis Enforcement",
+     "matched": false
+    },
+    {
+     "number": "HB 12",
+     "bill_id": 1903195,
+     "title": "Extreme Risk Firearm Protection Order Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 19",
+     "bill_id": 1904792,
+     "title": "Trade Ports Development Act",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1964415,
+     "title": "Technology & Innovation Division",
+     "matched": false
+    },
+    {
+     "number": "HB 24",
+     "bill_id": 1901138,
+     "title": "Community Governance Attorneys Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 1903223,
+     "title": "Public Project Fund Appropriations",
+     "matched": false
+    },
+    {
+     "number": "HB 47",
+     "bill_id": 1903169,
+     "title": "Veteran Property Tax Exemptions",
+     "matched": false
+    },
+    {
+     "number": "HB 54",
+     "bill_id": 1907913,
+     "title": "Defibrillators In Every High School",
+     "matched": false
+    },
+    {
+     "number": "HB 56",
+     "bill_id": 1907806,
+     "title": "Medicaid Reimbursements For Birth Centers",
+     "matched": false
+    },
+    {
+     "number": "HB 63",
+     "bill_id": 1908355,
+     "title": "Public School Funding Formula Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 66",
+     "bill_id": 1909516,
+     "title": "Workers' Compensation Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 69",
+     "bill_id": 1909805,
+     "title": "Loan Forgiveness Multiplier Act",
+     "matched": false
+    },
+    {
+     "number": "HB 71",
+     "bill_id": 1916101,
+     "title": "Early Childhood Ed & Care Fund Transfers",
+     "matched": false
+    },
+    {
+     "number": "HB 78",
+     "bill_id": 1912019,
+     "title": "Prohibit Discrimination Against 340b Entities",
+     "matched": false
+    },
+    {
+     "number": "HB 89",
+     "bill_id": 1916602,
+     "title": "Graduate Scholarship Act Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 91",
+     "bill_id": 1918835,
+     "title": "Public Utility Rate Structures",
+     "matched": false
+    },
+    {
+     "number": "HB 93",
+     "bill_id": 1918722,
+     "title": "Advanced Grid Technology Plans",
+     "matched": false
+    },
+    {
+     "number": "HB 99",
+     "bill_id": 1922294,
+     "title": "Nonrepairable Vehicle Certificates",
+     "matched": false
+    },
+    {
+     "number": "HB 101",
+     "bill_id": 1922304,
+     "title": "Firearm At Polling Place For Law Enforcement",
+     "matched": false
+    },
+    {
+     "number": "HB 102",
+     "bill_id": 1922824,
+     "title": "Violent Felonies For Meritorious Deduction",
+     "matched": false
+    },
+    {
+     "number": "HB 113",
+     "bill_id": 1925065,
+     "title": "Animal Welfare Program And Trust Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 117",
+     "bill_id": 1928547,
+     "title": "Death Certificate By Physician Assistant",
+     "matched": false
+    },
+    {
+     "number": "HB 128",
+     "bill_id": 1928344,
+     "title": "Nmfa Local Solar Access Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 131",
+     "bill_id": 1928997,
+     "title": "Caregiver Background Checks",
+     "matched": false
+    },
+    {
+     "number": "HB 137",
+     "bill_id": 1928366,
+     "title": "Strategic Water Supply Act",
+     "matched": false
+    },
+    {
+     "number": "HB 140",
+     "bill_id": 1944751,
+     "title": "\"hazardous Waste Constituent\" Definition",
+     "matched": false
+    },
+    {
+     "number": "HB 156",
+     "bill_id": 1944741,
+     "title": "Increase Educational Salaries",
+     "matched": false
+    },
+    {
+     "number": "HB 157",
+     "bill_id": 1945061,
+     "title": "New School Licenses",
+     "matched": false
+    },
+    {
+     "number": "HB 158",
+     "bill_id": 1944840,
+     "title": "Military Base Planning & Impact Act",
+     "matched": false
+    },
+    {
+     "number": "HB 159",
+     "bill_id": 1944583,
+     "title": "Energy Project Siting & Military Bases",
+     "matched": false
+    },
+    {
+     "number": "HB 161",
+     "bill_id": 1944995,
+     "title": "State Park Day Passes For Veterans",
+     "matched": false
+    },
+    {
+     "number": "HB 167",
+     "bill_id": 1944683,
+     "title": "Higher Ed. Payment For Certain Tests",
+     "matched": false
+    },
+    {
+     "number": "HB 171",
+     "bill_id": 1945012,
+     "title": "Pharmacy Custodial Care Facilities",
+     "matched": false
+    },
+    {
+     "number": "HB 172",
+     "bill_id": 1944924,
+     "title": "\"new Mexico Red & Green Chile Month\"",
+     "matched": false
+    },
+    {
+     "number": "HB 174",
+     "bill_id": 1944892,
+     "title": "Pharmacy Reimbursement For Certain Plans",
+     "matched": false
+    },
+    {
+     "number": "HB 175",
+     "bill_id": 1944900,
+     "title": "Forest & Watershed Buffer Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 178",
+     "bill_id": 1944685,
+     "title": "Nursing Practice Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 192",
+     "bill_id": 1946555,
+     "title": "Digital Trunked Radio System Subscriber Fees",
+     "matched": false
+    },
+    {
+     "number": "HB 195",
+     "bill_id": 1947259,
+     "title": "School Nurse Salary Tiers & Minimums",
+     "matched": false
+    },
+    {
+     "number": "HB 197",
+     "bill_id": 1947273,
+     "title": "Expand \"silver Alert\" Definition",
+     "matched": false
+    },
+    {
+     "number": "HB 206",
+     "bill_id": 1946971,
+     "title": "Nmfa Water Project Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 212",
+     "bill_id": 1947084,
+     "title": "Per- & Poly-flouroalkyl Protection Act",
+     "matched": false
+    },
+    {
+     "number": "HB 214",
+     "bill_id": 1946796,
+     "title": "Doula Credentialing & Access Act",
+     "matched": false
+    },
+    {
+     "number": "HB 218",
+     "bill_id": 1947098,
+     "title": "Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 233",
+     "bill_id": 1949466,
+     "title": "Diabetic Foot Ulcer Equipment Coverage",
+     "matched": false
+    },
+    {
+     "number": "HB 240",
+     "bill_id": 1952427,
+     "title": "Drinking Water System Grants & Loans",
+     "matched": false
+    },
+    {
+     "number": "HB 244",
+     "bill_id": 1952703,
+     "title": "Magistrate Judge Minimum Age",
+     "matched": false
+    },
+    {
+     "number": "HB 251",
+     "bill_id": 1955088,
+     "title": "Ed. Retirement Beneficiary Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 252",
+     "bill_id": 1955362,
+     "title": "Kinship Caregiver Support Pilot Program",
+     "matched": false
+    },
+    {
+     "number": "HB 281",
+     "bill_id": 1957783,
+     "title": "Hair Braiding Licensure",
+     "matched": false
+    },
+    {
+     "number": "HB 291",
+     "bill_id": 1958050,
+     "title": "Recycling & State's Circular Economy",
+     "matched": false
+    },
+    {
+     "number": "HB 295",
+     "bill_id": 1957699,
+     "title": "Tax On Property Owned By Nm Reta",
+     "matched": false
+    },
+    {
+     "number": "HB 296",
+     "bill_id": 1957894,
+     "title": "Public Accountant Licensure Requirements",
+     "matched": false
+    },
+    {
+     "number": "HB 298",
+     "bill_id": 1957577,
+     "title": "Local Government Official Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 308",
+     "bill_id": 1957593,
+     "title": "Remove Mrgcd From Local Election Act",
+     "matched": false
+    },
+    {
+     "number": "HB 323",
+     "bill_id": 1963169,
+     "title": "Engineer Licensure",
+     "matched": false
+    },
+    {
+     "number": "HB 336",
+     "bill_id": 1963036,
+     "title": "Certain Retirees Returning To Work",
+     "matched": false
+    },
+    {
+     "number": "HB 340",
+     "bill_id": 1963101,
+     "title": "Dna Of Certain Offenders In Codis",
+     "matched": false
+    },
+    {
+     "number": "HB 352",
+     "bill_id": 1965695,
+     "title": "Close & Relocate Certain Magistrate Courts",
+     "matched": false
+    },
+    {
+     "number": "HB 357",
+     "bill_id": 1965598,
+     "title": "Mi Via Waiver Pgm. Provider Gross Receipts",
+     "matched": false
+    },
+    {
+     "number": "HB 361",
+     "bill_id": 1965570,
+     "title": "Emnrd Conversion Of Certain Wells",
+     "matched": false
+    },
+    {
+     "number": "HB 368",
+     "bill_id": 1965454,
+     "title": "High Wage Jobs Tax Credit \"threshold Job\"",
+     "matched": false
+    },
+    {
+     "number": "HB 398",
+     "bill_id": 1967825,
+     "title": "Hmo & Contract Provider Exam Time Lines",
+     "matched": false
+    },
+    {
+     "number": "HB 402",
+     "bill_id": 1967726,
+     "title": "Health Insurance Provider Info Loading",
+     "matched": false
+    },
+    {
+     "number": "HB 431",
+     "bill_id": 1972671,
+     "title": "Appointment Of Watershed Boards",
+     "matched": false
+    },
+    {
+     "number": "HB 439",
+     "bill_id": 1972756,
+     "title": "Public Safety Telecommunicator Cpr Training",
+     "matched": false
+    },
+    {
+     "number": "HB 450",
+     "bill_id": 1972780,
+     "title": "Capital Outlay Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 456",
+     "bill_id": 1974113,
+     "title": "Architect & Engineering Svcs. & Construction",
+     "matched": false
+    },
+    {
+     "number": "HB 458",
+     "bill_id": 1973961,
+     "title": "Carbon Dioxide Storage Stewardship Act",
+     "matched": false
+    },
+    {
+     "number": "HB 468",
+     "bill_id": 1974061,
+     "title": "Retiring Of State Flags",
+     "matched": false
+    },
+    {
+     "number": "HB 487",
+     "bill_id": 1978184,
+     "title": "Protection Of Hispanic Education",
+     "matched": false
+    },
+    {
+     "number": "HB 493",
+     "bill_id": 1978236,
+     "title": "Public Finance Accountability Act",
+     "matched": false
+    },
+    {
+     "number": "HB 532",
+     "bill_id": 1978490,
+     "title": "Student Water Safety Guidance",
+     "matched": false
+    },
+    {
+     "number": "HB 553",
+     "bill_id": 1978450,
+     "title": "Timber Grading Act",
+     "matched": false
+    },
+    {
+     "number": "HB 586",
+     "bill_id": 1978443,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "HB 618",
+     "bill_id": 1978428,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 1933275,
+     "title": "Behavioral Health Trust Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 1933184,
+     "title": "Behavioral Health Reform & Investment Act",
+     "matched": false
+    },
+    {
+     "number": "SB 5",
+     "bill_id": 1933260,
+     "title": "Game Commission Reform",
+     "matched": false
+    },
+    {
+     "number": "SB 7",
+     "bill_id": 1932073,
+     "title": "Storm Water Service As Municipal Utility",
+     "matched": false
+    },
+    {
+     "number": "SB 8",
+     "bill_id": 1932612,
+     "title": "Veterinary Medical Loan Repayment Pgm",
+     "matched": false
+    },
+    {
+     "number": "SB 9",
+     "bill_id": 1931776,
+     "title": "Pipeline Safety Act Violations Civil Penalty",
+     "matched": false
+    },
+    {
+     "number": "SB 11",
+     "bill_id": 1932551,
+     "title": "Anti-distraction Policy In Schools",
+     "matched": false
+    },
+    {
+     "number": "SB 16",
+     "bill_id": 1932369,
+     "title": "Non-major Party Voters In Primary Elections",
+     "matched": false
+    },
+    {
+     "number": "SB 19",
+     "bill_id": 1932792,
+     "title": "Boards Of Regents Training Requirements",
+     "matched": false
+    },
+    {
+     "number": "SB 21",
+     "bill_id": 1933109,
+     "title": "Pollutant Discharge Elimination System Act",
+     "matched": false
+    },
+    {
+     "number": "SB 23",
+     "bill_id": 1931834,
+     "title": "Oil & Gas Royalty Rate Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 31",
+     "bill_id": 1950948,
+     "title": "Zero-interest Natural Disaster Loans",
+     "matched": false
+    },
+    {
+     "number": "SB 33",
+     "bill_id": 1942979,
+     "title": "Wildfire Prepared Act",
+     "matched": false
+    },
+    {
+     "number": "SB 36",
+     "bill_id": 1945090,
+     "title": "Sensitive Personal Information Nondisclosure",
+     "matched": false
+    },
+    {
+     "number": "SB 37",
+     "bill_id": 1949155,
+     "title": "Strategic Water Reserve Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 39",
+     "bill_id": 1962831,
+     "title": "Add Classes To Prior Authorization Drugs",
+     "matched": false
+    },
+    {
+     "number": "SB 41",
+     "bill_id": 1963152,
+     "title": "Turquoise Alert System",
+     "matched": false
+    },
+    {
+     "number": "SB 42",
+     "bill_id": 1967578,
+     "title": "Comprehensive Addiction And Recovery Pgm",
+     "matched": false
+    },
+    {
+     "number": "SB 45",
+     "bill_id": 1936255,
+     "title": "County Health Care Assistance Fund Use",
+     "matched": false
+    },
+    {
+     "number": "SB 47",
+     "bill_id": 1935535,
+     "title": "Santa Cruz De La Canada Land Grant",
+     "matched": false
+    },
+    {
+     "number": "SB 48",
+     "bill_id": 1935838,
+     "title": "Community Benefit Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 53",
+     "bill_id": 1935792,
+     "title": "Prescribing Psychologist Psychotropics",
+     "matched": false
+    },
+    {
+     "number": "SB 57",
+     "bill_id": 1935514,
+     "title": "Medical Provider Patient Ipra Info",
+     "matched": false
+    },
+    {
+     "number": "SB 59",
+     "bill_id": 1935697,
+     "title": "Public Works Minimum Wage Definitions",
+     "matched": false
+    },
+    {
+     "number": "SB 66",
+     "bill_id": 1935976,
+     "title": "Criminal Offender Employment Exemptions",
+     "matched": false
+    },
+    {
+     "number": "SB 70",
+     "bill_id": 1935910,
+     "title": "Add Racketeering Crimes",
+     "matched": false
+    },
+    {
+     "number": "SB 72",
+     "bill_id": 1935952,
+     "title": "Nonprofit Condo Assoc. Remote Business",
+     "matched": false
+    },
+    {
+     "number": "SB 73",
+     "bill_id": 1935582,
+     "title": "Require Bicycle Stops For Safety",
+     "matched": false
+    },
+    {
+     "number": "SB 75",
+     "bill_id": 1936207,
+     "title": "Educational Retirement Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 78",
+     "bill_id": 1936092,
+     "title": "Certified Nurse Anesthetist Role",
+     "matched": false
+    },
+    {
+     "number": "SB 82",
+     "bill_id": 1935999,
+     "title": "Public School Capital Outlay Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 83",
+     "bill_id": 1936115,
+     "title": "Innovation In State Government Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 88",
+     "bill_id": 1935422,
+     "title": "Medicaid Trust Fund & State Supported Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 92",
+     "bill_id": 1938851,
+     "title": "Horse Racing & Jockey Insurance Fund",
+     "matched": false
+    },
+    {
+     "number": "SB 100",
+     "bill_id": 1944709,
+     "title": "Indebtedness Limit Of Arroyo Flood Control",
+     "matched": false
+    },
+    {
+     "number": "SB 101",
+     "bill_id": 1938472,
+     "title": "Increase Certain Livestock Fees",
+     "matched": false
+    },
+    {
+     "number": "SB 113",
+     "bill_id": 1938918,
+     "title": "Board & Commission Sunset Dates",
+     "matched": false
+    },
+    {
+     "number": "SB 115",
+     "bill_id": 1938865,
+     "title": "Public Project Revolving Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "SB 120",
+     "bill_id": 1938962,
+     "title": "No Behavioral Health Cost Sharing",
+     "matched": false
+    },
+    {
+     "number": "SB 122",
+     "bill_id": 1938328,
+     "title": "Expand Prescription Drug Donation Program",
+     "matched": false
+    },
+    {
+     "number": "SB 124",
+     "bill_id": 1938132,
+     "title": "Superintendent Of Insurance Subpoenas",
+     "matched": false
+    },
+    {
+     "number": "SB 126",
+     "bill_id": 1938575,
+     "title": "Increase Rural Service Fund Allocations",
+     "matched": false
+    },
+    {
+     "number": "SB 127",
+     "bill_id": 1938821,
+     "title": "Movie Exemption From Barber & Cosmetic Act",
+     "matched": false
+    },
+    {
+     "number": "SB 133",
+     "bill_id": 1938882,
+     "title": "Educational Retirees Returning To Work",
+     "matched": false
+    },
+    {
+     "number": "SB 146",
+     "bill_id": 1942946,
+     "title": "Educational Opportunity For Military Children",
+     "matched": false
+    },
+    {
+     "number": "SB 155",
+     "bill_id": 1942993,
+     "title": "Determination Of Embezzlement Penalty",
+     "matched": false
+    },
+    {
+     "number": "SB 159",
+     "bill_id": 1943097,
+     "title": "Independent Theater Beer & Wine Licenses",
+     "matched": false
+    },
+    {
+     "number": "SB 163",
+     "bill_id": 1944987,
+     "title": "Tribal Regalia At School Events",
+     "matched": false
+    },
+    {
+     "number": "SB 168",
+     "bill_id": 1945092,
+     "title": "Travel Insurance Act",
+     "matched": false
+    },
+    {
+     "number": "SB 169",
+     "bill_id": 1945043,
+     "title": "Strategic Economic Development Site Readiness",
+     "matched": false
+    },
+    {
+     "number": "SB 170",
+     "bill_id": 1945080,
+     "title": "Nmfa Definitions, Funds & Rates",
+     "matched": false
+    },
+    {
+     "number": "SB 175",
+     "bill_id": 1944830,
+     "title": "Child Care Facility Loan Fund Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 197",
+     "bill_id": 1947232,
+     "title": "Ems System Improvement Projects Funding",
+     "matched": false
+    },
+    {
+     "number": "SB 199",
+     "bill_id": 1947311,
+     "title": "Administration Of Local Dwi Grant Program",
+     "matched": false
+    },
+    {
+     "number": "SB 201",
+     "bill_id": 1949532,
+     "title": "Public Ed. Reform Fund Uses",
+     "matched": false
+    },
+    {
+     "number": "SB 219",
+     "bill_id": 1949180,
+     "title": "Medical Psilocybin Act",
+     "matched": false
+    },
+    {
+     "number": "SB 221",
+     "bill_id": 1950898,
+     "title": "Additional Unfair Insurance Claims Practice",
+     "matched": false
+    },
+    {
+     "number": "SB 236",
+     "bill_id": 1951033,
+     "title": "Look Twice For Motorcycle License Plate",
+     "matched": false
+    },
+    {
+     "number": "SB 249",
+     "bill_id": 1952738,
+     "title": "Health Care Provider Gross Receipts",
+     "matched": false
+    },
+    {
+     "number": "SB 252",
+     "bill_id": 1952475,
+     "title": "Social Work Telehealth Services",
+     "matched": false
+    },
+    {
+     "number": "SB 267",
+     "bill_id": 1952615,
+     "title": "Housing Application Fees",
+     "matched": true
+    },
+    {
+     "number": "SB 274",
+     "bill_id": 1955063,
+     "title": "Board Of Finance Approval For Land Sales",
+     "matched": false
+    },
+    {
+     "number": "SB 280",
+     "bill_id": 1955430,
+     "title": "Nmmi In Capital Outlay Act",
+     "matched": false
+    },
+    {
+     "number": "SB 283",
+     "bill_id": 1955044,
+     "title": "Cyfd & Use Of Federal Benefits",
+     "matched": false
+    },
+    {
+     "number": "SB 290",
+     "bill_id": 1958021,
+     "title": "Raise Marriage License Fees",
+     "matched": false
+    },
+    {
+     "number": "SB 343",
+     "bill_id": 1964318,
+     "title": "Teacher Salary Rates Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 345",
+     "bill_id": 1964351,
+     "title": "Teacher & Instructional Support Licensure",
+     "matched": false
+    },
+    {
+     "number": "SB 353",
+     "bill_id": 1965731,
+     "title": "Search & Rescue Emergency Responses",
+     "matched": false
+    },
+    {
+     "number": "SB 357",
+     "bill_id": 1967933,
+     "title": "Essential Services Development Act",
+     "matched": false
+    },
+    {
+     "number": "SB 364",
+     "bill_id": 1967966,
+     "title": "Law Enforcement Qualifications",
+     "matched": false
+    },
+    {
+     "number": "SB 375",
+     "bill_id": 1967805,
+     "title": "Probation & Parole Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 376",
+     "bill_id": 1970174,
+     "title": "State Employee Health Benefit Contributions",
+     "matched": false
+    },
+    {
+     "number": "SB 383",
+     "bill_id": 1970038,
+     "title": "Flood Recovery Bonds & Gross Receipts",
+     "matched": false
+    },
+    {
+     "number": "SB 387",
+     "bill_id": 1971668,
+     "title": "Community School Fund & Framework",
+     "matched": false
+    },
+    {
+     "number": "SB 401",
+     "bill_id": 1971662,
+     "title": "Broadband For Education",
+     "matched": false
+    },
+    {
+     "number": "SB 417",
+     "bill_id": 1972877,
+     "title": "Confirmatory Adoptions",
+     "matched": false
+    },
+    {
+     "number": "SB 425",
+     "bill_id": 1972657,
+     "title": "Capital Outlay Reauthorizations",
+     "matched": false
+    },
+    {
+     "number": "SB 481",
+     "bill_id": 1978177,
+     "title": "State Fairgrounds District Act",
+     "matched": false
+    },
+    {
+     "number": "SB 535",
+     "bill_id": 1978276,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2227,
+   "name": "2025 1st Special Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": true,
+   "verdict": "read",
+   "bills": 11,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 5,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 2045519,
+     "title": "General Appropriations",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 2045499,
+     "title": "Health Care Coverage Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 2045522,
+     "title": "Health Care Grants & Stabilization",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 2045506,
+     "title": "Criminal Competency",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 2045510,
+     "title": "Immunization Rules & Recommendations",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2232,
+   "name": "2025 2nd Special Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": true,
+   "verdict": "read",
+   "bills": 2,
+   "title_screen_matches": 0,
+   "passed_matches": 0,
+   "matches": [],
+   "passed_bills": 1,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 2052180,
+     "title": "General Appropriations",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2251,
+   "name": "2026 Regular Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 686,
+   "title_screen_matches": 11,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 17",
+     "bill_id": 2093830,
+     "title": "Accessory Dwelling Units In Certain Areas",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-26",
+     "matched": [
+      "title: accessory dwelling units?",
+      "title: accessory dwellings?",
+      "title: dwelling units?",
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "HB 77",
+     "bill_id": 2079788,
+     "title": "Affordable Housing Revitalization Tax Credit",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-02-02",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 110",
+     "bill_id": 2085146,
+     "title": "Housing Development Data Reporting",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-02-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 138",
+     "bill_id": 2091387,
+     "title": "Zoning Lot Size Requirements",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-26",
+     "matched": [
+      "title: zoning",
+      "title: lot sizes?"
+     ]
+    },
+    {
+     "number": "HB 139",
+     "bill_id": 2091203,
+     "title": "Nm Housing Trust Fund",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 140",
+     "bill_id": 2091383,
+     "title": "Affordable Housing Act Oversight Duties",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-28",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 167",
+     "bill_id": 2093761,
+     "title": "Notice Of Sale Of Mobile Home Parks",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-26",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "HB 274",
+     "bill_id": 2103979,
+     "title": "Nonconforming Mobile Home Park Lots",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-02-02",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "SB 96",
+     "bill_id": 2091311,
+     "title": "Regulated Child Care Zoning Requirements",
+     "status": 4,
+     "passed": true,
+     "last_action": "Signed by Governor - Chapter 62 - Mar. 10",
+     "last_action_date": "2026-03-10",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SB 100",
+     "bill_id": 2091277,
+     "title": "Burglary Definition Of Dwelling",
+     "status": 3,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-02-19",
+     "matched": [
+      "title: dwellings?"
+     ]
+    },
+    {
+     "number": "SB 144",
+     "bill_id": 2093720,
+     "title": "Repeal Special Zoning District Act",
+     "status": 1,
+     "passed": false,
+     "last_action": "Action Postponed Indefinitely",
+     "last_action_date": "2026-01-26",
+     "matched": [
+      "title: zoning"
+     ]
+    }
+   ],
+   "passed_bills": 70,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 2087483,
+     "title": "Feed Bill",
+     "matched": false
+    },
+    {
+     "number": "HB 2",
+     "bill_id": 2087541,
+     "title": "General Appropriation Act Of 2026",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 2091344,
+     "title": "Health Care Affordability Fund Distributions",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 2073926,
+     "title": "Apprenticeship Assistance Act Transfers",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 2103273,
+     "title": "Higher Ed. Major Projects Fund",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 2087571,
+     "title": "Immigrant Safety Act",
+     "matched": false
+    },
+    {
+     "number": "HB 30",
+     "bill_id": 2065332,
+     "title": "Teacher Residency Act Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 34",
+     "bill_id": 2065659,
+     "title": "School Nurse Licensure Provisions",
+     "matched": false
+    },
+    {
+     "number": "HB 38",
+     "bill_id": 2066308,
+     "title": "Wheelchair Insurance Coverage",
+     "matched": false
+    },
+    {
+     "number": "HB 43",
+     "bill_id": 2066134,
+     "title": "Disability & Survivor Pensions Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 47",
+     "bill_id": 2068018,
+     "title": "School Employee Insurance Programs",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 2068883,
+     "title": "Social Work Licensure Interstate Compact",
+     "matched": false
+    },
+    {
+     "number": "HB 61",
+     "bill_id": 2069964,
+     "title": "Aggravated Battery On Police Officer",
+     "matched": false
+    },
+    {
+     "number": "HB 63",
+     "bill_id": 2070020,
+     "title": "Nmfa Water Project Fund Projects",
+     "matched": false
+    },
+    {
+     "number": "HB 64",
+     "bill_id": 2070006,
+     "title": "Public Project Revolving Fund Appropriations",
+     "matched": false
+    },
+    {
+     "number": "HB 66",
+     "bill_id": 2069949,
+     "title": "Health Care Professional Loan Fund Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 70",
+     "bill_id": 2073494,
+     "title": "Prc Support Agency",
+     "matched": false
+    },
+    {
+     "number": "HB 80",
+     "bill_id": 2080097,
+     "title": "Oil & Gas Conservation Tax Act Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 95",
+     "bill_id": 2085183,
+     "title": "Additional Second Judicial District Judgeship",
+     "matched": false
+    },
+    {
+     "number": "HB 99",
+     "bill_id": 2085103,
+     "title": "Medical Malpractice Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 108",
+     "bill_id": 2085173,
+     "title": "Watershed District Taxes And Directors",
+     "matched": false
+    },
+    {
+     "number": "HB 109",
+     "bill_id": 2085162,
+     "title": "Water Project Fund Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 111",
+     "bill_id": 2091248,
+     "title": "Water Law Violation Maximum Penalty",
+     "matched": false
+    },
+    {
+     "number": "HB 124",
+     "bill_id": 2091263,
+     "title": "New Americans Division In Wsd",
+     "matched": false
+    },
+    {
+     "number": "HB 128",
+     "bill_id": 2091279,
+     "title": "Firefighter Occupational Disease Disablement",
+     "matched": false
+    },
+    {
+     "number": "HB 154",
+     "bill_id": 2093800,
+     "title": "Advanced Energy Product Definition",
+     "matched": false
+    },
+    {
+     "number": "HB 156",
+     "bill_id": 2093670,
+     "title": "Repeal Special Session Vaccination Laws",
+     "matched": false
+    },
+    {
+     "number": "HB 158",
+     "bill_id": 2093744,
+     "title": "Plans On Use Of Certain Funds",
+     "matched": false
+    },
+    {
+     "number": "HB 165",
+     "bill_id": 2093657,
+     "title": "Payment Of Certain Irb Special Assessments",
+     "matched": false
+    },
+    {
+     "number": "HB 184",
+     "bill_id": 2094810,
+     "title": "Investment Of Conservation & Legacy Funds",
+     "matched": false
+    },
+    {
+     "number": "HB 200",
+     "bill_id": 2100560,
+     "title": "New Homes For New Mexico Program",
+     "matched": false
+    },
+    {
+     "number": "HB 247",
+     "bill_id": 2103207,
+     "title": "Capital Outlay Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 248",
+     "bill_id": 2103141,
+     "title": "General Obligation Bonds",
+     "matched": false
+    },
+    {
+     "number": "HB 253",
+     "bill_id": 2103103,
+     "title": "Public Education Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 255",
+     "bill_id": 2103183,
+     "title": "Public Safety Workforce Building Program",
+     "matched": false
+    },
+    {
+     "number": "HB 256",
+     "bill_id": 2103245,
+     "title": "Defibrillators At School Athletic Events",
+     "matched": false
+    },
+    {
+     "number": "HB 270",
+     "bill_id": 2103802,
+     "title": "Contributions To Apprentice & Training Pgms.",
+     "matched": false
+    },
+    {
+     "number": "HB 285",
+     "bill_id": 2104260,
+     "title": "Disabled Veteran Property Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 291",
+     "bill_id": 2108074,
+     "title": "Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "HB 306",
+     "bill_id": 2108254,
+     "title": "Prohibit Certain Health Care Facility Fees",
+     "matched": false
+    },
+    {
+     "number": "HB 332",
+     "bill_id": 2108273,
+     "title": "Capital Outlay Reauthorizations",
+     "matched": false
+    },
+    {
+     "number": "SB 1",
+     "bill_id": 2087489,
+     "title": "Interstate Medical Licensure Compact Act",
+     "matched": false
+    },
+    {
+     "number": "SB 2",
+     "bill_id": 2087577,
+     "title": "State Highway Project Bonds",
+     "matched": false
+    },
+    {
+     "number": "SB 3",
+     "bill_id": 2087526,
+     "title": "Commitment Procedure Changes & Definitions",
+     "matched": false
+    },
+    {
+     "number": "SB 19",
+     "bill_id": 2092668,
+     "title": "School Finance Unit Value Reset",
+     "matched": false
+    },
+    {
+     "number": "SB 20",
+     "bill_id": 2093660,
+     "title": "Prior Authorization & Prescription Drugs",
+     "matched": false
+    },
+    {
+     "number": "SB 21",
+     "bill_id": 2093716,
+     "title": "Medicare Supplement Open Enrollment",
+     "matched": false
+    },
+    {
+     "number": "SB 29",
+     "bill_id": 2089286,
+     "title": "Math Requirements For Teaching License",
+     "matched": false
+    },
+    {
+     "number": "SB 30",
+     "bill_id": 2089103,
+     "title": "Reporting Of Induced Abortions",
+     "matched": false
+    },
+    {
+     "number": "SB 37",
+     "bill_id": 2089000,
+     "title": "High Quality Literacy Instruction Act",
+     "matched": false
+    },
+    {
+     "number": "SB 38",
+     "bill_id": 2089248,
+     "title": "Fees On Registered Pet Food",
+     "matched": false
+    },
+    {
+     "number": "SB 40",
+     "bill_id": 2089371,
+     "title": "Driver Privacy And Safety Act",
+     "matched": false
+    },
+    {
+     "number": "SB 41",
+     "bill_id": 2089509,
+     "title": "Statute Of Limitations For Certain Sex Crimes",
+     "matched": false
+    },
+    {
+     "number": "SB 43",
+     "bill_id": 2089034,
+     "title": "Parole Requirement Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 48",
+     "bill_id": 2089266,
+     "title": "State Fairgrounds District Bonds",
+     "matched": false
+    },
+    {
+     "number": "SB 58",
+     "bill_id": 2088954,
+     "title": "Extend Property Tax Exemption Period",
+     "matched": false
+    },
+    {
+     "number": "SB 64",
+     "bill_id": 2091287,
+     "title": "Create Office Of Special Education",
+     "matched": false
+    },
+    {
+     "number": "SB 73",
+     "bill_id": 2091226,
+     "title": "Driver's Ed Requirements",
+     "matched": false
+    },
+    {
+     "number": "SB 96",
+     "bill_id": 2091311,
+     "title": "Regulated Child Care Zoning Requirements",
+     "matched": true
+    },
+    {
+     "number": "SB 101",
+     "bill_id": 2092555,
+     "title": "Health Care Delivery & Access Act Repeal",
+     "matched": false
+    },
+    {
+     "number": "SB 111",
+     "bill_id": 2092542,
+     "title": "Motor Vehicle Code \"personal Info\"",
+     "matched": false
+    },
+    {
+     "number": "SB 132",
+     "bill_id": 2093616,
+     "title": "Doit Software Replacement Plan & Funding",
+     "matched": false
+    },
+    {
+     "number": "SB 143",
+     "bill_id": 2093777,
+     "title": "Update Certain Agricultural Fees",
+     "matched": false
+    },
+    {
+     "number": "SB 151",
+     "bill_id": 2093755,
+     "title": "Corporate Income Tax Changes",
+     "matched": false
+    },
+    {
+     "number": "SB 152",
+     "bill_id": 2093681,
+     "title": "Low-income Telecomm. Assistance Program",
+     "matched": false
+    },
+    {
+     "number": "SB 193",
+     "bill_id": 2103164,
+     "title": "Acequia & Ditch Infrastructure Fund Transfer",
+     "matched": false
+    },
+    {
+     "number": "SB 240",
+     "bill_id": 2106758,
+     "title": "Capital Outlay Projects",
+     "matched": false
+    },
+    {
+     "number": "SB 241",
+     "bill_id": 2106678,
+     "title": "Child Care Assistance Program Act",
+     "matched": false
+    },
+    {
+     "number": "SB 264",
+     "bill_id": 2108161,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    },
+    {
+     "number": "SB 273",
+     "bill_id": 2108138,
+     "title": "Public Peace, Health, Safety & Welfare",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {},
+ "texts": {
+  "2023-SB381": {
+   "number": "SB 381",
+   "session": "2023 Regular Session",
+   "title": "Nm Housing Trust Fund Bonding",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-03-15",
+   "legiscan_url": "https://legiscan.com/NM/bill/SB381/2023",
+   "state_url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legtype=B&legno=381&year=23",
+   "history_last": [
+    {
+     "date": "2023-03-01",
+     "action": "Sent to HTRC - Referrals: HTRC"
+    },
+    {
+     "date": "2023-03-03",
+     "action": "HTRC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2023-03-08",
+     "action": "Passed in the House of Representatives - Y:62 N:2"
+    },
+    {
+     "date": "2023-03-15",
+     "action": "Signed by Governor - Chapter 9 - Mar. 15"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/23%20Regular/bills/senate/SB0381.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/23%20Regular/final/SB0381.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-16",
+   "mime": "application/pdf",
+   "url": "https://www.nmlegis.gov/Sessions/23%20Regular/final/SB0381.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2024-HB195": {
+   "number": "HB 195",
+   "session": "2024 Regular Session",
+   "title": "Housing Fund & Changes",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-02-28",
+   "legiscan_url": "https://legiscan.com/NM/bill/HB195/2024",
+   "state_url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legtype=B&legno=195&year=24",
+   "history_last": [
+    {
+     "date": "2024-02-08",
+     "action": "SHPAC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2024-02-13",
+     "action": "SFC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2024-02-14",
+     "action": "Passed in the Senate - Y:26 N:14"
+    },
+    {
+     "date": "2024-02-28",
+     "action": "Signed by Governor - Chapter 8 - Feb. 28"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/24%20Regular/bills/house/HB0195.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0195.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-29",
+   "mime": "application/pdf",
+   "url": "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0195.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2024-SB216": {
+   "number": "SB 216",
+   "session": "2024 Regular Session",
+   "title": "Nmfa Affordable Housing Projects",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2024-02-28",
+   "legiscan_url": "https://legiscan.com/NM/bill/SB216/2024",
+   "state_url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legtype=B&legno=216&year=24",
+   "history_last": [
+    {
+     "date": "2024-02-12",
+     "action": "Sent to HAFC - Referrals: HAFC"
+    },
+    {
+     "date": "2024-02-13",
+     "action": "HAFC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2024-02-14",
+     "action": "Passed in the House of Representatives - Y:54 N:7"
+    },
+    {
+     "date": "2024-02-28",
+     "action": "Signed by Governor - Chapter 15 - Feb. 28"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-25",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/24%20Regular/bills/senate/SB0216.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-02-29",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/24%20Regular/final/SB0216.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-02-29",
+   "mime": "application/pdf",
+   "url": "https://www.nmlegis.gov/Sessions/24%20Regular/final/SB0216.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2025-SB267": {
+   "number": "SB 267",
+   "session": "2025 Regular Session",
+   "title": "Housing Application Fees",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2025-04-08",
+   "legiscan_url": "https://legiscan.com/NM/bill/SB267/2025",
+   "state_url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legtype=B&legno=267&year=25",
+   "history_last": [
+    {
+     "date": "2025-03-13",
+     "action": "Sent to HJC - Referrals: HJC"
+    },
+    {
+     "date": "2025-03-20",
+     "action": "HJC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2025-03-20",
+     "action": "Passed in the House of Representatives - Y:42 N:21"
+    },
+    {
+     "date": "2025-04-08",
+     "action": "Signed by Governor - Chapter 122 - Apr. 8"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-02-03",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/25%20Regular/bills/senate/SB0267.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-04-09",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0267.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-04-09",
+   "mime": "application/pdf",
+   "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0267.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  },
+  "2026-SB96": {
+   "number": "SB 96",
+   "session": "2026 Regular Session",
+   "title": "Regulated Child Care Zoning Requirements",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2026-03-10",
+   "legiscan_url": "https://legiscan.com/NM/bill/SB96/2026",
+   "state_url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legtype=B&legno=96&year=26",
+   "history_last": [
+    {
+     "date": "2026-02-11",
+     "action": "Sent to HCEDC - Referrals: HCEDC"
+    },
+    {
+     "date": "2026-02-14",
+     "action": "HCEDC: Reported by committee with Do Pass recommendation"
+    },
+    {
+     "date": "2026-02-17",
+     "action": "Passed in the House of Representatives - Y:41 N:23"
+    },
+    {
+     "date": "2026-03-10",
+     "action": "Signed by Governor - Chapter 62 - Mar. 10"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2026-01-22",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/26%20Regular/bills/senate/SB0096.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-10",
+     "mime": "application/pdf",
+     "state_link": "https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0096.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-10",
+   "mime": "application/pdf",
+   "url": "https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0096.pdf",
+   "verdict": "not read: screen only (the state's site refuses this reader); for saving by hand"
+  }
+ },
+ "finished_utc": "2026-12-13T01:20:12Z"
+}

@@ -59,7 +59,8 @@ restricted_patterns:
     why: "National Zoning Atlas / Mercatus atlas files: no license for reuse"
   - pattern: '\bSP500\b'
     why: "S&P 500 via FRED is copyrighted"
-  - pattern: '\bBAML[A-Z0-9]+|\bMoody'
+  # D-544 follow-up (Paul, 2026-12-12): Moody County, South Dakota (FIPS 46101) is a place name, not the rating agency
+  - pattern: '\bBAML[A-Z0-9]+|\bMoody(?!\s+County\b)'
     why: "ICE BofA / Moody's spread series are third-party copyrighted"
   - pattern: '\bNAHB\b'
     why: "NAHB/Wells Fargo HMI is proprietary"

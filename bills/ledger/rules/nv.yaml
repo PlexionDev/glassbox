@@ -1,0 +1,264 @@
+state: Nevada
+state_fips: "32"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 82nd Session, 2023, with the 34th and 35th Special Sessions of 2023; the 83rd Session, 2025, with the 36th Special Session of 2025; the Legislature did not meet in 2024 or 2026): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "All 1,067 passed titles read by hand (533 of the 2023 session, 1 each of the 34th and 35th Special Sessions, 519 of the 2025 session and 13 of the 36th Special Session) for housing laws, then the enrolled texts of 15 acts read with the screen's own texts (AB 62, AB 213, AB 310, AB 333, SB 40, SB 260 and SB 363 of 2023; AB 38, AB 103, AB 241, AB 366, AB 396, SB 48, SB 166 and SB 370 of 2025) and 31 more enrolled texts fetched through the guard (AB 60, AB 143, AB 189, AB 448, AB 525, SB 10, SB 19, SB 23, SB 223, SB 247, SB 261, SB 368, SB 504 and SB 511 of 2023; AB 1, AB 10, AB 96, AB 192, AB 301, AB 377, AB 478, AB 591, AB 594, AB 598, SB 28, SB 69, SB 162, SB 343, SB 443, SB 501 and SB 502 of 2025), and 8 more fetched in review (SB 21, SB 115 and AB 528 of 2023; SB 208, SB 290, SB 319, AB 361 and AB 543 of 2025). Nevada's enrolled bills print new words in bolded italics and omitted words between brackets; the italics do not survive in the text read, so no quote includes bracketed (omitted) words, and a change is stated only where the brackets show it; in review the bolded italics were read from the enrolled PDFs (font of each text run) for every reading that calls a change new."
+  result: "No act maps to a model variant for Nevada, so every housing law found is not modelled. Twelve enacted acts touch a housing lever: AB 213 (2023, a 10 working day completeness review for land use applications, deemed complete if missed, and an ordinance by July 1, 2024 in every county and city for expedited review of affordable housing), SB 40 (2023, manufactured home standards on residential lots lowered to 400 square feet and one section), AB 62 (2023, the low income housing property tax exemption widened to tax credit and state account financed projects), AB 241 (2025, by right multifamily and mixed use housing on commercial land from March 1, 2026), AB 396 (2025, ADU ordinances in the largest counties and cities from July 1, 2026), AB 301 (2025, transferable affordable housing tax credit process), SB 28 (2025, tax increment areas for affordable housing and transit oriented development), SB 10 (2023, infrastructure bank loans for workforce housing), and four funding acts: AB 310 (2023, the supportive housing grant program with $32,200,000), AB 366 (2025, $21,000,000 more for it) and the authorized expenditure acts SB 504 (2023) and SB 501 (2025), which carry the Account for Affordable Housing, the Home Means Nevada Initiative and supportive housing development; the 2023 and 2025 general appropriation acts (SB 511, AB 591) and the one time appropriation act AB 525 (2023) were read and carry no housing supply money (prison transitional housing and homeless youth and family services only). Enacted but change no lever: housing program preferences and housing authority rules (SB 363 and AB 333 of 2023; AB 103 of 2025, the Washoe regional housing authority); manufactured home titles and park rules (AB 38 and SB 370 of 2025); regional and master plan process (SB 247 of 2023, a Clark County regional planning coalition made optional; SB 48 and AB 96 of 2025, report dates and a heat mitigation plan); land, title and recording rules (AB 143, SB 223, SB 368 and AB 448 of 2023; AB 1, AB 192 and AB 377 of 2025); annexation, redevelopment and improvement districts (SB 19, SB 23 and AB 60 of 2023; AB 10 and AB 301 sections 1 to 4 of 2025); construction hours (AB 189 of 2023, AB 478 of 2025); local business rules (SB 261 of 2023); population classes (SB 21 of 2023, which also raises from 45,000 to 52,000 the county size under which looser manufactured home standards and an optional planning commission are allowed); wetland mitigation fee programs (SB 115 of 2023); county telephone surcharges, a fire district study, transit operator safety, transit security and state park grazing leases (SB 208, SB 319, AB 361, SB 290 and AB 543 of 2025); capital improvements (SB 502 of 2025, state facility projects); state agency changes (SB 343, SB 162, SB 69, AB 594, AB 598 and SB 443 of 2025); senior living and pets (SB 260 of 2023, SB 166 of 2025); homelessness services and rental assistance (AB 135, AB 396 and AB 528 of 2023; AB 263 and AB 475 of 2025); common interest community rules (AB 309, SB 378 and SB 417 of 2023); landlord and tenant rules (SB 381 of 2023; AB 121 and SB 114 of 2025); and the special sessions' capital and stadium acts (AB 1 and SB 1 of 2023) and Windsor Park relocation (SB 450 of 2023, SB 6 of the 2025 special session). SB 4 of the 36th Special Session (2025, state financial and governmental administration) is screened by title only, as its text could not be fetched. No passed bill in the window sets missing middle, transit area zoning, parking or fee rules as the benchmark does; AB 396 sets ADU rules for the largest local governments only."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's enrolled bill texts on www.leg.state.nv.us (archive.leg.state.nv.us answered one request); no request was refused. SB 4 of the 36th Special Session (2025) could not be fetched because its reference matches SB 4 of the 2025 regular session, so it was screened by title only."
+laws:
+  - id: NV-AB213-2023
+    reach: "every county and city (statewide) for land use applications and the affordable housing ordinance; the county map deadlines (45 days in Clark County, 60 days elsewhere) also bind cities"
+    mandate: mandate
+    law: "AB 213 (2023), land use application review and expedited approval of affordable housing"
+    citation: "Statutes of Nevada 2023, chapter 200 (AB 213); amends NRS chapter 278, including NRS 278.02327 and 278.235"
+    session_law: "AB 213 (2023), chapter 200, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-06-05"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 16 of the act makes sections 1 and 1.6 to 15 effective on July 1, 2023 and section 1.3 (a web list of residential land use applications) on January 1, 2024. Approved by the Governor June 5, 2023, chapter 200 (LegiScan's record of the Legislature's history)."
+    levers: [approval_process, approval_clock]
+    treatment: not_modelled
+    text: "2023-AB213"
+    reading: "A governing body must review a land use application for completeness within 10 working days (the text brackets the old 3) and, if it returns the application, give the specific rule requiring the added information; if it does not, the application is deemed complete, and a corrected application must be answered within 5 working days. On or before July 1, 2024 every county and city must enact by ordinance an expedited process that prioritizes affordable housing projects over all other projects and may let staff approve them, plus incentives to use it. Cities take on their county's tentative, parcel and final map deadlines, and multistory housing joins transit oriented housing in the listed affordable housing measure of incentives or density bonuses (the digest's wider words on density are not in the enacted text)."
+    reason: "Review clocks and an expedited process for affordable housing; the model has an approval clock variant only for other states, none for Nevada. Likely bias: down (faster review, though the act sets no deadline for the decision itself)."
+    bias: down
+    quotes:
+      - {what: "deemed complete if the review is missed", quote: "provisions of subsection 2, the application shall be deemed to be"}
+      - {what: "corrected application", quote: "respond to the corrected application within 5 working days."}
+      - {what: "ordinance due date", quote: "Sec. 12. 1. On or before July 1, 2024, the governing body of"}
+      - {what: "affordable housing first", quote: "processing of projects for affordable housing in the county or city ,"}
+  - id: NV-SB40-2023
+    reach: "every governing body's standards for manufactured homes placed on residential lots outside mobile home parks (statewide); local governments in counties under 45,000 may adopt looser standards (52,000 under SB 21 of 2023, chapter 55, which amends the same section)"
+    mandate: mandate
+    law: "SB 40 (2023), manufactured home standards on residential lots"
+    citation: "Statutes of Nevada 2023, chapter 7 (SB 40); sec. 19 amends NRS 278.02095"
+    session_law: "SB 40 (2023), chapter 7, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-05-17"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 27 makes sections 1 to 25 effective on passage for regulations and preparatory tasks and on July 1, 2023 for all other purposes. Approved by the Governor May 17, 2023, chapter 7 (LegiScan's record of the Legislature's history)."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    text: "2023-SB40"
+    reading: "Local standards for a manufactured home on a residential lot may require one or more sections (the text brackets the old more than one section) and at least 400 square feet of living area (the text brackets the old 1,200), unless the governing body approves less by administrative variance. The existing words that the standards be objective, clearly documented and not adopted to discourage affordable housing, including manufactured homes, are unchanged. The rest of the act moves manufactured home ownership certificates to titles."
+    reason: "Manufactured homes are outside the building permit measure, and the model has no variant for this rule. Likely bias: none (it acts on placements of manufactured homes, not on the permits the model counts)."
+    bias: none
+    quotes:
+      - {what: "smaller homes allowed", quote: "400 square feet of living area unless the governing body, by administrative"}
+      - {what: "objective standards (existing words)", quote: "subsection 2 must be objective and documented clearly and must not"}
+      - {what: "effective date", quote: "(b) On July 1, 2023, for all other purposes."}
+  - id: NV-AB62-2023
+    reach: "low income housing projects approved for financing on or after July 1, 2023 (statewide)"
+    mandate: mandate
+    law: "AB 62 (2023), property tax exemption for low income housing"
+    citation: "Statutes of Nevada 2023, chapter 232 (AB 62); amends NRS 361.082 and 361.086"
+    session_law: "AB 62 (2023), chapter 232, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-06-07"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 5 of the act makes it effective on July 1, 2023. Approved by the Governor June 7, 2023, chapter 232 (LegiScan's record of the Legislature's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2023-AB62"
+    reading: "The property tax exemption for low income units, which covered projects financed in part by federal HOME money, also covers units in projects financed in part by federal low income housing tax credits or by the state Account for Affordable Housing, and units financed by the federal Housing Trust Fund that meet its affordability rules. The exemption for very low income elderly and disabled housing covers capital advances under section 202 and section 811. The changes apply only to projects approved for such financing on or after July 1, 2023."
+    reason: "A property tax exemption for income limited homes; the model has no tax abatement variant for Nevada. Likely bias: down (lower operating costs for new tax credit projects)."
+    bias: down
+    quotes:
+      - {what: "tax credit projects", quote: "(2) The credit or reduction in liability for federal income"}
+      - {what: "state account projects", quote: "(3) Money from the Account for Affordable Housing"}
+      - {what: "new projects only", quote: "housing and related faciliti es that are approved on or after July 1,"}
+  - id: NV-AB310-2023
+    reach: "the Housing Division's supportive housing grants (statewide)"
+    mandate: mandate
+    law: "AB 310 (2023), supportive housing grant program and appropriation"
+    citation: "Statutes of Nevada 2023, chapter 481 (AB 310); adds sections to NRS chapter 319 (now NRS 319.600 and 319.610)"
+    session_law: "AB 310 (2023), chapter 481, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-06-15"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 6 makes sections 1 to 4 effective on passage for regulations and preparatory tasks and on January 1, 2024 for all other purposes. Approved by the Governor June 15, 2023, chapter 481 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-AB310"
+    reading: "The Housing Division must develop a supportive housing grant program, subject to available money, with grants to procure and develop supportive housing and to fund supportive housing partnerships, and the act creates the Nevada Supportive Housing Development Fund and appropriates $32,200,000 from the State General Fund to it."
+    reason: "State money for supportive housing development; the model has no public funding lever. Likely bias: down (state money for new supportive housing)."
+    bias: down
+    quotes:
+      - {what: "appropriation", quote: "by section 3 of this act the sum of $32,200,000 to carry out the"}
+      - {what: "grants to develop housing", quote: "(a) Procure and develop supportive housing;"}
+  - id: NV-SB10-2023
+    reach: "qualified borrowers of the Nevada State Infrastructure Bank (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 10 (2023), Nevada State Infrastructure Bank, workforce housing as social infrastructure"
+    citation: "Statutes of Nevada 2023, chapter 463 (SB 10); sec. 9.7 amends NRS 408.550647"
+    session_law: "SB 10 (2023), chapter 463, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-06-13"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 17 of the act makes it effective on July 1, 2023. Approved by the Governor June 13, 2023, chapter 463 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB10"
+    reading: "Social infrastructure, for which the bank may lend or give other financial help, includes facilities supporting workforce housing as well as affordable housing; the act also moves the bank to the State Treasurer's office and adds loans for rural school facilities."
+    reason: "A wider purpose for a state lending program, with no money of its own in the act; the model has no public funding lever. Likely bias: none (no loan amount or project is set)."
+    bias: none
+    quotes:
+      - {what: "workforce housing added", quote: "education, affordable housing, workforce housing, homelessness"}
+      - {what: "effective date", quote: "Sec. 17. This act becomes effective on July 1, 2023."}
+  - id: NV-SB504-2023
+    reach: "state housing spending authority through the Housing Division of the Department of Business and Industry (statewide)"
+    mandate: mandate
+    law: "SB 504 (2023), authorized expenditures for the 2023 to 2025 biennium, housing accounts"
+    citation: "Statutes of Nevada 2023, chapter 148 (SB 504), sec. 1, Department of Business and Industry"
+    session_law: "SB 504 (2023), chapter 148, Statutes of Nevada 2023"
+    status: enacted
+    enacted: "2023-05-31"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 29 makes sections 1 to 23 and 25 to 27 effective on July 1, 2023, the start of the biennium. Approved by the Governor May 31, 2023, chapter 148 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-SB504"
+    reading: "Authorizes spending of money other than the State General Fund for fiscal 2024 and 2025, including $80,218,544 and $66,731,316 from the Account for Affordable Housing, $250,000,000 and $125,000,000 for the Home Means Nevada Initiative, and the Housing Division's own budget."
+    reason: "State housing spending; the model has no public funding lever. Likely bias: down (large state housing development money in the two years)."
+    bias: down
+    quotes:
+      - {what: "Account for Affordable Housing", quote: "Housing 80,218,544 66,731,316"}
+      - {what: "Home Means Nevada Initiative", quote: "Initiative 250,000,000 125,000,000"}
+  - id: NV-AB241-2025
+    reach: "every county and city (statewide) for property zoned for commercial use, except airport zones, industrial zones and the Lake Tahoe region"
+    mandate: mandate
+    law: "AB 241 (2025), multifamily and mixed use housing by right on commercial land"
+    citation: "Statutes of Nevada 2025, chapter 174 (AB 241); adds a new section to NRS chapter 278 and amends NRS 278.010, 278.0235 and 278.250"
+    session_law: "AB 241 (2025), chapter 174, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-05-31"
+    effective_date: "2025-10-01"
+    effective_basis: "The act has no effective date section, so it takes effect on October 1, 2025 under Nevada's general rule for acts (NRS 218D.330), which LegiScan's record also gives; the ordinance is due by March 1, 2026, when conflicting local rules become void. Approved by the Governor May 31, 2025, chapter 174 (LegiScan's record of the Legislature's history)."
+    levers: [commercial_by_right]
+    treatment: not_modelled
+    text: "2025-AB241"
+    reading: "Not later than March 1, 2026, each governing body must adopt an ordinance authorizing by right a multifamily housing development, or a mixed use development with a residential use, on property zoned for commercial use; the ordinance may set standards and requirements to qualify. Property zoned for an airport, industrial property and the Tahoe region are excluded. From March 1, 2026 any conflicting county or city ordinance, regulation or rule is void. The act also lets the State Land Registrar transfer about 5.3 acres of state land in Reno, without payment, to two named charities for social services that may include affordable housing, with the Reno Redevelopment Agency paying the transfer costs."
+    reason: "Housing by right on commercial land; the model has no commercial by right variant for Nevada. Likely bias: down (more sites where apartments need no discretionary approval, though local standards still apply)."
+    bias: down
+    quotes:
+      - {what: "ordinance due", quote: "than March 1, 2026, each governing body shall adopt an"}
+      - {what: "by right on commercial land", quote: "use on property zoned for commercial use. The ordinance may"}
+      - {what: "conflicting rules void", quote: "Sec. 5. On and after March 1, 2026, any ordinance, regulation"}
+  - id: NV-AB396-2025
+    reach: "counties of 100,000 or more (Clark and Washoe) and cities of 60,000 or more (Las Vegas, Henderson, North Las Vegas, Reno and Sparks), on land zoned for single-family homes outside the Lake Tahoe region"
+    mandate: mandate
+    law: "AB 396 (2025), accessory dwelling units"
+    citation: "Statutes of Nevada 2025, chapter 365 (AB 396); sec. 1 adds a new section to NRS chapter 278; secs. 5 to 10 amend NRS chapter 116"
+    session_law: "AB 396 (2025), chapter 365, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-06-06"
+    effective_date: "2026-07-01"
+    effective_basis: "Section 14 makes sections 1 to 12 effective on passage for regulations and preparatory tasks and on July 1, 2026 for all other purposes. Approved by the Governor June 6, 2025, chapter 365 (LegiScan's record of the Legislature's history)."
+    levers: [adu, parking]
+    treatment: not_modelled
+    text: "2025-AB396"
+    reading: "Each county of 100,000 or more and city of 60,000 or more must adopt an ordinance authorizing the development and use of an ADU on property zoned for single-family use. As a condition of approval it may not ban separate kitchens, require more than one added parking space where existing and street parking meet the need, require stricter side or rear setbacks than the main home, require street work except repairs or for safety, or ban use as rental housing (it may ban transient lodging). An approved ADU need meet only residential codes, not commercial codes such as fire sprinklers; a local government may set more favorable terms, such as approval by building permit, and the section does not authorize more than two ADUs on a property. If no consistent ordinance is adopted before July 1, 2026, ADUs are authorized on any parcel zoned for residential use without restriction. The act also changes common interest community rules on leasing and termination."
+    reason: "An ADU ordinance mandate for the largest local governments; the model has no ADU variant for Nevada. Likely bias: down (ADUs allowed with fewer conditions in most of the state's population)."
+    bias: down
+    quotes:
+      - {what: "ordinance required", quote: "more shall adopt an ordinance that authorizes the development"}
+      - {what: "parking limit", quote: "(b) Require more than one addition al parking space for the"}
+      - {what: "fallback if no ordinance", quote: "1 of this act before July 1, 2026, accessory dwelling units are"}
+      - {what: "effective date", quote: "(b) On July 1, 2026, for all other purposes."}
+  - id: NV-AB366-2025
+    reach: "the Housing Division's supportive housing grants (statewide)"
+    mandate: mandate
+    law: "AB 366 (2025), supportive housing grant program funding"
+    citation: "Statutes of Nevada 2025, chapter 421 (AB 366); amends NRS 319.600 and 319.610"
+    session_law: "AB 366 (2025), chapter 421, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-06-09"
+    effective_date: "2025-06-09"
+    effective_basis: "Section 6 makes the act effective upon passage and approval; approved by the Governor June 9, 2025, chapter 421 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-AB366"
+    reading: "The supportive housing grant program is no longer limited to the availability of funds (those words are bracketed for omission), the fund becomes the Nevada Supportive Housing Development Account in the State General Fund with balances carried forward, $21,000,000 is appropriated to it, and from the 2027 to 2029 budget the Governor must explain any budget that asks for no money for it."
+    reason: "State money for supportive housing development; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "appropriation", quote: "sum of $21,000,000 to carry out the supportive housing grant"}
+      - {what: "balances carried forward", quote: "the Account must be carried forward to the next fiscal year."}
+      - {what: "effective date", quote: "Sec. 6. This act becomes effective upon passage and approval."}
+  - id: NV-AB301-2025
+    reach: "sponsors of projects seeking the state's transferable tax credits for affordable housing (statewide, opt-in)"
+    mandate: opt-in
+    law: "AB 301 (2025), transferable tax credits for affordable housing, section 5"
+    citation: "Statutes of Nevada 2025, chapter 467 (AB 301), sec. 5; amends NRS 360.867"
+    session_law: "AB 301 (2025), chapter 467, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-06-10"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 6 makes section 5 (the tax credit changes) effective on July 1, 2025 and sections 1 to 4 (general improvement districts) on October 1, 2025. Approved by the Governor June 10, 2025, chapter 467 (LegiScan's record of the Legislature's history)."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    text: "2025-AB301"
+    reading: "A project sponsor's final application for the state's transferable tax credits is due not less than 15 days before closing (the text brackets the old 45), a long term ground lease of the site counts as site control for closing, and the sponsor may transfer the credits to a member or partner or to any other entity. The yearly credit amount is not changed."
+    reason: "Procedure for a state housing tax credit; the model has no housing tax credit variant for Nevada. Likely bias: none (the credit amount is unchanged)."
+    bias: none
+    quotes:
+      - {what: "ground lease allowed", quote: "into a long -term ground lease for, the project site in the name of"}
+      - {what: "wider transfer", quote: "sponsor may transfer the transferable tax credits to a member or"}
+      - {what: "effective date", quote: "effective on July 1, 2025."}
+  - id: NV-SB28-2025
+    reach: "any county or city that creates a tax increment area near fixed guideway or high-capacity transit (statewide, opt-in)"
+    mandate: opt-in
+    law: "SB 28 (2025), tax increment areas for transit, transit oriented development and affordable housing"
+    citation: "Statutes of Nevada 2025, chapter 54 (SB 28); adds sections to NRS chapter 278C and amends NRS 278C.140"
+    session_law: "SB 28 (2025), chapter 54, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-05-28"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 14 of the act makes it effective on July 1, 2025. Approved by the Governor May 28, 2025, chapter 54 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding, tod]
+    treatment: not_modelled
+    text: "2025-SB28"
+    reading: "A county or city may create a tax increment area to finance an affordable housing project, a multifamily housing project of five or more units, a transit oriented development or a transit project, if the area is designated in the master plan for transit oriented development or another land use and lies not more than one half mile from a planned or built fixed guideway or high-capacity transit station, terminal or parking facility; the area must encourage infill and multifamily or affordable housing, and the ordinance may add zoning rules."
+    reason: "Optional tax increment financing near transit; the model has no public funding or transit area variant for Nevada. Likely bias: down (a new local source of money for housing near transit where used)."
+    bias: down
+    quotes:
+      - {what: "housing projects eligible", quote: "(a) An affordable housing project;"}
+      - {what: "near transit", quote: "(b) Not more than one-half mile from a planned or constructed"}
+      - {what: "effective date", quote: "Sec. 14. This act becomes effective on July 1, 2025."}
+  - id: NV-SB501-2025
+    reach: "state housing spending authority through the Housing Division of the Department of Business and Industry (statewide)"
+    mandate: mandate
+    law: "SB 501 (2025), authorized expenditures for the 2025 to 2027 biennium, housing accounts"
+    citation: "Statutes of Nevada 2025, chapter 56 (SB 501), sec. 1, Department of Business and Industry"
+    session_law: "SB 501 (2025), chapter 56, Statutes of Nevada 2025"
+    status: enacted
+    enacted: "2025-05-28"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 27 of the act makes it effective on July 1, 2025, the start of the biennium. Approved by the Governor May 28, 2025, chapter 56 (LegiScan's record of the Legislature's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-SB501"
+    reading: "Authorizes spending of money other than the State General Fund for fiscal 2026 and 2027, including $80,903,635 and $83,200,253 from the Account for Affordable Housing, $155,699,258 and $71,060,460 for the Home Means Nevada Initiative, and $32,136,238 and $24,455,131 for supportive housing development."
+    reason: "State housing spending; the model has no public funding lever. Likely bias: down."
+    bias: down
+    quotes:
+      - {what: "Account for Affordable Housing", quote: "Housing 80,903,635 83,200,253"}
+      - {what: "Home Means Nevada Initiative", quote: "Initiative 155,699,258 71,060,460"}
+      - {what: "supportive housing development", quote: "Development 32,136,238 24,455,131"}
+benchmark_register:
+  adu:
+    status: partial_state_law
+    ledger_id: NV-AB396-2025
+    differs: ["Only counties of 100,000 or more and cities of 60,000 or more, not statewide, and not the Lake Tahoe region", "An ordinance authorizes ADUs from July 1, 2026; approval is not stated to be by right unless no consistent ordinance is adopted, when ADUs are authorized without restriction", "Only on land zoned for single-family use; up to one added parking space may still be required"]
+    note: "Screen: every session from 2023 to 2026."
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. AB 241 (2025) allows multifamily housing by right on commercial land, not more homes per lot in residential zones."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. SB 28 (2025) allows tax increment financing near transit; it sets no zoning near transit."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. AB 396 limits added parking only for an ADU in the largest local governments; it does not remove or cap parking minimums."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 1,067 passed titles by hand and fetched 8 more texts in review (SB 21, SB 115 and AB 528 of 2023; SB 208, SB 290, SB 319, AB 361 and AB 543 of 2025); read every ledger text against its entry, with the bolded italics read from the enrolled PDFs by font for each reading that calls a change new (AB 213, SB 40, AB 62, AB 366, AB 301, AB 241, AB 396). AB 241 has no effective date section (it ends at section 6), so October 1, 2025 under NRS 218D.330 stands, matching LegiScan's chapter 174 note, with the ordinance due and conflicting rules void from March 1, 2026; AB 396 section 14 gives July 1, 2026. SB 4 of the 36th Special Session stays screened by title only."
+  corrections: ["AB 213 reading no longer says increased density for multifamily housing was added; the enacted text only adds multistory housing to the incentives or density bonuses item (the wider words are the digest's).", "SB 40 reach notes that SB 21 of 2023 (chapter 55) raises the 45,000 county threshold in the same section to 52,000; its reading says the objective standards words are existing text, not new.", "AB 241 reading: the land transfer is by the State Land Registrar of state land to two charities, with the Reno Redevelopment Agency paying costs, not a transfer by the agency.", "AB 396 reading: states that the section does not authorize more than two ADUs (not that no more than two are required) and adds the residential codes only rule and the option of more favorable local terms.", "Screen: title_screen names the review fetches; result lists SB 21, SB 115, SB 208, SB 290, SB 319, AB 361 and AB 543 as enacted but changing no lever and says SB 4 of the 36th Special Session is screened by title only."]
+  verdict: passed

@@ -7,6 +7,7 @@ import { plainCodes } from "../../lib/plain.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
 import { RangeText, openAboutLabels } from "./AnswerCard.tsx";
+import { Precedents } from "./Precedents.tsx";
 import { RangeBar } from "./RangeBar.tsx";
 import { CombinedPanel, useCombos } from "./CombinedPanel.tsx";
 import { comboFor } from "../../lib/combos.ts";
@@ -117,6 +118,7 @@ export function Compare() {
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>
                   <button type="button" className="button" onClick={() => openMath(c, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
+                  <Precedents mechanism={c.mechanism} compact />
                   <p className="reproduce-line">{reproduceLine(answers.runs[c.run]!, answers.state_fips)}</p>
                 </article>
               );
