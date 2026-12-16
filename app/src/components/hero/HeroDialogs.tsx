@@ -3,7 +3,7 @@
  *  centres the map on it and pins its reading). Native <dialog>. D-443: "How was this made?" shows the shared readable
  *  sources view (Provenance.tsx) for the choice: its calculation chain and assumptions as inputs, their sources, the run,
  *  the command and a citation. */
-import { matchPlaces, type Muni } from "./findPlaces.ts";
+import { matchPlaces, type CountyDistricts, type Muni } from "./findPlaces.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { periodLabel, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
 import { ProvenanceFor } from "../Provenance.tsx";
@@ -77,9 +77,17 @@ export function HowDialog({ open, onClose, answers, choice, economy, areas, full
 
 export type FindPlaces = {
   counties: { id: string; name: string }[]; munis: Muni[];
+  /** a county's own districts (places.json, every state but Pennsylvania); without it, those of its municipalities */
+  countyDistricts?: CountyDistricts;
   /** the tab: a place lists its House or Senate districts, or on the Counties tab its county */
   level: "counties" | "house" | "senate"; one: string;
 };
+
+/** An area's figure in the find list: its median and range, "not reached", or "no figure". */
+function figureWords(areas: AreaSet, id: string): string {
+  const f = areas.figures.get(id);
+  return f ? (f.q ? `median ${formatCount(f.q.p50)}, range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
+}
 
 export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title, places }: {
   open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string; places?: FindPlaces | null;
@@ -92,7 +100,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
     const s = q.trim().toLowerCase();
     return names.filter((n) => !s || n.name.toLowerCase().includes(s) || n.id === s.padStart(3, "0"));
   }, [names, q]);
-  const hits = useMemo(() => (places ? matchPlaces(q, places.counties, places.munis) : []), [places, q]);
+  const hits = useMemo(() => (places ? matchPlaces(q, places.counties, places.munis, places.countyDistricts) : []), [places, q]);
   const nameOf = useMemo(() => new Map(names.map((n) => [n.id, n.name])), [names]);
   return (
     <dialog ref={ref} className="hero-dialog" aria-labelledby="find-title">
@@ -107,7 +115,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         {places && hits.length > 0 && (
           <div className="hero-find-places" data-find-places="1">
             {hits.map((h) => {
-              const ids = places.level === "counties" ? [h.county] : places.level === "house" ? h.house : h.senate;
+              const ids = (places.level === "counties" ? [h.county] : places.level === "house" ? h.house : h.senate).filter((id) => nameOf.has(id));
               return (
                 <section key={h.key} className="hero-find-place">
                   <h3>{h.name}</h3>
@@ -115,7 +123,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
                     ? (h.kind === "county" ? "This county:" : `${h.name} is in ${h.countyName}:`)
                     : ids.length ? `${places.one[0]!.toUpperCase()}${places.one.slice(1)}${ids.length > 1 ? "s" : ""} covering ${h.kind === "municipality" ? `${h.name} (${h.countyName})` : h.name}:`
                     : `No ${places.one} is listed for ${h.name}.`}</p>
-                  <ul className="hero-find-chips">{ids.map((id) => <li key={id}><button type="button" onClick={() => { onPick(id); onClose(); }}>{nameOf.get(id) ?? id}</button></li>)}</ul>
+                  <ul className="hero-find-chips">{ids.map((id) => <li key={id}><button type="button" onClick={() => { onPick(id); onClose(); }}>{nameOf.get(id) ?? id}{areas ? <span>: {figureWords(areas, id)}</span> : null}</button></li>)}</ul>
                 </section>
               );
             })}
@@ -123,8 +131,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         )}
         <ul className="hero-find-list" id="find-list">
           {list.map((n) => {
-            const f = areas?.figures.get(n.id);
-            const fig = !areas ? "" : f ? (f.q ? `median ${formatCount(f.q.p50)}, range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
+            const fig = areas ? figureWords(areas, n.id) : "";
             return <li key={n.id}><button type="button" onClick={() => { onPick(n.id); onClose(); }}>{n.name}<span>{fig}</span></button></li>;
           })}
         </ul>

@@ -47,7 +47,7 @@ import { NationalMap } from "../NationalMap.tsx";
 import { HeroPanel, RangeGraphic, type PanelContext } from "./HeroPanel.tsx";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
-import { parseMunis, type Muni } from "./findPlaces.ts";
+import { parseMunis, parsePlaces, type Muni, type StatePlaces } from "./findPlaces.ts";
 import { ZeroReason } from "./ZeroReason.tsx";
 import { ShareCard } from "../ShareCard.tsx";
 import { ReporterQuestions } from "../ReporterQuestions.tsx";
@@ -214,6 +214,17 @@ export function FrontDoor() {
   /** A shared link that names a bill opens with the answer card first (on a phone, above the map) and scrolled to. */
   const deepLink = useRef(!!readParam("bill"));
   const el = useRef<HTMLDivElement>(null);
+  // search lane (round 5: the header covered the first line of the answer card): the cards start under the header's
+  // real height, which grows when its controls wrap onto a second row on a narrower screen
+  const topbar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = topbar.current, hero = bar?.closest<HTMLElement>(".hero");
+    if (!bar || !hero || typeof ResizeObserver === "undefined") return;
+    const set = () => hero.style.setProperty("--hero-top", `${Math.ceil(bar.offsetTop + bar.offsetHeight + 12)}px`);
+    const ro = new ResizeObserver(set);
+    ro.observe(bar); set();
+    return () => ro.disconnect();
+  }, []);
   const map = useRef<MlMap | null>(null);
   const gen = useRef(0);
   /** What the map shows now: the state in focus, the surface drawn (its key) and whether it has risen. */
@@ -281,12 +292,22 @@ export function FrontDoor() {
     return () => { live = false; };
   }, [sel, geo]);
   const extra = stateMap?.abbr === sel ? stateMap.layers : null;
-  // judging panel: Find a district by county or town name (Pennsylvania), read when Find first opens
+  // judging panel: Find a district by county or town name (Pennsylvania; other states below), read when Find first opens
   const [munis, setMunis] = useState<Muni[] | null>(null);
   useEffect(() => {
     if (!find || sel !== "PA" || munis) return;
     fetchReader(`${BASE}bundles/pa/funnel_geo`).json("index.json").then((x) => setMunis(parseMunis(x))).catch(() => setMunis([]));
   }, [find, sel, munis]);
+  // search lane: every other state and DC, from its own places.json (counties, places and towns with their districts)
+  const [statePlaces, setStatePlaces] = useState<{ abbr: string; places: StatePlaces } | null>(null);
+  useEffect(() => {
+    if (!find || sel === "PA" || sel === "US" || statePlaces?.abbr === sel) return;
+    let live = true;
+    fetchReader(`${BASE}bundles/${sel.toLowerCase()}`).json("places.json").then((x) => live && setStatePlaces({ abbr: sel, places: parsePlaces(x) }))
+      .catch(() => live && setStatePlaces({ abbr: sel, places: parsePlaces(null) }));
+    return () => { live = false; };
+  }, [find, sel, statePlaces]);
+  const otherPlaces = statePlaces?.abbr === sel && statePlaces.places.munis.length ? statePlaces.places : null;
 
   // view= (the old 3D or top-down toggle) is dropped from the address; old links with view=top open the one view
   useEffect(() => writeParams({
@@ -772,7 +793,8 @@ export function FrontDoor() {
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
 
   // ---------------------------------------------------------------- render
-  const withPages = rows.filter((r) => r.abbr !== "DC" && r.hasPages);
+  // search lane (round 5: DC worked by address but was missing from the list): every state with pages, DC included
+  const withPages = rows.filter((r) => r.hasPages);
   const pathOnly = rows.filter((r) => !r.hasPages);
   const nameOf = (r: NationalRow) => (r.abbr === "DC" ? "District of Columbia" : r.name);
   const stateName = row ? nameOf(row) : "";
@@ -782,6 +804,9 @@ export function FrontDoor() {
   // D-519: what the colour means, in plain words (the bill views and the national view show different things)
   const legendLine = `Height and color show the homes ${!choice ? "the bill" : choice.kind === "bill" ? choiceName(choice) : `the ${choiceName(choice)}`} would add in each ${levelLabel.one}: the middle estimate in its reading, not how built-up it is. Where it adds none or almost none the map stays flat and uncolored. Edges are softened, never above an area's own figure nor more than a quarter below it; each area's range is in its reading.`;
   const legendLineUS = "Height and color show each state's current-law path per square mile, smoothed between states. Each state's range is in its reading.";
+  // search lane (round 5: the note squeezed the header to eight lines): the "Pennsylvania only" note sits under the
+  // header, in the state's card, or at the foot of the answer card once an answer shows
+  const uploadNote = sel !== "US" && sel !== "PA" ? <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div> : null;
   const card = (
     <section className="hero-prompt hero-card" data-shown={flat ? true : !(panelShown && answer) && !status} aria-labelledby="hero-card-title">
       <h2 className="hero-kicker" id="hero-card-title">{sel === "US" ? "Start with a state" : stateName}</h2>
@@ -792,21 +817,23 @@ export function FrontDoor() {
       </>}
       {row && sel !== "US" && <StateReading row={row} years={years} />}
       {row && sel !== "US" && pages && !choice && <p className="hero-prompt-text hero-prompt-next">Choose a bill or reform to see what it would add{answers ? ` (${answers.choices.filter((c) => c.kind === "bill").length ? "bills and the contest's benchmark reforms" : "the contest's benchmark reforms"})` : ""}.</p>}
-      {row && sel !== "US" && !pages && <p className="hero-prompt-note">Bill and reform results are on this site for {withPages.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " and $1")}. For {stateName}, this is its current-law path; Full result opens it on the national map.</p>}
+      {row && sel !== "US" && !pages && <p className="hero-prompt-note">Bill and reform results are on this site for {withPages.map(nameOf).join(", ").replace(/, ([^,]*)$/, " and $1")}. For {stateName}, this is its current-law path; Full result opens it on the national map.</p>}
+      {!answer && uploadNote}
       {loadError && <p className="hero-prompt-note" role="alert">Some of the map's files could not be read ({loadError}).</p>}
     </section>
   );
   return (
     <div className="hero" data-mode={flat ? "flat" : "3d"}>
       <h1 className="visually-hidden">Glassbox Housing: what a housing bill would likely add, by state and district</h1>
-      <div className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
+      <div ref={topbar} className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
         <a className="hero-brand" href={BASE}><span className="hero-logo-icon" aria-hidden="true" /><span className="hero-logo-word" role="img" aria-label="Glassbox, home" /><span className="hero-tagline">{TAGLINE}</span></a>
         <label className="hero-field hero-field-state">
-          <span className="hero-field-label">State</span>
+          {/* search lane: the data grade is a small badge beside the label, so the state's name is never clipped */}
+          <span className="hero-field-label">State{row?.grade && sel !== "US" && <span className="hero-grade-badge" data-grade={row.grade.grade}>Data grade {row.grade.grade}</span>}</span>
           <select className="hero-select" value={menuState} onChange={(e) => choose(e.target.value)} disabled={!hero}>
             <option value="US">United States</option>
             <optgroup label="With bill and reform results">
-              {withPages.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}{r.grade ? ` (data grade ${r.grade.grade})` : ""}</option>)}
+              {withPages.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
             </optgroup>
             <optgroup label="Current-law path only">
               {pathOnly.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
@@ -844,7 +871,6 @@ export function FrontDoor() {
           {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
           {/* bill reader lane: every other state reads a bill's clauses and levers, with no figure (Paul's ruling) */}
           {sel !== "US" && sel !== "PA" && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}bill/?state=${sel}`} data-clause-link={sel}>Read your bill's clauses</a>}
-          {sel !== "US" && sel !== "PA" && <div className="hero-upload-avail"><UploadAvailability base={BASE} stateName={stateName} /></div>}
           <MoreLinks onOpen={endHold} />
         </div>
       </div>
@@ -855,7 +881,7 @@ export function FrontDoor() {
           <div className="hero-flat-cards">
             {card}
             {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
+            <HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={<>{shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null}{uploadNote}</>} />
           </div>
           <div className="hero-flat-map">
             <NationalMap key={sel} />
@@ -876,11 +902,11 @@ export function FrontDoor() {
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
-          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null} />
+          <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={<>{shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null}{uploadNote}</>} />
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
-                <p className="hero-kicker">{levelLabel.label.replace(/s$/, "")} · {choiceName(choice)}</p>
+                <p className="hero-kicker">{levelLabel.one[0]!.toUpperCase()}{levelLabel.one.slice(1)} · {choiceName(choice)}</p>
                 <h2 id="hero-area-title">{pickedName}</h2>
                 {!pickedFig && <p>No {levelLabel.one} figure for {choiceName(choice)} in the committed outputs.</p>}
                 {pickedFig && !pickedFig.q && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
@@ -909,7 +935,7 @@ export function FrontDoor() {
                 <button key={l.id} type="button" aria-pressed={level === l.id} disabled={!!choice && withFigures.length > 0 && !withFigures.includes(l.id)} onClick={() => { endHold(); setLevel(l.id); setPicked(null); }}>{l.label}</button>
               ))}
             </div>}
-            {levels.length > 0 && !drawable && <button type="button" className="hero-btn hero-btn-ghost hero-find-btn" onClick={() => { endHold(); setFind(true); }}>Find a {levelLabel.one}{sel === "PA" ? " by name or town" : ""}</button>}
+            {levels.length > 0 && !drawable && <button type="button" className="hero-btn hero-btn-ghost hero-find-btn" onClick={() => { endHold(); setFind(true); }}>Find a {levelLabel.one} by name or town</button>}
             <div className="hero-legend hero-card">
               {choice && drawable && anyAbove
                 ? <><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span><p className="hero-legend-line">{legendLine}</p></>
@@ -929,7 +955,8 @@ export function FrontDoor() {
 
       <HowDialog open={how} onClose={() => setHow(false)} answers={answers} choice={choice} economy={econ} areas={areas} fullHref={full.href} />
       <FindDialog open={find} onClose={() => setFind(false)} areas={areas} names={findNames} onPick={pickArea} levelLabel={`${levelLabel.label} of ${stateName}`} title={`Find a ${levelLabel.one}`}
-        places={sel === "PA" && munis?.length ? { counties: [...countyNames].map(([id, name]) => ({ id, name })), munis, level, one: levelLabel.one } satisfies FindPlaces : null} />
+        places={sel === "PA" && munis?.length ? { counties: [...countyNames].map(([id, name]) => ({ id, name })), munis, level, one: levelLabel.one } satisfies FindPlaces
+          : otherPlaces ? { counties: otherPlaces.counties, munis: otherPlaces.munis, countyDistricts: otherPlaces.countyDistricts, level, one: levelLabel.one } satisfies FindPlaces : null} />
     </div>
   );
 }

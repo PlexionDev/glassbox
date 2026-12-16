@@ -7,7 +7,9 @@
  * Keyboard: the place list's search box moves into the list with the down arrow; arrows move between places; Enter
  * chooses. Focus is always visible (theme/workspace.css :focus-visible).
  */
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { fetchReader } from "../../../lib/loader.ts";
+import { matchPlaces, parseMunis, parsePlaces, type StatePlaces } from "../hero/findPlaces.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { MAP_LEVELS, MEASURES, NOT_AVAILABLE, UNCERTAIN_REACH, classify, fixedBreaks, formatShare, rankRows, searchPlaces, type AreaRow, type MapLevel, type Measure, type Place, type StateAbbr } from "../../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../../lib/results.ts";
@@ -31,7 +33,38 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
   const ranked = useMemo(() => rankRows(rows), [rows]);
   const [all, setAll] = useState(false);
   const [query, setQuery] = useState("");
-  const found = useMemo(() => searchPlaces(places, query), [places, query]);
+  // search lane: a county, city or town name lists the districts that cover it (Pennsylvania from its municipal index,
+  // every other state and DC from its places.json), read the first time three letters are typed
+  const [towns, setTowns] = useState<{ st: string; t: StatePlaces } | null>(null);
+  const wantTowns = level !== "states" && query.trim().length >= 3;
+  useEffect(() => {
+    if (!wantTowns || towns?.st === focus) return;
+    let live = true;
+    const base = `${import.meta.env.BASE_URL}bundles/${focus.toLowerCase()}`;
+    const p = focus === "PA"
+      ? fetchReader(`${base}/funnel_geo`).json("index.json").then((x) => ({ counties: [] as { id: string; name: string }[], countyDistricts: new Map(), munis: parseMunis(x) }) as StatePlaces)
+      : fetchReader(base).json("places.json").then(parsePlaces);
+    p.then((t) => live && setTowns({ st: focus, t })).catch(() => live && setTowns({ st: focus, t: parsePlaces(null) }));
+    return () => { live = false; };
+  }, [wantTowns, towns, focus]);
+  const found = useMemo(() => {
+    const own = searchPlaces(places, query);
+    if (!wantTowns || towns?.st !== focus) return own;
+    const t = towns.t;
+    const counties = t.counties.length ? t.counties : places.filter((p) => p.kind === "county" && p.id).map((p) => ({ id: p.id!, name: p.name }));
+    const have = new Set(own.map((p) => `${p.kind}:${p.id ?? ""}`));
+    const byKey = new Map(places.map((p) => [`${p.kind}:${p.id ?? ""}`, p]));
+    const extra: Place[] = [];
+    for (const h of matchPlaces(query, counties, t.munis, t.countyDistricts.size ? t.countyDistricts : undefined)) {
+      for (const [kind, ids] of [["house", h.house], ["senate", h.senate]] as const) for (const id of ids) {
+        const p = byKey.get(`${kind}:${id}`);
+        if (!p || have.has(`${kind}:${id}:${h.key}`)) continue;
+        have.add(`${kind}:${id}:${h.key}`);
+        extra.push({ ...p, kindLabel: `${p.kindLabel} covering ${h.name}` });
+      }
+    }
+    return [...own, ...extra];
+  }, [places, query, wantTowns, towns, focus]);
   const listRef = useRef<HTMLUListElement>(null);
   const m = MEASURES.find((x) => x.id === measure)!;
   const share = measure === "share";
@@ -91,7 +124,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
 
           <div className="ws-places">
             <label htmlFor="ws-place-search" className="ws-h3">Find a place</label>
-            <input id="ws-place-search" type="search" value={query} autoComplete="off" placeholder="County, district or number"
+            <input id="ws-place-search" type="search" value={query} autoComplete="off" placeholder="County, city, town, district or number"
               aria-describedby="ws-place-hint" aria-controls="ws-place-list"
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); focusOption(0); } else if (e.key === "Enter" && found[0]) { e.preventDefault(); onPickPlace(found[0]); } }} />
@@ -99,8 +132,9 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
             <ul id="ws-place-list" ref={listRef} className="ws-place-list" aria-label="Places">
               {found.slice(0, 80).map((p, i) => {
                 const key = `${p.kind}:${p.id ?? ""}`;
+                const rowKey = `${key}:${p.kindLabel}`;
                 return (
-                  <li key={key}>
+                  <li key={rowKey}>
                     <button type="button" aria-current={key === placeKey ? "true" : undefined} onClick={() => onPickPlace(p)} onKeyDown={(e) => onListKey(e, i)}>
                       <span>{p.name}</span> <small>{p.kindLabel}</small>
                     </button>
