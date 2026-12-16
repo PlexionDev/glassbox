@@ -686,3 +686,17 @@ def test_structural_kind_is_accepted_and_cannot_carry_a_score(tmp_path):
     (tmp_path / "validation/accuracy/e998").mkdir(parents=True)
     (tmp_path / "validation/accuracy/e998/result.json").write_text("{}")
     assert any("result file" in x for x in P.structural_problems(ok, tmp_path))
+
+
+def test_forecast_log_registration_has_its_own_rules():
+    """D-538: E-202 is checked against the forecast-log rules, and each rule refuses a registration that breaks it."""
+    rel = "validation/registrations/e202_registration.json"
+    assert rel in P.FORECAST_LOGS and rel in P.registration_files()
+    reg = json.loads((P.ROOT / rel).read_text())
+    assert P.check_forecast_log_registration(reg) == []
+    assert any("guards" in e for e in P.check_forecast_log_registration({**reg, "guards": {k: v for k, v in reg["guards"].items() if k != "G-F"}}))
+    assert any("REGISTERED" in e for e in P.check_forecast_log_registration({**reg, "status": "DRAFT"}))
+    assert any("Montana" in e for e in P.check_forecast_log_registration({**reg, "test_set": {**reg["test_set"], "excluded": "none"}}))
+    assert any("pipeline.http" in e for e in P.check_forecast_log_registration({**reg, "outcome_data": {"access": "direct"}}))
+    assert any("gate" in e for e in P.check_forecast_log_registration({**reg, "pass_bar": {}}))
+    assert not any(rel in e for e in P.scan())

@@ -1,0 +1,75 @@
+{
+ "experiment": "E-202",
+ "result": "pass",
+ "commit": "70fccce862cbf419f9015b6d6b582abc28a25805",
+ "branch": "forecast-log/score",
+ "ran_utc": "2026-12-12T23:36:44+00:00",
+ "what": "pipeline/forecast_scores.py dry-run: the E-202 scoring path on synthetic counts in a sparse throwaway clone with a bare remote (guard G-F)",
+ "dataset": "synthetic counts for 2023 to 2031 in every state with a scorable forecast: a fifth of its latest five-year P50 a year, times lognormal noise (seed 202); no real value",
+ "registration_sha256": "872af48badd0aceb49b7bd34fb67c8c6d1f0217fc5b5800bf0ebf573dc176ed1",
+ "code_sha256": "2ac2104bd011419be21e107ad06a2a8a8371497a08e2765930cd38620d2913c4",
+ "dummy_reading": {
+  "test_set": 50,
+  "scored": 50,
+  "coverage80": 0.9,
+  "distance_points": 10.0,
+  "verdict": "pass"
+ },
+ "steps": [
+  {
+   "step": "sparse clone without the sealed paths or Montana's run file; bare remote; forecast-log/score tracks origin/forecast-log/score",
+   "ok": true,
+   "detail": "sealed paths present: 0"
+  },
+  {
+   "step": "commit and push through the hooks (Rules Gate with gitleaks and the R20 lint of the registration copy)",
+   "ok": true,
+   "detail": "de: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            1 registrations linted, 0 grandfathered (before D-338)\nPASS  R21  No local absolute paths                   \n            10 SHA-256-pinned scored records keep the path they were scored with (tools/rules/config.yaml local_path_pinned)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "scoring refused before the review record and unlock exist; nothing scored, the log unchanged",
+   "ok": true,
+   "detail": "{\"appended\": 0, \"scored\": 0, \"waiting_added\": 0, \"refused\": \"E-202 scoring refused:\\n  validation/forecast_log/e202_scoring_unlock.json does not exist\"}\nforecast-scores: E-202 scoring refused:\n  validation/forecast_log/e202_scoring_unlock.json does not exist\n"
+  },
+  {
+   "step": "review and unlock committed and pushed through the hooks; the shared unlock accepts the checkout",
+   "ok": true,
+   "detail": " banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\nPASS  R21  No local absolute paths                   \n            10 SHA-256-pinned scored records keep the path they were scored with (tools/rules/config.yaml local_path_pinned)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\nvalid\n"
+  },
+  {
+   "step": "every due item scored once from the synthetic counts; the log only grew (appended, never rewritten)",
+   "ok": true,
+   "detail": "scored 360 of 360; {\"appended\": 360, \"scored\": 360, \"waiting_added\": 0}\n"
+  },
+  {
+   "step": "the scores committed and pushed through the hooks",
+   "ok": true,
+   "detail": "de: no banned words               \nPASS  R20  Registrations carry test guards G-A to G-G\n            0 registrations linted, 0 grandfathered (before D-338)\nPASS  R21  No local absolute paths                   \n            10 SHA-256-pinned scored records keep the path they were scored with (tools/rules/config.yaml local_path_pinned)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\n"
+  },
+  {
+   "step": "a second run scores nothing (scored once) and leaves the log as it was",
+   "ok": true,
+   "detail": "{\"appended\": 0, \"scored\": 0, \"waiting_added\": 0}\n"
+  },
+  {
+   "step": "the reading is complete on the synthetic counts, with a verdict and every census region reported",
+   "ok": true,
+   "detail": "\n   {\n    \"state\": \"NH\",\n    \"year\": 2030,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"NH\",\n    \"year\": 2031,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"PA\",\n    \"year\": 2027,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"PA\",\n    \"year\": 2028,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"PA\",\n    \"year\": 2029,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"PA\",\n    \"year\": 2030,\n    \"inside_80\": true\n   },\n   {\n    \"state\": \"PA\",\n    \"year\": 2031,\n    \"inside_80\": false\n   }\n  ]\n }\n}\n"
+  },
+  {
+   "step": "the log check passes in the clone (append-only, each item scored once)",
+   "ok": true,
+   "detail": "forecast scores log: ok\n"
+  },
+  {
+   "step": "a code change after the reviewed commit makes the unlock refuse (files changed after the reviewed commit)",
+   "ok": true,
+   "detail": "            \n            10 SHA-256-pinned scored records keep the path they were scored with (tools/rules/config.yaml local_path_pinned)\n\nRules Gate: all applicable checks passed\nno-inspection rule lifted (D-284): nothing to scan\nPASS  R11  AI-use log updated\n\nRules Gate: all applicable checks passed\nrefused:\n  files changed after the reviewed commit (unreviewed): ['pipeline/forecast_scores.py']\n"
+  },
+  {
+   "step": "the real repository has no unlock: nothing can be scored there",
+   "ok": true,
+   "detail": "validation/forecast_log/e202_scoring_unlock.json does not exist"
+  }
+ ]
+}

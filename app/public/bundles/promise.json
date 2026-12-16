@@ -2,7 +2,7 @@
  "schema_version": 1,
  "about": "Promise and delivery: each enacted housing law the model carries with its own published figure, the figure as published, and actual permits beside it once the forecast log has scored them (validation/forecast_scores.jsonl). Built by app/scripts/build-promise.ts; nothing is scored here.",
  "scores_file": "validation/forecast_scores.jsonl",
- "scores_present": false,
+ "scores_present": true,
  "laws": [
   {
    "id": "CO-HB25-1273-2025",
@@ -51,7 +51,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       166166,
+       199370,
+       268859
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "03c54509952a",
+      "fixed": "2026-12-13",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "FL-SB102-2023",
@@ -100,7 +118,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       894082,
+       994032,
+       1149044
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "2adc4f46e33e",
+      "fixed": "2026-12-13",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "KS-SB418-2026",
@@ -149,7 +185,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       45683,
+       56330,
+       75660
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "3665ee971a26",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "KS-HB2088-2025",
@@ -198,7 +252,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       45683,
+       56330,
+       75660
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "3665ee971a26",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "ME-LD1829-2025",
@@ -247,7 +319,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       29704,
+       36865,
+       52416
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "0c67367fe078",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "NH-SB282-2025",
@@ -296,7 +386,95 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       22354,
+       27889,
+       38389
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2027,
+      "forecast_q": [
+       4315,
+       5514,
+       7663
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2028-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2028,
+      "forecast_q": [
+       4356,
+       5564,
+       7705
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2029-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2029,
+      "forecast_q": [
+       4384,
+       5590,
+       7876
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2030-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2030,
+      "forecast_q": [
+       4400,
+       5599,
+       7835
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2031-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2031,
+      "forecast_q": [
+       4397,
+       5608,
+       7885
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "NH-RSA674-80-2025",
@@ -345,7 +523,95 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       22354,
+       27889,
+       38389
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2027,
+      "forecast_q": [
+       4315,
+       5514,
+       7663
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2028-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2028,
+      "forecast_q": [
+       4356,
+       5564,
+       7705
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2029-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2029,
+      "forecast_q": [
+       4384,
+       5590,
+       7876
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2030-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2030,
+      "forecast_q": [
+       4400,
+       5599,
+       7835
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2031-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     },
+     {
+      "year": 2031,
+      "forecast_q": [
+       4397,
+       5608,
+       7885
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "d3142160b6ad",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   },
   {
    "id": "WY-HB2-2026",
@@ -394,7 +660,25 @@
     "ptr": "/path/five_year/q"
    },
    "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
-   "delivery": null
+   "delivery": {
+    "source": "validation/forecast_scores.jsonl",
+    "rows": [
+     {
+      "year": null,
+      "forecast_q": [
+       9014,
+       12199,
+       20771
+      ],
+      "actual": null,
+      "status": "waiting",
+      "due": "2032-06",
+      "run_id": "33e0860836b3",
+      "fixed": "2026-12-12",
+      "actual_source": null
+     }
+    ]
+   }
   }
  ]
 }

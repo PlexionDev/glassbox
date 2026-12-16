@@ -96,9 +96,15 @@
 #                     tables, every quantile compared with the committed quantile file; prints PASS or FAIL (D-536)
 #   make state-scenarios-csv  the citable CSV alone -> outputs/replication/glassbox_state_scenarios.csv, from the committed
 #                     quantile files (also inside the archive; its SHA-256 is pinned in replication/archive_manifest.json; D-536)
+#   make forecast-scores  the forecast log that scores itself (D-538): appends a waiting line for each new published forecast
+#                     and, once Census posts a forecast's annual state file, scores it once into validation/forecast_scores.jsonl
+#                     (append-only; Montana never read); then the page data app/public/bundles/forecast_log.json
+#   make data-value   what better data would buy (D-538): from the published app runs' draws, how much each state's range
+#                     would narrow if one borrowed input were measured locally -> app/public/bundles/data_value.json
+#   make data-value-check  the Kansas check of that reading: the runs with the input pinned at five of its quantiles
 # No API keys are needed for any target.
 
-.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page
+.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page forecast-scores forecast-scores-reading forecast-scores-dry-run data-value data-value-check
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -709,6 +715,25 @@ parta:
 	node parta/l0.ts
 	uv run --frozen python -m pipeline.parta.proxies
 	uv run --frozen python -m pipeline.parta.funnel
+
+# D-538: forecast log that scores itself, and what better data would buy
+forecast-scores:
+	uv run --frozen python -m pipeline.forecast_scores run
+	uv run --frozen python -m pipeline.forecast_scores --check
+	uv run --frozen python -m pipeline.forecast_log_page
+
+# E-202 (validation/registrations/e202_registration.json): the registered reading from the scores log (prints; interim
+# until every test-set total is scored), and the guard G-F dry run on synthetic counts in a sparse throwaway clone.
+forecast-scores-reading:
+	uv run --frozen python -m pipeline.forecast_scores reading
+forecast-scores-dry-run:
+	uv run --frozen python -m pipeline.forecast_scores dry-run
+
+data-value:
+	uv run --frozen python -m pipeline.data_value build
+
+data-value-check:
+	uv run --frozen python -m pipeline.data_value check
 
 # D-540: the town page's data (every municipality's reach, lots and likely homes, as stored in its funnel file).
 town-bundle:

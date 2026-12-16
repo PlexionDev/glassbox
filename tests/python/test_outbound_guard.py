@@ -62,6 +62,8 @@ THIRD_PARTY = {
 # git commands that reach a remote, by file: (file, git subcommand) -> what goes where. Only the project's own private
 # remote (origin); git objects only, no other data.
 GIT_REMOTE_ALLOW = {
+    ("pipeline/forecast_scores.py", "clone"): "E-202 dry run only (D-538): clones this checkout into a throwaway local folder with "
+                                              "the sealed paths left out (git clone of a local path, no remote reached)",
     ("pipeline/prereg_fresh.py", "push"): "pushes the fresh cases' pre-registration commit and its timestamp-proof commit to origin "
                                           "(the private repository), as `pipeline.retrocast timestamp` pushes its tag (D-083)",
     ("pipeline/e189_score.py", "clone"): "dry run only (D-337): clones this checkout into a throwaway local folder (git clone of a "

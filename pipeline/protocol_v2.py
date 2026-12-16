@@ -1005,6 +1005,47 @@ def check_evidence_registration(reg: dict, root: Path = ROOT) -> list[str]:
     return errs
 
 
+# D-538: a forecast log registered as a test (scored once per item as each Census annual file is posted, after the
+# submission). It has no candidate, origins or holdout episodes, so it is checked against its own rules instead
+# (check_forecast_log_registration). Each one is listed by path with the reason.
+FORECAST_LOGS = {
+    "validation/registrations/e202_registration.json": "E-202: the published current-law state ranges scored against the Census annual state permit files as each is posted; nothing scored before submission (D-538)",
+}
+GUARD_IDS = ("G-A", "G-B", "G-C", "G-D", "G-E", "G-F", "G-G")
+
+
+def check_forecast_log_registration(reg: dict, root: Path = ROOT) -> list[str]:
+    """A forecast log's own rules: it names its experiment and is marked REGISTERED; its scorer code exists; it reads the
+    append-only forecast ledger and its scoring terms; outcomes come only through pipeline.http; its test set names its
+    exclusions, Montana among them; its pass bar states the gate; it carries all seven guards G-A to G-G; and scoring
+    runs only on named branches, once per item."""
+    errs = []
+    if not re.fullmatch(r"E-\d+", str(reg.get("experiment", ""))):
+        errs.append("missing `experiment`")
+    if not str(reg.get("status", "")).startswith("REGISTERED"):
+        errs.append("`status` must start with REGISTERED")
+    code = (reg.get("scorer") or {}).get("code")
+    if not code or not (root / code).is_file():
+        errs.append("scorer: `code` missing or not found")
+    fc = reg.get("forecasts") or {}
+    if "validation/forecast_ledger.jsonl" not in str(fc.get("ledger", "")) or "validation/forecast_ledger_scoring.jsonl" not in str(fc.get("terms", "")):
+        errs.append("forecasts: must read validation/forecast_ledger.jsonl and validation/forecast_ledger_scoring.jsonl")
+    if "pipeline.http" not in str((reg.get("outcome_data") or {}).get("access", "")):
+        errs.append("outcome_data: `access` must be only through pipeline.http")
+    ts = reg.get("test_set") or {}
+    if not ts.get("rule") or "Montana" not in str(ts.get("excluded", "")):
+        errs.append("test_set: `rule` and `excluded` (naming Montana) are required")
+    if not (reg.get("pass_bar") or {}).get("gate"):
+        errs.append("pass_bar: missing `gate`")
+    missing = [g for g in GUARD_IDS if g not in (reg.get("guards") or {})]
+    if missing:
+        errs.append(f"guards: missing {missing}")
+    sc = reg.get("scoring") or {}
+    if not sc.get("branches") or not sc.get("once"):
+        errs.append("scoring: `branches` and `once` are required")
+    return errs
+
+
 STRUCTURAL_KIND = "structural change, not a test"
 
 
@@ -1039,7 +1080,12 @@ def scan(root: Path = ROOT) -> list[str]:
         except json.JSONDecodeError:
             errs.append(f"{rel}: not valid JSON")
             continue
-        check = (lambda r, _rel=rel: check_evidence_registration(r, root)) if rel in EVIDENCE_CHECKS else (lambda r: check_registration(r, None, root))
+        if rel in FORECAST_LOGS:
+            check = lambda r: check_forecast_log_registration(r, root)
+        elif rel in EVIDENCE_CHECKS:
+            check = lambda r: check_evidence_registration(r, root)
+        else:
+            check = lambda r: check_registration(r, None, root)
         errs += [f"{rel}: {e}" for e in check(reg)]
     first = int(p["first_v2_experiment"][2:])
     log = json.loads((root / "validation/experiments.json").read_text())
@@ -1053,6 +1099,11 @@ def scan(root: Path = ROOT) -> list[str]:
         if not (e.get("registered") or e.get("role") in ("validation", "test")):
             continue
         rel = e.get("registration")
+        if rel in FORECAST_LOGS:  # D-538: checked against its own rules with the registration files above
+            reg = registration_of(json.loads((root / rel).read_text()))
+            if reg.get("experiment") != e["id"]:
+                errs.append(f"{e['id']}: registration {rel} is for {reg.get('experiment')}")
+            continue
         if e.get("protocol") != PROTOCOL_PATH or not rel:
             errs.append(f"{e['id']}: registered after D-243 without `protocol` ({PROTOCOL_PATH}) and `registration`")
             continue

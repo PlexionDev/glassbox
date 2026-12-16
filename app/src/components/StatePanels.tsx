@@ -25,6 +25,7 @@ import { BaselineLawsPanel } from "./BaselineLawsPanel.tsx";
 import { FigureSources } from "./Provenance.tsx";
 import { STATE_SPREAD_WHY, SPREAD_TITLE, parseSpread, stateSpreadParts, type SpreadState } from "../../lib/spread.ts";
 import { DataGradeCard, DataGradeTable, RangeHoldTable } from "./DataGrade.tsx";
+import { DataValueSection } from "./DataValue.tsx";
 
 /** D-542 follow-up: where this state's current-law figure sits among other reasonable ways of running it. X and Y
  * carry their pointer into bundles/spread.json, the copy of the committed spread record. */
@@ -197,6 +198,8 @@ export function StatePanels() {
           {p.zoning_note && <p className="step-note" data-zoning-note="1"><strong>Zoning share:</strong> {p.zoning_note}</p>}
           <p className="step-note">{plainCodes(p.ranges_note)}</p>
         </section>
+
+        <DataValueSection abbr={p.abbr} stateName={p.state} />
 
         <section aria-labelledby="map-title">
           <h2 id="map-title">District map: {p.state}</h2>
