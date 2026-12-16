@@ -2136,3 +2136,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | Coordinator: make forecast-scores after the dataval merge; 4 waiting lines appended by the tool, none scored (D-538 follow-up 4) | forecast_scores tests 14 pass; log check ok | None |
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | Merged f7/dataval into f5/build; make test gated by merge5b | Branch reviewed; tests and golden green on the merge |
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | Rounding lane: home counts in the Overview, briefs, comparison, legislator table and town page put under the house home rule; generator default and a new test (D-549) | brief_check 0 problems; deliverable record clean; doc tests and npm test run before commit | None |
+| 2026-12-16 | Claude Code / Claude Opus 5.5 | Coordinator: forecast log rounding pointed at roundHomes (D-549 follow-up) | forecast log tests 5 pass | None |
