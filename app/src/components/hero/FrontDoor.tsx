@@ -456,14 +456,23 @@ export function FrontDoor() {
         m.on("resize", () => limitZoomOut(m, el.current));
         // a drag that leaves the country's middle off the map slides it back (the bounds alone allow a corner view)
         // and zoomed all the way out, the whole country sits in the free space, not off to one side
+        // Not started inside the moveend handler itself: MapLibre also fires moveend from inside stop() when a new flight
+        // interrupts a running one, and an ease begun there is overwritten by that flight while its frame callback stays
+        // queued, so a later stop leaves it calling a cleared frame function ("this._onEaseFrame is not a function").
+        // The next frame, skipped when the map is gone or already moving again (that move's own moveend comes later).
+        let slide = 0;
         m.on("moveend", () => {
-          const ctr = m.getCenter();
-          let lng = Math.min(-62, Math.max(-129, ctr.lng)), lat = Math.min(53, Math.max(17, ctr.lat));
-          if (m.getZoom() < m.getMinZoom() + 0.6) {
-            const home = m.cameraForBounds(US_BOUNDS, { padding: freePadding(el.current, false) })?.center;
-            if (home) { const h = maplibregl.LngLat.convert(home); if (Math.abs(h.lng - ctr.lng) > 1.5 || Math.abs(h.lat - ctr.lat) > 1.5) { lng = h.lng; lat = h.lat; } }
-          }
-          if (lng !== ctr.lng || lat !== ctr.lat) m.easeTo({ center: [lng, lat], duration: reduced() ? 0 : 400 });
+          cancelAnimationFrame(slide);
+          slide = requestAnimationFrame(() => {
+            if (dead || map.current !== m || m.isMoving()) return;
+            const ctr = m.getCenter();
+            let lng = Math.min(-62, Math.max(-129, ctr.lng)), lat = Math.min(53, Math.max(17, ctr.lat));
+            if (m.getZoom() < m.getMinZoom() + 0.6) {
+              const home = m.cameraForBounds(US_BOUNDS, { padding: freePadding(el.current, false) })?.center;
+              if (home) { const h = maplibregl.LngLat.convert(home); if (Math.abs(h.lng - ctr.lng) > 1.5 || Math.abs(h.lat - ctr.lat) > 1.5) { lng = h.lng; lat = h.lat; } }
+            }
+            if (lng !== ctr.lng || lat !== ctr.lat) m.easeTo({ center: [lng, lat], duration: reduced() ? 0 : 400 });
+          });
         });
         labelCanvas(m);
         map.current = m; setMapReady(true);

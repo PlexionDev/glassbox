@@ -372,6 +372,8 @@ export function codesIn(s: string): string[] {
  * applied wherever plainCodes is, and tests/app/headline-honesty.test.ts checks no screen text still says "sealed".
  */
 export const PUBLIC_WORDS: [RegExp, string][] = [
+  // a law's own term (North Carolina S.L. 2023-142: building plans bearing a design professional's seal), not test handling
+  [/\bwith sealed plans\b/g, "with plans under a licensed design professional's seal"],
   [/\ba sealed tuning case\b/g, "a tuning case kept back for a later test"],
   [/\bfigures held in the sealed note\b/g, "its figures kept outside the repository until that test is scored"],
   [/\bwith the sealed-case material\b/g, "with the other material kept back for testing"],

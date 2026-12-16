@@ -34,6 +34,8 @@ function screenClean(label: string, x: unknown) {
     assert.ok(!/[–—]/.test(s), `${label}${p}: a dash in ${JSON.stringify(s)}`);
     assert.ok(!CODE.test(s), `${label}${p}: an internal code in ${JSON.stringify(s)}`);
     for (const b of BANNED) assert.ok(!b.test(s), `${label}${p}: banned word ${b} in ${JSON.stringify(s)}`);
+    // the live check's page-text rule (tools/f5_live_check.ts): words that read as unfinished work
+    assert.ok(!/not available|coming later|\binterim\b/i.test(s), `${label}${p}: unfinished-work wording in ${JSON.stringify(s)}`);
   }
 }
 
