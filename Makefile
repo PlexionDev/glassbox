@@ -90,7 +90,7 @@
 #                     (D-362); make test checks it
 # No API keys are needed for any target.
 
-.PHONY: town-bundle repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal states-fiscal-parts
+.PHONY: town-bundle repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal states-fiscal-parts spread spread-page
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -425,6 +425,19 @@ offline-record:
 # Build-time sensitivity panels (E-028): cached per assumptions version; runs and the app then load them.
 sensitivity:
 	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
+
+# Every reasonable way to run it (D-542): the registered choice grid (validation/spread/choices.json) run with the shipped
+# model, a side analysis (about 540 runs; resumable; outputs/spread/ is git-ignored) -> validation/spread/result.json,
+# docs/SPREAD.md and docs/spread/spread.svg. `make spread-page` rebuilds the result and page from runs already made.
+SPREAD_JOBS ?= 1
+spread:
+	uv run --frozen python -m tools.spread run -j $(SPREAD_JOBS)
+	$(MAKE) spread-page
+
+spread-page:
+	uv run --frozen python -m tools.spread collect
+	uv run --frozen python -m tools.spread page
+	node app/scripts/build-spread.ts
 
 # Sobol panel (E-061, D-086): parking and fee variance decomposition for PA and NH -> validation/sensitivity_sobol.json (~8 min).
 sensitivity-sobol:

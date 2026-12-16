@@ -157,4 +157,5 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--hero-cobalt); 
    columns and scroll sideways inside their own box on narrow screens, never the page. */
 .ev-page .table-wrap, .ev-bill .table-wrap, [data-evidence] .table-wrap { overflow-x: auto; }
 .ev-page .data-table, .ev-bill .data-table, [data-evidence] .data-table { min-width: 56rem; }
+.ev-page .ev-chart { max-width: 100%; height: auto; }
 .ev-lever { margin-bottom: var(--space-5); }

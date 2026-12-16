@@ -323,6 +323,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   R16: { kind: "rule", name: "the Rules Gate's document length limits", file: "RULES-GATE.md" },
   R18: { kind: "rule", name: "the Rules Gate's no-keys check", file: "RULES-GATE.md" },
   R19: { kind: "rule", name: "the Rules Gate's copy guide", file: "RULES-GATE.md" },
+  "D-542": d("every reasonable way to run each headline, and where the published figure sits"),
 };
 
 /** "test record: Spokane, scored once (docs/EXPERIMENTS.md)": the record a code points to, with its file. */
