@@ -1,0 +1,270 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "VT",
+ "state_fips": "50",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/vt-current/run_50.json",
+   "run_id": "b3f65508f448",
+   "run_json_sha256": "bb9ac28c37df44567b2ef1d6ee0c7f8caab0b42b823d86422c5849a8fd3f59df"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/vt.json",
+  "sha256": "668903ce8fea6f4d5b51e9817a82efcb6741a9d712542dfd4f1c0eb3907d5819",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 2023 to 2024 biennium and the 2025 to 2026 biennium of the General Assembly): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    10994,
+    14286,
+    22261
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    10994,
+    14286,
+    22261
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "VT-S100-2023",
+   "law": "S 100 (2023), the HOME act",
+   "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+   "effective": "2023-07-01",
+   "effective_basis": "Sec. 47 makes the act effective July 1, 2023, with Secs. 1 and 2 on December 1, 2024 except Sec. 2(1)(D) (duplexes and four units) on July 1, 2023. Act 81 of 2023 (H 171, Sec. 10) left only Sec. 1 (parking) delayed, so Sec. 2 took effect July 1, 2023, and Act 181 of 2024 (H 687, Sec. 56) moved Sec. 1 to July 1, 2024; both texts were read. Signed by the governor June 5, 2023 (the act's own line).",
+   "reach": "every municipality's bylaws (statewide), with the four unit, density, bonus and parking rules only where municipal sewer and water serve; Act 250 exemptions in designated centers; the state housing programs statewide",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "In any district that allows year round homes, duplexes are an allowed use with the same dimensional standards as a single unit home; where municipal sewer and water serve, buildings of four or fewer units are a permitted use unless the district requires more than four, bylaws must allow five or more units per acre, and affordable housing may exceed density limits by 40 percent and height by one floor. The rule that one ADU on an owner occupied lot may not be excluded is existing law (unmarked words); the act requires the same review as the home (shall replaces may), adds rules for converting detached buildings, moves the ADU definition to 24 V.S.A. 4303 and strikes the ADU parking limit of one space per bedroom. Where sewer and water serve, no more than one parking space per unit may be required (from July 1, 2024); 1.5 spaces may be required for duplexes and multiunit homes where sewer and water do not serve or more than a quarter mile from public parking. Until July 1, 2026 Act 250 does not reach housing below 25 units in designated centers or priority housing there; the act also funds middle income homeownership, a rental housing revolving loan program and the rental housing improvement program.",
+   "reason": "Statewide zoning rules for duplexes, small multiunit homes, ADU review, density and parking, with Act 250 relief; the model has no variant for Vermont. Likely bias: down (more homes allowed by right from mid 2023).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H145-2023",
+   "law": "H 145 (2023), the fiscal year 2023 budget adjustment act",
+   "citation": "2023 Acts and Resolves No. 3 (H 145); the one time appropriations ((31) and (36)) and Sec. 104 (missing middle income homeownership pilot)",
+   "effective": "2023-03-20",
+   "effective_basis": "Sec. 110 makes the act effective on passage, with exceptions that do not touch housing; the governor allowed it to become law without signature on March 20, 2023 (the act's own line).",
+   "reach": "state housing grants and the Vermont Housing Finance Agency's homeownership program (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Fiscal year 2023 one time money: $5,000,000 more for the Vermont Housing Improvement Program and $27,500,000 to the Vermont Housing and Conservation Board, of which $25,000,000 is for the production and preservation of mixed income rental and homeownership units; the missing middle income homeownership pilot gets $10,000,000 of federal recovery money and $9,000,000 of general fund money in fiscal year 2023.",
+   "reason": "One time state money for housing production; the model has no funding variant for Vermont. Likely bias: down (more subsidized construction from 2023).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT003/ACT003%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H494-2023",
+   "law": "H 494 (2023), the fiscal year 2024 appropriation act",
+   "citation": "2023 Acts and Resolves No. 78 (H 494); Sec. B.1102 (affordable housing development, one time) and the grants to the Vermont Housing Finance Agency",
+   "effective": "2023-07-01",
+   "effective_basis": "All sections not otherwise listed take effect July 1, 2023 (the act's own words); became law by the June 20, 2023 legislative override of the governor's veto (the act's own line).",
+   "reach": "state housing grants and the Vermont Housing Finance Agency's programs (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Fiscal year 2024 one time money: $10,000,000 for the Vermont Rental Housing Improvement Program, $50,000,000 to the Vermont Housing and Conservation Board (raised to $52,000,000 by Act 87 of 2024, H 839; $10,000,000 for shelter and homes for people experiencing homelessness and $40,000,000 for mixed income rental and homeownership units), $10,000,000 to the Vermont Housing Finance Agency for a revolving loan fund for missing middle rental housing and $1,000,000 for first generation homebuyers.",
+   "reason": "One time state money for housing production; the model has no funding variant for Vermont. Likely bias: down (more subsidized construction from 2024).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT078/ACT078%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H493-2023",
+   "law": "H 493 (2023), the capital construction and bonding act",
+   "citation": "2023 Acts and Resolves No. 69 (H 493), Sec. 14 (Vermont Housing and Conservation Board)",
+   "effective": "2023-06-14",
+   "effective_basis": "Sec. 36 makes the act effective on passage; signed by the governor June 14, 2023 (the act's own line). The money is for fiscal years 2024 and 2025.",
+   "reach": "the Vermont Housing and Conservation Board (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "$1,800,000 in fiscal year 2024 and $1,800,000 in fiscal year 2025 of capital money go to the Vermont Housing and Conservation Board for housing and conservation projects; the act does not split the two uses.",
+   "reason": "Small capital money shared with land conservation; the model has no funding variant for Vermont. Likely bias: down (very small).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H687-2023",
+   "law": "H 687 (2024), community resilience and land use (Act 250 reform)",
+   "citation": "2024 Acts and Resolves No. 181 (H 687); Sec. 31 amends 10 V.S.A. § 6081; Sec. 52 amends 24 V.S.A. § 4412; Sec. 53 amends 24 V.S.A. § 4413; Sec. 54 adds 24 V.S.A. § 4428; Sec. 58 amends 24 V.S.A. § 4464; Sec. 59 amends 24 V.S.A. § 4465; Sec. 80 adds 32 V.S.A. chapter 125, subchapter 3",
+   "effective": "2024-06-17",
+   "effective_basis": "Sec. 114 makes the act effective on passage except listed sections (the Act 250 location criteria on December 31, 2026, later moved to January 1, 2028 by Act 152 of 2026); became law by the June 17, 2024 legislative override of the governor's veto (the act's own line).",
+   "reach": "Act 250 review (statewide, by Tier 1A and Tier 1B areas and designated centers); every municipality's duplex, multiunit, parking, hotel conversion and appeal rules; the flood area property tax exemption in eligible municipalities that vote for it",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "No Act 250 permit is needed for any development entirely within a Tier 1A area (a municipal status the Land Use Review Board grants) or for 50 or fewer homes on 10 acres or less within a Tier 1B area. Until January 1, 2027, housing of 75 units or fewer in designated new town centers, growth centers and neighborhood areas is exempt, and until July 1, 2027, 50 or fewer units on 10 acres or less in village centers or within a quarter mile of transit in larger urban areas, and until January 1, 2027 all housing in designated downtowns with zoning and sewer or water; until July 1, 2028, one ADU and commercial conversions to 29 or fewer homes need no permit or amendment. Municipal bylaws may not give duplexes stricter dimensional standards or more lot area than a single unit home, must allow four units where sewer and water serve on the same size lot as a single unit home, may not set stricter density or minimum lot size for multiunit homes and may not limit unrelated occupants; hotels converted to affordable housing join the uses with limited local review. Municipalities must define a residential parking space as no larger than nine by 18 feet and count existing nonconforming spaces. Local panels must hold a hearing within 120 days of a complete application, and an interested person petition for an appeal now needs 20 people instead of 10. A new subchapter exempts the added value of new or rehabilitated principal residences in flood hit communities from the state education property tax for three years, and from municipal tax where voters adopt it.",
+   "reason": "Wide Act 250 relief and narrower local zoning limits on duplexes and multiunit homes; the model has no variant for Vermont. Likely bias: down (faster state review for housing in centers).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT181/ACT181%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H883-2023",
+   "law": "H 883 (2024), the fiscal year 2025 appropriation act",
+   "citation": "2024 Acts and Resolves No. 113 (H 883); the one time appropriations, including Sec. E.106 (federal recovery fund reversion)",
+   "effective": "2024-07-01",
+   "effective_basis": "All remaining sections take effect July 1, 2024 (the act's own words); signed by the governor May 23, 2024 (the act's own line).",
+   "reach": "state housing grants and the Vermont Housing Finance Agency's programs (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "$6,000,000 for the Vermont Housing Improvement Program; from reverted federal recovery money, $30,000,000 to the Vermont Housing and Conservation Board for mixed income rental and homeownership units and other housing, and $25,000,000 to the Vermont Housing Finance Agency for middle income homeownership, first generation homebuyers and the rental revolving loan fund.",
+   "reason": "One time state money for housing production; the model has no funding variant for Vermont. Likely bias: down (more subsidized construction from 2024).",
+   "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT113/ACT113%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-S127-2025",
+   "law": "S 127 (2025), housing and housing development",
+   "citation": "2025 Acts and Resolves No. 69 (S 127); Sec. 1 amends 10 V.S.A. § 699; Sec. 2 adds 10 V.S.A. § 700; Sec. 3 adds 24 V.S.A. § 4686; Sec. 20 adds 24 V.S.A. chapter 53, subchapter 7 (Community and Housing Infrastructure Program)",
+   "effective": "2025-07-01",
+   "effective_basis": "Sec. 25 makes the act effective July 1, 2025, with a few sections on passage; signed by the governor June 12, 2025 (the act's own line).",
+   "reach": "rental housing improvement grants and the Vermont Housing Finance Agency's loans (statewide); the housing tax increment program in municipalities that apply",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Rental housing improvement grants or loans may not exceed $50,000 per unit, with up to $20,000 more for visitable units (the $70,000 accessible unit limit is struck). A Community and Housing Infrastructure Program lets municipalities finance infrastructure for housing developments in which at least 15 percent of units are affordable by keeping the new education property tax, with no more than $200,000,000 of lifetime retention approved each year. The act also creates a Manufactured Home Improvement and Repair Program (up to $20,000 to park owners for infill and up to $15,000 per slab), a Vermont Infrastructure Sustainability Fund at the Vermont Bond Bank for water, sewer and other infrastructure where its lack blocks housing, and changes the rental housing revolving loan program.",
+   "reason": "Tax increment financing and grant rules for housing; the model has no variant for Vermont. Likely bias: down (more infrastructure for housing sites over time).",
+   "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT069/ACT069%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H493-2025",
+   "law": "H 493 (2025), the fiscal year 2026 appropriation act",
+   "citation": "2025 Acts and Resolves No. 27 (H 493); the one time appropriations to the Department of Housing and Community Development and the Vermont Housing and Conservation Board",
+   "effective": "2025-07-01",
+   "effective_basis": "All remaining sections take effect July 1, 2025 (the act's own words); signed by the governor May 21, 2025 (the act's own line).",
+   "reach": "state housing grants and the Vermont Housing Finance Agency's programs (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Fiscal year 2026 one time money: $16,100,000 for the Vermont Housing Finance Agency's rental revolving loan fund, middle income homeownership and first generation homebuyer programs, $4,000,000 for the Vermont Housing Improvement Program 2.0, $7,500,000 for the Vermont Infrastructure Sustainability Fund and $5,000,000 to the Vermont Housing and Conservation Board for mixed income rental and homeownership units and other housing.",
+   "reason": "One time state money for housing production; the model has no funding variant for Vermont. Likely bias: down (more subsidized construction from 2025).",
+   "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT027/ACT027%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-S325-2025",
+   "law": "S 325 (2026), regional planning and Act 250 tier jurisdiction",
+   "citation": "2026 Acts and Resolves No. 152 (S 325); Sec. 3 amends 2024 Acts and Resolves No. 181, Sec. 114; Sec. 6 amends 10 V.S.A. § 6081",
+   "effective": "2026-07-01",
+   "effective_basis": "Sec. 23 makes the act effective July 1, 2026, except subsection 6081(t) on July 1, 2027; signed by the governor June 16, 2026 (the act's own line).",
+   "reach": "Act 250 review of housing in designated centers and near transit (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The interim Act 250 housing exemptions of Act 181 run to 2028 (the act strikes the 2027 dates): housing of 75 units or fewer in new town centers, growth centers and neighborhood areas, 50 or fewer units on 10 contiguous acres or less in village centers or within a quarter mile of transit in larger urban areas, and all housing in designated downtowns; the Tier 1A and Tier 1B exemptions stand. Act 181's location based Act 250 criteria now start January 1, 2028, and its Tier 3 rulemaking is repealed.",
+   "reason": "Longer Act 250 relief for housing; the model has no variant for Vermont. Likely bias: down (state review stays off more housing through 2027).",
+   "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT152/ACT152%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-H757-2025",
+   "law": "H 757 (2026), manufactured and modular housing",
+   "citation": "2026 Acts and Resolves No. 155 (H 757); Sec. 4 amends 24 V.S.A. § 4412(1)(B); Secs. 5 and 6 amend 32 V.S.A. §§ 9706 and 9741",
+   "effective": "2026-07-01",
+   "effective_basis": "Sec. 9 makes the act effective July 1, 2026, except Sec. 3a on July 1, 2027 and Secs. 5 and 6 (sales tax) on January 1, 2028; signed by the governor June 17, 2026 (the act's own line).",
+   "reach": "every municipality's bylaws (statewide); sales of mobile and modular homes (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "No bylaw may exclude mobile homes, modular housing or prefabricated housing from any district that allows year round homes except on the same terms as conventional housing (new words). From January 1, 2028, ninety percent of the receipts from sales of mobile and modular homes sold as personal property are exempt from sales tax (forty percent is struck), and new energy efficient mobile homes are exempt.",
+   "reason": "Factory built homes allowed in every residential district and taxed less; the model has no variant for Vermont. Likely bias: down (small; many such homes fall outside the permits counted).",
+   "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT155/ACT155%20As%20Enacted.pdf",
+   "part": null
+  },
+  {
+   "id": "VT-S328-2025",
+   "law": "S 328 (2026), housing development",
+   "citation": "2026 Acts and Resolves No. 179 (S 328); Sec. 3 (Treasurer credit facility); Sec. 4 (off site construction pilot); Sec. 5 (Vermont Economic Development Authority housing loans); Sec. 7 adds 24 V.S.A. § 3257 (special assessment revenue bonds); Secs. 9 and 9a amend 24 V.S.A. § 4412",
+   "effective": "2026-07-01",
+   "effective_basis": "The act takes effect July 1, 2026, except Sec. 9a on January 1, 2028 (the act's own words); signed by the governor June 18, 2026 (the act's own line).",
+   "reach": "every municipality's bylaws (statewide), with the four unit rule where municipal sewer and water serve; the off site construction pilot and special assessment bonds statewide",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "From July 1, 2026, duplexes are a permitted use (allowed is struck; the same land and lot rules of Act 181 stay); where sewer and water serve, the words letting a district require more than four units are struck, so buildings of four or fewer units are permitted there until Sec. 9a restores those words on January 1, 2028. The owner occupied lot condition for one ADU is struck, no bylaw may require a duplex to be on an owner occupied lot (repealed again in 2028), and manufactured housing joins modular and prefabricated housing that may not be excluded from districts that allow year round homes. The Treasurer may develop an off site construction accelerator pilot, the Treasurer's credit facility limit rises from 10 to 12.5 percent, the Vermont Economic Development Authority may finance housing of five or more units with a lender, and municipalities may issue special assessment revenue bonds.",
+   "reason": "Wider statewide duplex, four unit and ADU rules; the model has no variant for Vermont. Likely bias: down (more homes allowed by right from mid 2026).",
+   "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "state_law",
+   "label": "Already state law: 2026 Acts and Resolves No. 179 (S 328); Sec. 3 (Treasurer credit facility); Sec. 4 (off site construction pilot); Sec. 5 (Vermont Economic Development Authority housing loans); Sec. 7 adds 24 V.S.A. § 3257 (special assessment revenue bonds); Secs. 9 and 9a amend 24 V.S.A. § 4412",
+   "differs": [
+    "One ADU only; before July 1, 2026 the rule reached only owner occupied lots (existing words in Act 47 of 2023, S 100, which made the review the same as the home's)",
+    "Permitted use with the same review as the home rather than an approval deadline; flood hazard and fluvial erosion bylaws still apply"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "2026 Acts and Resolves No. 179 (S 328); Sec. 3 (Treasurer credit facility); Sec. 4 (off site construction pilot); Sec. 5 (Vermont Economic Development Authority housing loans); Sec. 7 adds 24 V.S.A. § 3257 (special assessment revenue bonds); Secs. 9 and 9a amend 24 V.S.A. § 4412",
+   "effective": "2026-07-01",
+   "fetched": true
+  },
+  "missing_middle": {
+   "status": "partial_state_law",
+   "label": "Partly state law: 2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+   "differs": [
+    "Duplexes are an allowed use (not permitted) everywhere year round homes are allowed until Act 179 of 2026 makes them permitted from July 1, 2026; buildings of up to four units are permitted only where municipal sewer and water serve",
+    "A district may still require more than four units (struck by Act 179 of 2026 from July 1, 2026 until January 1, 2028)"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+   "effective": "2023-07-01",
+   "fetched": true
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. Act 181 of 2024 and Act 152 of 2026 exempt some housing within a quarter mile of transit from Act 250 review; they set no zoning near transit.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "label": "Partly state law: 2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+   "differs": [
+    "A cap of one space per unit applies only where municipal sewer and water serve, from July 1, 2024 (Act 181 of 2024, Sec. 56); 1.5 spaces may be required for duplexes and multiunit homes where sewer and water do not serve or more than a quarter mile from public parking",
+    "Minimums are capped, not removed"
+   ],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+   "effective": "2023-07-01",
+   "fetched": true
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

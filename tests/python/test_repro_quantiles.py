@@ -24,10 +24,12 @@ def _quantile_files() -> list[Path]:
 
 
 def test_quantile_files_stay_compact():
+    # Each file stands in for a full run of about 13 MB; a compact file is a few percent of that. The cap is per file
+    # (and per file on average), so adding states does not trip it (statesb merge: 45 states, 109 files).
     files = _quantile_files()
     total = sum(f.stat().st_size for f in files)
-    assert total < 4_000_000, f"{total:,} bytes: the quantile files are meant to replace 13 MB full runs, not copy them"
-    assert all(f.stat().st_size < 1_000_000 for f in files)
+    assert all(f.stat().st_size < 250_000 for f in files), "a quantile file is meant to replace a 13 MB full run, not copy it"
+    assert total < 80_000 * len(files), f"{total:,} bytes over {len(files)} files: the quantile files are meant to stay compact"
 
 
 def test_published_runs_come_from_the_config_and_leave_out_held_back_states(monkeypatch):

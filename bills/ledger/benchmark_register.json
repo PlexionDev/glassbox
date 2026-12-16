@@ -153,30 +153,62 @@
   },
   "CO": {
    "fips": "08",
-   "ledger": null,
+   "ledger": "bills/ledger/co.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1152-2024",
+     "differs": "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB26-1001 allows housing by right only on qualifying institutional and nonprofit land, and HB24-1313 sets transit area density goals; neither allows two to four units on residential lots generally."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1313-2024",
+     "differs": "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants.",
+     "note": "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit.",
+     "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
+     "effective_date": "2027-12-31",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1313_enr.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "CO-HB24-1304-2024",
+     "differs": "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
+     "effective_date": "2025-06-30",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1304_enr.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB24-1463 and HB25-1211 set disclosure and proportionality rules for special district tap fees but do not cut impact fees generally."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "CO-HB25-1273-2025",
+     "lever": "single_stair",
+     "lever_flag": {
+      "flag": "single-stair",
+      "value": "co_hb1273"
+     },
+     "status": "state_law",
+     "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+     "effective_date": "2027-12-01",
+     "fetched": true,
+     "source_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf"
+    }
+   ]
   },
   "CT": {
    "fips": "09",
@@ -261,30 +293,50 @@
   },
   "FL": {
    "fips": "12",
-   "ledger": null,
+   "ledger": "bills/ledger/fl.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Live Local (SB 102) allows multifamily housing on commercial, industrial and mixed use land, not two to four units on residential lots."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Live Local's transit rules (SB 328, SB 1730) cut parking for its own projects; no law zones for housing near transit generally."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "FL-SB102-2023",
+     "differs": "Parking cuts apply only to Live Local projects: no parking required for mixed use projects in a recognized transit oriented area (SB 328, from May 16, 2024), and, from July 1, 2025 (SB 1730), a 15 percent cut on the applicant's request within a quarter mile of a transit stop, within half a mile of a major transportation hub or where other parking lies within 600 feet. SB 328's mandatory cut of at least 20 percent near a hub held only from May 16, 2024 to June 30, 2025. Other housing keeps local minimums.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of Florida ch. 2023-17 (SB 102), adding s. 125.01055(7) and s. 166.04151(7), F.S.; amended by ch. 2024-188 (SB 328) and ch. 2025-172 (SB 1730); the subsections expire October 1, 2033",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/HTML"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 479 (2024), SB 1080 (2025), SB 180 (2025), HB 399 (2026) and HB 1329 (2026) change how impact and application fees are set, phased and refunded; HB 479 cuts transportation fees by 10 percent only where counties and cities fail to sign an interlocal agreement, and SB 180 bars impact fees only on like for like rebuilding; none cuts fees broadly as the benchmark does."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "FL-SB102-2023",
+     "lever": "commercial_by_right",
+     "lever_flag": {
+      "flag": "commercial-by-right",
+      "value": "fl"
+     },
+     "status": "state_law",
+     "citation": "Laws of Florida ch. 2023-17 (SB 102), adding s. 125.01055(7) and s. 166.04151(7), F.S.; amended by ch. 2024-188 (SB 328) and ch. 2025-172 (SB 1730); the subsections expire October 1, 2033",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/HTML"
+    }
+   ]
   },
   "GA": {
    "fips": "13",
@@ -423,27 +475,38 @@
   },
   "IA": {
    "fips": "19",
-   "ledger": null,
+   "ledger": "bills/ledger/ia.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "IA-SF592-2025",
+     "differs": [
+      "One ADU per single-family lot, capped at 1,000 square feet or half the main home's size, whichever is larger",
+      "Private deed restrictions and common interest community rules may still bar an ADU (local rules may not)",
+      "Until June 30, 2026 the state historic building code could limit an ADU; since July 1, 2026 (SF 2369) a historic district's commission may limit one it finds incongruous",
+      "Since July 1, 2026 (SF 2369) the rule covers only zoning districts where a single-family home is an allowed principal use"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2025 Iowa Acts, SF 592 (enrolled); adds Iowa Code 331.301(27) and 364.3(20)",
+     "effective_date": "2025-07-01",
+     "fetched": true,
+     "source_url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 592 bars extra parking only for an ADU; it does not remove or cap parking minimums."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 592 bars a different impact fee structure only for an ADU; it does not cut fees."
     }
    },
    "applied_laws": []
@@ -504,189 +567,242 @@
   },
   "KY": {
    "fips": "21",
-   "ledger": null,
+   "ledger": "bills/ledger/ky.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 129 (2025) restricts leasing on lots with an ADU in a county containing a consolidated local government; it does not allow ADUs."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "LA": {
    "fips": "22",
-   "ledger": null,
+   "ledger": "bills/ledger/la.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "ME": {
    "fips": "23",
-   "ledger": null,
+   "ledger": "bills/ledger/me.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "ME-LD1706-2023",
+     "differs": "One ADU on a lot whose principal structure is a single-family home, wherever residential uses are allowed, from January 1 or July 1, 2024; lots under the state subsurface wastewater lot size law are excepted; shoreland zoning rules still apply; an attached ADU takes the main home's setbacks. LD 1829 and LD 2173 (from July 1, 2027) bar owner residence rules, exempt one ADU from density limits and allow ADUs beside 2-unit and 3-unit buildings.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
+     "effective_date": "2023-06-16",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "ME-LD1829-2025",
+     "differs": "At least three units per lot where residential uses are allowed, four in a designated growth area or on a lot with public water and sewer, ADUs included in the count, from July 1, 2027 (LD 2173); lots under the state subsurface wastewater lot size law and the Lewiston and Auburn watershed are excepted and towns may exempt coastal barrier, flood hazard and sand dune lots. Until then LD 1706 requires two units on a vacant lot (four in growth areas).",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "ME-LD427-2025",
+     "differs": "A cap of one off-street space per home, not removal, and only for residential development in designated growth areas, not near transit; off-site parking within 0.25 miles must be accepted; applies from July 1, 2027.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0281&item=6&snum=132"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. LD 1498 sets rules on how impact fees are justified and spent but does not cut them, and LD 2223 raises the state plan review fee."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "ME-LD1829-2025",
+     "lever": "lot_size_cap",
+     "lever_flag": {
+      "flag": "lot-size-cap",
+      "value": "me_ld1829"
+     },
+     "status": "state_law",
+     "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+     "effective_date": "2027-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
+    }
+   ]
   },
   "MD": {
    "fips": "24",
-   "ledger": null,
+   "ledger": "bills/ledger/md.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB1466-2025",
+     "differs": "Each locality must adopt a law authorizing ADUs on land with a single family detached home by October 1, 2026, but the act does not require them on every such lot or set a number, approval is not by right, local zoning power stays, building codes and adequate public facilities rules apply, and extra parking may be required after a parking study.",
+     "citation": "2025 Md. Laws ch. 197 (HB 1466) and ch. 196 (SB 891), identical; adds Land Use 4-501 to 4-504 and Real Property 2-126",
+     "effective_date": "2025-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2025RS/Chapters_noln/CH_197_hb1466t.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 538 (2024) allows middle housing in single family zones only for qualified projects on former state land or nonprofit land; HB 1167 (2025) covers only building rules in Montgomery County municipalities."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB894-2026",
+     "differs": "Zoning must allow mixed use within 0.5 miles of rail stations with at least hourly weekday service, only for rezonings or actions from October 1, 2026, outside areas zoned single family on January 1, 2026, and with no height or density floor except on State, Baltimore City or transit authority land in transportation use next to a station under an approved plan; HB 538 (2024) adds a 30% density bonus within three quarters of a mile only for projects with 15% affordable units.",
+     "citation": "2026 Md. Laws ch. 592 (HB 894); amends Land Use 1-401, 4-104 and 10-103 and Economic Development 5-701, 5-707 and 10-134, adds Economic Development 5-709 (enterprise zones). Its Local Government 20-128 fee section (Sec. 3) was void because chapters 590 and 591 took effect, and its Transportation 7-1204 change was struck by amendment",
+     "effective_date": "2026-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_592_hb0894e.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "MD-HB894-2026",
+     "differs": "No parking minimums only within 0.25 miles of rail stations with at least hourly weekday service, outside areas zoned single family on January 1, 2026, and a locality may keep them with a parking study from the last 3 years the Department of Transportation concurs in; HB 38 (2024) bars them within 0.25 miles of rail stations in Baltimore City only.",
+     "citation": "2026 Md. Laws ch. 592 (HB 894); amends Land Use 1-401, 4-104 and 10-103 and Economic Development 5-701, 5-707 and 10-134, adds Economic Development 5-709 (enterprise zones). Its Local Government 20-128 fee section (Sec. 3) was void because chapters 590 and 591 took effect, and its Transportation 7-1204 change was struck by amendment",
+     "effective_date": "2026-10-01",
+     "fetched": true,
+     "source_url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_592_hb0894e.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 548 and SB 325 (2026) defer when impact fees are collected but do not cut them; the fee exemptions found (HB 453 of 2025, HB 1230 of 2025, SB 654 of 2024) are local."
     }
    },
    "applied_laws": []
   },
   "MA": {
    "fips": "25",
-   "ledger": null,
+   "ledger": "bills/ledger/ma.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "MA-H4977-2024",
+     "differs": "One ADU by right in single family residential districts statewide from February 2, 2025, no larger than half the main home or 900 square feet; towns may still apply reasonable site plan, setback, bulk, height and short term rental rules, and a second ADU needs a special permit.",
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Chapter 150 of the Acts of 2024 (H 4977); the ADU rule is added to section 3 of chapter 40A by section 8 and the ADU definition to section 1A by section 7",
+     "effective_date": "2025-02-02",
+     "fetched": true,
+     "source_url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Chapter 150 of 2024 protects some adjacent lots from merger for single family homes and asks designated seasonal communities to allow undersized lots; neither allows two to four units on residential lots generally."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Chapter 150 of 2024 caps parking for ADUs only (one space, none within half a mile of a station)."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "MI": {
    "fips": "26",
-   "ledger": null,
+   "ledger": "bills/ledger/mi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 23 (2025) widens unplatted land divisions but sets no homes per lot; the missing middle housing program funded by SB 7 (2023), HB 4437 (2023) and SB 747 (2024) is a grant to developers, not a rule allowing more homes on a lot."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "MN": {
    "fips": "27",
-   "ledger": null,
+   "ledger": "bills/ledger/mn.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow ADUs."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places that allow duplexes or townhomes."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SF 2298 (2025) only gives scoring points to places with low parking mandates."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -774,54 +890,64 @@
   },
   "NE": {
    "fips": "31",
-   "ledger": null,
+   "ledger": "bills/ledger/ne.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. LB 531 (2023) renumbers, without changing its words, a rule that a city without an affordable housing action plan must allow middle housing and duplexes; LB 839 (2026), a missing middle housing report bill, was vetoed."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. LB 531 (2023) lets Omaha tax increment financing fund housing near the streetcar; it sets no zoning near transit."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "NV": {
    "fips": "32",
-   "ledger": null,
+   "ledger": "bills/ledger/nv.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "NV-AB396-2025",
+     "differs": [
+      "Only counties of 100,000 or more and cities of 60,000 or more, not statewide, and not the Lake Tahoe region",
+      "An ordinance authorizes ADUs from July 1, 2026; approval is not stated to be by right unless no consistent ordinance is adopted, when ADUs are authorized without restriction",
+      "Only on land zoned for single-family use; up to one added parking space may still be required"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Statutes of Nevada 2025, chapter 365 (AB 396); sec. 1 adds a new section to NRS chapter 278; secs. 5 to 10 amend NRS chapter 116",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://www.leg.state.nv.us/Session/83rd2025/Bills/AB/AB396_EN.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. AB 241 (2025) allows multifamily housing by right on commercial land, not more homes per lot in residential zones."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 28 (2025) allows tax increment financing near transit; it sets no zoning near transit."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. AB 396 limits added parking only for an ADU in the largest local governments; it does not remove or cap parking minimums."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -979,81 +1105,101 @@
   },
   "NC": {
    "fips": "37",
-   "ledger": null,
+   "ledger": "bills/ledger/nc.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "NC-S445-2026-ADU",
+     "differs": [
+      "Binds only cities of 50,000 or more people outside the coastal area; smaller cities, counties and coastal cities are not covered",
+      "One ADU per single family detached home where such homes are allowed, with no parking minimum and a size cap set between 800 and 1,000 square feet",
+      "Applies to ADU permit applications from January 15, 2027, with local rules due by July 1, 2027"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S.L. 2026-59 (S 445), Section 44; enacts G.S. 160D-917",
+     "effective_date": "2027-01-15",
+     "fetched": true,
+     "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. H 488 (2023) and S 166 (2024) move triplexes and fourplexes into the residential building code, which lowers their building cost but does not change where zoning allows them."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "NC-H162-2026",
+     "differs": [
+      "Local governments in the coastal area as defined in G.S. 113A-103 are exempt except for historic district, listed or study list properties",
+      "Bars a minimum number of off street spaces for any development or structure; it does not bar other parking design rules",
+      "In effect January 1, 2027"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S.L. 2026-39 (H 162), Section 1; amends G.S. 160D-702(c)",
+     "effective_date": "2027-01-01",
+     "fetched": true,
+     "source_url": "https://www.ncleg.gov/Sessions/2025/Bills/House/PDF/H162v5.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. S 607 (2024) bars fees as a condition of water and sewer service, H 488 (2023) caps erosion plan review fees at the applicant's option and S 445 (2026) caps ADU fees and requires binding fee estimates; none cuts development fees on homes generally."
     }
    },
    "applied_laws": []
   },
   "ND": {
    "fips": "38",
-   "ledger": null,
+   "ledger": "bills/ledger/nd.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
   },
   "OH": {
    "fips": "39",
-   "ledger": null,
+   "ledger": "bills/ledger/oh.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) scores district grants higher for denser projects and smaller lots, but sets no rule."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) waives off street parking rules only for subdivisions funded by its rural loan program, and its district grants reward low parking rules; neither removes parking minimums generally."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 96 (2025) district grants reward lower impact and review fees but do not cap them."
     }
    },
    "applied_laws": []
@@ -1087,27 +1233,37 @@
   },
   "OR": {
    "fips": "41",
-   "ledger": null,
+   "ledger": "bills/ledger/or.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 644 (2023) changes a county option for rural ADUs and SB 919 (2023) allows a local tax exemption for new ADUs, and SB 835 (2023) directs septic rules for ADUs; none is the benchmark's ADU rule."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-HB2138-2025",
+     "differs": "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027.",
+     "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
+     "effective_date": "2025-07-17",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/HB2138/Enrolled"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "OR-SB1537-2024",
+     "differs": "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies.",
+     "citation": "2024 Or. Laws ch. 110 (SB 1537)",
+     "effective_date": "2024-06-06",
+     "fetched": true,
+     "source_url": "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1537/Enrolled"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 2984 (2023) limits system development charges on commercial conversions and HB 3505 (2025) bars them for home fire sprinklers; neither cuts fees as the benchmark does."
     }
    },
    "applied_laws": []
@@ -1141,27 +1297,66 @@
   },
   "RI": {
    "fips": "44",
-   "ledger": null,
+   "ledger": "bills/ledger/ri.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S2998-2024",
+     "differs": [
+      "One ADU per lot is by right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities on an owner occupied lot; elsewhere it is not by right",
+      "Towns may cap size, but not below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less)",
+      "Up to one parking space per ADU bedroom may be required",
+      "Short-term rental of an ADU is barred"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74",
+     "effective_date": "2024-06-25",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText24/SenateText24/S2998A.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-H5798-2025",
+     "differs": [
+      "Allows attached single-family homes only in residential districts that already allow two or more units, at the same density; it adds no homes to single-family lots",
+      "H 5796 (2025) also requires towns in the urban services boundary to provide for homes other than single-family detached where water and sewer exist, without a set number"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37",
+     "effective_date": "2026-01-01",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText25/HouseText25/H5798Aaa.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps parking near existing transit at one space per multifamily unit; it sets no density near transit",
+      "S 1052 (2023) and H 5794 (2025) add only a voluntary transit oriented pilot fund"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "RI-S3303-2026",
+     "differs": [
+      "Caps at one space per unit only for multifamily within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop",
+      "Other caps reach only certain projects: adaptive reuse (S 1035 of 2023, then H 5794 of 2025), comprehensive permit units up to two bedrooms (S 1037 of 2023), ADUs (one space per bedroom, S 2998 of 2024) and attached single-family homes (two spaces per unit)",
+      "Parking minimums elsewhere are not removed or capped"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33",
+     "effective_date": "2026-06-23",
+     "fetched": true,
+     "source_url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S3303.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. S 2998 (2024) only bars ADU fees above those for a new single-family home; it does not cut fees."
     }
    },
    "applied_laws": []
@@ -1195,27 +1390,27 @@
   },
   "SD": {
    "fips": "46",
-   "ledger": null,
+   "ledger": "bills/ledger/sd.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1303,27 +1498,54 @@
   },
   "VT": {
    "fips": "50",
-   "ledger": null,
+   "ledger": "bills/ledger/vt.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "VT-S328-2025",
+     "differs": [
+      "One ADU only; before July 1, 2026 the rule reached only owner occupied lots (existing words in Act 47 of 2023, S 100, which made the review the same as the home's)",
+      "Permitted use with the same review as the home rather than an approval deadline; flood hazard and fluvial erosion bylaws still apply"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2026 Acts and Resolves No. 179 (S 328); Sec. 3 (Treasurer credit facility); Sec. 4 (off site construction pilot); Sec. 5 (Vermont Economic Development Authority housing loans); Sec. 7 adds 24 V.S.A. § 3257 (special assessment revenue bonds); Secs. 9 and 9a amend 24 V.S.A. § 4412",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "VT-S100-2023",
+     "differs": [
+      "Duplexes are an allowed use (not permitted) everywhere year round homes are allowed until Act 179 of 2026 makes them permitted from July 1, 2026; buildings of up to four units are permitted only where municipal sewer and water serve",
+      "A district may still require more than four units (struck by Act 179 of 2026 from July 1, 2026 until January 1, 2028)"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. Act 181 of 2024 and Act 152 of 2026 exempt some housing within a quarter mile of transit from Act 250 review; they set no zoning near transit."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "VT-S100-2023",
+     "differs": [
+      "A cap of one space per unit applies only where municipal sewer and water serve, from July 1, 2024 (Act 181 of 2024, Sec. 56); 1.5 spaces may be required for duplexes and multiunit homes where sewer and water do not serve or more than a quarter mile from public parking",
+      "Minimums are capped, not removed"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "2023 Acts and Resolves No. 47 (S 100); Sec. 1 amends 24 V.S.A. § 4414(4), Sec. 2 amends 24 V.S.A. § 4412, Sec. 16 amends 10 V.S.A. § 6001; Secs. 33 to 42 set state housing programs",
+     "effective_date": "2023-07-01",
+     "fetched": true,
+     "source_url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT047/ACT047%20As%20Enacted.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     }
    },
    "applied_laws": []
@@ -1357,111 +1579,188 @@
   },
   "WA": {
    "fips": "53",
-   "ledger": null,
+   "ledger": "bills/ledger/wa.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "state_law",
+     "ledger_id": "WA-HB1337-2023",
+     "differs": [
+      "Only in urban growth areas of cities and counties planning under the Growth Management Act",
+      "Two ADUs per lot where single family homes are allowed, up to at least 1,000 square feet and 24 feet tall",
+      "Applies six months after each jurisdiction's next periodic plan update, or the act's rules preempt",
+      "Critical areas, some watersheds and lots not connected to public sewer may still be closed to ADUs"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2023, ch. 334 (EHB 1337), partial veto of section 5; adds RCW 36.70A.680 and 36.70A.681, amends RCW 36.70A.696 and others",
+     "effective_date": "2023-07-23",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1110-2023",
+     "differs": [
+      "Only cities of 25,000 or more planning under the Growth Management Act, and smaller cities in the urban growth area of a large city",
+      "Two to six units per lot by city size, transit distance and affordable units, not a single statewide floor",
+      "Applies six months after each city's next periodic plan update, or the model ordinance preempts",
+      "Critical areas, some watersheds and airport areas are exempt; counties may opt in under SB 5471 (2025)"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2023, ch. 332 (E2SHB 1110); adds RCW 36.70A.635 and 36.70A.636, amends RCW 36.70A.030 and others",
+     "effective_date": "2023-07-23",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1110-S2.SL.pdf"
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1491-2025",
+     "differs": [
+      "Station areas of rail and bus rapid transit only, half a mile or a quarter mile",
+      "Average floor area ratio of 3.5 near rail and 2.5 near bus rapid transit, with affordability requirements",
+      "Cities comply by 2029 or their next plan update, so the rule is not yet in force"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-SB5184-2025",
+     "differs": [
+      "Caps minimums at 0.5 space per multifamily unit and one per home rather than removing them",
+      "Only cities of more than 30,000 and counties planning under the Growth Management Act, from 2027 or 2028",
+      "A jurisdiction with a certified safety study may keep higher limits; areas near large airports are exempt",
+      "HB 1110, HB 1337 and HB 1491 bar parking minimums only near transit"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 204 (ESSB 5184); adds sections to chapters 35.21, 35A.21, 36.01 and 19.27 RCW, repeals RCW 36.70A.620",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5184-S.SL.pdf"
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WA-HB1491-2025",
+     "differs": [
+      "Halves impact fees only for station area projects that claim the new 20 year multifamily tax exemption, not for housing generally",
+      "Jurisdictions adopt it six months after their next periodic plan update, so it is not yet in force",
+      "SB 5258 (2023) requires impact fees proportionate to unit size rather than a cut; HB 1337 (2023) limits ADU impact fees to half those of the main home"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Laws of 2025, ch. 267 (3SHB 1491); adds sections to chapter 36.70A RCW, amends RCW 82.02.060, chapter 84.14 RCW and others",
+     "effective_date": "2025-07-27",
+     "fetched": true,
+     "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1491-S3.SL.pdf"
     }
    },
    "applied_laws": []
   },
   "WV": {
    "fips": "54",
-   "ledger": null,
+   "ledger": "bills/ledger/wv.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "partial_state_law",
+     "ledger_id": "WV-SB659-2026",
+     "differs": [
+      "Binds municipalities only; counties, which zone much of the state's unincorporated land, are not covered",
+      "One ADU by right on a single family lot, attached, detached or internal, no larger than 75 percent of the home or 1,000 square feet",
+      "In effect June 4, 2026, with conflicting local rules invalid from January 1, 2027; short term rental rules and water and sewer will serve letters may still apply"
+     ],
+     "note": "Screen: every session from 2023 to 2026.",
+     "citation": "Committee Substitute for SB 659, 2026 Regular Session (enrolled); adds W. Va. Code §§ 8-40-1 to 8-40-3",
+     "effective_date": "2026-06-04",
+     "fetched": true,
+     "source_url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659"
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 659 (2026) bars added parking only for an ADU; it does not remove or cap parking minimums."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 659 (2026) caps impact and review fees only for an ADU, and SB 530 (2024) eases the county prerequisites for impact fees; neither cuts fees on homes generally."
     }
    },
    "applied_laws": []
   },
   "WI": {
    "fips": "55",
-   "ledger": null,
+   "ledger": "bills/ledger/wi.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. AB 453 (2025 Act 173) sets density ranges and a rezoning clock from 2028; it does not allow middle housing types by right."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. SB 480 (2025 Act 235) makes a city cap development fees only inside its own residential tax incremental districts."
     }
    },
    "applied_laws": []
   },
   "WY": {
    "fips": "56",
-   "ledger": null,
+   "ledger": "bills/ledger/wy.json",
    "levers": {
     "adu": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "missing_middle": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "tod": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "parking": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026."
     },
     "fees": {
-     "status": "not_checked",
-     "fetched": false
+     "status": "none_in_screen",
+     "note": "Screen: every session from 2023 to 2026. HB 2 cuts a permit's fee by 10% only when conditions are added after approval; it does not cut fees as the benchmark does."
     }
    },
-   "applied_laws": []
+   "applied_laws": [
+    {
+     "id": "WY-HB2-2026",
+     "lever": "approval_clock",
+     "lever_flag": {
+      "flag": "approval-clock",
+      "value": "wy_hb2"
+     },
+     "status": "state_law",
+     "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+     "effective_date": "2026-07-01",
+     "fetched": true,
+     "source_url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf"
+    }
+   ]
   }
  }
 }

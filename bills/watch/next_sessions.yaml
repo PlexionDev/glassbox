@@ -1,0 +1,20 @@
+# The session after each working state's current one (f7/record, first reading of new housing bills).
+# bills/first_reading.py reads a state's next session through the same channel and guard as the bill watch
+# (bills/watch.py FETCH) once the current session in housing_rule.yaml has ended, and writes bills/watch/next/<abbr>.json.
+# The bill watch's own files are left as they are, so bills already analyzed keep their dated record.
+# Kansas, Indiana and Oklahoma need no entry: the Kansas API names the open biennium itself, and Open States names the
+# 2027 sessions for Indiana and Oklahoma.
+# Pennsylvania's session ID is not typed in: session_from: legiscan takes it from LegiScan's session list each run
+# (bills/first_reading.py legiscan_session); until the list shows the session, the page says it is not published yet.
+pa:
+  name: 2027-2028 Regular Session
+  session_from: legiscan
+  basis: "The General Assembly's two-year session ends on November 30 of the even-numbered year, when House members' terms end (Pa. Const. art. II, sections 2 and 4)."
+nh:
+  name: 2027 session (first year of the 2027-2028 General Court)
+  record_session: "2027"
+  ends: null
+  basis: "The General Court's own docket records each bill's final action; first-year bills may be retained into the second year."
+  final_body_codes: ["08", "09", "18", "24", "29", "30", "31"]
+  enacted_codes: ["05", "06", "09"]
+  vetoed_codes: ["07", "08"]

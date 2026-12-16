@@ -1,0 +1,400 @@
+{
+ "schema_version": 1,
+ "about": "Promise and delivery: each enacted housing law the model carries with its own published figure, the figure as published, and actual permits beside it once the forecast log has scored them (validation/forecast_scores.jsonl). Built by app/scripts/build-promise.ts; nothing is scored here.",
+ "scores_file": "validation/forecast_scores.jsonl",
+ "scores_present": false,
+ "laws": [
+  {
+   "id": "CO-HB25-1273-2025",
+   "state": "CO",
+   "state_name": "Colorado",
+   "law": "HB25-1273 (2025), Residential Building Stair Modernization",
+   "citation": "Session Laws 2025, ch. 188 (HB25-1273); adds C.R.S. 31-15-605, repealed July 1, 2037",
+   "enacted": "2025-05-13",
+   "effective": "2027-12-01",
+   "reach": "each municipality that both has a population of 100,000 or more and is served by a fire protection district, fire department or fire authority accredited by the Commission on Fire Accreditation International that meets the aerial apparatus requirements of its Insurance Services Office rating (the act's subject jurisdiction); the act does not bind other municipalities or counties",
+   "reading": "By December 1, 2027 the governing body of each subject jurisdiction must adopt a building code that allows a single exit to serve no more than five stories, counting any occupiable roof, in a Group R-2 building of Type I, II or IV construction with no more than one story below grade, no more than four dwelling units per story, sprinklers, limited travel distance and floor area, and a two-hour rated stair. No zoning change is required. A subject jurisdiction is a municipality of 100,000 or more served by an accredited fire agency that meets its aerial apparatus requirements.",
+   "source_url": "https://leg.colorado.gov/sites/default/files/documents/2025A/bills/2025a_1273_enr.pdf",
+   "lever": "single_stair",
+   "run_id": "0e8edbc85a88",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 08 --economy typical",
+   "run_src": "app/public/bundles/co/answers.json",
+   "ledger_run_id": "03c54509952a",
+   "ledger_run_file": "docs/generated/runs/co.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 08 --sensitivity skip",
+   "fixed": "2026-12-13",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     4,
+     13,
+     43
+    ],
+    "src": "app/public/bundles/co/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     166166,
+     199370,
+     268859
+    ],
+    "src": "app/public/bundles/co/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "FL-SB102-2023",
+   "state": "FL",
+   "state_name": "Florida",
+   "law": "SB 102 (2023), the Live Local Act, as amended by SB 328 (2024) and SB 1730 (2025)",
+   "citation": "Laws of Florida ch. 2023-17 (SB 102), adding s. 125.01055(7) and s. 166.04151(7), F.S.; amended by ch. 2024-188 (SB 328) and ch. 2025-172 (SB 1730); the subsections expire October 1, 2033",
+   "enacted": "2023-03-29",
+   "effective": "2023-07-01",
+   "reach": "every county (s. 125.01055(7)) and every municipality (s. 166.04151(7)), on land zoned commercial, industrial or mixed use; not in airport impacted areas, working waterfront zoned industrial, the Wekiva Study Area or the Everglades Protection Area, and not administratively approved within a quarter mile of a military installation (the last four from SB 328 and SB 1730)",
+   "reading": "From July 1, 2023 every county and municipality must allow multifamily and mixed use residential housing on land zoned commercial, industrial or mixed use when at least 40 percent of the rental units stay affordable for 30 years, without a rezoning, plan amendment, variance or special exception, at the highest density allowed in the jurisdiction and up to the tallest height allowed within a mile (at least three stories), with administrative approval. SB 328 (2024) bars limits on floor area ratio below 150 percent of the highest allowed, lets a county or city limit height next to single family neighborhoods to 150 percent of the tallest adjacent building (or the highest allowed or 3 stories), removes the parking minimum for mixed use projects in a recognized transit oriented area, excludes airport areas and bars administrative approval within a quarter mile of a military installation. SB 1730 (2025) measures density, height and floor area against the higher of current rules or those of July 1, 2023, sets that height limit at no more than 10 stories, adds planned unit developments and demolition by administrative approval, caps the nonresidential share required at 10 percent, limits building moratoria to 90 days in 3 years and replaces SB 328's mandatory 20 percent parking cut with a 15 percent cut on the applicant's request near a transit stop or major hub or where other parking lies within 600 feet.",
+   "source_url": "https://www.flsenate.gov/Session/Bill/2023/102/BillText/er/HTML",
+   "lever": "commercial_by_right",
+   "run_id": "b2bf83a4ab10",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 12 --economy typical",
+   "run_src": "app/public/bundles/fl/answers.json",
+   "ledger_run_id": "2adc4f46e33e",
+   "ledger_run_file": "docs/generated/runs/fl.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 12 --sensitivity skip",
+   "fixed": "2026-12-13",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     4278,
+     7450,
+     13295
+    ],
+    "src": "app/public/bundles/fl/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     894082,
+     994032,
+     1149044
+    ],
+    "src": "app/public/bundles/fl/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "KS-SB418-2026",
+   "state": "KS",
+   "state_name": "Kansas",
+   "law": "SB 418 (2026), the by-right housing development act",
+   "citation": "2026 Kan. Sess. Laws, SB 418 (enrolled); amends K.S.A. 12-757 and 12-758",
+   "enacted": "2026-04-07",
+   "effective": "2026",
+   "reach": "every city and county with zoning or subdivision rules in Kansas (statewide)",
+   "reading": "Local rules must allow a 3,000 square foot lot for new homes under 2,500 square feet; complete by-right applications are deemed approved unless denied within 30 days.",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_418/sb418_enrolled.pdf",
+   "lever": "lot_size_cap",
+   "run_id": "bb92665c1440",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 20 --economy typical",
+   "run_src": "app/public/bundles/ks/answers.json",
+   "ledger_run_id": "3665ee971a26",
+   "ledger_run_file": "docs/generated/runs/ks.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 20 --sensitivity skip",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     147,
+     504,
+     2062
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     45683,
+     56330,
+     75660
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "KS-HB2088-2025",
+   "state": "KS",
+   "state_name": "Kansas",
+   "law": "HB 2088 (2025), the fast-track permits act, with SB 418's 30-day clock",
+   "citation": "2025 Kan. Sess. Laws, HB 2088 (enrolled), Sec. 3; with SB 418 (2026) New Sec. 1(c)(2)",
+   "enacted": "2025-04-07",
+   "effective": "2025",
+   "reach": "every local government that issues building permits for single-family homes in Kansas (statewide)",
+   "reading": "A complete building permit application for a single-family home is deemed approved unless decided within 60 days; run together with SB 418's 30-day by-right clock, a home both reach credited the larger effect.",
+   "source_url": "https://www.kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/hb_2088/hb2088_enrolled.pdf",
+   "lever": "approval_clock",
+   "run_id": "bb92665c1440",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 20 --economy typical",
+   "run_src": "app/public/bundles/ks/answers.json",
+   "ledger_run_id": "3665ee971a26",
+   "ledger_run_file": "docs/generated/runs/ks.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 20 --sensitivity skip",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     155,
+     589,
+     1875
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/laws/1/part/q"
+   },
+   "path": {
+    "q": [
+     45683,
+     56330,
+     75660
+    ],
+    "src": "app/public/bundles/ks/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "ME-LD1829-2025",
+   "state": "ME",
+   "state_name": "Maine",
+   "law": "LD 1829 (2025), An Act to Build Housing for Maine Families and Attract Workers to Maine Businesses, as amended by LD 2173 (2026)",
+   "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+   "enacted": "2025-06-20",
+   "effective": "2027-07-01",
+   "reach": "every municipality in Maine, for any area where residential uses are allowed, including as a conditional use; lots under the state minimum lot size law for subsurface wastewater (Title 12, chapter 423-A) are excepted, and LD 2173 adds a Lewiston and Auburn watershed exception and lets a town exempt coastal barrier, flood hazard and sand dune lots (statewide)",
+   "reading": "Where homes are allowed, a municipality must allow at least 3 dwelling units per lot, and at least 4 in a designated growth area or on a lot with public water and public sewer. On lots with public water and sewer it may not require a minimum lot size over 5,000 square feet in growth areas or 10,000 square feet outside them, and in growth areas without public sewer not over 20,000 square feet. It also bars planning board approval for ADUs or solely because a project has 4 or fewer units in one structure, and lets ADUs be built without the owner living on the lot.",
+   "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132",
+   "lever": "lot_size_cap",
+   "run_id": "f7ee1e32a5ed",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 23 --economy typical",
+   "run_src": "app/public/bundles/me/answers.json",
+   "ledger_run_id": "0c67367fe078",
+   "ledger_run_file": "docs/generated/runs/me.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 23 --sensitivity skip",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     68,
+     252,
+     1144
+    ],
+    "src": "app/public/bundles/me/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     29704,
+     36865,
+     52416
+    ],
+    "src": "app/public/bundles/me/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "NH-SB282-2025",
+   "state": "NH",
+   "state_name": "New Hampshire",
+   "law": "Single-stair residential buildings up to 4 floors (2025 N.H. Laws ch. 257; SB 282 in the statute register)",
+   "citation": "RSA 155-A:2, XII",
+   "enacted": "2025",
+   "effective": "2025-07-15",
+   "reach": "every residential building of up to 4 floors in New Hampshire (the state building code, statewide), under conditions the review board sets",
+   "reading": "Residential buildings up to 4 floors above grade may have one stairway, under conditions the building code review board sets.",
+   "source_url": "https://gc.nh.gov/rsa/html/XII/155-A/155-A-2.htm",
+   "lever": "single_stair",
+   "run_id": "7481ca6041d8",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical",
+   "run_src": "app/public/bundles/nh/answers.json",
+   "ledger_run_id": "d3142160b6ad",
+   "ledger_run_file": "docs/generated/runs/nh.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 33",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-22",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     8,
+     24,
+     65
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     22354,
+     27889,
+     38389
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "NH-RSA674-80-2025",
+   "state": "NH",
+   "state_name": "New Hampshire",
+   "law": "Multi-family homes on commercially zoned land (2025 N.H. Laws ch. 201, as amended 2026 chs. 319 and 329)",
+   "citation": "RSA 674:79 to 674:80",
+   "enacted": "2025",
+   "effective": "2026-07-01",
+   "reach": "every municipality with commercially zoned land in New Hampshire (statewide)",
+   "reading": "Municipalities must allow multi-family homes on commercially zoned land where infrastructure is adequate; from September 13, 2026 as a matter of right, with no affordability set-aside.",
+   "source_url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm",
+   "lever": "commercial_by_right",
+   "run_id": "7481ca6041d8",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical",
+   "run_src": "app/public/bundles/nh/answers.json",
+   "ledger_run_id": "d3142160b6ad",
+   "ledger_run_file": "docs/generated/runs/nh.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 33",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-22",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     545,
+     1078,
+     2006
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/laws/1/part/q"
+   },
+   "path": {
+    "q": [
+     22354,
+     27889,
+     38389
+    ],
+    "src": "app/public/bundles/nh/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  },
+  {
+   "id": "WY-HB2-2026",
+   "state": "WY",
+   "state_name": "Wyoming",
+   "law": "HB 2 (2026), the Fast Track Permits Act",
+   "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+   "enacted": "2026-03-05",
+   "effective": "2026-07-01",
+   "reach": "every board of county commissioners that zones for residence (W.S. 18-5-201) or has adopted a version of the International Residential Code, and every city or town that zones (W.S. 15-1-601) and has adopted one; it covers only applications regulated under that code (statewide)",
+   "reading": "A completed residential building permit application for a dwelling of one or two units, at most three stories and at most 3,000 square feet of finished floor area per unit, must be approved or denied within 30 calendar days or it is deemed approved the next day; the clock pauses while clarification or a state or federal approval is pending and may be extended by written agreement. The local government must say within 10 business days whether an application is complete.",
+   "source_url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf",
+   "lever": "approval_clock",
+   "run_id": "577d714aa6ea",
+   "run_command": "make setup && make data-live && node cli/run.ts --state 56 --economy typical",
+   "run_src": "app/public/bundles/wy/answers.json",
+   "ledger_run_id": "33e0860836b3",
+   "ledger_run_file": "docs/generated/runs/wy.json",
+   "ledger_command": "make setup && make data-live && node cli/run.ts --state 56 --sensitivity skip",
+   "fixed": "2026-12-12",
+   "first_fixed": "2026-10-25",
+   "ledger": "validation/forecast_ledger.jsonl",
+   "years": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+   ],
+   "part": {
+    "q": [
+     37,
+     144,
+     479
+    ],
+    "src": "app/public/bundles/wy/baseline_laws.json",
+    "ptr": "/laws/0/part/q"
+   },
+   "path": {
+    "q": [
+     9014,
+     12199,
+     20771
+    ],
+    "src": "app/public/bundles/wy/baseline_laws.json",
+    "ptr": "/path/five_year/q"
+   },
+   "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+   "delivery": null
+  }
+ ]
+}

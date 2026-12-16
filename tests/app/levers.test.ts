@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
 import { readLeversSync } from "../../app/scripts/levers-read.ts";
 import {
-  LEVER_GROUPS, POLICY_LEVERS, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
+  LEVER_GROUPS, NO_STORED_RUN, POLICY_LEVERS, commandFor, interpolate, ledger, leversQuery, overlayWorkspace, parseLevers, resolveLevers, resultLabel,
   type LeversFile, type Q,
 } from "../../app/lib/levers.ts";
 import { accuracyFor, MECHANISM, type AccuracyFile } from "../../app/lib/accuracy.ts";
@@ -200,4 +200,36 @@ test("stored grid: every run file equals its record and the F5 lever file builds
   const { buildLevers } = await import("../../app/scripts/build-levers.ts");
   const f = buildLevers(F5_RUNS, { checkPublished: false });
   assert.equal(Object.keys(f.runs).length, ALL_RUNS.length);
+});
+
+// demofix (rehearsal): two changed levers whose combination has no stored run and no straight line (owner on site plus
+// towns of 10,000 or more on HB 2186) must never show the official figure under a "your assumptions" label. Every panel
+// reads no figure, with the reason in its place, and the policy panel offers the command that makes one.
+test("an untested combination with no stored run shows no figure anywhere, the reason in its place", () => {
+  const user = { owner_occupancy: "may_require", reach_population: "10000" } as Parameters<typeof resolveLevers>[2];
+  const r = resolveLevers(lv, "hb2186", user);
+  assert.equal(r.kind, "none");
+  if (r.kind !== "none") return;
+  assert.equal(r.reason, NO_STORED_RUN);
+  const w2 = overlayWorkspace(ws, lv, "hb2186", r);
+  for (const geo of [STATE, { kind: "county" as const, id: "42017" }, { kind: "house" as const, id: "029" }, { kind: "senate" as const, id: "010" }]) {
+    for (const e of ["typical", "downturn", "expansion"] as const) {
+      const f = forecastFor(w2, geo, "hb2186", e)!;
+      assert.equal(triple(f.addedFive), null, `${geo.kind} ${e}: no added-homes figure`);
+      assert.equal(triple(f.withPolicyFive), null, `${geo.kind} ${e}: no with-policy figure`);
+      assert.equal(f.notAvailable, NO_STORED_RUN, `${geo.kind} ${e}: the reason stands in place of the figure`);
+    }
+  }
+  // the official figure is untouched in the published extract, and current law still reads
+  assert.ok(triple(forecastFor(ws, STATE, "hb2186", "typical")!.addedFive));
+  assert.ok(triple(forecastFor(w2, STATE, "hb2186", "typical")!.currentFive));
+  // the same holds for a combination the model refuses (a reason of its own)
+  const refused = resolveLevers(lv, "hb2186", { adu_clock: "on" });
+  assert.equal(refused.kind, "none");
+  assert.equal(triple(forecastFor(overlayWorkspace(ws, lv, "hb2186", refused), STATE, "hb2186", "typical")!.addedFive), null);
+  // the reproduce command for the combination is offered in the policy panel
+  const cmd = commandFor("hb2186", user);
+  assert.ok(cmd && /--owner-occupancy may-require/.test(cmd) && /--reach-population 10000/.test(cmd), String(cmd));
+  const panel = readFileSync(join(ROOT, "app/src/components/workspace/LeverPanel.tsx"), "utf8");
+  assert.match(panel, /resolved\.kind === "none" && resolved\.reason === NO_STORED_RUN && cmd/);
 });

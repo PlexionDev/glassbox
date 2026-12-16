@@ -1,0 +1,453 @@
+{
+ "schema_version": "1.0",
+ "source": "validation/spread/result.json",
+ "source_sha256": "fb0b85788ce419bca303be4f25982e3e8ddea1611496abdc1d19e4e40f025949",
+ "chart": "spread/spread.svg",
+ "page": "docs/SPREAD.md",
+ "headlines": [
+  {
+   "id": "hb2186",
+   "name": "HB 2186",
+   "label": "likely high",
+   "published_p50": 7501,
+   "min": 7194,
+   "max": 10756,
+   "percentile": 0.1094,
+   "edge": null,
+   "representative": 32,
+   "done": 42,
+   "planned": 42,
+   "failed": 0
+  },
+  {
+   "id": "sb1346",
+   "name": "SB 1346",
+   "label": "likely high",
+   "published_p50": 7269,
+   "min": 7080,
+   "max": 9717,
+   "percentile": 0.1562,
+   "edge": null,
+   "representative": 16,
+   "done": 25,
+   "planned": 42,
+   "failed": 17
+  },
+  {
+   "id": "hb2185",
+   "name": "HB 2185",
+   "label": "tests show the model runs high for this kind of reform; treat the figure as an upper end",
+   "published_p50": 4381,
+   "min": 1096,
+   "max": 5141,
+   "percentile": 0.5417,
+   "edge": null,
+   "representative": 12,
+   "done": 14,
+   "planned": 14,
+   "failed": 0
+  },
+  {
+   "id": "hb2155",
+   "name": "HB 2155",
+   "label": "a scenario: no past reform to test against",
+   "published_p50": 1923,
+   "min": 1766,
+   "max": 2449,
+   "percentile": 0.5,
+   "edge": null,
+   "representative": 37,
+   "done": 50,
+   "planned": 50,
+   "failed": 0
+  },
+  {
+   "id": "pa_baseline",
+   "name": "Pennsylvania, current law",
+   "label": null,
+   "published_p50": 138064,
+   "min": 131745,
+   "max": 151967,
+   "percentile": 0.3919,
+   "edge": null,
+   "representative": 37,
+   "done": 50,
+   "planned": 50,
+   "failed": 0
+  }
+ ],
+ "states": {
+  "count": 49,
+  "with_runs": 49,
+  "edges": {
+   "AL": "high",
+   "AZ": "high",
+   "CA": "high",
+   "FL": "high",
+   "GA": "high",
+   "HI": "high",
+   "ID": "high",
+   "KY": "high",
+   "MN": "high",
+   "NC": "high",
+   "NM": "high",
+   "NV": "high",
+   "NY": "high",
+   "TN": "high",
+   "VA": "high",
+   "WV": "high"
+  },
+  "runs_done": 392,
+  "runs_planned": 392
+ },
+ "disclosures": [
+  "County-to-county ADU variation: the form written down before results were seen (median 1) gives about 20% more for HB 2186 and 20% more for SB 1346 than the form adopted after (mean 1), which the published figures keep.",
+  "Rowhouse and twin lots: HB 2186 reaches them, but the published run counts single-family detached lots only; counting them gives about 10% more. Not adopted; shown here only.",
+  "Every other state's current-law baseline: 78% of the 343 other ways of running it give a lower median than the published one, so the published state baselines sit at the high end of what reasonable choices give. The largest pulls are a five-year starting level and moving the ranges together."
+ ],
+ "state_lines": {
+  "AK": {
+   "published_p50": 5366,
+   "min": 4801,
+   "max": 5561,
+   "runs": 7,
+   "below_published": 6
+  },
+  "AL": {
+   "published_p50": 109842,
+   "min": 98162,
+   "max": 106491,
+   "runs": 7,
+   "below_published": 7
+  },
+  "AR": {
+   "published_p50": 77029,
+   "min": 69896,
+   "max": 84075,
+   "runs": 7,
+   "below_published": 4
+  },
+  "AZ": {
+   "published_p50": 309619,
+   "min": 266523,
+   "max": 297831,
+   "runs": 7,
+   "below_published": 7
+  },
+  "CA": {
+   "published_p50": 587256,
+   "min": 554306,
+   "max": 583163,
+   "runs": 7,
+   "below_published": 7
+  },
+  "CO": {
+   "published_p50": 199346,
+   "min": 177739,
+   "max": 218646,
+   "runs": 7,
+   "below_published": 6
+  },
+  "CT": {
+   "published_p50": 34092,
+   "min": 28729,
+   "max": 38489,
+   "runs": 7,
+   "below_published": 4
+  },
+  "DC": {
+   "published_p50": 10379,
+   "min": 7915,
+   "max": 17014,
+   "runs": 7,
+   "below_published": 3
+  },
+  "DE": {
+   "published_p50": 32805,
+   "min": 31490,
+   "max": 33098,
+   "runs": 7,
+   "below_published": 6
+  },
+  "FL": {
+   "published_p50": 985345,
+   "min": 882014,
+   "max": 979255,
+   "runs": 7,
+   "below_published": 7
+  },
+  "GA": {
+   "published_p50": 365719,
+   "min": 337712,
+   "max": 365492,
+   "runs": 7,
+   "below_published": 7
+  },
+  "HI": {
+   "published_p50": 20301,
+   "min": 18807,
+   "max": 20103,
+   "runs": 7,
+   "below_published": 7
+  },
+  "IA": {
+   "published_p50": 72655,
+   "min": 65016,
+   "max": 76388,
+   "runs": 7,
+   "below_published": 5
+  },
+  "ID": {
+   "published_p50": 103508,
+   "min": 89126,
+   "max": 103208,
+   "runs": 7,
+   "below_published": 7
+  },
+  "IL": {
+   "published_p50": 101716,
+   "min": 94783,
+   "max": 102989,
+   "runs": 7,
+   "below_published": 5
+  },
+  "IN": {
+   "published_p50": 155944,
+   "min": 145244,
+   "max": 163565,
+   "runs": 7,
+   "below_published": 5
+  },
+  "KS": {
+   "published_p50": 56330,
+   "min": 53646,
+   "max": 59416,
+   "runs": 7,
+   "below_published": 2
+  },
+  "KY": {
+   "published_p50": 87176,
+   "min": 76684,
+   "max": 85950,
+   "runs": 7,
+   "below_published": 7
+  },
+  "LA": {
+   "published_p50": 80802,
+   "min": 76361,
+   "max": 81707,
+   "runs": 7,
+   "below_published": 5
+  },
+  "MA": {
+   "published_p50": 70427,
+   "min": 64328,
+   "max": 73854,
+   "runs": 7,
+   "below_published": 5
+  },
+  "MD": {
+   "published_p50": 87364,
+   "min": 72162,
+   "max": 89163,
+   "runs": 7,
+   "below_published": 5
+  },
+  "ME": {
+   "published_p50": 36329,
+   "min": 31977,
+   "max": 39988,
+   "runs": 7,
+   "below_published": 4
+  },
+  "MI": {
+   "published_p50": 125126,
+   "min": 106712,
+   "max": 133537,
+   "runs": 7,
+   "below_published": 5
+  },
+  "MN": {
+   "published_p50": 130204,
+   "min": 119842,
+   "max": 128563,
+   "runs": 7,
+   "below_published": 7
+  },
+  "MO": {
+   "published_p50": 101503,
+   "min": 94942,
+   "max": 102968,
+   "runs": 7,
+   "below_published": 5
+  },
+  "MS": {
+   "published_p50": 45524,
+   "min": 38763,
+   "max": 48543,
+   "runs": 7,
+   "below_published": 3
+  },
+  "NC": {
+   "published_p50": 516818,
+   "min": 449178,
+   "max": 516091,
+   "runs": 7,
+   "below_published": 7
+  },
+  "ND": {
+   "published_p50": 13882,
+   "min": 13131,
+   "max": 14392,
+   "runs": 7,
+   "below_published": 6
+  },
+  "NE": {
+   "published_p50": 55846,
+   "min": 52333,
+   "max": 59292,
+   "runs": 7,
+   "below_published": 3
+  },
+  "NH": {
+   "published_p50": 27889,
+   "min": 24043,
+   "max": 27945,
+   "runs": 7,
+   "below_published": 6
+  },
+  "NJ": {
+   "published_p50": 170566,
+   "min": 141794,
+   "max": 170694,
+   "runs": 7,
+   "below_published": 6
+  },
+  "NM": {
+   "published_p50": 45307,
+   "min": 39248,
+   "max": 45271,
+   "runs": 7,
+   "below_published": 7
+  },
+  "NV": {
+   "published_p50": 99568,
+   "min": 93559,
+   "max": 99332,
+   "runs": 7,
+   "below_published": 7
+  },
+  "NY": {
+   "published_p50": 246489,
+   "min": 207920,
+   "max": 236428,
+   "runs": 7,
+   "below_published": 7
+  },
+  "OH": {
+   "published_p50": 170577,
+   "min": 151894,
+   "max": 183348,
+   "runs": 7,
+   "below_published": 4
+  },
+  "OK": {
+   "published_p50": 79664,
+   "min": 71820,
+   "max": 87100,
+   "runs": 7,
+   "below_published": 5
+  },
+  "OR": {
+   "published_p50": 90528,
+   "min": 86884,
+   "max": 94842,
+   "runs": 7,
+   "below_published": 5
+  },
+  "RI": {
+   "published_p50": 8026,
+   "min": 7014,
+   "max": 9051,
+   "runs": 7,
+   "below_published": 4
+  },
+  "SC": {
+   "published_p50": 249491,
+   "min": 224426,
+   "max": 253787,
+   "runs": 7,
+   "below_published": 6
+  },
+  "SD": {
+   "published_p50": 35718,
+   "min": 31133,
+   "max": 38031,
+   "runs": 7,
+   "below_published": 5
+  },
+  "TN": {
+   "published_p50": 252952,
+   "min": 236318,
+   "max": 251551,
+   "runs": 7,
+   "below_published": 7
+  },
+  "TX": {
+   "published_p50": 1225441,
+   "min": 1156954,
+   "max": 1226812,
+   "runs": 7,
+   "below_published": 6
+  },
+  "UT": {
+   "published_p50": 141219,
+   "min": 131247,
+   "max": 150932,
+   "runs": 7,
+   "below_published": 4
+  },
+  "VA": {
+   "published_p50": 201366,
+   "min": 185018,
+   "max": 201312,
+   "runs": 7,
+   "below_published": 7
+  },
+  "VT": {
+   "published_p50": 14286,
+   "min": 12573,
+   "max": 14347,
+   "runs": 7,
+   "below_published": 6
+  },
+  "WA": {
+   "published_p50": 204562,
+   "min": 185512,
+   "max": 220806,
+   "runs": 7,
+   "below_published": 4
+  },
+  "WI": {
+   "published_p50": 138738,
+   "min": 121378,
+   "max": 144106,
+   "runs": 7,
+   "below_published": 5
+  },
+  "WV": {
+   "published_p50": 22698,
+   "min": 18572,
+   "max": 22096,
+   "runs": 7,
+   "below_published": 7
+  },
+  "WY": {
+   "published_p50": 12032,
+   "min": 12031,
+   "max": 12870,
+   "runs": 7,
+   "below_published": 1
+  }
+ }
+}

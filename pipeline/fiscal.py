@@ -200,7 +200,15 @@ def scenarios_not_available(fips: str, root: Path = ROOT) -> dict[str, str]:
     if not usps or not (root / EXTRACTS / f"{usps}.json").is_file():
         return {}
     base = json.loads((root / EXTRACTS / f"{usps}.json").read_text())
-    return {s["scenario"]: s["not_available"] for s in base.get("scenarios") or [] if isinstance(s.get("not_available"), str)}
+    out = {s["scenario"]: s["not_available"] for s in base.get("scenarios") or [] if isinstance(s.get("not_available"), str)}
+    # D-545: a hero extract keeps only the baseline, so the reason is read from the inputs file's copy of the full run
+    inp_p = root / OUT_DIR.relative_to(ROOT) / f"inputs_{fips}.json"
+    if inp_p.is_file():
+        for k, v in (json.loads(inp_p.read_text()).get("run_scenarios") or {}).items():
+            if isinstance(v.get("not_available"), str):
+                out.setdefault(k, v["not_available"])
+    # D-545: no "yet" on screen (no promise of later figures); the reason itself is kept as the run states it
+    return {k: v.replace("Not available yet: ", "Not available: ", 1) for k, v in out.items()}
 
 
 def scenario_specs(fips: str, root: Path = ROOT, inputs: dict | None = None) -> list[dict]:
@@ -659,15 +667,29 @@ def saving_of(fee_cut: dict, params: dict, g: str | None, i: int | None) -> floa
     return fee_cut["cut"] * f if f is not None else 0.0
 
 
-def load_parts(parts_dir: Path, runs: tuple[str, ...]) -> dict:
-    """{run: {"index": ..., "sha256": ..., "parts": {(scenario, chamber, district, county): list[float]}}} from the part dumps."""
+def published_run_id(fips: str, root: Path = ROOT) -> str | None:
+    """The run ID of the state's published current-law run (its extract), which the official_current parts must carry."""
+    usps = USPS.get(fips)
+    p = root / EXTRACTS / f"{usps}.json" if usps else None
+    return json.loads(p.read_text()).get("run_id") if p and p.is_file() else None
+
+
+def load_parts(parts_dir: Path, runs: tuple[str, ...], fips: str = "42", root: Path = ROOT) -> dict:
+    """{run: {"index": ..., "sha256": ..., "parts": {(scenario, chamber, district, county): list[float]}}} from the part dumps
+    (<parts_dir>/<run>/district_parts_<fips>.json and its .f32; f7 fiscal lane: any state, not Pennsylvania only). The
+    official_current dump of a state other than Pennsylvania must come from the state's published run: its run ID must
+    equal the extract's, or no district figures are made from it (ValueError)."""
     import array
     out = {}
     for r in runs:
-        idx_p = parts_dir / r / "district_parts_42.json"
+        idx_p = parts_dir / r / f"district_parts_{fips}.json"
         if not idx_p.is_file():
             continue
         idx = json.loads(idx_p.read_text())
+        # Pennsylvania's official_current is the lever grid's live run, checked against its own record (D-402,
+        # validation/d387/grid_record.json); every other state's dump comes from its published run itself
+        if r == "official_current" and fips != "42" and (want := published_run_id(fips, root)) is not None and idx["run_id"] != want:
+            raise ValueError(f"district parts {idx_p}: run {idx['run_id']} is not the published run {want} ({EXTRACTS}/{USPS.get(fips)}.json)")
         raw = (parts_dir / r / idx["data"]).read_bytes()
         a = array.array("f"); a.frombytes(raw)
         n = idx["draws"]
@@ -676,6 +698,44 @@ def load_parts(parts_dir: Path, runs: tuple[str, ...]) -> dict:
             parts[(x["scenario"], x["chamber"], x["district"], x["county"])] = a[i * n:(i + 1) * n]
         out[r] = {"run_id": idx["run_id"], "draws": n, "sha256": hashlib.sha256(raw).hexdigest(), "parts": parts}
     return out
+
+
+def _per_home_table(inp: Inputs, g: str, p: list[dict], mix: dict, fee_mode: str, fee_cut: dict | None, readings: tuple, n: int) -> list:
+    """Per reading: (lines in first-seen order, values n x lines as a flat float array, NaN where a draw has no such
+    line, and each draw's own line order) for county g's per-home amounts over the first n draws."""
+    import array
+    out = []
+    for opts in readings:
+        keys: dict = {}
+        rows, orders = [], []
+        for i in range(n):
+            x = per_home(inp, g, p[i], mix, fee_mode, fee_cut, opts)
+            row, order = {}, []
+            for kind, lvs in x.items():
+                for lv, lines in lvs.items():
+                    for line, v in lines.items():
+                        j = keys.setdefault((kind, lv, line), len(keys))
+                        row[j] = v
+                        order.append(j)
+            rows.append(row)
+            orders.append(tuple(order))
+        k = len(keys)
+        vals = array.array("d", [math.nan]) * (n * k)
+        for i, row in enumerate(rows):
+            for j, v in row.items():
+                vals[i * k + j] = v
+        uniq: dict = {}
+        out.append((list(keys), vals, [uniq.setdefault(o, o) for o in orders]))
+    return out
+
+
+def _scale_add_row(acc: dict, tab: tuple, i: int, k: float) -> None:
+    """scale_add of draw i of a county's per-home table, in that draw's own line order (the same additions as before)."""
+    keys, vals, orders = tab
+    m = len(keys)
+    for j in orders[i]:
+        kind, lv, line = keys[j]
+        acc[kind][lv][line] = acc[kind][lv].get(line, 0.0) + vals[i * m + j] * k
 
 
 def district_block(inp: Inputs, spec: dict, params: dict, n: int, mixes: dict, fee_cut: dict | None, base: dict, parts: dict) -> dict | None:
@@ -696,17 +756,23 @@ def district_block(inp: Inputs, spec: dict, params: dict, n: int, mixes: dict, f
     by_d: dict = {}
     for (_, ch, d, c), v in mine.items():
         by_d.setdefault((ch, d), []).append((c, v))
+    # D-545: each county's per-home amounts in each draw do not depend on the district, so they are worked out once per
+    # county and reading (not once per district part) and kept compactly; the sums below take them in the same order
+    # as before, so every figure is the same to the last digit
+    readings = (base, {"attribution": "gross"})
+    homes_tab = {c: _per_home_table(inp, c, params[c], mixes[c], spec["fee"], fee_cut, readings, n)
+                 for c in sorted({c for _, _, _, c in mine}) if c in params and c in mixes}
     for (ch, d), cs in sorted(by_d.items()):
         draws, gdraws, homes = [], [], []
         for i in range(n):
             accs = []
             h = 0.0
-            for opts in (base, {"attribution": "gross"}):
+            for oi, opts in enumerate(readings):
                 acc = zero()
                 for c, v in cs:
                     if c not in params or c not in mixes:
                         continue
-                    scale_add(acc, per_home(inp, c, params[c][i], mixes[c], spec["fee"], fee_cut, opts), float(v[i]))
+                    _scale_add_row(acc, homes_tab[c][oi], i, float(v[i]))
                     if fee_cut and (ch, d, c) in cl:
                         acc["one_time"]["municipality"]["fees_given_up_on_current_law_homes"] = acc["one_time"]["municipality"].get("fees_given_up_on_current_law_homes", 0.0) - saving_of(fee_cut, params, c, i) * float(cl[(ch, d, c)][i])
                 accs.append(acc)
@@ -763,7 +829,17 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
     cl_med = {g: c["current_law_homes_five_year"]["p50"] for g, c in inp.d["counties"].items() if c.get("current_law_homes_five_year")}
     cl_w = {g: v / sum(cl_med.values()) for g, v in cl_med.items()} if cl_med else {}
     w_tot = sum(county_q[g]["p50"] for g in counties)
-    weights = {g: county_q[g]["p50"] / w_tot for g in counties} if w_tot else {}
+    # D-545: a scenario that adds no homes in any county (a state with no station-area homes, for the transit-oriented
+    # benchmark) gets zero weights, so every figure is zero rather than an error
+    weights = {g: county_q[g]["p50"] / w_tot for g in counties} if w_tot else {g: 0.0 for g in counties}
+    weight_basis = "p50"
+    if not w_tot and any(v for k, v in state_q.items() if k != "quantiles" and isinstance(v, (int, float))):
+        # D-545: every county median is zero but the state's upper range is not (Vermont's transit-oriented benchmark:
+        # a P90 of one home); the homes are shared by the counties' P90s instead, and the scenario says so
+        w90 = sum(county_q[g]["p90"] for g in counties)
+        if not w90:
+            raise ValueError(f"{spec['key']}: the state adds homes but no county range does, so the homes cannot be shared by county")
+        weights, weight_basis = {g: county_q[g]["p90"] / w90 for g in counties}, "p90"
 
     def fee_given_up(acc: dict, cl_homes: float, g: str | None = None, i: int | None = None) -> None:
         if fee_cut:
@@ -807,7 +883,8 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
                        "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"}
     out = {"key": spec["key"], "label": spec["label"], "homes_source": {"file": spec["extract"], "pointer": spec["homes"], "county_pointer": spec["counties"]
            or "validation/fiscal/inputs_<fips>.json /counties/<geoid>/current_law_homes_five_year", "run_id": ext.get("run_id") or ext["run"]["run_id"],
-           "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)"},
+           "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+           **({"county_shares": "every county median is zero, so the homes are shared by the counties' P90s"} if weight_basis == "p90" else {})},
            "home_mix": {"rule": spec["mix"], "statewide": {k: round(v, 4) for k, v in mix_for(spec, inp, None, ext).items()}},
            "fee_treatment": spec["fee"], **({"fee_benchmark": fee_cut} if fee_cut else {}), **({"bill_definition": spec["bill_definition"]} if spec.get("bill_definition") else {}),
            "state": {**summarise(s_draws, s_homes, detail=True), "by_attribution": by_attr, "sensitivities": sens,
@@ -939,13 +1016,22 @@ def not_available(inp: Inputs, has_parts: bool = False) -> list[str]:
         gap = sorted(g for g, c in inp.d["counties"].items() if (c.get("cog") or {}).get(f"{lv}_general_spending", 0) <= 0 < (c.get("cog") or {}).get(f"{lv}_property_tax", 0))
         if gap:
             out.append(f"Census of Governments records {name} property tax but no {name} spending for counties {', '.join(gap)}: {name} costs and other revenue per resident are left out there, so that net leans high there")
+    # D-545: where the Census of Governments records no school district government (schools run by the county, city or
+    # state, as in Alaska, Hawaii, Maryland, Virginia and parts of New England), school spending is inside that
+    # government's figures per resident, and the school district level reads zero; said so, not hidden
+    dep = sorted(g for g, c in inp.d["counties"].items() if (c.get("cog") or {}) and (c["cog"].get("school_district_general_spending", 0) or 0) <= 0)
+    if dep:
+        where = "every county" if len(dep) == len(inp.d["counties"]) else f"counties {', '.join(dep)}"
+        out.append(f"School districts: the Census of Governments records no school district government in {where} (schools there are run by the county, city or state), "
+                   "so school costs and revenue are inside the county or municipal figures per resident (or not counted, where the state runs the schools) and the school district level reads zero")
     out += [
         "ADU fees: no open fee sample for ADUs (left at zero)",
         *(["Local realty transfer tax above 1 percent (home rule places): no rate by place is recorded; the 1 percent default is used. Local earned income and services taxes enter only at the county average per resident, not at each place's rate"] if inp.d.get("state_fips") == "42" else []),
         "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
         "First sale of a new home: its transfer tax is not counted (resales only)",
         "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
-        *(["Legislative district amounts: the published runs keep only the median homes per district, so no district range is made"] if not has_parts else []),
+        *([("Legislative district amounts: Washington, D.C. has no state legislature, so none are made" if inp.d.get("state_fips") == "11" else
+            "Legislative district amounts: the published runs keep only the median homes per district, so no district range is made")] if not has_parts else []),
     ]
     if inp.rates and "realty_transfer_tax_state" not in inp.rates and "realty_transfer_tax_state" not in inp.levies_none:
         out.append(f"Real estate transfer tax: {inp.not_read['realty_transfer_tax_state']}" if "realty_transfer_tax_state" in inp.not_read
@@ -986,13 +1072,13 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None =
     data = json.loads((root / OUT_DIR.relative_to(ROOT) / f"inputs_{fips}.json").read_text())
     inp = Inputs(data)
     specs = scenario_specs(fips, root, data)
-    parts = load_parts(parts_dir, tuple(sorted({r for r, _ in PART_RUN.values()}))) if parts_dir else None
+    parts = (load_parts(parts_dir, tuple(sorted({r for r, _ in PART_RUN.values()})), fips, root) or None) if parts_dir else None
     shared = statewide_draws(inp, n)
     params = {g: county_params(inp, g, n, shared) for g in sorted(data["counties"])}
     return {
         "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline.",
         "decision": "D-354, revised by D-355 and D-356", "state_fips": fips, "state_name": data["state_name"], "draws": n, "seed": SEED,
-        "built_by": f"uv run --frozen python -m pipeline.fiscal --state {fips}" + (f" --draws {n}" if n != DRAWS else "") + (f" --district-parts {parts_dir.relative_to(root) if parts_dir.is_relative_to(root) else parts_dir}" if parts_dir else ""),
+        "built_by": f"uv run --frozen python -m pipeline.fiscal --state {fips}" + (f" --draws {n}" if n != DRAWS else "") + (f" --district-parts {parts_dir.relative_to(root) if parts_dir.is_relative_to(root) else parts_dir}" if parts else ""),
         "inputs": f"validation/fiscal/inputs_{fips}.json",
         "levels": {"state": "the state government", "county": "the county government", "municipality": "cities, boroughs and townships (and their authorities, for fees)",
                    "school_district": "the school districts"},
@@ -1010,7 +1096,7 @@ def build(fips: str, n: int = DRAWS, root: Path = ROOT, parts_dir: Path | None =
         "crosscheck_school_millage": crosscheck(data),
         "closure": closure(inp),
         "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
-        **({"district_parts": f"--district-parts (D-402): {DISTRICT_LABEL}"} if parts_dir else {}),
+        **({"district_parts": f"--district-parts (D-402): {DISTRICT_LABEL}"} if parts else {}),
         "scenarios": {s["key"]: run_scenario(inp, s, params, n, root, parts) for s in specs},
         **({"scenarios_not_available": na} if (na := scenarios_not_available(fips, root)) else {}),
     }
@@ -1094,7 +1180,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default="42")
     ap.add_argument("--draws", type=int, default=DRAWS)
-    ap.add_argument("--district-parts", type=Path, default=None, help="D-402: folder of <run>/district_parts_42.json and .f32 (GLASSBOX_DISTRICT_PART_DRAWS)")
+    ap.add_argument("--district-parts", type=Path, default=None, help="D-402: folder of <run>/district_parts_<fips>.json and .f32 (GLASSBOX_DISTRICT_PART_DRAWS; pipeline/fiscal_parts.py makes them for every state)")
     a = ap.parse_args()
     check_not_sealed(a.state)
     out = split_districts(build(a.state, a.draws, parts_dir=a.district_parts), a.state)
@@ -1102,7 +1188,10 @@ def main() -> int:
         print(f"fiscal: no published runs for state {a.state}", file=sys.stderr)
         return 1
     p = OUT_DIR / f"fiscal_{a.state}.json"
-    p.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    text = json.dumps(out, indent=1, sort_keys=True) + "\n"
+    if len(text.encode()) > 4_900_000:  # D-545: the Rules Gate keeps committed files under 5 MB (Texas, 254 counties): same JSON, no indent
+        text = json.dumps(out, separators=(",", ":"), sort_keys=True) + "\n"
+    p.write_text(text)
     print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size:,} bytes)")
     return 0
 

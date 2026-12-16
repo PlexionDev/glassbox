@@ -1,0 +1,981 @@
+{
+ "adu_cost": {
+  "adu_all_in_cost_per_sqft_ca": {
+   "distribution": {
+    "max": 330,
+    "min": 250,
+    "mode": 305,
+    "type": "triangular"
+   },
+   "evidence": "sourced",
+   "source": "assumptions/scenarios.yaml",
+   "value": 305
+  },
+  "adu_min_size_sqft": {
+   "distribution": {
+    "type": "fixed"
+   },
+   "evidence": "rule",
+   "source": "assumptions/benchmarks.yaml",
+   "value": 600
+  },
+  "adu_types_cost_ratio_attached": {
+   "distribution": {
+    "max": 1.0,
+    "min": 0.7,
+    "mode": 0.83,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.83
+  },
+  "adu_types_cost_ratio_garage": {
+   "distribution": {
+    "max": 0.85,
+    "min": 0.45,
+    "mode": 0.63,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.63
+  },
+  "adu_types_cost_ratio_interior": {
+   "distribution": {
+    "max": 0.8,
+    "min": 0.4,
+    "mode": 0.58,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.58
+  }
+ },
+ "bps_years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 11",
+ "cautions": [
+  "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
+  "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
+  "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing)."
+ ],
+ "counties": {
+  "11001": {
+   "acs": {
+    "b25077": {
+     "est": 737100.0,
+     "se": 6458.966565349544
+    },
+    "b25103": {
+     "est": 4312.0,
+     "se": 58.96656534954407
+    },
+    "b25107": {
+     "est": 682400.0,
+     "se": 38240.121580547115
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      139,
+      32491486
+     ],
+     "u2": [
+      94,
+      11189746
+     ],
+     "u34": [
+      4,
+      523182
+     ],
+     "u5": [
+      7133,
+      842389979
+     ]
+    },
+    "2021": {
+     "sf": [
+      376,
+      89466455
+     ],
+     "u2": [
+      24,
+      3062760
+     ],
+     "u34": [
+      7,
+      927717
+     ],
+     "u5": [
+      4333,
+      532383831
+     ]
+    },
+    "2022": {
+     "sf": [
+      409,
+      102756766
+     ],
+     "u2": [
+      64,
+      8298628
+     ],
+     "u34": [
+      4,
+      601048
+     ],
+     "u5": [
+      7228,
+      919168820
+     ]
+    },
+    "2023": {
+     "sf": [
+      166,
+      45959185
+     ],
+     "u2": [
+      64,
+      9139590
+     ],
+     "u34": [
+      11,
+      1602242
+     ],
+     "u5": [
+      2779,
+      371164664
+     ]
+    },
+    "2024": {
+     "sf": [
+      146,
+      41892190
+     ],
+     "u2": [
+      82,
+      12647134
+     ],
+     "u34": [
+      3,
+      438026
+     ],
+     "u5": [
+      1506,
+      215265872
+     ]
+    }
+   },
+   "cog": {
+    "municipality_debt_issued": 3697721000,
+    "municipality_debt_retired": 2434854000,
+    "municipality_general_revenue": 19723927000,
+    "municipality_general_spending": 20546778000,
+    "municipality_intergovernmental_revenue": 7167159000,
+    "municipality_property_tax": 2965379000,
+    "municipality_transfer_tax": 689983000,
+    "municipality_variable_spending": 8267918000,
+    "population": 693645,
+    "population_basis": "the run's demographics/counties/*/population/2025 (no county government in the Census of Governments)"
+   },
+   "current_law_homes_five_year": {
+    "p10": 5706,
+    "p50": 10379,
+    "p90": 18329
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 558653,
+   "market_value_new_home": 682400,
+   "market_value_new_home_ptr": "/value_gap/counties/0/market_value_new_home/p50",
+   "name": "Washington  DC",
+   "property_tax_rate": 0.00586,
+   "property_tax_rate_ptr": "/value_gap/counties/0/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1623854000,
+    "federal_revenue": 204740000,
+    "local_revenue": 1676812000,
+    "pupils": 49687,
+    "revenue": 1881552000,
+    "state_revenue": 0
+   }
+  }
+ },
+ "crosscheck_school_millage": null,
+ "decision": "D-354",
+ "files": [
+  {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 60658106,
+   "file": "acsdt5y2024-b25107.dat",
+   "sha256": "97e0ad8d74f9b825d72dc01c2c152791b526793ee94da67b1f9449908c9147e4",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 369908,
+   "file": "co2020a.txt",
+   "sha256": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10432,
+   "file": "st2020a.txt",
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 372012,
+   "file": "co2021a.txt",
+   "sha256": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10616,
+   "file": "st2021a.txt",
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374937,
+   "file": "co2022a.txt",
+   "sha256": "0a88c16861ede81b04f8785e1c626e772510f33f1de9452f7592d86d308e2b5c",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10731,
+   "file": "st2022a.txt",
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374707,
+   "file": "co2023a.txt",
+   "sha256": "fab11d759e905ff61838b8dfa41c0f2082e150cad07a20c65ddd620a007aa158",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10676,
+   "file": "st2023a.txt",
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 375214,
+   "file": "co2024a.txt",
+   "sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10681,
+   "file": "st2024a.txt",
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 9719280,
+   "file": "2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5",
+   "source": "fiscal_cog_finance_2022"
+  },
+  {
+   "bytes": 8679168,
+   "file": "elsec23.txt",
+   "sha256": "db51c7cef12fbe388b231dc498d73a93549174c8783772462c4bd474c879afd0",
+   "source": "fiscal_school_finance_2023"
+  },
+  {
+   "bytes": 12919520,
+   "file": "cbp23co.zip",
+   "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603",
+   "source": "fiscal_cbp_jobs"
+  },
+  {
+   "bytes": 2310090,
+   "file": "csv_hdc.zip",
+   "sha256": "b7027875827a63f102db865da8f6a20d901d46d4d6fc1376780b5f3bd9857e78",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 4739881,
+   "file": "csv_pdc.zip",
+   "sha256": "bc9ea5024f1fe1755274171bd3374488f63ef454baf1e46c2c77a74b67e79ee9",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 486485,
+   "file": "EC2223BASIC.zip",
+   "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
+   "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 98845,
+   "file": "income-tax-rates.html",
+   "sha256": "e6f77f6c6c646525ecf1b67d018cfa9651f2e8826e484298ff2acfa674b3e530",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 106937,
+   "file": "notice-oct-1-2026-tax-changes.html",
+   "sha256": "8e00ff8df0b9e03a99cb2b1d540747a8c22c63b83b36e4237d81419aac1addaa",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 109525,
+   "file": "rod-faqs.html",
+   "sha256": "1e98cc1f6fba4c8e9e946f881dc1b15f59e92d5aa0afed9b39abc6d6fd750fbd",
+   "source": "fiscal_dc_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
+  }
+ ],
+ "income_basis": {
+  "counties": {
+   "11001": {
+    "married_couple_share": 0.2471,
+    "median_household_income": 109870.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
+ "rates": {
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "not_read": {
+   "local_income_tax": "The District of Columbia has no county or city level below it, so no local income tax is added; the District's own income tax is counted.",
+   "local_sales_tax": "The District of Columbia has no county or city level below it, so no local sales tax is added; the District's own rate is counted as the state rate.",
+   "realty_transfer_tax_local": "The District of Columbia has no county or city level below it; its deed recordation and transfer taxes are counted once, as the District's tax."
+  },
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ],
+     "single": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ]
+    },
+    "citation": "D.C. Code 47-1806.03 (rates, tax years after 2021), as published by the Office of Tax and Revenue; standard deduction for tax years 2026 to 2029 as stated in the Office of Tax and Revenue notice of October 1, 2026 tax changes",
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Individual and Fiduciary Income Tax Rates page; Notice of October 1, 2026 tax changes, standard deduction)",
+    "standard_deduction": {
+     "joint": 30000,
+     "single": 15000
+    },
+    "value": null,
+    "why_estimated": "The brackets and the 2026 standard deduction are the Office of Tax and Revenue's published figures (the brackets are the same for every filing status); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. No personal exemption is counted. Income tax credits are not counted, so the rate leans high for lower income households."
+   },
+   "realty_transfer_tax_state": {
+    "citation": "D.C. Code 42-1103 (deed recordation tax) and 47-903 (deed transfer tax)",
+    "label": "measured",
+    "note": "The deed recordation tax and the deed transfer tax, each 1.45 percent of the price for homes of $400,000 or more, 2.9 percent in all; homes under $400,000 pay 1.1 percent each, so the tax on them leans high. The first time buyer reduced recordation rate is not counted.",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Recorder of Deeds questions and answers)",
+    "value": 0.029
+   },
+   "sales_use_tax_state": {
+    "citation": "D.C. Code 47-2002 (sales tax) and 47-2202 (use tax), as published by the Office of Tax and Revenue",
+    "label": "measured",
+    "note": "The 7 percent rate in force from October 1, 2027 is used, as it covers most of the model's years; before then the rate is 6 percent, so the first year leans high. Applied to building materials as for the other states; District guidance on how contractors are taxed on materials was not read. The District has no local sales tax below it.",
+    "screen_note": "Uses the 7 percent rate in force from October 1, 2027; until then the rate is 6 percent.",
+    "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Notice of October 1, 2026 tax changes)",
+    "value": 0.07
+   }
+  }
+ },
+ "rates_not_available": null,
+ "run": {
+  "extract": "docs/generated/runs/dc.json",
+  "full_run_sha256": "aa1935459e87c323cb39afe431bdf41b38d4bd3faf16c2a8f8fa125b7d8b7bce",
+  "run_id": "cadd3d97ab49"
+ },
+ "run_scenarios": {
+  "adu_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 27,
+      "p50": 67,
+      "p90": 162
+     },
+     "geoid": "11001"
+    }
+   ],
+   "county_pointer": "/scenarios/0/counties",
+   "five_year_total": {
+    "p05": 20,
+    "p10": 27,
+    "p15": 32,
+    "p20": 37,
+    "p25": 41,
+    "p30": 46,
+    "p35": 50,
+    "p40": 55,
+    "p45": 61,
+    "p50": 67,
+    "p55": 72,
+    "p60": 78,
+    "p65": 86,
+    "p70": 95,
+    "p75": 106,
+    "p80": 121,
+    "p85": 138,
+    "p90": 162,
+    "p95": 209
+   },
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total"
+  },
+  "fee_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 333,
+      "p50": 1007,
+      "p90": 2600
+     },
+     "geoid": "11001"
+    }
+   ],
+   "county_pointer": "/scenarios/4/counties",
+   "five_year_total": {
+    "p05": 249,
+    "p10": 333,
+    "p15": 396,
+    "p20": 466,
+    "p25": 538,
+    "p30": 610,
+    "p35": 694,
+    "p40": 787,
+    "p45": 879,
+    "p50": 1007,
+    "p55": 1136,
+    "p60": 1260,
+    "p65": 1404,
+    "p70": 1559,
+    "p75": 1748,
+    "p80": 1970,
+    "p85": 2236,
+    "p90": 2600,
+    "p95": 3340
+   },
+   "pointer": "/scenarios/4/increment_vs_baseline/five_year_total",
+   "saving_per_home": 25000
+  },
+  "missing_middle_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 22,
+      "p50": 112,
+      "p90": 276
+     },
+     "geoid": "11001"
+    }
+   ],
+   "county_pointer": "/scenarios/1/counties",
+   "five_year_total": {
+    "p05": 16,
+    "p10": 22,
+    "p15": 29,
+    "p20": 38,
+    "p25": 50,
+    "p30": 63,
+    "p35": 78,
+    "p40": 89,
+    "p45": 100,
+    "p50": 112,
+    "p55": 124,
+    "p60": 136,
+    "p65": 150,
+    "p70": 166,
+    "p75": 184,
+    "p80": 207,
+    "p85": 236,
+    "p90": 276,
+    "p95": 352
+   },
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
+  },
+  "parking_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 78,
+      "p50": 346,
+      "p90": 1627
+     },
+     "geoid": "11001"
+    }
+   ],
+   "county_pointer": "/scenarios/2/counties",
+   "five_year_total": {
+    "p05": 54,
+    "p10": 78,
+    "p15": 100,
+    "p20": 130,
+    "p25": 157,
+    "p30": 186,
+    "p35": 221,
+    "p40": 259,
+    "p45": 304,
+    "p50": 346,
+    "p55": 399,
+    "p60": 456,
+    "p65": 536,
+    "p70": 642,
+    "p75": 771,
+    "p80": 953,
+    "p85": 1230,
+    "p90": 1627,
+    "p95": 2399
+   },
+   "pointer": "/scenarios/2/increment_vs_baseline/five_year_total"
+  },
+  "tod_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 190,
+      "p50": 432,
+      "p90": 611
+     },
+     "geoid": "11001"
+    }
+   ],
+   "county_pointer": "/scenarios/3/counties",
+   "five_year_total": {
+    "p05": 140,
+    "p10": 190,
+    "p15": 237,
+    "p20": 275,
+    "p25": 310,
+    "p30": 337,
+    "p35": 363,
+    "p40": 387,
+    "p45": 411,
+    "p50": 432,
+    "p55": 451,
+    "p60": 470,
+    "p65": 490,
+    "p70": 510,
+    "p75": 532,
+    "p80": 556,
+    "p85": 584,
+    "p90": 611,
+    "p95": 650
+   },
+   "pointer": "/scenarios/3/increment_vs_baseline/five_year_total"
+  }
+ },
+ "state": {
+  "bps": {
+   "2020": {
+    "sf": [
+     139,
+     32491000
+    ],
+    "u2": [
+     94,
+     11190000
+    ],
+    "u34": [
+     4,
+     523000
+    ],
+    "u5": [
+     7133,
+     842390000
+    ]
+   },
+   "2021": {
+    "sf": [
+     376,
+     89466000
+    ],
+    "u2": [
+     24,
+     3063000
+    ],
+    "u34": [
+     7,
+     928000
+    ],
+    "u5": [
+     4333,
+     532384000
+    ]
+   },
+   "2022": {
+    "sf": [
+     409,
+     102757000
+    ],
+    "u2": [
+     64,
+     8299000
+    ],
+    "u34": [
+     4,
+     601000
+    ],
+    "u5": [
+     7228,
+     919169000
+    ]
+   },
+   "2023": {
+    "sf": [
+     166,
+     45959000
+    ],
+    "u2": [
+     64,
+     9140000
+    ],
+    "u34": [
+     11,
+     1602000
+    ],
+    "u5": [
+     2779,
+     371165000
+    ]
+   },
+   "2024": {
+    "sf": [
+     146,
+     41892000
+    ],
+    "u2": [
+     82,
+     12647000
+    ],
+    "u34": [
+     3,
+     438000
+    ],
+    "u5": [
+     1506,
+     215266000
+    ]
+   }
+  },
+  "bps_california": {
+   "2020": {
+    "sf": [
+     59043,
+     16507110000
+    ],
+    "u2": [
+     2140,
+     403077000
+    ],
+    "u34": [
+     1677,
+     327938000
+    ],
+    "u5": [
+     43215,
+     8184995000
+    ]
+   },
+   "2021": {
+    "sf": [
+     65890,
+     18779857000
+    ],
+    "u2": [
+     2408,
+     531442000
+    ],
+    "u34": [
+     1631,
+     353962000
+    ],
+    "u5": [
+     49507,
+     9059617000
+    ]
+   },
+   "2022": {
+    "sf": [
+     63628,
+     18519075000
+    ],
+    "u2": [
+     2602,
+     524570000
+    ],
+    "u34": [
+     1778,
+     371251000
+    ],
+    "u5": [
+     52772,
+     9606382000
+    ]
+   },
+   "2023": {
+    "sf": [
+     58534,
+     17917089000
+    ],
+    "u2": [
+     2458,
+     513578000
+    ],
+    "u34": [
+     1444,
+     396185000
+    ],
+    "u5": [
+     49324,
+     9036498000
+    ]
+   },
+   "2024": {
+    "sf": [
+     61143,
+     19271917000
+    ],
+    "u2": [
+     3232,
+     597746000
+    ],
+    "u34": [
+     1085,
+     259672000
+    ],
+    "u5": [
+     36085,
+     6668228000
+    ]
+   }
+  },
+  "cog": {
+   "population": 712816,
+   "population_basis": "no state government in the Census of Governments: the largest government's population (the District's own)"
+  },
+  "econ_census": {
+   "mf": {
+    "materials_share": {
+     "high": 0.3265,
+     "low": 0.3265
+    },
+    "naics": "236116",
+    "subcontracted_share": 0.0,
+    "wage_share": {
+     "high": 0.06001,
+     "low": 0.06001
+    }
+   },
+   "remodel": {
+    "materials_share": {
+     "high": 0.43318,
+     "low": 0.43318
+    },
+    "naics": "236118",
+    "subcontracted_share": 0.0,
+    "wage_share": {
+     "high": 0.10402,
+     "low": 0.10402
+    }
+   },
+   "sf": {
+    "materials_share": {
+     "high": 0.35438,
+     "low": 0.22773
+    },
+    "naics": "236115",
+    "subcontracted_share": 0.43562,
+    "wage_share": {
+     "high": 0.2299,
+     "low": 0.14732
+    }
+   },
+   "trades_materials_share": 0.29072,
+   "trades_wage_share": 0.18956
+  },
+  "pums": {
+   "adu_proxy": {
+    "homes_weighted": 16393,
+    "persons_per_home": {
+     "est": 1.45221,
+     "se": 0.04135
+    },
+    "pupils_per_home": {
+     "est": 0.08125,
+     "se": 0.02037
+    },
+    "sample_homes": 693,
+    "vacant_share": {
+     "est": 0.16651,
+     "se": 0.01575
+    }
+   },
+   "all_homes": {
+    "homes_weighted": 324491,
+    "persons_per_home": {
+     "est": 1.93738,
+     "se": 0.0153
+    },
+    "pupils_per_home": {
+     "est": 0.2174,
+     "se": 0.0036
+    },
+    "sample_homes": 14968
+   },
+   "mf": {
+    "homes_weighted": 46871,
+    "persons_per_home": {
+     "est": 1.50112,
+     "se": 0.02486
+    },
+    "pupils_per_home": {
+     "est": 0.08959,
+     "se": 0.01361
+    },
+    "sample_homes": 1797,
+    "vacant_share": {
+     "est": 0.11078,
+     "se": 0.00912
+    }
+   },
+   "mm": {
+    "homes_weighted": 2890,
+    "persons_per_home": {
+     "est": 1.83979,
+     "se": 0.16078
+    },
+    "pupils_per_home": {
+     "est": 0.27336,
+     "se": 0.09821
+    },
+    "sample_homes": 101,
+    "vacant_share": {
+     "est": 0.14522,
+     "se": 0.038
+    }
+   },
+   "movers_into_homes_built_2020_on_from_another_state": {
+    "est": 0.48726,
+    "se": 0.05697
+   },
+   "owner_turnover_per_year": {
+    "est": 0.09264,
+    "se": 0.00592
+   },
+   "renter_turnover_per_year": {
+    "est": 0.28737,
+    "se": 0.00679
+   },
+   "sf": {
+    "homes_weighted": 4266,
+    "persons_per_home": {
+     "est": 2.55204,
+     "se": 0.11879
+    },
+    "pupils_per_home": {
+     "est": 0.30239,
+     "se": 0.05786
+    },
+    "sample_homes": 212,
+    "vacant_share": {
+     "est": 0.06917,
+     "se": 0.01921
+    }
+   }
+  },
+  "pums_not_available": null
+ },
+ "state_fips": "11",
+ "state_name": "District of Columbia",
+ "what": "Committed inputs of the fiscal calculation (pipeline/fiscal.py). Aggregates only; every block names its source files with SHA-256."
+}

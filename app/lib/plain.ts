@@ -233,6 +233,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-450": d("October forecast records rebuilt on model version 6"),
   "D-451": d("October check without the state law ledgers"),
   "D-458": d("bust-year widening left out of model version 6"),
+  "D-488": d("the spread of project returns drawn around its fitted value"),
   "D-455": d("older accuracy confirmation labelled a historical record"),
   "D-439": d("state laws already in the current-law path"),
   "D-436": d("site menu and links into the workspace"),
@@ -245,9 +246,14 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-453": d("the guided answer back as the home page and the 3D map on its own page"),
   "D-460": d("offline reproduce route, committed figure quantiles and check commands that leave the tree clean; every other state and the District of Columbia on the site, with coverage labels and map files"),
   "D-454": d("the site always light, whatever the system setting"),
-  "D-461": d("district shares of each county from the 2020 census blocks"),
+  "D-461": d("district figures split by the 2020 census blocks, with the ACS district estimates shown as a cross-check"),
   "D-480": d("what is known about a result in three lines, replacing the confidence label"),
   "D-519": d("3D map shows each area's added homes; one wording for how district figures are made"),
+  "D-532": d("The evidence the economists asked for, placed beside the current figures"),
+  "D-535": d("a data grade for every state, a check that every listed state shows its full depth, and how ranges held in calm and bust years"),
+  "D-537": d("Rounded home counts, the number check page and presenter mode"),
+  "D-540": d("what a bill means for a town: the constituent page, in English and Spanish"),
+  "D-545": d("public budget effects for every working state: revenue and service costs by district"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -317,6 +323,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   R16: { kind: "rule", name: "the Rules Gate's document length limits", file: "RULES-GATE.md" },
   R18: { kind: "rule", name: "the Rules Gate's no-keys check", file: "RULES-GATE.md" },
   R19: { kind: "rule", name: "the Rules Gate's copy guide", file: "RULES-GATE.md" },
+  "D-542": d("every reasonable way to run each headline, and where the published figure sits"),
 };
 
 /** "test record: Spokane, scored once (docs/EXPERIMENTS.md)": the record a code points to, with its file. */
@@ -419,7 +426,7 @@ export const DOWNTURN_NOTE = "Downturn ranges are not widened for past bust year
 
 /**
  * Why a state's current-law median sits above the stated rule (lane f6/headline, second judging round: Pennsylvania's
- * 138,620 is about a tenth above five times its 2023 to 2025 average and above the sum of its county medians). Said
+ * 138,064 (138,620 before the σ correction) is about a tenth above five times its 2023 to 2025 average and above the sum of its county medians). Said
  * beside the state figure and in the Model and Assumptions Overview. No figure is computed here; the Pennsylvania clause
  * is a rounded statement of the economist's check, which tests/app/headline-honesty.test.ts recomputes from the bundles.
  */

@@ -1,0 +1,11 @@
+{
+ "about": "Watched bills mapped by the same written rules as an uploaded bill (app/scripts/map-watched-bills.ts, D-442).",
+ "mapper": {
+  "file": "app/lib/billMapper.ts",
+  "sha256": "3749b90170c2a219ca11f0b4f56a127212b3e45dd481fbd0dd3e6470f08ede3e"
+ },
+ "bills": {
+  "NH": {},
+  "PA": {}
+ }
+}

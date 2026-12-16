@@ -1,0 +1,1341 @@
+{
+ "adu_cost": {
+  "adu_all_in_cost_per_sqft_ca": {
+   "distribution": {
+    "max": 330,
+    "min": 250,
+    "mode": 305,
+    "type": "triangular"
+   },
+   "evidence": "sourced",
+   "source": "assumptions/scenarios.yaml",
+   "value": 305
+  },
+  "adu_min_size_sqft": {
+   "distribution": {
+    "type": "fixed"
+   },
+   "evidence": "rule",
+   "source": "assumptions/benchmarks.yaml",
+   "value": 600
+  },
+  "adu_types_cost_ratio_attached": {
+   "distribution": {
+    "max": 1.0,
+    "min": 0.7,
+    "mode": 0.83,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.83
+  },
+  "adu_types_cost_ratio_garage": {
+   "distribution": {
+    "max": 0.85,
+    "min": 0.45,
+    "mode": 0.63,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.63
+  },
+  "adu_types_cost_ratio_interior": {
+   "distribution": {
+    "max": 0.8,
+    "min": 0.4,
+    "mode": 0.58,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.58
+  }
+ },
+ "bps_years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 15",
+ "cautions": [
+  "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
+  "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
+  "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing)."
+ ],
+ "counties": {
+  "15001": {
+   "acs": {
+    "b25077": {
+     "est": 519300.0,
+     "se": 10039.51367781155
+    },
+    "b25103": {
+     "est": 1459.0,
+     "se": 31.003039513677813
+    },
+    "b25107": {
+     "est": 566000.0,
+     "se": 141589.66565349544
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      866,
+      337402077
+     ],
+     "u2": [
+      4,
+      433435
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      947,
+      397433293
+     ],
+     "u2": [
+      24,
+      3891610
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      931,
+      453588093
+     ],
+     "u2": [
+      2,
+      439625
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      1109,
+      546936555
+     ],
+     "u2": [
+      18,
+      15003303
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      54,
+      5932539
+     ]
+    },
+    "2024": {
+     "sf": [
+      974,
+      605224471
+     ],
+     "u2": [
+      8,
+      6300000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 14105000,
+    "county_debt_retired": 43552000,
+    "county_general_revenue": 738280000,
+    "county_general_spending": 659617000,
+    "county_intergovernmental_revenue": 118658000,
+    "county_property_tax": 372701000,
+    "county_variable_spending": 195518000,
+    "population": 203340,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "current_law_homes_five_year": {
+    "p10": 2524,
+    "p50": 5508,
+    "p90": 12061
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 54716,
+   "market_value_new_home": 566000,
+   "market_value_new_home_ptr": "/value_gap/counties/0/market_value_new_home/p50",
+   "name": "Hawaii County",
+   "property_tax_rate": 0.00281,
+   "property_tax_rate_ptr": "/value_gap/counties/0/property_tax_rate/pooled",
+   "school": null
+  },
+  "15003": {
+   "acs": {
+    "b25077": {
+     "est": 897500.0,
+     "se": 3899.0881458966564
+    },
+    "b25103": {
+     "est": 2553.0,
+     "se": 15.80547112462006
+    },
+    "b25107": {
+     "est": 881200.0,
+     "se": 51733.13069908814
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      862,
+      345979137
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      6,
+      3897746
+     ],
+     "u5": [
+      753,
+      136552565
+     ]
+    },
+    "2021": {
+     "sf": [
+      938,
+      347950915
+     ],
+     "u2": [
+      54,
+      12207915
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      446,
+      108191520
+     ]
+    },
+    "2022": {
+     "sf": [
+      662,
+      245003829
+     ],
+     "u2": [
+      150,
+      24515143
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      1714,
+      613103073
+     ]
+    },
+    "2023": {
+     "sf": [
+      657,
+      238396200
+     ],
+     "u2": [
+      146,
+      19624735
+     ],
+     "u34": [
+      7,
+      458800
+     ],
+     "u5": [
+      1041,
+      315411659
+     ]
+    },
+    "2024": {
+     "sf": [
+      706,
+      257136597
+     ],
+     "u2": [
+      136,
+      19019502
+     ],
+     "u34": [
+      3,
+      196629
+     ],
+     "u5": [
+      793,
+      253448987
+     ]
+    }
+   },
+   "cog": {
+    "municipality_debt_issued": 1032048000,
+    "municipality_debt_retired": 673183000,
+    "municipality_general_revenue": 3908549000,
+    "municipality_general_spending": 3485744000,
+    "municipality_intergovernmental_revenue": 543222000,
+    "municipality_property_tax": 1357907000,
+    "municipality_variable_spending": 715689000,
+    "population": 988703,
+    "population_basis": "the run's demographics/counties/*/population/2025 (no county government in the Census of Governments)"
+   },
+   "current_law_homes_five_year": {
+    "p10": 5295,
+    "p50": 8121,
+    "p90": 12998
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 331937,
+   "market_value_new_home": 881200,
+   "market_value_new_home_ptr": "/value_gap/counties/1/market_value_new_home/p50",
+   "name": "Honolulu County",
+   "property_tax_rate": 0.00285,
+   "property_tax_rate_ptr": "/value_gap/counties/1/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 3413653000,
+    "federal_revenue": 465067000,
+    "local_revenue": 55437000,
+    "pupils": 170209,
+    "revenue": 4255125000,
+    "state_revenue": 3734621000
+   }
+  },
+  "15007": {
+   "acs": {
+    "b25077": {
+     "est": 873200.0,
+     "se": 9345.288753799392
+    },
+    "b25103": {
+     "est": 1866.0,
+     "se": 66.8693009118541
+    },
+    "b25107": null
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      137,
+      137073238
+     ],
+     "u2": [
+      10,
+      3452150
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      164,
+      127666054
+     ],
+     "u2": [
+      6,
+      2492576
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2022": {
+     "sf": [
+      156,
+      139497599
+     ],
+     "u2": [
+      4,
+      2287024
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      125,
+      157445695
+     ],
+     "u2": [
+      28,
+      2772103
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      141,
+      120109018
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 14581000,
+    "county_debt_retired": 14444000,
+    "county_general_revenue": 406966000,
+    "county_general_spending": 355631000,
+    "county_intergovernmental_revenue": 116363000,
+    "county_property_tax": 159025000,
+    "county_variable_spending": 159068000,
+    "population": 71851,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "current_law_homes_five_year": {
+    "p10": 292,
+    "p50": 687,
+    "p90": 1567
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 27099,
+   "market_value_new_home": 2000001,
+   "market_value_new_home_ptr": "/value_gap/counties/2/market_value_new_home/p50",
+   "name": "Kauai County",
+   "property_tax_rate": 0.00216,
+   "property_tax_rate_ptr": "/value_gap/counties/2/property_tax_rate/pooled",
+   "school": null
+  },
+  "15009": {
+   "acs": {
+    "b25077": {
+     "est": 904700.0,
+     "se": 8517.325227963525
+    },
+    "b25103": {
+     "est": 1466.0,
+     "se": 26.747720364741642
+    },
+    "b25107": {
+     "est": 1420100.0,
+     "se": 204216.41337386018
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      306,
+      135321813
+     ],
+     "u2": [
+      16,
+      3191345
+     ],
+     "u34": [
+      32,
+      8000000
+     ],
+     "u5": [
+      172,
+      58466346
+     ]
+    },
+    "2021": {
+     "sf": [
+      396,
+      198136824
+     ],
+     "u2": [
+      18,
+      2619280
+     ],
+     "u34": [
+      13,
+      39457297
+     ],
+     "u5": [
+      453,
+      155993466
+     ]
+    },
+    "2022": {
+     "sf": [
+      284,
+      189546469
+     ],
+     "u2": [
+      62,
+      10806530
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      338,
+      109141277
+     ]
+    },
+    "2023": {
+     "sf": [
+      469,
+      208839082
+     ],
+     "u2": [
+      4,
+      1535000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      133,
+      93545470
+     ]
+    },
+    "2024": {
+     "sf": [
+      623,
+      266086387
+     ],
+     "u2": [
+      36,
+      8909087
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      459,
+      175873514
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 47226000,
+    "county_general_revenue": 833733000,
+    "county_general_spending": 588191000,
+    "county_intergovernmental_revenue": 119015000,
+    "county_property_tax": 422951000,
+    "county_variable_spending": 219934000,
+    "population": 167902,
+    "population_basis": "Census of Governments directory, county government"
+   },
+   "current_law_homes_five_year": {
+    "p10": 1918,
+    "p50": 4381,
+    "p90": 9672
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 62683,
+   "market_value_new_home": 1420100,
+   "market_value_new_home_ptr": "/value_gap/counties/3/market_value_new_home/p50",
+   "name": "Maui County",
+   "property_tax_rate": 0.00163,
+   "property_tax_rate_ptr": "/value_gap/counties/3/property_tax_rate/pooled",
+   "school": null
+  }
+ },
+ "crosscheck_school_millage": null,
+ "decision": "D-354",
+ "files": [
+  {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 60658106,
+   "file": "acsdt5y2024-b25107.dat",
+   "sha256": "97e0ad8d74f9b825d72dc01c2c152791b526793ee94da67b1f9449908c9147e4",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 369908,
+   "file": "co2020a.txt",
+   "sha256": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10432,
+   "file": "st2020a.txt",
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 372012,
+   "file": "co2021a.txt",
+   "sha256": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10616,
+   "file": "st2021a.txt",
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374937,
+   "file": "co2022a.txt",
+   "sha256": "0a88c16861ede81b04f8785e1c626e772510f33f1de9452f7592d86d308e2b5c",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10731,
+   "file": "st2022a.txt",
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374707,
+   "file": "co2023a.txt",
+   "sha256": "fab11d759e905ff61838b8dfa41c0f2082e150cad07a20c65ddd620a007aa158",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10676,
+   "file": "st2023a.txt",
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 375214,
+   "file": "co2024a.txt",
+   "sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10681,
+   "file": "st2024a.txt",
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 9719280,
+   "file": "2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5",
+   "source": "fiscal_cog_finance_2022"
+  },
+  {
+   "bytes": 8679168,
+   "file": "elsec23.txt",
+   "sha256": "db51c7cef12fbe388b231dc498d73a93549174c8783772462c4bd474c879afd0",
+   "source": "fiscal_school_finance_2023"
+  },
+  {
+   "bytes": 12919520,
+   "file": "cbp23co.zip",
+   "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603",
+   "source": "fiscal_cbp_jobs"
+  },
+  {
+   "bytes": 3968369,
+   "file": "csv_hhi.zip",
+   "sha256": "86f14f546b783426ebe15d22ec2cebb730e76d62834c6eac31bffbea6d6e0710",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 10727808,
+   "file": "csv_phi.zip",
+   "sha256": "e0ec37d4bfa6c8acfb0260c82def5b7e20e81fc8f107c22d3f6f157be9bebc94",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 486485,
+   "file": "EC2223BASIC.zip",
+   "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
+   "source": "census_econ_census_construction"
+  }
+ ],
+ "rates": {
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "not_read": {
+   "_all": "Hawaii's tax rates are not read, because the State of Hawaii Terms of Use, which cover every official hawaii.gov site including the Department of Taxation and the Legislature, forbid access by any automated means.",
+   "local_sales_tax": "Hawaii's county surcharges on the general excise tax are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so local tax on materials is not counted.",
+   "personal_income_tax": "Hawaii's income tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so income tax on construction wages is not counted.",
+   "realty_transfer_tax_state": "Hawaii's conveyance tax rates are not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so transfer tax on resales is not counted.",
+   "sales_use_tax_state": "Hawaii's general excise and use tax rate is not read, because the State of Hawaii Terms of Use forbid automated access to its sites, so tax on materials is not counted."
+  },
+  "rates": {}
+ },
+ "rates_not_available": null,
+ "run": {
+  "extract": "docs/generated/runs/hi.json",
+  "full_run_sha256": "b86b1c1c2fd5a289e59401db33d11d4bd2ade16f0fd615fabc22163580b37773",
+  "run_id": "e4b7ce50e482"
+ },
+ "run_scenarios": {
+  "adu_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 2,
+      "p50": 12,
+      "p90": 45
+     },
+     "geoid": "15001"
+    },
+    {
+     "five_year_total": {
+      "p10": 153,
+      "p50": 401,
+      "p90": 987
+     },
+     "geoid": "15003"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 2,
+      "p90": 18
+     },
+     "geoid": "15007"
+    },
+    {
+     "five_year_total": {
+      "p10": 8,
+      "p50": 24,
+      "p90": 62
+     },
+     "geoid": "15009"
+    }
+   ],
+   "county_pointer": "/scenarios/0/counties",
+   "five_year_total": {
+    "p05": 146,
+    "p10": 189,
+    "p15": 225,
+    "p20": 257,
+    "p25": 288,
+    "p30": 318,
+    "p35": 349,
+    "p40": 384,
+    "p45": 418,
+    "p50": 457,
+    "p55": 501,
+    "p60": 540,
+    "p65": 591,
+    "p70": 647,
+    "p75": 716,
+    "p80": 783,
+    "p85": 904,
+    "p90": 1071,
+    "p95": 1373
+   },
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total"
+  },
+  "fee_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 56,
+      "p50": 195,
+      "p90": 591
+     },
+     "geoid": "15001"
+    },
+    {
+     "five_year_total": {
+      "p10": 133,
+      "p50": 388,
+      "p90": 934
+     },
+     "geoid": "15003"
+    },
+    {
+     "five_year_total": {
+      "p10": 4,
+      "p50": 13,
+      "p90": 39
+     },
+     "geoid": "15007"
+    },
+    {
+     "five_year_total": {
+      "p10": 30,
+      "p50": 107,
+      "p90": 324
+     },
+     "geoid": "15009"
+    }
+   ],
+   "county_pointer": "/scenarios/4/counties",
+   "five_year_total": {
+    "p05": 230,
+    "p10": 281,
+    "p15": 323,
+    "p20": 368,
+    "p25": 421,
+    "p30": 476,
+    "p35": 550,
+    "p40": 622,
+    "p45": 701,
+    "p50": 796,
+    "p55": 886,
+    "p60": 968,
+    "p65": 1063,
+    "p70": 1156,
+    "p75": 1274,
+    "p80": 1425,
+    "p85": 1636,
+    "p90": 1897,
+    "p95": 2325
+   },
+   "pointer": "/scenarios/4/increment_vs_baseline/five_year_total",
+   "saving_per_home": 25000
+  },
+  "missing_middle_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 6,
+      "p50": 45,
+      "p90": 222
+     },
+     "geoid": "15001"
+    },
+    {
+     "five_year_total": {
+      "p10": 105,
+      "p50": 536,
+      "p90": 1130
+     },
+     "geoid": "15003"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 3,
+      "p90": 35
+     },
+     "geoid": "15007"
+    },
+    {
+     "five_year_total": {
+      "p10": 8,
+      "p50": 41,
+      "p90": 116
+     },
+     "geoid": "15009"
+    }
+   ],
+   "county_pointer": "/scenarios/1/counties",
+   "five_year_total": {
+    "p05": 140,
+    "p10": 202,
+    "p15": 257,
+    "p20": 315,
+    "p25": 365,
+    "p30": 423,
+    "p35": 483,
+    "p40": 544,
+    "p45": 607,
+    "p50": 667,
+    "p55": 728,
+    "p60": 791,
+    "p65": 854,
+    "p70": 924,
+    "p75": 1002,
+    "p80": 1095,
+    "p85": 1207,
+    "p90": 1345,
+    "p95": 1579
+   },
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
+  },
+  "parking_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 1,
+      "p50": 4,
+      "p90": 22
+     },
+     "geoid": "15001"
+    },
+    {
+     "five_year_total": {
+      "p10": 18,
+      "p50": 75,
+      "p90": 352
+     },
+     "geoid": "15003"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 1,
+      "p90": 4
+     },
+     "geoid": "15007"
+    },
+    {
+     "five_year_total": {
+      "p10": 3,
+      "p50": 17,
+      "p90": 88
+     },
+     "geoid": "15009"
+    }
+   ],
+   "county_pointer": "/scenarios/2/counties",
+   "five_year_total": {
+    "p05": 19,
+    "p10": 26,
+    "p15": 34,
+    "p20": 42,
+    "p25": 50,
+    "p30": 59,
+    "p35": 69,
+    "p40": 79,
+    "p45": 91,
+    "p50": 103,
+    "p55": 119,
+    "p60": 136,
+    "p65": 160,
+    "p70": 193,
+    "p75": 234,
+    "p80": 291,
+    "p85": 363,
+    "p90": 484,
+    "p95": 705
+   },
+   "pointer": "/scenarios/2/increment_vs_baseline/five_year_total"
+  },
+  "tod_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "15001"
+    },
+    {
+     "five_year_total": {
+      "p10": 620,
+      "p50": 1493,
+      "p90": 2564
+     },
+     "geoid": "15003"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "15007"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "15009"
+    }
+   ],
+   "county_pointer": "/scenarios/3/counties",
+   "five_year_total": {
+    "p05": 455,
+    "p10": 620,
+    "p15": 776,
+    "p20": 902,
+    "p25": 1016,
+    "p30": 1113,
+    "p35": 1210,
+    "p40": 1298,
+    "p45": 1393,
+    "p50": 1493,
+    "p55": 1590,
+    "p60": 1696,
+    "p65": 1806,
+    "p70": 1926,
+    "p75": 2055,
+    "p80": 2189,
+    "p85": 2350,
+    "p90": 2564,
+    "p95": 2840
+   },
+   "pointer": "/scenarios/3/increment_vs_baseline/five_year_total"
+  }
+ },
+ "state": {
+  "bps": {
+   "2020": {
+    "sf": [
+     2171,
+     955776000
+    ],
+    "u2": [
+     30,
+     7077000
+    ],
+    "u34": [
+     38,
+     11898000
+    ],
+    "u5": [
+     925,
+     195019000
+    ]
+   },
+   "2021": {
+    "sf": [
+     2445,
+     1071187000
+    ],
+    "u2": [
+     102,
+     21211000
+    ],
+    "u34": [
+     13,
+     39457000
+    ],
+    "u5": [
+     899,
+     264185000
+    ]
+   },
+   "2022": {
+    "sf": [
+     2033,
+     1027636000
+    ],
+    "u2": [
+     218,
+     38048000
+    ],
+    "u34": [
+     0,
+     0
+    ],
+    "u5": [
+     2052,
+     722244000
+    ]
+   },
+   "2023": {
+    "sf": [
+     2360,
+     1151618000
+    ],
+    "u2": [
+     196,
+     38935000
+    ],
+    "u34": [
+     7,
+     459000
+    ],
+    "u5": [
+     1228,
+     414890000
+    ]
+   },
+   "2024": {
+    "sf": [
+     2444,
+     1248556000
+    ],
+    "u2": [
+     180,
+     34229000
+    ],
+    "u34": [
+     3,
+     197000
+    ],
+    "u5": [
+     1252,
+     429323000
+    ]
+   }
+  },
+  "bps_california": {
+   "2020": {
+    "sf": [
+     59043,
+     16507110000
+    ],
+    "u2": [
+     2140,
+     403077000
+    ],
+    "u34": [
+     1677,
+     327938000
+    ],
+    "u5": [
+     43215,
+     8184995000
+    ]
+   },
+   "2021": {
+    "sf": [
+     65890,
+     18779857000
+    ],
+    "u2": [
+     2408,
+     531442000
+    ],
+    "u34": [
+     1631,
+     353962000
+    ],
+    "u5": [
+     49507,
+     9059617000
+    ]
+   },
+   "2022": {
+    "sf": [
+     63628,
+     18519075000
+    ],
+    "u2": [
+     2602,
+     524570000
+    ],
+    "u34": [
+     1778,
+     371251000
+    ],
+    "u5": [
+     52772,
+     9606382000
+    ]
+   },
+   "2023": {
+    "sf": [
+     58534,
+     17917089000
+    ],
+    "u2": [
+     2458,
+     513578000
+    ],
+    "u34": [
+     1444,
+     396185000
+    ],
+    "u5": [
+     49324,
+     9036498000
+    ]
+   },
+   "2024": {
+    "sf": [
+     61143,
+     19271917000
+    ],
+    "u2": [
+     3232,
+     597746000
+    ],
+    "u34": [
+     1085,
+     259672000
+    ],
+    "u5": [
+     36085,
+     6668228000
+    ]
+   }
+  },
+  "cog": {
+   "population": 1407006
+  },
+  "econ_census": {
+   "mf": null,
+   "remodel": null,
+   "sf": {
+    "materials_share": {
+     "high": 0.47849,
+     "low": 0.37751
+    },
+    "naics": "236115",
+    "subcontracted_share": 0.3222,
+    "wage_share": {
+     "high": 0.16601,
+     "low": 0.09796
+    }
+   },
+   "trades_materials_share": 0.31339,
+   "trades_wage_share": 0.21122
+  },
+  "pums": {
+   "adu_proxy": {
+    "homes_weighted": 21051,
+    "persons_per_home": {
+     "est": 1.73559,
+     "se": 0.05119
+    },
+    "pupils_per_home": {
+     "est": 0.10365,
+     "se": 0.01816
+    },
+    "sample_homes": 1036,
+    "vacant_share": {
+     "est": 0.19518,
+     "se": 0.01353
+    }
+   },
+   "all_homes": {
+    "homes_weighted": 492451,
+    "persons_per_home": {
+     "est": 2.77916,
+     "se": 0.01224
+    },
+    "pupils_per_home": {
+     "est": 0.34077,
+     "se": 0.00286
+    },
+    "sample_homes": 25338
+   },
+   "mf": {
+    "homes_weighted": 14000,
+    "persons_per_home": {
+     "est": 2.05279,
+     "se": 0.06788
+    },
+    "pupils_per_home": {
+     "est": 0.17664,
+     "se": 0.03832
+    },
+    "sample_homes": 435,
+    "vacant_share": {
+     "est": 0.16746,
+     "se": 0.01939
+    }
+   },
+   "mm": {
+    "homes_weighted": 2390,
+    "persons_per_home": {
+     "est": 2.64393,
+     "se": 0.32558
+    },
+    "pupils_per_home": {
+     "est": 0.49414,
+     "se": 0.14306
+    },
+    "sample_homes": 89,
+    "vacant_share": {
+     "est": 0.16022,
+     "se": 0.03978
+    }
+   },
+   "movers_into_homes_built_2020_on_from_another_state": {
+    "est": 0.4107,
+    "se": 0.10281
+   },
+   "owner_turnover_per_year": {
+    "est": 0.05696,
+    "se": 0.00248
+   },
+   "renter_turnover_per_year": {
+    "est": 0.25471,
+    "se": 0.00713
+   },
+   "sf": {
+    "homes_weighted": 29578,
+    "persons_per_home": {
+     "est": 3.18044,
+     "se": 0.04881
+    },
+    "pupils_per_home": {
+     "est": 0.47786,
+     "se": 0.02582
+    },
+    "sample_homes": 1513,
+    "vacant_share": {
+     "est": 0.07762,
+     "se": 0.00812
+    }
+   }
+  },
+  "pums_not_available": null
+ },
+ "state_fips": "15",
+ "state_name": "Hawaii",
+ "what": "Committed inputs of the fiscal calculation (pipeline/fiscal.py). Aggregates only; every block names its source files with SHA-256."
+}

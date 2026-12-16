@@ -1,4 +1,5 @@
-// Static multi-page build: / (the 3D map, home again by the front lane's D-4xx), /guided/ (the guided answer), /3d-map/ (sends its address to /), /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ and /scorecard/ (the test record, D-427). No server, no database.
+// Static multi-page build: / (the 3D map, home again by the front lane's D-4xx), /guided/ (the guided answer), /3d-map/ (sends its address to /), /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/ and /scorecard/ (the test record, D-427), /record/ (promise and delivery) and /new-bills/ (first reading of new housing bills, f7/record). No server, no database.
+// Static multi-page build: / (the 3D map, home again by the front lane's D-4xx), /guided/ (the guided answer), /3d-map/ (sends its address to /), /compare/, /chamber/, /map/, /national/, /workspace/, /outputs/, /states/, /scorecard/ (the test record, D-427) and /town/ (what a bill means for a town, D-540). No server, no database.
 // D-433: /national/ is the national map rebuilt as a finished page (plain SVG, no WebGL; a table of every figure with its source).
 // D-437: the 3D map study (docs/HERO-PROTOTYPE.md) finished as the front door at /; D-453 moved it to /3d-map/ and put the guided answer back at /;
 // the front lane's D-4xx (Paul, 2026-12-10) made the map the home page again and /3d-map/ a redirect to it.
@@ -9,6 +10,7 @@ import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
 import { freezeFrom } from "./lib/freeze.ts";
+import { dataDate, offline } from "./scripts/offline-plugin.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -62,8 +64,11 @@ export default defineConfig({
   define: {
     __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),
     __GLASSBOX_FREEZE__: JSON.stringify(freezeFrom(JSON.parse(readFileSync(join(root, "..", "validation", "regeneration_record.json"), "utf8")))),
+    // the offline copy's data date on screen: the newest data read date of Pennsylvania's published runs
+    __GLASSBOX_DATA_DATE__: JSON.stringify(dataDate(join(root, "public"))),
   },
-  plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev()],
+  // the offline copy: manifest link and service worker on every page, the worker's file list written after the build
+  plugins: [noInspection(), maplibreWorker(), maplibreWorkerDev(), offline(root)],
   // Dev server: the app's own dependencies may be a symlinked folder (git worktrees); allow their real path.
   server: { fs: { allow: [searchForWorkspaceRoot(root), realpathSync(join(root, "node_modules"))] } },
   build: {
@@ -83,6 +88,15 @@ export default defineConfig({
         outputs: resolve(root, "outputs/index.html"),
         states: resolve(root, "states/index.html"),
         scorecard: resolve(root, "scorecard/index.html"),
+        record: resolve(root, "record/index.html"),
+        newbills: resolve(root, "new-bills/index.html"),
+        bill: resolve(root, "bill/index.html"),
+        // D-537: check a number against a published result; presenter mode for a committee room
+        check: resolve(root, "check/index.html"),
+        present: resolve(root, "present/index.html"),
+        methods: resolve(root, "methods/index.html"),
+        billcheck: resolve(root, "bill-check/index.html"),
+        town: resolve(root, "town/index.html"),
       },
     },
   },

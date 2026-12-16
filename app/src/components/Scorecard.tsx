@@ -7,11 +7,14 @@
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { FILE_LABEL, figureText, parseScorecard, tally, type Anchor, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
+import { FILE_COPY_TEXT, FILE_LABEL, FILE_LINK_TEXT, figureText, parseScorecard, tally, type Anchor, type ScoreFile, type ScoreTest, type ScorecardFile } from "../../lib/scorecard.ts";
+import { repoLink } from "../../lib/provenance.ts";
 import { namedCodes } from "../../lib/plain.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../lib/displayFigures.ts";
 import { FigureSources } from "./Provenance.tsx";
+import { parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
+import { BaselineSection, CalibrationSection } from "./EvidenceTables.tsx";
 
 const reader = fetchReader(`${import.meta.env.BASE_URL}bundles`);
 
@@ -20,6 +23,14 @@ const where = (f: ScorecardFile, a: { src: string; ptr: string }) => `${f.source
 function When({ f, a, note }: { f: ScorecardFile; a: Anchor | null; note?: string }) {
   if (a) return <span title={namedCodes(where(f, a))} data-src={where(f, a)}>{a.text}</span>;
   return <>{note}</>;
+}
+
+/** One file to check: plain words on screen; the path is the link's target and what the copy button copies. */
+function FileLink({ x }: { x: ScoreFile }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => { void navigator.clipboard?.writeText(x.path).then(() => setCopied(true), () => setCopied(false)); };
+  return <>{FILE_LABEL[x.role]}: <a href={repoLink("main", x.path)} data-path={x.path} className="sc-file-link">{FILE_LINK_TEXT}</a>{" "}
+    <button type="button" className="sc-copy" onClick={copy} data-copy-path={x.path}>{copied ? "Path copied" : FILE_COPY_TEXT}</button></>;
 }
 
 function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
@@ -62,7 +73,7 @@ function TestCard({ f, t }: { f: ScorecardFile; t: ScoreTest }) {
         <dd>
           {t.files.length > 0
             ? <ul className="sc-files">
-                {t.files.map((x) => <li key={x.path}>{FILE_LABEL[x.role]}: <code>{x.path}</code></li>)}
+                {t.files.map((x) => <li key={x.path}><FileLink x={x} /></li>)}
                 {t.fingerprint && <li>Registration fingerprint, recorded before scoring: <code title={namedCodes(where(f, t.fingerprint))} data-src={where(f, t.fingerprint)}>{t.fingerprint.text}</code></li>}
               </ul>
             : <span>The registration and its result will be listed here when the test is scored.</span>}
@@ -87,6 +98,9 @@ export function Scorecard() {
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
   const stateCov = stateCoverage(figs);
+  // D-532: the pooled reform calibration and the baseline against the simple rule (left out if not loaded)
+  const [ev, setEv] = useState<EvidenceFile | null>(null);
+  useEffect(() => { reader.json("evidence.json").then((x) => setEv(parseEvidence(x))).catch(() => setEv(null)); }, []);
 
   if (err) return <div role="alert" className="panel panel-error"><h1>Test record</h1><p>The test record could not be loaded, so nothing is shown.</p></div>;
   if (!f) return <p aria-live="polite">Loading the test record.</p>;
@@ -108,7 +122,7 @@ export function Scorecard() {
           <li><strong>Not enough evidence</strong>: too few cases or too short a period to call it either way, as the rule says in advance.</li>
           <li>A <strong>range</strong> is the span the result falls inside {RANGE_CHANCE}: a statement about the model, not a promised hit rate; the tests on this page say how often such ranges held.</li>
           <li>A <strong>range score</strong> rewards a narrow range that still holds the actual count; lower is better.</li>
-          <li>Each file path is a file in the project's code repository, relative to its top folder. Hover over a figure to see the file and the place in it that the figure comes from.</li>
+          <li>Each file link opens a file in the project's code repository; "{FILE_COPY_TEXT}" copies its path, relative to the repository's top folder. Hover over a figure to see the file and the place in it that the figure comes from.</li>
         </ul>
       </details>
       <section aria-labelledby="sc-scored">
@@ -119,6 +133,7 @@ export function Scorecard() {
         <h2 id="sc-waiting">Waiting to be scored</h2>
         {waiting.map((t) => <TestCard key={t.key} f={f} t={t} />)}
       </section>}
+      {ev && <div data-evidence="1"><CalibrationSection f={ev} /><BaselineSection f={ev} /><p>The studies behind each reform and the headlines beside outside estimates are on the <a href={`${import.meta.env.BASE_URL}methods/`}>Methods and evidence</a> page.</p></div>}
       {(f.registered ?? []).length > 0 && <section aria-labelledby="sc-registered" data-registered="1">
         <h2 id="sc-registered">Registered, not yet scored</h2>
         <p>Tests that were written down in advance but have no score: each is still waiting on something it needs, or was retired without one. None of them is counted above, and none will be scored more than once.</p>
@@ -127,7 +142,7 @@ export function Scorecard() {
             <li key={r.key} data-test={r.key}>
               <strong>{r.name}</strong>. <span className="sc-badge" title={namedCodes(where(f, r.status))} data-src={where(f, r.status)}>{r.status.text}</span>{" "}
               <span className="sc-reg-date">(registered <span title={namedCodes(where(f, r.registered))} data-src={where(f, r.registered)}>{r.registered.text}</span>)</span>. {r.reason}{" "}
-              <span className="sc-reg-files">Check it yourself: {r.files.map((x, i) => <span key={x.path}>{i ? "; " : ""}{FILE_LABEL[x.role]}: <code>{x.path}</code></span>)}.</span>
+              <span className="sc-reg-files">Check it yourself: {r.files.map((x, i) => <span key={x.path}>{i ? "; " : ""}<FileLink x={x} /></span>)}.</span>
             </li>
           ))}
         </ul>

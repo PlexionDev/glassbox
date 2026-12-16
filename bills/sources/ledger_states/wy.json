@@ -1,0 +1,4382 @@
+{
+ "state": "WY",
+ "window": [
+  2023,
+  2026
+ ],
+ "fetched_utc": "2026-12-12T21:51:12Z",
+ "rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+ "reads": [
+  {
+   "url": "https://api.legiscan.com/?op=getSessionList&state=WY",
+   "accessed_utc": "2026-12-12T21:51:12Z",
+   "verdict": "read",
+   "bytes": 7463,
+   "sha256": "07263798836acfbe2534f171a1a4ded21685732763f3ff4ee3ef58a3b1d3fae4"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=1999",
+   "accessed_utc": "2026-12-12T21:51:16Z",
+   "verdict": "read",
+   "bytes": 314930,
+   "sha256": "ec5c5a67873612baabbebddcb16b4f829d88034922c645f8d68773937fd89411"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1667769",
+   "accessed_utc": "2026-12-12T21:51:19Z",
+   "verdict": "read",
+   "bytes": 16114,
+   "sha256": "a81c08921642925f27353284c2b387a7bb598892f4679ab2d849bb3f0cc6a5d5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2096",
+   "accessed_utc": "2026-12-12T21:51:29Z",
+   "verdict": "read",
+   "bytes": 239276,
+   "sha256": "cf5dcb5161c045ecbd391bb967c512d103895b8579352b304a36d8652c2c0658"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2157",
+   "accessed_utc": "2026-12-12T21:51:33Z",
+   "verdict": "read",
+   "bytes": 359397,
+   "sha256": "14cbda3e50bc79c78be6ddfb842476d4ae7472f5bb1c58cb053ade0f44b74024"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getMasterList&id=2213",
+   "accessed_utc": "2026-12-12T21:51:37Z",
+   "verdict": "read",
+   "bytes": 220689,
+   "sha256": "6af608ab0f09a22236fabda5b393cde7945257b996bfab2c3f9134fab735dc1f"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=2055019",
+   "accessed_utc": "2026-12-12T21:52:29Z",
+   "verdict": "read",
+   "bytes": 14208,
+   "sha256": "3de9d705c62c940ab26aaefa162c7011d3aa91e0017746008cf9d89ad39f3dec"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1665565",
+   "accessed_utc": "2026-12-12T21:56:39Z",
+   "verdict": "read",
+   "bytes": 17770,
+   "sha256": "8c4210ec539b5d7be901028d129db5976a821db9e93733bb55486481b86b34fe"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1840379",
+   "accessed_utc": "2026-12-12T21:57:44Z",
+   "verdict": "read",
+   "bytes": 21557,
+   "sha256": "c93b7d7ce8c202aee9de36f1a3a50e8dc312c75e0a46e58b07ce1f4787265f76"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1820807",
+   "accessed_utc": "2026-12-12T21:58:42Z",
+   "verdict": "read",
+   "bytes": 10783,
+   "sha256": "2db360102539ac4319c5a56b2aa88c5d7118708ac4e8ec90e90df454217ace81"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1900045",
+   "accessed_utc": "2026-12-12T21:59:34Z",
+   "verdict": "read",
+   "bytes": 10861,
+   "sha256": "9d50e983a59dae86ccd513a0264c9538731838e866e9b55dbea4de6e87009358"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1660212",
+   "accessed_utc": "2026-12-12T22:00:38Z",
+   "verdict": "read",
+   "bytes": 8904,
+   "sha256": "693e1c9d4ff532a67baf273dd14f7947833fc078ba55b15e404522182975e12c"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1939068",
+   "accessed_utc": "2026-12-12T22:01:32Z",
+   "verdict": "read",
+   "bytes": 15559,
+   "sha256": "ef816eae802434598aaedab4f3476685a51187fa343f592e21336b14370440e5"
+  },
+  {
+   "url": "https://api.legiscan.com/?op=getBill&id=1845866",
+   "accessed_utc": "2026-12-12T22:02:33Z",
+   "verdict": "read",
+   "bytes": 21549,
+   "sha256": "d2e42252e26305513f8c72d8bc00ac15193c78eb1372f6c1c994e530c19cdd00"
+  }
+ ],
+ "sessions": [
+  {
+   "session_id": 1999,
+   "name": "2023 General Session",
+   "year_start": 2023,
+   "year_end": 2023,
+   "special": false,
+   "verdict": "read",
+   "bills": 471,
+   "title_screen_matches": 4,
+   "passed_matches": 1,
+   "matches": [
+    {
+     "number": "HB 132",
+     "bill_id": 1659058,
+     "title": "Wyoming housing trust fund.",
+     "status": 6,
+     "passed": false,
+     "last_action": "H:Died in Committee Returned Bill Pursuant to HR 5-4",
+     "last_action_date": "2023-02-07",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "HB 162",
+     "bill_id": 1664620,
+     "title": "County optional tax-affordable housing.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Did not Consider for Introduction",
+     "last_action_date": "2023-01-31",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SF 30",
+     "bill_id": 1636256,
+     "title": "Apiculture-agricultural land use purpose.",
+     "status": 6,
+     "passed": false,
+     "last_action": "S:Died in Committee Returned Bill Pursuant to SR 5-4",
+     "last_action_date": "2023-02-07",
+     "matched": [
+      "title: land use"
+     ]
+    },
+    {
+     "number": "SF 140",
+     "bill_id": 1667769,
+     "title": "Building code requirements-refrigerants.",
+     "status": 4,
+     "passed": true,
+     "last_action": "Assigned Chapter Number 134",
+     "last_action_date": "2023-02-28",
+     "matched": [
+      "title: building codes?"
+     ]
+    }
+   ],
+   "passed_bills": 185,
+   "passed": [
+    {
+     "number": "HB 2",
+     "bill_id": 1634356,
+     "title": "Town officers-salary waiver.",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 1634357,
+     "title": "Medicaid twelve month postpartum coverage.",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1634409,
+     "title": "Voter registry list-voter ID and absentee ballots.",
+     "matched": false
+    },
+    {
+     "number": "HB 7",
+     "bill_id": 1634414,
+     "title": "Underage marriage-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 1635259,
+     "title": "Juvenile courts-concurrent jurisdiction clarification.",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1635272,
+     "title": "County officers-bond amounts and surety requirement.",
+     "matched": false
+    },
+    {
+     "number": "HB 11",
+     "bill_id": 1635265,
+     "title": "State park rangers-retirement.",
+     "matched": false
+    },
+    {
+     "number": "HB 12",
+     "bill_id": 1635275,
+     "title": "Presumptive child support amounts-updated tables.",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1635269,
+     "title": "Office of guardian ad litem-program references.",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1635261,
+     "title": "Civil case filing fees-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 15",
+     "bill_id": 1635279,
+     "title": "County authority to dissolve museum boards-clarification.",
+     "matched": false
+    },
+    {
+     "number": "HB 16",
+     "bill_id": 1635299,
+     "title": "State land leasing-improvements.",
+     "matched": false
+    },
+    {
+     "number": "HB 17",
+     "bill_id": 1635303,
+     "title": "State lands-grazing of non-owned livestock.",
+     "matched": false
+    },
+    {
+     "number": "HB 18",
+     "bill_id": 1636376,
+     "title": "Missing person alert systems.",
+     "matched": false
+    },
+    {
+     "number": "HB 19",
+     "bill_id": 1636135,
+     "title": "State Indian Child Welfare Act Task Force.",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1636702,
+     "title": "Land exchanges-notice.",
+     "matched": false
+    },
+    {
+     "number": "HB 21",
+     "bill_id": 1636529,
+     "title": "State lands-use of land qualification requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 22",
+     "bill_id": 1637036,
+     "title": "State land lease deficiencies-cure process.",
+     "matched": false
+    },
+    {
+     "number": "HB 24",
+     "bill_id": 1637894,
+     "title": "State investments-compensation and relocation amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 26",
+     "bill_id": 1637931,
+     "title": "School facilities-appropriations.",
+     "matched": false
+    },
+    {
+     "number": "HB 27",
+     "bill_id": 1637912,
+     "title": "School facilities-consolidated remediation schedule.",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 1637929,
+     "title": "Community college capital construction.",
+     "matched": false
+    },
+    {
+     "number": "HB 29",
+     "bill_id": 1637927,
+     "title": "Community college funding-distance education credit hours.",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1637922,
+     "title": "BOCES as local education agencies.",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1637913,
+     "title": "School finance-career technical education grants.",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 1638262,
+     "title": "Day-care certification requirement amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 38",
+     "bill_id": 1638264,
+     "title": "Wyoming national guard member referral.",
+     "matched": false
+    },
+    {
+     "number": "HB 39",
+     "bill_id": 1638260,
+     "title": "Verifying the veteran designation on a WY driver's license.",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 1638273,
+     "title": "Lightweight trailers-permanent registration.",
+     "matched": false
+    },
+    {
+     "number": "HB 42",
+     "bill_id": 1638267,
+     "title": "Off-road recreational vehicle operation.",
+     "matched": false
+    },
+    {
+     "number": "HB 44",
+     "bill_id": 1638269,
+     "title": "Road and bridge construction-alternative contracting.",
+     "matched": false
+    },
+    {
+     "number": "HB 45",
+     "bill_id": 1638274,
+     "title": "Peace officer retirement and rehiring.",
+     "matched": false
+    },
+    {
+     "number": "HB 47",
+     "bill_id": 1638455,
+     "title": "Election equipment-federal certification.",
+     "matched": false
+    },
+    {
+     "number": "HB 50",
+     "bill_id": 1638811,
+     "title": "Solid waste cease and transfer program funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 52",
+     "bill_id": 1638873,
+     "title": "Revisor's bill.",
+     "matched": false
+    },
+    {
+     "number": "HB 56",
+     "bill_id": 1639533,
+     "title": "Purple star schools.",
+     "matched": false
+    },
+    {
+     "number": "HB 57",
+     "bill_id": 1639549,
+     "title": "Armed forces-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 59",
+     "bill_id": 1640029,
+     "title": "Wyoming national guard tuition benefits.",
+     "matched": false
+    },
+    {
+     "number": "HB 61",
+     "bill_id": 1640037,
+     "title": "Source material associated with mining-agreement.",
+     "matched": false
+    },
+    {
+     "number": "HB 62",
+     "bill_id": 1640189,
+     "title": "Open banking.",
+     "matched": false
+    },
+    {
+     "number": "HB 64",
+     "bill_id": 1640459,
+     "title": "Legislative stabilization reserve account-obligations.",
+     "matched": false
+    },
+    {
+     "number": "HB 65",
+     "bill_id": 1640450,
+     "title": "988 suicide prevention.",
+     "matched": false
+    },
+    {
+     "number": "HB 67",
+     "bill_id": 1640410,
+     "title": "Special license plate decals-women veterans.",
+     "matched": false
+    },
+    {
+     "number": "HB 69",
+     "bill_id": 1641406,
+     "title": "Coal-fired facility closures litigation funding-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 70",
+     "bill_id": 1641579,
+     "title": "Definition of home-based educational program.",
+     "matched": false
+    },
+    {
+     "number": "HB 74",
+     "bill_id": 1641628,
+     "title": "Wyoming outdoor recreation and tourism trust fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 76",
+     "bill_id": 1643338,
+     "title": "Licensing boards amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 79",
+     "bill_id": 1643402,
+     "title": "Voter I.D. requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 81",
+     "bill_id": 1643378,
+     "title": "Hospital supplemental payments-statutory fix.",
+     "matched": false
+    },
+    {
+     "number": "HB 82",
+     "bill_id": 1643394,
+     "title": "Defendant mental illness examinations-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 86",
+     "bill_id": 1643555,
+     "title": "Disclosure of private cryptographic keys.",
+     "matched": false
+    },
+    {
+     "number": "HB 89",
+     "bill_id": 1644655,
+     "title": "State investment returns-adequate reserve funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 93",
+     "bill_id": 1649186,
+     "title": "Omnibus water bill-construction.",
+     "matched": false
+    },
+    {
+     "number": "HB 96",
+     "bill_id": 1649048,
+     "title": "Transfer on death deed-insurance coverage.",
+     "matched": false
+    },
+    {
+     "number": "HB 97",
+     "bill_id": 1649092,
+     "title": "Chancery court jurisdiction amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 99",
+     "bill_id": 1649317,
+     "title": "Property tax refund program.",
+     "matched": false
+    },
+    {
+     "number": "HB 100",
+     "bill_id": 1649404,
+     "title": "Acquisition value study.",
+     "matched": false
+    },
+    {
+     "number": "HB 101",
+     "bill_id": 1651228,
+     "title": "Uniform trust code-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 103",
+     "bill_id": 1653848,
+     "title": "Political party affiliation declaration and changes.",
+     "matched": false
+    },
+    {
+     "number": "HB 104",
+     "bill_id": 1653781,
+     "title": "Hunting of predatory animals-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 108",
+     "bill_id": 1654411,
+     "title": "Sale of THC vaping devices and edibles to minors-prohibited.",
+     "matched": false
+    },
+    {
+     "number": "HB 111",
+     "bill_id": 1654165,
+     "title": "Endangering children-fentanyl.",
+     "matched": false
+    },
+    {
+     "number": "HB 112",
+     "bill_id": 1654375,
+     "title": "Theft-penalty for fifth or subsequent offense.",
+     "matched": false
+    },
+    {
+     "number": "HB 118",
+     "bill_id": 1655994,
+     "title": "Volunteer firefighter pension-funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 123",
+     "bill_id": 1657563,
+     "title": "Collection of antler or horns by residents and nonresidents.",
+     "matched": false
+    },
+    {
+     "number": "HB 127",
+     "bill_id": 1657509,
+     "title": "Health care facilities and clergy.",
+     "matched": false
+    },
+    {
+     "number": "HB 128",
+     "bill_id": 1659212,
+     "title": "Voyeurism within enclosed spaces.",
+     "matched": false
+    },
+    {
+     "number": "HB 134",
+     "bill_id": 1659368,
+     "title": "Alcohol sales to licensees.",
+     "matched": false
+    },
+    {
+     "number": "HB 140",
+     "bill_id": 1659629,
+     "title": "Mental Health care Access-Collaborative Care Model.",
+     "matched": false
+    },
+    {
+     "number": "HB 142",
+     "bill_id": 1660212,
+     "title": "Notice of annexation.",
+     "matched": false
+    },
+    {
+     "number": "HB 144",
+     "bill_id": 1660285,
+     "title": "Senior citizen district programs and services.",
+     "matched": false
+    },
+    {
+     "number": "HB 147",
+     "bill_id": 1660364,
+     "title": "Unlawful trespass signage-taking of wildlife.",
+     "matched": false
+    },
+    {
+     "number": "HB 148",
+     "bill_id": 1660272,
+     "title": "Airport liquor licenses-amendment.",
+     "matched": false
+    },
+    {
+     "number": "HB 152",
+     "bill_id": 1660337,
+     "title": "Life is a Human Right Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 160",
+     "bill_id": 1664658,
+     "title": "Drivers license veterans designation replacing DD form 214.",
+     "matched": false
+    },
+    {
+     "number": "HB 165",
+     "bill_id": 1664604,
+     "title": "Living organ donor protection.",
+     "matched": false
+    },
+    {
+     "number": "HB 171",
+     "bill_id": 1664684,
+     "title": "State land leases.",
+     "matched": false
+    },
+    {
+     "number": "HB 174",
+     "bill_id": 1664688,
+     "title": "Homestead exemption-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 175",
+     "bill_id": 1664638,
+     "title": "Excused absence-state fair events.",
+     "matched": false
+    },
+    {
+     "number": "HB 180",
+     "bill_id": 1664578,
+     "title": "Brucellosis testing-notification requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 181",
+     "bill_id": 1664653,
+     "title": "Online sports wagering-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 185",
+     "bill_id": 1664722,
+     "title": "Local government distributions-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 188",
+     "bill_id": 1665706,
+     "title": "Wolf depredation compensation.",
+     "matched": false
+    },
+    {
+     "number": "HB 199",
+     "bill_id": 1674762,
+     "title": "License plate decal-breast cancer awareness.",
+     "matched": false
+    },
+    {
+     "number": "HB 200",
+     "bill_id": 1674781,
+     "title": "Nonresident hunting licenses-application fees.",
+     "matched": false
+    },
+    {
+     "number": "HB 209",
+     "bill_id": 1674731,
+     "title": "Hathaway scholarship accounts-transfer timing.",
+     "matched": false
+    },
+    {
+     "number": "HB 222",
+     "bill_id": 1676046,
+     "title": "Colorado river advisory committee.",
+     "matched": false
+    },
+    {
+     "number": "HB 229",
+     "bill_id": 1678538,
+     "title": "Electronic payment of sales and use taxes.",
+     "matched": false
+    },
+    {
+     "number": "HB 239",
+     "bill_id": 1678772,
+     "title": "Vehicle idling-decriminalization.",
+     "matched": false
+    },
+    {
+     "number": "HB 276",
+     "bill_id": 1682523,
+     "title": "Shed antlers and horns conservation stamp.",
+     "matched": false
+    },
+    {
+     "number": "HB 279",
+     "bill_id": 1683031,
+     "title": "Voter identification requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 284",
+     "bill_id": 1682980,
+     "title": "Collection agency regulation-debt buyers.",
+     "matched": false
+    },
+    {
+     "number": "SF 2",
+     "bill_id": 1634396,
+     "title": "Wyoming telecommunications act-sunset date.",
+     "matched": false
+    },
+    {
+     "number": "SF 4",
+     "bill_id": 1634385,
+     "title": "North American Industry Classification System amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 5",
+     "bill_id": 1634380,
+     "title": "Medical malpractice statutory update.",
+     "matched": false
+    },
+    {
+     "number": "SF 6",
+     "bill_id": 1634364,
+     "title": "Insurance rebating modernization.",
+     "matched": false
+    },
+    {
+     "number": "SF 7",
+     "bill_id": 1634368,
+     "title": "Definition of opiate antagonist-amendment.",
+     "matched": false
+    },
+    {
+     "number": "SF 8",
+     "bill_id": 1634393,
+     "title": "Essential subsidy payments to behavioral health centers.",
+     "matched": false
+    },
+    {
+     "number": "SF 9",
+     "bill_id": 1634388,
+     "title": "Medicaid coverage-licensed pharmacists.",
+     "matched": false
+    },
+    {
+     "number": "SF 10",
+     "bill_id": 1634398,
+     "title": "Licensed professional counselor compact.",
+     "matched": false
+    },
+    {
+     "number": "SF 11",
+     "bill_id": 1634371,
+     "title": "Cancer early detection amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 13",
+     "bill_id": 1634512,
+     "title": "Bar and grill liquor license phaseout.",
+     "matched": false
+    },
+    {
+     "number": "SF 14",
+     "bill_id": 1634484,
+     "title": "Wyoming national guard professional malpractice liability.",
+     "matched": false
+    },
+    {
+     "number": "SF 15",
+     "bill_id": 1634459,
+     "title": "Military leave for state employees.",
+     "matched": false
+    },
+    {
+     "number": "SF 16",
+     "bill_id": 1634497,
+     "title": "State employee-moving expenses.",
+     "matched": false
+    },
+    {
+     "number": "SF 17",
+     "bill_id": 1634521,
+     "title": "Off-road recreational vehicles-safety and insurance.",
+     "matched": false
+    },
+    {
+     "number": "SF 18",
+     "bill_id": 1634539,
+     "title": "Benefits for spouses of law enforcement members.",
+     "matched": false
+    },
+    {
+     "number": "SF 20",
+     "bill_id": 1634527,
+     "title": "Driver's license and ID card photo quality.",
+     "matched": false
+    },
+    {
+     "number": "SF 21",
+     "bill_id": 1634504,
+     "title": "High occupancy vehicle lanes.",
+     "matched": false
+    },
+    {
+     "number": "SF 23",
+     "bill_id": 1635284,
+     "title": "Treatment courts-transfer to judicial branch.",
+     "matched": false
+    },
+    {
+     "number": "SF 24",
+     "bill_id": 1635290,
+     "title": "Financial exploitation of vulnerable adults.",
+     "matched": false
+    },
+    {
+     "number": "SF 25",
+     "bill_id": 1635287,
+     "title": "District and prosecuting attorneys-bar license requirement.",
+     "matched": false
+    },
+    {
+     "number": "SF 26",
+     "bill_id": 1635283,
+     "title": "Psychology Interjurisdictional Compact.",
+     "matched": false
+    },
+    {
+     "number": "SF 28",
+     "bill_id": 1635295,
+     "title": "Livestock infectious disease control-tribal inclusion.",
+     "matched": false
+    },
+    {
+     "number": "SF 29",
+     "bill_id": 1635311,
+     "title": "Brucellosis management updates.",
+     "matched": false
+    },
+    {
+     "number": "SF 31",
+     "bill_id": 1636971,
+     "title": "Adjacent land resource data trespass-repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 32",
+     "bill_id": 1636976,
+     "title": "Prohibiting drones over penal institutions.",
+     "matched": false
+    },
+    {
+     "number": "SF 33",
+     "bill_id": 1636965,
+     "title": "Defining aircraft for purposes of hunting prohibitions.",
+     "matched": false
+    },
+    {
+     "number": "SF 36",
+     "bill_id": 1637889,
+     "title": "Investment funds committee-selection panel amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 37",
+     "bill_id": 1637902,
+     "title": "Podiatry medical services-Medicaid.",
+     "matched": false
+    },
+    {
+     "number": "SF 38",
+     "bill_id": 1637897,
+     "title": "Special license plates-organ donations.",
+     "matched": false
+    },
+    {
+     "number": "SF 40",
+     "bill_id": 1637910,
+     "title": "Federal political action committees-reports.",
+     "matched": false
+    },
+    {
+     "number": "SF 41",
+     "bill_id": 1637915,
+     "title": "Skill based amusement games-authorized locations.",
+     "matched": false
+    },
+    {
+     "number": "SF 42",
+     "bill_id": 1637918,
+     "title": "Taxation of cigars.",
+     "matched": false
+    },
+    {
+     "number": "SF 43",
+     "bill_id": 1637917,
+     "title": "EMS districts.",
+     "matched": false
+    },
+    {
+     "number": "SF 52",
+     "bill_id": 1637946,
+     "title": "School finance-special education funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 53",
+     "bill_id": 1638268,
+     "title": "Wyoming national guard medical insurance premiums.",
+     "matched": false
+    },
+    {
+     "number": "SF 55",
+     "bill_id": 1638339,
+     "title": "Chancery court vacancies-extension amendment.",
+     "matched": false
+    },
+    {
+     "number": "SF 56",
+     "bill_id": 1638546,
+     "title": "Prohibiting travel across private land for hunting purposes.",
+     "matched": false
+    },
+    {
+     "number": "SF 57",
+     "bill_id": 1638593,
+     "title": "State held drainage district bonds.",
+     "matched": false
+    },
+    {
+     "number": "SF 58",
+     "bill_id": 1638768,
+     "title": "Sutton archaeological site administration.",
+     "matched": false
+    },
+    {
+     "number": "SF 59",
+     "bill_id": 1638833,
+     "title": "State parks account-agency expenditure authority.",
+     "matched": false
+    },
+    {
+     "number": "SF 61",
+     "bill_id": 1638853,
+     "title": "Legislator per diem.",
+     "matched": false
+    },
+    {
+     "number": "SF 63",
+     "bill_id": 1639061,
+     "title": "Tax administration revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 65",
+     "bill_id": 1639566,
+     "title": "Compensation of local registrars-repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 66",
+     "bill_id": 1640040,
+     "title": "School capital construction funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 67",
+     "bill_id": 1640026,
+     "title": "Multipurpose vehicles-disabled license plates.",
+     "matched": false
+    },
+    {
+     "number": "SF 68",
+     "bill_id": 1640469,
+     "title": "Prescriptive easement for water conveyances.",
+     "matched": false
+    },
+    {
+     "number": "SF 69",
+     "bill_id": 1640440,
+     "title": "Electronic records retention.",
+     "matched": false
+    },
+    {
+     "number": "SF 75",
+     "bill_id": 1643273,
+     "title": "Decentralized autonomous organizations-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 76",
+     "bill_id": 1643171,
+     "title": "Wyoming digital asset registration act.",
+     "matched": false
+    },
+    {
+     "number": "SF 77",
+     "bill_id": 1643298,
+     "title": "Public works apprenticeship programs-repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 78",
+     "bill_id": 1643247,
+     "title": "Apprenticeship and job training promotion in schools.",
+     "matched": false
+    },
+    {
+     "number": "SF 79",
+     "bill_id": 1644118,
+     "title": "Plan of safe care-newborns.",
+     "matched": false
+    },
+    {
+     "number": "SF 80",
+     "bill_id": 1645595,
+     "title": "Visitation rights.",
+     "matched": false
+    },
+    {
+     "number": "SF 83",
+     "bill_id": 1649447,
+     "title": "K-12 school facility leasing.",
+     "matched": false
+    },
+    {
+     "number": "SF 87",
+     "bill_id": 1651755,
+     "title": "Natural resource funding-large project threshold increase.",
+     "matched": false
+    },
+    {
+     "number": "SF 91",
+     "bill_id": 1651859,
+     "title": "Creation of tenancy by the entirety.",
+     "matched": false
+    },
+    {
+     "number": "SF 94",
+     "bill_id": 1654093,
+     "title": "Federal Indian Child Welfare Act codification.",
+     "matched": false
+    },
+    {
+     "number": "SF 95",
+     "bill_id": 1653988,
+     "title": "Moon landing day.",
+     "matched": false
+    },
+    {
+     "number": "SF 97",
+     "bill_id": 1653749,
+     "title": "Education trust fund transfer.",
+     "matched": false
+    },
+    {
+     "number": "SF 98",
+     "bill_id": 1654024,
+     "title": "Education-certificate of completion.",
+     "matched": false
+    },
+    {
+     "number": "SF 99",
+     "bill_id": 1654059,
+     "title": "Witnessing of wills-remote methods.",
+     "matched": false
+    },
+    {
+     "number": "SF 100",
+     "bill_id": 1654272,
+     "title": "Designation of spouses-revocation upon divorce or annulment.",
+     "matched": false
+    },
+    {
+     "number": "SF 102",
+     "bill_id": 1656864,
+     "title": "Food Freedom Act-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 106",
+     "bill_id": 1656466,
+     "title": "2023 large project funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 108",
+     "bill_id": 1657019,
+     "title": "Court reporter fees-district court discretion.",
+     "matched": false
+    },
+    {
+     "number": "SF 109",
+     "bill_id": 1657346,
+     "title": "Prohibiting chemical abortions.",
+     "matched": false
+    },
+    {
+     "number": "SF 112",
+     "bill_id": 1659429,
+     "title": "Peer support counseling-confidentiality.",
+     "matched": false
+    },
+    {
+     "number": "SF 113",
+     "bill_id": 1659398,
+     "title": "Architects practice act-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 116",
+     "bill_id": 1659488,
+     "title": "Protection of lawful commerce in firearms.",
+     "matched": false
+    },
+    {
+     "number": "SF 118",
+     "bill_id": 1659632,
+     "title": "Fund balance calculations-federal encumbrances excluded.",
+     "matched": false
+    },
+    {
+     "number": "SF 120",
+     "bill_id": 1660345,
+     "title": "Restoration of civil rights.",
+     "matched": false
+    },
+    {
+     "number": "SF 122",
+     "bill_id": 1660320,
+     "title": "Nonresident workers-vehicle registration extension.",
+     "matched": false
+    },
+    {
+     "number": "SF 123",
+     "bill_id": 1660177,
+     "title": "Military dependents-school choice.",
+     "matched": false
+    },
+    {
+     "number": "SF 127",
+     "bill_id": 1664616,
+     "title": "Wyoming Stable Token Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 128",
+     "bill_id": 1664734,
+     "title": "Transfer of state lands-exchange.",
+     "matched": false
+    },
+    {
+     "number": "SF 129",
+     "bill_id": 1664649,
+     "title": "Background checks-governor's office.",
+     "matched": false
+    },
+    {
+     "number": "SF 133",
+     "bill_id": 1664608,
+     "title": "Student eligibility in interscholastic sports.",
+     "matched": false
+    },
+    {
+     "number": "SF 137",
+     "bill_id": 1665565,
+     "title": "Subdivisions-fencing requirements.",
+     "matched": false
+    },
+    {
+     "number": "SF 139",
+     "bill_id": 1667538,
+     "title": "Unlawful use of a charge card or debit card.",
+     "matched": false
+    },
+    {
+     "number": "SF 140",
+     "bill_id": 1667769,
+     "title": "Building code requirements-refrigerants.",
+     "matched": true
+    },
+    {
+     "number": "SF 147",
+     "bill_id": 1674754,
+     "title": "Government contracts-labor organization.",
+     "matched": false
+    },
+    {
+     "number": "SF 148",
+     "bill_id": 1674784,
+     "title": "Preemption of local firearms regulation.",
+     "matched": false
+    },
+    {
+     "number": "SF 152",
+     "bill_id": 1674796,
+     "title": "Occupational therapist criminal history.",
+     "matched": false
+    },
+    {
+     "number": "SF 153",
+     "bill_id": 1674810,
+     "title": "Election security.",
+     "matched": false
+    },
+    {
+     "number": "SF 154",
+     "bill_id": 1674744,
+     "title": "Energy authority project financing-refineries.",
+     "matched": false
+    },
+    {
+     "number": "SF 157",
+     "bill_id": 1675039,
+     "title": "Weed and pest mitigation-tribal inclusion-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 164",
+     "bill_id": 1676272,
+     "title": "Public improvement contract requirements-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 167",
+     "bill_id": 1677568,
+     "title": "Domestic violence protection hearings-remote appearance.",
+     "matched": false
+    },
+    {
+     "number": "SF 169",
+     "bill_id": 1677619,
+     "title": "State shooting complex task force.",
+     "matched": false
+    },
+    {
+     "number": "SF 173",
+     "bill_id": 1678213,
+     "title": "Financial institutions-similar names.",
+     "matched": false
+    },
+    {
+     "number": "SF 174",
+     "bill_id": 1677824,
+     "title": "Wyoming charter school authorizing board.",
+     "matched": false
+    },
+    {
+     "number": "SF 176",
+     "bill_id": 1677888,
+     "title": "Solid waste disposal districts-consolidation.",
+     "matched": false
+    },
+    {
+     "number": "SF 178",
+     "bill_id": 1677757,
+     "title": "Mountain lion pursuit seasons.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2096,
+   "name": "2024 Budget Session",
+   "year_start": 2024,
+   "year_end": 2024,
+   "special": false,
+   "verdict": "read",
+   "bills": 353,
+   "title_screen_matches": 1,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "SF 13",
+     "bill_id": 1788454,
+     "title": "Federal land use plans-legal actions authorized.",
+     "status": 5,
+     "passed": false,
+     "last_action": "Governor Vetoed SEA No. 0067 ",
+     "last_action_date": "2024-03-15",
+     "matched": [
+      "title: land use"
+     ]
+    }
+   ],
+   "passed_bills": 117,
+   "passed": [
+    {
+     "number": "HB 1",
+     "bill_id": 1842887,
+     "title": "General government appropriations.",
+     "matched": false
+    },
+    {
+     "number": "HB 3",
+     "bill_id": 1785428,
+     "title": "Property tax exemption for long-term homeowners.",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 1785706,
+     "title": "Property tax refund program.",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 1789494,
+     "title": "Commercial driver license-hazardous materials endorsement.",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 1789495,
+     "title": "Fuel tax-licensee information deadline.",
+     "matched": false
+    },
+    {
+     "number": "HB 10",
+     "bill_id": 1789490,
+     "title": "Grace period-state land lease renewals.",
+     "matched": false
+    },
+    {
+     "number": "HB 11",
+     "bill_id": 1789500,
+     "title": "State land lease amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 12",
+     "bill_id": 1789491,
+     "title": "Wyoming dairy marketing act-repeal.",
+     "matched": false
+    },
+    {
+     "number": "HB 13",
+     "bill_id": 1789497,
+     "title": "Flow-through pools-exemption.",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1791054,
+     "title": "Prior authorization regulations.",
+     "matched": false
+    },
+    {
+     "number": "HB 15",
+     "bill_id": 1791040,
+     "title": "Health insurance-reimbursement of overpayments.",
+     "matched": false
+    },
+    {
+     "number": "HB 16",
+     "bill_id": 1791334,
+     "title": "Sutton state archaeological site-legal description.",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1791584,
+     "title": "School finance-regional cost adjustment study.",
+     "matched": false
+    },
+    {
+     "number": "HB 21",
+     "bill_id": 1792059,
+     "title": "Charter school leasing.",
+     "matched": false
+    },
+    {
+     "number": "HB 23",
+     "bill_id": 1794244,
+     "title": "Vehicle registration e-certificate and grace period.",
+     "matched": false
+    },
+    {
+     "number": "HB 25",
+     "bill_id": 1794201,
+     "title": "Medicaid-third party payor conditions.",
+     "matched": false
+    },
+    {
+     "number": "HB 26",
+     "bill_id": 1794172,
+     "title": "Emergency protective services-effective period.",
+     "matched": false
+    },
+    {
+     "number": "HB 27",
+     "bill_id": 1794211,
+     "title": "DFS and law enforcement-cross reporting.",
+     "matched": false
+    },
+    {
+     "number": "HB 29",
+     "bill_id": 1794192,
+     "title": "Cold case database and investigations.",
+     "matched": false
+    },
+    {
+     "number": "HB 31",
+     "bill_id": 1794252,
+     "title": "Peace officers-records and reporting.",
+     "matched": false
+    },
+    {
+     "number": "HB 32",
+     "bill_id": 1796318,
+     "title": "Geologic sequestration-unitization amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1796531,
+     "title": "Mining operations-blasting requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 34",
+     "bill_id": 1796420,
+     "title": "Solid waste municipal cease and transfer funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 1796266,
+     "title": "Limitation on environmental rulemaking.",
+     "matched": false
+    },
+    {
+     "number": "HB 36",
+     "bill_id": 1796370,
+     "title": "Natural Resource Protection Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 40",
+     "bill_id": 1796564,
+     "title": "School district trustee oath of office.",
+     "matched": false
+    },
+    {
+     "number": "HB 43",
+     "bill_id": 1796574,
+     "title": "State forestry good neighbor-positions.",
+     "matched": false
+    },
+    {
+     "number": "HB 45",
+     "bill_id": 1798614,
+     "title": "Property tax exemption-residential structures and land.",
+     "matched": false
+    },
+    {
+     "number": "HB 46",
+     "bill_id": 1799685,
+     "title": "Chancery court-timeline for resolution of disputes.",
+     "matched": false
+    },
+    {
+     "number": "HB 54",
+     "bill_id": 1810471,
+     "title": "Wyoming Reads Day.",
+     "matched": false
+    },
+    {
+     "number": "HB 58",
+     "bill_id": 1811445,
+     "title": "Forensic genetic genealogy pilot program.",
+     "matched": false
+    },
+    {
+     "number": "HB 64",
+     "bill_id": 1820807,
+     "title": "Fire prevention and electrical safety-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 66",
+     "bill_id": 1820521,
+     "title": "Firefighter-cancer screening benefits.",
+     "matched": false
+    },
+    {
+     "number": "HB 67",
+     "bill_id": 1823383,
+     "title": "Outdoor Recreation and Tourism Trust Fund Administration-2.",
+     "matched": false
+    },
+    {
+     "number": "HB 70",
+     "bill_id": 1823498,
+     "title": "Local government distributions.",
+     "matched": false
+    },
+    {
+     "number": "HB 71",
+     "bill_id": 1823405,
+     "title": "Broadband development subaccount-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 72",
+     "bill_id": 1823452,
+     "title": "Worker's compensation-provision for adverse deviation.",
+     "matched": false
+    },
+    {
+     "number": "HB 73",
+     "bill_id": 1823524,
+     "title": "Abandoned mine reclamation accounts.",
+     "matched": false
+    },
+    {
+     "number": "HB 74",
+     "bill_id": 1823544,
+     "title": "Public health nursing-budget requests.",
+     "matched": false
+    },
+    {
+     "number": "HB 81",
+     "bill_id": 1826789,
+     "title": "Public officer training-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 83",
+     "bill_id": 1829725,
+     "title": "Public retirement-actuarially determined contributions.",
+     "matched": false
+    },
+    {
+     "number": "HB 86",
+     "bill_id": 1830003,
+     "title": "Vehicle lien-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 90",
+     "bill_id": 1830793,
+     "title": "Newborn child safe havens-age of child.",
+     "matched": false
+    },
+    {
+     "number": "HB 92",
+     "bill_id": 1832270,
+     "title": "Protection of parental rights.",
+     "matched": false
+    },
+    {
+     "number": "HB 93",
+     "bill_id": 1832365,
+     "title": "Animal reimbursement program account amendments-2.",
+     "matched": false
+    },
+    {
+     "number": "HB 104",
+     "bill_id": 1836778,
+     "title": "Omnibus water bill-planning.",
+     "matched": false
+    },
+    {
+     "number": "HB 116",
+     "bill_id": 1839373,
+     "title": "Sage grouse implementation-notice to landowners.",
+     "matched": false
+    },
+    {
+     "number": "HB 126",
+     "bill_id": 1840379,
+     "title": "Child care is a residential use of property.",
+     "matched": false
+    },
+    {
+     "number": "HB 138",
+     "bill_id": 1841847,
+     "title": "State funds-pool A participation and fund limits.",
+     "matched": false
+    },
+    {
+     "number": "HB 141",
+     "bill_id": 1843336,
+     "title": "State land oil and gas leases-operator requirement.",
+     "matched": false
+    },
+    {
+     "number": "HB 145",
+     "bill_id": 1843348,
+     "title": "Open banking-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 166",
+     "bill_id": 1844778,
+     "title": "Education savings accounts-1.",
+     "matched": false
+    },
+    {
+     "number": "HB 197",
+     "bill_id": 1845928,
+     "title": "Sales tax administration revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 3",
+     "bill_id": 1785388,
+     "title": "State employee leave for volunteer emergency services.",
+     "matched": false
+    },
+    {
+     "number": "SF 4",
+     "bill_id": 1785587,
+     "title": "Rehiring retired firefighters-continued retirement benefits.",
+     "matched": false
+    },
+    {
+     "number": "SF 5",
+     "bill_id": 1785507,
+     "title": "Organ transplant recipient protection.",
+     "matched": false
+    },
+    {
+     "number": "SF 6",
+     "bill_id": 1785468,
+     "title": "Nursing home administrators-temporary licenses.",
+     "matched": false
+    },
+    {
+     "number": "SF 7",
+     "bill_id": 1785626,
+     "title": "Behavioral health redesign-vulnerable adults.",
+     "matched": false
+    },
+    {
+     "number": "SF 8",
+     "bill_id": 1785547,
+     "title": "Health insurance for volunteer emergency responders.",
+     "matched": false
+    },
+    {
+     "number": "SF 9",
+     "bill_id": 1785931,
+     "title": "Parental rights in education-1.",
+     "matched": false
+    },
+    {
+     "number": "SF 12",
+     "bill_id": 1787710,
+     "title": "Meat processing plants-hides and carcasses.",
+     "matched": false
+    },
+    {
+     "number": "SF 14",
+     "bill_id": 1789186,
+     "title": "State fair board-powers and responsibilities.",
+     "matched": false
+    },
+    {
+     "number": "SF 15",
+     "bill_id": 1790900,
+     "title": "Acceptance of retrocession-federal military installations.",
+     "matched": false
+    },
+    {
+     "number": "SF 17",
+     "bill_id": 1790911,
+     "title": "Plane coordinates system-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 18",
+     "bill_id": 1792244,
+     "title": "Indian child welfare act-safe haven amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 19",
+     "bill_id": 1792235,
+     "title": "Developmental preschool funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 20",
+     "bill_id": 1793651,
+     "title": "Electricity rates for costs that do not benefit Wyoming.",
+     "matched": false
+    },
+    {
+     "number": "SF 21",
+     "bill_id": 1793647,
+     "title": "Public utilities-net power cost sharing ratio.",
+     "matched": false
+    },
+    {
+     "number": "SF 22",
+     "bill_id": 1793644,
+     "title": "Public service commission-electricity reliability.",
+     "matched": false
+    },
+    {
+     "number": "SF 23",
+     "bill_id": 1793656,
+     "title": "Public utilities-energy resource procurement.",
+     "matched": false
+    },
+    {
+     "number": "SF 24",
+     "bill_id": 1793638,
+     "title": "Public service commission-integrated resource plans.",
+     "matched": false
+    },
+    {
+     "number": "SF 26",
+     "bill_id": 1793640,
+     "title": "Special district vacancies.",
+     "matched": false
+    },
+    {
+     "number": "SF 27",
+     "bill_id": 1793653,
+     "title": "Special districts bond elections exception.",
+     "matched": false
+    },
+    {
+     "number": "SF 30",
+     "bill_id": 1793771,
+     "title": "Influencing jurors and witnesses-judges amendment.",
+     "matched": false
+    },
+    {
+     "number": "SF 32",
+     "bill_id": 1793761,
+     "title": "Hemp-limitations on psychoactive substances.",
+     "matched": false
+    },
+    {
+     "number": "SF 34",
+     "bill_id": 1793750,
+     "title": "Sex offender registration-registerable offenses.",
+     "matched": false
+    },
+    {
+     "number": "SF 35",
+     "bill_id": 1793756,
+     "title": "Public records-DOC investigations.",
+     "matched": false
+    },
+    {
+     "number": "SF 36",
+     "bill_id": 1793766,
+     "title": "Uniform Child Abduction Prevention Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 37",
+     "bill_id": 1794599,
+     "title": "Indian child welfare act-delinquency amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 38",
+     "bill_id": 1797005,
+     "title": "Financial reporting amendments-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 41",
+     "bill_id": 1800823,
+     "title": "Banking division-classification and salary exemptions.",
+     "matched": false
+    },
+    {
+     "number": "SF 42",
+     "bill_id": 1801037,
+     "title": "Low-carbon reliable energy standards-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 45",
+     "bill_id": 1811533,
+     "title": "Vulnerable adults-civil cause of action-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 47",
+     "bill_id": 1813730,
+     "title": "Law enforcement retirement-contributions.",
+     "matched": false
+    },
+    {
+     "number": "SF 48",
+     "bill_id": 1813775,
+     "title": "Patrol, warden and investigator retirement-contributions.",
+     "matched": false
+    },
+    {
+     "number": "SF 49",
+     "bill_id": 1813859,
+     "title": "Judicial retirement program-contributions.",
+     "matched": false
+    },
+    {
+     "number": "SF 50",
+     "bill_id": 1814421,
+     "title": "Unincorporated nonprofit DAO's.",
+     "matched": false
+    },
+    {
+     "number": "SF 52",
+     "bill_id": 1814528,
+     "title": "Wyoming Stable Token Act-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 53",
+     "bill_id": 1818233,
+     "title": "Sixth judicial district-number of judges.",
+     "matched": false
+    },
+    {
+     "number": "SF 57",
+     "bill_id": 1820381,
+     "title": "Wyoming adult hearing aid program.",
+     "matched": false
+    },
+    {
+     "number": "SF 58",
+     "bill_id": 1821926,
+     "title": "Investment of state unemployment insurance trust fund.",
+     "matched": false
+    },
+    {
+     "number": "SF 59",
+     "bill_id": 1821998,
+     "title": "Federal unemployment compensation trust fund-adjustment.",
+     "matched": false
+    },
+    {
+     "number": "SF 60",
+     "bill_id": 1823597,
+     "title": "2024 large project funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 66",
+     "bill_id": 1828688,
+     "title": "Water exchange amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 69",
+     "bill_id": 1832167,
+     "title": "Hospice care reimbursements.",
+     "matched": false
+    },
+    {
+     "number": "SF 73",
+     "bill_id": 1837337,
+     "title": "Concealed firearms-permit eligibility.",
+     "matched": false
+    },
+    {
+     "number": "SF 74",
+     "bill_id": 1837511,
+     "title": "Special districts-reversal of dissolution for noncompliance.",
+     "matched": false
+    },
+    {
+     "number": "SF 75",
+     "bill_id": 1838059,
+     "title": "Omnibus water bill-construction.",
+     "matched": false
+    },
+    {
+     "number": "SF 77",
+     "bill_id": 1839305,
+     "title": "Homeland defense-infrastructure reporting and investigating.",
+     "matched": false
+    },
+    {
+     "number": "SF 79",
+     "bill_id": 1840377,
+     "title": "Malt beverage franchise agreements.",
+     "matched": false
+    },
+    {
+     "number": "SF 80",
+     "bill_id": 1841860,
+     "title": "Solid waste management-definition amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 81",
+     "bill_id": 1841892,
+     "title": "Hospital or healthcare district created entities-immunity.",
+     "matched": false
+    },
+    {
+     "number": "SF 83",
+     "bill_id": 1843344,
+     "title": "Revisor's bill.",
+     "matched": false
+    },
+    {
+     "number": "SF 86",
+     "bill_id": 1843340,
+     "title": "School safety and security-funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 89",
+     "bill_id": 1843431,
+     "title": "Veterans ad valorem exemption-amount.",
+     "matched": false
+    },
+    {
+     "number": "SF 90",
+     "bill_id": 1844753,
+     "title": "State-managed local government equity investment pool.",
+     "matched": false
+    },
+    {
+     "number": "SF 96",
+     "bill_id": 1844781,
+     "title": "Trusts and bank assets in bankruptcy-clarification.",
+     "matched": false
+    },
+    {
+     "number": "SF 99",
+     "bill_id": 1844767,
+     "title": "Children gender change prohibition.",
+     "matched": false
+    },
+    {
+     "number": "SF 100",
+     "bill_id": 1844751,
+     "title": "Prompt payment of insurance claims.",
+     "matched": false
+    },
+    {
+     "number": "SF 105",
+     "bill_id": 1844909,
+     "title": "Wyoming Second Amendment Financial Privacy Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 109",
+     "bill_id": 1845405,
+     "title": "Prohibit Red Flag Gun Seizure Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 113",
+     "bill_id": 1845836,
+     "title": "Light and high profile vehicle closures-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 114",
+     "bill_id": 1845866,
+     "title": "Contractor licenses-reciprocal recognition requirements.",
+     "matched": false
+    },
+    {
+     "number": "SF 115",
+     "bill_id": 1845879,
+     "title": "Behavioral health redesign amendments-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 118",
+     "bill_id": 1845978,
+     "title": "Bighorn and domestic sheep relocation-federal action.",
+     "matched": false
+    },
+    {
+     "number": "SF 123",
+     "bill_id": 1846120,
+     "title": "Minor name changes.",
+     "matched": false
+    },
+    {
+     "number": "SF 125",
+     "bill_id": 1847020,
+     "title": "Pari-mutuel wagering activities-amendments.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2157,
+   "name": "2025 General Session",
+   "year_start": 2025,
+   "year_end": 2025,
+   "special": false,
+   "verdict": "read",
+   "bills": 539,
+   "title_screen_matches": 5,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 56",
+     "bill_id": 1897182,
+     "title": "Cities and towns notice for zoning changes-amendments.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Did not Consider for Introduction",
+     "last_action_date": "2025-02-03",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "HB 88",
+     "bill_id": 1900332,
+     "title": "Multi-family dwelling single stairwell exits.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Did not Consider for Introduction",
+     "last_action_date": "2025-02-03",
+     "matched": [
+      "title: dwellings?",
+      "title: multi-family"
+     ]
+    },
+    {
+     "number": "HB 255",
+     "bill_id": 1930143,
+     "title": "Mobile home certificate-information disclosure requirement.",
+     "status": 6,
+     "passed": false,
+     "last_action": "COW:H Did not consider for COW",
+     "last_action_date": "2025-02-10",
+     "matched": [
+      "title: mobile homes?"
+     ]
+    },
+    {
+     "number": "HB 272",
+     "bill_id": 1933127,
+     "title": "Investment in Wyoming housing.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Did not Consider for Introduction",
+     "last_action_date": "2025-02-03",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SF 40",
+     "bill_id": 1896823,
+     "title": "Zoning protest petition-amendments.",
+     "status": 3,
+     "passed": false,
+     "last_action": "postponed indefinitely",
+     "last_action_date": "2025-03-06",
+     "matched": [
+      "title: zoning"
+     ]
+    }
+   ],
+   "passed_bills": 167,
+   "passed": [
+    {
+     "number": "HB 4",
+     "bill_id": 1893477,
+     "title": "Snowmobile registration and user fees.",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 1893473,
+     "title": "Fishing outfitters and guides-registration of fishing boats.",
+     "matched": false
+    },
+    {
+     "number": "HB 11",
+     "bill_id": 1894655,
+     "title": "Manufacturing sales and use tax exemption-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 14",
+     "bill_id": 1894650,
+     "title": "Solid waste municipal cease and transfer funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 17",
+     "bill_id": 1894738,
+     "title": "Career technical education equipment grants amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 18",
+     "bill_id": 1894754,
+     "title": "Career technical education funding.",
+     "matched": false
+    },
+    {
+     "number": "HB 20",
+     "bill_id": 1894879,
+     "title": "K-12 school facility leasing.",
+     "matched": false
+    },
+    {
+     "number": "HB 22",
+     "bill_id": 1894980,
+     "title": "Water and wastewater operator-emergency response.",
+     "matched": false
+    },
+    {
+     "number": "HB 23",
+     "bill_id": 1895831,
+     "title": "Surrender driver's license-repeal.",
+     "matched": false
+    },
+    {
+     "number": "HB 25",
+     "bill_id": 1895832,
+     "title": "Vehicle accident reporting-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 27",
+     "bill_id": 1895837,
+     "title": "Disabled parking windshield placards-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 1895835,
+     "title": "Commercial driver's licenses-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 30",
+     "bill_id": 1895827,
+     "title": "Driver's licenses and IDs-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 32",
+     "bill_id": 1895973,
+     "title": "What is a Woman Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 33",
+     "bill_id": 1896451,
+     "title": "Vehicle sales and use tax distribution-highway fund.",
+     "matched": false
+    },
+    {
+     "number": "HB 38",
+     "bill_id": 1896817,
+     "title": "Ad valorem taxation-payment and credit of penalties.",
+     "matched": false
+    },
+    {
+     "number": "HB 39",
+     "bill_id": 1896833,
+     "title": "Property tax refund program-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 40",
+     "bill_id": 1896810,
+     "title": "Sales and use tax revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 1896839,
+     "title": "Environmental quality-irrevocable letters of credit.",
+     "matched": false
+    },
+    {
+     "number": "HB 42",
+     "bill_id": 1896928,
+     "title": "Regulation of surgical abortions.",
+     "matched": false
+    },
+    {
+     "number": "HB 43",
+     "bill_id": 1896910,
+     "title": "Age verification for websites with harmful material.",
+     "matched": false
+    },
+    {
+     "number": "HB 45",
+     "bill_id": 1896944,
+     "title": "Removing otters as protected animals.",
+     "matched": false
+    },
+    {
+     "number": "HB 46",
+     "bill_id": 1897090,
+     "title": "Homeschool freedom act.",
+     "matched": false
+    },
+    {
+     "number": "HB 54",
+     "bill_id": 1897196,
+     "title": "Chancery court judges-district and circuit court assistance.",
+     "matched": false
+    },
+    {
+     "number": "HB 61",
+     "bill_id": 1897409,
+     "title": "State land lease preference amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 62",
+     "bill_id": 1897417,
+     "title": "Prostitution amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 69",
+     "bill_id": 1898214,
+     "title": "Foreign adversary ownership or control of business entities.",
+     "matched": false
+    },
+    {
+     "number": "HB 72",
+     "bill_id": 1898833,
+     "title": "Protecting privacy in public spaces act.",
+     "matched": false
+    },
+    {
+     "number": "HB 73",
+     "bill_id": 1898852,
+     "title": "Recreation safety-rock climbing.",
+     "matched": false
+    },
+    {
+     "number": "HB 75",
+     "bill_id": 1898822,
+     "title": "Coal severance tax rate.",
+     "matched": false
+    },
+    {
+     "number": "HB 82",
+     "bill_id": 1899885,
+     "title": "Provider enrollment-standards.",
+     "matched": false
+    },
+    {
+     "number": "HB 83",
+     "bill_id": 1899979,
+     "title": "Child custody-sex offense conviction presumption.",
+     "matched": false
+    },
+    {
+     "number": "HB 86",
+     "bill_id": 1900045,
+     "title": "Public property and buildings-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 90",
+     "bill_id": 1900349,
+     "title": "Anthrax outbreak protocol.",
+     "matched": false
+    },
+    {
+     "number": "HB 92",
+     "bill_id": 1900343,
+     "title": "Wyoming livestock board-memorandums of understanding.",
+     "matched": false
+    },
+    {
+     "number": "HB 97",
+     "bill_id": 1900667,
+     "title": "Property conveyances near critical infrastructure.",
+     "matched": false
+    },
+    {
+     "number": "HB 103",
+     "bill_id": 1900992,
+     "title": "Columbarium regulation.",
+     "matched": false
+    },
+    {
+     "number": "HB 116",
+     "bill_id": 1901651,
+     "title": "Driver's licenses-unauthorized alien restrictions.",
+     "matched": false
+    },
+    {
+     "number": "HB 117",
+     "bill_id": 1903324,
+     "title": "Omnibus water bill-construction.",
+     "matched": false
+    },
+    {
+     "number": "HB 122",
+     "bill_id": 1904613,
+     "title": "Senior citizen service districts-authorization and renewal.",
+     "matched": false
+    },
+    {
+     "number": "HB 125",
+     "bill_id": 1904424,
+     "title": "Repeal-unauthorized use of vehicle crime.",
+     "matched": false
+    },
+    {
+     "number": "HB 129",
+     "bill_id": 1907593,
+     "title": "School finance-dates for fund transfers.",
+     "matched": false
+    },
+    {
+     "number": "HB 132",
+     "bill_id": 1907861,
+     "title": "Annual permits for specified commercial loads.",
+     "matched": false
+    },
+    {
+     "number": "HB 133",
+     "bill_id": 1909368,
+     "title": "Sanctuary cities, counties and state-prohibition.",
+     "matched": false
+    },
+    {
+     "number": "HB 136",
+     "bill_id": 1908882,
+     "title": "Volunteer first responder health insurance-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 137",
+     "bill_id": 1909041,
+     "title": "Revisor's bill.",
+     "matched": false
+    },
+    {
+     "number": "HB 147",
+     "bill_id": 1912371,
+     "title": "Prohibition of institutional discrimination.",
+     "matched": false
+    },
+    {
+     "number": "HB 156",
+     "bill_id": 1916472,
+     "title": "Proof of voter residency-registration qualifications.",
+     "matched": false
+    },
+    {
+     "number": "HB 164",
+     "bill_id": 1916561,
+     "title": "Medical prescriptions-off-label purposes.",
+     "matched": false
+    },
+    {
+     "number": "HB 165",
+     "bill_id": 1916162,
+     "title": "Ranked choice voting-prohibition.",
+     "matched": false
+    },
+    {
+     "number": "HB 166",
+     "bill_id": 1916031,
+     "title": "State auditor payment transparency.",
+     "matched": false
+    },
+    {
+     "number": "HB 172",
+     "bill_id": 1916759,
+     "title": "Repeal gun free zones and preemption amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 181",
+     "bill_id": 1919125,
+     "title": "Funeral contracts-investment and bonding requirements.",
+     "matched": false
+    },
+    {
+     "number": "HB 188",
+     "bill_id": 1919194,
+     "title": "Two families-one nanny.",
+     "matched": false
+    },
+    {
+     "number": "HB 192",
+     "bill_id": 1920375,
+     "title": "Public utilities-wildfire mitigation and liability limits.",
+     "matched": false
+    },
+    {
+     "number": "HB 199",
+     "bill_id": 1921391,
+     "title": "Steamboat Legacy Scholarship Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 207",
+     "bill_id": 1922191,
+     "title": "Religious Freedom Restoration Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 211",
+     "bill_id": 1922220,
+     "title": "Hunting wildlife from vehicles.",
+     "matched": false
+    },
+    {
+     "number": "HB 214",
+     "bill_id": 1923780,
+     "title": "Local government payments-electronic payments.",
+     "matched": false
+    },
+    {
+     "number": "HB 219",
+     "bill_id": 1925111,
+     "title": "County and municipal roads on state lands-easements granted.",
+     "matched": false
+    },
+    {
+     "number": "HB 226",
+     "bill_id": 1925278,
+     "title": "License plate-search and rescue council.",
+     "matched": false
+    },
+    {
+     "number": "HB 228",
+     "bill_id": 1924348,
+     "title": "Prohibition on private funds for conducting elections.",
+     "matched": false
+    },
+    {
+     "number": "HB 242",
+     "bill_id": 1929056,
+     "title": "Manufacturers and dealers of new trailers-changes.",
+     "matched": false
+    },
+    {
+     "number": "HB 246",
+     "bill_id": 1929221,
+     "title": "Wyoming Wednesday.",
+     "matched": false
+    },
+    {
+     "number": "HB 259",
+     "bill_id": 1930560,
+     "title": "Supplemental K-12 school facilities appropriations-2.",
+     "matched": false
+    },
+    {
+     "number": "HB 264",
+     "bill_id": 1930505,
+     "title": "Central bank digital currencies-prohibitions.",
+     "matched": false
+    },
+    {
+     "number": "HB 275",
+     "bill_id": 1933193,
+     "title": "Treatment of animals.",
+     "matched": false
+    },
+    {
+     "number": "HB 279",
+     "bill_id": 1936520,
+     "title": "Property tax exemptions-order of application.",
+     "matched": false
+    },
+    {
+     "number": "HB 280",
+     "bill_id": 1936499,
+     "title": "Sex offender registration.",
+     "matched": false
+    },
+    {
+     "number": "HB 289",
+     "bill_id": 1941821,
+     "title": "Certificate of need repeal-3.",
+     "matched": false
+    },
+    {
+     "number": "HB 311",
+     "bill_id": 1944320,
+     "title": "Exemption for transported fuel and power sales-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 316",
+     "bill_id": 1945122,
+     "title": "School finance-model recalibration-2.",
+     "matched": false
+    },
+    {
+     "number": "HB 318",
+     "bill_id": 1945185,
+     "title": "Maintenance of voter lists.",
+     "matched": false
+    },
+    {
+     "number": "HB 337",
+     "bill_id": 1946661,
+     "title": "Prohibiting foreign funding of ballot measures.",
+     "matched": false
+    },
+    {
+     "number": "SF 4",
+     "bill_id": 1893481,
+     "title": "State park peace officers-definition and scope of authority.",
+     "matched": false
+    },
+    {
+     "number": "SF 5",
+     "bill_id": 1893471,
+     "title": "School district vehicles-flashing lights authorized.",
+     "matched": false
+    },
+    {
+     "number": "SF 6",
+     "bill_id": 1893470,
+     "title": "Residential property-removal of unlawful occupant.",
+     "matched": false
+    },
+    {
+     "number": "SF 7",
+     "bill_id": 1893486,
+     "title": "Protection order amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 8",
+     "bill_id": 1893483,
+     "title": "Protection orders-effective during appeal or review.",
+     "matched": false
+    },
+    {
+     "number": "SF 9",
+     "bill_id": 1893489,
+     "title": "Restoration of rights amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 10",
+     "bill_id": 1893480,
+     "title": "Settlement agreements for minors-parental authorization.",
+     "matched": false
+    },
+    {
+     "number": "SF 13",
+     "bill_id": 1893474,
+     "title": "Reading assessment and intervention amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 15",
+     "bill_id": 1894642,
+     "title": "Oil and gas conservation commission-regulation of pits.",
+     "matched": false
+    },
+    {
+     "number": "SF 16",
+     "bill_id": 1894648,
+     "title": "Industrial siting-tribal notification.",
+     "matched": false
+    },
+    {
+     "number": "SF 17",
+     "bill_id": 1894651,
+     "title": "Carbon dioxide-enhanced oil recovery stimulus.",
+     "matched": false
+    },
+    {
+     "number": "SF 20",
+     "bill_id": 1894644,
+     "title": "Oil and gas bonding-options and bonding pools.",
+     "matched": false
+    },
+    {
+     "number": "SF 22",
+     "bill_id": 1894721,
+     "title": "Ground for termination of parental rights-guardianship.",
+     "matched": false
+    },
+    {
+     "number": "SF 23",
+     "bill_id": 1894786,
+     "title": "Handicap placards-health care providers' approval.",
+     "matched": false
+    },
+    {
+     "number": "SF 25",
+     "bill_id": 1895053,
+     "title": "Electronic lien and title system.",
+     "matched": false
+    },
+    {
+     "number": "SF 26",
+     "bill_id": 1895035,
+     "title": "Protection of military equipment.",
+     "matched": false
+    },
+    {
+     "number": "SF 32",
+     "bill_id": 1895039,
+     "title": "Unpaved roads speed limits-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 33",
+     "bill_id": 1895017,
+     "title": "Noncitizen driver's license and ID card-revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 34",
+     "bill_id": 1894996,
+     "title": "K-12 school facilities maintenance and appropriations.",
+     "matched": false
+    },
+    {
+     "number": "SF 38",
+     "bill_id": 1896487,
+     "title": "Performance compensation-investment performance amendment.",
+     "matched": false
+    },
+    {
+     "number": "SF 39",
+     "bill_id": 1896526,
+     "title": "Automatic transfer of automobile title upon death.",
+     "matched": false
+    },
+    {
+     "number": "SF 42",
+     "bill_id": 1896893,
+     "title": "Resort hotel liquor licenses.",
+     "matched": false
+    },
+    {
+     "number": "SF 43",
+     "bill_id": 1897053,
+     "title": "Temporary water use agreements amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 44",
+     "bill_id": 1897115,
+     "title": "Fairness in sports-intercollegiate athletics.",
+     "matched": false
+    },
+    {
+     "number": "SF 46",
+     "bill_id": 1897575,
+     "title": "Water, irrigation and sewer districts-bid requirements.",
+     "matched": false
+    },
+    {
+     "number": "SF 48",
+     "bill_id": 1897817,
+     "title": "Business property exemption.",
+     "matched": false
+    },
+    {
+     "number": "SF 49",
+     "bill_id": 1897816,
+     "title": "Tangible personal property-index and depreciation.",
+     "matched": false
+    },
+    {
+     "number": "SF 50",
+     "bill_id": 1898196,
+     "title": "Insurance holding company regulations-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 51",
+     "bill_id": 1898158,
+     "title": "Wyoming telecommunications act revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 52",
+     "bill_id": 1898183,
+     "title": "Insurance amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 53",
+     "bill_id": 1898175,
+     "title": "Trademarks and trade names-administrative cancellation.",
+     "matched": false
+    },
+    {
+     "number": "SF 56",
+     "bill_id": 1898202,
+     "title": "Providing false information to registered agents.",
+     "matched": false
+    },
+    {
+     "number": "SF 57",
+     "bill_id": 1898206,
+     "title": "911 service reporting.",
+     "matched": false
+    },
+    {
+     "number": "SF 61",
+     "bill_id": 1898364,
+     "title": "Pollution control property tax exemption-applicability.",
+     "matched": false
+    },
+    {
+     "number": "SF 62",
+     "bill_id": 1899711,
+     "title": "Sex-designated facilities and public schools.",
+     "matched": false
+    },
+    {
+     "number": "SF 63",
+     "bill_id": 1899715,
+     "title": "State lands-fencing-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 64",
+     "bill_id": 1899720,
+     "title": "Wyoming Opposes Mandatory Electronic ID Devices-Livestock.",
+     "matched": false
+    },
+    {
+     "number": "SF 69",
+     "bill_id": 1900340,
+     "title": "Homeowner property tax exemption.",
+     "matched": false
+    },
+    {
+     "number": "SF 70",
+     "bill_id": 1900458,
+     "title": "Investment modernization-state nonpermanent funds.",
+     "matched": false
+    },
+    {
+     "number": "SF 73",
+     "bill_id": 1900395,
+     "title": "Charter school funding-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 74",
+     "bill_id": 1900628,
+     "title": "Immunity for drug overdose reporting.",
+     "matched": false
+    },
+    {
+     "number": "SF 75",
+     "bill_id": 1900519,
+     "title": "Coroner investigations-disposition of decedent's property.",
+     "matched": false
+    },
+    {
+     "number": "SF 77",
+     "bill_id": 1900703,
+     "title": "Compelled speech is not free speech.",
+     "matched": false
+    },
+    {
+     "number": "SF 78",
+     "bill_id": 1900591,
+     "title": "Distribution of unsolicited absentee ballot request forms.",
+     "matched": false
+    },
+    {
+     "number": "SF 79",
+     "bill_id": 1901025,
+     "title": "District courts-change of venue.",
+     "matched": false
+    },
+    {
+     "number": "SF 80",
+     "bill_id": 1900947,
+     "title": "Abandonment of water rights-limitations.",
+     "matched": false
+    },
+    {
+     "number": "SF 81",
+     "bill_id": 1901002,
+     "title": "Tax exemption-property owned by the state.",
+     "matched": false
+    },
+    {
+     "number": "SF 82",
+     "bill_id": 1901036,
+     "title": "Omnibus water bill-planning.",
+     "matched": false
+    },
+    {
+     "number": "SF 84",
+     "bill_id": 1900955,
+     "title": "Country of origin label-USA beef.",
+     "matched": false
+    },
+    {
+     "number": "SF 86",
+     "bill_id": 1901655,
+     "title": "Alternative teaching certificate.",
+     "matched": false
+    },
+    {
+     "number": "SF 88",
+     "bill_id": 1903220,
+     "title": "2025 large project funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 91",
+     "bill_id": 1903257,
+     "title": "Petroglyph, pictograph and historic inscription protection.",
+     "matched": false
+    },
+    {
+     "number": "SF 95",
+     "bill_id": 1904549,
+     "title": "Special purpose depository institution-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 96",
+     "bill_id": 1904488,
+     "title": "Wyoming Gold Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 97",
+     "bill_id": 1907755,
+     "title": "Trust code revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 100",
+     "bill_id": 1909206,
+     "title": "Child witnesses-courtroom procedures.",
+     "matched": false
+    },
+    {
+     "number": "SF 101",
+     "bill_id": 1908962,
+     "title": "Post-conviction DNA testing-procedure amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 102",
+     "bill_id": 1908727,
+     "title": "Surviving parents of gold star veterans-exemptions.",
+     "matched": false
+    },
+    {
+     "number": "SF 104",
+     "bill_id": 1912033,
+     "title": "Probate code revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 106",
+     "bill_id": 1915054,
+     "title": "Motor vehicle dealer and manufacturer warranty rates.",
+     "matched": false
+    },
+    {
+     "number": "SF 107",
+     "bill_id": 1914938,
+     "title": "Noncompete agreements prohibited.",
+     "matched": false
+    },
+    {
+     "number": "SF 108",
+     "bill_id": 1915168,
+     "title": "Recreation safety-agritourism.",
+     "matched": false
+    },
+    {
+     "number": "SF 110",
+     "bill_id": 1916839,
+     "title": "Inclusion of crossing guards for governmental claims act.",
+     "matched": false
+    },
+    {
+     "number": "SF 113",
+     "bill_id": 1919148,
+     "title": "Braider opportunity act.",
+     "matched": false
+    },
+    {
+     "number": "SF 114",
+     "bill_id": 1919137,
+     "title": "Missing persons-reporting requirement.",
+     "matched": false
+    },
+    {
+     "number": "SF 119",
+     "bill_id": 1921833,
+     "title": "Expedited professional licensure for military members.",
+     "matched": false
+    },
+    {
+     "number": "SF 120",
+     "bill_id": 1921613,
+     "title": "Wyoming PRIME act.",
+     "matched": false
+    },
+    {
+     "number": "SF 121",
+     "bill_id": 1922506,
+     "title": "Rodeo license plate.",
+     "matched": false
+    },
+    {
+     "number": "SF 130",
+     "bill_id": 1926237,
+     "title": "Emergency assistance immunity-mental health services.",
+     "matched": false
+    },
+    {
+     "number": "SF 131",
+     "bill_id": 1927179,
+     "title": "Charter school leasing.",
+     "matched": false
+    },
+    {
+     "number": "SF 137",
+     "bill_id": 1928812,
+     "title": "School finance-cash reserves.",
+     "matched": false
+    },
+    {
+     "number": "SF 138",
+     "bill_id": 1928858,
+     "title": "Energy impact on Wyoming economy-study.",
+     "matched": false
+    },
+    {
+     "number": "SF 143",
+     "bill_id": 1930023,
+     "title": "Public monies-deposits in credit unions.",
+     "matched": false
+    },
+    {
+     "number": "SF 145",
+     "bill_id": 1930288,
+     "title": "Local governments-investments in equities.",
+     "matched": false
+    },
+    {
+     "number": "SF 146",
+     "bill_id": 1930922,
+     "title": "Consumer Rental Purchase Agreement Act-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 147",
+     "bill_id": 1932634,
+     "title": "Service dogs-training and crimes.",
+     "matched": false
+    },
+    {
+     "number": "SF 149",
+     "bill_id": 1933089,
+     "title": "Wildlife conservation license plates-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 151",
+     "bill_id": 1931945,
+     "title": "Monthly ad valorem tax distribution-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 152",
+     "bill_id": 1934072,
+     "title": "Wildfire management-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 154",
+     "bill_id": 1934306,
+     "title": "Industrial, wind and solar projects-hearing deadline.",
+     "matched": false
+    },
+    {
+     "number": "SF 158",
+     "bill_id": 1935895,
+     "title": "Virtual credit cards and network leasing-dental services.",
+     "matched": false
+    },
+    {
+     "number": "SF 160",
+     "bill_id": 1936272,
+     "title": "Treatment courts-amendments-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 165",
+     "bill_id": 1937468,
+     "title": "Cancellation of registration notice-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 166",
+     "bill_id": 1938096,
+     "title": "Political party formation-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 167",
+     "bill_id": 1939047,
+     "title": "Board of chiropractic examiners-criminal history records.",
+     "matched": false
+    },
+    {
+     "number": "SF 168",
+     "bill_id": 1939026,
+     "title": "Budget reserve account-repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 169",
+     "bill_id": 1939132,
+     "title": "Strategic investments and projects account-repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 171",
+     "bill_id": 1939068,
+     "title": "Boundary survey amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 174",
+     "bill_id": 1941816,
+     "title": "Constitutional apportionment of legislators.",
+     "matched": false
+    },
+    {
+     "number": "SF 179",
+     "bill_id": 1941813,
+     "title": "Sage grouse compensatory mitigation-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 181",
+     "bill_id": 1941820,
+     "title": "Eminent domain-energy collection systems-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 191",
+     "bill_id": 1942762,
+     "title": "State funds-proxy voting and pecuniary investments.",
+     "matched": false
+    },
+    {
+     "number": "SF 195",
+     "bill_id": 1942943,
+     "title": "Small business emergency bridge loan program.",
+     "matched": false
+    }
+   ]
+  },
+  {
+   "session_id": 2213,
+   "name": "2026 Budget Session",
+   "year_start": 2026,
+   "year_end": 2026,
+   "special": false,
+   "verdict": "read",
+   "bills": 318,
+   "title_screen_matches": 5,
+   "passed_matches": 0,
+   "matches": [
+    {
+     "number": "HB 77",
+     "bill_id": 2103359,
+     "title": "Zoning protest petition-repeal.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed Introduction 26-35-1-0-0",
+     "last_action_date": "2026-02-10",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SF 42",
+     "bill_id": 2072567,
+     "title": "County zoning authority-amendments.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed Introduction 18-12-1-0-0",
+     "last_action_date": "2026-02-10",
+     "matched": [
+      "title: zoning"
+     ]
+    },
+    {
+     "number": "SF 64",
+     "bill_id": 2103297,
+     "title": "Investment in Wyoming housing.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed Introduction 15-15-1-0-0",
+     "last_action_date": "2026-02-10",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SF 89",
+     "bill_id": 2112294,
+     "title": "Local housing projects-tax exemption amendments.",
+     "status": 6,
+     "passed": false,
+     "last_action": "Failed Introduction 18-13-0-0-0",
+     "last_action_date": "2026-02-11",
+     "matched": [
+      "title: housing"
+     ]
+    },
+    {
+     "number": "SF 117",
+     "bill_id": 2114018,
+     "title": "Zoning protest petition-amendments.",
+     "status": 6,
+     "passed": false,
+     "last_action": "H:Died in Committee Returned Bill Pursuant to HR 5-4",
+     "last_action_date": "2026-03-03",
+     "matched": [
+      "title: zoning"
+     ]
+    }
+   ],
+   "passed_bills": 107,
+   "passed": [
+    {
+     "number": "HB 2",
+     "bill_id": 2055019,
+     "title": "Fast Track Permits Act.",
+     "matched": false
+    },
+    {
+     "number": "HB 3",
+     "bill_id": 2054649,
+     "title": "Wyoming pregnancy centers-autonomy and rights.",
+     "matched": false
+    },
+    {
+     "number": "HB 4",
+     "bill_id": 2054781,
+     "title": "Birthing centers-Medicaid coverage.",
+     "matched": false
+    },
+    {
+     "number": "HB 5",
+     "bill_id": 2054593,
+     "title": "Oil and gas bonding pool-investment and earnings.",
+     "matched": false
+    },
+    {
+     "number": "HB 8",
+     "bill_id": 2054960,
+     "title": "Stalking of minors.",
+     "matched": false
+    },
+    {
+     "number": "HB 9",
+     "bill_id": 2054638,
+     "title": "Grooming of children-offenses and amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 16",
+     "bill_id": 2058979,
+     "title": "Secretary of state-expedited filings.",
+     "matched": false
+    },
+    {
+     "number": "HB 23",
+     "bill_id": 2060488,
+     "title": "Participation in school activities.",
+     "matched": false
+    },
+    {
+     "number": "HB 24",
+     "bill_id": 2060518,
+     "title": "Review of charter school applications.",
+     "matched": false
+    },
+    {
+     "number": "HB 25",
+     "bill_id": 2060547,
+     "title": "Wyoming's tomorrow scholarship program amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 26",
+     "bill_id": 2060454,
+     "title": "Vehicle registration fees-tribal governments.",
+     "matched": false
+    },
+    {
+     "number": "HB 28",
+     "bill_id": 2061057,
+     "title": "Sexual exploitation of children-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 32",
+     "bill_id": 2068140,
+     "title": "English proficiency-commercial motor vehicle drivers.",
+     "matched": false
+    },
+    {
+     "number": "HB 34",
+     "bill_id": 2070976,
+     "title": "Firefighters-retirement plans.",
+     "matched": false
+    },
+    {
+     "number": "HB 35",
+     "bill_id": 2070945,
+     "title": "Firefighters-paid leave and hazard pay.",
+     "matched": false
+    },
+    {
+     "number": "HB 36",
+     "bill_id": 2070919,
+     "title": "Forestry division wildland fire modules.",
+     "matched": false
+    },
+    {
+     "number": "HB 39",
+     "bill_id": 2071648,
+     "title": "Firearms rights-restoration amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 41",
+     "bill_id": 2073929,
+     "title": "WHP, DCI and warden retirement benefits-amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 43",
+     "bill_id": 2073971,
+     "title": "Anti-money laundering.",
+     "matched": false
+    },
+    {
+     "number": "HB 44",
+     "bill_id": 2073930,
+     "title": "Revisor's bill.",
+     "matched": false
+    },
+    {
+     "number": "HB 45",
+     "bill_id": 2081231,
+     "title": "Long-term homeowner tax exemption-revisions.",
+     "matched": false
+    },
+    {
+     "number": "HB 69",
+     "bill_id": 2101973,
+     "title": "Department of health-land transfers.",
+     "matched": false
+    },
+    {
+     "number": "HB 75",
+     "bill_id": 2103290,
+     "title": "Virtual currency kiosks.",
+     "matched": false
+    },
+    {
+     "number": "HB 78",
+     "bill_id": 2103397,
+     "title": "Forest health grant program.",
+     "matched": false
+    },
+    {
+     "number": "HB 80",
+     "bill_id": 2103328,
+     "title": "Identification cards-renewal for care facility residents.",
+     "matched": false
+    },
+    {
+     "number": "HB 87",
+     "bill_id": 2103869,
+     "title": "Omnibus water bill-planning.",
+     "matched": false
+    },
+    {
+     "number": "HB 92",
+     "bill_id": 2107384,
+     "title": "Registered sex offenders prohibited from public office.",
+     "matched": false
+    },
+    {
+     "number": "HB 96",
+     "bill_id": 2108008,
+     "title": "Carrying of concealed weapons-age requirement.",
+     "matched": false
+    },
+    {
+     "number": "HB 98",
+     "bill_id": 2107902,
+     "title": "Prohibit Red Flag Gun Seizure Act-penalty amendments.",
+     "matched": false
+    },
+    {
+     "number": "HB 102",
+     "bill_id": 2109993,
+     "title": "Protecting kids from deepfakes and exploitative images.",
+     "matched": false
+    },
+    {
+     "number": "HB 105",
+     "bill_id": 2110019,
+     "title": "K-12 school facilities appropriations-2.",
+     "matched": false
+    },
+    {
+     "number": "HB 106",
+     "bill_id": 2109973,
+     "title": "Smokebuster module leaders.",
+     "matched": false
+    },
+    {
+     "number": "HB 107",
+     "bill_id": 2110006,
+     "title": "Local government distributions.",
+     "matched": false
+    },
+    {
+     "number": "HB 111",
+     "bill_id": 2111515,
+     "title": "State funded capital construction.",
+     "matched": false
+    },
+    {
+     "number": "HB 112",
+     "bill_id": 2111557,
+     "title": "Riverton state office task force-sunset.",
+     "matched": false
+    },
+    {
+     "number": "HB 120",
+     "bill_id": 2111574,
+     "title": "Energy product reclassification and sovereignty act.",
+     "matched": false
+    },
+    {
+     "number": "HB 122",
+     "bill_id": 2111579,
+     "title": "Wyoming rural health transformation program.",
+     "matched": false
+    },
+    {
+     "number": "HB 126",
+     "bill_id": 2111758,
+     "title": "Human heartbeat act.",
+     "matched": false
+    },
+    {
+     "number": "HB 128",
+     "bill_id": 2112266,
+     "title": "Enhanced oil recovery-severance tax exemption.",
+     "matched": false
+    },
+    {
+     "number": "HB 145",
+     "bill_id": 2112418,
+     "title": "Removing triple taxation for resident EV drivers.",
+     "matched": false
+    },
+    {
+     "number": "SF 1",
+     "bill_id": 2111413,
+     "title": "General government appropriations.",
+     "matched": false
+    },
+    {
+     "number": "SF 2",
+     "bill_id": 2070891,
+     "title": "Legislative budget.",
+     "matched": false
+    },
+    {
+     "number": "SF 4",
+     "bill_id": 2055049,
+     "title": "Medicaid rate increase-EMS services.",
+     "matched": false
+    },
+    {
+     "number": "SF 5",
+     "bill_id": 2054841,
+     "title": "Hospital bankruptcy proceedings.",
+     "matched": false
+    },
+    {
+     "number": "SF 6",
+     "bill_id": 2054660,
+     "title": "Eligibility for Medicaid-criteria.",
+     "matched": false
+    },
+    {
+     "number": "SF 7",
+     "bill_id": 2054628,
+     "title": "Theft amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 8",
+     "bill_id": 2054900,
+     "title": "Absconding for criminal purposes-criminal offense.",
+     "matched": false
+    },
+    {
+     "number": "SF 9",
+     "bill_id": 2055079,
+     "title": "Fentanyl to minors-enhanced penalty.",
+     "matched": false
+    },
+    {
+     "number": "SF 10",
+     "bill_id": 2054692,
+     "title": "Contracts for holding and treating mentally ill detainees.",
+     "matched": false
+    },
+    {
+     "number": "SF 11",
+     "bill_id": 2054989,
+     "title": "Burials of indigent veterans-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 12",
+     "bill_id": 2054811,
+     "title": "Wyoming national guard reenlistment bonus program.",
+     "matched": false
+    },
+    {
+     "number": "SF 13",
+     "bill_id": 2054664,
+     "title": "Wyoming national guard member referral-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 14",
+     "bill_id": 2056024,
+     "title": "Literacy position for K-3 reading program.",
+     "matched": false
+    },
+    {
+     "number": "SF 16",
+     "bill_id": 2056574,
+     "title": "Subleasing of state lands-exemptions.",
+     "matched": false
+    },
+    {
+     "number": "SF 17",
+     "bill_id": 2056768,
+     "title": "Good neighbor authority-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 18",
+     "bill_id": 2057298,
+     "title": "Attendance of students in K-12 schools.",
+     "matched": false
+    },
+    {
+     "number": "SF 19",
+     "bill_id": 2057355,
+     "title": "Epinephrine delivery methods.",
+     "matched": false
+    },
+    {
+     "number": "SF 20",
+     "bill_id": 2058546,
+     "title": "Data privacy-government entities.",
+     "matched": false
+    },
+    {
+     "number": "SF 21",
+     "bill_id": 2058563,
+     "title": "Wyoming stable token-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 22",
+     "bill_id": 2058527,
+     "title": "Unincorporated nonprofit associations-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 23",
+     "bill_id": 2059264,
+     "title": "Outpatient examination and commitment length.",
+     "matched": false
+    },
+    {
+     "number": "SF 24",
+     "bill_id": 2061078,
+     "title": "Lottery tickets-acceptance of debit card payments.",
+     "matched": false
+    },
+    {
+     "number": "SF 26",
+     "bill_id": 2061068,
+     "title": "Game and fish property tax exemption-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 27",
+     "bill_id": 2061047,
+     "title": "Leashed dogs for tracking-black bear.",
+     "matched": false
+    },
+    {
+     "number": "SF 28",
+     "bill_id": 2064807,
+     "title": "Elections-voting machine and voting system tests.",
+     "matched": false
+    },
+    {
+     "number": "SF 30",
+     "bill_id": 2064809,
+     "title": "Elections-voter registration revisions.",
+     "matched": false
+    },
+    {
+     "number": "SF 31",
+     "bill_id": 2064804,
+     "title": "Uniform mortgage modification act.",
+     "matched": false
+    },
+    {
+     "number": "SF 32",
+     "bill_id": 2064811,
+     "title": "911 funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 35",
+     "bill_id": 2065655,
+     "title": "School district-cell phone and smart watch policies.",
+     "matched": false
+    },
+    {
+     "number": "SF 41",
+     "bill_id": 2072348,
+     "title": "Portable benefit accounts.",
+     "matched": false
+    },
+    {
+     "number": "SF 44",
+     "bill_id": 2074032,
+     "title": "Gambling amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 45",
+     "bill_id": 2073991,
+     "title": "Local approval for simulcasting.",
+     "matched": false
+    },
+    {
+     "number": "SF 46",
+     "bill_id": 2074011,
+     "title": "Skill based amusement games-licensed liquor establishments.",
+     "matched": false
+    },
+    {
+     "number": "SF 47",
+     "bill_id": 2078245,
+     "title": "Increase of Hathaway scholarship awards.",
+     "matched": false
+    },
+    {
+     "number": "SF 48",
+     "bill_id": 2083685,
+     "title": "Stem Cell Freedom Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 50",
+     "bill_id": 2088219,
+     "title": "State engineer-surface and ground water study.",
+     "matched": false
+    },
+    {
+     "number": "SF 52",
+     "bill_id": 2088399,
+     "title": "2026 large project funding.",
+     "matched": false
+    },
+    {
+     "number": "SF 53",
+     "bill_id": 2090785,
+     "title": "Keeping amateurism in high school athletics.",
+     "matched": false
+    },
+    {
+     "number": "SF 54",
+     "bill_id": 2094876,
+     "title": "State banks and SPDI conversions.",
+     "matched": false
+    },
+    {
+     "number": "SF 55",
+     "bill_id": 2094734,
+     "title": "Special purpose depository institution-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 56",
+     "bill_id": 2100628,
+     "title": "Kratom product regulation.",
+     "matched": false
+    },
+    {
+     "number": "SF 57",
+     "bill_id": 2100241,
+     "title": "Transparency in hospital service pricing.",
+     "matched": false
+    },
+    {
+     "number": "SF 58",
+     "bill_id": 2100394,
+     "title": "Wyoming Indian Child Welfare Act sunset repeal.",
+     "matched": false
+    },
+    {
+     "number": "SF 59",
+     "bill_id": 2101000,
+     "title": "K-12 language and literacy program.",
+     "matched": false
+    },
+    {
+     "number": "SF 61",
+     "bill_id": 2103082,
+     "title": "Motor vehicle sales to family members-not taxable.",
+     "matched": false
+    },
+    {
+     "number": "SF 66",
+     "bill_id": 2106749,
+     "title": "Donated hunting licenses-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 67",
+     "bill_id": 2106791,
+     "title": "Wyoming state guard-amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 68",
+     "bill_id": 2106812,
+     "title": "Water districts-funds for maintenance projects.",
+     "matched": false
+    },
+    {
+     "number": "SF 69",
+     "bill_id": 2106729,
+     "title": "Waste and storm water infrastructure study.",
+     "matched": false
+    },
+    {
+     "number": "SF 70",
+     "bill_id": 2106686,
+     "title": "Omnibus water bill-construction.",
+     "matched": false
+    },
+    {
+     "number": "SF 71",
+     "bill_id": 2106708,
+     "title": "Wyoming department of homeland security.",
+     "matched": false
+    },
+    {
+     "number": "SF 79",
+     "bill_id": 2110625,
+     "title": "Sales and use tax reorganization.",
+     "matched": false
+    },
+    {
+     "number": "SF 80",
+     "bill_id": 2111077,
+     "title": "Department of revenue-electronic communication.",
+     "matched": false
+    },
+    {
+     "number": "SF 81",
+     "bill_id": 2111197,
+     "title": "K-12 public school finance-2.",
+     "matched": false
+    },
+    {
+     "number": "SF 84",
+     "bill_id": 2111521,
+     "title": "Voluntary water conservation program.",
+     "matched": false
+    },
+    {
+     "number": "SF 85",
+     "bill_id": 2111575,
+     "title": "RAVEN Act.",
+     "matched": false
+    },
+    {
+     "number": "SF 88",
+     "bill_id": 2111590,
+     "title": "Sex offenders-residence near child care facilities.",
+     "matched": false
+    },
+    {
+     "number": "SF 90",
+     "bill_id": 2112270,
+     "title": "School facilities-use fees.",
+     "matched": false
+    },
+    {
+     "number": "SF 95",
+     "bill_id": 2112346,
+     "title": "Driver's and motor vehicle services-third party providers.",
+     "matched": false
+    },
+    {
+     "number": "SF 99",
+     "bill_id": 2113530,
+     "title": "Prescriptive easements for electricity delivery.",
+     "matched": false
+    },
+    {
+     "number": "SF 102",
+     "bill_id": 2113505,
+     "title": "Wyoming energy transmission study.",
+     "matched": false
+    },
+    {
+     "number": "SF 105",
+     "bill_id": 2113479,
+     "title": "Real estate brokers-duties and disclosure amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 106",
+     "bill_id": 2113578,
+     "title": "Welfare Fraud Prevention Act Amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 107",
+     "bill_id": 2113622,
+     "title": "Motor vehicle registration and plate issuance system.",
+     "matched": false
+    },
+    {
+     "number": "SF 113",
+     "bill_id": 2113593,
+     "title": "2026 election hand count comparison.",
+     "matched": false
+    },
+    {
+     "number": "SF 121",
+     "bill_id": 2114161,
+     "title": "Wyoming Pharmacy Act amendments.",
+     "matched": false
+    },
+    {
+     "number": "SF 123",
+     "bill_id": 2114477,
+     "title": "Wyoming energy dominance fund.",
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "robots": {
+  "www.wyoleg.gov": {
+   "host": "www.wyoleg.gov",
+   "robots_url": "https://www.wyoleg.gov/robots.txt",
+   "checked_utc": "2026-12-12T21:51:22Z",
+   "verdict": "robots read",
+   "root_allowed": true
+  }
+ },
+ "texts": {
+  "2023-SF140": {
+   "number": "SF 140",
+   "session": "2023 General Session",
+   "title": "Building code requirements-refrigerants.",
+   "screened_by": "title screen",
+   "bill_record": "read",
+   "status_date": "2023-02-28",
+   "legiscan_url": "https://legiscan.com/WY/bill/SF0140/2023",
+   "state_url": "https://www.wyoleg.gov/Legislation/2023/SF0140",
+   "history_last": [
+    {
+     "date": "2023-02-24",
+     "action": "President Signed SEA No. 0057"
+    },
+    {
+     "date": "2023-02-24",
+     "action": "Speaker Signed SEA No. 0057"
+    },
+    {
+     "date": "2023-02-28",
+     "action": "Governor Signed SEA No. 0057 "
+    },
+    {
+     "date": "2023-02-28",
+     "action": "Assigned Chapter Number 134"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Introduced/SF0140.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-02-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Engross/SF0140.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-02-24",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Enroll/SF0140.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-02-24",
+   "url": "https://www.wyoleg.gov/2023/Enroll/SF0140.pdf",
+   "accessed_utc": "2026-12-12T21:51:23Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "d44ada82d7b5e21220b17df43578fd1dc7dd4a83e044c0a7dc94510cbe52fb66",
+   "bytes": 8690,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2023_SF140.txt",
+   "text_sha256": "6e1d547d22d9348d835c90c495735b0c86ed440e8393941818f2ca5e0fcef527",
+   "lines": 39
+  },
+  "2026-HB2": {
+   "number": "HB 2",
+   "session": "2026 Budget Session",
+   "title": "Fast Track Permits Act.",
+   "screened_by": "hand scan of every passed title: the Fast Track Permits Act (building permit clocks); the title rule did not match it",
+   "bill_record": "read",
+   "status_date": "2026-03-05",
+   "legiscan_url": "https://legiscan.com/WY/bill/HB0002/2026",
+   "state_url": "https://www.wyoleg.gov/Legislation/2026/HB0002",
+   "history_last": [
+    {
+     "date": "2026-03-02",
+     "action": "Speaker Signed HEA No. 0016"
+    },
+    {
+     "date": "2026-03-02",
+     "action": "President Signed HEA No. 0016"
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Governor Signed HEA No. 0016 "
+    },
+    {
+     "date": "2026-03-05",
+     "action": "Assigned Chapter Number 42"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-12-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2026/Introduced/HB0002.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2026-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2026/Engross/HB0002.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2026-03-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2026-03-02",
+   "url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf",
+   "accessed_utc": "2026-12-12T21:52:56Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "700066bf9ff9cd3e97c95fc6009dff84140f971f5d18494a47b4206cc368b18f",
+   "bytes": 86203,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2026_HB2.txt",
+   "text_sha256": "4c4330639e2b3596738bb045b535ca3315b39d657bef2c57e26d26da6ff4dac3",
+   "lines": 179,
+   "pages": 6
+  },
+  "2023-SF137": {
+   "number": "SF 137",
+   "session": "2023 General Session",
+   "title": "Subdivisions-fencing requirements.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2023-03-09",
+   "legiscan_url": "https://legiscan.com/WY/bill/SF0137/2023",
+   "state_url": "https://www.wyoleg.gov/Legislation/2023/SF0137",
+   "history_last": [
+    {
+     "date": "2023-03-02",
+     "action": "President Signed SEA No. 0091"
+    },
+    {
+     "date": "2023-03-02",
+     "action": "Speaker Signed SEA No. 0091"
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Governor Signed SEA No. 0091 "
+    },
+    {
+     "date": "2023-03-09",
+     "action": "Assigned Chapter Number 173"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Introduced/SF0137.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-27",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Engross/SF0137.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-03-02",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Enroll/SF0137.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-03-02",
+   "url": "https://www.wyoleg.gov/2023/Enroll/SF0137.pdf",
+   "accessed_utc": "2026-12-12T21:57:09Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "49cd914cb2d4ebcf8a9b5bfe277b33578e6d2c123582696297418d67f8e61052",
+   "bytes": 13252,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2023_SF137.txt",
+   "text_sha256": "e60a22db5eb72b1088abd899849bb81a6b80d7ee7f65e5be0c4aff44477a3c5c",
+   "lines": 104,
+   "pages": 4
+  },
+  "2024-HB126": {
+   "number": "HB 126",
+   "session": "2024 Budget Session",
+   "title": "Child care is a residential use of property.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2024-03-15",
+   "legiscan_url": "https://legiscan.com/WY/bill/HB0126/2024",
+   "state_url": "https://www.wyoleg.gov/Legislation/2024/HB0126",
+   "history_last": [
+    {
+     "date": "2024-03-06",
+     "action": "Speaker Signed HEA No. 0043"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "President Signed HEA No. 0043"
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Governor Signed HEA No. 0043 "
+    },
+    {
+     "date": "2024-03-15",
+     "action": "Assigned Chapter Number 84"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-08",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Introduced/HB0126.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Engross/HB0126.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Enroll/HB0126.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-06",
+   "url": "https://www.wyoleg.gov/2024/Enroll/HB0126.pdf",
+   "accessed_utc": "2026-12-12T21:58:11Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "6b7932781a50196dde8b3d8cbd8ac0bd732033782eb9de34f443b33068aa6b4c",
+   "bytes": 8631,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2024_HB126.txt",
+   "text_sha256": "304318e25916aacdeb77ccf91e7792f2c27ac95640216984e801c8e298325e18",
+   "lines": 36,
+   "pages": 2
+  },
+  "2024-HB64": {
+   "number": "HB 64",
+   "session": "2024 Budget Session",
+   "title": "Fire prevention and electrical safety-amendments.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2024-03-07",
+   "legiscan_url": "https://legiscan.com/WY/bill/HB0064/2024",
+   "state_url": "https://www.wyoleg.gov/Legislation/2024/HB0064",
+   "history_last": [
+    {
+     "date": "2024-03-04",
+     "action": "Speaker Signed HEA No. 0030"
+    },
+    {
+     "date": "2024-03-04",
+     "action": "President Signed HEA No. 0030"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Governor Signed HEA No. 0030 "
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Assigned Chapter Number 39"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-01-18",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Introduced/HB0064.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-01",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Enroll/HB0064.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-01",
+   "url": "https://www.wyoleg.gov/2024/Enroll/HB0064.pdf",
+   "accessed_utc": "2026-12-12T21:59:06Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "08c2c24dfc7143dc4251c06c4a477b73516496b0aae2ecdc11139dcb7ec04b5c",
+   "bytes": 14096,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2024_HB64.txt",
+   "text_sha256": "fa2e0e90ca7d4966584720d016aa2e64632c421f535c3d3a97e9c2afb35eb632",
+   "lines": 103,
+   "pages": 4
+  },
+  "2025-HB86": {
+   "number": "HB 86",
+   "session": "2025 General Session",
+   "title": "Public property and buildings-amendments.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2025-02-24",
+   "legiscan_url": "https://legiscan.com/WY/bill/HB0086/2025",
+   "state_url": "https://www.wyoleg.gov/Legislation/2025/HB0086",
+   "history_last": [
+    {
+     "date": "2025-02-20",
+     "action": "Speaker Signed HEA No. 0017"
+    },
+    {
+     "date": "2025-02-20",
+     "action": "President Signed HEA No. 0017"
+    },
+    {
+     "date": "2025-02-24",
+     "action": "Governor Signed HEA No. 0017 "
+    },
+    {
+     "date": "2025-02-24",
+     "action": "Assigned Chapter Number 12"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-12-30",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2025/Introduced/HB0086.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2025-02-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2025/Engross/HB0086.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-02-19",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2025/Enroll/HB0086.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-02-19",
+   "url": "https://www.wyoleg.gov/2025/Enroll/HB0086.pdf",
+   "accessed_utc": "2026-12-12T22:00:05Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "fcf8ce588d94b330e0c85626d5f12c3a0d1dbb29bd3e0086554171effd516d8d",
+   "bytes": 103211,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2025_HB86.txt",
+   "text_sha256": "d1decabf13623a0232f400afb7c08639dd8aaa3fd36c950e9e37cbd678e07b11",
+   "lines": 994,
+   "pages": 29
+  },
+  "2023-HB142": {
+   "number": "HB 142",
+   "session": "2023 General Session",
+   "title": "Notice of annexation.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2023-02-21",
+   "legiscan_url": "https://legiscan.com/WY/bill/HB0142/2023",
+   "state_url": "https://www.wyoleg.gov/Legislation/2023/HB0142",
+   "history_last": [
+    {
+     "date": "2023-02-16",
+     "action": "Speaker Signed HEA No. 0032"
+    },
+    {
+     "date": "2023-02-17",
+     "action": "President Signed HEA No. 0032"
+    },
+    {
+     "date": "2023-02-21",
+     "action": "Governor Signed HEA No. 0032 "
+    },
+    {
+     "date": "2023-02-21",
+     "action": "Assigned Chapter Number 49"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2023-01-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Introduced/HB0142.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2023-01-26",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Engross/HB0142.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2023-02-16",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2023/Enroll/HB0142.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2023-02-16",
+   "url": "https://www.wyoleg.gov/2023/Enroll/HB0142.pdf",
+   "accessed_utc": "2026-12-12T22:01:03Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "ab877167d2944ee3ea885a2256788f2192b669f53b9e35521786cdd5f74517a7",
+   "bytes": 9269,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2023_HB142.txt",
+   "text_sha256": "eb22f7b6053c328f0e9560b7712b502813ca77516fa7aac558af5a0b82ac5d11",
+   "lines": 44,
+   "pages": 2
+  },
+  "2025-SF171": {
+   "number": "SF 171",
+   "session": "2025 General Session",
+   "title": "Boundary survey amendments.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2025-03-19",
+   "legiscan_url": "https://legiscan.com/WY/bill/SF0171/2025",
+   "state_url": "https://www.wyoleg.gov/Legislation/2025/SF0171",
+   "history_last": [
+    {
+     "date": "2025-03-04",
+     "action": "President Signed SEA No. 0089"
+    },
+    {
+     "date": "2025-03-05",
+     "action": "Speaker Signed SEA No. 0089"
+    },
+    {
+     "date": "2025-03-19",
+     "action": "Governor Signed SEA No. 0089 "
+    },
+    {
+     "date": "2025-03-19",
+     "action": "Assigned Chapter Number 162"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2025-01-23",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2025/Introduced/SF0171.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2025-03-04",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2025/Enroll/SF0171.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2025-03-04",
+   "url": "https://www.wyoleg.gov/2025/Enroll/SF0171.pdf",
+   "accessed_utc": "2026-12-12T22:02:04Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "45127a66bf591c12e7fea6a38cbaf52d29c83299c32f36af5ba3e2adea3b98e5",
+   "bytes": 9844,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2025_SF171.txt",
+   "text_sha256": "ded74be9a93208a1c402764900466f23c9f40327333ab7b542f95a4670b797ec",
+   "lines": 44,
+   "pages": 2
+  },
+  "2024-SF114": {
+   "number": "SF 114",
+   "session": "2024 Budget Session",
+   "title": "Contractor licenses-reciprocal recognition requirements.",
+   "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+   "bill_record": "read",
+   "status_date": "2024-03-14",
+   "legiscan_url": "https://legiscan.com/WY/bill/SF0114/2024",
+   "state_url": "https://www.wyoleg.gov/Legislation/2024/SF0114",
+   "history_last": [
+    {
+     "date": "2024-03-07",
+     "action": "President Signed SEA No. 0037"
+    },
+    {
+     "date": "2024-03-07",
+     "action": "Speaker Signed SEA No. 0037"
+    },
+    {
+     "date": "2024-03-14",
+     "action": "Governor Signed SEA No. 0037 "
+    },
+    {
+     "date": "2024-03-14",
+     "action": "Assigned Chapter Number 71"
+    }
+   ],
+   "texts_listed": [
+    {
+     "type": "Introduced",
+     "date": "2024-02-13",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Introduced/SF0114.pdf"
+    },
+    {
+     "type": "Engrossed",
+     "date": "2024-02-28",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Engross/SF0114.pdf"
+    },
+    {
+     "type": "Enrolled",
+     "date": "2024-03-06",
+     "mime": "application/pdf",
+     "state_link": "https://www.wyoleg.gov/2024/Enroll/SF0114.pdf"
+    }
+   ],
+   "text_type": "Enrolled",
+   "text_date": "2024-03-06",
+   "url": "https://www.wyoleg.gov/2024/Enroll/SF0114.pdf",
+   "accessed_utc": "2026-12-12T22:03:00Z",
+   "verdict": "read",
+   "format": "pdf",
+   "retrieved": "2026-12-12",
+   "body_sha256": "7acb5fd3064c03ef2889c4747986c835502eba1b1ecf90cfb2029f73b6f83664",
+   "bytes": 13541,
+   "raw_text": "data/raw/bills/ledger/wy/WY_2024_SF114.txt",
+   "text_sha256": "6eba7ce8e3122e5de0b2e9d70640741ac4bdf88104d46858a1784cf00554c67f",
+   "lines": 116,
+   "pages": 4
+  }
+ },
+ "finished_utc": "2026-12-12T21:51:41Z",
+ "extra_reads": [
+  {
+   "utc": "2026-12-12T21:53:39Z",
+   "bills": [
+    "2026-HB2"
+   ],
+   "why": "hand scan of every passed title: the Fast Track Permits Act (building permit clocks); the title rule did not match it"
+  },
+  {
+   "utc": "2026-12-12T22:03:31Z",
+   "bills": [
+    "2023-SF137",
+    "2024-HB126",
+    "2024-HB64",
+    "2025-HB86",
+    "2023-HB142",
+    "2025-SF171",
+    "2024-SF114"
+   ],
+   "why": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)"
+  }
+ ]
+}

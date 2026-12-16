@@ -1,6 +1,7 @@
 /**
  * Builds the public-budgets bundles (win plan N7, W8a; D-357): app/public/bundles/<abbr>/fiscal.json for the states with
- * fiscal outputs (Pennsylvania, New Hampshire, Indiana, Kansas and Oklahoma), from validation/fiscal/fiscal_<fips>.json (pipeline/fiscal.py,
+ * fiscal outputs (Pennsylvania, New Hampshire, Indiana, Kansas, Oklahoma and, D-460 and D-545, every other covered state with a
+ * fiscal output; Montana is sealed), from validation/fiscal/fiscal_<fips>.json (pipeline/fiscal.py,
  * D-354, D-355, D-356).
  *
  * What: a pruned copy of the fiscal output, at the same JSON Pointers: every kept value is copied as stored, nothing is
@@ -42,7 +43,7 @@ export function buildFiscal(fips: string): Json {
   if ("_bundle" in doc) throw new Error(`${src}: already has a _bundle key`);
   delete doc.crosscheck_school_millage;
   const levels = ((doc.closure as Json | undefined)?.levels ?? {}) as Record<string, Json>;
-  for (const l of Object.values(levels)) delete l.by_county;
+  for (const l of Object.values(levels)) if (l) delete l.by_county; // a level with no county to check is stored as null
   return {
     _bundle: {
       about: "Public budgets by level of government for the app (D-357): a pruned copy of the fiscal output at the same JSON Pointers, values as stored. Built by app/scripts/build-fiscal.ts; checked against the source by the Rules Gate's number check.",
@@ -75,6 +76,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const text = JSON.stringify(buildFiscal(s.fips)) + "\n";
     const out = bundlePath(s.abbr);
     if (check) { if (!existsSync(out) || readFileSync(out, "utf8") !== text) bad.push(out); continue; }
+    mkdirSync(dirname(out), { recursive: true }); // D-545: a state's folder may come from its run lane's branch
     writeFileSync(out, text);
     console.log(`wrote app/public/bundles/${s.abbr}/fiscal.json (${Math.round(text.length / 1024)} KB) from validation/fiscal/fiscal_${s.fips}.json`);
   }

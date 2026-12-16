@@ -1,0 +1,1836 @@
+{
+ "schema_version": 1,
+ "state": "Maine",
+ "state_fips": "23",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 131st Legislature, 2023 to 2024, and the 132nd Legislature, 2025 to 2026, each with its regular and special sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's chaptered text read by hand, with the strike and underline marks of the chaptered PDF checked where an amendment turns on them",
+  "result": "One enacted act touches a model lever: LD 1829 (2025, P.L. 2025 ch. 385), whose minimum lot size caps, as rewritten by LD 2173 (2026, ch. 733), apply to every municipality from July 1, 2027. Enacted acts that touch a housing lever the model does not run: LD 1706 (2023, the delayed start of the 2022 units per lot and ADU rules), LD 9 (2023, a state permit clock), LD 975 and LD 1353 (2023, building code rules), LD 651 (2023) and LD 337 (2024) on manufactured homes, LD 772 (2024, no retroactive ordinances against pending housing applications), LD 997 (2025, homes in commercial zones), LD 427 (2025, parking minimums), LD 1498 (2025, impact fee rules), LD 970 (2025) and LD 128 (2026) on state site review, LD 1755 (2025, historic credit bonus for housing), LD 2173 (2026), LD 2223 (2026, a higher state plan review fee), LD 2224 and LD 2225 (2026, building code), LD 2231 (2026, mobile home park lot sizes), LD 916 (2026, a middle income housing fund), LD 2057 (2026, state construction loans) and LD 2116 (2026, the state housing credit extended). Enacted but change no lever: LD 492 and LD 1294 (2024), permissive rules on homes in commercial zones that LD 997 repealed; LD 1289 (2023, condominium conveyance); LD 724 (2023, preservation option and state growth investment eligibility); LD 596 (2023) and LD 1999 (2026), subdivision definition exclusions; LD 2101 (2024, shoreland enforcement); LD 2059 (2024, state wetland permit returns); LD 1182 (2023, commercial tax increment districts); LD 1844 (2023, emergency shelter grants); LD 2209 (2024) and LD 2127 (2026), bond ceilings of the state housing authority; LD 1143, LD 907 and LD 949 (2025, variance and wording changes); LD 1751 (2025, comprehensive plan content); LD 1783 and LD 1681 (2025, local tax increment financing terms); LD 731 (2025, homeless shelters); LD 556 (2025, heating system choice); LD 545 (2025, owner electrical work in existing homes); LD 1562 (2025, road repair claims); LD 146 (2025, historic credit cap); LD 1170, LD 945 and LD 901 (2025, the state land bank); LD 1184 (2025) and LD 2079 (2026), municipal housing data reports; LD 1106 (2026, one senior housing conversion); LD 1 (2025, storm funds); LD 1500 (2025, a community development lending fund); LD 65 (2025, coastal wetland definition); LD 398, LD 870 and LD 2039 (unorganized territory commission rules); the landlord, tenant, mobile home park and preservation acts LD 1490, LD 1505 and LD 1931 (2023 to 2024), LD 1016, LD 1041, LD 1145, LD 1287, LD 1723, LD 1765, LD 1768, LD 554, LD 413 and LD 1471 (2025) and LD 2149 (2026); the lead and licensing acts LD 11, LD 490 and LD 475 (2023) and LD 979 (2025); LD 815 (2023, energy efficiency help for manufactured home residents); and the study, report and working group resolves LD 207, LD 654, LD 774, LD 830, LD 1721, LD 2158 and LD 2169 (2023 to 2024), LD 364, LD 546, LD 733, LD 1246, LD 1375 and LD 1453 (2025 to 2026). LD 1976 (2024, growth management), LD 1177 (2024, an impact fee on large yachts) and LD 1710 (2024, a commission) were passed to be enacted on 2024-05-10, the last day of the 131st Legislature, but LegiScan records no approval or chapter and lists only their introduced texts, so their enactment is not established and they stay out. No passed bill in the window sets a transit-area rule."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "legislature.maine.gov": {
+    "host": "legislature.maine.gov",
+    "robots_url": "https://legislature.maine.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:02:35Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 95,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "131st Legislature",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 2291,
+    "passed_bills": 930,
+    "title_screen_matches": 76,
+    "passed_matches": 30
+   },
+   {
+    "name": "132nd Legislature",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 2245,
+    "passed_bills": 971,
+    "title_screen_matches": 91,
+    "passed_matches": 45
+   }
+  ],
+  "texts_read": {
+   "2023-LD11": {
+    "number": "LD 11",
+    "title": "An Act to Strengthen Temporary Protections for Children Living in Dwellings with Identified Lead Hazards",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0015&item=2&snum=131"
+   },
+   "2023-LD1177": {
+    "number": "LD 1177",
+    "title": "An Act to Assess an Impact Fee on Megayachts",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0749&item=1&snum=131"
+   },
+   "2023-LD1182": {
+    "number": "LD 1182",
+    "title": "An Act to Make Revisions to the Tax Increment Financing and Development District Laws",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0754&item=3&snum=131"
+   },
+   "2023-LD1289": {
+    "number": "LD 1289",
+    "title": "An Act to Facilitate Property Redevelopment and Encourage Affordable Housing by Allowing the Conveyance of Unfinished Commercial Condominium Units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0526&item=2&snum=131"
+   },
+   "2023-LD1294": {
+    "number": "LD 1294",
+    "title": "An Act Regarding the Ordinances Governing Residential Units Located in Buildings in a Location Zoned for Commercial Use",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0819&item=3&snum=131"
+   },
+   "2023-LD1353": {
+    "number": "LD 1353",
+    "title": "An Act to Require the Technical Building Codes and Standards Board to Adopt the Canadian Standards Association Standard for Residential Mechanical Ventilation Systems as an Alternative Standard Under the Maine Uniform Building and Energy Code",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0867&item=3&snum=131"
+   },
+   "2023-LD1490": {
+    "number": "LD 1490",
+    "title": "An Act to Reduce Rental Housing Costs by Limiting Additional Fees at or Prior to the Commencement of Tenancy",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0945&item=5&snum=131"
+   },
+   "2023-LD1505": {
+    "number": "LD 1505",
+    "title": "An Act to Amend the Maine Cooperative Affordable Housing Ownership Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0960&item=3&snum=131"
+   },
+   "2023-LD1706": {
+    "number": "LD 1706",
+    "title": "An Act to Clarify Statewide Laws Regarding Affordable Housing and Accessory Dwelling Units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131"
+   },
+   "2023-LD1710": {
+    "number": "LD 1710",
+    "title": "Resolve, to Establish the Commission to Improve Tenant-Landlord Relationships and Maximize the Use of Housing Vouchers",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1099&item=1&snum=131"
+   },
+   "2023-LD1721": {
+    "number": "LD 1721",
+    "title": "Resolve, to Establish a Plan to Provide Transitional Housing and to Support the Growth of Maine's Workforce",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0684&item=3&snum=131"
+   },
+   "2023-LD1844": {
+    "number": "LD 1844",
+    "title": "An Act to Support Emergency Housing Construction and Renovation Statewide by Creating a Matching Grant Program",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1176&item=6&snum=131"
+   },
+   "2023-LD1931": {
+    "number": "LD 1931",
+    "title": "An Act to Foster Stable and Affordable Home Ownership in Mobile Home Parks by Amending the Laws Relating to the Sale of Mobile Home Parks",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1239&item=3&snum=131"
+   },
+   "2023-LD1976": {
+    "number": "LD 1976",
+    "title": "An Act to Update the Growth Management Program Laws",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1267&item=1&snum=131"
+   },
+   "2023-LD2059": {
+    "number": "LD 2059",
+    "title": "An Act Regarding Processing of Applications Under the Natural Resources Protection Act to Ensure Consistency with Shoreland Zoning Laws",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1321&item=3&snum=131"
+   },
+   "2023-LD207": {
+    "number": "LD 207",
+    "title": "Resolve, Directing the Commissioner of Public Safety to Establish a Stakeholder Group to Examine the Responsibilities, Fees and Duties of the Technical Building Codes and Standards Board",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0128&item=3&snum=131"
+   },
+   "2023-LD2101": {
+    "number": "LD 2101",
+    "title": "An Act to Strengthen Shoreland Zoning Enforcement",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0894&item=4&snum=131"
+   },
+   "2023-LD2158": {
+    "number": "LD 2158",
+    "title": "Resolve, to Improve the Housing Voucher System and Reduce the Number of Voucher Expirations",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1382&item=3&snum=131"
+   },
+   "2023-LD2169": {
+    "number": "LD 2169",
+    "title": "Resolve, Directing the Office of Policy Innovation and the Future to Recommend Proposals to Support the Development of Attainable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0920&item=3&snum=131"
+   },
+   "2023-LD2209": {
+    "number": "LD 2209",
+    "title": "An Act to Increase the Cap on Bonds Issued by the Maine State Housing Authority to Reflect Current Housing Production Needs in the State",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1416&item=3&snum=131"
+   },
+   "2023-LD337": {
+    "number": "LD 337",
+    "title": "An Act to Amend the Law Governing the Regulation of Manufactured Housing to Increase Affordable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0211&item=3&snum=131"
+   },
+   "2023-LD475": {
+    "number": "LD 475",
+    "title": "An Act to Simplify and Clarify the Licensing of Assisted Housing Facilities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0292&item=3&snum=131"
+   },
+   "2023-LD490": {
+    "number": "LD 490",
+    "title": "An Act to Designate the Department of Health and Human Services as the Implementing Department of the Lead-safe Housing Registry",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0307&item=3&snum=131"
+   },
+   "2023-LD492": {
+    "number": "LD 492",
+    "title": "An Act to Repurpose Vacant Shopping Mall and Retail Space to Mixed-use Housing and Retail",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0309&item=5&snum=131"
+   },
+   "2023-LD596": {
+    "number": "LD 596",
+    "title": "An Act to Exempt Certain Conservation Lots from Municipal Subdivision Review",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0264&item=3&snum=131"
+   },
+   "2023-LD651": {
+    "number": "LD 651",
+    "title": "An Act to Amend the Standards for Manufactured Housing to Comply with United States Department of Housing and Urban Development Standards",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0268&item=3&snum=131"
+   },
+   "2023-LD654": {
+    "number": "LD 654",
+    "title": "Resolve, Directing the Office of Policy Innovation and the Future to Study Methods to Encourage the Development of Accessory Dwelling Units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0271&item=5&snum=131"
+   },
+   "2023-LD724": {
+    "number": "LD 724",
+    "title": "An Act to Increase Opportunities for the Development or Preservation of Low-income Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0282&item=3&snum=131"
+   },
+   "2023-LD772": {
+    "number": "LD 772",
+    "title": "An Act to Limit Retroactive Application of Land Use Ordinances to Pending Permit Applications That Propose Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0331&item=3&snum=131"
+   },
+   "2023-LD774": {
+    "number": "LD 774",
+    "title": "An Act to Require the Maine State Housing Authority to Report to the Legislature on the Housing Opportunities for Maine Fund",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0333&item=3&snum=131"
+   },
+   "2023-LD815": {
+    "number": "LD 815",
+    "title": "An Act to Provide Energy Efficiency Program [word withheld under the repository rules] and Assistance to Manufactured Housing Residents",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0504&item=3&snum=131"
+   },
+   "2023-LD830": {
+    "number": "LD 830",
+    "title": "Resolve, Directing the Maine Community College System to Study Providing On-campus Housing on All Campuses",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0519&item=2&snum=131"
+   },
+   "2023-LD9": {
+    "number": "LD 9",
+    "title": "An Act to Establish Processing Time Limits for Permit by Rule Applications Under the Site Location of Development Laws",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0013&item=3&snum=131"
+   },
+   "2023-LD975": {
+    "number": "LD 975",
+    "title": "An Act to Align Maine's Elevator Safety Laws with Maine Uniform Building and Energy Code Standards",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0622&item=3&snum=131"
+   },
+   "2025-LD1": {
+    "number": "LD 1",
+    "title": "An Act to Increase Storm Preparedness for Maine's Communities, Homes and Infrastructure",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0029&item=3&snum=132"
+   },
+   "2025-LD1016": {
+    "number": "LD 1016",
+    "title": "An Act to Establish the Manufactured Housing Community and Mobile Home Park Preservation and Assistance Fund",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0433&item=6&snum=132"
+   },
+   "2025-LD1041": {
+    "number": "LD 1041",
+    "title": "An Act to Preserve Affordability in Publicly Assisted Housing Developments",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0670&item=3&snum=132"
+   },
+   "2025-LD1106": {
+    "number": "LD 1106",
+    "title": "An Act to Provide Funds for the Redevelopment of the Island Nursing Home in Hancock County into Affordable Senior Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0725&item=5&snum=132"
+   },
+   "2025-LD1143": {
+    "number": "LD 1143",
+    "title": "An Act to Update Language on Setback Variances for Single-family Dwellings",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0474&item=3&snum=132"
+   },
+   "2025-LD1145": {
+    "number": "LD 1145",
+    "title": "An Act to Protect Residents Living in Mobile Home Parks",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0477&item=6&snum=132"
+   },
+   "2025-LD1170": {
+    "number": "LD 1170",
+    "title": "An Act to Make the Maine Redevelopment Land Bank Authority Responsible for the Transfer and Development of State-owned Surplus Land",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0775&item=3&snum=132"
+   },
+   "2025-LD1184": {
+    "number": "LD 1184",
+    "title": "An Act to Require Municipal Reporting on Residential Building Permits, Dwelling Units Permitted and Demolished and Certificates of Occupancy Issued",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0789&item=7&snum=132"
+   },
+   "2025-LD1246": {
+    "number": "LD 1246",
+    "title": "Resolve, Directing the Department of Economic and Community Development to Convene a Working Group to Review the Process of Setting Impact Fees",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0821&item=3&snum=132"
+   },
+   "2025-LD128": {
+    "number": "LD 128",
+    "title": "An Act to Support Permitting of Certain Multifamily Housing Developments Under the Site Location of Development Laws",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0057&item=3&snum=132"
+   },
+   "2025-LD1287": {
+    "number": "LD 1287",
+    "title": "An Act to Support Workforce Development by Establishing the Housing Stability Fund",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0516&item=6&snum=132"
+   },
+   "2025-LD1375": {
+    "number": "LD 1375",
+    "title": "Resolve, to Establish a Working Group to Address Regulatory Barriers to Housing Construction",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0569&item=3&snum=132"
+   },
+   "2025-LD1453": {
+    "number": "LD 1453",
+    "title": "Resolve, to Establish the Housing Production Innovation Working Group",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0594&item=3&snum=132"
+   },
+   "2025-LD146": {
+    "number": "LD 146",
+    "title": "An Act to Increase the Maximum Amount of the Historic Property Rehabilitation Tax Credit That May be Taken in a Year",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0082&item=3&snum=132"
+   },
+   "2025-LD1471": {
+    "number": "LD 1471",
+    "title": "An Act to Require Energy Efficiency Disclosure Statements for Certain Rental Housing in the State",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0963&item=3&snum=132"
+   },
+   "2025-LD1498": {
+    "number": "LD 1498",
+    "title": "An Act to Address Maine's Housing Crisis by Limiting Municipal Impact Fees on Housing Development",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0982&item=6&snum=132"
+   },
+   "2025-LD1500": {
+    "number": "LD 1500",
+    "title": "An Act to Establish the Maine Community Development Financial Institution Fund to Support Small Businesses, Rural Economic Development and Affordable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0984&item=7&snum=132"
+   },
+   "2025-LD1562": {
+    "number": "LD 1562",
+    "title": "An Act Regarding Municipal Road Standards",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1020&item=3&snum=132"
+   },
+   "2025-LD1681": {
+    "number": "LD 1681",
+    "title": "An Act to Consider Municipal Shelter Facilities and Housing Projects Essential for Public Health, Welfare and Safety by Updating the Definition of \"Public Service Infrastructure\"",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1116&item=3&snum=132"
+   },
+   "2025-LD1723": {
+    "number": "LD 1723",
+    "title": "An Act to Amend the Laws Governing Manufactured Housing Communities to Prevent Excessive Rent and Fees Increases",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1150&item=3&snum=132"
+   },
+   "2025-LD1751": {
+    "number": "LD 1751",
+    "title": "An Act to Improve the Growth Management Program Laws",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1169&item=3&snum=132"
+   },
+   "2025-LD1755": {
+    "number": "LD 1755",
+    "title": "An Act to Increase the Maine Historic Property Rehabilitation Tax Credit in Rural Areas",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1173&item=3&snum=132"
+   },
+   "2025-LD1765": {
+    "number": "LD 1765",
+    "title": "An Act to Ensure Affordability and Stability in Residential Housing and in Manufactured Housing Communities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1184&item=3&snum=132"
+   },
+   "2025-LD1768": {
+    "number": "LD 1768",
+    "title": "An Act to Protect Residents of Mobile Home Parks by Amending the Real Estate Transfer Tax",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0686&item=3&snum=132"
+   },
+   "2025-LD1783": {
+    "number": "LD 1783",
+    "title": "An Act to Clarify Municipal Affordable Housing Tax Increment Financing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1194&item=3&snum=132"
+   },
+   "2025-LD1829": {
+    "number": "LD 1829",
+    "title": "An Act to Build Housing for Maine Families and Attract Workers to Maine Businesses by Amending the Laws Governing Housing Density",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1224&item=3&snum=132"
+   },
+   "2025-LD1999": {
+    "number": "LD 1999",
+    "title": "An Act to Exclude Agricultural Leases from the Definition of \"Subdivision\" Under the Planning and Land Use Regulation Laws",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0812&item=3&snum=132"
+   },
+   "2025-LD2039": {
+    "number": "LD 2039",
+    "title": "Resolve, Regarding Legislative Review of Portions of Chapter 1: Fee Schedule, a Major Substantive Rule of the Department of Agriculture, Conservation and Forestry, Maine Land Use Planning Commission",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1369&item=3&snum=132"
+   },
+   "2025-LD2057": {
+    "number": "LD 2057",
+    "title": "An Act to Support Rehabilitation and Development of Affordable Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0844&item=4&snum=132"
+   },
+   "2025-LD2079": {
+    "number": "LD 2079",
+    "title": "An Act to Amend the Laws Governing Municipal Reporting on Residential Buildings",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1394&item=3&snum=132"
+   },
+   "2025-LD2116": {
+    "number": "LD 2116",
+    "title": "An Act to Extend the Sunset Date of the Affordable Housing Income Tax Credit",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1431&item=3&snum=132"
+   },
+   "2025-LD2127": {
+    "number": "LD 2127",
+    "title": "An Act to Increase the Cap on Bonds Issued by the Maine State Housing Authority to Reflect Current Housing Production Needs in the State",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0813&item=3&snum=132"
+   },
+   "2025-LD2149": {
+    "number": "LD 2149",
+    "title": "An Act to Protect Affordability in Mobile Home Parks and Manufactured Housing Communities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0867&item=5&snum=132"
+   },
+   "2025-LD2173": {
+    "number": "LD 2173",
+    "title": "An Act to Update the Laws Regarding Housing Developments and Accessory Dwelling Units",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
+   },
+   "2025-LD2223": {
+    "number": "LD 2223",
+    "title": "An Act to Increase Funding for Construction Plan Reviews and Clarify Rule-making Authority for Municipal Reviews of Development",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1498&item=3&snum=132"
+   },
+   "2025-LD2224": {
+    "number": "LD 2224",
+    "title": "An Act to Reduce Certain Costs Associated with Residential Construction",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0907&item=3&snum=132"
+   },
+   "2025-LD2225": {
+    "number": "LD 2225",
+    "title": "An Act to Support Municipal Enforcement of Residential Construction Laws, Codes and Regulations",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0908&item=8&snum=132"
+   },
+   "2025-LD2231": {
+    "number": "LD 2231",
+    "title": "An Act to Support Owners of Manufactured Housing, Mobile Homes and Tiny Homes",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1506&item=4&snum=132"
+   },
+   "2025-LD364": {
+    "number": "LD 364",
+    "title": "Resolve, Directing the Maine Office of Community Affairs to Submit Legislation and Take Other Actions to Effectuate the Transition of Responsibility for Regulating Manufactured Housing Communities and the Construction and Installation of Manufactured Homes from the Manufactured Housing Board to the Maine Office of Community Affairs",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0156&item=3&snum=132"
+   },
+   "2025-LD398": {
+    "number": "LD 398",
+    "title": "An Act to Amend the Definition of \"Transient Occupancy\" in the Laws Governing the Maine Land Use Planning Commission",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0252&item=3&snum=132"
+   },
+   "2025-LD413": {
+    "number": "LD 413",
+    "title": "An Act Regarding Disclosure by Sellers of Residential Real Property of Notices of Shoreland Zoning Ordinance Violations",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0267&item=3&snum=132"
+   },
+   "2025-LD427": {
+    "number": "LD 427",
+    "title": "An Act to Regulate Municipal Parking Space Minimums",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0281&item=6&snum=132"
+   },
+   "2025-LD545": {
+    "number": "LD 545",
+    "title": "An Act to Exempt a Person Making Electrical Installations in the Person's Existing Bona Fide Personal Abode from Licensing and Permitting Requirements",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0364&item=3&snum=132"
+   },
+   "2025-LD546": {
+    "number": "LD 546",
+    "title": "Resolve, to Require the Preparation of Preapproved Building Types",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0365&item=3&snum=132"
+   },
+   "2025-LD554": {
+    "number": "LD 554",
+    "title": "An Act to Encourage Resident-owned Communities and Preserve Affordable Housing Through Tax Deductions",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0211&item=3&snum=132"
+   },
+   "2025-LD556": {
+    "number": "LD 556",
+    "title": "An Act to Preserve Heating and Energy Choice by Prohibiting a Municipality from Prohibiting a Particular Energy System or Energy Distributor",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0218&item=2&snum=132"
+   },
+   "2025-LD65": {
+    "number": "LD 65",
+    "title": "An Act to Update the Definition of \"Coastal Wetlands\" Under the Natural Resources Protection Act and the Mandatory Shoreland Zoning Laws",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0029&item=3&snum=132"
+   },
+   "2025-LD731": {
+    "number": "LD 731",
+    "title": "An Act to Prohibit Municipalities from Barring the Creation of Homeless Shelters",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0473&item=3&snum=132"
+   },
+   "2025-LD733": {
+    "number": "LD 733",
+    "title": "Resolve, to Require the Maine State Housing Authority to Submit a Report on the Pilot Project to Improve Access to Credit for Low-income Individuals",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0475&item=3&snum=132"
+   },
+   "2025-LD870": {
+    "number": "LD 870",
+    "title": "An Act Regarding the Membership of the Maine Land Use Planning Commission",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0556&item=3&snum=132"
+   },
+   "2025-LD901": {
+    "number": "LD 901",
+    "title": "Resolve, Directing the Maine Redevelopment Land Bank Authority to Take Appropriate Actions to Identify Opportunities for the Beneficial Reuse of the Buildings and Land Commonly Known as the Bangor Mall",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0390&item=3&snum=132"
+   },
+   "2025-LD907": {
+    "number": "LD 907",
+    "title": "An Act to Amend the Law Governing Zoning Ordinance Variances for Persons with Permanent Disabilities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0396&item=3&snum=132"
+   },
+   "2025-LD916": {
+    "number": "LD 916",
+    "title": "An Act to Promote Investment in Housing",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0581&item=3&snum=132"
+   },
+   "2025-LD945": {
+    "number": "LD 945",
+    "title": "An Act to Amend the Laws Governing the Powers and Responsibilities of the Maine Redevelopment Land Bank Authority",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0610&item=3&snum=132"
+   },
+   "2025-LD949": {
+    "number": "LD 949",
+    "title": "An Act to Clarify Licensing Jurisdiction for Manufactured Housing Communities",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0614&item=5&snum=132"
+   },
+   "2025-LD970": {
+    "number": "LD 970",
+    "title": "An Act to Support Affordable Housing Development",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0630&item=3&snum=132"
+   },
+   "2025-LD979": {
+    "number": "LD 979",
+    "title": "Resolve, Regarding Legislative Review of Chapter 113: Assisted Housing Programs Licensing Rule, a Late-filed Major Substantive Rule of the Department of Health and Human Services",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0639&item=3&snum=132"
+   },
+   "2025-LD997": {
+    "number": "LD 997",
+    "title": "An Act to Allow Residential Use Development in Commercial Districts",
+    "screened_by": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)",
+    "verdict": "read",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T22:40:59Z",
+    "bills": [
+     "2025-LD997",
+     "2025-LD427",
+     "2023-LD9",
+     "2023-LD1976",
+     "2025-LD1751",
+     "2025-LD2223",
+     "2025-LD546",
+     "2025-LD545",
+     "2025-LD556",
+     "2025-LD731",
+     "2025-LD1562",
+     "2025-LD2079",
+     "2025-LD1755",
+     "2025-LD146",
+     "2023-LD975",
+     "2023-LD1182",
+     "2025-LD1"
+    ],
+    "why": "passed bills whose titles may touch housing supply levers (commercial-to-residential, parking minimums, permit clocks, growth management, plan review, building types, energy and electrical rules, shelters, road standards, building reporting, historic rehabilitation credit, TIF, storm rules)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's chaptered texts on legislature.maine.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "ME-LD1829-2025",
+   "law": "LD 1829 (2025), An Act to Build Housing for Maine Families and Attract Workers to Maine Businesses, as amended by LD 2173 (2026)",
+   "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+   "session_law": "LD 1829 (2025), P.L. 2025 ch. 385",
+   "status": "enacted",
+   "enacted": "2025-06-20",
+   "effective_date": "2027-07-01",
+   "effective_basis": "Approved 2025-06-20 and assigned chapter 385 (a public law, not an emergency); in force from 2025-09-24, the date to which ch. 733 makes its changes to ch. 385 retroactive. Sec. 23 first applied the act to municipalities whose officers enact ordinances from July 1, 2026 and to the rest from July 1, 2027; ch. 733 Sec. 25 strikes the first group (struck words shown only by the strike marks of the chaptered PDF), so the act applies to every municipality beginning July 1, 2027, the date used here. Sec. 26's general July 1, 2027 date does not reach ch. 385, so the date rests on Sec. 25 alone; the strike marks were read again independently at review and show the struck words run from the first municipalities through the words all other, leaving the act to apply to municipalities beginning July 1, 2027.",
+   "reach": "every municipality in Maine, for any area where residential uses are allowed, including as a conditional use; lots under the state minimum lot size law for subsurface wastewater (Title 12, chapter 423-A) are excepted, and LD 2173 adds a Lewiston and Auburn watershed exception and lets a town exempt coastal barrier, flood hazard and sand dune lots (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "lot_size_cap",
+    "missing_middle",
+    "adu",
+    "approval_process"
+   ],
+   "treatment": "applied",
+   "reading": "Where homes are allowed, a municipality must allow at least 3 dwelling units per lot, and at least 4 in a designated growth area or on a lot with public water and public sewer. On lots with public water and sewer it may not require a minimum lot size over 5,000 square feet in growth areas or 10,000 square feet outside them, and in growth areas without public sewer not over 20,000 square feet. It also bars planning board approval for ADUs or solely because a project has 4 or fewer units in one structure, and lets ADUs be built without the owner living on the lot.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "b4c610b031ed640d57cae1c748ea7b287cf071e4b220d53ac177b715b1f279dd",
+    "text_path": "bills/sources/ME_2025_LD2173.txt",
+    "text_sha256": "766f07c2f46b220c3b991e73f03bb5537ecf77796539b3a94f51b10c8c8bbda0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "three units per lot",
+     "citation": {
+      "page": 4,
+      "line": 22,
+      "page_end": 4,
+      "line_end": 22,
+      "quote": "A. At least 3 dwelling units, attached or detached, inclusive of accessory dwelling"
+     }
+    },
+    {
+     "what": "cap in growth areas",
+     "citation": {
+      "page": 5,
+      "line": 11,
+      "page_end": 5,
+      "line_end": 11,
+      "quote": "that exceeds 5,000 square feet and may not require more than 1,250 square"
+     }
+    },
+    {
+     "what": "cap outside growth areas",
+     "citation": {
+      "page": 5,
+      "line": 16,
+      "page_end": 5,
+      "line_end": 16,
+      "quote": "minimum lot size that exceeds 10,000 square feet and may not require more than"
+     }
+    },
+    {
+     "what": "application section amended",
+     "citation": {
+      "page": 6,
+      "line": 41,
+      "page_end": 6,
+      "line_end": 41,
+      "quote": "Sec. 25. PL 2025, c. 385, §23 is amended to read:"
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "lot-size-cap",
+    "value": "me_ld1829"
+   },
+   "model_lever": "lot_size_cap",
+   "register_id": "ME-LD1829-2025",
+   "also_counts": "The variant runs the minimum lot size caps as rewritten by LD 2173 (5,000 square feet on lots with public water and public sewer in growth areas, 10,000 on such lots outside them). Not run by any variant: the per unit density limits (1,250 square feet per unit for the first 4 units in growth areas; 10,000 for the first unit and 20,000 for the first 2 units in one structure outside them), the 20,000 square foot cap on growth area lots without public sewer, three units per lot where housing is allowed and four in growth areas or on lots with public water and sewer, ADU changes (no owner residence rule, ADUs beside 2-unit and 3-unit buildings), no planning board approval for ADUs or solely because a project has 4 or fewer units in one structure, and a subdivision threshold for units in structures raised from 3 to 5. Likely bias for those parts: down. The Lewiston and Auburn watershed exception and the coastal lots a town may exempt are not removed from the covered share: likely bias up, small."
+  },
+  {
+   "id": "ME-LD2173-2026",
+   "law": "LD 2173 (2026), An Act to Update the Laws Regarding Housing Developments and Accessory Dwelling Units",
+   "citation": "P.L. 2026, ch. 733 (LD 2173, H.P. 1461); amends 25 M.R.S. sec. 2463-B, 30-A M.R.S. secs. 4360, 4364, 4364-A, 4364-B, 4364-D and 4364-E, and P.L. 2025 chs. 288, 374 and 385",
+   "session_law": "LD 2173 (2026), P.L. 2026 ch. 733",
+   "status": "enacted",
+   "enacted": "2026-04-16",
+   "effective_date": "2027-07-01",
+   "effective_basis": "Approved 2026-04-16 and assigned chapter 733 (not an emergency). Sec. 26: the act applies to municipalities beginning July 1, 2027; its amendments of P.L. 2025 chs. 288, 374 and 385 are retroactive to September 24, 2025.",
+   "reach": "every municipality in Maine (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use",
+    "adu",
+    "lot_size_cap"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Rewrites LD 1829's lot size caps (10,000 square feet on sewered lots outside growth areas, 20,000 in growth areas without public sewer), bars rate of growth ordinances in growth areas from limiting permits for affordable housing or setting fewer permits than 105% of the ten-year mean, limits LD 1829's ADUs beside multi-unit buildings to 2-unit and 3-unit buildings, and caps the affordable housing height bonus at 55 feet; it applies to municipalities from July 1, 2027 (struck and added words read from the marks of the chaptered PDF).",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "b4c610b031ed640d57cae1c748ea7b287cf071e4b220d53ac177b715b1f279dd",
+    "text_path": "bills/sources/ME_2025_LD2173.txt",
+    "text_sha256": "766f07c2f46b220c3b991e73f03bb5537ecf77796539b3a94f51b10c8c8bbda0",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "lot size cap without public sewer",
+     "citation": {
+      "page": 5,
+      "line": 20,
+      "page_end": 5,
+      "line_end": 20,
+      "quote": "municipal ordinance may not require a minimum lot size that exceeds 20,000 square"
+     }
+    },
+    {
+     "what": "affordable housing in growth ordinances",
+     "citation": {
+      "page": 2,
+      "line": 28,
+      "page_end": 2,
+      "line_end": 28,
+      "quote": "C-1. The ordinance does not restrict the number of building permits or require a"
+     }
+    },
+    {
+     "what": "retroactivity",
+     "citation": {
+      "page": 7,
+      "line": 13,
+      "page_end": 7,
+      "line_end": 13,
+      "quote": "288, 374 and 385 apply retroactively to September 24, 2025."
+     }
+    }
+   ],
+   "reason": "Its lot size terms are run inside the LD 1829 line; its other parts (rate of growth ordinances in growth areas must allow at least 105% of the ten-year mean of total permits, may not limit permits for affordable housing and may not cap a project below 35% of the area's permits; ADUs beside multi-unit buildings narrowed to 2-unit and 3-unit buildings; a 55-foot limit on the affordable housing height bonus; new exceptions) have no model lever. Likely bias: down (small: fewer growth caps in towns that use them).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD1706-2023",
+   "law": "LD 1706 (2023), An Act to Clarify Statewide Laws Regarding Affordable Housing and Accessory Dwelling Units",
+   "citation": "P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
+   "session_law": "LD 1706 (2023), P.L. 2023 ch. 192",
+   "status": "enacted",
+   "enacted": "2023-06-16",
+   "effective_date": "2023-06-16",
+   "effective_basis": "Emergency act, in force when approved (2023-06-16, chapter 192). It sets the date municipalities must apply the rules: January 1, 2024 where the municipal officers enact ordinances, July 1, 2024 for all others.",
+   "reach": "every municipality in Maine (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "missing_middle",
+    "adu"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Moves the start of the 2022 units per lot and ADU rules to January 1, 2024 (towns whose officers enact ordinances) or July 1, 2024, and extends them to areas where homes are a conditional use. As restated in the act, a municipality must allow two units on a vacant lot (four in a growth area or on a sewered lot without a comprehensive plan), up to two more units on a lot with one home, and an accessory dwelling unit beside a single-family home.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "3f88f0888705086c5be45c93f8cd79d1d062ad68192230c3865e4011c1914226",
+    "text_path": "bills/sources/ME_2023_LD1706.txt",
+    "text_sha256": "9f74a477889a6d94a66f5fa393cda88a63abbe0d8377bfa3813493bad3c7ef93",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "units per lot",
+     "citation": {
+      "page": 2,
+      "line": 43,
+      "page_end": 2,
+      "line_end": 43,
+      "quote": "shall allow up to 4 dwelling units per lot if that lot"
+     }
+    },
+    {
+     "what": "ADU",
+     "citation": {
+      "page": 3,
+      "line": 40,
+      "page_end": 3,
+      "line_end": 40,
+      "quote": "allow an accessory dwelling unit to be located on the same lot"
+     }
+    },
+    {
+     "what": "implementation date",
+     "citation": {
+      "page": 2,
+      "line": 17,
+      "page_end": 2,
+      "line_end": 17,
+      "quote": "B. July 1, 2024 for all other municipalities."
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 5,
+      "line": 16,
+      "page_end": 5,
+      "line_end": 16,
+      "quote": "takes effect when approved."
+     }
+    }
+   ],
+   "reason": "The model runs ADU and units per lot rules only as scenario levers; no variant carries Maine's own law. Likely bias: down (rules applied from 2024 are only partly in the 2023 to 2025 start years).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD997-2025",
+   "law": "LD 997 (2025), An Act to Allow Residential Use Development in Commercial Districts",
+   "citation": "P.L. 2025, ch. 364 (LD 997, H.P. 644); enacts 30-A M.R.S. sec. 4364-D (reallocated as sec. 4364-E), repeals sec. 4364-C(3)",
+   "session_law": "LD 997 (2025), P.L. 2025 ch. 364",
+   "status": "enacted",
+   "enacted": "2025-06-18",
+   "effective_date": "2027-07-01",
+   "effective_basis": "Approved 2025-06-18 and assigned chapter 364 (not an emergency); its subsection 7 requires municipalities to comply beginning July 1, 2027.",
+   "reach": "every municipality in Maine, for buildings in areas zoned for commercial use (statewide); areas allowing industrial uses excluded by LD 2173",
+   "mandate": "mandate",
+   "levers": [
+    "commercial_by_right"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipality must allow residential units within buildings in areas zoned for commercial use, including vacant retail, unless flooding or other hazards make a building unfit, but may limit the number of units, require ground floor commercial use and set siting and design rules that do not cause unreasonable costs or delays.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0644&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "bc36dea5afa17d577d5a85e2ed497c8959081f844c344104436f1f9fb30b11d8",
+    "text_path": "bills/sources/ME_2025_LD997.txt",
+    "text_sha256": "248c0c499932930133eb966041a5356e64a5132915376dc412032c4824058fa1",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the mandate",
+     "citation": {
+      "page": 1,
+      "line": 14,
+      "page_end": 1,
+      "line_end": 14,
+      "quote": "A municipality shall allow residential units within buildings located in an area zoned"
+     }
+    },
+    {
+     "what": "unit limits allowed",
+     "citation": {
+      "page": 1,
+      "line": 25,
+      "page_end": 1,
+      "line_end": 25,
+      "quote": "may establish standards that limit the number of"
+     }
+    },
+    {
+     "what": "compliance date",
+     "citation": {
+      "page": 2,
+      "line": 12,
+      "page_end": 2,
+      "line_end": 12,
+      "quote": "7. Implementation. A municipality must comply with the requirements of this section"
+     }
+    }
+   ],
+   "reason": "The model's commercial by-right variant carries only Florida's law; no variant carries Maine's. Towns may still cap units, require ground floor commerce and set siting rules. Likely bias: down (homes in commercial zones from the middle of 2027).",
+   "bias": "down",
+   "register_id": "ME-LD997-2025"
+  },
+  {
+   "id": "ME-LD427-2025",
+   "law": "LD 427 (2025), An Act to Regulate Municipal Parking Space Minimums",
+   "citation": "P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
+   "session_law": "LD 427 (2025), P.L. 2025 ch. 374",
+   "status": "enacted",
+   "enacted": "2025-06-20",
+   "effective_date": "2027-07-01",
+   "effective_basis": "Approved 2025-06-20 and assigned chapter 374 (not an emergency). LD 2173 (ch. 733) Sec. 24 adds an application section: the act applies to municipalities beginning July 1, 2027.",
+   "reach": "every municipality in Maine, for residential development in a designated growth area (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "parking"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipality may not require more than one off-street parking space per home for residential development in a designated growth area, and must let developers meet parking rules with off-site parking within 0.25 miles.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0281&item=6&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "b611ebcb5f5fe1356c5ff6ea30e949548cf0b7d77e61221da87caec705ae3b27",
+    "text_path": "bills/sources/ME_2025_LD427.txt",
+    "text_sha256": "872959a5e584525f760dbcee7fc36e37783cf0a0c7f46f6f80bdc2e35bdffecf",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the cap",
+     "citation": {
+      "page": 1,
+      "line": 16,
+      "page_end": 1,
+      "line_end": 16,
+      "quote": "municipality may not require more than one off-street parking space per dwelling unit for"
+     }
+    },
+    {
+     "what": "off-site parking",
+     "citation": {
+      "page": 1,
+      "line": 22,
+      "page_end": 1,
+      "line_end": 22,
+      "quote": "developer to satisfy municipal parking requirements through off-site parking agreements"
+     }
+    }
+   ],
+   "reason": "The model runs parking caps only as a scenario lever; no variant carries Maine's law. Likely bias: down (lower parking minimums in growth areas from the middle of 2027).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD1498-2025",
+   "law": "LD 1498 (2025), An Act to Address Maine's Housing Crisis by Limiting Municipal Impact Fees on Housing Development",
+   "citation": "P.L. 2025, ch. 480 (LD 1498, H.P. 982); amends 30-A M.R.S. sec. 4354",
+   "session_law": "LD 1498 (2025), P.L. 2025 ch. 480",
+   "status": "enacted",
+   "enacted": "2025-07-01",
+   "effective_date": "2025",
+   "effective_basis": "Approved 2025-07-01 and assigned chapter 480 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "every municipality that imposes impact fees or off-site improvement requirements (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipality must publish how it decides that a development needs an infrastructure improvement and how the developer's share is set, show the fee is proportionate to the development's use, and encumber fee money within 360 days.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0982&item=6&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "e071b91df59694ff748ec0a4c95ef91ccbbba03c7abef53625fdbfbe38a77441",
+    "text_path": "bills/sources/ME_2025_LD1498.txt",
+    "text_sha256": "b475456c54360d3c465fd1b79d3fca5b0109e8aaee524ca148934895e890a93f",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "policy document",
+     "citation": {
+      "page": 1,
+      "line": 20,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "a policy document, accessible at the office of the municipality"
+     }
+    },
+    {
+     "what": "proportionality",
+     "citation": {
+      "page": 1,
+      "line": 32,
+      "page_end": 1,
+      "line_end": 32,
+      "quote": "improvement and proportionate to the development's use of the infrastructure"
+     }
+    }
+   ],
+   "reason": "Rules on how impact fees are set and spent, not a cut in fees; the model has no lever for them. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD2223-2026",
+   "law": "LD 2223 (2026), An Act to Increase Funding for Construction Plan Reviews",
+   "citation": "P.L. 2026, ch. 658 (LD 2223); amends 25 M.R.S. secs. 2448-A and 2450 and 32 M.R.S. sec. 1377",
+   "session_law": "LD 2223 (2026), P.L. 2026 ch. 658",
+   "status": "enacted",
+   "enacted": "2026-04-13",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-13 and assigned chapter 658 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "construction projects subject to State Fire Marshal plan review, which excludes most one-family and two-family homes (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "fees"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Raises the State Fire Marshal's plan review fee for new construction, reconstruction, repairs and renovations from 1.5/10 to 1/5 of 1% of the cost of the reviewed work, and lets registered municipalities review fire sprinkler plans.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1498&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "05f691e81b3084fa73bfcac067a074924ebb7a1ef1476558d1fc28d87b9e78c2",
+    "text_path": "bills/sources/ME_2025_LD2223.txt",
+    "text_sha256": "4e6e39a6dfaf883d96c3654831f23e6a1bcfe4abcc35d0421a7c6f28fec59eb4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the fee base",
+     "citation": {
+      "page": 2,
+      "line": 22,
+      "page_end": 2,
+      "line_end": 22,
+      "quote": "of 1% of the cost to construct or reconstruct the portion of the project"
+     }
+    }
+   ],
+   "reason": "A higher state plan review fee (from 0.15% to 0.2% of construction cost, read from the strike marks of the chaptered PDF); the model has no lever for state review fees. Likely bias: up (small: a fee increase on apartment buildings the path leaves out).",
+   "bias": "up"
+  },
+  {
+   "id": "ME-LD2224-2026",
+   "law": "LD 2224 (2026), An Act to Reduce Certain Costs Associated with Residential Construction",
+   "citation": "P.L. 2026, ch. 657 (LD 2224, S.P. 907); amends 10 M.R.S. sec. 9722(2); unallocated Secs. 2 to 5",
+   "session_law": "LD 2224 (2026), P.L. 2026 ch. 657",
+   "status": "enacted",
+   "enacted": "2026-04-13",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-13 and assigned chapter 657 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the Maine Uniform Building and Energy Code and state fire standards (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds an affordable housing expert to the building code board and directs it to start rulemaking by September 1, 2026 to remove the code's smoke and draft protection for elevator hoistway doors and two-way video in elevators, and sets up a study of sprinkler and small elevator costs.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0907&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "917a3cd24529367d05589170f32c8edae5fc5b3ecccf4db62f57b4ccc6480c7c",
+    "text_path": "bills/sources/ME_2025_LD2224.txt",
+    "text_sha256": "75c0eeaf1bb3bef63c0a95f32d86b9a83396a35038baad4813b94a7407171850",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rulemaking",
+     "citation": {
+      "page": 2,
+      "line": 22,
+      "page_end": 2,
+      "line_end": 22,
+      "quote": "initiate rulemaking to remove any requirements in the Maine Uniform"
+     }
+    }
+   ],
+   "reason": "Directs rulemaking to drop two elevator requirements from the building code and studies sprinkler costs; the model has no lever for building code costs, and the rule change is not yet made. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD2225-2026",
+   "law": "LD 2225 (2026), An Act to Support Municipal Enforcement of Residential Construction Laws, Codes and Regulations",
+   "citation": "P.L. 2026, ch. 736 (LD 2225); amends 10 M.R.S. sec. 9722(6)(B) and 30-A M.R.S. sec. 4451(3)",
+   "session_law": "LD 2225 (2026), P.L. 2026 ch. 736",
+   "status": "enacted",
+   "enacted": "2026-04-16",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-16 and assigned chapter 736 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the Maine Uniform Building and Energy Code and municipal code enforcement (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "modular_housing",
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds the ICC and Modular Building Institute 1200 standard for off-site construction to the standards the building code board adopts, adds training on industrialized housing for code officers, and starts a three-year regional code enforcement pilot.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0908&item=8&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "78b095a958a14ded5e266e19295c7b5ee08f7c48357edf38422f38160c2f8c46",
+    "text_path": "bills/sources/ME_2025_LD2225.txt",
+    "text_sha256": "f2e2bcce17e971cff73b6653784eb0c8311ce8f5201a8527c3a9dbedf1b040d2",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "off-site standard",
+     "citation": {
+      "page": 1,
+      "line": 22,
+      "page_end": 1,
+      "line_end": 22,
+      "quote": "International Code Council and Modular Building Institute 1200 Standard for"
+     }
+    }
+   ],
+   "reason": "Adds an off-site construction standard to the code's list and code officer training on factory-built homes; the model has no lever for them. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD128-2026",
+   "law": "LD 128 (2026), An Act to Support Permitting of Certain Multifamily Housing Developments Under the Site Location of Development Laws",
+   "citation": "P.L. 2026, ch. 554 (LD 128, S.P. 57); amends 38 M.R.S. secs. 482(5), 488(17), 488(19) and 489-E, enacts sec. 488(17-A)",
+   "session_law": "LD 128 (2026), P.L. 2026 ch. 554",
+   "status": "enacted",
+   "enacted": "2026-03-09",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-03-09 and assigned chapter 554 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the state Site Location of Development review of subdivisions and structures (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Treats lots for single detached buildings of up to 4 units, with or without one ADU, like single-family lots under the state site review law, so such subdivisions need state review only at 15 or more lots over 30 acres, and their built area is not counted toward the 3-acre and 20-acre thresholds.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0057&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "2e4bcef024ee6f5bc356835f12dae0a42075adf409178e1304e1231781aabd23",
+    "text_path": "bills/sources/ME_2025_LD128.txt",
+    "text_sha256": "412b141ac42afa677e1c1bf2dbf26c242ab0da4bb451bece1cb9993be5318e99",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the change",
+     "citation": {
+      "page": 3,
+      "line": 3,
+      "page_end": 3,
+      "line_end": 3,
+      "quote": "located within lots used solely for single detached residential housing structures containing"
+     }
+    }
+   ],
+   "reason": "Narrows when the state's own site review applies to housing; the model has no lever for state environmental review. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD970-2025",
+   "law": "LD 970 (2025), An Act to Support Affordable Housing Development",
+   "citation": "P.L. 2025, ch. 262 (LD 970); enacts 38 M.R.S. sec. 488(30)",
+   "session_law": "LD 970 (2025), P.L. 2025 ch. 262",
+   "status": "enacted",
+   "enacted": "2025-06-11",
+   "effective_date": "2025",
+   "effective_basis": "Approved 2025-06-11 and assigned chapter 262 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "developments already permitted under the state Site Location of Development law (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "New homes at a development already permitted under the state site law are exempt from new state review if the added cleared area stays within 40,000 square feet a year and 80,000 in total, buildings for more than 4 families use public water and sewer, and the permit's terms are kept.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0630&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "4d1ff30ad699d5f92fcca79d28a4169c77fabf262cea30acfe189a70acfde418",
+    "text_path": "bills/sources/ME_2025_LD970.txt",
+    "text_sha256": "f04cb9b10fba2ebbcb9a7090683d5806490d68e3f519a7aa718589f57b8ab5e5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the exemption",
+     "citation": {
+      "page": 1,
+      "line": 12,
+      "page_end": 1,
+      "line_end": 12,
+      "quote": "New construction of dwelling units at an existing development that has been permitted"
+     }
+    }
+   ],
+   "reason": "An exemption from state site review for added homes at permitted developments; the model has no lever for state environmental review. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD772-2024",
+   "law": "LD 772 (2024), An Act to Limit Retroactive Application of Land Use Ordinances to Pending Permit Applications That Propose Housing",
+   "citation": "P.L. 2023, ch. 598 (LD 772); enacts 30-A M.R.S. sec. 3007(7)",
+   "session_law": "LD 772 (2024), P.L. 2023 ch. 598",
+   "status": "enacted",
+   "enacted": "2024-04-09",
+   "effective_date": "2024",
+   "effective_basis": "Approved 2024-04-09 and assigned chapter 598 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "every municipality and municipal reviewing authority in Maine (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A municipality may not apply a land use ordinance proposed after a housing application was submitted and complete to that pending application, and may apply any ordinance retroactively only if it says so expressly.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0331&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "b57e1d43d7ca8d704684af58d78e9a3e5437ce41ab59ee2297c66abc41ee3f37",
+    "text_path": "bills/sources/ME_2023_LD772.txt",
+    "text_sha256": "1252a3cd6496ff22dd7f60758770471d537e778c4457f3bac87238c87b61fa10",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 16,
+      "page_end": 1,
+      "line_end": 16,
+      "quote": "not apply a land use ordinance with retroactive effect to a pending permit application"
+     }
+    }
+   ],
+   "reason": "A rule protecting pending housing applications from later ordinances; the model has no lever for it. Likely bias: none (a small effect, partly in the 2024 and 2025 permits).",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD9-2023",
+   "law": "LD 9 (2023), An Act to Establish Processing Time Limits for Permit by Rule Applications Under the Site Location of Development Laws",
+   "citation": "P.L. 2023, ch. 45 (LD 9); amends 38 M.R.S. sec. 344(2-A)(B)",
+   "session_law": "LD 9 (2023), P.L. 2023 ch. 45",
+   "status": "enacted",
+   "enacted": "2023-05-01",
+   "effective_date": "2023",
+   "effective_basis": "Approved 2023-05-01 and assigned chapter 45 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "permit by rule applications to the Department of Environmental Protection under the state Site Location of Development law (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The Department of Environmental Protection must decide a permit by rule application under the site law within 90 calendar days after accepting it, unless it sets a different period.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0013&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "6057fa910bf5b0e13a07d1673d07222a5911db37ebdc0e011427992dfdf3e6ea",
+    "text_path": "bills/sources/ME_2023_LD9.txt",
+    "text_sha256": "d4721013009ed251ee270dd778449f278a719c37e7f1f8359132902d6e410226",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the clock",
+     "citation": {
+      "page": 1,
+      "line": 18,
+      "page_end": 1,
+      "line_end": 18,
+      "quote": "subsection 7 within 90 calendar days after notifying the applicant of acceptance of the"
+     }
+    }
+   ],
+   "reason": "A state environmental permit clock, not a local permit clock; the model's approval clock variants carry other states' laws only. Likely bias: none (narrow, and in force through most of the start years).",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD975-2023",
+   "law": "LD 975 (2023), An Act to Align Maine's Elevator Safety Laws with Maine Uniform Building and Energy Code Standards",
+   "citation": "P.L. 2023, ch. 149 (LD 975); amends 32 M.R.S. sec. 15228(1)",
+   "session_law": "LD 975 (2023), P.L. 2023 ch. 149",
+   "status": "enacted",
+   "enacted": "2023-06-12",
+   "effective_date": "2023-06-12",
+   "effective_basis": "Emergency act, in force when approved (2023-06-12, chapter 149).",
+   "reach": "new buildings and additions with a passenger elevator (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "At least one passenger elevator in a new building or new addition must reach every story, as the building code defines a story, and fit a stretcher lying flat (the words replaced, all elevators reaching all levels, read from the strike marks of the chaptered PDF).",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0622&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "4543e7c88b7030557bb3f1c2a58c8ba71ce8d2029ceef434401781302913d3d0",
+    "text_path": "bills/sources/ME_2023_LD975.txt",
+    "text_sha256": "49f4386e5478386c9587c1f4bd5c2d121c1b121d013be997db38b2fd57638a13",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the stretcher rule",
+     "citation": {
+      "page": 1,
+      "line": 29,
+      "page_end": 1,
+      "line_end": 29,
+      "quote": "person on an ambulance stretcher in the fully supine position"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 2,
+      "line": 3,
+      "page_end": 2,
+      "line_end": 3,
+      "quote": "takes effect when approved."
+     }
+    }
+   ],
+   "reason": "An elevator rule for new buildings; the model has no lever for building code costs. Likely bias: none (in force through the start years).",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD1353-2023",
+   "law": "LD 1353 (2023), An Act to Require the Technical Building Codes and Standards Board to Adopt the Canadian Standards Association Standard for Residential Mechanical Ventilation Systems",
+   "citation": "P.L. 2023, ch. 292 (LD 1353); amends 10 M.R.S. sec. 9722(6)",
+   "session_law": "LD 1353 (2023), P.L. 2023 ch. 292",
+   "status": "enacted",
+   "enacted": "2023-06-23",
+   "effective_date": "2023",
+   "effective_basis": "Approved 2023-06-23 and assigned chapter 292 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the Maine Uniform Building and Energy Code (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The building code board must adopt the Canadian residential ventilation standard as an alternative way to meet the code's ventilation rule for low-rise homes by December 1, 2023.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0867&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "5374718f92041d47d7b27ad4cfd3fa5ee1c285bbfd2ce23d2a349f3812c08fcd",
+    "text_path": "bills/sources/ME_2023_LD1353.txt",
+    "text_sha256": "57e565cbfff0e2ef45b20b65c37245b2ef5a3d6e7948c8f94b4ecd05cc88c565",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 33,
+      "page_end": 1,
+      "line_end": 33,
+      "quote": "No later than December 1, 2023, adopt the standards set forth in the Canadian"
+     }
+    }
+   ],
+   "reason": "An optional ventilation path under the building code; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD651-2023",
+   "law": "LD 651 (2023), An Act to Amend the Standards for Manufactured Housing to Comply with United States Department of Housing and Urban Development Standards",
+   "citation": "P.L. 2023, ch. 117 (LD 651); amends 30-A M.R.S. sec. 4358(1)(A)(1)",
+   "session_law": "LD 651 (2023), P.L. 2023 ch. 117",
+   "status": "enacted",
+   "enacted": "2023-06-01",
+   "effective_date": "2023",
+   "effective_basis": "Approved 2023-06-01 and assigned chapter 117 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the state definition of manufactured housing used in municipal zoning (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Newer mobile homes that municipalities must treat as manufactured housing now include units 8 body feet or more wide and either 40 body feet or more long or, erected on site, 320 square feet or more, in place of 14 feet wide and 750 square feet (old figures read from the strike marks of the chaptered PDF).",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0268&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "d98406b67d7f9cdd2d0fdff6c2c77802763bf5828dd0a2f8acfd7cc4ecc772cc",
+    "text_path": "bills/sources/ME_2023_LD651.txt",
+    "text_sha256": "1618a92a9f0cf12db2d96a970dc2eca2eb02e79839895a76f046895ed57510e4",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the size change",
+     "citation": {
+      "page": 1,
+      "line": 17,
+      "page_end": 1,
+      "line_end": 17,
+      "quote": "8 body feet or more in width and 40 body feet or more in"
+     }
+    }
+   ],
+   "reason": "Manufactured homes are outside the permit measure, and the model's manufactured housing lever is not run for any state's own law. Likely bias: none for permits.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD337-2024",
+   "law": "LD 337 (2024), An Act to Amend the Law Governing the Regulation of Manufactured Housing to Increase Affordable Housing",
+   "citation": "P.L. 2023, ch. 552 (LD 337); amends 30-A M.R.S. sec. 4358(2)",
+   "session_law": "LD 337 (2024), P.L. 2023 ch. 552",
+   "status": "enacted",
+   "enacted": "2024-03-19",
+   "effective_date": "2024",
+   "effective_basis": "Approved 2024-03-19 and assigned chapter 552 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "every municipality in Maine (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Manufactured housing and state-certified modular homes must be allowed on individual lots in all zones where other single-family homes are allowed, under the same rules; the old allowance to require a 14-foot width is struck.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0211&item=3&snum=131",
+    "retrieved": "2026-12-12",
+    "sha256": "76a7dc55df6388f89e7e4939de40ede2f4cd7357843b141aebc3ead9796b137c",
+    "text_path": "bills/sources/ME_2023_LD337.txt",
+    "text_sha256": "63e93fc65c0e1f7b01c12a7af12d060ec7ffa230b5f61e844e4e01c488d38f4b",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "all zones",
+     "citation": {
+      "page": 2,
+      "line": 8,
+      "page_end": 2,
+      "line_end": 9,
+      "quote": "must be allowed in all zones where other single-family homes are allowed."
+     }
+    }
+   ],
+   "reason": "Manufactured homes are outside the permit measure, and the model's manufactured housing lever is not run for any state's own law; the modular homes it covers are already permitted as single-family homes. Likely bias: none for permits.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD2231-2026",
+   "law": "LD 2231 (2026), An Act to Support Owners of Manufactured Housing, Mobile Homes and Tiny Homes",
+   "citation": "P.L. 2026, ch. 691 (LD 2231); amends 10 M.R.S. sec. 9093-B, 29-A M.R.S. sec. 669, 30-A M.R.S. sec. 4358(3); enacts 33 M.R.S. secs. 459-A and 767-A",
+   "session_law": "LD 2231 (2026), P.L. 2026 ch. 691",
+   "status": "enacted",
+   "enacted": "2026-04-13",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-13 and assigned chapter 691 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "every municipality, for new or expanded mobile home parks (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "manufactured_housing",
+    "lot_size_cap"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Lowers the largest lot size a municipality may require in a new or expanded mobile home park (sewered lots from 6,500 to 4,000 square feet or the smallest residential lot if less, on-site septic lots from 20,000 to 10,000, lots on a central septic system from 12,000 to 5,000, with the old 20,000 square feet per home density option struck; figures read from the strike marks of the chaptered PDF), and lets manufactured and tiny homes convert to real property.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1506&item=4&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "2b1db408154c15b17f4bf936d749309812547967b80b721aeaa0faa09995ac1d",
+    "text_path": "bills/sources/ME_2025_LD2231.txt",
+    "text_sha256": "4f73feaaa1747351acd0105d9f35152747115996c445e5a7b89374434bd5edd3",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "septic lots",
+     "citation": {
+      "page": 5,
+      "line": 6,
+      "page_end": 5,
+      "line_end": 6,
+      "quote": "(2) The size of any mobile home park lot with on-site subsurface"
+     }
+    }
+   ],
+   "reason": "Smaller maximum lot sizes for mobile home park lots; homes placed in parks are outside the permit measure, and no variant carries the rule. Likely bias: none for permits.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD1755-2025",
+   "law": "LD 1755 (2025), An Act to Increase the Maine Historic Property Rehabilitation Tax Credit in Rural Areas",
+   "citation": "P.L. 2025, ch. 499 (LD 1755); amends 36 M.R.S. sec. 5219-BB",
+   "session_law": "LD 1755 (2025), P.L. 2025 ch. 499",
+   "status": "enacted",
+   "enacted": "2025-07-07",
+   "effective_date": "2025",
+   "effective_basis": "Approved 2025-07-07 and assigned chapter 499; Sec. 3 applies it to tax years beginning on or after January 1, 2025.",
+   "reach": "historic buildings with at least a third of their floor area in homes, in towns under 12,500 people or the unorganized territory (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state historic rehabilitation credit rises to 35% of qualified costs for rural historic buildings whose floor area is at least one third homes, and by 10 more points if the project is also a certified affordable housing project.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1173&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "9ab6894225bd208b2712e6352a00ed5c1670e06c8477f9eeb1006da802025407",
+    "text_path": "bills/sources/ME_2025_LD1755.txt",
+    "text_sha256": "d44c5b7c39cf7421f2102854e7eb12903787debbf858c7196dcf46acca4c3664",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the credit",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 19,
+      "quote": "credit allowed under this section is increased to 35% of certified qualified rehabilitation"
+     }
+    }
+   ],
+   "reason": "A state rehabilitation credit bonus for homes in rural historic buildings; the model's housing tax credit line is built but not adopted. Likely bias: down (small).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD2116-2026",
+   "law": "LD 2116 (2026), An Act to Extend the Sunset Date of the Affordable Housing Income Tax Credit",
+   "citation": "P.L. 2026, ch. 699 (LD 2116); amends 36 M.R.S. sec. 5219-WW(3)",
+   "session_law": "LD 2116 (2026), P.L. 2026 ch. 699",
+   "status": "enacted",
+   "enacted": "2026-04-15",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-15 and assigned chapter 699 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the state affordable housing tax credit program (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Extends the state affordable housing tax credit, up to $10,000,000 a year and $15,000,000 in any year, from years through 2028 to years through 2036 (dates read from the strike marks of the chaptered PDF).",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1431&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "d821da90c165e99767ed82023e8975bb943ffe0c37d83ef02062ead5474138ee",
+    "text_path": "bills/sources/ME_2025_LD2116.txt",
+    "text_sha256": "f35d2fa64bfa62aeeb8c5129481f1cc5406479468d2e44fbf872b58798eabf4c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the cap",
+     "citation": {
+      "page": 1,
+      "line": 17,
+      "page_end": 1,
+      "line_end": 17,
+      "quote": "The total allocation may not exceed $10,000,000."
+     }
+    }
+   ],
+   "reason": "The model's housing tax credit line is built but not adopted, so the path carries none of this credit. Likely bias: down (credits for 2029 to 2036 the trend cannot show, though outside the first reported years).",
+   "bias": "down"
+  },
+  {
+   "id": "ME-LD916-2026",
+   "law": "LD 916 (2026), An Act to Promote Investment in Housing",
+   "citation": "P.L. 2026, ch. 682 (LD 916); enacts 30-A M.R.S. sec. 4946",
+   "session_law": "LD 916 (2026), P.L. 2026 ch. 682",
+   "status": "enacted",
+   "enacted": "2026-04-13",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-13 and assigned chapter 682 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the Maine State Housing Authority (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Creates a revolving Middle-income Housing Support Fund at the state housing authority to lend or grant capital for new or rehabilitated rentals for households up to 120% of area median income and ownership homes up to 180%.",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0581&item=3&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "8f83c0c0bfe6aecbf129783cc9fcc358220202aa75ee506c1bef9715175ec599",
+    "text_path": "bills/sources/ME_2025_LD916.txt",
+    "text_sha256": "7a8aaf8385656c5ca35acbaa1be924f695dfbac33df59bc8b802fcba517e55e8",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the fund",
+     "citation": {
+      "page": 2,
+      "line": 23,
+      "page_end": 2,
+      "line_end": 23,
+      "quote": "Middle-income Housing Support Fund established. The Middle-income"
+     }
+    }
+   ],
+   "reason": "A new state fund for middle income homes with only a $500 spending allocation; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "ME-LD2057-2026",
+   "law": "LD 2057 (2026), An Act to Support Rehabilitation and Development of Affordable Housing",
+   "citation": "P.L. 2026, ch. 614 (LD 2057); amends 30-A M.R.S. sec. 4832, repeals sec. 4833",
+   "session_law": "LD 2057 (2026), P.L. 2026 ch. 614",
+   "status": "enacted",
+   "enacted": "2026-04-03",
+   "effective_date": "2026",
+   "effective_basis": "Approved 2026-04-03 and assigned chapter 614 (not an emergency); in force 90 days after the session adjourned under the general rule, the day not stated in the text.",
+   "reach": "the Maine State Housing Authority (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The state housing authority may make construction loans itself to support the programs of its chapter, on terms it sets by rule, no longer only by participating with a financial institution in the State (struck words read from the marks of the chaptered PDF).",
+   "source": {
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=SP0844&item=4&snum=132",
+    "retrieved": "2026-12-12",
+    "sha256": "32872300529423b417ec9fc9e01c6d229ddf993783e1081c1d7598b658b1ab9d",
+    "text_path": "bills/sources/ME_2025_LD2057.txt",
+    "text_sha256": "fcbfcf1b9a7ccc97b88b331c8c3ed6df24890fcb031f9224dca1cc9729025dd5",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the change",
+     "citation": {
+      "page": 1,
+      "line": 16,
+      "page_end": 1,
+      "line_end": 16,
+      "quote": "programs authorized under this chapter and under any terms and conditions that the Maine"
+     }
+    }
+   ],
+   "reason": "A change in how the state housing authority may lend for construction; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read the 1,901 passed titles of the 2023 to 2026 sessions by a broad housing keyword pass (443 titles read by hand) and confirmed every text read is named in the ledger or the screen result; read LD 1829 and LD 2173 line by line against the LD 1829 and LD 2173 entries and the statute register row, with the strike and underline marks of both chaptered PDFs read by a separate reader written for this review, and checked every other quote against its PDF's marks, the enactment records of LD 1976, LD 1177 and LD 1710, the five benchmark rows and the wording rules.",
+  "verdict": "passed",
+  "corrections": [
+   "LD 1829: the July 1, 2027 application date confirmed independently from the strike marks of LD 2173 Sec. 25; the effective basis now says Sec. 26 does not reach ch. 385, so the date rests on Sec. 25.",
+   "LD 1829: its four quotes came from ch. 385 words that LD 2173 repealed or rewrote (the old units per lot, lot size and planning board wording and the superseded July 1, 2026 date); it now quotes the law in force from the chaptered text of LD 2173 (3 units per lot, the 5,000 and 10,000 square foot caps, the Sec. 25 amendment), and the citation says so.",
+   "LD 1829 reading and also_counts: added the 20,000 square foot cap on growth area lots without public sewer and the per unit density limits the variant does not run, corrected the planning board rule as amended (ADUs, or solely because a project has 4 or fewer units in one structure), and noted the exceptions the covered share does not remove.",
+   "LD 2173: the growth ordinance quote held struck words (not including permits for affordable housing); replaced, and the reading now says growth ordinances may not limit permits for affordable housing, use total permits for the 105% floor and may not cap a project below 35%; the ADU change is now read as narrowing LD 1829's ADUs beside multi-unit buildings to 2-unit and 3-unit buildings.",
+   "LD 2223, LD 651 and LD 2231: quotes that mixed struck and added figures (1.5/10 1/5, 750 320, 20,000 10,000) replaced with unmarked words; LD 651 reading corrected (8 feet wide and 40 feet long, or 320 square feet); LD 2231 reading adds the sewered lot change from 6,500 to 4,000 square feet.",
+   "LD 975: the quote held struck words (the, all); replaced with unmarked words.",
+   "LD 2057: the quote and reading presented struck words (loans for land development and low income housing) as law; both corrected to the amended text (loans to support the programs of its chapter).",
+   "LD 128: quote replaced with one that locates the rule.",
+   "Screen result: LD 1976, LD 1177 and LD 1710 were passed to be enacted on the last day of the 131st Legislature with no approval, chapter or chaptered text recorded; the claim that none changes a lever was removed (LD 1976 rewrites growth management definitions)."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [
+  "ME-LD1829-2025"
+ ],
+ "benchmark_register": {
+  "adu": {
+   "status": "state_law",
+   "ledger_id": "ME-LD1706-2023",
+   "differs": "One ADU on a lot whose principal structure is a single-family home, wherever residential uses are allowed, from January 1 or July 1, 2024; lots under the state subsurface wastewater lot size law are excepted; shoreland zoning rules still apply; an attached ADU takes the main home's setbacks. LD 1829 and LD 2173 (from July 1, 2027) bar owner residence rules, exempt one ADU from density limits and allow ADUs beside 2-unit and 3-unit buildings.",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "P.L. 2023, ch. 192 (LD 1706, H.P. 1095); amends 30-A M.R.S. secs. 4364, 4364-A and 4364-B",
+   "effective_date": "2023-06-16",
+   "fetched": true,
+   "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131"
+  },
+  "missing_middle": {
+   "status": "state_law",
+   "ledger_id": "ME-LD1829-2025",
+   "differs": "At least three units per lot where residential uses are allowed, four in a designated growth area or on a lot with public water and sewer, ADUs included in the count, from July 1, 2027 (LD 2173); lots under the state subsurface wastewater lot size law and the Lewiston and Auburn watershed are excepted and towns may exempt coastal barrier, flood hazard and sand dune lots. Until then LD 1706 requires two units on a vacant lot (four in growth areas).",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+   "effective_date": "2027-07-01",
+   "fetched": true,
+   "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "partial_state_law",
+   "ledger_id": "ME-LD427-2025",
+   "differs": "A cap of one off-street space per home, not removal, and only for residential development in designated growth areas, not near transit; off-site parking within 0.25 miles must be accepted; applies from July 1, 2027.",
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": "P.L. 2025, ch. 374 (LD 427, H.P. 281); enacts 30-A M.R.S. sec. 4364-D; application set by P.L. 2026, ch. 733, Sec. 24",
+   "effective_date": "2027-07-01",
+   "fetched": true,
+   "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0281&item=6&snum=132"
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. LD 1498 sets rules on how impact fees are justified and spent but does not cut them, and LD 2223 raises the state plan review fee."
+  },
+  "applied_laws": [
+   {
+    "id": "ME-LD1829-2025",
+    "lever": "lot_size_cap",
+    "lever_flag": {
+     "flag": "lot-size-cap",
+     "value": "me_ld1829"
+    },
+    "status": "state_law",
+    "citation": "P.L. 2025, ch. 385 (LD 1829, H.P. 1224), Secs. 7 to 12 and 23; amends 30-A M.R.S. secs. 4364, 4364-A, 4364-B, 4401 and 4402; amended by P.L. 2026, ch. 733 (LD 2173), Secs. 12, 14, 15 and 25. Quoted from the chaptered text of ch. 733, which repeals and replaces the units per lot and lot size subsections of ch. 385 and amends its application section, so the quoted words are the law now in force",
+    "effective_date": "2027-07-01",
+    "fetched": true,
+    "source_url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1461&item=5&snum=132"
+   }
+  ]
+ }
+}

@@ -62,6 +62,7 @@
 #   make prereg-fresh-dry-run  the same command on a synthetic repository, twice; fails unless byte-identical
 #   make bulk-archives  reproducible .tar.gz / .tar.zst archives with SHA256SUMS of the app bundles and input tables
 #                       -> outputs/bulk/ (for bulk downloads when the site is deployed; D-190). BULK_SETS= picks sets
+#   make town-bundle  the town page's data, app/public/bundles/pa/town.json, from the shipped funnel files (D-540; seconds)
 #   make dashboard-data  every dashboard extract below, in order (D-362): lever-grid, bill-combos, fiscal-bundles, state-bundles,
 #                     accuracy-bundle, outputs-samples, regeneration-record, then repro-quantiles
 #   make lever-grid   the stored lever runs (291 full runs at freeze-5.1 on the live path, 5,000 draws, about 1 minute each; needs the
@@ -78,6 +79,8 @@
 #                     map file (bundles/<st>/map.json) and the index with every state's coverage label (bundles/index.json).
 #                     STATES= limits it (e.g. STATES=NJ,GA,WA)
 #   make states-fiscal  public budgets for the rollout states (fiscal inputs, fiscal, bundles), after hero-baselines
+#   make states-fiscal-parts  district parts for those budgets: each published run rerun with the read-only dump, kept only
+#                     where it equals the published full run byte for byte (D-545); run it before states-fiscal
 #   make state-maps   the per-state map files (counties, House, Senate; docs/MAP-FILE.md) for every state with a bundle
 #   make accuracy-bundle  app/public/bundles/accuracy.json from the calibration card (D-350, D-362)
 #   make bill-combos  combined pending bills (D-367): the four PA bill runs on the lever grid's path, with and without the
@@ -95,7 +98,7 @@
 #                     quantile files (also inside the archive; its SHA-256 is pinned in replication/archive_manifest.json; D-536)
 # No API keys are needed for any target.
 
-.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal
+.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -233,9 +236,10 @@ bills-bundle:
 # With an Open States key in the Keychain (glassbox-openstates; README step 10), the states whose own sites refuse the
 # guard are read from Open States, a third party, labelled so on screen; every other state keeps its official channel.
 bill-watch:
-	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline; else \
+	@if [ "$(OFFLINE)" = "1" ]; then uv run --frozen python -m bills.watch run --offline && uv run --frozen python -m bills.first_reading build; else \
 	  uv run --frozen python -m bills.watch run && \
-	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app; fi
+	  node app/scripts/map-watched-bills.ts && uv run --frozen python -m bills.watch app && \
+	  uv run --frozen python -m bills.first_reading run; fi
 
 # Legislators by district (D-442, bills/members.py): the Open States people repository (CC0) through the source guard,
 # then app/public/bundles/members/<st>.json. state-channels: each legislature's robots and recorded terms
@@ -441,6 +445,19 @@ offline-record:
 sensitivity:
 	for s in $(or $(STATES),42 33); do node cli/run.ts --state $$s --sensitivity compute --out-dir outputs/build > /dev/null || exit 1; done
 
+# Every reasonable way to run it (D-542): the registered choice grid (validation/spread/choices.json) run with the shipped
+# model, a side analysis (about 540 runs; resumable; outputs/spread/ is git-ignored) -> validation/spread/result.json,
+# docs/SPREAD.md and docs/spread/spread.svg. `make spread-page` rebuilds the result and page from runs already made.
+SPREAD_JOBS ?= 1
+spread:
+	uv run --frozen python -m tools.spread run -j $(SPREAD_JOBS)
+	$(MAKE) spread-page
+
+spread-page:
+	uv run --frozen python -m tools.spread collect
+	uv run --frozen python -m tools.spread page
+	node app/scripts/build-spread.ts
+
 # Sobol panel (E-061, D-086): parking and fee variance decomposition for PA and NH -> validation/sensitivity_sobol.json (~8 min).
 sensitivity-sobol:
 	node cli/sobol.ts
@@ -593,7 +610,7 @@ states-runs:
 	  | xargs -P $(STATES_JOBS) -n 2 sh -c 'node cli/run.ts --state $$1 --economy typical --out-dir outputs/app-runs/$$0-current > /dev/null || exit 255'
 
 states-rollout: states-runs
-	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES) --drop-mismatched-shapes
+	node app/scripts/build-bundles.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-state-panels.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-maps.ts --only $(ROLLOUT_STATES)
 	node app/scripts/build-index.ts
@@ -602,8 +619,15 @@ states-rollout: states-runs
 # (fiscal lane f6/states-fiscal: pipeline.fiscal_inputs then pipeline.fiscal per state, then the bundles)
 states-fiscal:
 	for f in $$(node -e 'const c=require("./app/bundles.config.json");const w="$(ROLLOUT_STATES)".split(",");console.log(c.states.filter(s=>w.includes(s.abbr)).map(s=>s.fips).join(" "))'); do \
-	  uv run --frozen python -m pipeline.fiscal_inputs --state $$f || exit 1; uv run --frozen python -m pipeline.fiscal --state $$f || exit 1; done
+	  uv run --frozen python -m pipeline.fiscal_inputs --state $$f || exit 1; \
+	  uv run --frozen python -m pipeline.fiscal --state $$f $$(test -f outputs/fiscal_district_parts/official_current/district_parts_$$f.json && echo --district-parts outputs/fiscal_district_parts) || exit 1; done
 	node app/scripts/build-fiscal.ts
+
+# D-545 (f7 fiscal lane): district parts for the rollout states' public budgets: each state's published run rerun with
+# the read-only dump, kept only where the rerun equals the published full run byte for byte (pipeline/fiscal_parts.py);
+# also leaves the verified full run where pipeline.fiscal_inputs reads it. One run at a time. Then make states-fiscal.
+states-fiscal-parts:
+	uv run --frozen python -m pipeline.fiscal_parts --states $(ROLLOUT_STATES)
 
 # D-460 (states lane): the per-state map files (docs/MAP-FILE.md) for every state with an answer bundle, PA included
 state-maps:
@@ -685,3 +709,7 @@ parta:
 	node parta/l0.ts
 	uv run --frozen python -m pipeline.parta.proxies
 	uv run --frozen python -m pipeline.parta.funnel
+
+# D-540: the town page's data (every municipality's reach, lots and likely homes, as stored in its funnel file).
+town-bundle:
+	node app/scripts/build-town.ts

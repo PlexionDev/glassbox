@@ -7,7 +7,7 @@ loop; show the first run's results table.
 What:   guard (refuses a frozen or judged checkout, and any checkout that is not the main build or the test copy),
         run stamp (refuses a second run on the same day, across checkouts), then every state through bills/watch.py
         with the keys from the Keychain (no second try after a failure; one state's failure never stops the run), the
-        mapping script, the app file, a dated run log and the table of all 51 places. Nothing is committed or pushed:
+        mapping script, the app file, the first reading of new housing bills (bills/first_reading.py), a dated run log and the table of all 51 places. Nothing is committed or pushed:
         the watch files, bills/watch/runs/<date>.json and bills/watch/runs/<date>.md are picked up by a reviewed commit.
 Inputs: the committed watch files and rule; keys from the macOS Keychain (bills/keys.py); the network through
         pipeline/source_access.py and pipeline/http.py.
@@ -165,6 +165,16 @@ def main(argv: list[str] | None = None) -> int:
     m = subprocess.run(["node", "app/scripts/map-watched-bills.ts"], cwd=ROOT, capture_output=True, text=True)
     steps.append({"step": "map watched bills", "ok": m.returncode == 0, "detail": redact((m.stdout or m.stderr).strip()[-300:])})
     watch.write_json(watch.APP_FILE, watch.app_file())
+    # f7/record: the same day's first reading of new housing bills in the working states (bills/first_reading.py):
+    # the next session where the current one has ended, its texts mapped, then the page's file and the feed file.
+    # Nothing is sent to anyone.
+    try:
+        from bills import first_reading
+        fr_log: list[dict] = []
+        first_reading.run(fr_log)
+        steps.append({"step": "first reading", "ok": True, "detail": redact(json.dumps(fr_log))[-300:]})
+    except Exception as e:  # logged, never retried
+        steps.append({"step": "first reading", "ok": False, "detail": redact(f"{type(e).__name__}: {str(e)[:250]}")})
     counter = None
     try:
         from bills import legiscan
