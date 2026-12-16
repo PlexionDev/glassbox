@@ -440,7 +440,9 @@
   "adu": {
    "status": "partial_state_law",
    "label": "Partly state law: HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
-   "differs": "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted.",
+   "differs": [
+    "One ADU per single-unit detached home, through administrative approval, from June 30, 2025, but only in subject jurisdictions (municipalities of 1,000 or more in a metropolitan planning organization and census designated places of 40,000 or more in one), not statewide; parcels without water and sewer service, some historic properties and floodplain parcels are excepted."
+   ],
    "note": "Screen: every session from 2023 to 2026.",
    "citation": "HB24-1152 (2024); adds C.R.S. 29-35-101 to 29-35-109 and amends other sections",
    "effective": "2025-06-30",
@@ -458,7 +460,9 @@
   "tod": {
    "status": "partial_state_law",
    "label": "Partly state law: HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
-   "differs": "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants.",
+   "differs": [
+    "A zoning capacity goal of 40 units per acre over transit areas, met by December 31, 2027 through transit centers of at least 15 units per acre, in transit-oriented communities only (local governments of 4,000 or more in a metropolitan planning organization with 75 acres or more of transit area); the sanction is loss of certification and some grants."
+   ],
    "note": "Screen: every session from 2023 to 2026. HB26-1065 (2026) adds transit area financing and a housing credit but sets no zoning near transit.",
    "citation": "HB24-1313 (2024); adds C.R.S. 29-37-101 to 29-37-208 and amends other sections",
    "effective": "2027-12-31",
@@ -467,7 +471,9 @@
   "parking": {
    "status": "partial_state_law",
    "label": "Partly state law: HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
-   "differs": "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings.",
+   "differs": [
+    "No parking minimums for multifamily housing and mostly residential adaptive reuse from June 30, 2025, but only within a metropolitan planning organization and at least partly within an applicable transit service area; up to one space per unit may be required for projects of 20 or more units or with regulated affordable housing after written findings."
+   ],
    "note": "Screen: every session from 2023 to 2026.",
    "citation": "HB24-1304 (2024); adds C.R.S. 29-36-101 to 29-36-104",
    "effective": "2025-06-30",

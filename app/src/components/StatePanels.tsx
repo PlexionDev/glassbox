@@ -89,6 +89,15 @@ export function StatePanels() {
     reader.json(`${abbr.toLowerCase()}/state_panel.json`).then((x) => live && setPanel(parseStatePanel(x))).catch((e: unknown) => live && setErr(String(e)));
     return () => { live = false; };
   }, [abbr]);
+  // D-550 follow-up: a district row reads by its name (Vermont's "Rutland-10"), not its census short code
+  const [distNames, setDistNames] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    setDistNames({});
+    reader.json(`${abbr.toLowerCase()}/districts/districts.json`).then((x) => live && setDistNames(Object.fromEntries((x as { district: string; chamber: string; name: string }[])
+      .map((r) => [`${r.chamber}:${r.district}`, r.name.replace(/ (State House|State Senate|Senatorial|Assembly|House|Senate) District$/i, "").replace(/^(State House|State Senate) District /i, "")])))).catch(() => undefined);
+    return () => { live = false; };
+  }, [abbr]);
 
   const p = panel;
   const counties = p ? rankedCounties(p) : [];
@@ -167,7 +176,7 @@ export function StatePanels() {
           {dists.length ? <details><summary>{dists.length} {(only ?? chamber) === "house" ? "House" : "Senate"} districts, five years, current law</summary>
             <div className="table-wrap"><table className="data-table">
               <thead><tr><th scope="col">District</th><th scope="col" className="num">P10</th><th scope="col" className="num">Median</th><th scope="col" className="num">P90</th></tr></thead>
-              <tbody>{dists.map((d) => <tr key={d.district} title={namedCodes(citeText(p, d.five_year))}><th scope="row">{Number(d.district) || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
+              <tbody>{dists.map((d) => <tr key={d.district} title={namedCodes(citeText(p, d.five_year))}><th scope="row">{Number(d.district) || distNames[`${only ?? chamber}:${d.district}`] || d.district}</th><td className="num">{formatCount(d.five_year.q[0])}</td><td className="num">{formatCount(d.five_year.q[1])}</td><td className="num">{formatCount(d.five_year.q[2])}</td></tr>)}</tbody>
             </table></div></details> : <p className="na">Districts: {entry?.coverage?.districts_note ?? NOT_AVAILABLE}</p>}
           {dists.length > 0 && entry?.coverage?.districts_note && <p className="step-note">{entry.coverage.districts_note}</p>}
           <p className="step-note">{p.baseline.note}</p>

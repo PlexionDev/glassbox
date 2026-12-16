@@ -327,12 +327,13 @@ export function paramValue(p: FiscalParam): string {
   if (typeof p.est === "number") return `${p.est}${p.se !== undefined ? ` (standard error ${p.se})` : ""}`;
   if (p.range && typeof p.range === "object") { const r = p.range as Record<string, unknown>; if ("low" in r) return `${r.low} to ${r.high}`; }
   if (typeof p.range === "string") return p.range;
-  // after D-402: an income tax with brackets (Kansas), in words
+  // after D-402: an income tax with brackets (Kansas), in words; a flat tax is stored as one open bracket [[null, rate]]
+  // (Colorado, Georgia, Iowa, Kentucky, Louisiana, Massachusetts, Michigan, North Carolina), so there is no bracket below it
   const br = p.value as { brackets?: Record<string, [number | null, number][]>; standard_deduction?: Record<string, number>; exemption?: Record<string, number> } | undefined;
   if (br && typeof br === "object" && br.brackets) {
     const pc = (x: number) => `${+(x * 100).toFixed(2)}%`;
     const usd = (x: number) => `$${x.toLocaleString("en-US")}`;
-    const one = (st: string, label: string) => `${label}: ${br.brackets![st]!.map(([hi, r], i, a) => (hi === null ? `${pc(r)} above ${usd(a[i - 1]![0]!)}` : `${pc(r)} up to ${usd(hi)}`)).join(", ")}; standard deduction ${usd(br.standard_deduction![st]!)}, exemption ${usd(br.exemption![st]!)}`;
+    const one = (st: string, label: string) => `${label}: ${br.brackets![st]!.map(([hi, r], i, a) => (hi === null ? (i === 0 ? `${pc(r)} on all taxable income` : `${pc(r)} above ${usd(a[i - 1]![0]!)}`) : `${pc(r)} up to ${usd(hi)}`)).join(", ")}; standard deduction ${usd(br.standard_deduction![st]!)}, exemption ${usd(br.exemption![st]!)}`;
     return `${one("single", "single filers")}; ${one("joint", "married filing jointly")}`;
   }
   if (p.value && typeof p.value === "object") return Object.entries(p.value as Record<string, unknown>).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ");

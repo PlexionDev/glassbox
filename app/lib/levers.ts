@@ -613,10 +613,13 @@ export function overlayWorkspace(w: WorkspaceFile, f: LeversFile, policy: Policy
   const naP = (w: string): PolicyCites => ({ added_five_year: {}, added_by_year: null, with_policy_by_year: null, with_policy_five_year: null, not_available: w });
   if (r.kind === "none") {
     // demofix: changed settings with no stored run and no straight line show no figure anywhere (never the official
-    // figure under a "your assumptions" label); the reason stands in place of every number
-    state = { added_by_year: {}, with_policy_by_year: {}, added_five_year: {}, with_policy_five_year: {}, not_available: r.reason };
-    for (const g of Object.keys(w.counties)) counties[g] = naP(r.reason);
-    for (const ch of ["house", "senate"] as const) for (const d of Object.keys(w.districts[ch])) districts[ch][d] = naP(r.reason);
+    // figure under a "your assumptions" label); the reason stands in place of every number. A not_available text has no
+    // closing full stop (the sentences that quote it add their own), so a reason written as a sentence drops its own:
+    // otherwise two lever changes with no stored run end a sentence in two full stops (D-550 follow-up)
+    const why = r.reason.replace(/\.$/, "");
+    state = { added_by_year: {}, with_policy_by_year: {}, added_five_year: {}, with_policy_five_year: {}, not_available: why };
+    for (const g of Object.keys(w.counties)) counties[g] = naP(why);
+    for (const ch of ["house", "senate"] as const) for (const d of Object.keys(w.districts[ch])) districts[ch][d] = naP(why);
   } else if (r.kind === "exact") {
     const rec = f.runs[r.run]!;
     runs[r.run] = { path: rec.path, run_id: rec.run_id, sha256: rec.sha256, command: rec.command };

@@ -21,6 +21,7 @@
 import { LEVER_GROUPS, POLICY_LEVERS, effectiveSettings, ledger, settingText, type LeverId, type LeversFile, type Settings } from "./levers.ts";
 import { baseOf, gridRange, type OwnState } from "./ownScenario.ts";
 import type { PolicyId } from "./workspace.ts";
+import { billNumbersIn } from "./billText.ts";
 
 /** Paul's ruling (D-442): one path and one label for every bill not reviewed by us, uploaded or found by the watch. */
 export const AUTO_LABEL = "Mapped automatically from the bill text";
@@ -490,22 +491,53 @@ const BASE_NAMES: Record<string, string> = { adu: "HB 2186", parking: "HB 2155",
  * settings as HB 2186" rather than showing that stored run as if it were the pasted bill's own.
  */
 export function sameStored(part: OwnState): string | null {
+  return sameStoredBill(part)?.name ?? null;
+}
+/** sameStored with the stored policy it names (D-550 follow-up): the reader then shows that policy's own published figure. */
+export function sameStoredBill(part: OwnState): { policy: PolicyId; name: string } | null {
   const b = baseOf(part.base);
   const p = POLICY_LEVERS[b.policy];
   if (!p?.family) return null;
-  if (ledger(b.policy, part.user).length === 0) return BASE_NAMES[b.id] ?? null;
+  if (ledger(b.policy, part.user).length === 0) return BASE_NAMES[b.id] ? { policy: b.policy, name: BASE_NAMES[b.id]! } : null;
   const eff = effectiveSettings(b.policy, part.user) as Record<string, unknown>;
   for (const [pol, name] of STORED_BILLS) {
     const q = POLICY_LEVERS[pol];
     if (!q || q.family !== p.family || pol === b.policy) continue;
     const o = effectiveSettings(pol, {}) as Record<string, unknown>;
     const keys = new Set([...Object.keys(eff), ...Object.keys(o)]);
-    if ([...keys].every((k) => eff[k] === o[k])) return name;
+    if ([...keys].every((k) => eff[k] === o[k])) return { policy: pol, name };
   }
   return null;
 }
+/**
+ * D-550 follow-up (coordinator): a pasted text that names a reviewed bill's number but is not its stored text (the hash
+ * check failed) and whose settings differ from that bill as reviewed: each lever that differs, by its label and setting
+ * text, for a plain line above the text's own figure. Null when the text names no reviewed bill of this part's kind, or
+ * its settings equal that bill's (then sameStored says so). The reviewed bill's figure is never shown for such a text.
+ */
+export function namedBillDiff(text: string, part: OwnState): { name: string; rows: { label: string; text: string; reviewed: string }[] } | null {
+  const b = baseOf(part.base);
+  const p = POLICY_LEVERS[b.policy];
+  if (!p?.family) return null;
+  const named = billNumbersIn(text);
+  const hit = STORED_BILLS.find(([pol, name]) => named.includes(name) && POLICY_LEVERS[pol]?.family === p.family);
+  if (!hit) return null;
+  const [pol, name] = hit;
+  const eff = effectiveSettings(b.policy, part.user) as Record<string, unknown>;
+  const rev = effectiveSettings(pol, {}) as Record<string, unknown>;
+  const rows = [...new Set([...p.levers, ...POLICY_LEVERS[pol]!.levers])].filter((k) => eff[k] !== rev[k]).map((k) => ({
+    label: LEVER_GROUPS.find((d) => d.control?.lever === k)?.label ?? k, text: lowerFirst(settingText(k, eff[k])), reviewed: lowerFirst(settingText(k, rev[k])),
+  }));
+  return rows.length ? { name, rows } : null;
+}
+/** "Local rules" reads "local rules" inside a sentence; "ADUs" or "HB 2186" keep their capitals. */
+const lowerFirst = (t: string): string => (/^[A-Z][a-z]/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
+const PLACES = ["", "one place", "two places", "three places", "four places", "five places"];
+export const namedDiffLine = (d: { name: string; rows: { label: string; text: string; reviewed: string }[] }): string =>
+  `This text names ${d.name}. Its settings differ from ${d.name} as reviewed by Glassbox in ${PLACES[d.rows.length] ?? `${d.rows.length} places`}: ${d.rows.map((r) => `${r.label.toLowerCase()} (this text: ${r.text}; as reviewed: ${r.reviewed})`).join("; ")}. The figure below is this text's own.`;
 export const sameLabel = (name: string): string => `same settings as ${name}`;
-/** Said beside a figure whose settings, read from the pasted text, equal a stored bill's: the figure is this text's own. */
+/** Said beside a figure whose settings, read from the pasted text, equal a stored bill's: the figure shown is that bill's
+ *  own published figure (the same as its answer card, D-550 follow-up), never a separate run with the same settings. */
 export const sameNote = (name: string): string => /^(?:HB|SB) \d+$/.test(name)
-  ? `The settings read from this text are the same as ${name}'s as encoded, so this figure, computed from this text's own settings, equals that bill's.`
-  : `The settings read from this text are the same as ${name}'s, so this figure, computed from this text's own settings, equals that benchmark's.`;
+  ? `The settings read from this text are the same as ${name}'s as encoded, so the figure shown is ${name}'s own published figure, the same as its answer card.`
+  : `The settings read from this text are the same as ${name}'s, so the figure shown is that benchmark's own published figure, the same as its answer card.`;

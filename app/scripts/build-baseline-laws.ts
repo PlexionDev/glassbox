@@ -54,15 +54,16 @@ export function buildBaselineLaws(abbr: string, fips: string, run: { doc: J; pat
     trend: { label: "Trend part (the permit history carried forward)", five_year: trend },
     laws: (ledger.laws as J[]).map((l) => {
       const i = applied.findIndex((a) => a.id === l.id);
-      return { id: l.id, law: plainCodes(l.law), citation: l.citation, effective: l.effective_date ?? "not established", effective_basis: l.effective_basis, reach: plainCodes(l.reach),
+      return { id: l.id, law: plainCodes(l.law), citation: l.citation, effective: l.effective_date ?? "not established", effective_basis: l.effective_basis ? plainCodes(l.effective_basis) : l.effective_basis, reach: plainCodes(l.reach),
         mandate: l.mandate, placement: PLACEMENT_TEXT[l.treatment], treatment: l.treatment, reading: plainCodes(l.reading), reason: l.reason ? plainCodes(l.reason) : null,
         source_url: l.source?.url ?? null,
         part: i >= 0 ? cite(`/baseline_laws/laws/${i}/five_year_total`, bl!.laws[i].five_year_total) : null };
     }),
     already_state_law: (reg.applied_laws as J[]).map((a) => ({ id: a.id, lever: a.lever, label: `Already state law: ${a.citation}`, effective: a.effective_date })),
+    // differs is always a list (the register stores one sentence for some states; the panel joins the list)
     benchmarks: Object.fromEntries(Object.entries(reg.levers as J).map(([k, r]) => [k, {
       status: r.status, label: r.status === "state_law" || r.status === "partial_state_law" ? `${REGISTER_TEXT[r.status]}: ${r.citation}` : REGISTER_TEXT[r.status],
-      differs: Array.isArray(r.differs) ? (r.differs as string[]).map(plainCodes) : typeof r.differs === "string" ? plainCodes(r.differs) : [], note: r.note ? plainCodes(r.note) : null, citation: r.citation ?? null, effective: r.effective_date ?? null, fetched: !!r.fetched }])),
+      differs: (Array.isArray(r.differs) ? r.differs as string[] : typeof r.differs === "string" ? [r.differs] : []).map(plainCodes), note: r.note ? plainCodes(r.note) : null, citation: r.citation ?? null, effective: r.effective_date ?? null, fetched: !!r.fetched }])),
   };
 }
 

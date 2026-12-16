@@ -255,6 +255,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-538": d("What better data would buy, and the forecast log that scores itself"),
   "D-540": d("what a bill means for a town: the constituent page, in English and Spanish"),
   "D-545": d("public budget effects for every working state: revenue and service costs by district"),
+  "D-550": d("live page checks: every state page loads, and the bill reader shows one figure for one bill"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -381,6 +382,9 @@ export const PUBLIC_WORDS: [RegExp, string][] = [
   [/\bsealed test data\b/g, "data kept back for later tests"],
   [/\bsealed county-years\b/g, "county-years kept back for later tests"],
   [/\bsealed\b/g, "kept back for testing"],
+  // a law's own term for rules that run until a later act (North Carolina's triplex rules, Vermont's Act 250 exemptions)
+  [/\binterim\b/g, "temporary"],
+  [/\bInterim\b/g, "Temporary"],
 ];
 export function publicWords(s: string): string {
   for (const [a, b] of PUBLIC_WORDS) s = s.replace(a, b);

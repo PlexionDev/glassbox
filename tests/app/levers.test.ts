@@ -217,7 +217,8 @@ test("an untested combination with no stored run shows no figure anywhere, the r
       const f = forecastFor(w2, geo, "hb2186", e)!;
       assert.equal(triple(f.addedFive), null, `${geo.kind} ${e}: no added-homes figure`);
       assert.equal(triple(f.withPolicyFive), null, `${geo.kind} ${e}: no with-policy figure`);
-      assert.equal(f.notAvailable, NO_STORED_RUN, `${geo.kind} ${e}: the reason stands in place of the figure`);
+      // D-550 follow-up: without its own closing full stop (the sentences quoting it add one)
+      assert.equal(f.notAvailable, NO_STORED_RUN.replace(/\.$/, ""), `${geo.kind} ${e}: the reason stands in place of the figure`);
     }
   }
   // the official figure is untouched in the published extract, and current law still reads

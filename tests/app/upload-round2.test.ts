@@ -84,7 +84,7 @@ test("a draft whose settings equal HB 2186's computes its own figure from its ow
   assert.ok(r.figure, "the figure is read from the lever grid at the text's own settings");
   const up = SRC("app/src/components/BillUpload.tsx");
   assert.doesNotMatch(up, /No figure is shown here: a stored bill's figure never stands in for pasted text/);
-  assert.match(up, /howOverride=\{r\.kind === "official" \? "A stored full model run at the settings read from this text\." : r\.kind === "exact" \? "A stored full model run at exactly the settings read from this text/);
+  assert.match(up, /howOverride=\{pub \? undefined : r\.kind === "official" \? "A stored full model run at the settings read from this text\." : r\.kind === "exact" \? "A stored full model run at exactly the settings read from this text/);
 });
 
 test("duplex, triplex or fourplex by right: the missing-middle levers; 'shall not prohibit duplexes' allows", () => {

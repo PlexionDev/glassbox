@@ -13,24 +13,25 @@
  * a requirement runs against what another clause allows. Lead's design (judging panel, round 2): when some clauses are
  * not modelled, the figure shows for the clauses read, labelled "Covers only the parts listed below", with each clause
  * not counted and why directly under the number. Only an ADU part may lead; missing middle, fees, parking and transit
- * keep their plain labels first and are shown as scenarios. A text whose settings equal a stored bill's computes its
- * own figure from its own settings and says the settings are the same. Testing your own bill is for Pennsylvania: UploadAvailability says so in
+ * keep their plain labels first and are shown as scenarios. A text whose settings equal a stored bill's exactly shows
+ * that bill's own published figure with its run ID and says the settings are the same (D-550 follow-up: one figure for
+ * one set of settings); a text that names a reviewed bill but differs from it says where, and shows its own figure. Testing your own bill is for Pennsylvania: UploadAvailability says so in
  * other states, with a link to Pennsylvania's upload, and ClauseReading runs the same written rules there with no
  * figure. No benchmark figure ever stands in for an uploaded bill.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, NOT_COUNTED_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, sameNote, sameStored, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
-import { baseOf, ownResult, type OwnResult, type OwnState } from "../../lib/ownScenario.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, NOT_COUNTED_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, namedBillDiff, namedDiffLine, sameNote, sameStored, sameStoredBill, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
+import { baseOf, ownResult, publishedResult, type OwnResult, type OwnState } from "../../lib/ownScenario.ts";
 import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, type Demoted } from "../../lib/resultLabels.ts";
 import { useLockedAdu } from "./workspace/RangeContext.tsx";
-import type { Geo } from "../../lib/workspace.ts";
+import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
 import { matchStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
 import { fetchReader } from "../../lib/loader.ts";
 
 export type { Edits };
-export interface MappedBill { name: string; mapping: Mapping; edits: Edits; parts: OwnState[] }
+export interface MappedBill { name: string; mapping: Mapping; edits: Edits; parts: OwnState[]; /** the pasted text (stays in this browser) */ text?: string }
 
 /** Paul's ruling (option C), word for word on screen. */
 export const PA_ONLY_LINE = "Testing your own bill is available for Pennsylvania, our full-depth state.";
@@ -80,19 +81,27 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
  * The mapped levers (editable), the clauses not modelled, any out-of-range setting and contradiction, and the result of
  * each part when a figure may show. clausesOnly (states other than Pennsylvania): the clauses and levers found, never a figure.
  */
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null }: {
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null }: {
   f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
   /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
   sameBill?: string | null;
   /** bill reader lane: the state of a clause-only reading, for the Pennsylvania-only lever notes */
   stateName?: string | null;
+  /** D-550 follow-up: the published extract (workspace.json); a part whose settings equal a stored bill's shows that bill's own published figure from it */
+  published?: WorkspaceFile | null;
+  /** the pasted text: when it names a reviewed bill whose settings differ, a line names each lever that differs */
+  pastedText?: string | null;
 }) {
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
   const parts = partsOf(mapping, edits);
   const adu = useLockedAdu();
   // a stored bill's own text: its reviewed answer shows above, so the written rules' reading adds no figure of its own
-  const results = f && figureAllowed(f, gate, clausesOnly || sameBill !== null) ? partOrder(parts).map((p) => ({ p, r: ownResult(f, p, geo, areaName) })) : [];
+  const results = f && figureAllowed(f, gate, clausesOnly || sameBill !== null) ? partOrder(parts).map((p) => {
+    const same = sameBill === null ? sameStoredBill(p) : null;
+    const pub = same && published ? publishedResult(published, same.policy, same.name, geo, areaName) : null;
+    return { p, r: pub ?? ownResult(f, p, geo, areaName), pub: !!pub };
+  }) : [];
   // lead's design (judging panel, round 2): a figure for the clauses read, labelled, with what it leaves out right under it
   const noFig = results.filter(({ r }) => !hasFigure(r)).map(({ p, r }) => ({ base: p.base, why: r.kind === "none" ? "no stored full run holds this combination of settings, so this part is not in the figure." : r.reason ?? "no stored figure for this part." }));
   const partial = results.length > 0 && (gate.partial || noFig.length > 0);
@@ -178,7 +187,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       )}
       {results.length > 0 && (
         <div className="upl-results" data-mapped-results="1" data-partial={partial ? "1" : "0"}>
-          {results.map(({ p, r }, i) => {
+          {results.map(({ p, r, pub }, i) => {
             const lead = p.base === "adu";
             const plain = partLabel(p.base, adu);
             return (
@@ -186,9 +195,10 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
                 <h4 className="ws-h4">{baseOf(p.base).label}{!lead && p.base !== "lots" ? " (a scenario, not a headline result)" : ""}</h4>
                 {plain && <p className="ws-caveat" data-result-label={p.base}>{plain}</p>}
                 {!lead && p.base !== "lots" && <p className="ws-note">{SCENARIO_NOTE}</p>}
+                {(() => { const d = sameBill === null && pastedText && !sameAs(p) ? namedBillDiff(pastedText, p) : null; return d ? <p className="ws-caveat" data-named-differs={d.name}>{namedDiffLine(d)}</p> : null; })()}
                 {partial && <p className="ws-badge ws-badge-yours" data-partial-label="1">{i === 0 ? PARTIAL_LABEL : `${PARTIAL_LABEL.replace(/below$/, "under the first figure")}`}</p>}
                 <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
-                  howOverride={r.kind === "official" ? "A stored full model run at the settings read from this text." : r.kind === "exact" ? "A stored full model run at exactly the settings read from this text (an untested combination, not checked against past reforms)." : undefined} />
+                  howOverride={pub ? undefined : r.kind === "official" ? "A stored full model run at the settings read from this text." : r.kind === "exact" ? "A stored full model run at exactly the settings read from this text (an untested combination, not checked against past reforms)." : undefined} />
                 {i === 0 && partial && (
                   <div className="upl-coverage" data-coverage="1">
                     {counted.length > 0 && <>
@@ -240,22 +250,31 @@ function BillInput({ onText, hasValue, onClear }: { onText: (t: string, name: st
   </>;
 }
 
-export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed, base = import.meta.env.BASE_URL }: {
+export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed, published = null, base = import.meta.env.BASE_URL }: {
   f: LeversFile | null; geo: Geo; areaName: string; value: MappedBill | null; onChange: (m: MappedBill | null) => void; onOpen?: (s: OwnState) => void;
   /** the reviewed answer of a stored bill (its figure and status line), shown only when the pasted text is that bill */
   reviewed?: (policy: string) => ReactNode; base?: string;
+  /** the published extract (workspace.json): a part whose settings equal a stored bill's shows that bill's own figure */
+  published?: WorkspaceFile | null;
 }) {
   const [texts, setTexts] = useState<BillTextsFile | null>(null);
   const [same, setSame] = useState<StoredBillText | null>(null);
   const latest = useRef("");
   useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => setTexts(x as BillTextsFile)).catch(() => setTexts(null)); }, [base]);
+  // a text pasted before the stored texts loaded is checked again once they are here (else a stored bill's own text
+  // would keep the written rules' reading and its figure instead of the bill's reviewed answer)
+  useEffect(() => {
+    const t = latest.current;
+    if (!texts || !t.trim()) return;
+    void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
+  }, [texts]);
   const read = (t: string, n: string) => {
     latest.current = t;
     setSame(null);
     if (t.trim()) void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
     if (!t.trim()) { onChange(null); return; }
     const mapping = mapBill(t);
-    onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}) });
+    onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
   };
   const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
   return (
@@ -271,11 +290,11 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
       )}
       {value && (same
         ? <details className="ws-table" data-same-bill-reading="1"><summary>How the written rules read this text (no figure of their own)</summary>
-        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={same?.number ?? null}
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={same?.number ?? null} published={published}
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </details>
         : <>
-        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null}
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null} published={published} pastedText={value.text ?? null}
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </>)}
     </div>

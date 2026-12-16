@@ -15,7 +15,7 @@ import {
   F5_OFFICIAL, LEVER_GROUPS, POLICY_LEVERS, effectiveSettings, findRun, ledger, parseLevers, resolveLevers, separateLines,
   type LeverBlock, type LeverId, type LeversFile, type Q, type Resolved, type Settings,
 } from "./levers.ts";
-import type { Geo, PolicyId } from "./workspace.ts";
+import { forecastFor, triple, type Geo, type PolicyId, type WorkspaceFile } from "./workspace.ts";
 
 export const OWN_LABEL = "Your assumptions, not the bill as encoded";
 export const OFFICIAL_LABEL = "Official settings: the stored run as encoded, before any change";
@@ -99,6 +99,22 @@ export function fromBlock(b: LeverBlock, geo: Geo, areaName: string): AreaFigure
   if ((geo.kind === "house" || geo.kind === "senate") && geo.id && b.districts[geo.kind]?.[geo.id]?.added) return { q: b.districts[geo.kind][geo.id]!.added!.q as Q, level: geo.kind, fallback: false, note: null };
   if (!st) return null;
   return { q: st, level: "state", fallback: geo.kind !== "state", note: geo.kind !== "state" ? `No figure is stored for ${areaName} under these settings; shown: the whole state.` : null };
+}
+/**
+ * A stored policy's own published figure (D-550 follow-up), read from workspace.json, the same extract the answer card
+ * and the workspace headline read: used by the bill reader when the settings read from a text equal that policy's
+ * exactly, so the reader shows one figure with the bill's own run ID, not a separate grid run with the same settings.
+ * The next level up, labelled, where the area has no figure; null where the policy has no published figure.
+ */
+export function publishedResult(w: WorkspaceFile, policy: PolicyId, name: string, geo: Geo, areaName: string): OwnResult | null {
+  const area = geo.kind === "state" ? null : forecastFor(w, geo, policy, "typical")?.addedFive ?? null;
+  const cite = area ?? forecastFor(w, { kind: "state", id: null }, policy, "typical")?.addedFive ?? null;
+  const q = triple(cite);
+  if (!cite || !q) return null;
+  const run = w.runs[cite.run]?.run_id ?? null;
+  const figure: AreaFigure = area ? { q, level: geo.kind, fallback: false, note: null }
+    : { q, level: "state", fallback: geo.kind !== "state", note: geo.kind !== "state" ? `No figure is stored for ${areaName} under these settings; shown: the whole state.` : null };
+  return { kind: "official", label: OFFICIAL_LABEL, how: `${name}'s own published run${run ? ` (${run})` : ""}, the same figure as its answer card.`, figure, lines: [], run, reason: null };
 }
 /** Paul (2026-11-30): why a block has no figure for the area (rail stop data missing), or null. */
 export function blockReason(b: LeverBlock, geo: Geo): string | null {

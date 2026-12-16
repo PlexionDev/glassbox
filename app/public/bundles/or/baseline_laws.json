@@ -554,7 +554,9 @@
   "missing_middle": {
    "status": "partial_state_law",
    "label": "Partly state law: 2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
-   "differs": "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027.",
+   "differs": [
+    "Requires all middle housing types on residential lots only in counties, cities of 25,000 or more and Metro cities of 1,000 or more; cities outside Metro of 2,500 to 25,000 need allow only duplexes and smaller cities nothing; five or six units only with an accessible or affordable unit; cities conform by January 1, 2027."
+   ],
    "note": null,
    "citation": "2025 Or. Laws ch. 476 (HB 2138); amends ORS 197A.420 and other sections",
    "effective": "2025-07-17",
@@ -572,7 +574,9 @@
   "parking": {
    "status": "partial_state_law",
    "label": "Partly state law: 2024 Or. Laws ch. 110 (SB 1537)",
-   "differs": "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies.",
+   "differs": [
+    "Parking minimums are not removed; a housing applicant inside an urban growth boundary may ask for an adjustment to them, which must be granted when the act's conditions are met unless the local government holds an exemption, from 2025 until 2032. HB 2984 (2023) caps parking for commercial conversions and HB 2138 (2025) caps it for single room occupancies."
+   ],
    "note": null,
    "citation": "2024 Or. Laws ch. 110 (SB 1537)",
    "effective": "2024-06-06",

@@ -13,7 +13,7 @@
  * Usage:  node tools/f5_live_check.ts [--base http://localhost:5181] [--out validation/freeze5/live_check.json]
  */
 import { spawn } from "node:child_process";
-import { existsSync, globSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
@@ -50,6 +50,10 @@ export const PAGES: string[] = [
   // the state pages and their Public budgets panels (D-416: Indiana, New Hampshire, Oklahoma among them), each
   // at current law and at a benchmark
   ...["PA", "NH", "IN", "KS", "OK"].flatMap((st) => [`/states/?state=${st}`, `/states/?state=${st}&budget=middle`]),
+  // D-550 follow-up: the state page of every other working state and DC (app/bundles.config.json states; held_back is not
+  // in that list), so a panel that throws for one state's bundle is caught
+  ...(JSON.parse(readFileSync(new URL("../app/bundles.config.json", import.meta.url), "utf8")) as { states: { abbr: string }[] }).states
+    .map((s) => s.abbr).filter((st) => !["PA", "NH", "IN", "KS", "OK"].includes(st)).map((st) => `/states/?state=${st}`),
   "/workspace/?state=NH&policy=fees", "/workspace/?state=NH&policy=adu&geo=county:33015",
   "/workspace/?state=PA&policy=sb1346&geo=house:012&lv=adu_types:detached,by_right:hearing,relief_odds:0.5",
   "/workspace/?state=PA&policy=hb2185&lv=reach_population:statewide,homes_per_lot:3",
