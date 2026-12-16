@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { readParam, stateQuery } from "./url.ts";
 import { freezeLabel } from "../../lib/freeze.ts";
 import { SITE_LINKS } from "./siteLinks.ts";
+import { OfflineStatus } from "./OfflineStatus.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -25,6 +26,7 @@ export function Shell({ children, siteNav = true }: { children: ReactNode; siteN
       <footer className="site-footer">
         <p>Glassbox Housing. An open, glass-box model of housing legislation. Every number traceable. No tracking: this page sends nothing anywhere and loads only its own files.</p>
         <p className="site-footer-version" data-freeze="footer">{freezeLabel()}</p>
+        <OfflineStatus compact />
       </footer>
     </>
   );

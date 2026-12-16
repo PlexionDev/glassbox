@@ -144,8 +144,18 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--hero-cobalt); 
   .answer-actions .button { flex: 1 1 auto; }
 }
 
+/* Who already did this (f7/record): places that passed a reform like the card's, from the test record */
+.precedents h3 { margin-top: 0; }
+.pc-list, .pc-links { list-style: none; padding-left: 0; margin: var(--space-2) 0; }
+.pc-place { border-top: 1px solid var(--hero-line); padding: var(--space-2) 0; }
+.pc-place summary { cursor: pointer; }
+.pc-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: var(--space-2) 0 0; }
+.pc-facts dt { font-weight: 600; }
+.pc-facts dd { margin: 0; }
+@media (max-width: 640px) { .pc-facts { grid-template-columns: 1fr; } }
 /* D-532: the evidence tables (Methods and evidence, Check a bill, the test record's pooled tables) keep readable
    columns and scroll sideways inside their own box on narrow screens, never the page. */
 .ev-page .table-wrap, .ev-bill .table-wrap, [data-evidence] .table-wrap { overflow-x: auto; }
 .ev-page .data-table, .ev-bill .data-table, [data-evidence] .data-table { min-width: 56rem; }
+.ev-page .ev-chart { max-width: 100%; height: auto; }
 .ev-lever { margin-bottom: var(--space-5); }

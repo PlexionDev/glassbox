@@ -42,7 +42,7 @@ import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
 import { namedCodes, plainCodes } from "../../../lib/plain.ts";
 import type { AccuracyFile } from "../../../lib/accuracy.ts";
 import { useAnswers, useStateIndex } from "../useAnswers.ts";
-import { gradeShort } from "../../../lib/coverage.ts";
+import { fiscalFolderOf, gradeShort } from "../../../lib/coverage.ts";
 import { freezeLabel, tagFor } from "../../../lib/freeze.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { NhPencils } from "./NhPencils.tsx";
@@ -62,6 +62,9 @@ import { BaselineLawsPanel } from "../BaselineLawsPanel.tsx";
 import { BillWatchList, EncodedBillStatus } from "../BillWatchList.tsx";
 import { parseBillWatch, billTitle, type BillWatchFile } from "../../../lib/billWatch.ts";
 import { OwnScenario } from "../OwnScenario.tsx";
+import { AmendBench } from "../AmendBench.tsx";
+import { FiscalNoteDownload } from "../FiscalNote.tsx";
+import { OfflineStatus } from "../OfflineStatus.tsx";
 import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
 import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
@@ -187,6 +190,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const [mapped, setMapped] = useState<MappedBill | null>(null);
   // upload lane: upload=1 (the link from other states) opens "Map a bill's text" and scrolls to it
   const [uploadOpen] = useState(() => new URLSearchParams(window.location.search).get("upload") === "1");
+  // the amendment bench: amend=1 opens it
+  const [amendOpen] = useState(() => new URLSearchParams(window.location.search).get("amend") === "1");
   const [uploadScrolled, setUploadScrolled] = useState(false);
   // the section stays open once opened: clearing the text does not collapse it (only the user's own toggle does)
   const [uploadShown, setUploadShown] = useState(uploadOpen || testBill);
@@ -205,13 +210,20 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const hasDistricts = levelsFor(st, list).some((l) => l === "house" || l === "senate");
   useEffect(() => {
     let live = true;
-    setNhB(undefined); setNhFiscal(null); setNhFiscalErr(null);
+    setNhB(undefined);
     if (st === "PA") return () => { live = false; };
     if (hasDistricts) loadBundle(fetchReader(`${BASE}bundles/${folder}/districts`)).then((b) => live && setNhB(b)).catch((e: unknown) => live && setErr(String(e)));
     else setNhB(null);
-    fetchReader(`${BASE}bundles/${folder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
     return () => { live = false; };
   }, [st, folder, hasDistricts]);
+  // public budgets only where the site index says the state has them; otherwise the panel says none are worked out
+  const fiscalFolder = st === "PA" ? null : grades ? fiscalFolderOf(st, grades) : folder;
+  useEffect(() => {
+    let live = true;
+    setNhFiscal(null); setNhFiscalErr(null);
+    if (fiscalFolder) fetchReader(`${BASE}bundles/${fiscalFolder}`).json("fiscal.json").then((x) => live && setNhFiscal(parseFiscal(x))).catch((e: unknown) => live && setNhFiscalErr(String(e)));
+    return () => { live = false; };
+  }, [fiscalFolder]);
   const [levelRaw, setLevel] = useState<MapLevel>(() => readLevel(st, rawView.geo.kind));
   // the address may name a level this state does not have (read before the index): fall back to its default
   const level: MapLevel = levelRaw === "states" || levelsFor(st, list).includes(levelRaw) ? levelRaw : defaultLevel(st, list);
@@ -445,6 +457,10 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
                 </>} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
             </details>
             {uploadMode && buildOwn}
+            <details className="ws-own-part" id="ws-amend" open={amendOpen}>
+              <summary className="ws-h3">Amendment bench</summary>
+              <AmendBench lv={lv} geo={view.geo} areaName={name} base={BASE} />
+            </details>
             <details className="ws-own-part">
               <summary className="ws-h3">Combine bills</summary>
               <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? `${mappedLabel(mapped.edits)}${figureGate(mapped.mapping, mapped.edits, lv).partial ? `. ${PARTIAL_LABEL.replace(/below$/, "under Map a bill's text")}` : ""}` : undefined} geo={view.geo} areaName={name} />
@@ -514,6 +530,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <DistrictMembers f={members?.state === st ? members : null} chamber={view.geo.kind} districtId={view.geo.id} districtName={name} />
         </div>
       )}
+      <OfflineStatus />
       {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : stName}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
       <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
@@ -614,7 +631,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
           {choice?.mechanism === "tod" && <p className="ws-caveat" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
-          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : <>{st === "PA"
+          {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : st === "PA" && na && !triple(forecast?.addedFive ?? null) ? <span className="ws-na" data-not-available="figure">{na}</span> : <>{st === "PA"
             ? fig(forecast?.addedFive ?? null, `added homes under ${policyLabel}`)
             : nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE}</span>} over five years, relative to current law.</>}</p>}
           <LeverPanel f={lv} policy={view.policy} policyLabel={policyLabel} user={user} onChange={setUser} onReset={reset} resolved={resolved} areaName={name} available={st === "PA"} geo={view.geo} />
@@ -646,6 +663,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
           <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
             geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} />
+          {st === "PA" && <FiscalNoteDownload policy={view.policy} answers={pa.answers} fiscal={fiscal} base={BASE} />}
         </section>
 
         <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">

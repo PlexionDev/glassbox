@@ -253,6 +253,8 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-535": d("a data grade for every state, a check that every listed state shows its full depth, and how ranges held in calm and bust years"),
   "D-537": d("Rounded home counts, the number check page and presenter mode"),
   "D-538": d("What better data would buy, and the forecast log that scores itself"),
+  "D-540": d("what a bill means for a town: the constituent page, in English and Spanish"),
+  "D-545": d("public budget effects for every working state: revenue and service costs by district"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),
@@ -323,6 +325,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   R16: { kind: "rule", name: "the Rules Gate's document length limits", file: "RULES-GATE.md" },
   R18: { kind: "rule", name: "the Rules Gate's no-keys check", file: "RULES-GATE.md" },
   R19: { kind: "rule", name: "the Rules Gate's copy guide", file: "RULES-GATE.md" },
+  "D-542": d("every reasonable way to run each headline, and where the published figure sits"),
 };
 
 /** "test record: Spokane, scored once (docs/EXPERIMENTS.md)": the record a code points to, with its file. */

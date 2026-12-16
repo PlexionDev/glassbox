@@ -1,0 +1,116 @@
+state: North Dakota
+state_fips: "38"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 68th Legislative Assembly, 2023, with its 2023 special session; the 69th Legislative Assembly, 2025, with its two 2026 special sessions): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "All 1,205 passed titles read by hand (583 of the 68th Legislative Assembly, 14 of its 2023 special session, 597 of the 69th Legislative Assembly and 9 and 2 of its two 2026 special sessions) for housing laws, then the enrolled texts of 29 passed bills fetched through the guard from ndlegis.gov and read, among them the budget acts of the Industrial Commission (which holds the housing finance agency and the housing incentive fund) and the Department of Commerce for both bienniums. North Dakota's enrolled bills print new words underlined and struck words overstruck; the marks were read from the PDFs and no quote includes struck words."
+  result: "No act maps to a model variant for North Dakota, so every housing law found is not modelled. Five enacted acts touch a housing lever: HB 1014 (2023, $13,750,000 to the housing incentive fund and single family construction in developing communities added to its uses), HB 1018 (2023, $1,500,000 of rural workforce housing grants to cities under 10,000), SB 2391 (2023, longer renaissance zone tax exemptions, up to eight years), SB 2014 (2025, $10,000,000 for homeless programs and $25,000,000 for housing projects through the housing incentive fund), and HB 1500 (2025, damaged nonconforming homes in residential districts may be rebuilt). Enacted but change no lever: HB 1266 (2023, a city may reapply for an expired renaissance zone; the zone exemptions are read under SB 2391); care homes and adult residential facilities (HB 1049 of 2023, SB 2271 of 2025); foster care (HB 1072 of 2025); animal feeding operation zoning (HB 1423 of 2023, SB 2174 of 2025); tax increment definitions (HB 1495 of 2023); utility fuel source rules and international climate rules (HB 1234 and HB 1108 of 2023); a grant to a Fisher House (HB 1157 of 2023); mobile home park licensing (SB 2243 of 2023, SB 2385 of 2025); studies (SB 2359 of 2023, HB 1341 of 2023); floodplain rules (HB 1098 of 2023, SB 2027 of 2025); military compatibility committees (SB 2398 of 2025); home rule and voting (HB 1297 and SB 2324 of 2025); municipal infrastructure fund reporting (SB 2074 of 2025); wastewater grants not tied to housing (HB 1577 of 2025); regional planning and rural catalyst grants (SB 2390 of 2025); the 2025 commerce and parks budgets (SB 2018, HB 1019), which carry no housing money; and HB 1214 of 2023, which repeals the rural growth incentive program and has no housing words (read in review). No passed bill in the window sets ADU, missing middle, transit area zoning, parking or fee rules as the benchmark does."
+access_reading: "Read through the guard on 2026-12-12 and 2026-12-13: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the Legislative Assembly's enrolled bill texts on ndlegis.gov; no request was refused."
+laws:
+  - id: ND-HB1014-2023
+    reach: "the housing finance agency's housing incentive fund (statewide)"
+    mandate: mandate
+    law: "HB 1014 (2023), the Industrial Commission budget act"
+    citation: "Chapter 14 of the 2023 Session Laws (HB 1014); section 6 appropriates; section 19 amends section 54-17-40 of the North Dakota Century Code"
+    session_law: "HB 1014 (2023), chapter 14, 2023 Session Laws"
+    status: enacted
+    enacted: "2023-05-05"
+    effective_date: "2023-07-01"
+    effective_basis: "Section 6 transfers the money during the biennium beginning July 1, 2023 (the act's own words; the date used here). Section 19 sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor May 5, 2023 and filed May 9 (LegiScan's record of the Assembly's history); chapter 14 is the number SB 2014 of 2025 gives it."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-HB1014"
+    reading: "$13,750,000 of general fund money is transferred to the housing incentive fund for the 2023 to 2025 biennium as one time funding. The fund may now also pay for new construction, rehabilitation or acquisition of single family housing in a developing community or a community land trust project, and for profit developers of any residential housing (multifamily is struck) may receive it. The existing rule that at least ten percent must assist developing communities is moved, not new; the ten percent share for preventing homelessness is struck, and the homelessness use is reworded to services to prevent or end homelessness."
+    reason: "State money for income limited rental and single family homes; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2023)."
+    bias: down
+    quotes:
+      - {what: "the transfer", quote: "otherwise appropriated, the sum of $13,750,000, which the office of management and budget"}
+      - {what: "single family use (new words)", quote: "project in a developing community or a community land trust project;"}
+  - id: ND-HB1018-2023
+    reach: "cities of fewer than 10,000 residents that apply to the Department of Commerce (statewide)"
+    mandate: opt-in
+    law: "HB 1018 (2023), the Department of Commerce budget act"
+    citation: "HB 1018 (2023), sections 7 and 8 (rural workforce housing grant program)"
+    session_law: "HB 1018 (2023), 2023 Session Laws"
+    status: enacted
+    enacted: "2023-05-06"
+    effective_date: "2023-07-01"
+    effective_basis: "The grants line item is for the biennium beginning July 1, 2023 (the act's appropriation; the date used here). Signed by the governor May 6, 2023 and filed May 9 (LegiScan's record of the Assembly's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2023-HB1018"
+    reading: "Of $2,000,000 from the strategic investment and improvements fund for the rural workforce housing grant program, $1,500,000 is in the grants line for grants to cities under 10,000 people to study housing needs, buy blighted property or vacant lots, clear them, and give up to $10,000 per business for repairs in mixed use buildings used for rural workforce housing."
+    reason: "Small grants for lots and studies in small cities; the model has no funding variant for North Dakota. Likely bias: down (very small)."
+    bias: down
+    quotes:
+      - {what: "the grants", quote: "for the purpose of providing rural workforce housing grants."}
+      - {what: "lots", quote: "2. Purchase blighted properties or vacant lots;"}
+  - id: ND-SB2391-2023
+    reach: "renaissance zones in cities that hold one (opt-in, by city application and city exemption)"
+    mandate: opt-in
+    law: "SB 2391 (2023), renaissance zones"
+    citation: "SB 2391 (2023); amends sections 40-63-01, 40-63-03, 40-63-04, 40-63-05 and 40-63-07 of the North Dakota Century Code"
+    session_law: "SB 2391 (2023), 2023 Session Laws"
+    status: enacted
+    enacted: "2023-04-26"
+    effective_date: "2023-08-01"
+    effective_basis: "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 26, 2023 and filed April 27 (LegiScan's record of the Assembly's history)."
+    levers: [tax_abatement]
+    treatment: not_modelled
+    text: "2023-SB2391"
+    reading: "In a renaissance zone a city may exempt a home bought or rehabilitated as a zone project for up to eight taxable years (five is struck), and business or investment property for up to eight years; income tax exemptions likewise run up to eight years. For rental and business property, rehabilitation must cost at least 75 percent of value for exemptions over five years (50 percent for five years or less; owner occupied homes stay at 20 percent). Zone extensions come in ten year steps, and a parcel may be exempted more than once, but not again until thirty years after its last project."
+    reason: "A longer local option tax abatement for zone projects; the model has no tax abatement variant for North Dakota. Likely bias: down (small, in the few zones)."
+    bias: down
+    quotes:
+      - {what: "eight years (new words)", quote: "eight taxable years following the date of acquisition or completion of rehabilitation."}
+      - {what: "thirty year wait (new words)", quote: "until thirty years have lapsed from the completion date of the most recent project"}
+  - id: ND-SB2014-2025
+    reach: "the housing finance agency's housing incentive fund (statewide)"
+    mandate: mandate
+    law: "SB 2014 (2025), the Industrial Commission budget act"
+    citation: "SB 2014 (2025), section 7 (transfers to the housing incentive fund) and section 25 (section 54-17-40 of the North Dakota Century Code)"
+    session_law: "SB 2014 (2025), 2025 Session Laws"
+    status: enacted
+    enacted: "2025-05-17"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 7 transfers the money during the biennium beginning July 1, 2025 (the act's own words; the date used here). Signed by the governor with an item veto and filed May 19, 2025 (LegiScan's record of the Assembly's history, dated May 17, 2025)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-SB2014"
+    reading: "$10,000,000 of general fund money goes to the housing incentive fund for homeless programs (one time), and $25,000,000 is transferred from the strategic investment and improvements fund to the housing incentive fund for housing projects and programs in the 2025 to 2027 biennium."
+    reason: "State money for income limited housing; the model has no funding variant for North Dakota. Likely bias: down (more subsidized construction from 2025)."
+    bias: down
+    quotes:
+      - {what: "housing projects money", quote: "investment and improvements fund to the housing incentive fund for housing projects and"}
+      - {what: "homeless programs money", quote: "shall transfer to the housing incentive fund for homeless programs, during the biennium"}
+  - id: ND-HB1500-2025
+    reach: "every county, city and township that zones (statewide), for homes in residential districts"
+    mandate: mandate
+    law: "HB 1500 (2025), nonconforming structures"
+    citation: "HB 1500 (2025); creates sections 11-33-17.1, 40-47-05.1 and 58-03-14.1 of the North Dakota Century Code"
+    session_law: "HB 1500 (2025), 2025 Session Laws"
+    status: enacted
+    enacted: "2025-04-15"
+    effective_date: "2025-08-01"
+    effective_basis: "The act sets no date of its own, so North Dakota's general rule for acts (August 1 after filing) applies; that rule is stated here, not in the act. Signed by the governor April 15, 2025 and filed April 17 (LegiScan's record of the Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2025-HB1500"
+    reading: "A home that became nonconforming by a later ordinance, in a residential zoning district, may be rebuilt in full even if damaged beyond half its value, if a building permit is sought within six months, work begins within a year, the lot abuts a public way and the new home is no larger, no taller and takes no more of the lot; floodplain rules still apply, and a local government may be less strict."
+    reason: "A rebuild right for existing homes; it adds no new homes and the model has no variant for it. Likely bias: none (replacement homes only)."
+    bias: none
+    quotes:
+      - {what: "county rule", quote: "11 - 33 - 17.1. Zoning - Nonconforming structure."}
+      - {what: "permit within six months", quote: "the county shall issue a building permit to a property owner that meets"}
+benchmark_register:
+  adu: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  missing_middle: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  tod: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  parking: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-13"
+  checked: "Read all 1,205 passed titles by hand and fetched 1 more text in review (HB 1214 of 2023, a repeal with no housing words). Read every ledger text against its entry with the underline and strike marks taken from the PDFs by position: no quote contains struck words. Funding amounts match the texts: HB 1014 section 6 ($13,750,000; the $9,500,000 line in section 2 is 2021 to 2023 money), HB 1018 sections 7 and 8 ($2,000,000, of which $1,500,000 in grants), SB 2014 section 7 ($10,000,000 and $25,000,000). Chapter numbers are cited only where a text gives one (SB 2014 of 2025, section 27, names HB 1014 as chapter 14 of the 2023 Session Laws); the others cite the 2023 or 2025 Session Laws without a chapter, as stated."
+  corrections: ["HB 1014 reading: the ten percent developing communities share is existing law that moved, not new; the act strikes the ten percent homelessness share and opens the fund to for profit developers of any residential housing (multifamily is struck).", "SB 2391 reading: the 75 percent rehabilitation cost applies to rental and business property for exemptions over five years (50 percent for five years or less; owner occupied homes stay at 20 percent).", "Effective bases resting on the August 1 rule now say the act or section sets no date of its own.", "Result: adds HB 1214 of 2023 as read in review and changing no lever."]
+  verdict: passed

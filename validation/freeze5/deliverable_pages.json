@@ -12,7 +12,7 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "219c1a99be6778fe10fcd264b77be53c8014f99b0ddf410154e702f592b658f0",
+   "source_sha256": "cbafd619cb9221e35617d993f077a2464e32c4e62b66cbbe49a065740768a735",
    "pages": 25,
    "limit": 25,
    "within_limit": true
@@ -63,17 +63,17 @@
   }
  },
  "anchored_numbers": {
-  "total": 1289985,
-  "files": 175,
+  "total": 6199237,
+  "files": 641,
   "pdfs": 86,
   "problems": 0,
   "by_check": {
    "accuracy_problems": 142,
-   "answer_bundle_problems": 9972,
+   "answer_bundle_problems": 97218,
    "combos_problems": 10563,
    "display_figures_problems": 31,
-   "documents": 2499,
-   "fiscal_bundle_problems": 431767,
+   "documents": 2495,
+   "fiscal_bundle_problems": 5102583,
    "generated": 32521,
    "hero_problems": 753,
    "levers_problems": 529314,
@@ -81,7 +81,7 @@
    "next_funnel_problems": 12990,
    "place_problems": 130712,
    "scorecard_problems": 69,
-   "state_panel_problems": 16841,
+   "state_panel_problems": 168035,
    "workspace_problems": 111075
   },
   "note": "Counts depend on which git-ignored raw files are present with their recorded SHA-256 (place and workspace checks read them where present; D-417); this record was made with the full local data setup."

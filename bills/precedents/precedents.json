@@ -1,0 +1,203 @@
+{
+ "schema_version": 1,
+ "about": "Who already did this: places that passed a reform like a Glassbox bill or benchmark, written by hand from the open test record. Every figure is a pointer into a committed record file that the build re-reads (app/scripts/build-precedents.ts); nothing here is computed from a model run and nothing is scored. Only results already on the test record are shown. Montana and the held-back test cases are never read or listed.",
+ "sources": {
+  "card": "validation/calibration_card.json",
+  "e196fc": "validation/accuracy/e196/forecast.json",
+  "e196": "validation/accuracy/e196/result.json"
+ },
+ "links_source": "Official law links for the tuning cases come from validation/local_implementation/retrocast_adoption_dates.json (official records, checked October 17, 2026). Glassbox did not open them again for this list.",
+ "kinds": {
+  "adu": "ADUs: backyard and attached homes",
+  "missing_middle": "two to four homes on single-home lots",
+  "parking": "parking minimums removed",
+  "lot_size": "smaller minimum lot sizes",
+  "tod": "more homes near transit",
+  "fees": "lower local fees"
+ },
+ "none_note": {
+  "tod": "No place that passed a transit reform has a scored result in Glassbox's test record, so no comparison is shown here.",
+  "fees": "No place that cut local fees has a scored result in Glassbox's test record, so no comparison is shown here.",
+  "lot_size": "No place that cut minimum lot sizes has a scored result in Glassbox's test record, so no comparison is shown here.",
+  "adu": "No place that passed an ADU law has a scored result in Glassbox's test record, so no comparison is shown here.",
+  "missing_middle": "No place that allowed two to four homes on single-home lots has a scored result in Glassbox's test record, so no comparison is shown here.",
+  "parking": "No place that removed parking minimums has a scored result in Glassbox's test record, so no comparison is shown here."
+ },
+ "places": [
+  {
+   "id": "ca_adu_2017",
+   "case": { "src": "card", "ptr": "/retrocasts/0", "case_id": "ca_adu_2017" },
+   "place": "California (statewide)",
+   "law": "State ADU laws SB 1069 and AB 2299 (passed 2016, in force January 1, 2017), with AB 494 (2017)",
+   "year": 2017,
+   "kinds": { "adu": null },
+   "like": "A state law that requires cities to allow an ADU on single-family lots, with limits on what cities may demand.",
+   "unlike": "California's count includes garage and interior conversions, which a detached ADU estimate leaves out.",
+   "links": [
+    { "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201520160SB1069", "label": "SB 1069 (2016), California Legislative Information", "note": "official bill page; the site refuses automated reading, so Glassbox did not open it" },
+    { "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201520160AB2299", "label": "AB 2299 (2016), California Legislative Information", "note": "official bill page; the site refuses automated reading, so Glassbox did not open it" },
+    { "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201720180AB494", "label": "AB 494 (2017), California Legislative Information", "note": "official bill page; the site refuses automated reading, so Glassbox did not open it" }
+   ],
+   "test": "Tuning case: the model's ADU settings were chosen with California's results in view, so this is not an independent test.",
+   "quantity": "ADU permits of every type, statewide (state housing department annual reports)",
+   "before": { "template": "About {0} a year before the law", "parts": [ { "src": "card", "ptr": "/retrocasts/0/no_reform_comparator/what", "rule": "re", "re": "about ([0-9,]+) a year" } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/0/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/0/actual", "rule": "int" }, "by_year": null },
+   "forecast": { "src": "card", "ptr": "/retrocasts/0/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/0/inside_80pct" }
+  },
+  {
+   "id": "nh_adu_2017",
+   "case": { "src": "card", "ptr": "/retrocasts/2", "case_id": "nh_adu_2017" },
+   "place": "New Hampshire (measured in Londonderry and Pelham)",
+   "law": "SB 146 (2016), RSA 674:71 to 674:73, in force June 1, 2017",
+   "year": 2017,
+   "kinds": { "adu": null },
+   "like": "A state law that allows one ADU with each single-family home in every single-family district.",
+   "unlike": "Towns may still require the owner to live on site and one added parking space; the outcome is two towns only.",
+   "links": [
+    { "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-71.htm", "label": "RSA 674:71, New Hampshire General Court", "note": "official statute page" }
+   ],
+   "test": "Tuning case: New Hampshire town permits helped set the ADU settings, so this is not an independent test. Two towns over two years show direction only.",
+   "quantity": "ADU permits issued in Londonderry and Pelham (town annual reports)",
+   "before": { "template": "About {0} a year before the law (2016)", "parts": [ { "src": "card", "ptr": "/retrocasts/2/reading", "rule": "re", "re": "about ([0-9,]+) a year before the law" } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/2/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/2/actual", "rule": "int" }, "by_year": { "src": "card", "ptr": "/retrocasts/2/actual_by_year" } },
+   "forecast": { "src": "card", "ptr": "/retrocasts/2/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/2/inside_80pct" }
+  },
+  {
+   "id": "mpls_2040_2019",
+   "case": { "src": "card", "ptr": "/retrocasts/1", "case_id": "mpls_2040_2019" },
+   "place": "Minneapolis, Minnesota",
+   "law": "Up to three homes on single-family lots (in force January 1, 2020), with parking minimums removed citywide (May 2021)",
+   "year": 2020,
+   "kinds": { "missing_middle": null, "parking": "The parking change was scored together with the three-home rule, so its own effect is not separated." },
+   "like": "A city rule that allows more than one home on lots zoned for single homes.",
+   "unlike": "A city, not a state, and up to three homes rather than four; the outcome counts new buildings of two to four homes only.",
+   "links": [
+    { "url": "https://minneapolis2040.com/implementation/built-form-regulations/", "label": "Built form regulations, City of Minneapolis", "note": "official city page" },
+    { "url": "https://minneapolis2040.com/implementation/parking-loading-and-mobility-regulations/", "label": "Parking, loading and mobility regulations, City of Minneapolis", "note": "official city page" }
+   ],
+   "test": "Tuning case: the model's settings may reflect general knowledge of Minneapolis's reported results, so this is not an independent test.",
+   "quantity": "homes in new buildings of two to four homes, City of Minneapolis (Census Bureau building permits)",
+   "before": { "template": "About {0} a year in the five years before (2014 to 2018)", "parts": [ { "src": "card", "ptr": "/retrocasts/1/no_reform_comparator/last5_average_x_years/value", "rule": "div", "by": 5 } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/1/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/1/actual", "rule": "int" }, "by_year": { "src": "card", "ptr": "/retrocasts/1/actual_by_year" } },
+   "forecast": { "src": "card", "ptr": "/retrocasts/1/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/1/inside_80pct" }
+  },
+  {
+   "id": "portland_rip_2020",
+   "case": { "src": "card", "ptr": "/retrocasts/3", "case_id": "portland_rip_2020" },
+   "place": "Portland, Oregon",
+   "law": "Residential Infill Project, Ordinance 190093 (passed August 12, 2020, in force August 1, 2021)",
+   "year": 2021,
+   "kinds": { "missing_middle": null, "parking": "The parking change was scored together with the four-home rule, so its own effect is not separated." },
+   "like": "Up to four homes on lots zoned for single homes, with residential parking minimums removed in those zones.",
+   "unlike": "A city, not a state; ADUs, conversions and cottage layouts built under it fall outside the count of new two to four home buildings.",
+   "links": [
+    { "url": "https://efiles.portlandoregon.gov/record/13932017/file/document", "label": "Ordinance No. 190093, City of Portland Auditor", "note": "official ordinance text" }
+   ],
+   "test": "Tuning case: Portland is the place the missing-middle settings were set from, so this is not an independent test.",
+   "quantity": "homes in new buildings of two to four homes, City of Portland (Census Bureau building permits)",
+   "before": { "template": "About {0} a year in the five years before (2015 to 2019)", "parts": [ { "src": "card", "ptr": "/retrocasts/3/no_reform_comparator/last5_average_x_years/value", "rule": "div", "by": 5 } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/3/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/3/actual", "rule": "int" }, "by_year": { "src": "card", "ptr": "/retrocasts/3/actual_by_year" } },
+   "forecast": { "src": "card", "ptr": "/retrocasts/3/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/3/inside_80pct" }
+  },
+  {
+   "id": "austin_home_2023",
+   "case": { "src": "card", "ptr": "/retrocasts/5", "case_id": "austin_home_2023" },
+   "place": "Austin, Texas",
+   "law": "HOME Phase 1, Ordinance 20231207-001 (passed December 7, 2023; applications from February 5, 2024)",
+   "year": 2024,
+   "kinds": { "missing_middle": null },
+   "like": "Up to three homes on lots zoned for single homes.",
+   "unlike": "A city, not a state; only two of five years are counted so far, and detached HOME homes count as single homes in the permit data.",
+   "links": [
+    { "url": "https://services.austintexas.gov/edims/document.cfm?id=421611", "label": "Ordinance No. 20231207-001, City of Austin", "note": "official ordinance text" }
+   ],
+   "test": "Tuning case scored on two of its five years, so it shows direction only.",
+   "quantity": "homes in new buildings of two to four homes, City of Austin (Census Bureau building permits)",
+   "before": { "template": "About {0} a year in the five years before (2018 to 2022)", "parts": [ { "src": "card", "ptr": "/retrocasts/5/no_reform_comparator/what", "rule": "re", "re": "× 2 = ([0-9,]+)", "by": 2 } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/5/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/5/actual", "rule": "int" }, "by_year": { "src": "card", "ptr": "/retrocasts/5/actual_by_year" } },
+   "forecast": { "src": "card", "ptr": "/retrocasts/5/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/5/inside_80pct" }
+  },
+  {
+   "id": "raleigh_missing_middle_2021",
+   "case": { "src": "card", "ptr": "/fresh_cases/cases/0", "case_id": "raleigh_missing_middle_2021" },
+   "place": "Raleigh, North Carolina",
+   "law": "Missing Middle Housing, ordinance 263-TC-451 (adopted July 6, 2021), with related 2021 and 2022 changes including parking minimums removed (ordinance 352-TC-464, May 2022)",
+   "year": 2021,
+   "kinds": { "missing_middle": null, "parking": "The parking change was scored together with the zoning changes, so its own effect is not separated." },
+   "like": "A city rule that allows two to four homes on lots zoned for single homes, later with no parking required.",
+   "unlike": "A city, not a state, and several changes scored as one bundle.",
+   "links": [
+    { "url": "https://udo.raleighnc.gov/revisions-history?field_ordinance_number_value=263-TC-451", "label": "Ordinance 263-TC-451 in the Unified Development Ordinance revisions, City of Raleigh", "note": "official city page" }
+   ],
+   "test": "Blind test: the forecast was fixed and timestamped before the outcome was opened, and scored once.",
+   "quantity": "homes in new buildings of two to four homes, City of Raleigh (Census Bureau building permits)",
+   "before": null,
+   "before_note": "Permits before the change are not in the open test record.",
+   "after": { "years": { "src": "card", "ptr": "/fresh_cases/cases/0/scored_years" }, "total": { "src": "card", "ptr": "/fresh_cases/cases/0/actual", "rule": "int" }, "by_year": null },
+   "forecast": { "src": "card", "ptr": "/fresh_cases/cases/0/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/fresh_cases/cases/0/inside_80pct" }
+  },
+  {
+   "id": "grand_rapids_housing_now_2018",
+   "case": { "src": "card", "ptr": "/fresh_cases/cases/1", "case_id": "grand_rapids_housing_now_2018" },
+   "place": "Grand Rapids, Michigan",
+   "law": "Housing NOW zoning ordinances 2018-69 (adopted December 18, 2018) and 2019-09 to 2019-11 (March 26, 2019)",
+   "year": 2019,
+   "kinds": { "missing_middle": null },
+   "like": "A city bundle that allowed more homes on residential lots, including ADUs and corner-lot conversions to two homes.",
+   "unlike": "A city, not a state, and several changes scored as one bundle.",
+   "links": [],
+   "links_note": "The ordinances are recorded in the City Commission minutes; no direct official link is in the open record.",
+   "test": "Blind test: the forecast was fixed and timestamped before the outcome was opened, and scored once.",
+   "quantity": "homes in new buildings of two to four homes, City of Grand Rapids (Census Bureau building permits)",
+   "before": null,
+   "before_note": "Permits before the change are not in the open test record.",
+   "after": { "years": { "src": "card", "ptr": "/fresh_cases/cases/1/scored_years" }, "total": { "src": "card", "ptr": "/fresh_cases/cases/1/actual", "rule": "int" }, "by_year": null },
+   "forecast": { "src": "card", "ptr": "/fresh_cases/cases/1/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/fresh_cases/cases/1/inside_80pct" }
+  },
+  {
+   "id": "spokane_boca_2022",
+   "case": null,
+   "place": "Spokane, Washington",
+   "law": "Building Opportunity and Choices for All, an interim city ordinance of July 2022",
+   "year": 2022,
+   "kinds": { "missing_middle": null },
+   "like": "Duplexes to fourplexes allowed in single-family zones.",
+   "unlike": "A city, not a state; three of five years are counted so far.",
+   "links": [],
+   "links_note": "The ordinance's number and day are not in the open record, so no direct link is given.",
+   "test": "Scored once on three of its five years, so it shows direction and rough size only.",
+   "quantity": "homes in new buildings of two to four homes, City of Spokane (Census Bureau building permits)",
+   "before": { "template": "About {0} a year in the five years before (2017 to 2021)", "parts": [ { "src": "e196fc", "ptr": "/benchmarks/last5_average_x_years/value", "rule": "div", "by": 3 } ] },
+   "after": { "years": { "src": "e196fc", "ptr": "/forecast_quantity/years" }, "total": { "src": "e196", "ptr": "/readings/actual", "rule": "int" }, "by_year": null },
+   "forecast": { "src": "e196fc", "ptr": "/forecast_80pct" },
+   "inside": { "src": "e196", "ptr": "/readings/inside_80pct" }
+  },
+  {
+   "id": "houston_lot_size_2013",
+   "case": { "src": "card", "ptr": "/retrocasts/4", "case_id": "houston_lot_size_2013" },
+   "place": "Houston, Texas",
+   "law": "Chapter 42 amendments, Ordinance 2013-343 (adopted April 24, 2013): small lots down to an average of 1,400 square feet citywide",
+   "year": 2013,
+   "kinds": { "lot_size": null },
+   "like": "Smaller minimum lot sizes for new homes across a whole city.",
+   "unlike": "A city, not a state, and phased in outside the inner loop until 2015.",
+   "links": [
+    { "url": "https://pwehelp.houstontx.gov/citysec/agenda/2013/Apr2313.pdf", "label": "City Council agenda of April 23, 2013, with action taken, City of Houston", "note": "official council record" },
+    { "url": "https://houstontx.gov/planning/DevelopRegs/docs_pdfs/ch_42_implementationl.pdf", "label": "Chapter 42 implementation outside Loop 610, Houston Planning", "note": "official planning memo" }
+   ],
+   "test": "Tuning case: the model's settings may reflect general knowledge of Houston's small-lot reputation, so this is not an independent test.",
+   "quantity": "homes in new single-home buildings, City of Houston (Census Bureau building permits)",
+   "before": { "template": "About {0} a year in the five years before (2007 to 2011)", "parts": [ { "src": "card", "ptr": "/retrocasts/4/no_reform_comparator/last5_average_x_years/value", "rule": "div", "by": 5 } ] },
+   "after": { "years": { "src": "card", "ptr": "/retrocasts/4/scored_years" }, "total": { "src": "card", "ptr": "/retrocasts/4/actual", "rule": "int" }, "by_year": { "src": "card", "ptr": "/retrocasts/4/actual_by_year" } },
+   "forecast": { "src": "card", "ptr": "/retrocasts/4/forecast_80pct" },
+   "inside": { "src": "card", "ptr": "/retrocasts/4/inside_80pct" }
+  }
+ ]
+}

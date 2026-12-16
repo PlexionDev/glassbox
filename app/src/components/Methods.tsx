@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { BILLS, METHODS_LEAD, METHODS_TITLE, NEXT_STEPS, NEXT_STEPS_CHECK, NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, REBUILD, parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
 import { BaselineSection, CalibrationSection, EffectsSection, OutsideSection } from "./EvidenceTables.tsx";
+import { SpreadSection } from "./SpreadSection.tsx";
+import { SPREAD_TITLE } from "../../lib/spread.ts";
 
 
 const BASE = import.meta.env.BASE_URL;
@@ -33,6 +35,7 @@ export function Methods() {
           <li><a href="#calibration">Every reform forecast on record, pooled</a></li>
           <li><a href="#baseline">The no-reform baseline against a simple rule</a></li>
           <li><a href="#outside">The headlines beside outside estimates</a></li>
+          <li><a href="#choices">{SPREAD_TITLE}</a></li>
           <li><a href="#bills">Check a bill on one page</a></li>
           <li><a href="#next">{NEXT_STEPS_TITLE}</a></li>
         </ul>
@@ -42,6 +45,7 @@ export function Methods() {
       <CalibrationSection f={f} />
       <BaselineSection f={f} />
       <OutsideSection f={f} />
+      <SpreadSection />
       <section aria-labelledby="ev-bills" id="bills">
         <h2 id="ev-bills">Check a bill on one page</h2>
         <p>One page per bill: its figure with its label, the track record for that kind of reform, the evidence behind it and the command that rebuilds it.</p>

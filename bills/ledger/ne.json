@@ -1,0 +1,1342 @@
+{
+ "schema_version": 1,
+ "state": "Nebraska",
+ "state_fips": "31",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 108th Legislature, 2023 and 2024 sessions, with its First Special Session of 2024; the 109th Legislature, 2025 and 2026 sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "All 515 passed titles read by hand (185 of the 108th Legislature, 4 of its 2024 special session and 326 of the 109th Legislature) for housing laws, then the slip law texts of 18 acts read with the screen's own texts (LB 92, LB 191, LB 531, LB 840 and LB 1326 of 2023 and 2024; LB 182, LB 287, LB 288, LB 441, LB 650, LB 663, LB 768, LB 834, LB 839, LB 888, LB 1067, LB 1114 and LB 1135 of 2025 and 2026) and 26 more fetched through the guard (LB 164, LB 644, LB 716, LB 727, LB 813, LB 814, LB 818, LB 937, LB 1317, LB 1344, LB 1412 and LB 1413 of 2023 and 2024; LB 2 and LB 3 of the 2024 special session; LB 78, LB 90, LB 240, LB 260, LB 261, LB 264, LB 289, LB 434, LB 759, LB 1071, LB 1072 and LB 1165 of 2025 and 2026), and 4 more fetched in review (LB 600 of 2024; LB 707, LB 883 and LB 1126 of 2026). Nebraska's slip laws print struck words beside the new ones (the strike lines and underlines do not survive in the text read), so the strike and underline marks were read from the official PDF of each act; no quote includes a struck word, and a change is stated only where the marks show it.",
+  "result": "No act maps to a model variant for Nebraska, so every housing law found is not modelled. Fifteen enacted acts touch a housing lever: LB 191 (2023, rural workforce housing grants up to $5 million per organization), LB 727 (2023, the rural workforce housing match cut to one quarter), LB 531 (2023, middle income workforce housing grant rules and tax increment financing for affordable housing near the Omaha streetcar), LB 840 (2024, middle income workforce housing grants up to $10 million with a 25% match), LB 1326 (2024, the housing agency property tax exemption widened), LB 1317 (2024, rent restricted housing valued on a three year average and sales restricted houses valued at their restricted price), LB 182 (2025, the state affordable housing tax credit made transferable), LB 288 (2025, tax increment financing where less than 20% of housing is affordable and trust fund projects freed from the state energy code check), LB 663 (2026, county conditional use permits presumed approvable), LB 441 (2026, optional virtual inspections for one and two family homes), LB 1114 (2026, local economic development money for housing in every city and wider tax increment financing), LB 768 (2026, workforce housing grants extended through fiscal 2031-32 with higher cost limits and fund sweeps moved to July 1, 2032, and the state energy code rule for grant funded buildings), and three funding acts: LB 1412 (2024, $14,000,000 of affordable housing aid), LB 264 (2025, $8,000,000 moved from the Affordable Housing Trust Fund to the General Fund) and LB 1067 (2026, a documentary stamp tax rise for the two workforce housing funds until 2032). Not enacted: LB 287 (2025) and LB 839 (2026, municipal density and missing middle housing reports), both vetoed with overrides failed. Enacted but change no lever: transfers that move money among housing funds or set them at zero (LB 818 of 2023, FY2023-24 transfers to the two workforce housing funds set at zero; LB 1413 of 2024, $12,500,000 each from the Affordable Housing Trust Fund to the two workforce housing funds; LB 1072 of 2026, their unobligated balances back to the trust fund); budget acts with no itemized housing supply money beyond reappropriated program balances (LB 813 and LB 814 of 2023, LB 2 and LB 3 of the 2024 special session, LB 260 and LB 261 of 2025, LB 1071 of 2026; LB 261 and LB 1071 carry a $250,000 prefabricated housing study); survivors' rental help (LB 78 of 2025, a documentary stamp tax rise of seven cents for it); a local housing target for one inland port authority (LB 164 of 2024); land banks, tax sales and community development law administration (LB 650 of 2025; LB 1135 of 2026, which also lets cities contract out parking enforcement; LB 240, LB 289 and LB 90 of 2025); tax credit ordering and other credits (LB 937 and LB 1344 of 2024, LB 1165 of 2026); housing agency governance and tenant counsel (LB 840 sections 1 to 14 of 2024; LB 1114 housing agency sections of 2026); banking and housing finance omnibus LB 92 of 2023 (accessible housing grant efforts); assessment, mobile home tax and modular and manufactured home penalties (LB 834 and LB 888 of 2026); electrical code and fire marshal fees (LB 716 of 2024, LB 434 of 2025); commercial and industrial sites (LB 644 of 2024); municipal infrastructure aid, which restates earlier transfers to the two workforce housing funds (LB 600 of 2024); transportation infrastructure loans, civic center and rural revitalization grants and good life districts (LB 1126, LB 883 and LB 707 of 2026); environmental fees (LB 759 of 2026); property tax relief (LB 34 of the 2024 special session; LB 243, LB 126, LB 147 and LB 647); landlord and tenant rules and a rent control ban (LB 80, LB 185 and LB 266); unlawful land record restrictions (LB 21); homebuyer savings accounts (LB 803); planning commission make up (LB 798); farm buildings (LB 614); and state buildings (LB 660). No passed bill in the window sets ADU, missing middle, transit area, parking or fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "nebraskalegislature.gov": {
+    "host": "nebraskalegislature.gov",
+    "robots_url": "https://nebraskalegislature.gov/robots.txt",
+    "checked_utc": "2026-12-12T22:14:15Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 52,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "108th Legislature",
+    "year_start": 2023,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 1417,
+    "passed_bills": 185,
+    "title_screen_matches": 39,
+    "passed_matches": 5
+   },
+   {
+    "name": "108th Legislature 1st Special Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": true,
+    "verdict": "read",
+    "bills": 81,
+    "passed_bills": 4,
+    "title_screen_matches": 0,
+    "passed_matches": 0
+   },
+   {
+    "name": "109th Legislature",
+    "year_start": 2025,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 1262,
+    "passed_bills": 326,
+    "title_screen_matches": 33,
+    "passed_matches": 13
+   }
+  ],
+  "texts_read": {
+   "2023-LB1317": {
+    "number": "LB 1317",
+    "title": "Adopt the Financial Institution Data Match Act, the Gambling Winnings Setoff for Outstanding Debt Act, and the Good Life District Economic Development Act, change provisions relating to the Community Development Law, the Sports Arena Facility Financing Assistance Act, the First Responder Recruitment and Retention Act, the Good Life Transformational Projects Act, the Motor Vehicle Registration Act, the Nebraska Revenue Act of 1967, and the Tax Equalization and Review Commission Act, and provide for and change provisions relating to health insurance for first responders and dependents, underutilized tax-exempt property, rent-restricted housing projects, sales-restricted houses, inheritance taxes, property taxes, sales and use tax exemptions and incentives, electric and hybrid motor vehicles and charging stations, and appropriations for nitrate sensors",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1317.pdf"
+   },
+   "2023-LB1326": {
+    "number": "LB 1326",
+    "title": "Change a tax and assessment provision under the Nebraska Housing Agency Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1326.pdf"
+   },
+   "2023-LB1344": {
+    "number": "LB 1344",
+    "title": "Rename and change provisions of the Community Development Assistance Act and change provisions of the Good Life Transformational Projects Act",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1344.pdf"
+   },
+   "2023-LB1412": {
+    "number": "LB 1412",
+    "title": "Provide, change, and eliminate appropriations for operation of state government, postsecondary education, state aid, capital construction, and federal funds allocated to the State of Nebraska from the federal American Rescue Plan Act of 2021",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1412.pdf"
+   },
+   "2023-LB1413": {
+    "number": "LB 1413",
+    "title": "Transfer and provide for the transfer of funds and create and change the use and distribution of funds",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1413.pdf"
+   },
+   "2023-LB164": {
+    "number": "LB 164",
+    "title": "Change provisions relating to the Economic Recovery Act, the Municipal Inland Port Authority Act, the Nebraska Rural Projects Act, grants awarded by the Department of Economic Development, and transfers of funds and investment earnings, provide for a museum at Fort Robinson State Park, and adopt the Child Care Capacity Building and Workforce Act",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB164.pdf"
+   },
+   "2023-LB191": {
+    "number": "LB 191",
+    "title": "Adopt the Critical Infrastructure Utility Worker Protection Act and change provisions relating to the Contractor Registration Act, the Employment Security Law, the Nebraska Workers' Compensation Act, and the Rural Workforce Housing Investment Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB191.pdf"
+   },
+   "2023-LB531": {
+    "number": "LB 531",
+    "title": "Create and change grant and economic and community development programs, change municipal governance and regulation provisions and state building code provisions, authorize transfer of investment interest on certain funds and Cash Reserve Fund transfers, and authorize development of the Mayhew Cabin historical site and a Chief Standing Bear museum and visitor center",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB531.pdf"
+   },
+   "2023-LB600": {
+    "number": "LB 600",
+    "title": "Adopt the Municipality Infrastructure Aid Act and transfer funds from the Cash Reserve Fund",
+    "screened_by": "independent review: infrastructure, rural revitalization and district acts that may fund or speed housing",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB600.pdf"
+   },
+   "2023-LB644": {
+    "number": "LB 644",
+    "title": "Change provisions relating to the use of the Site and Building Development Fund",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB644.pdf"
+   },
+   "2023-LB716": {
+    "number": "LB 716",
+    "title": "Change provisions relating to the National Electrical Code and licensure, registration, and state inspection fees under the State Electrical Act",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB716.pdf"
+   },
+   "2023-LB727": {
+    "number": "LB 727",
+    "title": "Change provisions relating to revenue and taxation",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB727.pdf"
+   },
+   "2023-LB813": {
+    "number": "LB 813",
+    "title": "Provide, change, and eliminate provisions relating to appropriations",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB813.pdf"
+   },
+   "2023-LB814": {
+    "number": "LB 814",
+    "title": "Appropriate funds for the expenses of Nebraska State Government for the biennium ending June 30, 2025, and appropriate Federal Funds allocated to the State of Nebraska pursuant to the federal American Rescue Plan Act of 2021",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB814.pdf"
+   },
+   "2023-LB818": {
+    "number": "LB 818",
+    "title": "Provide for transfers of funds, create funds, and change and eliminate provisions regarding the sources, uses, and transfers of funds",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB818.pdf"
+   },
+   "2023-LB840": {
+    "number": "LB 840",
+    "title": "Adopt the Poverty Elimination Action Plan Act and change provisions of the Middle Income Workforce Housing Investment Act and the Nebraska Housing Agency Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB840.pdf"
+   },
+   "2023-LB92": {
+    "number": "LB 92",
+    "title": "Provide, change, and eliminate law relating to banking, commerce, insurance, housing, and taxation",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB92.pdf"
+   },
+   "2023-LB937": {
+    "number": "LB 937",
+    "title": "Provide for tax credits, tax exemptions, and certain grant programs and change provisions relating to tax credits and fuel taxes",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB937.pdf"
+   },
+   "2024-LB2": {
+    "number": "LB 2",
+    "title": "Provide, change, and eliminate appropriations for operations of state government",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB2_S1.pdf"
+   },
+   "2024-LB3": {
+    "number": "LB 3",
+    "title": "Provide, change, and eliminate provisions relating to funds",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB3_S1.pdf"
+   },
+   "2025-LB1067": {
+    "number": "LB 1067",
+    "title": "Change provisions relating to the Affordable Housing Trust Fund, the rate and disbursement of the documentary stamp tax, the Rural Workforce Housing Investment Fund, and the Middle Income Workforce Housing Investment Fund",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1067.pdf"
+   },
+   "2025-LB1071": {
+    "number": "LB 1071",
+    "title": "Provide, change, and eliminate provisions related to appropriations for the expenses of Nebraska State Government for the biennium ending June 30, 2027",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1071.pdf"
+   },
+   "2025-LB1072": {
+    "number": "LB 1072",
+    "title": "Provide for and change transfers from the Cash Reserve Fund and provide, change, and eliminate provisions relating to fees, funds, fund transfers, agency powers and duties, and various statutory programs",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1072.pdf"
+   },
+   "2025-LB1114": {
+    "number": "LB 1114",
+    "title": "Adopt the Community Improvement District Act and the New Taxpayer Recruitment Grant Act, authorize community improvement districts to levy property taxes, and change provisions related to the Community Development Law, the Municipal Inland Port Authority Act, extraterritorial jurisdiction, sanitary and improvement districts, housing authorities, housing agencies, the Nebraska Housing Agency Act, and the Local Option Municipal Economic Development Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1114.pdf"
+   },
+   "2025-LB1126": {
+    "number": "LB 1126",
+    "title": "Adopt the Infrastructure Development Investment Program Act and change and eliminate provisions relating to the Rural Road Improvement District Act, the Political Subdivisions Construction Alternatives Act, the Transportation Innovation Act, the Motor Vehicle Safety Responsibility Act, the Nebraska Rules of the Road, intrastate medicaid nonemergency medical transportation services, and wireless service surcharges",
+    "screened_by": "independent review: infrastructure, rural revitalization and district acts that may fund or speed housing",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1126.pdf"
+   },
+   "2025-LB1135": {
+    "number": "LB 1135",
+    "title": "Adopt the Service Contract Reporting Act, authorize municipalities to contract regarding parking facilities, change provisions of the Community Development Law, the Nebraska Municipal Land Bank Act, and the Property Assessed Clean Energy Act, and provide for the sale of certain waterworks, sewer systems, and water systems to Indian tribes",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1135.pdf"
+   },
+   "2025-LB1165": {
+    "number": "LB 1165",
+    "title": "Adopt the Grow the Good Life Act, provide an income tax credit, change provisions relating to the Convention Center Facility Financing Assistance Act, the ImagiNE Nebraska Act, the Nebraska Advantage Act, and the Site and Building Development Act, and create grant programs to help employers retain or attract employees and to assist cities of the first class impacted by private entity closure or downsizing",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1165.pdf"
+   },
+   "2025-LB182": {
+    "number": "LB 182",
+    "title": "Change provisions relating to the Affordable Housing Tax Credit Act and the Child Care Tax Credit Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB182.pdf"
+   },
+   "2025-LB240": {
+    "number": "LB 240",
+    "title": "Change certain notice provisions under the Community Development Law",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB240.pdf"
+   },
+   "2025-LB260": {
+    "number": "LB 260",
+    "title": "Provide, change, and eliminate provisions relating to appropriations",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB260.pdf"
+   },
+   "2025-LB261": {
+    "number": "LB 261",
+    "title": "Appropriate funds for the expenses of Nebraska State Government for the biennium ending June 30, 2027, and appropriate Federal Funds allocated to the State of Nebraska pursuant to the federal American Rescue Plan Act of 2021",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB261.pdf"
+   },
+   "2025-LB264": {
+    "number": "LB 264",
+    "title": "Provide, change, and eliminate transfers from the Cash Reserve Fund and various other funds and change, terminate, and eliminate various statutory programs",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB264.pdf"
+   },
+   "2025-LB287": {
+    "number": "LB 287",
+    "title": "Provide for regulation of housing authorities by ordinance, change provisions relating to sanitary and improvement districts, and provide requirements relating to bed bugs under the Nebraska Housing Agency Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Final/LB287.pdf"
+   },
+   "2025-LB288": {
+    "number": "LB 288",
+    "title": "Change provisions of the Property Assessed Clean Energy Act, the Community Development Law, the Nebraska Affordable Housing Act, and the Middle Income Workforce Housing Investment Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB288.pdf"
+   },
+   "2025-LB289": {
+    "number": "LB 289",
+    "title": "Change provisions relating to cities, villages, and boards of adjustment and redefine qualifying business under the Local Option Municipal Economic Development Act",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB289.pdf"
+   },
+   "2025-LB434": {
+    "number": "LB 434",
+    "title": "Change fees for fireworks display permits, fireworks sales licenses, fire alarm inspector certification, late submittal of remodel or construction plans, fire safety inspections, fire protection system contractor certificates, heating oil tank registration, and underground storage tank installation permits and registration",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB434.pdf"
+   },
+   "2025-LB441": {
+    "number": "LB 441",
+    "title": "Authorize virtual inspections for certain building permits under the Building Construction Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB441.pdf"
+   },
+   "2025-LB650": {
+    "number": "LB 650",
+    "title": "Adopt the Community Development Assistance Act and change provisions relating to land banks, property tax exemptions, real property sold for delinquent taxes, sales tax provisions, and certain tax credits",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB650.pdf"
+   },
+   "2025-LB663": {
+    "number": "LB 663",
+    "title": "Require education for county attorneys, members of county planning commissions, and county board members and change provisions relating to conditional use or special exception zoning determinations and appeals",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB663.pdf"
+   },
+   "2025-LB707": {
+    "number": "LB 707",
+    "title": "Change provisions relating to the sales tax rate, the Good Life Transformational Projects Act, and the Good Life District Economic Development Act",
+    "screened_by": "independent review: infrastructure, rural revitalization and district acts that may fund or speed housing",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB707.pdf"
+   },
+   "2025-LB759": {
+    "number": "LB 759",
+    "title": "Change fees and funding for solid waste management, water wells, livestock regulation, hazardous waste management, clean water regulation, and litter reduction and recycling, change membership of a board, provide penalties and enforcement provisions for geologic storage of carbon dioxide, provide for entry upon property for the Perkins County Canal, correct references to and change jurisdiction of the Department of Water, Energy, and Environment, and require local governments to regulate operation of swimming pools, recreation camps, and mobile home parks",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB759.pdf"
+   },
+   "2025-LB768": {
+    "number": "LB 768",
+    "title": "Provide powers for the Nebraska Investment Finance Authority and change provisions relating to the Nebraska Affordable Housing Act, the Rural Workforce Housing Investment Act, and the Middle Income Workforce Housing Investment Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB768.pdf"
+   },
+   "2025-LB78": {
+    "number": "LB 78",
+    "title": "Adopt the Domestic Violence and Sex Trafficking Survivor Assistance Act, change provisions relating to sentencing juveniles, and change the rate and allocation of the documentary stamp tax",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB78.pdf"
+   },
+   "2025-LB834": {
+    "number": "LB 834",
+    "title": "Change provisions relating to county assessors, the Property Tax Administrator, real property assessments, taxes levied in counties, delinquent taxes owed to counties, remission of sales and use taxes, and mobile homes",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB834.pdf"
+   },
+   "2025-LB839": {
+    "number": "LB 839",
+    "title": "Change reporting requirements under the Municipal Density and Missing Middle Housing Act and provide requirements for projects under the Nebraska Affordable Housing Act",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Final/LB839.pdf"
+   },
+   "2025-LB883": {
+    "number": "LB 883",
+    "title": "Change provisions relating to the Civic and Community Center Financing Act and the Revitalize Rural Nebraska Grant Program",
+    "screened_by": "independent review: infrastructure, rural revitalization and district acts that may fund or speed housing",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB883.pdf"
+   },
+   "2025-LB888": {
+    "number": "LB 888",
+    "title": "Change enforcement provisions for violations of the Nebraska Uniform Standards for Modular Housing Units Act, the Uniform Standard Code for Manufactured Homes and Recreational Vehicles, and certain rules, regulations, and orders",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB888.pdf"
+   },
+   "2025-LB90": {
+    "number": "LB 90",
+    "title": "Change provisions relating to improvement districts in cities of the first class",
+    "screened_by": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts",
+    "verdict": "read",
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB90.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-13T00:57:44Z",
+    "bills": [
+     "2023-LB814",
+     "2023-LB818",
+     "2023-LB813",
+     "2023-LB1412",
+     "2023-LB1413",
+     "2023-LB1317",
+     "2023-LB1344",
+     "2023-LB727",
+     "2023-LB937",
+     "2023-LB164",
+     "2023-LB644",
+     "2023-LB716",
+     "2024-LB3",
+     "2024-LB2",
+     "2025-LB78",
+     "2025-LB260",
+     "2025-LB261",
+     "2025-LB264",
+     "2025-LB1071",
+     "2025-LB1072",
+     "2025-LB289",
+     "2025-LB434",
+     "2025-LB1165",
+     "2025-LB759",
+     "2025-LB240",
+     "2025-LB90"
+    ],
+    "why": "hand reading of every passed title: budget and fund transfer acts for housing supply money (Affordable Housing Trust Fund, workforce housing funds), tax and development acts naming housing programs, building code, fee and zoning acts"
+   },
+   {
+    "utc": "2026-12-13T01:15:09Z",
+    "bills": [
+     "2025-LB1126",
+     "2025-LB883",
+     "2023-LB600",
+     "2025-LB707"
+    ],
+    "why": "independent review: infrastructure, rural revitalization and district acts that may fund or speed housing"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's slip law PDFs on nebraskalegislature.gov, whose strike and underline marks were read from the PDF drawing; no request was refused."
+ },
+ "laws": [
+  {
+   "id": "NE-LB191-2023",
+   "law": "LB 191 (2023), Rural Workforce Housing Investment Act changes",
+   "citation": "Laws 2023, LB 191; amends Neb. Rev. Stat. 81-1228 and 81-1229",
+   "session_law": "LB 191 (2023), Laws 2023",
+   "status": "enacted",
+   "enacted": "2023-05-26",
+   "effective_date": "2023",
+   "effective_basis": "The act carries an emergency clause and took effect when approved by the Governor on May 26, 2023, but section 22 makes sections 19 and 20 (81-1228 and 81-1229) operative three calendar months after the 2023 session adjourned, the general rule for acts without an emergency clause (Nebraska Constitution, article III, section 27); the adjournment day is not established in the texts read, so only the year is given (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "nonprofit development organizations that apply for rural workforce housing grants (statewide outside the largest counties, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks show that a nonprofit development organization may receive up to $5 million of rural workforce housing grants over two years (the struck text said $1 million), with a lifetime cap set by the department; extension of sewer or water service for workforce housing becomes an eligible activity; and housing that takes trust fund money limiting incomes below 100% of area median income is excluded from workforce housing. The match of one half is old text here (only its subsection number is new); LB 727, approved June 6, 2023, amends the same section from its earlier text and underlines a match of one quarter. The two changes do not conflict, and section 81-1229 as LB 768 of 2026 prints it, unmarked, carries both the $5 million cap and the one quarter match, so the one quarter match governs.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB191.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "f6315b2a9098610fac9803cca20b6cf3a1387ffdaa96791223c7cfc5963aca18",
+    "text_path": "bills/sources/NE_2023_LB191.txt",
+    "text_sha256": "c5003b5b363fdcb1c0a7e30b1244e2748223a4fa6177e380c4da335f889ff634",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "higher grant cap",
+     "citation": {
+      "page": 11,
+      "line": 55,
+      "page_end": 11,
+      "line_end": 55,
+      "quote": "development organization over a two-year period shall not exceed five million"
+     }
+    },
+    {
+     "what": "sewer and water eligible",
+     "citation": {
+      "page": 10,
+      "line": 80,
+      "page_end": 10,
+      "line_end": 80,
+      "quote": "(d) Extension of sewer or water service in support of workforce housing;"
+     }
+    },
+    {
+     "what": "operative date of the housing sections",
+     "citation": {
+      "page": 12,
+      "line": 39,
+      "page_end": 12,
+      "line_end": 39,
+      "quote": "18, 19, 20, 21, and 25 of this act become operative three calendar months"
+     }
+    }
+   ],
+   "reason": "Larger state grants for workforce housing; the model has no public funding lever. Likely bias: down (more grant money per organization for new rural housing).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB727-2023",
+   "law": "LB 727 (2023), revenue and taxation omnibus, rural workforce housing grant match, section 101",
+   "citation": "Laws 2023, LB 727, sec. 101; amends Neb. Rev. Stat. 81-1229",
+   "session_law": "LB 727 (2023), Laws 2023",
+   "status": "enacted",
+   "enacted": "2023-06-06",
+   "effective_date": "2023-06-06",
+   "effective_basis": "Section 122 is an emergency clause, so the act took effect when approved by the Governor on June 6, 2023 (slip law header; LegiScan's record of the Legislature's history); section 101 is not among the sections section 115 makes operative later, so it is operative on that date.",
+   "reach": "nonprofit development organizations that apply for rural workforce housing grants (statewide outside the largest counties, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks underline one quarter and strike one half, so an applicant for a rural workforce housing grant must match at least one quarter of the grant. The section is amended from its text before LB 191 of 2023, whose higher grant cap it does not carry; section 81-1229 as LB 768 of 2026 prints it, unmarked, carries both changes.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB727.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "b82e99854ed7311779594d37453ec8956884d831afa39067d6413517a7909868",
+    "text_path": "bills/sources/NE_2023_LB727_excerpt_NE-LB727-2023.txt",
+    "text_sha256": "0a3ec18c74e6ccfe3ed4e5a359bfc3c226737ad71e83db5525a6f1186ff6d29d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 81 of 4728 lines",
+    "full_text_sha256": "cb9a3ea9d335cac8f8e17bb0fdabd4e0dc3660b3dcf390172464027a1b105da0"
+   },
+   "quotes": [
+    {
+     "what": "lower match",
+     "citation": {
+      "page": 48,
+      "line": 81,
+      "page_end": 48,
+      "line_end": 81,
+      "quote": "An applicant shall provide matching funds of at least one-quarter"
+     }
+    },
+    {
+     "what": "section amended",
+     "citation": {
+      "page": 48,
+      "line": 68,
+      "page_end": 48,
+      "line_end": 68,
+      "quote": "Sec. 101. Section 81-1229, Revised Statutes Cumulative Supplement, 2022,"
+     }
+    }
+   ],
+   "reason": "A lower local match for state workforce housing grants; the model has no public funding lever. Likely bias: down (smaller local share needed to draw state grant money).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB531-2023",
+   "law": "LB 531 (2023), community development and Middle Income Workforce Housing Investment Act changes",
+   "citation": "Laws 2023, LB 531; amends Neb. Rev. Stat. 18-2147 and 81-1237 to 81-1240, among others",
+   "session_law": "LB 531 (2023), Laws 2023",
+   "status": "enacted",
+   "enacted": "2023-06-06",
+   "effective_date": "2023-06-06",
+   "effective_basis": "The act carries an emergency clause, so it took effect when approved by the Governor on June 6, 2023, the date its slip law header gives (LegiScan's record of the Legislature's history); section 55 makes section 32 (the middle income cost limit in 81-1237) and sections 21, 26, 27 and 57 operative three calendar months after the 2023 session adjourned, a day not established in the texts read.",
+   "reach": "middle income workforce housing grants (statewide, opt-in) and tax increment financing in Omaha redevelopment plans",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks show new words letting Omaha tax increment financing pay for housing for households below area median income within six hundred yards of a public streetcar, or for owner occupied homes for buyers below median income, even outside the plan area, with best efforts to put at least 30% into single family homes; a subaccount of the Middle Income Workforce Housing Investment Fund for affordable housing and land preparation under the Economic Recovery Act; middle income workforce housing defined by a construction cost of not more than $330,000 (in place of an appraised value band); and grant scoring that adds flexible help for owner occupied homes. It also adds an affordable housing action plan item to city reports; the rule that a city without such a plan must allow middle housing and duplexes is renumbered, not changed.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB531.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "cb0ce86d956694f31c87538d7fc9b11d73fb8bbb2582cc037a2d2436f80acc82",
+    "text_path": "bills/sources/NE_2023_LB531_excerpt_NE-LB531-2023.txt",
+    "text_sha256": "e84042a25012bef72d3debfbbc93e50d79c389cba0cecc9af4b541e36b1cdd93",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 176 of 1959 lines",
+    "full_text_sha256": "5d3d68465a22f5f0e25e4905aa8ffdd338524cc605f8bd35648232ff30d2da18"
+   },
+   "quotes": [
+    {
+     "what": "streetcar housing",
+     "citation": {
+      "page": 7,
+      "line": 49,
+      "page_end": 7,
+      "line_end": 49,
+      "quote": "six hundred yards of a public passenger streetcar or (ii) new construction,"
+     }
+    },
+    {
+     "what": "single family share",
+     "citation": {
+      "page": 7,
+      "line": 59,
+      "page_end": 7,
+      "line_end": 59,
+      "quote": "efforts to allocate not less than thirty percent of such funds to single-family"
+     }
+    },
+    {
+     "what": "new subaccount",
+     "citation": {
+      "page": 14,
+      "line": 61,
+      "page_end": 14,
+      "line_end": 61,
+      "quote": "(2) The department shall establish a subaccount within the Middle Income"
+     }
+    }
+   ],
+   "reason": "Wider uses of state and local housing money; the model has no public funding lever. Likely bias: down (more ways to finance new homes in Omaha and under the workforce program).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB1412-2024",
+   "law": "LB 1412 (2024), mid biennium budget, housing aid",
+   "citation": "Laws 2024, LB 1412, sec. 105, amending Laws 2023, LB 814, sec. 254 (Department of Economic Development, Program 601)",
+   "session_law": "LB 1412 (2024), Laws 2024",
+   "status": "enacted",
+   "enacted": "2024-04-01",
+   "effective_date": "2024-04-01",
+   "effective_basis": "The act carries an emergency clause, so it took effect when approved by the Governor on April 1, 2024, the date its slip law header gives; the housing aid is for fiscal 2024-25 (LegiScan's record of the Legislature's history).",
+   "reach": "state affordable housing aid through the Department of Economic Development (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "Adds, in new words, $14,000,000 of cash funds in fiscal 2024-25 for aid under the Nebraska Affordable Housing Act, and redirects unspent federal recovery money once set for rural workforce land preparation to grants for land acquisition, predevelopment and site work for affordable housing or neighborhood features in hard hit rural communities.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1412.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "6a8286d8f71aae07fa00f02ed2e09879d327dfe65c9debeab740ad5780e27833",
+    "text_path": "bills/sources/NE_2023_LB1412_excerpt_NE-LB1412-2024.txt",
+    "text_sha256": "dc9ef1586180bd031ff4a8c318d4ed5dccd646bd0ee4da1ef4e97e050e206b15",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 76 of 3228 lines",
+    "full_text_sha256": "e8908c5225d7f37f5c9e886b566e19829210d5398ede86875e2d3868a1544fe0"
+   },
+   "quotes": [
+    {
+     "what": "affordable housing aid",
+     "citation": {
+      "page": 34,
+      "line": 6,
+      "page_end": 34,
+      "line_end": 6,
+      "quote": "Cash Funds to provide aid pursuant to the Nebraska Affordable Housing Act."
+     }
+    },
+    {
+     "what": "rural site work",
+     "citation": {
+      "page": 34,
+      "line": 49,
+      "page_end": 34,
+      "line_end": 49,
+      "quote": "includes land acquisition, predevelopment, and site work in preparation for"
+     }
+    }
+   ],
+   "reason": "State housing appropriations; the model has no public funding lever. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB1326-2024",
+   "law": "LB 1326 (2024), housing agency property tax exemption",
+   "citation": "Laws 2024, LB 1326; amends Neb. Rev. Stat. 71-1590",
+   "session_law": "LB 1326 (2024), Laws 2024",
+   "status": "enacted",
+   "enacted": "2024-04-15",
+   "effective_date": "2024",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2024 session adjourned; the session's acts were approved in April 2024, so the date falls in 2024, but the adjournment day is not established in the texts read. Approved by the Governor April 15, 2024 (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "property of local housing agencies and their controlled affiliates (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks strike wholly owned, so the exemption from all taxes and special assessments covers property of a housing agency's controlled affiliates; for property owned jointly with private owners, the words limiting the exemption to the agency's ownership share and to housing used solely for eligible tenants are struck. The agency or affiliate must give the county assessor notice by December 31 of the year before the exemption is first sought.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1326.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "c744d8030c7eb3bede89a48ab9b04ae22c8a3d914d84777c1def489dae602e4e",
+    "text_path": "bills/sources/NE_2023_LB1326.txt",
+    "text_sha256": "059dde79121eb8655dfc5e4165433ede2e7ed6fa5c9d79efc2be73c3861c27d7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "jointly owned property",
+     "citation": {
+      "page": 1,
+      "line": 21,
+      "page_end": 1,
+      "line_end": 21,
+      "quote": "Property owned jointly by a housing agency or its"
+     }
+    },
+    {
+     "what": "notice required",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "affiliate shall provide notice of the exemption to the county assessor of the"
+     }
+    }
+   ],
+   "reason": "A wider property tax exemption for public housing agency projects; the model has no tax abatement variant for Nebraska. Likely bias: down (lower costs for agency partnership projects).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB840-2024",
+   "law": "LB 840 (2024), Middle Income Workforce Housing Investment Act changes",
+   "citation": "Laws 2024, LB 840, secs. 15 and 16; amends Neb. Rev. Stat. 81-1237 and 81-1238",
+   "session_law": "LB 840 (2024), Laws 2024",
+   "status": "enacted",
+   "enacted": "2024-04-17",
+   "effective_date": "2024",
+   "effective_basis": "The act has no emergency clause, and section 17 makes the workforce housing sections operative three calendar months after the 2024 session adjourned, as Nebraska's general rule (Nebraska Constitution, article III, section 27) does for the act itself (sections 13 and 18 on July 1, 2025); the session's acts were approved in April 2024, so the date falls in 2024, but the adjournment day is not established in the texts read. Approved by the Governor April 17, 2024 (slip law header).",
+   "reach": "nonprofit development organizations that apply for middle income workforce housing grants (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks show that a nonprofit development organization may receive up to $10 million of middle income workforce housing grants (the struck text said $5 million), the match for grants awarded from the operative date falls to 25% from 50%, and eligible areas are restated to cover a county with a city of the primary class and large counties without a metropolitan or primary class city. The act also adds tenant counsel and governance rules for housing agencies.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB840.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "16d50834fba2a2246f4a2a0b4aadf52e82f7ffebe1ec541bc1ebf6967aedc127",
+    "text_path": "bills/sources/NE_2023_LB840_excerpt_NE-LB840-2024.txt",
+    "text_sha256": "06ab99ab21e6d25c303d1c3e443fd580b4d842e5d021d4a3a2be7164b125ffc8",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 57 of 577 lines",
+    "full_text_sha256": "f11c1b5dca856ed5938c30c8aef0ed4d15cc903c201e8b089bbb1705944c2700"
+   },
+   "quotes": [
+    {
+     "what": "lower match",
+     "citation": {
+      "page": 7,
+      "line": 6,
+      "page_end": 7,
+      "line_end": 6,
+      "quote": "applicant shall provide matching funds of a least twenty-five percent of the"
+     }
+    },
+    {
+     "what": "operative rule",
+     "citation": {
+      "page": 7,
+      "line": 46,
+      "page_end": 7,
+      "line_end": 46,
+      "quote": "The other sections of this act become operative three calendar months after the"
+     }
+    }
+   ],
+   "reason": "Larger state grants with a lower match; the model has no public funding lever. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB1317-2024",
+   "law": "LB 1317 (2024), valuation of rent restricted housing projects and sales restricted houses, sections 76 and 77",
+   "citation": "Laws 2024, LB 1317, secs. 76 and 77; amends Neb. Rev. Stat. 77-1333 and adds a section to chapter 77",
+   "session_law": "LB 1317 (2024), Laws 2024",
+   "status": "enacted",
+   "enacted": "2024-04-23",
+   "effective_date": "2024",
+   "effective_basis": "The act carries an emergency clause and took effect when approved by the Governor on April 23, 2024 (slip law header), but section 105 makes sections 76 and 77 operative three calendar months after the 2024 session adjourned; the session's acts were approved in April 2024, so the date falls in 2024, but the adjournment day is not established in the texts read.",
+   "reach": "rent restricted housing projects, such as federal tax credit projects (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "tax_abatement"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks show that a county assessor's income approach value for a rent restricted housing project becomes the average of the current and prior two years' calculated amounts, an owner's first statement may use the estimated first year income and expenses from the tax credit or bond application, and another method may be used only if it values the property as a rent restricted project. A new section 77 lets the owner of a sales restricted house (a single family home a charitable nonprofit sold to a low income buyer, at or under 120% of area median income, with recorded limits of at least twenty years on resale to such buyers) have it valued at the lesser of its unrestricted value and its maximum restricted sale price.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB1317.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "01205fef30596fba454b2503ba5594b98255ab33a628c01bea2ce076694c3659",
+    "text_path": "bills/sources/NE_2023_LB1317_excerpt_NE-LB1317-2024.txt",
+    "text_sha256": "80619b3652090f88d8767db33d56132f78e767f6886e387d6631ed1cd127f849",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 256 of 4736 lines",
+    "full_text_sha256": "7bb7b18e487a0df4cb34750e973633f8af00195c2d838ec6d5adbee3ed104006"
+   },
+   "quotes": [
+    {
+     "what": "three year average",
+     "citation": {
+      "page": 34,
+      "line": 57,
+      "page_end": 34,
+      "line_end": 57,
+      "quote": "prior two years, to determine a three-year average. Such three-year average"
+     }
+    },
+    {
+     "what": "operative date rule",
+     "citation": {
+      "page": 54,
+      "line": 54,
+      "page_end": 54,
+      "line_end": 54,
+      "quote": "operative three calendar months after the adjournment of this legislative"
+     }
+    },
+    {
+     "what": "sales restricted houses",
+     "citation": {
+      "page": 35,
+      "line": 48,
+      "page_end": 35,
+      "line_end": 48,
+      "quote": "(d) Sales-restricted house means a residential single-family property that"
+     }
+    }
+   ],
+   "reason": "A steadier property tax valuation for income limited rental projects; the model has no tax abatement variant for Nebraska. Likely bias: none (it smooths, not cuts, the tax).",
+   "bias": "none"
+  },
+  {
+   "id": "NE-LB182-2025",
+   "law": "LB 182 (2025), Affordable Housing Tax Credit Act changes",
+   "citation": "Laws 2025, LB 182; amends Neb. Rev. Stat. 77-2502, 77-2503, 77-2506 and 77-2508, among others",
+   "session_law": "LB 182 (2025), Laws 2025",
+   "status": "enacted",
+   "enacted": "2025-02-25",
+   "effective_date": "2025",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2025 session adjourned; acts of the session were approved into June 2025 (LegiScan's record), so the date falls in 2025, but the adjournment day is not established in the texts read. The changes apply to taxable years beginning on or after January 1, 2024. Approved by the Governor February 25, 2025 (slip law header).",
+   "reach": "owners of projects awarded the Nebraska affordable housing tax credit (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The credit goes to the project owner, which may be a nonprofit, and a pass through owner may allocate it among its partners or members or sell or assign it to any taxpayer, who may assign it again; the credit may also offset insurance premium and financial institution franchise taxes, with no added retaliatory tax. The yearly credit amount is not changed.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB182.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "2a87df8e1419cce4a97aed40c3ca94986fd7c6ede3a8a475c56468ec02655ffe",
+    "text_path": "bills/sources/NE_2025_LB182.txt",
+    "text_sha256": "2ed2def65b0040eec9cad2c18de14b48b297f12b72f269a5f1786b4074b84c59",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "credits may be sold",
+     "citation": {
+      "page": 2,
+      "line": 31,
+      "page_end": 2,
+      "line_end": 31,
+      "quote": "assign all or a portion of the tax credit to a taxpayer."
+     }
+    },
+    {
+     "what": "applies from 2024",
+     "citation": {
+      "page": 3,
+      "line": 19,
+      "page_end": 3,
+      "line_end": 19,
+      "quote": "or after January 1, 2024."
+     }
+    }
+   ],
+   "reason": "A more marketable state housing tax credit; the model has no housing tax credit variant for Nebraska. Likely bias: down (higher credit prices mean more equity for each project).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB264-2025",
+   "law": "LB 264 (2025), fund transfers, Affordable Housing Trust Fund",
+   "citation": "Laws 2025, LB 264, sec. 54",
+   "session_law": "LB 264 (2025), Laws 2025",
+   "status": "enacted",
+   "enacted": "2025-05-21",
+   "effective_date": "2025-05-21",
+   "effective_basis": "The act carries an emergency clause, so it took effect when approved by the Governor on May 21, 2025 (slip law header; LegiScan's record of the Legislature's history); the transfer falls in fiscal 2026-27.",
+   "reach": "the Affordable Housing Trust Fund (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The State Treasurer must transfer $8,000,000 from the Affordable Housing Trust Fund to the General Fund on or after July 1, 2026 and before June 30, 2027.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB264.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "456eaa2a42bfb036e4ad0ab6ddd2a9922502da8c26331703eee6eede9f7aff8c",
+    "text_path": "bills/sources/NE_2025_LB264_excerpt_NE-LB264-2025.txt",
+    "text_sha256": "392e13467801b7f6e867e16a72682c72b4437a15cd87c116db9d725b4d8a1f4d",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 88 of 3547 lines",
+    "full_text_sha256": "a001216cfd457ca38ba9b9ea19d7fcbb672614f5070aa6ca9815a4a940514630"
+   },
+   "quotes": [
+    {
+     "what": "transfer out",
+     "citation": {
+      "page": 4,
+      "line": 54,
+      "page_end": 4,
+      "line_end": 54,
+      "quote": "Affordable Housing Trust Fund to the General Fund on or after July 1, 2026,"
+     }
+    },
+    {
+     "what": "amount",
+     "citation": {
+      "page": 4,
+      "line": 53,
+      "page_end": 4,
+      "line_end": 53,
+      "quote": "Sec. 54. The State Treasurer shall transfer $8,000,000 from the"
+     }
+    }
+   ],
+   "reason": "Less state housing money; the model has no public funding lever. Likely bias: up (money leaves the housing trust fund).",
+   "bias": "up"
+  },
+  {
+   "id": "NE-LB288-2025",
+   "law": "LB 288 (2025), Community Development Law and Nebraska Affordable Housing Act changes",
+   "citation": "Laws 2025, LB 288; amends Neb. Rev. Stat. 18-2103, 58-708 and 72-805, among others, and adds a section to the Nebraska Affordable Housing Act",
+   "session_law": "LB 288 (2025), Laws 2025",
+   "status": "enacted",
+   "enacted": "2025-05-30",
+   "effective_date": "2025",
+   "effective_basis": "No emergency clause; section 18 makes sections 11, 12 and 20 operative on October 1, 2025 and the others on the act's effective date, three calendar months after the 2025 session adjourned under Nebraska's general rule (Nebraska Constitution, article III, section 27), which falls in 2025; the adjournment day is not established in the texts read. Approved by the Governor May 30, 2025 (slip law header).",
+   "reach": "cities using tax increment financing and recipients of Affordable Housing Trust Fund money (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding",
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "New words let an area be declared blighted where less than 20% of the housing is affordable housing (workforce housing, housing for households under 150% of county median income, or federal tax credit housing), and a tax increment project with homes in such an area may be approved if at least 30% of the housing in the area will be affordable when done. Trust fund new construction and rental conversion projects are no longer held to the state energy code check of section 72-805. From July 1, 2026 trust fund grants were to be paid 80% on approval and 20% on completion (LB 768 of 2026 replaces this with an escrow), with quarterly use of funds reports and recapture for unbuilt homes.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB288.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "942616a6cfc29412e54d0a88976f8a38b9ebee86e21c85b5afd04c3be92199f0",
+    "text_path": "bills/sources/NE_2025_LB288.txt",
+    "text_sha256": "30dbfbcb6902af3c1fb5d696619abed326b13e71d856e57b3d04e29c48b29143",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "affordability blight test",
+     "citation": {
+      "page": 5,
+      "line": 16,
+      "page_end": 5,
+      "line_end": 16,
+      "quote": "the housing in the area is affordable housing."
+     }
+    },
+    {
+     "what": "30% affordable rule",
+     "citation": {
+      "page": 7,
+      "line": 16,
+      "page_end": 7,
+      "line_end": 16,
+      "quote": "least thirty percent of the residential housing in such area will be affordable"
+     }
+    },
+    {
+     "what": "energy code check lifted",
+     "citation": {
+      "page": 7,
+      "line": 24,
+      "page_end": 7,
+      "line_end": 24,
+      "quote": "the Affordable Housing Trust Fund to meet the requirements of section 72-805"
+     }
+    }
+   ],
+   "reason": "Wider tax increment financing for affordable housing and lighter state review of funded projects; the model has no public funding or building code variant for Nebraska. Likely bias: down.",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB663-2026",
+   "law": "LB 663 (2026), county conditional use and special exception decisions and appeals",
+   "citation": "Laws 2026, LB 663; amends Neb. Rev. Stat. 23-114.01",
+   "session_law": "LB 663 (2026), Laws 2026",
+   "status": "enacted",
+   "enacted": "2026-02-24",
+   "effective_date": "2026",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2026 session adjourned; acts of the session were approved into April 2026, so the date falls in 2026, but the adjournment day is not established in the texts read. Approved by the Governor February 24, 2026 (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "every county with county zoning regulations (statewide), for conditional use permits and special exceptions",
+   "mandate": "mandate",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "In new words, a county planning commission or board must base a conditional use permit or special exception solely on county zoning regulations, may not require other permits first, must presume the applicant will comply with other laws, and must approve the application without factual evidence to the contrary; an appeal must prove by clear and convincing evidence that the decision was arbitrary, capricious or illegal or did not follow the zoning regulations. County officials must take two hours of education per term.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB663.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "f48fc185f04487ae7cd969419286bbd6d3a5c393460dd09860adffdd6be8bde9",
+    "text_path": "bills/sources/NE_2025_LB663.txt",
+    "text_sha256": "6b9503e61608415db35507c7409d98faa25e2d898022f4661638f1fa4be77640",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "presumed compliance",
+     "citation": {
+      "page": 2,
+      "line": 43,
+      "page_end": 2,
+      "line_end": 43,
+      "quote": "presume that the applicant for the permit will comply with all local, state,"
+     }
+    },
+    {
+     "what": "approval without contrary evidence",
+     "citation": {
+      "page": 2,
+      "line": 46,
+      "page_end": 2,
+      "line_end": 46,
+      "quote": "application, the commission or board shall approve the application."
+     }
+    }
+   ],
+   "reason": "A presumption of approval for discretionary county permits, which apply to housing only where county zoning requires one; the model has no approval process variant for Nebraska. Likely bias: none (few homes in the permit data need county conditional uses).",
+   "bias": "none"
+  },
+  {
+   "id": "NE-LB441-2026",
+   "law": "LB 441 (2026), virtual inspections under the Building Construction Act",
+   "citation": "Laws 2026, LB 441; amends Neb. Rev. Stat. 71-6401 and adds a section to the Building Construction Act",
+   "session_law": "LB 441 (2026), Laws 2026",
+   "status": "enacted",
+   "enacted": "2026-02-24",
+   "effective_date": "2026",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2026 session adjourned; acts of the session were approved into April 2026, so the date falls in 2026, but the adjournment day is not established in the texts read. Approved by the Governor February 24, 2026 (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "any state agency, county, city or village that inspects building permits (statewide, opt-in), for one and two family homes",
+   "mandate": "opt-in",
+   "levers": [
+    "approval_process"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A permitting agency may allow a live virtual inspection by an authorized inspector of a single family or two family home under three stories and under 10,000 square feet, if the permit holder names the licensed or registered contractor; nonstructural reinspections may use video or photos.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB441.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "baee3706421dc8629034d35390c3a0dc90b4d9144c9dac1245bd806c7952df09",
+    "text_path": "bills/sources/NE_2025_LB441.txt",
+    "text_sha256": "5bf4b3f0e88a138b61bf2607efbaec76662d9341ba624ad6d5423cfd2a89d509",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "virtual inspection allowed",
+     "citation": {
+      "page": 1,
+      "line": 25,
+      "page_end": 1,
+      "line_end": 25,
+      "quote": "inspection as part of a building permit may allow for virtual inspection by an"
+     }
+    },
+    {
+     "what": "small homes only",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "(i) The inspection is of an area of a single-family or two-family"
+     }
+    }
+   ],
+   "reason": "An optional faster inspection method; the model has no variant for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "NE-LB1114-2026",
+   "law": "LB 1114 (2026), Local Option Municipal Economic Development Act, housing uses",
+   "citation": "Laws 2026, LB 1114; amends Neb. Rev. Stat. 18-2705, among others",
+   "session_law": "LB 1114 (2026), Laws 2026",
+   "status": "enacted",
+   "enacted": "2026-04-16",
+   "effective_date": "2026",
+   "effective_basis": "The act carries an emergency clause and took effect when approved by the Governor on April 16, 2026 (slip law header), but section 117 makes sections 76, 77, 82 and 83 (the tax increment financing and housing use changes read here) operative three calendar months after the 2026 session adjourned (Nebraska Constitution, article III, section 27); acts of the session were approved into April 2026, so the date falls in 2026, but the adjournment day is not established in the texts read.",
+   "reach": "every city or village with a voter approved local economic development program (statewide, opt-in)",
+   "mandate": "opt-in",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The marks strike the words that limited housing uses to cities of the first and second class and villages, so any city's economic development program may give grants, loans or funds for building or rehabilitating housing for sale or lease for low or moderate income persons, under a workforce housing plan or under an affordable housing action plan. New words also make the land in a city's extraterritorial zoning jurisdiction part of its area for tax increment financing, add parcels left underdeveloped there for more than twenty-five years as a blight factor, and open the optional thirty day expedited review of small redevelopment plans in counties under 100,000 (single family homes up to $350,000, multifamily up to $1,500,000) to buildings and lots in place twenty-five years (the struck words say sixty) and to nonconforming lots. The act also adds community improvement districts and housing agency oversight rules in Omaha.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1114.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8371c0f44ea910a2614e1ce6556debeaf81979c81533139be13ce07e05c44f76",
+    "text_path": "bills/sources/NE_2025_LB1114_excerpt_NE-LB1114-2026.txt",
+    "text_sha256": "e23edb47d0248ff4417c0e207edc3585367fbd457c62b763a05ed73c14fbc9b7",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)",
+    "excerpt_label": "lines around the quotes, 167 of 4826 lines",
+    "full_text_sha256": "71b335c182d5095792dfc8780b43cd2d07ad309678a468b6f01166a9764ad7a0"
+   },
+   "quotes": [
+    {
+     "what": "housing use for every city",
+     "citation": {
+      "page": 38,
+      "line": 67,
+      "page_end": 38,
+      "line_end": 67,
+      "quote": "funds for construction or rehabilitation for sale or lease of housing (a) for"
+     }
+    },
+    {
+     "what": "affordable housing plans",
+     "citation": {
+      "page": 38,
+      "line": 69,
+      "page_end": 38,
+      "line_end": 69,
+      "quote": "(c) as part of an affordable housing action plan, including any such plan"
+     }
+    },
+    {
+     "what": "expedited review for nonconforming lots",
+     "citation": {
+      "page": 37,
+      "line": 25,
+      "page_end": 37,
+      "line_end": 25,
+      "quote": "(ii) The redevelopment of a vacant platted lot or nonconforming lot of"
+     }
+    }
+   ],
+   "reason": "Local sales and property tax money may go to housing in the largest cities too; the model has no public funding lever. Likely bias: down (where cities choose to use it).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB768-2026",
+   "law": "LB 768 (2026), housing program administration and energy code rule for grant funded buildings",
+   "citation": "Laws 2026, LB 768; amends Neb. Rev. Stat. 58-708, 72-804, 72-805 and 81-1228 to 81-1240, among others",
+   "session_law": "LB 768 (2026), Laws 2026",
+   "status": "enacted",
+   "enacted": "2026-04-14",
+   "effective_date": "2026",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2026 session adjourned; acts of the session were approved into April 2026, so the date falls in 2026, but the adjournment day is not established in the texts read. Approved by the Governor April 14, 2026 (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "the state's housing grant programs and buildings built with state grants or loans that the state will not own or manage (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding",
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A building built or repaired with a state grant or loan that the state will not own or manage is not a new state building for the 2018 energy code rule, and the state building energy code section does not apply to it. Trust fund grants are paid 80% at funding and 20% at completion through an interest bearing escrow, the application period becomes 60 days, the department may use an agent to run the housing programs, and the investment finance authority may set up nonprofit entities. The marks also raise the rural workforce housing cost limits to $375,000 for an owner occupied home and $300,000 per rental unit (the struck words give $325,000 and $250,000), raise the middle income limit to $375,000 (from $330,000), and let both workforce programs award grants through fiscal 2031-32 (the struck year is 2026-27); the transfer of each workforce fund's balance to the General Fund moves to July 1, 2032 (the struck years are 2027 for the rural fund and 2029 for the middle income fund).",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB768.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8619d38b0164b21aad2e9160a9368ab9bc83e16970b8c56097dbbadd98d13b2c",
+    "text_path": "bills/sources/NE_2025_LB768.txt",
+    "text_sha256": "16b84b4713e126453a4632aab6fe75730584ef3f3411026d06393ecd6a2826a6",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "energy code exclusion",
+     "citation": {
+      "page": 3,
+      "line": 54,
+      "page_end": 3,
+      "line_end": 54,
+      "quote": "Code Council. For purposes of this subsection, new state building does not"
+     }
+    },
+    {
+     "what": "grant funded buildings",
+     "citation": {
+      "page": 3,
+      "line": 55,
+      "page_end": 3,
+      "line_end": 55,
+      "quote": "include any building that (a) is constructed or repaired using state funds"
+     }
+    }
+   ],
+   "reason": "Longer and wider workforce housing grant programs and a narrower state energy code reach for funded housing, with no new money; the model has no public funding or building code variant for Nebraska. Likely bias: down (grants continue five more years for costlier homes).",
+   "bias": "down"
+  },
+  {
+   "id": "NE-LB1067-2026",
+   "law": "LB 1067 (2026), documentary stamp tax rate and housing fund disbursement",
+   "citation": "Laws 2026, LB 1067; amends Neb. Rev. Stat. 58-703, 76-901, 76-903, 81-1230 and 81-1239",
+   "session_law": "LB 1067 (2026), Laws 2026",
+   "status": "enacted",
+   "enacted": "2026-04-14",
+   "effective_date": "2026",
+   "effective_basis": "No emergency clause, so under Nebraska's general rule (Nebraska Constitution, article III, section 27) the act takes effect three calendar months after the 2026 session adjourned; acts of the session were approved into April 2026, so the date falls in 2026, but the adjournment day is not established in the texts read. Approved by the Governor April 14, 2026 (slip law header; LegiScan's record of the Legislature's history).",
+   "reach": "every recorded deed (statewide), with the added tax credited to the Rural and Middle Income Workforce Housing Investment Funds",
+   "mandate": "mandate",
+   "levers": [
+    "public_funding"
+   ],
+   "treatment": "not_modelled",
+   "reading": "The documentary stamp tax becomes $3.32 per $1,000 of value for transfers before January 1, 2032 (the struck word puts the old rate at $2.32), and the added dollar goes fifty cents to the Rural Workforce Housing Investment Fund and fifty cents to the Middle Income Workforce Housing Investment Fund; from 2032 the rate and split return to $2.32. From July 1, 2027 no money may be transferred out of the Affordable Housing Trust Fund. The fund balance transfers to the General Fund (July 1, 2027 for the rural fund, July 1, 2029 for the middle income fund) are old, unmarked words in this act, which amends those sections from their earlier text; the new underlined words in the stamp tax section only name them as exceptions. LB 768, approved the same day, moves both transfers to July 1, 2032, and that is the only change either act makes to them.",
+   "source": {
+    "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB1067.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "8834323d0847fe22ad34accde8f4e1739184b17bc327031555b3bda40158212e",
+    "text_path": "bills/sources/NE_2025_LB1067.txt",
+    "text_sha256": "86ed28fff00a2efb079921bc9a94729c1ff6a77313b8d7e1109c69eb8727f160",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "rural fund share",
+     "citation": {
+      "page": 1,
+      "line": 68,
+      "page_end": 1,
+      "line_end": 68,
+      "quote": "Housing Assistance Fund , fifty cents of such amount to the Rural Workforce"
+     }
+    },
+    {
+     "what": "middle income fund share",
+     "citation": {
+      "page": 1,
+      "line": 69,
+      "page_end": 1,
+      "line_end": 69,
+      "quote": "Housing Investment Fund, and fifty cents of such amount to the Middle Income"
+     }
+    },
+    {
+     "what": "no trust fund transfers",
+     "citation": {
+      "page": 1,
+      "line": 27,
+      "page_end": 1,
+      "line_end": 27,
+      "quote": "(b) Beginning on and after July 1, 2027, money shall not be transferred"
+     }
+    },
+    {
+     "what": "rate until 2032",
+     "citation": {
+      "page": 1,
+      "line": 34,
+      "page_end": 1,
+      "line_end": 35,
+      "quote": "fraction thereof for transfers before January 1, 2032, and at the rate of"
+     }
+    }
+   ],
+   "reason": "A new dedicated revenue stream for workforce housing grants; the model has no public funding lever. Likely bias: down (more grant money through 2031).",
+   "bias": "down"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 515 passed titles by hand (long titles in full from the screen record) and fetched 4 more texts in review (LB 600 of 2024; LB 707, LB 883 and LB 1126 of 2026); read every ledger text against its entry and its operative date section, with strike and underline marks read from the slip law PDFs for LB 191, LB 727, LB 531, LB 1317, LB 1114, LB 768 and LB 1067. The LB 191 and LB 727 match was settled from section 81-1229 as LB 768 prints it unmarked (one quarter, with the $5 million cap); every year only date states the three month rule.",
+  "verdict": "passed",
+  "corrections": [
+   "LB 191: sections 19 and 20 are operative three months after the 2023 session adjourned (section 22), not on approval, so the date is the year 2023; the reading now says the one quarter match of LB 727 governs, as the later unmarked text shows.",
+   "Added LB 727 (2023, section 101) as a not modelled entry: the rural workforce housing match cut to one quarter, operative June 6, 2023.",
+   "LB 1114: sections 76, 77, 82 and 83 are operative three months after the 2026 session adjourned (section 117), so the date is the year 2026; the reading adds tax increment financing in the extraterritorial zoning jurisdiction and the wider expedited review of small redevelopment plans.",
+   "LB 1317: the act has an emergency clause (basis corrected) and its new section 77, sales restricted houses valued at their restricted price, is added to the reading with a quote.",
+   "LB 531 basis notes that section 32 (the middle income cost limit) is operative three months after adjournment.",
+   "LB 1067: the fund balance transfers to the General Fund are unmarked old words in this act; LB 768, approved the same day, moves both to July 1, 2032 (underlined there), which the LB 768 reading now states; the LB 1067 reason no longer leans on the old dates.",
+   "Year only bases now cite Nebraska Constitution, article III, section 27 for the three month rule.",
+   "Screen: title_screen names the review fetches; result adds LB 727 and LB 600, LB 707, LB 883 and LB 1126 as enacted but changing no lever."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. LB 531 (2023) renumbers, without changing its words, a rule that a city without an affordable housing action plan must allow middle housing and duplexes; LB 839 (2026), a missing middle housing report bill, was vetoed."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. LB 531 (2023) lets Omaha tax increment financing fund housing near the streetcar; it sets no zoning near transit."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "applied_laws": []
+ }
+}

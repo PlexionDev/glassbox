@@ -555,7 +555,7 @@ export function recordGaps(p: ProvenanceFile): string[] {
   const noSha256 = Object.entries(p.runs).filter(([, r]) => !r.sha256).map(([id]) => id);
   if (noSha256.length) out.push(`runs ${noSha256.join(", ")}: no run-file SHA-256 recorded`);
   const uncommitted = Object.entries(p.runs).filter(([, r]) => r.file?.startsWith("outputs/")).map(([id]) => id);
-  if (uncommitted.length) out.push(`runs ${uncommitted.join(", ")}: run file under outputs/ is not committed: each is over the Rules Gate's 5 MB file limit; its path, SHA-256 and reproduce block are committed in validation/app_run_records.json, and the command rebuilds it`);
+  if (uncommitted.length) out.push(`runs ${uncommitted.join(", ")}: run file under outputs/ is generated output and is not committed; each is recorded in validation/app_run_records.json by its SHA-256, with the command that rebuilds it and the committed quantiles a rerun must match`);
   const noData = Object.entries(p.runs).filter(([, r]) => !r.data.length).map(([id]) => id);
   if (noData.length) out.push(`runs ${noData.join(", ")}: no data versions in any committed record`);
   out.push("every run: no run date recorded in the run file (the view shows the latest data fetch date instead)");

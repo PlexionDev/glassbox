@@ -79,6 +79,10 @@ GIT_REMOTE_ALLOW = {
 }
 # Process calls whose command is built in a variable: each file and what the variable holds (checked by hand, 2026-10-18).
 VARIABLE_CMD = {
+    "tools/spread.py": "cmd = node cli/run.ts with the registry row's own arguments and a local --out-dir (local model runs for the "
+                       "spread section; offline) (D-542)",
+    "pipeline/fiscal_parts.py": "cmd = node cli/run.ts with the published run's own remake arguments (read from its committed extract), "
+                                "--out-dir to the local parts folder, GLASSBOX_LIVE_CACHE off; a local model run, offline; Montana refused (D-545)",
     "tools/offline_record.py": "argv = node cli/run.ts plus the published run's own arguments (read from the committed quantile files), "
                                "run with GLASSBOX_OFFLINE=1 on the committed extracts; the data step is pipeline.run --fixtures (offline) (D-460)",
     "tests/python/test_make_data_offline.py": "python -c wrapper that disables sockets (pytest_socket) and then runs the two make data "
@@ -159,6 +163,10 @@ TS_NET = re.compile(r"\bfetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket|new
                     r"""|from\s+["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']|require\(\s*["'](?:node:)?(?:http|https|net|tls|http2)["']\s*\)"""
                     r"""|import\(\s*["'](?:node:)?(?:http|https|net|tls|dgram|http2)["']\s*\)""")
 TS_ALLOW = {
+    "tests/app/record-lane.test.ts": ("names sendBeacon only to assert the record pages never send anything", None),
+    "app/public/sw.js": ("offline mode: the service worker passes through GET requests for the app's own origin and path only "
+                         "(it returns early for any other origin), caching each reply for offline use; no custom headers, no telemetry", ["fetch(", "fetch("]),
+    "tests/app/offline.test.ts": ("names sendBeacon only to assert the offline worker never sends anything", None),
     "app/lib/loader.ts": ("fetchReader: the app reads its own static bundle from its own origin (BASE_URL/fixtures/...), no custom "
                           "headers; the browser sets its own agent; no telemetry", ["fetch("]),
     "app/src/components/MarketContext.tsx": ("the market context tab reads its own static file (BASE_URL/pulse/pulse.json) from its own origin, "

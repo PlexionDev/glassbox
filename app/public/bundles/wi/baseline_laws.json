@@ -1,0 +1,321 @@
+{
+ "schema_version": 1,
+ "decision": "D-439",
+ "experiment": "E-198",
+ "state": "WI",
+ "state_fips": "55",
+ "runs": {
+  "current": {
+   "path": "outputs/app-runs/wi-current/run_55.json",
+   "run_id": "d79459f6dd79",
+   "run_json_sha256": "59f6b349f4fc4ae4a428c6098d7e6171b323d2184458af75f2100757b9278a8d"
+  }
+ },
+ "ledger": {
+  "path": "bills/ledger/wi.json",
+  "sha256": "a515bac21c19b7a545f41169a22c024fe96d691f0c5cb0d9c7d9762223228a2d",
+  "as_of": "2026-12-12",
+  "screen": "Every session from 2023 to 2026 (the 2023-2024 Legislature, with its September 2023 special session, and the 2025-2026 Legislature, with its May 2026 special session): every bill LegiScan lists as passed, read for housing laws"
+ },
+ "rule": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger.",
+ "not_validated": "The law parts have not been checked against observed permits: no held-out reform episodes are yet available to test them.",
+ "path": {
+  "label": "Current-law path, five years",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    118469,
+    138738,
+    183013
+   ]
+  }
+ },
+ "trend": {
+  "label": "Trend part (the permit history carried forward)",
+  "five_year": {
+   "run": "current",
+   "ptr": "/baseline/five_year_total",
+   "q": [
+    118469,
+    138738,
+    183013
+   ]
+  }
+ },
+ "laws": [
+  {
+   "id": "WI-AB264-2023",
+   "law": "AB 264 (2023), 2023 Wisconsin Act 14, residential housing infrastructure revolving loan fund",
+   "citation": "2023 Wisconsin Act 14; creates Wis. Stat. 234.66",
+   "effective": "2023-06-24",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published June 23, 2023 (act header).",
+   "reach": "developers and cities, villages, towns and counties that apply to the state housing authority for loans for housing infrastructure (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates a revolving loan fund at the state housing authority for loans to developers for water, sewer, street and similar infrastructure serving new workforce or senior housing, each loan capped at 20% of the total development cost, and to local governments, capped at 10%. A loan requires that the local government has voluntarily revised zoning or other rules to raise density, speed approvals, or cut fees, parking or other costs for the project. A quarter of the 2023-25 money is set aside for senior housing and 30% for places of 10,000 people or fewer; the housing must stay workforce or senior housing for 10 years.",
+   "reason": "State loans for housing infrastructure; the model has no public funding lever. Likely bias: down (cheaper infrastructure for new homes).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/14.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB265-2023",
+   "law": "AB 265 (2023), 2023 Wisconsin Act 15, Main Street housing rehabilitation revolving loan fund",
+   "citation": "2023 Wisconsin Act 15; creates Wis. Stat. 234.661",
+   "effective": "2023-06-24",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published June 23, 2023 (act header).",
+   "reach": "owners of rental housing above ground floor commercial space in older buildings (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates a revolving loan fund at the state housing authority for rehabilitating workforce housing on the second or third floor of two or three story buildings with a commercial ground floor, built at least 40 years before and not significantly improved for 20 years. Loans are capped at $20,000 per dwelling unit or 25% of project costs, and 30% of the 2023-25 money is set aside for places of 10,000 people or fewer.",
+   "reason": "State loans to bring upper floor units back into use; the model has no public funding lever. Likely bias: down (vacant or run down units returned to the housing stock).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/15.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB266-2023",
+   "law": "AB 266 (2023), 2023 Wisconsin Act 16, residential housing permits and zoning amendment votes",
+   "citation": "2023 Wisconsin Act 16; creates Wis. Stat. 66.10016, 66.10015 (3) (a) and 781.10, with related changes to 59.69, 59.694, 60.61, 62.23, 236.13, 808.04 and 809.108",
+   "effective": "2025-01-01",
+   "effective_basis": "Section 25 makes the act take effect on the day after publication (June 24, 2023; published June 23, 2023), except that the new permit rule (66.10016) and the simple majority rule (66.10015 (3) (a)) take effect on January 1, 2025, the date given here.",
+   "reach": "every city, village, town and county acting on permits for residential housing developments and on zoning amendments",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2025, a city, village, town or county must grant a complete application for a permit for a single family or multifamily housing development that meets every existing requirement, with mandamus as the remedy; a permit here does not include rezoning or a conditional use. From the same date a zoning amendment is approved by a simple majority of a quorum of the members elect, except where 66.10015 (3) (b) and the county, town and city zoning sections the act names provide otherwise. From June 24, 2023 the act also limits review of local decisions on approvals for residential development to certiorari filed within 30 days, with set deadlines for the courts.",
+   "reason": "Permits for housing that meets the rules can no longer be withheld, and rezoning needs fewer votes; the model has no approval process lever. Likely bias: down (fewer discretionary denials of housing that meets the code).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/16.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB267-2023",
+   "law": "AB 267 (2023), 2023 Wisconsin Act 17, housing rehabilitation loans",
+   "citation": "2023 Wisconsin Act 17; amends Wis. Stat. 234.045 and 234.53",
+   "effective": "2023-06-24",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published June 23, 2023 (act header).",
+   "reach": "owners of older single family homes who borrow from the state housing authority to repair them (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The marks strike homes built before 1980 and underline homes built at least 40 years before the application, and add loan terms of no more than 15 years and loans of no more than $50,000 or the home's appraised value after the work. Eligible work now includes removing asbestos, mold and other contamination, and the fund takes newly credited money kept apart from the authority's other uses.",
+   "reason": "Repair loans for existing owner occupied homes; the model has no public funding lever. Likely bias: none (repairs keep existing homes in use and add no new units).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/17.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB268-2023",
+   "law": "AB 268 (2023), 2023 Wisconsin Act 18, commercial to housing conversion revolving loan fund",
+   "citation": "2023 Wisconsin Act 18; creates Wis. Stat. 234.662",
+   "effective": "2023-06-24",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published June 23, 2023 (act header).",
+   "reach": "developers converting vacant commercial buildings to housing who borrow from the state housing authority (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates a revolving loan fund at the state housing authority for converting a commercial building that has been vacant for a year or underused, and whose zoning already permits residential use, into workforce or senior housing of 16 or more units. Loans are capped at $1,000,000 per project or 20% of project costs, and the local government must have voluntarily revised its rules to raise density, speed approvals or cut costs.",
+   "reason": "State loans for commercial to housing conversions; the model has no conversion lever. Likely bias: down (more homes from vacant buildings).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/18.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB627-2024",
+   "law": "AB 627 (2023), 2023 Wisconsin Act 143, business development tax credit for workforce housing",
+   "citation": "2023 Wisconsin Act 143; creates Wis. Stat. 71.07 (3y) (b) 6., 71.28 (3y) (b) 6., 71.47 (3y) (b) 6. and 238.308 (4) (a) 6.",
+   "effective": "2024-03-23",
+   "effective_basis": "The act prescribes no general effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published March 22, 2024 (act header). The workforce housing credit applies to taxable years beginning after December 31, 2023, as the created text says.",
+   "reach": "businesses certified for the state business development tax credit that invest in workforce housing (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Adds to the business development tax credit up to 15% of a business's investment in workforce housing for employees, for taxable years beginning after December 31, 2023.",
+   "reason": "A state tax credit for employer investment in workforce housing; the model has no housing tax credit lever. Likely bias: down (credit lowers the cost of new workforce housing).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/143.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB1075-2024",
+   "law": "AB 1075 (2023), 2023 Wisconsin Act 209, regional allocation of housing infrastructure loans",
+   "citation": "2023 Wisconsin Act 209; amends Wis. Stat. 234.66 (4) (f)",
+   "effective": "2024-03-24",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published March 23, 2024 (act header).",
+   "reach": "loans from the residential housing infrastructure revolving loan fund (statewide)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The marks strike 25 and underline 12.5 and the words of those moneys, and strike the words in any given application cycle, so no region may receive more than 12.5% of the infrastructure fund's 2023-25 money in loans.",
+   "reason": "Spreads the same infrastructure loan money across more regions; the model has no public funding lever. Likely bias: none (moves money among regions without changing the total).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2023/209.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB280-2025",
+   "law": "AB 280 (2025), 2025 Wisconsin Act 78, workforce housing and child care awards under the business development tax credit",
+   "citation": "2025 Wisconsin Act 78; amends Wis. Stat. 71.07 (3y) (b) 6., 71.28 (3y) (b) 6., 71.47 (3y) (b) 6. and 238.308 (4) (a) 6.",
+   "effective": "2025-12-11",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published December 10, 2025 (act header). Section 5 makes it first apply to taxable years beginning on January 1, 2026.",
+   "reach": "businesses certified for the state business development tax credit that invest in workforce housing (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The marks strike the words for employees after workforce housing and underline that credited investments include capital spending and contributions to a third party building or rehabilitating workforce housing, including a local revolving loan fund program, so the credit no longer needs the housing to be for the business's own employees.",
+   "reason": "A wider state credit for investment in workforce housing; the model has no housing tax credit lever. Likely bias: down (more investment in new workforce housing can earn the credit).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/78.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB452-2025",
+   "law": "AB 452 (2025), 2025 Wisconsin Act 68, subdivision plat approvals",
+   "citation": "2025 Wisconsin Act 68; creates Wis. Stat. 236.105 and 236.11 (1) (d), amends 236.01, 236.11 (1) (a), 236.13 (2) (am) and 236.25 (1)",
+   "effective": "2026-07-01",
+   "effective_basis": "Section 10 makes the act take effect on the first day of the seventh month beginning after publication; it was published December 10, 2025 (act header), so the date is July 1, 2026. The plat rules first apply to plats submitted on that date (section 9).",
+   "reach": "every city, village, town and county that approves subdivision plats",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Local governments must offer a subdivider an informal conceptual review before a plat is submitted; a preliminary plat may come with preliminary rather than final plans for sewer, water, grading, stormwater and the like, and may not be rejected for that reason. The marks underline that a local government may not require public improvements to be installed or accepted as a condition of submitting, reviewing, approving or recording a plat, that building permits for home sites must be released once improvements are substantially complete and meet the codes, and that a plat with the required approvals is entitled to be recorded, with the certificate made within 10 days. The purpose clauses add a range of housing types and drop the old aim of preventing overcrowding of land.",
+   "reason": "Faster and cheaper plat approval for new subdivisions; the model has no approval process lever. Likely bias: down (earlier plat approval and building permits for new homes).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/68.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB453-2026",
+   "law": "AB 453 (2025), 2025 Wisconsin Act 173, residential density in comprehensive plans and rezoning for housing",
+   "citation": "2025 Wisconsin Act 173; creates Wis. Stat. 66.1001 (2) (h) 4. and 66.10016 (3) (b), amends 66.10016 and 66.1001",
+   "effective": "2028-01-01",
+   "effective_basis": "Section 22 makes the act take effect on January 1, 2028, and section 21 makes it first apply to permit applications and rezoning requests made on that date.",
+   "reach": "every city and village acting on rezoning requests for residential housing developments and keeping a comprehensive plan (towns and counties are excluded)",
+   "mandate": "mandate",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "From January 1, 2028, a city or village comprehensive plan must, for 20 years in 5 year steps, mark the areas projected for residential use and set the minimum and maximum net density of homes per acre that will be authorized; a city or village whose plan lacks them must add them within 180 days of receiving a housing application or rezoning request. It must grant within 90 days a request to rezone land for a residential housing development that names its density range, if the area is planned for residential use, near existing development and services, within the plan's density range for the current 5 years (or the plan still lacks the ranges and the 180 day duty is unmet), and housing supply falls short of current demand or demand forecast for 5 years; it may deny only to prevent a shortage or overburdening of public facilities or a significant threat to public health or safety. Farmland preservation land and extraterritorial zoning areas are excluded, the 90 days are extended at the requester's wish, the rule is suspended for a year where a request for proposals at plan densities draws no response, and mandamus with costs and attorney fees is the remedy.",
+   "reason": "Planned residential rezoning must be granted on a clock; the model has no zoning lever for this rule. Likely bias: down (more land rezoned for homes, faster).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/173.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB182-2026",
+   "law": "AB 182 (2025), 2025 Wisconsin Act 236, state housing tax credit changes",
+   "citation": "2025 Wisconsin Act 236; amends Wis. Stat. 71.07 (8b), 71.28 (8b), 71.47 (8b) and 234.45, creates 234.45 (1) (em) and (5m)",
+   "effective": "2026-04-10",
+   "effective_basis": "The act prescribes no general effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published April 9, 2026 (act header). The changed definitions first apply to taxable years beginning after December 31, 2024 (section 14).",
+   "reach": "developments that receive the state housing tax credit through the state housing authority (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The marks strike the words requiring a qualified development to be financed with tax exempt bonds under section 42 (i) (2) of the Internal Revenue Code, so any federal housing credit development in the state may get the state credit. In each allocation plan after the act, at least 35% of state credits must go to developments in rural areas (places under 10,000 people at least 10 miles from a place of 50,000), unless too few complete rural applications come in; an insurer that is a partner, member or shareholder of a pass through entity may claim the insurer credit on that entity's costs.",
+   "reason": "A wider state housing tax credit; the model's housing tax credit line is not adopted. Likely bias: down (more affordable rental projects qualify).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/236.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB194-2026",
+   "law": "AB 194 (2025), 2025 Wisconsin Act 237, housing loan fund changes",
+   "citation": "2025 Wisconsin Act 237; amends Wis. Stat. 234.66, 234.661 and 234.662",
+   "effective": "2026-04-10",
+   "effective_basis": "Section 53 makes the act take effect on the day after publication (published April 9, 2026; act header), except the seller report items, which take effect January 1, 2026; section 52 makes it first apply to loan applications accepted on the effective date.",
+   "reach": "developers, local governments and tribal housing authorities that borrow from the three 2023 housing loan funds (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "The marks raise the infrastructure loan cap from 20% to 33% of development cost and the local government loan cap from 10% to 25%, set interest at or below one percent in place of the market rate, raise Main Street loans from $20,000 to $50,000 per unit or from 25% to 33% of costs, and replace the conversion loan cap of $1,000,000 or 20% with 33% of costs. Local cost cuts made since 2020 (struck 2023) now count, tribal housing authorities may borrow, resale prices of owner occupied homes may rise no more than 5% a year, and, to the extent feasible, no region is to receive more than 12.5% of the Main Street and conversion funds' 2023-25 money from their unspent balances.",
+   "reason": "Larger and cheaper state housing loans; the model has no public funding lever. Likely bias: down (more of each project financed at low interest).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/237.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB454-2026",
+   "law": "AB 454 (2025), 2025 Wisconsin Act 239, workforce home loan program",
+   "citation": "2025 Wisconsin Act 239; creates Wis. Stat. 234.665, amends 234.66 (2) (a), 234.661 (2) (a) and 234.662 (2) (a)",
+   "effective": "2026-04-10",
+   "effective_basis": "The act prescribes no effective date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published April 9, 2026 (act header).",
+   "reach": "first time buyers of newly built single family homes who borrow through the state housing authority (statewide, opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "Creates interest free, fee free second mortgage loans for gap financing to buy a newly built single family home as a primary residence, for buyers at or below area median income who have not owned a home for three years. A loan may not exceed the lesser of $60,000 (indexed) or 25% of the price, a quarter of each biennium's deposits is set aside for rural areas, and no loan may be made after June 30, 2031. The authority may move up to $10,000,000 into the fund from the three 2023 housing loan funds.",
+   "reason": "State loans that help buyers of new homes; the model has no public funding lever. Likely bias: down (more buyers able to purchase new construction).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/239.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-SB480-2026",
+   "law": "SB 480 (2025), 2025 Wisconsin Act 235, residential tax incremental districts",
+   "citation": "2025 Wisconsin Act 235; creates Wis. Stat. 66.1105 (21) and 60.23 (32) (g)",
+   "effective": "2026-10-01",
+   "effective_basis": "Section 3 makes the act take effect on October 1, 2026.",
+   "reach": "cities, and towns with a sewerage system or sanitary district, that create residential tax incremental districts (opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "A city may create a residential tax incremental district whose costs pay only for infrastructure for owner occupied single family homes on lots under 7,500 square feet or two family homes on lots of 12,500 square feet or less, with narrow lots, side setbacks of 10 feet or less and homes of no more than 1,500 square feet (one story) or 2,000 square feet (two stories). The city must cap development fees and set building requirements for such homes in the district; these districts are held to 3% of the city's equalized value and last 20 years.",
+   "reason": "Tax increment money for infrastructure serving small lot starter homes; the model has no public funding lever. Likely bias: down (cheaper infrastructure and capped fees for small new homes).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/235.pdf",
+   "part": null
+  },
+  {
+   "id": "WI-AB737-2026",
+   "law": "AB 737 (2025), 2025 Wisconsin Act 120, neighborhood improvement district assessments for residential infrastructure",
+   "citation": "2025 Wisconsin Act 120; creates Wis. Stat. 66.1110 (8)",
+   "effective": "2026-03-29",
+   "effective_basis": "Section 7 delays only the seller report items, to the first day of the seventh month after publication; the rest prescribes no date, so it took effect on the day after publication (Wis. Stat. 991.11, printed in the act); it was published March 28, 2026 (act header).",
+   "reach": "cities, villages and towns that create neighborhood improvement districts on petition of every owner (opt-in)",
+   "mandate": "opt-in",
+   "placement": "Shown as its own line; not inside the path",
+   "treatment": "not_modelled",
+   "reading": "On petition of all owners of taxable land in a proposed district, a municipality may create a neighborhood improvement district that may approve a special assessment, collectible in installments on the tax roll, whose proceeds may fund only infrastructure related to residential development in the district.",
+   "reason": "A new way to finance infrastructure for residential development; the model has no site development lever. Likely bias: down (developers can spread infrastructure costs over time).",
+   "source_url": "https://docs.legis.wisconsin.gov/document/acts/2025/120.pdf",
+   "part": null
+  }
+ ],
+ "already_state_law": [],
+ "benchmarks": {
+  "adu": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. AB 453 (2025 Act 173) sets density ranges and a rezoning clock from 2028; it does not allow middle housing types by right.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "label": "Not state law (none found)",
+   "differs": [],
+   "note": "Screen: every session from 2023 to 2026. SB 480 (2025 Act 235) makes a city cap development fees only inside its own residential tax incremental districts.",
+   "citation": null,
+   "effective": null,
+   "fetched": false
+  }
+ }
+}

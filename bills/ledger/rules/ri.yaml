@@ -1,0 +1,794 @@
+state: Rhode Island
+state_fips: "44"
+as_of: "2026-12-12"
+screen:
+  window: "Every session from 2023 to 2026 (the 2023, 2024, 2025 and 2026 regular sessions of the General Assembly): every bill LegiScan lists as passed, read for housing laws"
+  title_screen: "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's text and the text of every passed bill the hand reading named read by hand, with the PDF's strike and underline marks rendered so struck words were not read as law"
+  result: "No enacted act touches a lever the model runs for Rhode Island. Thirty nine enacted acts touch a housing lever the model does not carry (each named with its companion in the ledger): the 2023 land use package, S 1032 (substandard lots, merger and staff modifications), S 1035 (adaptive reuse as a permitted use), S 1037 (comprehensive permit density bonuses and clocks), S 1050 (appeals moved to the superior court), S 1051 (inclusionary zoning), S 1052 (transit oriented pilot fund) and H 6061 (the subdivision act rewrite); S 855 (2023, the 2024 energy code) and H 5660 (2023, refrigerants); in 2024, S 2998 (accessory dwelling units), S 2999 (inclusionary zoning amended), S 2988 (limits on growth caps and moratoria), H 7949 (subdivision amendments), H 7982 (wetland buffer and septic setback zoning preempted), H 7984 and H 8336 (manufactured homes and voucher units counted toward the ten percent goal), H 7980 (manufactured homes option), S 3148 (basements out of floor area ratio), S 3036 (electronic permitting), S 3000 (security for public improvements), S 2635 (unrelated persons in a household) and H 7469 (repeal of the modular building compact); in 2025, H 5794 (the land use package: adaptive reuse, oversized lots, manufactured homes), S 1088 (comprehensive permits), H 5796 (homes other than single-family detached in served areas), H 5798 (attached single-family homes), S 1090 (housing in commercial districts), S 1085 (co-living), S 122 (housing land bank), H 5310 (trust fund housing share) and H 5229 (housing champion designation); in 2026, S 3302 (land use technical act), S 3303 (parking near transit), H 8040 (recovery residences) and S 2632 (the 2024 residential code); and the housing money in the budget acts: H 5200 (2023, a state low-income housing tax credit of up to $30 million a year), H 7225 (2024, a $120 million housing bond question), H 5076 (2025, a higher conveyance tax on homes above $800,000 for the housing production fund, a tax on high value homes not occupied by their owners for the state credit fund, and a Rebuild Rhode Island housing bonus) and H 7127 (2026, a $120 million housing bond question). Enacted but change no lever: S 1033 and H 6085 (2023, comprehensive plan implementation programs), S 1038 and H 6086 (2023, notice procedures), H 5204 and S 305 (2023, a landlord tenant guide), H 5264 (2023, food business deadlines), S 2990 and H 7983 (2024, building commissioner duties and training), S 2995 and H 7985 (2024, a statewide land GIS cost report), S 1084 and H 5795 (2025, zoning certificates within 20 days), S 1011 and H 5956 (2025, an underwriting pilot), S 611 and H 6067 (2025, the vacant school housing program's administration), S 612 and H 5948 (2025, voucher data reports), S 749 (2025, contractor licensing from 2028), H 5803 and S 1087 (2025, a statewide electronic permitting platform and its levy), S 3301 and H 8001 (2026, temporary shelter units for homelessness), H 7778 and S 2690 (2026, the affordable housing database), H 7371 (2026, family child care homes), H 8101 (2026) and H 7986 and S 2992 (2024, abandoned property), H 5299 (2025, leased land dwellings), H 6252 (2025, a resilience fund), H 5306 (2025, repeal of the Capital Center Commission), S 3334 and H 8529 (2026, the life science hub board), H 7926 (2026, asbestos), H 5804 (2025, the building code committee), H 8501 (2026, title 45 reenacted), H 7952 and S 2671 (2024, arbitration), H 7534 and S 2763 (2024, Section 8 administration), H 7666 and S 2821 (2024, state planning council members), H 7979 and S 2991 (2024, combined review boards), H 5262 and S 114 (2023, historic commissions), S 683 (2023, outdoor dining), H 7092 and S 2015 (2024, recovery housing registration), H 7162 and S 2407 (2024, rent), H 5698 and S 499 (2025, assessment of affordable owner units), H 6136 (2025, tax), H 7047 and S 2041 (2026, homestead), H 7083 and S 2401 (2026, housing court), H 8104 and S 3073 (2026, mortgage prepayment), H 8061 (2024, Central Falls housing authority), the local affordable housing bond acts H 8263 and S 3093 (2024, Narragansett) and H 8403 and S 3186 (2026, Jamestown), the state bond acts H 5101 and S 18, H 6296 and S 993, H 6404 and S 980 (2023), H 7278 and S 2246, H 8050 and S 2858, H 8313 and S 3117 (2024), H 7491 and S 2674 and H 8527 and S 3242 (2026), S 940 (2025, historic rehabilitation credits, not a housing program), H 8254 and S 2697 (2024, Woonsocket liquor licenses in its downtown overlay), and the rest of the budget acts, whose other housing sections move housing agencies, boards and reports."
+access_reading: "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records on api.legiscan.com, and the General Assembly's bill texts on webserver.rilegislature.gov."
+laws:
+  - id: RI-H6061-2023
+    reach: "every city and town's land development and subdivision regulations (R.I. Gen. Laws chapter 45-23) (statewide)"
+    mandate: mandate
+    law: "H 6061 Sub A (2023), subdivision of land and land development review"
+    citation: "H 6061 Sub A as amended (2023), signed 2023-06-24; Senate companion S 1034 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-23-27 to 45-23-74"
+    session_law: "H 6061 (2023); S 1034 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 4 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process, approval_clock]
+    treatment: not_modelled
+    text: "2023-H6061"
+    reading: "Makes multifamily or condominium projects of nine units or fewer, mixed use of up to six units, and small adaptive reuse projects minor land development, and lets the administrative officer grant, condition or deny minor plans without a street creation or zoning relief; variances and special use permits go with the plan in one unified review, and a board's failure to act in the set time approves the plan."
+    reason: "A permit process and clock law; the model has no lever for Rhode Island's review procedure. Likely bias: down (small projects get staff approval from 2024, which the 2023 to 2025 trend shows only in part)."
+    bias: down
+    quotes:
+      - {what: "small multifamily is minor", quote: "(D) Multi-family residential or residential condominium development of nine (9) units or"}
+      - {what: "staff approval", quote: "The administrative officer shall review and grant, grant with conditions or deny all other"}
+      - {what: "effective date", quote: "SECTION 4. This act shall take effect on January 1, 2024."}
+  - id: RI-H7949-2024
+    reach: "every city and town's land development and subdivision regulations (statewide)"
+    mandate: mandate
+    law: "H 7949 Sub A (2024), subdivision of land"
+    citation: "H 7949 Sub A as amended (2024), signed 2024-06-25; Senate companion S 3001 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws chapters 45-23 and 45-24"
+    session_law: "H 7949 (2024); S 3001 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process, approval_clock]
+    treatment: not_modelled
+    text: "2024-H7949"
+    reading: "Amends the 2023 subdivision act: the administrative officer decides minor preliminary plans that need no street, variance or special use permit, failure of the board or the officer to act approves the pending stage of review, review clocks wait for a pending zoning modification, and projects that need both zoning relief and planning approval go through unified development review."
+    reason: "A permit process law; the model has no lever for it. Likely bias: none (it adjusts the 2023 procedure)."
+    bias: none
+    quotes:
+      - {what: "deemed approval", quote: "Failure of the planning board or administrative officer to act within the"}
+      - {what: "effective date", quote: "SECTION 3. This act shall take effect upon passage."}
+  - id: RI-S3302-2026
+    reach: "every city and town's zoning, subdivision and comprehensive permit review (statewide)"
+    mandate: mandate
+    law: "S 3302 (2026), land use, subdivision, zoning and low and moderate income housing amendments"
+    citation: "S 3302 (2026), signed 2026-06-23; House companion H 8004 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 8-2-40, 45-22.2, 45-23, 45-24 and 45-53"
+    session_law: "S 3302 (2026); H 8004 (2026)"
+    status: enacted
+    enacted: "2026-06-23"
+    effective_date: "2026-06-23"
+    effective_basis: "Section 6 of the act: effective upon passage, the day the governor signed it, 2026-06-23 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process, land_use]
+    treatment: not_modelled
+    text: "2026-S3302"
+    reading: "Widens minor subdivisions to nine lots or fewer and to any number of lots on an existing improved street; raises the oversized lot subdivision floor from 3,000 square feet to 10,000 where a lot has a private well or septic system and 20,000 where it has both; makes administrative subdivisions approved if the officer fails to act within 20 days; limits forced merger of substandard lots to what conformity needs; runs comprehensive permit vesting two years from recording, tolled on appeal, without the automatic extensions; and from 2027 lets a town that crosses ten percent affordable through recent permits refuse new comprehensive permit applications for up to two one-year terms."
+    reason: "Permit process and lot rules; the model has no lever for them. Likely bias: unknown (wider minor subdivisions and approval on failure to act push the path down when left out; larger lot floors on unsewered land, shorter comprehensive permit vesting and the achieving community pause from 2027 push it up)."
+    bias: unknown
+    quotes:
+      - {what: "achieving communities", quote: "Beginning on January 1, 2027, a city or town which has issued"}
+      - {what: "no extra merger", quote: "No ordinance, regulation, or administrative practice shall require the merger of additional"}
+      - {what: "effective date", quote: "SECTION 6. This act shall take effect upon passage."}
+  - id: RI-S2988-2024
+    reach: "every city and town (R.I. Gen. Laws 45-22.2-13) (statewide)"
+    mandate: mandate
+    law: "S 2988 Sub A (2024), comprehensive planning, limits on land use approvals and moratoria"
+    citation: "S 2988 Sub A (2024) and H 7951 Sub A (2024), both signed 2024-06-25 (the Senate substitute is read; the House bill's record lists its substitute without a date and only its introduced text was fetched); amends R.I. Gen. Laws 45-22.2-13"
+    session_law: "S 2988 (2024); H 7951 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-S2988"
+    reading: "A town may cap residential building permits only where the cap is vital to public health and welfare and no other means exists, given the need for more housing, and never for comprehensive permit or inclusionary units; emergency limits end after 120 days, and any other moratorium on residential applications must meet the same test, last no more than 120 days and vest applications already substantially complete."
+    reason: "A limit on local growth caps and moratoria; the model has no lever for them. Likely bias: down (small: fewer towns can stall housing permits)."
+    bias: down
+    quotes:
+      - {what: "strict test", quote: "the limitation must be vital to protecting public health and welfare"}
+      - {what: "120 day limit", quote: "shall not last for longer than one hundred twenty (120) days."}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H7982-2024
+    reach: "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-30) (statewide)"
+    mandate: mandate
+    law: "H 7982 (2024), zoning ordinances, wetland buffers and septic system setbacks"
+    citation: "H 7982 (2024) and S 2994 (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-30"
+    session_law: "H 7982 (2024); S 2994 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [site_development]
+    treatment: not_modelled
+    text: "2024-H7982"
+    reading: "Strikes the condition that waited for state buffer rules, so cities and towns are now barred from applying their zoning rules on wetland buffers and septic system setbacks to development, redevelopment, construction or rehabilitation; the state's own wetland and septic rules govern."
+    reason: "A preemption of local site rules; the model has no lever for it. Likely bias: down (small: some lots become buildable)."
+    bias: down
+    quotes:
+      - {what: "the bar", quote: "the requirements in existing zoning ordinances pertaining to both wetland buffers and onsite"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H7984-2024
+    reach: "every city and town's low and moderate income housing count (R.I. Gen. Laws 42-128-8.1 and 45-53-3) (statewide)"
+    mandate: mandate
+    law: "H 7984 Sub A (2024), housing production, mobile and manufactured homes as affordable housing"
+    citation: "H 7984 Sub A as amended (2024) and S 2993 as amended (2024), both signed 2024-06-25; amends R.I. Gen. Laws 42-128-8.1 and 45-53-3"
+    session_law: "H 7984 (2024); S 2993 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    text: "2024-H7984"
+    reading: "Owner occupied mobile and manufactured homes built to the federal code after June 15, 1976, in resident owned communities or on owner owned land, count as affordable housing, and unsubsidized ones count as half a unit toward a town's ten percent low and moderate income goal if a monitoring agent verifies them."
+    reason: "A change in how towns count toward the ten percent goal that governs comprehensive permits; the model has no lever for it. Likely bias: up (towns reach the goal sooner and face fewer comprehensive permits)."
+    bias: up
+    quotes:
+      - {what: "half a unit", quote: "described in this subsection, shall count as one-half (1/2)"}
+      - {what: "effective date", quote: "SECTION 3. This act shall take effect upon passage."}
+  - id: RI-H8336-2024
+    reach: "every city and town's low and moderate income housing count (R.I. Gen. Laws 45-53-3) (statewide)"
+    mandate: mandate
+    law: "H 8336 (2024), low and moderate income housing, voucher units"
+    citation: "H 8336 as amended (2024) and S 2089 as amended (2024), both signed 2024-06-25; amends R.I. Gen. Laws 45-53-3"
+    session_law: "H 8336 (2024); S 2089 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-07-01"
+    effective_basis: "Section 2 of the act: effective July 1, 2024. Signed 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-H8336"
+    reading: "Rental homes secured with a federal rental assistance voucher count as low and moderate income housing, one whole unit each from July 1, 2024, toward a town's ten percent goal while the voucher is in good standing."
+    reason: "A change in how towns count toward the ten percent goal; the model has no lever for it. Likely bias: up (towns reach the goal sooner and face fewer comprehensive permits)."
+    bias: up
+    quotes:
+      - {what: "voucher units", quote: "municipality that is secured with a federal government rental assistance voucher."}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on July 1, 2024."}
+  - id: RI-S1088-2025
+    reach: "every city and town's comprehensive permit review (R.I. Gen. Laws 45-53-3 and 45-53-4) (statewide)"
+    mandate: mandate
+    law: "S 1088 (2025), low and moderate income housing, comprehensive permits"
+    citation: "S 1088 (2025), signed 2025-07-01; House companion H 5801 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-53-3 and 45-53-4"
+    session_law: "S 1088 (2025); H 5801 (2025)"
+    status: enacted
+    enacted: "2025-07-01"
+    effective_date: "2025-07-01"
+    effective_basis: "Section 3 of the act: section 1 effective upon passage (signed 2025-07-01, LegiScan's record of the General Assembly's history) and section 2, the new comprehensive permit rules, on January 1, 2026."
+    levers: [approval_process]
+    treatment: not_modelled
+    text: "2025-S1088"
+    reading: "Adds an optional master plan stage with a 60 day decision clock, approval on failure to act and two year vesting; affordable units must be at least 75 percent of market unit size; from January 1, 2026 the comprehensive permit is unavailable in towns over ten percent affordable that have a compliant inclusionary ordinance, such towns may cap for-profit comprehensive permit units at one percent of homes a year, and only towns under ten percent must give the density bonus, parking and bedroom incentives."
+    reason: "A comprehensive permit law; the model has no lever for it. Likely bias: unknown (the master plan clock, approval on failure to act and statewide incentives in towns under ten percent push the path down when left out; the unit size floor and the closed or capped route in the few towns over ten percent from 2026 push it up)."
+    bias: unknown
+    quotes:
+      - {what: "master plan option", quote: "(2) Optional master plan. An applicant may elect to apply for"}
+      - {what: "unavailable over ten percent", quote: "This procedure is not available in cities and towns that have"}
+      - {what: "effective dates", quote: "SECTION 3. Section 1 of this act shall take effect upon passage"}
+  - id: RI-H7980-2024
+    reach: "every city and town that chooses to (R.I. Gen. Laws 45-24-37(i)) (statewide option)"
+    mandate: opt-in
+    law: "H 7980 Sub A (2024), zoning ordinances, manufactured homes"
+    citation: "H 7980 Sub A as amended (2024), signed 2024-06-25; Senate companion S 2989 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 31-44-23, 45-24-31 and 45-24-37"
+    session_law: "H 7980 (2024); S 2989 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [manufactured_housing]
+    treatment: not_modelled
+    text: "2024-H7980"
+    reading: "Defines a manufactured home by the federal definition and lets towns allow code compliant manufactured homes as single-family homes on any single-family lot, meeting the district's dimensional rules; H 5794 of 2025 made this a duty."
+    reason: "An opt-in, later made mandatory by H 5794 (2025); the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the option", quote: "all towns an d cities may allow"}
+      - {what: "effective date", quote: "SECTION 3. This act shall take effect upon passage."}
+  - id: RI-H5794-2025
+    reach: "every city and town's comprehensive plan, subdivision and zoning rules (statewide)"
+    mandate: mandate
+    law: "H 5794 Sub B (2025), land use and zoning amendments"
+    citation: "H 5794 Sub B as amended (2025) and S 1086 Sub A as amended (2025), both signed 2025-06-27; amends R.I. Gen. Laws chapters 45-22.2, 45-23 and 45-24 and adds 45-24-77"
+    session_law: "H 5794 (2025); S 1086 (2025)"
+    status: enacted
+    enacted: "2025-06-27"
+    effective_date: "2025-06-27"
+    effective_basis: "Section 5 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use, parking, manufactured_housing, approval_process]
+    treatment: not_modelled
+    text: "2025-H5794"
+    reading: "Adaptive reuse of commercial buildings and mills is a permitted use with no maximum density for projects over four units that are ten percent affordable, and parking capped at one space for the first two bedrooms; towns must allow manufactured homes on single-family lots; oversized lot subdivisions (lots at least as large as half the nearby lots, 3,000 square feet minimum) and lots on existing streets are minor subdivisions without zoning relief; final approvals last two years; and a transit oriented pilot program funds projects near hubs."
+    reason: "A package of use, density, parking and process rules; the model has no lever for them. Likely bias: down (more conversions, lots and manufactured homes from the middle of 2025)."
+    bias: down
+    quotes:
+      - {what: "no density cap", quote: "zoning ordinance shall not specify any maximum density of residential units."}
+      - {what: "parking cap", quote: "one off-street parking space for the first two (2) bedrooms of any dwelling unit"}
+      - {what: "oversized lots", quote: "shall include oversized lot subdivisions. Oversized lot subdivision. Subdivision of an existing"}
+      - {what: "effective date", quote: "SECTION 5. This act shall take effect upon passage."}
+  - id: RI-S3148-2024
+    reach: "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-33) (statewide)"
+    mandate: mandate
+    law: "S 3148 (2024), zoning ordinances, floor area ratio"
+    citation: "S 3148 (2024), law without the governor's signature 2024-06-29; House companion H 7324 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33"
+    session_law: "S 3148 (2024); H 7324 (2024)"
+    status: enacted
+    enacted: "2024-06-29"
+    effective_date: "2024-06-29"
+    effective_basis: "Section 2 of the act: effective upon passage; it became law without the governor's signature on 2024-06-29 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-S3148"
+    reading: "Zoning ordinances that set floor area ratios must leave any part of a basement out of the calculation."
+    reason: "A small dimensional rule; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "basement rule", quote: "zoning ordinances must exclude any portion of a basement"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H5796-2025
+    reach: "every city and town with part of its area inside the state's urban services boundary (R.I. Gen. Laws 45-24-33)"
+    mandate: mandate
+    law: "H 5796 (2025), zoning ordinances, residential use options"
+    citation: "H 5796 as amended (2025), signed 2025-07-01, and S 1092 (2025); adds R.I. Gen. Laws 45-24-33(a)(25)"
+    session_law: "H 5796 (2025); S 1092 (2025)"
+    status: enacted
+    enacted: "2025-07-01"
+    effective_date: "2026-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2026. Signed 2025-07-01 (LegiScan's record of the General Assembly's history)."
+    levers: [missing_middle]
+    treatment: not_modelled
+    text: "2025-H5796"
+    reading: "Zoning ordinances in towns partly inside the urban services boundary must provide for residential options other than single-family detached homes where public water and sewer capacity exists; the act sets no number of homes or lot types."
+    reason: "A general duty without a set number of homes; the model has no lever for it. Likely bias: unknown (how much it adds depends on each town's ordinance)."
+    bias: unknown
+    quotes:
+      - {what: "the duty", quote: "(25) Providing for residential use options that are not limited to single family detached"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2026."}
+  - id: RI-H5798-2025
+    reach: "every city and town, in residential districts that allow two or more units (R.I. Gen. Laws 45-24-33 and 45-24-37(j)) (statewide)"
+    mandate: mandate
+    law: "H 5798 Sub A (2025), zoning ordinances, attached single-family dwellings"
+    citation: "H 5798 Sub A as amended (2025), signed 2025-06-27; Senate companion S 1083 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33 and 45-24-37"
+    session_law: "H 5798 (2025); S 1083 (2025)"
+    status: enacted
+    enacted: "2025-06-27"
+    effective_date: "2026-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2026. Signed 2025-06-27 (LegiScan's record of the General Assembly's history)."
+    levers: [missing_middle, parking]
+    treatment: not_modelled
+    text: "2025-H5798"
+    reading: "Towns must allow attached single-family homes (side by side, party wall on a lot line) in residential districts that allow two or more units, each on its own lot with no larger lot minimums and a zero lot line; local standards may not cap floor area ratio below one, bedrooms below three, or require more than one parking space for two bedrooms (S 3303 of 2026 changed the parking limit)."
+    reason: "A form and lot rule in districts that already allow the density; the model has no lever for it. Likely bias: down (small: more ownership units on existing multi-unit lots from 2026)."
+    bias: down
+    quotes:
+      - {what: "the mandate", quote: "all towns and cities shall allow attached single-family units,"}
+      - {what: "own lot", quote: "shall allow each single -family unit to be located on its own lot,"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2026."}
+  - id: RI-S1085-2025
+    reach: "every city and town that chooses to authorize co-living housing (R.I. Gen. Laws 45-24) (statewide option)"
+    mandate: opt-in
+    law: "S 1085 (2025), zoning ordinances, co-living housing"
+    citation: "S 1085 (2025), signed 2025-06-30; House companion H 5797 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-31 and related sections"
+    session_law: "S 1085 (2025); H 5797 (2025)"
+    status: enacted
+    enacted: "2025-06-30"
+    effective_date: "2026-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2026. Signed 2025-06-30 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2025-S1085"
+    reading: "Defines co-living housing (lockable private rooms with shared kitchens or baths) and lets zoning ordinances allow it, but does not let existing dwellings be converted unless a local ordinance allows it."
+    reason: "An opt-in; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "definition", quote: "(15) Co-living housing. A specific residential development with units which provide living"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2026."}
+  - id: RI-S3303-2026
+    reach: "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-33) (statewide)"
+    mandate: mandate
+    law: "S 3303 (2026), zoning ordinances, parking near transit and for attached homes"
+    citation: "S 3303 (2026), signed 2026-06-23; House companion H 8005 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 45-24-33"
+    session_law: "S 3303 (2026); H 8005 (2026)"
+    status: enacted
+    enacted: "2026-06-23"
+    effective_date: "2026-06-23"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-23 (LegiScan's record of the General Assembly's history)."
+    levers: [parking, tod]
+    treatment: not_modelled
+    text: "2026-S3303"
+    reading: "No ordinance may require more than one off-street space per unit in a multifamily building or development within a quarter mile of an existing regional mobility hub or an eighth mile of an existing frequent transit stop (as the 2020 state transit master plan defines them); standards for attached single-family homes may require no more than two spaces per unit, which may be tandem."
+    reason: "A parking cap near transit; the model has no Rhode Island variant for it. Likely bias: down (small: a cap only for multifamily near existing transit, from the middle of 2026)."
+    bias: down
+    quotes:
+      - {what: "the cap", quote: "there shall be no ordinance which mandates more than one off-street parking space"}
+      - {what: "where", quote: "Rhode Island transit master plan or its successor document."}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H8040-2026
+    reach: "every city and town's zoning and use rules (R.I. Gen. Laws 45-24-33.1) (statewide)"
+    mandate: mandate
+    law: "H 8040 Sub A (2026), zoning ordinances, recovery residences"
+    citation: "H 8040 Sub A as amended (2026), signed 2026-06-19; Senate companion S 2575 (its passed substitute, also read, has the same text); adds R.I. Gen. Laws 45-24-33.1"
+    session_law: "H 8040 (2026); S 2575 (2026)"
+    status: enacted
+    enacted: "2026-06-19"
+    effective_date: "2026-06-19"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-19 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2026-H8040"
+    reading: "A recovery residence certified to national standards must be treated as a residential use with all the rights of one, and may not be held to restrictions or code rules beyond the state life safety code's, nor classed as a commercial structure."
+    reason: "A use rule for one kind of group home; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "residential use", quote: "(1) Shall treat a NARR-certified recovery residence as a residential use of property which"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H7469-2024
+    reach: "industrialized and modular buildings shipped into or out of Rhode Island (R.I. Gen. Laws 23-27.4) (statewide)"
+    mandate: mandate
+    law: "H 7469 (2024), repeal of the Interstate Compact on Industrialized/Modular Buildings"
+    citation: "H 7469 (2024) and S 2800 (2024), identical, both signed 2024-05-28; repeals R.I. Gen. Laws chapter 23-27.4"
+    session_law: "H 7469 (2024); S 2800 (2024)"
+    status: enacted
+    enacted: "2024-05-28"
+    effective_date: "2024-05-28"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-05-28 (LegiScan's record of the General Assembly's history)."
+    levers: [modular_housing]
+    treatment: not_modelled
+    text: "2024-H7469"
+    reading: "Repeals the state's membership in the interstate compact on industrialized and modular buildings, leaving modular buildings to the state building code."
+    reason: "A change in how modular buildings are approved; the model has no lever for it. Likely bias: unknown (the text gives no replacement procedure)."
+    bias: unknown
+    quotes:
+      - {what: "the repeal", quote: "Compact on Industrialized/Modular Buildings\" is hereby repealed."}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-S2632-2026
+    reach: "the state building code for one to three family homes (R.I. Gen. Laws 23-27.3-100.1.5) (statewide)"
+    mandate: mandate
+    law: "S 2632 Sub A (2026), state building code"
+    citation: "S 2632 Sub A as amended (2026), signed 2026-06-19; House companion H 7774 (its passed substitute, also read, has the same text); amends R.I. Gen. Laws 23-27.3-100.1.5"
+    session_law: "S 2632 (2026); H 7774 (2026)"
+    status: enacted
+    enacted: "2026-06-19"
+    effective_date: "2026-06-19"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2026-06-19 (LegiScan's record of the General Assembly's history); the 2024 residential code must take effect no later than January 1, 2027."
+    levers: [building_code]
+    treatment: not_modelled
+    text: "2026-S2632"
+    reading: "Moves three family homes under the residential code (or an appendix to the building code giving the same result), so the commercial building code reaches only buildings of more than three units, and requires the 2024 International Residential Code for one to three family homes by January 1, 2027. The legislative council's explanation speaks of a moratorium on code changes until 2031, but the act's text read holds none."
+    reason: "A building code rule; the model has no lever for it. Likely bias: down (small: triplexes built to the residential code cost less)."
+    bias: down
+    quotes:
+      - {what: "2024 code", quote: "shall take effect for one to three (3) family dwelling units not later"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-S122-2025
+    reach: "the Rhode Island housing and mortgage finance corporation's housing land bank (R.I. Gen. Laws 42-55.2) (statewide)"
+    mandate: mandate
+    law: "S 122 Sub A (2025), housing land bank"
+    citation: "S 122 Sub A as amended (2025), signed 2025-06-27; H 5955 Sub A (2025), also read, has the same text; adds R.I. Gen. Laws chapter 42-55.2"
+    session_law: "S 122 (2025); H 5955 (2025)"
+    status: enacted
+    enacted: "2025-06-27"
+    effective_date: "2025-06-27"
+    effective_basis: "Section 3 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-S122"
+    reading: "Creates a housing land bank run by the state housing finance corporation that buys, receives and holds land and gives or sells it to affordable housing developers, housing authorities or nonprofits; cities and towns may transfer land to it."
+    reason: "A public land program; the model has no lever for it. Likely bias: none (no money or land is set aside in the act)."
+    bias: none
+    quotes:
+      - {what: "the program", quote: "in furtherance of the goal to create affordable housing in the State of Rhode"}
+      - {what: "effective date", quote: "SECTION 3. This act shall take effect upon passage."}
+  - id: RI-H5310-2025
+    reach: "the Rhode Island housing and conservation trust fund (R.I. Gen. Laws 42-113) (statewide)"
+    mandate: mandate
+    law: "H 5310 (2025), Rhode Island Housing and Conservation Trust Fund Act"
+    citation: "H 5310 (2025) and S 711 (2025), both signed (H 5310 on 2025-06-17); amends R.I. Gen. Laws 42-113-3 to 42-113-7"
+    session_law: "H 5310 (2025); S 711 (2025)"
+    status: enacted
+    enacted: "2025-06-17"
+    effective_date: "2025-06-17"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2025-06-17 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-H5310"
+    reading: "Raises the housing share of the trust fund's annual money from 25 to 35 percent, opens it to licensed companies that build or keep housing for low and moderate income households, and ties eligibility to the state's low and moderate income definition."
+    reason: "A small change in state housing money; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "housing share", quote: "Thirty-five percent (35%)"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H5229-2025
+    reach: "every city and town that applies for the designation (R.I. Gen. Laws 42-64.34-5) (statewide option)"
+    mandate: opt-in
+    law: "H 5229 (2025), the department of housing, housing champion designation"
+    citation: "H 5229 (2025) and S 495 (2025), both signed (H 5229 on 2025-06-27); adds R.I. Gen. Laws 42-64.34-5"
+    session_law: "H 5229 (2025); S 495 (2025)"
+    status: enacted
+    enacted: "2025-06-27"
+    effective_date: "2025-06-27"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2025-06-27 (LegiScan's record of the General Assembly's history)."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2025-H5229"
+    reading: "A voluntary designation, scored by the department of housing, gives towns that adopt land use rules it finds needed for housing, train board members and plan water, sewer and transit infrastructure preferential access to state money for three years."
+    reason: "A voluntary incentive; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "voluntary", quote: "program for all qualifying municipalities. The Rhode Island housing champion designation"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-S1032-2023
+    reach: "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-38 and 45-24-46) (statewide)"
+    mandate: mandate
+    law: "S 1032 Sub A (2023), zoning ordinances, substandard lots, variances and modifications"
+    citation: "S 1032 Sub A (2023) and H 6059 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-31, 45-24-38, 45-24-41 and 45-24-46"
+    session_law: "S 1032 (2023); H 6059 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use, lot_size_cap]
+    treatment: not_modelled
+    text: "2023-S1032"
+    reading: "A substandard lot of record needs no zoning relief for falling short of the minimum lot size, and its setback, frontage and width rules shrink (and coverage grows) in proportion; merger of lots may not be required where the lot is at least as large as half the lots within 200 feet; and every zoning ordinance must allow staff modifications of 15 percent of dimensional rules, up to 25 percent."
+    reason: "Lot and dimensional relief rules; the model has no lever for them. Likely bias: down (more small lots become buildable from 2024)."
+    bias: down
+    quotes:
+      - {what: "no relief for lot size", quote: "a substandard lot of record shall not be required"}
+      - {what: "merger limit", quote: "The merger of lots shall not be required when the"}
+      - {what: "modifications", quote: "shall permit modifications that are fifteen"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2024."}
+  - id: RI-S1035-2023
+    reach: "every city and town's zoning ordinance, for commercial buildings converted to housing (R.I. Gen. Laws 45-24-37) (statewide)"
+    mandate: mandate
+    law: "S 1035 Sub A (2023), zoning ordinances, adaptive reuse"
+    citation: "S 1035 Sub A (2023) and H 6090 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-31 and 45-24-37"
+    session_law: "S 1035 (2023); H 6090 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [office_conversion, parking]
+    treatment: not_modelled
+    text: "2023-S1035"
+    reading: "Converting a commercial building (offices, schools, religious and medical buildings, malls) to homes or mixed use with at least half the floor area residential is a permitted use; parking may not exceed one space per unit; projects in the existing footprint with 20 percent affordable units and water and sewer must be allowed at least 15 units per acre; existing setbacks and height stay legal. H 5794 (2025) later rewrote these density and parking rules."
+    reason: "A commercial to residential conversion rule; the model has no Rhode Island variant for it. Likely bias: down (conversions allowed by right from 2024)."
+    bias: down
+    quotes:
+      - {what: "permitted use", quote: "shall be a permitted use and allowed by specific and objective provisions"}
+      - {what: "parking", quote: "developments from off-street parking requirements of over one space per dwelling unit."}
+      - {what: "density", quote: "shall not limit the density to less than fifteen (15) dwelling units"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2024."}
+  - id: RI-S1037-2023
+    reach: "every city and town's comprehensive permit review (R.I. Gen. Laws 45-53-3 and 45-53-4) (statewide)"
+    mandate: mandate
+    law: "S 1037 Sub A (2023), low and moderate income housing, comprehensive permit procedure"
+    citation: "S 1037 Sub A (2023) and H 6081 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-53-3 and 45-53-4"
+    session_law: "S 1037 (2023); H 6081 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [approval_process, approval_clock, parking]
+    treatment: not_modelled
+    text: "2023-S1037"
+    reading: "Comprehensive permit projects get set minimum density bonuses (on sewer and water, at least 5, 9 or 12 units per acre for 25, 50 or 100 percent affordable; less without them), no more than one parking space for units up to two bedrooms, no bedroom cap below three and no floor area limits; completeness is certified within 25 days, and failure of the board to act in the set time approves the application."
+    reason: "A comprehensive permit law; the model has no lever for it. Likely bias: down (larger and faster affordable projects from 2024)."
+    bias: down
+    quotes:
+      - {what: "density bonus", quote: "(1) Density bonus. A municipality shall provide an applicant with more dwelling units than"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2024."}
+  - id: RI-S1050-2023
+    reach: "appeals of comprehensive permit decisions in every city and town (R.I. Gen. Laws 45-53-5 and 45-53-5.1) (statewide)"
+    mandate: mandate
+    law: "S 1050 Sub A (2023), low and moderate income housing, appeals and judicial review"
+    citation: "S 1050 Sub A (2023) and H 6083 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws chapter 45-53"
+    session_law: "S 1050 (2023); H 6083 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2023-06-24"
+    effective_basis: "Section 4 of the act: effective upon passage, the day the governor signed it, 2023-06-24 (LegiScan's record of the General Assembly's history); appeals move to the superior court from January 1, 2024."
+    levers: [approval_process]
+    treatment: not_modelled
+    text: "2023-S1050"
+    reading: "Ends the state housing appeals board: from January 1, 2024 appeals of comprehensive permit decisions go to the superior court, and matters pending before the board are moved there."
+    reason: "A change of appeal forum; the model has no lever for it. Likely bias: unknown (the court reviews local decisions only for arbitrary or capricious action, which may mean fewer reversals of denials, but on an expedited calendar that may be faster than the board)."
+    bias: unknown
+    quotes:
+      - {what: "board matters moved", quote: "(i) Effective January 1, 2024, all matters pending before the state housing appeals board"}
+      - {what: "effective date", quote: "SECTION 4. This act shall take effect upon passage."}
+  - id: RI-S1051-2023
+    reach: "every city and town with an inclusionary zoning ordinance (R.I. Gen. Laws 45-24-46.1) (statewide)"
+    mandate: mandate
+    law: "S 1051 Sub A (2023), zoning ordinances, inclusionary zoning"
+    citation: "S 1051 Sub A (2023) and H 6058 Sub A (2023), identical, both signed 2023-06-24; amends R.I. Gen. Laws 45-24-46.1"
+    session_law: "S 1051 (2023); H 6058 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2023-S1051"
+    reading: "An inclusionary ordinance must require at least 25 percent affordable units (was 10), may not trigger above ten units, and must allow two market rate units for each affordable unit with lot area reduced to fit; fee in lieu projects get no bonus and go to the planning board. S 2999 (2024) lowered the share to 15 percent and the bonus to one unit from 2025."
+    reason: "An inclusionary rule; the model has no lever for it. Likely bias: unknown (the higher required share and lower trigger push the path up when left out, the two for one density bonus pushes it down; the rule ran only in 2024 before S 2999 replaced it)."
+    bias: unknown
+    quotes:
+      - {what: "threshold", quote: "triggering the inclusion of affordable housing be higher than ten (10) dwelling units."}
+      - {what: "bonus", quote: "the addition of two (2) market rate units for each affordable unit provided"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2024."}
+  - id: RI-S1052-2023
+    reach: "cities and towns that apply, for land near regional mobility hubs and frequent transit stops (R.I. Gen. Laws 45-24-77) (statewide option)"
+    mandate: opt-in
+    law: "S 1052 Sub A (2023), zoning ordinances, transit oriented development pilot program"
+    citation: "S 1052 Sub A (2023) and H 6084 Sub B (2023), identical, both signed 2023-06-24; adds R.I. Gen. Laws 45-24-77"
+    session_law: "S 1052 (2023); H 6084 (2023)"
+    status: enacted
+    enacted: "2023-06-24"
+    effective_date: "2024-01-01"
+    effective_basis: "Section 4 of the act: effective January 1, 2024. Signed 2023-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [tod, public_funding]
+    treatment: not_modelled
+    text: "2023-S1052"
+    excerpt_pages: [1, 6]
+    reading: "Creates a pilot program under which towns with developable land within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop may apply for state funds for housing; the department of housing's rules are to require at least ten units per acre, affordable housing and eased parking and dimensional rules."
+    reason: "A voluntary funding program; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the program", quote: "development pilot program is hereby established which shall allow municipalities to apply for funds"}
+      - {what: "effective date", quote: "SECTION 4. This act shall take effect on January 1, 2024."}
+  - id: RI-S855-2023
+    reach: "the state energy conservation code for new buildings (R.I. Gen. Laws 23-27.3-100.1.5.4) (statewide)"
+    mandate: mandate
+    law: "S 855 Sub A (2023), state building code, energy conservation code"
+    citation: "S 855 Sub A (2023), signed 2023-06-22; amends R.I. Gen. Laws 23-27.3-100.1.5.4"
+    session_law: "S 855 (2023)"
+    status: enacted
+    enacted: "2023-06-22"
+    effective_date: "2023-06-22"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2023-06-22 (LegiScan's record of the General Assembly's history)."
+    levers: [building_code]
+    treatment: not_modelled
+    text: "2023-S855"
+    reading: "The state must skip the 2021 energy code, adopt the 2024 International Energy Conservation Code within three months of its release, and within a year meet or exceed its electric readiness provisions."
+    reason: "A building code cost rule; the model has no lever for it. Likely bias: none (a small cost per home)."
+    bias: none
+    quotes:
+      - {what: "2024 code", quote: "be adopted within (3) three months of its release"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-H5660-2023
+    reach: "the state building code and every local code (R.I. Gen. Laws 23-27.3-129.4) (statewide)"
+    mandate: mandate
+    law: "H 5660 Sub A (2023), state building code, refrigerants"
+    citation: "H 5660 Sub A (2023) and S 802 Sub A (2023), both signed 2023-06-20; adds R.I. Gen. Laws 23-27.3-129.4"
+    session_law: "H 5660 (2023); S 802 (2023)"
+    status: enacted
+    enacted: "2023-06-20"
+    effective_date: "2023-06-20"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2023-06-20 (LegiScan's record of the General Assembly's history)."
+    levers: [building_code]
+    treatment: not_modelled
+    text: "2023-H5660"
+    reading: "No state or local code may prohibit or limit a refrigerant the federal rules designate acceptable, if the equipment is listed and installed under the federal safety conditions."
+    reason: "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the rule", quote: "otherwise limit the use of a refrigerant designated as acceptable for use"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-S2998-2024
+    reach: "every city and town's zoning ordinance (R.I. Gen. Laws 45-24-37 and 45-24-73) (statewide)"
+    mandate: mandate
+    law: "S 2998 Sub A (2024), zoning ordinances, accessory dwelling units"
+    citation: "S 2998 Sub A (2024) and H 7062 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-31, 45-24-37 and 45-24-73 and repeals 45-24-74"
+    session_law: "S 2998 (2024); H 7062 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2024-06-25"
+    effective_basis: "Section 3 of the act: effective upon passage, the day the governor signed it, 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [adu, parking, fees]
+    treatment: not_modelled
+    text: "2024-S2998"
+    reading: "One ADU per lot is allowed by right, through an administrative building permit only, where it houses a family member with disabilities on an owner occupied lot, where the residential lot is at least 20,000 square feet, or where it fits inside an existing building's footprint. Towns may not cap size below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less), charge fees above a new single-family home's, require more than one parking space per ADU bedroom or extra lot area, or bar ADUs in new homes and subdivisions; short-term rental of ADUs is barred."
+    reason: "A statewide ADU rule; the model runs ADUs only as a scenario lever and has no Rhode Island variant. Likely bias: down (more ADUs from the middle of 2024, on large lots and in existing buildings)."
+    bias: down
+    quotes:
+      - {what: "by right", quote: "one accessory dwelling unit (ADU) per lot shall be allowed by"}
+      - {what: "large lots", quote: "On a lot with a total lot area of twenty thousand square feet"}
+      - {what: "fees", quote: "ADU that exceed those that would be charged for a new single family dwelling;"}
+      - {what: "effective date", quote: "SECTION 3. This act shall take effect upon passage."}
+  - id: RI-S2999-2024
+    reach: "every city and town with an inclusionary zoning ordinance (R.I. Gen. Laws 45-24-46.1) (statewide)"
+    mandate: mandate
+    law: "S 2999 Sub A (2024), zoning ordinances, inclusionary zoning"
+    citation: "S 2999 Sub A (2024) and H 7948 Sub A (2024), identical, both signed 2024-06-25; amends R.I. Gen. Laws 45-24-46.1"
+    session_law: "S 2999 (2024); H 7948 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2025-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2025. Signed 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-S2999"
+    reading: "Lowers the required affordable share under inclusionary ordinances from 25 to 15 percent of proposed units and the density bonus from two market units to one per affordable unit, with reasonable dimensional relief for the bonus; towns must offer further incentives on request, and off-site, land donation and fee in lieu options lose the bonus."
+    reason: "An inclusionary rule; the model has no lever for it. Likely bias: unknown (the lighter affordable share pushes the path down when left out, the smaller density bonus and the loss of the bonus for off-site and fee options push it up)."
+    bias: unknown
+    quotes:
+      - {what: "share", quote: "may include less than fifteen percent (15%)"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2025."}
+  - id: RI-S3036-2024
+    reach: "every city and town's subdivision and land development applications (R.I. Gen. Laws 45-23-36.1) (statewide)"
+    mandate: mandate
+    law: "S 3036 Sub A (2024), subdivision of land, electronic permitting"
+    citation: "S 3036 Sub A (2024) and H 7978 Sub A (2024), both signed 2024-06-24; adds R.I. Gen. Laws 45-23-36.1"
+    session_law: "S 3036 (2024); H 7978 (2024)"
+    status: enacted
+    enacted: "2024-06-24"
+    effective_date: "2024-06-24"
+    effective_basis: "Section 4 of the act: effective upon passage, the day the governor signed it, 2024-06-24 (LegiScan's record of the General Assembly's history); towns must comply by October 1, 2025."
+    levers: [approval_process]
+    treatment: not_modelled
+    text: "2024-S3036"
+    reading: "By October 1, 2025 every town must take and process all development applications electronically, funded by a small surcharge on application fees for a statewide system."
+    reason: "A permit process rule; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the duty", quote: "implement electronic permitting for all development applications filed under"}
+      - {what: "effective date", quote: "SECTION 4. This act shall take effect upon passage."}
+  - id: RI-S3000-2024
+    reach: "every city and town's land development and subdivision regulations (R.I. Gen. Laws 45-23-46) (statewide)"
+    mandate: mandate
+    law: "S 3000 Sub A (2024), subdivision of land, security for public improvements"
+    citation: "S 3000 Sub A (2024) and H 7950 Sub A (2024), both signed 2024-06-25; amends R.I. Gen. Laws 45-23-46"
+    session_law: "S 3000 (2024); H 7950 (2024)"
+    status: enacted
+    enacted: "2024-06-25"
+    effective_date: "2025-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2025. Signed 2024-06-25 (LegiScan's record of the General Assembly's history)."
+    levers: [site_development]
+    treatment: not_modelled
+    text: "2024-S3000"
+    reading: "Local regulations must accept at least three forms of financial security for required public improvements, and maintenance security may not exceed ten percent of the original amount."
+    reason: "A small site cost rule; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "forms of security", quote: "acceptable forms of financial security and the approving authority shall not limit"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2025."}
+  - id: RI-S2635-2024
+    reach: "every city and town's zoning definition of household (R.I. Gen. Laws 45-24-31) (statewide)"
+    mandate: mandate
+    law: "S 2635 Sub A (2024), zoning ordinances, unrelated persons in a household"
+    citation: "S 2635 Sub A (2024) and H 7382 Sub A (2024), both signed 2024-06-24; amends R.I. Gen. Laws 45-24-31"
+    session_law: "S 2635 (2024); H 7382 (2024)"
+    status: enacted
+    enacted: "2024-06-24"
+    effective_date: "2024-06-24"
+    effective_basis: "Section 2 of the act: effective upon passage, the day the governor signed it, 2024-06-24 (LegiScan's record of the General Assembly's history)."
+    levers: [land_use]
+    treatment: not_modelled
+    text: "2024-S2635"
+    reading: "A local cap on unrelated persons in a household may not be lower than one person per bedroom and may not exceed five per dwelling; it does not apply to certified recovery residences."
+    reason: "An occupancy rule; the model has no lever for it. Likely bias: none."
+    bias: none
+    quotes:
+      - {what: "the rule", quote: "and shall not exceed five (5) unrelated persons per dwelling"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect upon passage."}
+  - id: RI-S1090-2025
+    reach: "every city and town's zoning ordinance; cities and towns over 40,000 people for the 30 percent rule (R.I. Gen. Laws 45-24-33) (statewide)"
+    mandate: mandate
+    law: "S 1090 Sub A (2025), zoning ordinances, residential development in commercial districts"
+    citation: "S 1090 Sub A (2025) and H 5800 Sub A (2025), identical, both signed 2025-06-27; adds R.I. Gen. Laws 45-24-33(a)(25)"
+    session_law: "S 1090 (2025); H 5800 (2025)"
+    status: enacted
+    enacted: "2025-06-27"
+    effective_date: "2026-01-01"
+    effective_basis: "Section 2 of the act: effective January 1, 2026. Signed 2025-06-27 (LegiScan's record of the General Assembly's history)."
+    levers: [commercial_by_right]
+    treatment: not_modelled
+    text: "2025-S1090"
+    reading: "Zoning ordinances must provide, by objective standards, for residential development in some or all commercial districts: homes mixed with commercial uses, units above ground floor commercial, medium to high density and flexible dimensions; towns over 40,000 people must do so in at least 30 percent of their commercial zoning area."
+    reason: "A commercial district housing rule; the model has no Rhode Island variant for it. Likely bias: down (housing allowed in commercial zones from 2026)."
+    bias: down
+    quotes:
+      - {what: "the duty", quote: "(25) Providing for residential development in all or so me of the areas encompassing"}
+      - {what: "30 percent", quote: "in at least thirty percent (30%) of the area in the"}
+      - {what: "effective date", quote: "SECTION 2. This act shall take effect on January 1, 2026."}
+  - id: RI-H5200-2023
+    reach: "developers of qualified low-income rental projects awarded state credits by the Department of Housing (statewide, by award)"
+    mandate: opt-in
+    law: "H 5200 Sub A as amended (2023), the FY 2024 appropriations act, Article 6 (housing): Rhode Island Low-Income Housing Tax Credit Act"
+    citation: "H 5200 Sub A as amended (2023), Article 6, signed 2023-06-16; adds R.I. Gen. Laws chapter 44-71"
+    session_law: "H 5200 (2023)"
+    status: enacted
+    enacted: "2023-06-16"
+    effective_date: "2023-06-16"
+    effective_basis: "Article 6, section 8: the article takes effect upon passage, the day the governor signed the act, 2023-06-16 (LegiScan's record of the General Assembly's history). No credits may be reserved after June 30, 2028."
+    levers: [housing_tax_credit]
+    treatment: not_modelled
+    text: "2023-H5200"
+    reading: "Creates a state low-income housing tax credit: the Department of Housing awards credits taken over five years to competitively selected projects, up to $30 million of credits a year, redeemable by the state at 90 percent of value and transferable, with a restricted fund to pay them and no new reservations after June 30, 2028."
+    reason: "The model has no tax credit lever. Likely bias: down (small: subsidized units not in the trend)."
+    bias: down
+    quotes:
+      - {what: "yearly cap", quote: "housing tax credits that cumulatively total in excess of thirty million dollars ($30 million)"}
+      - {what: "five year credit", quote: "shall be allowable to the taxpayer in five equal annual increments"}
+  - id: RI-H7225-2024
+    reach: "state housing programs paid from the 2024 general obligation housing bonds (statewide, by award)"
+    mandate: opt-in
+    law: "H 7225 Sub A as amended (2024), the FY 2025 appropriations act, Article 5 (capital development program): the Housing and Community Opportunity bond question"
+    citation: "H 7225 Sub A as amended (2024), Article 5, signed 2024-06-17"
+    session_law: "H 7225 (2024)"
+    status: enacted
+    enacted: "2024-06-17"
+    effective_date: "2024-06-17"
+    effective_basis: "Article 5, section 13: the sections that put the question take effect upon passage, the day the governor signed the act, 2024-06-17 (LegiScan's record of the General Assembly's history); the rest only if the voters approve the question at the November 2024 general election; the vote is not in the record read."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2024-H7225"
+    reading: "Puts to the voters $120 million of general obligation bonds for housing: $80 million for low and moderate income housing (up to $10 million for public housing development), $10 million for acquisition and revitalization, $20 million for homeownership, $5 million for site acquisition, $4 million for housing infrastructure and $1 million to help towns up-zone."
+    reason: "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend)."
+    bias: down
+    quotes:
+      - {what: "bond question", quote: "(2) Housing and Community Opportunity"}
+  - id: RI-H5076-2025
+    reach: "state housing funds and the Rebuild Rhode Island credit (statewide, by award)"
+    mandate: opt-in
+    law: "H 5076 Sub A as amended (2025), the FY 2026 appropriations act, Articles 5, 6 and 9 (taxes, economic development and housing)"
+    citation: "H 5076 Sub A as amended (2025), effective 2025-06-29 without the governor's signature; amends R.I. Gen. Laws 42-64.20, 42-128-2.1, 44-25-1 and 45-24-46.1 and adds chapter 44-72"
+    session_law: "H 5076 (2025)"
+    status: enacted
+    enacted: "2025-06-29"
+    effective_date: "2025-06-29"
+    effective_basis: "Articles 6 and 9 take effect upon passage, 2025-06-29, when the act became law without the governor's signature (LegiScan's record of the General Assembly's history); Article 5, section 19: the conveyance tax change on October 1, 2025 and the non-owner occupied property tax for taxable years from July 1, 2026."
+    levers: [public_funding, housing_tax_credit]
+    treatment: not_modelled
+    text: "2025-H5076"
+    reading: "Raises the real estate conveyance tax on the part of a residential price above $800,000 from $2.30 to $3.75 per $500, sending $2.50 of it to the housing production fund, now run by the executive office of housing; imposes from July 2026 a yearly tax of $2.50 per $500 of value above $1 million on residential property not occupied by its owner, all of it to the state low-income housing tax credit fund; and lets Rebuild Rhode Island housing projects with at least 20 percent affordable or workforce units take sales tax exemptions above the credit cap."
+    reason: "The model has no public funding or tax credit lever. Likely bias: down (small: more money for subsidized units not in the trend)."
+    bias: down
+    quotes:
+      - {what: "housing production fund", quote: "two dollars and fifty cents ($2.50) per three dollars and seventy-five cents ($3.75)"}
+      - {what: "tax to credit fund", quote: "the entire tax to the low-income housing tax credit fund"}
+      - {what: "Rebuild housing bonus", quote: "housing units being affordable housing or workforce housing development"}
+  - id: RI-H7127-2026
+    reach: "state housing programs paid from the 2026 general obligation housing bonds (statewide, by award)"
+    mandate: opt-in
+    law: "H 7127 Sub A as amended (2026), the FY 2027 appropriations act, Article 5 (capital development program): the Housing and Homeownership bond question"
+    citation: "H 7127 Sub A as amended (2026), Article 5, signed 2026-06-12"
+    session_law: "H 7127 (2026)"
+    status: enacted
+    enacted: "2026-06-12"
+    effective_date: "2026-06-12"
+    effective_basis: "Article 5, section 13: the sections that put the question take effect upon passage, the day the governor signed the act, 2026-06-12 (LegiScan's record of the General Assembly's history); the rest only if the voters approve the question at the November 2026 general election; the vote is not in the record read."
+    levers: [public_funding]
+    treatment: not_modelled
+    text: "2026-H7127"
+    reading: "Puts to the voters $120 million of general obligation bonds to increase and preserve affordable and accessible housing through redevelopment, new construction, property acquisition and infrastructure, with at least $25 million for homeownership production and up to $10 million for public housing development."
+    reason: "The model has no public funding lever. Likely bias: down (small: subsidized units not in the trend)."
+    bias: down
+    quotes:
+      - {what: "homeownership share", quote: "(2) Housing and Homeownership"}
+benchmark_register:
+  adu:
+    status: partial_state_law
+    ledger_id: RI-S2998-2024
+    differs: ["One ADU per lot is by right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities on an owner occupied lot; elsewhere it is not by right", "Towns may cap size, but not below 900 square feet for a studio or one bedroom or 1,200 for two bedrooms (or 60 percent of the home if less)", "Up to one parking space per ADU bedroom may be required", "Short-term rental of an ADU is barred"]
+    note: "Screen: every session from 2023 to 2026."
+  missing_middle:
+    status: partial_state_law
+    ledger_id: RI-H5798-2025
+    differs: ["Allows attached single-family homes only in residential districts that already allow two or more units, at the same density; it adds no homes to single-family lots", "H 5796 (2025) also requires towns in the urban services boundary to provide for homes other than single-family detached where water and sewer exist, without a set number"]
+    note: "Screen: every session from 2023 to 2026."
+  tod:
+    status: partial_state_law
+    ledger_id: RI-S3303-2026
+    differs: ["Caps parking near existing transit at one space per multifamily unit; it sets no density near transit", "S 1052 (2023) and H 5794 (2025) add only a voluntary transit oriented pilot fund"]
+    note: "Screen: every session from 2023 to 2026."
+  parking:
+    status: partial_state_law
+    ledger_id: RI-S3303-2026
+    differs: ["Caps at one space per unit only for multifamily within a quarter mile of a regional mobility hub or an eighth mile of a frequent transit stop", "Other caps reach only certain projects: adaptive reuse (S 1035 of 2023, then H 5794 of 2025), comprehensive permit units up to two bedrooms (S 1037 of 2023), ADUs (one space per bedroom, S 2998 of 2024) and attached single-family homes (two spaces per unit)", "Parking minimums elsewhere are not removed or capped"]
+    note: "Screen: every session from 2023 to 2026."
+  fees: {status: none_in_screen, note: "Screen: every session from 2023 to 2026. S 2998 (2024) only bars ADU fees above those for a new single-family home; it does not cut fees."}
+review:
+  by: "independent review agent (f7/law lane)"
+  date: "2026-12-12"
+  checked: "Read all 1,939 passed bill titles that are not resolutions by hand and screened the 1,689 passed resolutions (commissions and honors only); rendered the strike and underline marks of all 181 fetched PDFs and checked every quote against them (no quote holds struck words; each occurs once); confirmed each ledger text is the last version listed, that the texts used as introduced passed in concurrence without a substitute, and that each named companion has the same enacted wording; read in full the four budget acts' housing articles and their tax, economic development and capital articles for housing money; re-read S 1088, S 3302, S 1050, S 1051, S 2998 and S 2999 with marks to settle the bias calls and the ADU benchmark."
+  corrections: ["Added four not_modelled entries for housing money in the budget acts the draft had set aside as changing no lever: H 5200 (2023, a new state low-income housing tax credit of up to $30 million a year), H 7225 (2024, a $120 million housing bond question), H 5076 (2025, a higher conveyance tax on homes above $800,000 for the housing production fund, a tax on high value homes not occupied by their owners for the state credit fund, and a Rebuild Rhode Island housing bonus) and H 7127 (2026, a $120 million housing bond question); screen result updated to match.", "S 1088: bias up changed to unknown; its statewide master plan clock, approval on failure to act and incentives in towns under ten percent pull the other way from the closed or capped route in the few towns over ten percent.", "S 2999: bias down changed to unknown; the lighter share comes with a smaller bonus and no bonus for off-site or fee options.", "S 3302: reading now says the vesting rule is for comprehensive permits, that the oversized lot floor rose from 3,000 square feet only for lots on private wells or septic, and that minor subdivisions widened; reason spelled out, bias stays unknown.", "S 1050 and S 1051: reasons spelled out, bias stays unknown."]
+  verdict: passed

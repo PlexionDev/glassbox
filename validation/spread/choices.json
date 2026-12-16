@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "title": "Every reasonable way to run it: the registered list of analysis choices",
+  "decision": "D-542",
+  "registered": "2026-12-12",
+  "status": "Registered before any grid run. Committed first; the runs come from a later commit, and this file is not edited after the first grid run (tests/python/test_spread.py checks the file's SHA-256 against result.json).",
+  "what": "For each headline result, the analysis choices a careful analyst could reasonably have made differently, each with its source or reason. Every combination (or the documented sample below) is run with the model as it stands, as a side analysis. Nothing here feeds a published figure: the runs go to outputs/spread/ (git-ignored), only their figures are copied to validation/spread/result.json, and no bundle, brief or document figure reads that file.",
+  "model_rule": "The shipped model, its settings and every published figure stay as they are. Every alternative is reached through options the shipped command line already has (--set on an assumption it reads through the pin, or an existing flag). No model file, assumption file or run script is edited.",
+  "common_args": ["--sensitivity", "skip", "--no-long-range"],
+  "common_args_reason": "Neither changes a reported figure: the sensitivity panel uses its own draws and the long-range block is reporting only. Checked by the production run of every headline, which must reproduce the published P10, P50 and P90 exactly.",
+  "measure": "The headline's five-year (2027 to 2031) median, P50, under a typical economy, as published; P10 and P90 are recorded for every run as well.",
+  "position_rule": {
+    "set": "The published figure is placed among the medians of the representative runs: the production run plus the random sample from the full grid. One-at-a-time runs sit next to production by design, so they are shown, but they are left out of the position, which they would pull toward the published figure.",
+    "percentile": "Share of representative runs whose median is below the published figure, plus half the share equal to it.",
+    "edge": "The published figure sits at an edge when its percentile is below 10% (low edge) or above 90% (high edge). It is also said plainly when it is the lowest or the highest of all runs, one-at-a-time runs included.",
+    "nothing_dropped": "Every planned run is reported. A run that fails is listed with its error and counted as failed; it is never left out quietly, and no choice is removed after a result is seen."
+  },
+  "sampling": {
+    "seed": 20261217,
+    "rule": "For each headline: the production combination; every one-at-a-time alternative (one choice moved, the rest at production) where listed under one_at_a_time; then a simple random sample without replacement from the rest of the full grid (combinations in the listed option order, itertools.product), drawn with random.Random(seed + headline index) until the run count is reached. A grid no larger than the run count is run in full.",
+    "runs": {
+      "pa_baseline": 48,
+      "hb2186": 40,
+      "sb1346": 40,
+      "hb2185": 12,
+      "state_baseline": 8
+    },
+    "one_at_a_time": ["pa_baseline", "hb2186", "sb1346", "hb2185"],
+    "machine_reason": "The full grids hold 648 (Pennsylvania baseline), 144, 144 and 12 combinations, and 324 or 648 for each other state; one Pennsylvania run takes about two and a half minutes on the shared machine. The counts above fit two full passes (before and after the coordinator's next merge) before the freeze. They were set from run time alone, before any grid run."
+  },
+  "simulation_noise": {
+    "what": "Not an analysis choice. The production command of each Pennsylvania run is rerun with two other random seeds, so the spread can be read against the wobble from simulation alone.",
+    "seeds": [20261015, 20261016],
+    "args": ["--set", "seed={seed}"]
+  },
+  "headlines": [
+    {
+      "id": "pa_baseline",
+      "label": "Pennsylvania, current law (the baseline)",
+      "figure": {"bundle": "app/public/bundles/pa/answers.json", "choice": "hb2186", "pointer": "conditions/typical/baseline_five_year"},
+      "run_pointer": "/baseline/five_year_total",
+      "base_args": ["--state", "42", "--economy", "typical"],
+      "also_reads": [{"id": "hb2155", "run_pointer": "/scenarios/2/increment_vs_baseline/five_year_total", "scenario_check": ["/scenarios/2/scenario", "parking_benchmark"]}],
+      "choices": ["fit_window", "start_level", "shock_cap", "centring", "range_independence", "persistence_halfwidth", "law_ledger"]
+    },
+    {
+      "id": "hb2155",
+      "label": "HB 2155 (parking minimums)",
+      "label_required": "no past reform to test against",
+      "status_words": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+      "figure": {"bundle": "app/public/bundles/pa/answers.json", "choice": "hb2155", "pointer": "conditions/typical/five_year"},
+      "read_from": "pa_baseline",
+      "why_same_runs": "Its published figure is the parking benchmark of the current-law run, which scales each county's baseline homes, so the baseline choices are its choices. Read from the same runs."
+    },
+    {
+      "id": "hb2186",
+      "label": "HB 2186 (House ADU bill)",
+      "label_required": "likely high",
+      "status_words": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+      "figure": {"bundle": "app/public/bundles/pa/answers.json", "choice": "hb2186", "pointer": "conditions/typical/five_year"},
+      "run_pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total",
+      "base_args": ["--state", "42", "--economy", "typical", "--adu-headline", "all_types"],
+      "choices": ["adu_attached_lots_hb2186", "adu_size_cap_hb2186", "adu_noise_centre", "adu_noise_sd", "adu_transfer_split", "lot_state_pooling"],
+      "why_not_baseline_choices": "ADU, missing-middle and transit increments come from eligible lots, pencil shares and uptake and do not read the baseline (the run's own economy note), so the baseline choices cannot move this figure."
+    },
+    {
+      "id": "sb1346",
+      "label": "SB 1346 (Senate ADU bill)",
+      "label_required": "likely high",
+      "status_words": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+      "figure": {"bundle": "app/public/bundles/pa/answers.json", "choice": "sb1346", "pointer": "conditions/typical/five_year"},
+      "run_pointer": "/adu_all_types_scenario/increment_vs_baseline/five_year_total",
+      "base_args": ["--state", "42", "--economy", "typical", "--approval-clock", "pa_sb1346", "--adu-headline", "all_types"],
+      "choices": ["sb1346_big_cities", "adu_size_cap_sb1346", "adu_noise_centre", "adu_noise_sd", "adu_transfer_split", "lot_state_pooling"],
+      "why_not_baseline_choices": "As for HB 2186."
+    },
+    {
+      "id": "hb2185",
+      "label": "HB 2185 (missing middle)",
+      "label_required": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+      "status_words": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+      "figure": {"bundle": "app/public/bundles/pa/answers.json", "choice": "hb2185", "pointer": "conditions/typical/five_year"},
+      "run_pointer": "/scenarios/1/increment_vs_baseline/five_year_total",
+      "scenario_check": ["/scenarios/1/scenario", "missing_middle_benchmark"],
+      "base_args": ["--state", "42", "--economy", "typical", "--set", "middle_max_units=4", "--middle-parking", "market", "--reach-population", "hb2185"],
+      "choices": ["mm_rate", "hb2185_district_reach", "lot_state_pooling"],
+      "why_not_baseline_choices": "As for HB 2186."
+    },
+    {
+      "id": "state_baseline",
+      "label": "Each other state's current law (the baseline)",
+      "states_from": "app/public/bundles/hero.json baselines (the 50 published state baselines; Montana is held back and never run here)",
+      "figure": {"bundle": "app/public/bundles/hero.json", "pointer": "baselines[abbr]"},
+      "run_pointer": "/baseline/five_year_total",
+      "base_args": ["--state", "{fips}"],
+      "base_args_reason": "The published state runs' own command (node cli/run.ts --state <fips> --sensitivity skip).",
+      "skip_states": ["PA", "MT"],
+      "skip_reason": "Pennsylvania has its own, larger grid above; Montana is held back for a later test.",
+      "choices": ["fit_window", "start_level", "shock_cap", "centring", "range_independence", "persistence_halfwidth", "law_ledger"]
+    }
+  ],
+  "choices": {
+    "fit_window": {
+      "label": "Years of permit history used to fit each county",
+      "options": [{"id": "15", "production": true, "args": []}, {"id": "10", "args": ["--set", "fit_window_years=10"]}, {"id": "20", "args": ["--set", "fit_window_years=20"]}],
+      "source": "CLAUDE.md section 4.2 sets 10 to 20 years of permit history; assumptions/baseline.yaml fit_window_years says sensitivity at 10 and 20 years is planned; the Sobol panel's structural set is {10, 15, 20}."
+    },
+    "start_level": {
+      "label": "Years averaged to set each county's starting level",
+      "options": [{"id": "3", "production": true, "args": []}, {"id": "1", "args": ["--set", "start_level_years=1"]}, {"id": "5", "args": ["--set", "start_level_years=5"]}],
+      "source": "assumptions/baseline.yaml start_level_years (judgment, no back-test): one year is the plain latest-year choice its rationale argues against; five years matches the last-five-year average the trend back-test found level with the baseline (trend_damping citation)."
+    },
+    "shock_cap": {
+      "label": "Largest one-year swing resampled from history",
+      "options": [{"id": "0.8", "production": true, "args": []}, {"id": "0.6", "args": ["--set", "shock_cap_log=0.6"]}, {"id": "none", "args": ["--set", "shock_cap_log=50"]}],
+      "source": "assumptions/baseline.yaml shock_cap_log says sensitivity at 0.6 and uncapped is planned; the run's own panel and the Sobol panel use {0.6, 0.8, none (50)}."
+    },
+    "centring": {
+      "label": "How each county's simulated futures are centred",
+      "options": [{"id": "median_on_recent_level", "production": true, "args": []}, {"id": "mean_on_recent_level", "args": ["--set", "anchor_weight=0"]}],
+      "source": "assumptions/baseline.yaml anchor_weight: 1 since the centring back-test (E-117, D-150); 0, mean-centred, was production before it."
+    },
+    "range_independence": {
+      "label": "How independently counties' ranges move",
+      "options": [{"id": "independent", "production": true, "args": []}, {"id": "together", "args": ["--set", "range_independence=0"]}],
+      "source": "assumptions/baseline.yaml range_independence: both settings were tried on the back-test (E-036); tied together gave statewide ranges that were too wide. An uncertainty setting at the other end of its documented range."
+    },
+    "persistence_halfwidth": {
+      "label": "Uncertainty around how long a shock lasts",
+      "options": [{"id": "0.2", "production": true, "args": []}, {"id": "0", "args": ["--set", "mean_reversion_halfwidth=0"]}, {"id": "0.4", "args": ["--set", "mean_reversion_halfwidth=0.4"]}],
+      "source": "assumptions/baseline.yaml mean_reversion_halfwidth (judgment, no stated range): 0 is the code's own no-uncertainty branch (the estimate taken as exact); 0.4 is twice the judgment."
+    },
+    "law_ledger": {
+      "label": "Laws already passed counted inside current law",
+      "options": [{"id": "ledger", "production": true, "args": []}, {"id": "trend_only", "args": ["--baseline-laws", "none"]}],
+      "applies_to": "states with a law ledger file in bills/ledger/ (Kansas, New Hampshire, Pennsylvania); for every other state both options are the same run, so the choice is left out of their grid",
+      "source": "cli/run.ts --baseline-laws (model version 6, D-439): 'none' is the trend alone, production before version 6."
+    },
+    "adu_attached_lots_hb2186": {
+      "label": "Rowhouse and twin lots counted for HB 2186",
+      "options": [{"id": "off", "production": true, "args": []}, {"id": "on", "args": ["--adu-attached-lots", "on"]}],
+      "source": "bills/definitions/hb2186.json coverage gap and docs/MODEL_AND_ASSUMPTIONS.md item 38: the bill reaches any lot with a residential building; model version 6 (D-440, E-199) added rowhouse and twin lots, and the version 6 mapping of the bill takes them, but the published run counts single-family detached lots only."
+    },
+    "adu_size_cap_hb2186": {
+      "label": "HB 2186's half-the-house size limit applied",
+      "options": [{"id": "none", "production": true, "args": []}, {"id": "hb2186", "args": ["--adu-size-cap", "hb2186"]}],
+      "source": "bills/README.md and D-440: the bill lets a municipality tie the ADU's size to the house (half the house or 850 sq ft); the version 6 mapping applies it, the published run does not."
+    },
+    "adu_size_cap_sb1346": {
+      "label": "SB 1346's half-the-house size limit applied",
+      "options": [{"id": "none", "production": true, "args": []}, {"id": "sb1346", "args": ["--adu-size-cap", "sb1346"]}],
+      "source": "bills/README.md and D-440: half the house or 1,250 sq ft; the version 6 mapping applies it, the published run does not."
+    },
+    "sb1346_big_cities": {
+      "label": "Philadelphia and Pittsburgh under SB 1346",
+      "options": [{"id": "excluded", "production": true, "args": ["--exclude-places", "4260000:42101,4261000:42003"]}, {"id": "included", "args": []}],
+      "source": "CLAUDE.md section 5 and bills/definitions/sb1346.json: the Municipalities Planning Code's section 107 does not name first- or second-class cities, so they are treated as excluded; whether 'home rule municipality' brings them in is a question for counsel (D-204). Both readings are reasonable until counsel answers."
+    },
+    "adu_noise_centre": {
+      "label": "County-to-county ADU variation centred on mean 1 or median 1",
+      "options": [{"id": "mean_1", "production": true, "args": []}, {"id": "median_1", "args": ["--set", "adu_place_noise_mean_one=0"]}],
+      "source": "assumptions/scenarios.yaml adu_place_noise_mean_one: median 1 was the registered form (E-065); mean 1 was adopted after results were seen (D-089), so the registered form is a reasonable alternative."
+    },
+    "adu_noise_sd": {
+      "label": "Size of county-to-county ADU variation",
+      "options": [{"id": "0.61", "production": true, "args": []}, {"id": "0.41", "args": ["--set", "adu_place_noise_sd=0.41"]}, {"id": "0.74", "args": ["--set", "adu_place_noise_sd=0.74"]}],
+      "source": "assumptions/scenarios.yaml adu_place_noise_sd: fitted 0.61 with a 90% county bootstrap of 0.41 to 0.74. An uncertainty setting within its documented range."
+    },
+    "adu_transfer_split": {
+      "label": "How much of the ADU transfer factor's spread a county type shares across states",
+      "options": [{"id": "0.5", "production": true, "args": []}, {"id": "0.25", "args": ["--set", "adu_transfer_type_share=0.25"]}, {"id": "0.75", "args": ["--set", "adu_transfer_type_share=0.75"]}],
+      "source": "assumptions/scenarios.yaml adu_transfer_type_share: 0.5 is the neutral split fixed in the pre-registration (D-137), which also reports 0.25 and 0.75. This is the comparison set the ADU rate pools over (shared by county type across states, or own to the state)."
+    },
+    "lot_state_pooling": {
+      "label": "Eligible-lot counts pooled with a between-state term",
+      "options": [{"id": "on", "production": true, "args": []}, {"id": "off", "args": ["--lot-state-pooling", "off"]}],
+      "source": "assumptions/eligibility.yaml eligible_lot_state_pooling: adopted as a logged deviation (E-119, D-153); off is the pooled hide-one-county errors used before. Which comparison set the lot counts borrow from."
+    },
+    "mm_rate": {
+      "label": "Missing-middle building rate borrowed from Portland",
+      "options": [{"id": "portland_2", "production": true, "args": []}, {"id": "retuned_0.5", "args": ["--e191-mm-rate", "0.5"]}],
+      "source": "D-431 and pipeline/e074_rerun.py: the held re-tuned rate (E-074, triangular 0.25, 0.5, 1) already shown on screen as the alternative estimate, run with the same option that pipeline uses."
+    },
+    "hb2185_district_reach": {
+      "label": "Zoning districts denser than their municipality under HB 2185",
+      "options": [{"id": "0", "production": true, "args": []}, {"id": "0.25", "args": ["--reach-district-share", "0.25"]}, {"id": "0.5", "args": ["--reach-district-share", "0.5"]}],
+      "source": "bills/definitions/hb2185.json: the run reads the reach by whole municipality, so a denser zoning district is not seen and the run reads low there; the bill's own note shows a sensitivity of up to half of the excluded lots (the option allows 0 to 0.5)."
+    }
+  },
+  "not_run": [
+    {"choice": "Trend persistence (phi 0.5 or 1)", "why": "The shipped command line cannot set it: trend_damping is read from the file, not through the --set pin, and changing the model or its files is out of bounds here. The published Pennsylvania run's own sensitivity panel computes phi = 1 one at a time (1,000 draws); the result file quotes that figure beside the spread, marked as not part of the grid. The back-test chose phi = 0 (assumptions/baseline.yaml)."},
+    {"choice": "Shape of sigma's draws (triangle or the lognormal alternative)", "why": "Not settable from the command line. The published panel shows it one at a time for the detached ADU, parking and fee scenarios; quoted beside the spread where the published extract carries it."},
+    {"choice": "The widened bust-year range layer", "why": "Paul's ruling of 2026-12-10 (D-458): the script that fitted its scales opened the sealed county-year list, so it is not used anywhere."},
+    {"choice": "The alternative county range layer kept as a diagnostic", "why": "It changes county range widths only, never a median or a statewide figure (assumptions/baseline.yaml range_model_d336)."},
+    {"choice": "Median centring flag", "why": "An earlier route to the same correction as the centring choice above, which superseded it; running both would count one choice twice."},
+    {"choice": "Economy (expansion or downturn)", "why": "A user setting shown on screen beside every result, not an analyst's choice for the published typical-economy figure."},
+    {"choice": "Parking cost draw shape before the fix of 2026-12-10", "why": "A distribution shape, not settable from the command line, and Paul ruled the earlier shape a mismatch to fix (D-459), so it is not a reasonable alternative."},
+    {"choice": "Census-basis count for missing middle", "why": "Computed on an earlier model version and not runnable from the current command line; it stays shown on screen as it is."}
+  ]
+}

@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "state": "Wyoming",
+ "state_fips": "56",
+ "as_of": "2026-12-12",
+ "decision": "D-439",
+ "experiment": "E-198",
+ "rule": {
+  "start_years": [
+   2023,
+   2024,
+   2025
+  ],
+  "in_history_through": 2019,
+  "last_permit_year": 2025,
+  "text": "The current-law path carries forward the average of the last three permit years, 2023 to 2025, so a law already in force then is partly in it. For each law on a lever the model runs, the path adds only the part of the law's own yearly path, counted from its effective date, that those three years do not already show. A law in force since 2019 or earlier is fully in them and adds nothing. A law that took effect later adds what remains of its ramp-up. Only a statewide mandate with a stated reach, effective date and official source goes inside; any other law is shown as its own line. The path is always shown as the trend plus each law's part, so each law can be seen and removed. The law parts have not been checked against observed permits. Pending bills are never in the ledger."
+ },
+ "screen": {
+  "window": "Every session from 2023 to 2026 (the 2023 and 2025 general sessions, the 2024 and 2026 budget sessions): every bill LegiScan lists as passed, read for housing laws",
+  "title_screen": "bills/watch/housing_rule.yaml (the bill watch's written rule, titles only) over every bill of the window, then every passed bill's title read by hand for housing laws the rule missed; each passed match's enrolled text read by hand",
+  "result": "One enacted act touches a model lever: HB 2 (2026), the Fast Track Permits Act (a 30-day clock on residential building permits), found by the hand reading of the passed titles. Two enacted acts touch a housing lever the model does not have: SF 140 (2023), a building code rule on refrigerants (the only passed match of the title rule), and SF 137 (2023), perimeter fences required of subdividers next to open range. Enacted but change no lever: HB 142 (2023, annexation notice), HB 126 (2024, child care as a residential use under covenants), HB 64 (2024, electrical inspection fee shares), SF 114 (2024, local contractor license reciprocity), HB 86 (2025, public buildings), SF 171 (2025, town boundary surveys), SF 6 (2025, removal of unlawful occupants), and the owner property tax relief acts HB 99 and HB 174 (2023), HB 3, HB 4 and HB 45 (2024), HB 39, HB 279 and SF 69 (2025), and HB 45 (2026). No passed bill in the window sets ADU, missing-middle, transit-area, parking or fee rules."
+ },
+ "access": {
+  "channel": "LegiScan API (getSessionList, getMasterList, getBill; data under CC BY 4.0), then the legislature's own text of each passed match",
+  "robots": {
+   "www.wyoleg.gov": {
+    "host": "www.wyoleg.gov",
+    "robots_url": "https://www.wyoleg.gov/robots.txt",
+    "checked_utc": "2026-12-12T21:51:22Z",
+    "verdict": "robots read",
+    "root_allowed": true
+   }
+  },
+  "legiscan_reads": 14,
+  "window": [
+   2023,
+   2026
+  ],
+  "title_rule_sha256": "5041b5d0243071190d4dd0675b1e457c1b109d53849ed3ae199e1c73a7bd2682",
+  "sessions": [
+   {
+    "name": "2023 General Session",
+    "year_start": 2023,
+    "year_end": 2023,
+    "special": false,
+    "verdict": "read",
+    "bills": 471,
+    "passed_bills": 185,
+    "title_screen_matches": 4,
+    "passed_matches": 1
+   },
+   {
+    "name": "2024 Budget Session",
+    "year_start": 2024,
+    "year_end": 2024,
+    "special": false,
+    "verdict": "read",
+    "bills": 353,
+    "passed_bills": 117,
+    "title_screen_matches": 1,
+    "passed_matches": 0
+   },
+   {
+    "name": "2025 General Session",
+    "year_start": 2025,
+    "year_end": 2025,
+    "special": false,
+    "verdict": "read",
+    "bills": 539,
+    "passed_bills": 167,
+    "title_screen_matches": 5,
+    "passed_matches": 0
+   },
+   {
+    "name": "2026 Budget Session",
+    "year_start": 2026,
+    "year_end": 2026,
+    "special": false,
+    "verdict": "read",
+    "bills": 318,
+    "passed_bills": 107,
+    "title_screen_matches": 5,
+    "passed_matches": 0
+   }
+  ],
+  "texts_read": {
+   "2023-HB142": {
+    "number": "HB 142",
+    "title": "Notice of annexation.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2023/Enroll/HB0142.pdf"
+   },
+   "2023-SF137": {
+    "number": "SF 137",
+    "title": "Subdivisions-fencing requirements.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2023/Enroll/SF0137.pdf"
+   },
+   "2023-SF140": {
+    "number": "SF 140",
+    "title": "Building code requirements-refrigerants.",
+    "screened_by": "title screen",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2023/Enroll/SF0140.pdf"
+   },
+   "2024-HB126": {
+    "number": "HB 126",
+    "title": "Child care is a residential use of property.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2024/Enroll/HB0126.pdf"
+   },
+   "2024-HB64": {
+    "number": "HB 64",
+    "title": "Fire prevention and electrical safety-amendments.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2024/Enroll/HB0064.pdf"
+   },
+   "2024-SF114": {
+    "number": "SF 114",
+    "title": "Contractor licenses-reciprocal recognition requirements.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2024/Enroll/SF0114.pdf"
+   },
+   "2025-HB86": {
+    "number": "HB 86",
+    "title": "Public property and buildings-amendments.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2025/Enroll/HB0086.pdf"
+   },
+   "2025-SF171": {
+    "number": "SF 171",
+    "title": "Boundary survey amendments.",
+    "screened_by": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2025/Enroll/SF0171.pdf"
+   },
+   "2026-HB2": {
+    "number": "HB 2",
+    "title": "Fast Track Permits Act.",
+    "screened_by": "hand scan of every passed title: the Fast Track Permits Act (building permit clocks); the title rule did not match it",
+    "verdict": "read",
+    "url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf"
+   }
+  },
+  "extra_reads": [
+   {
+    "utc": "2026-12-12T21:53:39Z",
+    "bills": [
+     "2026-HB2"
+    ],
+    "why": "hand scan of every passed title: the Fast Track Permits Act (building permit clocks); the title rule did not match it"
+   },
+   {
+    "utc": "2026-12-12T22:03:31Z",
+    "bills": [
+     "2023-SF137",
+     "2024-HB126",
+     "2024-HB64",
+     "2025-HB86",
+     "2023-HB142",
+     "2025-SF171",
+     "2024-SF114"
+    ],
+    "why": "independent review: passed titles that may touch subdivision, land use, building code or zoning rules (subdivision fencing, child care as residential use, fire and electrical codes, public buildings, annexation notice, boundary surveys, contractor licensing)"
+   }
+  ],
+  "reading": "Read through the guard on 2026-12-12: LegiScan's session lists, master lists and bill records, and the Legislature's enrolled texts on wyoleg.gov (robots read, root allowed)."
+ },
+ "laws": [
+  {
+   "id": "WY-HB2-2026",
+   "law": "HB 2 (2026), the Fast Track Permits Act",
+   "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+   "session_law": "HB 2 (2026), ch. 42",
+   "status": "enacted",
+   "enacted": "2026-03-05",
+   "effective_date": "2026-07-01",
+   "effective_basis": "Sec. 3: effective July 1, 2026; Sec. 2 applies it to applications filed on or after that day. Signed 2026-03-05 and assigned chapter 42 (LegiScan's record of the Legislature's history).",
+   "reach": "every board of county commissioners that zones for residence (W.S. 18-5-201) or has adopted a version of the International Residential Code, and every city or town that zones (W.S. 15-1-601) and has adopted one; it covers only applications regulated under that code (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "approval_clock"
+   ],
+   "treatment": "applied",
+   "reading": "A completed residential building permit application for a dwelling of one or two units, at most three stories and at most 3,000 square feet of finished floor area per unit, must be approved or denied within 30 calendar days or it is deemed approved the next day; the clock pauses while clarification or a state or federal approval is pending and may be extended by written agreement. The local government must say within 10 business days whether an application is complete.",
+   "source": {
+    "url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "700066bf9ff9cd3e97c95fc6009dff84140f971f5d18494a47b4206cc368b18f",
+    "text_path": "bills/sources/WY_2026_HB2.txt",
+    "text_sha256": "4c4330639e2b3596738bb045b535ca3315b39d657bef2c57e26d26da6ff4dac3",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "30-day clock",
+     "citation": {
+      "page": 3,
+      "line": 34,
+      "page_end": 3,
+      "line_end": 34,
+      "quote": "an applicant's completed application not later than thirty"
+     }
+    },
+    {
+     "what": "deemed approval",
+     "citation": {
+      "page": 5,
+      "line": 21,
+      "page_end": 5,
+      "line_end": 21,
+      "quote": "deemed approved as submitted on the day after the deadline"
+     }
+    },
+    {
+     "what": "size limit",
+     "citation": {
+      "page": 2,
+      "line": 19,
+      "page_end": 2,
+      "line_end": 19,
+      "quote": "(3,000) square feet of finished floor area per dwelling"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 6,
+      "line": 7,
+      "page_end": 6,
+      "line_end": 7,
+      "quote": "This act is effective July 1, 2026."
+     }
+    }
+   ],
+   "lever_flag": {
+    "flag": "approval-clock",
+    "value": "wy_hb2"
+   },
+   "model_lever": "approval_clock",
+   "register_id": "WY-HB2-2026"
+  },
+  {
+   "id": "WY-SF140-2023",
+   "law": "SF 140 (2023), building code requirements for refrigerants",
+   "citation": "2023 Wyo. Sess. Laws ch. 134 (SF 140, Enrolled Act No. 57); creates W.S. 35-33-101",
+   "session_law": "SF 140 (2023), ch. 134",
+   "status": "enacted",
+   "enacted": "2023-02-28",
+   "effective_date": "2023-07-01",
+   "effective_basis": "Sec. 2: effective July 1, 2023. Signed 2023-02-28 and assigned chapter 134 (LegiScan's record of the Legislature's history).",
+   "reach": "the state building code rules on refrigerants (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "building_code"
+   ],
+   "treatment": "not_modelled",
+   "reading": "No state or local code may prohibit or regulate a refrigerant that federal rules designate acceptable (creates W.S. 35-33-101).",
+   "source": {
+    "url": "https://www.wyoleg.gov/2023/Enroll/SF0140.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "d44ada82d7b5e21220b17df43578fd1dc7dd4a83e044c0a7dc94510cbe52fb66",
+    "text_path": "bills/sources/WY_2023_SF140.txt",
+    "text_sha256": "6e1d547d22d9348d835c90c495735b0c86ed440e8393941818f2ca5e0fcef527",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "the rule",
+     "citation": {
+      "page": 1,
+      "line": 20,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "not be prohibited or regulated by any code, ordinance, rule"
+     }
+    }
+   ],
+   "reason": "A rule on refrigerants in building codes; the model has no lever for it. Likely bias: none.",
+   "bias": "none"
+  },
+  {
+   "id": "WY-SF137-2023",
+   "law": "SF 137 (2023), fencing requirements for subdivision permits",
+   "citation": "2023 Wyo. Sess. Laws ch. 173 (SF 137, Enrolled Act No. 91); creates W.S. 18-5-319, amends W.S. 18-5-306(a), repeals W.S. 11-28-106(b)",
+   "session_law": "SF 137 (2023), ch. 173",
+   "status": "enacted",
+   "enacted": "2023-03-09",
+   "effective_date": "2023-07-01",
+   "effective_basis": "Sec. 4: effective July 1, 2023. Signed 2023-03-09 and assigned chapter 173 (LegiScan's record of the Legislature's history).",
+   "reach": "every subdivider seeking a county subdivision permit for land next to lands where livestock may lawfully run at large (statewide)",
+   "mandate": "mandate",
+   "levers": [
+    "land_use"
+   ],
+   "treatment": "not_modelled",
+   "reading": "A subdivider must build, at its own cost, a lawful perimeter fence where the subdivision adjoins open range, unless one exists or every adjoining owner agrees none is needed, and must show the fence plans before a subdivision permit issues.",
+   "source": {
+    "url": "https://www.wyoleg.gov/2023/Enroll/SF0137.pdf",
+    "retrieved": "2026-12-12",
+    "sha256": "49cd914cb2d4ebcf8a9b5bfe277b33578e6d2c123582696297418d67f8e61052",
+    "text_path": "bills/sources/WY_2023_SF137.txt",
+    "text_sha256": "e60a22db5eb72b1088abd899849bb81a6b80d7ee7f65e5be0c4aff44477a3c5c",
+    "read_by": "bills/ledger_states.py (LegiScan record; the legislature's own text)"
+   },
+   "quotes": [
+    {
+     "what": "who is covered",
+     "citation": {
+      "page": 1,
+      "line": 19,
+      "page_end": 1,
+      "line_end": 20,
+      "quote": "Each subdivider seeking to create or divide a subdivision"
+     }
+    },
+    {
+     "what": "the cost",
+     "citation": {
+      "page": 1,
+      "line": 32,
+      "page_end": 1,
+      "line_end": 33,
+      "quote": "The subdivider shall be responsible for all costs of the original construction"
+     }
+    },
+    {
+     "what": "effective date",
+     "citation": {
+      "page": 4,
+      "line": 7,
+      "page_end": 4,
+      "line_end": 7,
+      "quote": "This act is effective July 1, 2023."
+     }
+    }
+   ],
+   "reason": "A subdivision cost on land next to open range; the model has no lever for subdivision rules, and the act was in force for most of the 2023 to 2025 permit years the trend already shows. Likely bias: none.",
+   "bias": "none"
+  }
+ ],
+ "review": {
+  "by": "independent review agent (f7/law lane)",
+  "date": "2026-12-12",
+  "checked": "Read all 576 passed titles of the 2023 to 2026 sessions; read seven more enrolled texts through the guard (SF 137, HB 142 of 2023; HB 126, HB 64, SF 114 of 2024; HB 86, SF 171 of 2025). Read HB 2 (2026) and SF 140 (2023) line by line against their entries (reach, mandate, reading, quotes, effective dates, chapters and signing dates from LegiScan's history) and HB 2 against its statute register row; checked the five benchmark rows and the wording rules.",
+  "verdict": "passed",
+  "corrections": [
+   "Added SF 137 (2023), perimeter fences required of subdividers next to open range, as a not modelled land use law; the draft had missed it.",
+   "HB 2 reach corrected: counties are covered if they zone for residence or have adopted the residential code, cities and towns only if they zone and have adopted it.",
+   "HB 2 reading now states the clock is in calendar days, that it pauses for clarification or state or federal approvals and may be extended by written agreement, and that the floor area limit is finished floor area.",
+   "SF 140 citation and effective basis now name its enrolled act number, signing date and chapter.",
+   "Screen result rewritten: SF 140 changes a housing lever the model lacks (it is a ledger law), and it now names the passed bills read and set aside, including the owner property tax relief acts."
+  ]
+ },
+ "federal": [
+  {
+   "id": "US-PL119-101-2026",
+   "law": "21st Century ROAD to Housing Act, Sec. 301 (Pub. L. 119-101, 2026-07-11)",
+   "levers": [
+    "manufactured_housing"
+   ],
+   "treatment": "not_modelled",
+   "reason": "Manufactured homes are outside the building-permit measure (they are shipments and placements), so the path does not carry them; the manufactured housing lever (road301) reports them as their own line."
+  },
+  {
+   "id": "US-PL119-21-2025",
+   "law": "Housing credit ceiling raised 12% from 2026 (Pub. L. 119-21 sec. 70422)",
+   "levers": [
+    "housing_tax_credit"
+   ],
+   "treatment": "not_modelled",
+   "reason": "The housing tax credit line is built but not adopted (limit 34)."
+  }
+ ],
+ "applied": [
+  "WY-HB2-2026"
+ ],
+ "benchmark_register": {
+  "adu": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "missing_middle": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "tod": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "parking": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026."
+  },
+  "fees": {
+   "status": "none_in_screen",
+   "note": "Screen: every session from 2023 to 2026. HB 2 cuts a permit's fee by 10% only when conditions are added after approval; it does not cut fees as the benchmark does."
+  },
+  "applied_laws": [
+   {
+    "id": "WY-HB2-2026",
+    "lever": "approval_clock",
+    "lever_flag": {
+     "flag": "approval-clock",
+     "value": "wy_hb2"
+    },
+    "status": "state_law",
+    "citation": "2026 Wyo. Sess. Laws ch. 42 (HB 2, Enrolled Act No. 16); creates W.S. 16-13-101 and 16-13-102",
+    "effective_date": "2026-07-01",
+    "fetched": true,
+    "source_url": "https://www.wyoleg.gov/2026/Enroll/HB0002.pdf"
+   }
+  ]
+ }
+}
