@@ -463,7 +463,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             </details>
             <details className="ws-own-part">
               <summary className="ws-h3">Combine bills</summary>
-              <ScenarioStack combos={combos} f={lv} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? `${mappedLabel(mapped.edits)}${figureGate(mapped.mapping, mapped.edits, lv).partial ? `. ${PARTIAL_LABEL.replace(/below$/, "under Map a bill's text")}` : ""}` : undefined} geo={view.geo} areaName={name} />
+              <ScenarioStack combos={combos} f={lv} published={ws} own={own} mapped={partsForFigure(mapped, lv)} mappedBlocked={!!mapped && partsForFigure(mapped, lv).length === 0} mappedLabel={mapped ? `${mappedLabel(mapped.edits)}${figureGate(mapped.mapping, mapped.edits, lv).partial ? `. ${PARTIAL_LABEL.replace(/below$/, "under Map a bill's text")}` : ""}` : undefined} geo={view.geo} areaName={name} />
             </details>
           </section>
   ) : null;
@@ -523,7 +523,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       <section className="ws-scope-block" aria-label="Scope, bill status and members">
       <div className="ws-watch-line" data-watch-line="1">
         {st === "PA" && view.policy !== "current" && <EncodedBillStatus watch={watch} state={st} bill={view.policy} />}
-        <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} geo={view.geo} areaName={name} />
+        <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} published={st === "PA" ? ws : null} geo={view.geo} areaName={name} />
       </div>
       {(view.geo.kind === "house" || view.geo.kind === "senate") && (
         <div className="ws-scope-line" data-members-line="1">

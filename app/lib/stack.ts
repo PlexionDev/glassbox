@@ -9,11 +9,12 @@
  */
 import { COMBO_BILLS, comboFor, type ComboBill, type ComboCite, type CombosFile, type Q } from "./combos.ts";
 import { commandFor, type LeversFile } from "./levers.ts";
-import { AUTO_LABEL } from "./billMapper.ts";
-import { baseOf, fromBlock, officialBlock, ownResult, type AreaFigure, type OwnState } from "./ownScenario.ts";
-import type { Geo, PolicyId } from "./workspace.ts";
+import { AUTO_LABEL, sameStoredBill } from "./billMapper.ts";
+import { baseOf, fromBlock, officialBlock, ownResult, publishedResult, type AreaFigure, type OwnState } from "./ownScenario.ts";
+import type { Geo, PolicyId, WorkspaceFile } from "./workspace.ts";
 
-export interface StackItem { id: string; label: string; figure: AreaFigure | null; kind: "encoded" | "own" | "mapped"; note: string | null }
+/** run and how: a mapped part whose settings equal a reviewed bill's carries that bill's published run (D-550 follow-up 3) */
+export interface StackItem { id: string; label: string; figure: AreaFigure | null; kind: "encoded" | "own" | "mapped"; note: string | null; run?: string | null; how?: string | null }
 export interface StackView {
   items: StackItem[];
   combined: { figure: AreaFigure; interaction: AreaFigure; clock: Q | null; comboId: string } | null;
@@ -23,7 +24,7 @@ export const BILL_LABEL: Record<ComboBill, string> = { hb2186: "HB 2186 (House A
 
 const at = (c: ComboCite, level: AreaFigure["level"], note: string | null): AreaFigure => ({ q: c.q, level, fallback: !!note, note });
 
-export function stackView(combos: CombosFile | null, f: LeversFile | null, bills: ComboBill[], own: OwnState | null, mapped: OwnState[], geo: Geo, areaName: string, mappedNote: string = AUTO_LABEL): StackView {
+export function stackView(combos: CombosFile | null, f: LeversFile | null, bills: ComboBill[], own: OwnState | null, mapped: OwnState[], geo: Geo, areaName: string, mappedNote: string = AUTO_LABEL, published: WorkspaceFile | null = null): StackView {
   const picked = COMBO_BILLS.filter((b) => bills.includes(b));
   const items: StackItem[] = [];
   for (const b of picked) {
@@ -31,7 +32,14 @@ export function stackView(combos: CombosFile | null, f: LeversFile | null, bills
     items.push({ id: b, label: BILL_LABEL[b], kind: "encoded", figure: o ? fromBlock(o.block, geo, areaName) : null, note: null });
   }
   if (own && f) items.push({ id: "own", label: `Your scenario: ${baseOf(own.base).label}`, kind: "own", figure: ownResult(f, own, geo, areaName).figure, note: "Your assumptions, not the bill as encoded" });
-  if (f) mapped.forEach((m, i) => items.push({ id: `mapped-${i}`, label: `Your pasted bill: ${baseOf(m.base).label}`, kind: "mapped", figure: ownResult(f, m, geo, areaName).figure, note: mappedNote }));
+  // D-550 follow-up 3: a mapped part whose settings equal a reviewed bill's exactly shows that bill's own published
+  // figure and run ID (the one in the documents and on the answer card); any other part keeps the lever grid's figure
+  if (f) mapped.forEach((m, i) => {
+    const same = sameStoredBill(m);
+    const pub = same && published ? publishedResult(published, same.policy, same.name, geo, areaName) : null;
+    items.push({ id: `mapped-${i}`, label: `Your pasted bill: ${baseOf(m.base).label}`, kind: "mapped", figure: (pub ?? ownResult(f, m, geo, areaName)).figure, note: mappedNote,
+      run: pub?.run ?? null, how: pub?.how ?? null });
+  });
   const custom = items.some((x) => x.kind !== "encoded");
   if (items.length < 2) return { items, combined: null, outside: null };
   if (!custom && combos) {
