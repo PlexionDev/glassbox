@@ -9,15 +9,15 @@ import { COMBO_BILLS, COMBO_LIMITS, explain, comboFor, fmt, type ComboBill, type
 import type { LeversFile } from "../../lib/levers.ts";
 import { BILL_LABEL, stackView } from "../../lib/stack.ts";
 import type { OwnState } from "../../lib/ownScenario.ts";
-import type { Geo } from "../../lib/workspace.ts";
+import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { FigureLine } from "./OwnScenario.tsx";
 import { formatCount } from "../../lib/stats.ts";
 
-export function ScenarioStack({ combos, f, own, mapped, mappedBlocked = false, mappedLabel, geo, areaName }: { combos: CombosFile | null; f: LeversFile | null; own: OwnState | null; mapped: OwnState[]; /** upload lane: a pasted bill that shows no figure (not modelled, out of range or contradictory) */ mappedBlocked?: boolean; mappedLabel?: string; geo: Geo; areaName: string }) {
+export function ScenarioStack({ combos, f, own, mapped, mappedBlocked = false, mappedLabel, geo, areaName, published = null }: { combos: CombosFile | null; f: LeversFile | null; own: OwnState | null; mapped: OwnState[]; /** upload lane: a pasted bill that shows no figure (not modelled, out of range or contradictory) */ mappedBlocked?: boolean; mappedLabel?: string; geo: Geo; areaName: string; /** the published extract (workspace.json), for a mapped part equal to a reviewed bill */ published?: WorkspaceFile | null }) {
   const [bills, setBills] = useState<ComboBill[]>([]);
   const [useOwn, setUseOwn] = useState(false);
   const [useMapped, setUseMapped] = useState(false);
-  const v = stackView(combos, f, bills, useOwn ? own : null, useMapped ? mapped : [], geo, areaName, mappedLabel);
+  const v = stackView(combos, f, bills, useOwn ? own : null, useMapped ? mapped : [], geo, areaName, mappedLabel, published);
   const c = combos && v.combined ? comboFor(combos, bills) : null;
   const toggle = (b: ComboBill) => setBills((x) => (x.includes(b) ? x.filter((y) => y !== b) : [...x, b]));
   return (
@@ -33,6 +33,7 @@ export function ScenarioStack({ combos, f, own, mapped, mappedBlocked = false, m
         <div key={it.id} className="stk-item" data-stack-item={it.kind}>
           <p className="ws-lever-name">{it.label} alone{it.note ? <span className="ws-badge ws-badge-yours"> {it.note}</span> : null}</p>
           <FigureLine fig={it.figure} what={it.label} />
+          {it.how && <p className="ws-note" data-stack-run={it.run ?? ""}>{it.how}</p>}
         </div>
       ))}
       {v.combined && (

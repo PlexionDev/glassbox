@@ -12,12 +12,12 @@ import { useState } from "react";
 import { AUTO_LABEL, REVIEWED_LABEL } from "../../lib/billMapper.ts";
 import { NEW_LABEL, actionText, billTitle, encodedLine, longDate, mappingOf, sourceLine, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
 import type { LeversFile } from "../../lib/levers.ts";
-import type { Geo } from "../../lib/workspace.ts";
+import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { MappedBillView, type Edits } from "./BillUpload.tsx";
 
 const STATE_GEO: Geo = { kind: "state", id: null };
 
-function WatchedRow({ b, f, geo, areaName, i }: { b: WatchedBill; f: LeversFile | null; geo: Geo; areaName: string; i: number }) {
+function WatchedRow({ b, f, geo, areaName, i, published }: { b: WatchedBill; f: LeversFile | null; geo: Geo; areaName: string; i: number; published: WorkspaceFile | null }) {
   const [edits, setEdits] = useState<Edits>({});
   return (
     <li className="bw-bill" data-watched-bill={b.number ?? i}>
@@ -31,14 +31,14 @@ function WatchedRow({ b, f, geo, areaName, i }: { b: WatchedBill; f: LeversFile 
       </span>
       {b.mapping
         ? <details className="bw-map"><summary>{AUTO_LABEL}: levers and result</summary>
-          <MappedBillView f={f} mapping={mappingOf(b.mapping)} edits={edits} onEdits={setEdits} geo={geo} areaName={areaName} idPrefix={`bw-${i}`} />
+          <MappedBillView f={f} mapping={mappingOf(b.mapping)} edits={edits} onEdits={setEdits} geo={geo} areaName={areaName} idPrefix={`bw-${i}`} published={published} />
         </details>
         : <span className="bw-meta" data-no-text="1">{b.text === "refused" ? "Its printed text could not be read under the project's access rules, so no lever is mapped and no figure is shown." : "No printed text is in the record yet, so no lever is mapped and no figure is shown."}</span>}
     </li>
   );
 }
 
-export function BillWatchList({ watch, state, open = false, f = null, geo = STATE_GEO, areaName = "the whole state" }: { watch: BillWatchFile | null; state: string; open?: boolean; f?: LeversFile | null; geo?: Geo; areaName?: string }) {
+export function BillWatchList({ watch, state, open = false, f = null, geo = STATE_GEO, areaName = "the whole state", published = null }: { watch: BillWatchFile | null; state: string; open?: boolean; f?: LeversFile | null; geo?: Geo; areaName?: string; /** D-550 follow-up 3: the published extract (workspace.json); a watched bill whose settings equal a reviewed bill's shows that bill's own published figure and run ID */ published?: WorkspaceFile | null }) {
   const w = watchFor(watch, state);
   if (!w) return <p className="bw-note" data-bill-watch="missing">The bill watch has no record for this state yet.</p>;
   const bills = w.new_bills;
@@ -58,7 +58,7 @@ export function BillWatchList({ watch, state, open = false, f = null, geo = STAT
         <details className="bw-list" open={open}>
           <summary>Show the {bills.length === 1 ? "bill" : "bills"} not reviewed by Glassbox</summary>
           <p className="bw-note">Bills are listed by a written keyword and subject rule. Each one's printed text is mapped to levers by the same written rules as a bill you paste in; Glassbox has not reviewed their reach and clauses.</p>
-          <ul>{bills.map((b, i) => <WatchedRow key={b.official_url} b={b} f={f} geo={geo} areaName={areaName} i={i} />)}</ul>
+          <ul>{bills.map((b, i) => <WatchedRow key={b.official_url} b={b} f={f} geo={geo} areaName={areaName} i={i} published={published} />)}</ul>
         </details>
       )}
     </section>
