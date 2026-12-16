@@ -2105,3 +2105,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-15 | Claude Code / Claude Opus 5.5 | Coordinator: state index rebuilt after the fiscal merge; plain record name for the fiscal lane (D-545 follow-up 3) | No-codes test passes | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/fiscal; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/fiscal; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
+| 2026-12-16 | Claude Code / Claude Opus 5.5 | Coordinator: Overview coverage paragraph shortened after confirming the index; rail test wording (D-545 follow-up 4) | Overview length and rail tests pass | None |
