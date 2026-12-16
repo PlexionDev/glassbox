@@ -12,14 +12,14 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "cbafd619cb9221e35617d993f077a2464e32c4e62b66cbbe49a065740768a735",
+   "source_sha256": "e613334adada65c2f243779468b0edde6f8909c438ec241ba60505b0233c0c6e",
    "pages": 25,
    "limit": 25,
    "within_limit": true
   },
   "comparison": {
    "source": "docs/generated/policy-scenario-comparison/comparison.html",
-   "source_sha256": "ed4e5906362e24abc093dd6eebbbfd989e33435bee49f0e89d73248b6cc82bec",
+   "source_sha256": "eef5847d09e408ecb4d01f2e4769d5ce08329ef76df9bfead2bab2caf0b358ee",
    "pages": 4,
    "limit": 4,
    "within_limit": true
@@ -56,7 +56,7 @@
   },
   "legislator-table": {
    "source": "docs/generated/legislator-comparison/legislator-table.html",
-   "source_sha256": "ad53ffe9297ad0b6d18ec4e9110b867fc2cb6faf9fbc3f31d5551f981f534eb3",
+   "source_sha256": "a73ab80d968fbea743df74310079d1b75f07d789a28f275b7476eca521fd90f2",
    "pages": 1,
    "limit": 1,
    "within_limit": true

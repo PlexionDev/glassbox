@@ -4,6 +4,7 @@
  * "Inside its range" and "Outside its range", one style.
  */
 import { RANGE_CHANCE } from "./knownFacts.ts";
+import { roundHomes } from "./stats.ts";
 
 export type LogItem = {
   pointer: string; quantity: string; year: number | null; years: number[]; forecast_q: [number, number, number]; due: string;
@@ -26,10 +27,10 @@ export function parseForecastLog(x: unknown): ForecastLogFile {
 
 /** Shown figures are rounded to the precision the tests support: nearest 10 under 1,000, nearest 100 under 100,000,
  * nearest 1,000 above; under 100 as whole numbers. */
+// D-549: the house display rule for modelled home counts (app/lib/stats.ts roundHomes), so a forecast reads the same
+// here as on every other page, including totals of a million or more.
 export function roundShown(n: number): number {
-  const a = Math.abs(n);
-  const step = a < 100 ? 1 : a < 1000 ? 10 : a < 100000 ? 100 : 1000;
-  return Math.round(n / step) * step;
+  return roundHomes(n);
 }
 export const shown = (n: number): string => roundShown(n).toLocaleString("en-US");
 

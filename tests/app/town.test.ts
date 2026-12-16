@@ -93,8 +93,11 @@ test("the cards' caution label, the range wording and the died line go with the 
   // rounded on screen, said so; the stored figures are in the sources
   assert.equal(roundFigure(8232), 8200);
   assert.equal(roundFigure(7501), 7500);
-  assert.equal(roundFigure(14143), 14000);
+  assert.equal(roundFigure(14143), 14100);
+  assert.equal(roundFigure(13477), 13500); // the same figure as the tool and the documents (roundHomes)
+  assert.equal(roundFigure(138064), 138000);
   assert.equal(roundFigure(7), 7);
+  assert.equal(roundFigure(37), 37);
   const sw = statewideOf(answers, "hb2186")!.five_year!;
   const r = (n: number) => roundFigure(n).toLocaleString("en-US");
   assert.ok(all(null, "hb2186", "en").includes(`about ${r(sw.p50)}`) && all(null, "hb2186", "en").includes(`Between ${r(sw.p10)} and ${r(sw.p90)}`));

@@ -13,6 +13,7 @@
  */
 import type { LockedAdu, ResultLabel } from "../resultLabels.ts";
 import { RANGE_CHANCE } from "../knownFacts.ts";
+import { roundHomes } from "../stats.ts";
 import type { Town, TownBill, TownFigures, TownFile, Trio } from "./data.ts";
 import type { AnswersFile } from "../answers.ts";
 
@@ -26,11 +27,11 @@ export const REVIEW_LABEL = {
 } as const;
 export const RANGE_CHANCE_ES = "en cuatro de cada cinco de los futuros simulados del modelo";
 
-/** Display rounding: under 10 as is; under 1,000 to the nearest 10; under 10,000 to the nearest 100; else the nearest 1,000. */
+/** Display rounding: the app's home-count rule (lib/stats.ts roundHomes; D-549), so the page, the tool and the documents
+ * give the same figure: under 100 as is; under 1,000 to the nearest 10; under 100,000 to the nearest 100; else three
+ * significant figures. */
 export function roundFigure(n: number): number {
-  const a = Math.abs(n);
-  const step = a < 10 ? 1 : a < 1000 ? 10 : a < 10000 ? 100 : 1000;
-  return Math.round(n / step) * step;
+  return roundHomes(n);
 }
 const fmt = (n: number) => roundFigure(n).toLocaleString("en-US");
 
@@ -218,7 +219,7 @@ export function townView(o: ViewInput): TownView {
     ] : []),
     `Model run behind the funnel: ${file.sources.funnel_run.path} (run ${file.sources.funnel_run.run_id})`,
     `Lots are counted from Census homes and county parcel records; their range reflects how well the two match. Likely homes are the town's share of its county's run figure, split by homes that fit.`,
-    `Rounding on screen: under 10 as is, under 1,000 to the nearest 10, under 10,000 to the nearest 100, else the nearest 1,000.`,
+    `Rounding on screen: under 100 as is, under 1,000 to the nearest 10, under 100,000 to the nearest 100, else three significant figures.`,
   ];
   return { lang, title: en ? `What ${name} means for ${town ? townTitle(town.name) : "Pennsylvania"}` : `Qué significa ${name} para ${town ? townTitle(town.name) : "Pennsylvania"}`, sections, illustration: { ...illustration, parts }, sources };
 }

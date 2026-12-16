@@ -129,6 +129,12 @@ POWER = "validation/experiments/e108c/power.json"
 # run file per state (the run fields the documents read), anchored at the missing-middle benchmark's five-year P50
 E074 = {"42": "validation/experiments/e074/rerun/run_42.json", "33": "validation/experiments/e074/rerun/run_33.json"}
 E074_P50 = "/scenarios/1/increment_vs_baseline/five_year_total/p50"
+# D-549 (rounding lane): pointers to a modelled home count (five-year totals and increments, their parts, the results at an
+# assumption's low and high settings and the pinned reference, the deemed-approval clause, the funnel stages); shown under
+# the app's home rule (rule homes, app/lib/stats.ts roundHomes) so the documents and the tool give the same figure.
+HOME_COUNT = re.compile(r"/five_year_total(?:/p\d\d)?$|/five_year_total_p50(?:_at/[^/]+)?$|/increment_vs_baseline/"
+                        r"|/result_at_(?:low|high)$|/reference/value$|/from_uncertain/p\d\d$|/clock/p\d\d$"
+                        r"|/(?:likely_built|unlocked|fits)/homes/p\d\d$")
 REV1 = "validation/revision1/sensitivity.json"  # D-287: the Census-basis sensitivity (revision candidate 1, not adopted)
 E191 = "validation/accuracy/e191/dev_readings.json"  # D-347: the E-191 refit, stopped at its development gate (beside D-287)
 MA_DOC = ROOT / "docs/MODEL_AND_ASSUMPTIONS.md"
@@ -306,9 +312,11 @@ class Ctx:
     def __init__(self, sources: dict[str, Src]):
         self.s = sources
 
-    def n(self, src: str, pointer: str, rule: str = "sig2", path2: str | None = None, dp: int = 0, code: bool = False,
+    def n(self, src: str, pointer: str, rule: str | None = None, path2: str | None = None, dp: int = 0, code: bool = False,
           chars: int = 12) -> Num:
         v = self.s[src].v(pointer)
+        if rule is None:  # D-549: a modelled home count reads as the app shows it (rule homes); other figures two significant figures
+            rule = "homes" if HOME_COUNT.search(pointer) else "sig2"
         if rule == "sig2":
             text = fmt_sig(v, 2)
         elif rule == "sig3":
@@ -1249,9 +1257,9 @@ def reach_uncertain_share(c: Ctx, short: bool = False) -> list[Seg]:
     s = "reach"
     if short:  # the comparison's table cell (R16): the same figure, the method and the gap named briefly
         return ["From municipalities where reach is uncertain: about ", c.n(s, "/share_of_statewide/p50", "pct", dp=1), " (central ",
-                c.n(s, "/from_uncertain/p50", "sig2"), " homes; Philadelphia and Pittsburgh, by a paired run; other unnamed classes not separated)."]
+                c.n(s, "/from_uncertain/p50", "homes"), " homes; Philadelphia and Pittsburgh, by a paired run; other unnamed classes not separated)."]
     return ["From municipalities where reach is uncertain: about ", c.n(s, "/share_of_statewide/p50", "pct", dp=1),
-            " of the statewide estimate (central ", c.n(s, "/from_uncertain/p50", "sig2"), " homes; ",
+            " of the statewide estimate (central ", c.n(s, "/from_uncertain/p50", "homes"), " homes; ",
             c.n(s, "/share_range/low", "pct", dp=1), " to ", c.n(s, "/share_range/high", "pct", dp=1), " when the two runs are compared at matching percentiles, not draw by draw), from "
             "Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional "
             "charter municipalities that are not cities or boroughs are not separated in this figure."]
@@ -1261,15 +1269,15 @@ def mm_alternative_cell(c: Ctx) -> list[Seg]:
     """D-228: the alternative estimate in a bill row of the comparison's table (R16): the same figure and label, fewer words.
     D-431: on the current model version; the Census-basis figure beside it is from an earlier one."""
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): about ",
-            c.n("e074pa", E074_P50, "sig2"), " homes on the current model version (the Census-basis figure is from an earlier one), "
+            c.n("e074pa", E074_P50, "homes"), " homes on the current model version (the Census-basis figure is from an earlier one), "
             "re-tuned to city outcomes; not this bill's figure, no odds."]
 
 
 def mm_alternative_row(c: Ctx) -> list[Seg]:
     """D-228 in the comparison's ranking-table row (R16, trimmed for D-287): both states' alternative estimates, fewer words."""
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): re-tuned to measured city outcomes, Pennsylvania "
-            "would be about ", c.n("e074pa", E074_P50, "sig2"), " homes (New Hampshire: about ",
-            c.n("e074nh", E074_P50, "sig2"), ") on the current model version (the Census-basis figures are from an earlier one); "
+            "would be about ", c.n("e074pa", E074_P50, "homes"), " homes (New Hampshire: about ",
+            c.n("e074nh", E074_P50, "homes"), ") on the current model version (the Census-basis figures are from an earlier one); "
             "context only, no odds."]
 
 
@@ -1277,11 +1285,11 @@ def mm_alternative_block(c: Ctx, full: bool = True) -> list[Seg]:
     """Lane f6/headline: the alternative as an item of the "Other ways to estimate this" block, whose item name already
     says how it was set (R16: fewer words, same facts; the one-page brief the shortest form)."""
     if not full:
-        return ["Held, not adopted (", Lit("ref", "E-074"), "): about ", c.n("e074pa", E074_P50, "sig2"), " homes for the missing-middle "
+        return ["Held, not adopted (", Lit("ref", "E-074"), "): about ", c.n("e074pa", E074_P50, "homes"), " homes for the missing-middle "
                 "benchmark on the current model version (the Census-basis figure below is from an earlier one); a benchmark "
                 "figure, not a bill's, with no odds."]
     return ["Held, not adopted (", Lit("ref", "E-074"), "): the missing-middle benchmark's central estimate for Pennsylvania "
-            "would be about ", c.n("e074pa", E074_P50, "sig2"), " homes on the current model version (the Census-basis figures "
+            "would be about ", c.n("e074pa", E074_P50, "homes"), " homes on the current model version (the Census-basis figures "
             "are from an earlier one). It was run on the benchmark, not on any bill, so beside a bill it is context only; "
             "no odds are shown for missing-middle results."]
 
@@ -1291,10 +1299,10 @@ def mm_alternative(c: Ctx, with_nh: bool = False) -> list[Seg]:
     estimate not adopted; Pennsylvania, and New Hampshire beside it where the row shows both states. Two significant figures
     on every surface (briefs, app, law package). D-431: rerun on the current model version (validation/experiments/e074/rerun);
     the Census-basis figures shown beside it were worked out on an earlier one, and the text says which is which."""
-    nh = [" (New Hampshire: about ", c.n("e074nh", E074_P50, "sig2"), ")"] if with_nh else []
+    nh = [" (New Hampshire: about ", c.n("e074nh", E074_P50, "homes"), ")"] if with_nh else []
     return ["Alternative estimate (", Lit("ref", "E-074"), ", held, not adopted): with the missing-middle rate re-tuned to the "
             "measured city outcomes, the missing-middle benchmark's central estimate for Pennsylvania would be about ",
-            c.n("e074pa", E074_P50, "sig2"), " homes", *nh, ", rerun on the current model version (the Census-basis figures were "
+            c.n("e074pa", E074_P50, "homes"), " homes", *nh, ", rerun on the current model version (the Census-basis figures were "
             "worked out on an earlier one). It was run on the benchmark, not on any bill; beside a bill it is "
             "context, not that bill's own figure. No odds are shown for missing-middle results."]
 
