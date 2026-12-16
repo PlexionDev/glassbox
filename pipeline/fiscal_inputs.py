@@ -134,6 +134,9 @@ def run_scenarios(run: dict) -> dict:
     for i, s in enumerate(run["scenarios"]):
         if "counties" not in s or "increment_vs_baseline" not in s:
             continue
+        if isinstance(s.get("not_available"), str):  # D-545: published with no figure (Colorado's rail stops); the reason is kept
+            out[s["scenario"]] = {"pointer": f"/scenarios/{i}/not_available", "not_available": s["not_available"]}
+            continue
         t = s["increment_vs_baseline"]["five_year_total"]
         out[s["scenario"]] = {"pointer": f"/scenarios/{i}/increment_vs_baseline/five_year_total", "county_pointer": f"/scenarios/{i}/counties",
                               "five_year_total": {k: t[k] for k in ("p10", "p50", "p90")} | dict(t.get("quantiles", {})),

@@ -64,7 +64,7 @@ def test_fiscal_names_a_benchmark_with_no_figure_and_builds_no_budget_for_it(tmp
     ext.mkdir(parents=True)
     base = json.loads((ROOT / fiscal.EXTRACTS / "pa.json").read_text())
     (ext / "pa.json").write_text(json.dumps(_na_run(base)))
-    assert fiscal.scenarios_not_available("42", tmp_path) == {"tod_benchmark": NA}
+    assert fiscal.scenarios_not_available("42", tmp_path) == {"tod_benchmark": NA.replace("Not available yet: ", "Not available: ")}
     keys = [s["key"] for s in fiscal.scenario_specs("42", tmp_path, {})]
     assert "tod_benchmark" not in keys and "current_law" in keys
 

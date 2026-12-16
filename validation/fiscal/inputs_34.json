@@ -1,0 +1,4873 @@
+{
+ "adu_cost": {
+  "adu_all_in_cost_per_sqft_ca": {
+   "distribution": {
+    "max": 330,
+    "min": 250,
+    "mode": 305,
+    "type": "triangular"
+   },
+   "evidence": "sourced",
+   "source": "assumptions/scenarios.yaml",
+   "value": 305
+  },
+  "adu_min_size_sqft": {
+   "distribution": {
+    "type": "fixed"
+   },
+   "evidence": "rule",
+   "source": "assumptions/benchmarks.yaml",
+   "value": 600
+  },
+  "adu_types_cost_ratio_attached": {
+   "distribution": {
+    "max": 1.0,
+    "min": 0.7,
+    "mode": 0.83,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.83
+  },
+  "adu_types_cost_ratio_garage": {
+   "distribution": {
+    "max": 0.85,
+    "min": 0.45,
+    "mode": 0.63,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.63
+  },
+  "adu_types_cost_ratio_interior": {
+   "distribution": {
+    "max": 0.8,
+    "min": 0.4,
+    "mode": 0.58,
+    "type": "triangular"
+   },
+   "evidence": "derived",
+   "source": "assumptions/scenarios.yaml",
+   "value": 0.58
+  }
+ },
+ "bps_years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "built_by": "uv run --frozen python -m pipeline.fiscal_inputs --state 34",
+ "cautions": [
+  "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
+  "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
+  "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing)."
+ ],
+ "counties": {
+  "34001": {
+   "acs": {
+    "b25077": {
+     "est": 295000.0,
+     "se": 3123.404255319149
+    },
+    "b25103": {
+     "est": 6776.0,
+     "se": 58.358662613981764
+    },
+    "b25107": {
+     "est": 436300.0,
+     "se": 40711.2462006079
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      499,
+      136377031
+     ],
+     "u2": [
+      6,
+      961420
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      162,
+      18406077
+     ]
+    },
+    "2021": {
+     "sf": [
+      556,
+      171329271
+     ],
+     "u2": [
+      2,
+      629500
+     ],
+     "u34": [
+      6,
+      831300
+     ],
+     "u5": [
+      240,
+      21243631
+     ]
+    },
+    "2022": {
+     "sf": [
+      401,
+      126518789
+     ],
+     "u2": [
+      22,
+      4323879
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      339,
+      29169684
+     ]
+    },
+    "2023": {
+     "sf": [
+      299,
+      107920197
+     ],
+     "u2": [
+      44,
+      8923375
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      40,
+      4979558
+     ]
+    },
+    "2024": {
+     "sf": [
+      383,
+      107849139
+     ],
+     "u2": [
+      16,
+      2347308
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      248,
+      23147876
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 1752000,
+    "county_general_revenue": 316478000,
+    "county_general_spending": 328280000,
+    "county_intergovernmental_revenue": 94243000,
+    "county_property_tax": 170961000,
+    "county_variable_spending": 103556000,
+    "municipality_debt_issued": 12276000,
+    "municipality_debt_retired": 48120000,
+    "municipality_general_revenue": 621145000,
+    "municipality_general_spending": 481226000,
+    "municipality_intergovernmental_revenue": 110018000,
+    "municipality_property_tax": 399059000,
+    "municipality_transfer_tax": 37000,
+    "municipality_variable_spending": 156141000,
+    "population": 262945,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 23595000,
+    "school_district_general_revenue": 961705000,
+    "school_district_general_spending": 1013001000,
+    "school_district_intergovernmental_revenue": 557331000,
+    "school_district_property_tax": 379796000
+   },
+   "current_law_homes_five_year": {
+    "p10": 1910,
+    "p50": 2934,
+    "p90": 4694
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 106760,
+   "market_value_new_home": 436300,
+   "market_value_new_home_ptr": "/value_gap/counties/0/market_value_new_home/p50",
+   "name": "Atlantic County",
+   "property_tax_rate": 0.02296,
+   "property_tax_rate_ptr": "/value_gap/counties/0/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1165332000,
+    "federal_revenue": 112908000,
+    "local_revenue": 525760000,
+    "pupils": 41670,
+    "revenue": 1365077000,
+    "state_revenue": 726409000
+   }
+  },
+  "34003": {
+   "acs": {
+    "b25077": {
+     "est": 623000.0,
+     "se": 2617.629179331307
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 1109500.0,
+     "se": 62283.8905775076
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1175,
+      235380311
+     ],
+     "u2": [
+      256,
+      30945795
+     ],
+     "u34": [
+      47,
+      3513359
+     ],
+     "u5": [
+      1902,
+      260012050
+     ]
+    },
+    "2021": {
+     "sf": [
+      1682,
+      378145613
+     ],
+     "u2": [
+      268,
+      30538642
+     ],
+     "u34": [
+      111,
+      10112324
+     ],
+     "u5": [
+      1962,
+      229542096
+     ]
+    },
+    "2022": {
+     "sf": [
+      1585,
+      326887238
+     ],
+     "u2": [
+      318,
+      48195870
+     ],
+     "u34": [
+      104,
+      11297968
+     ],
+     "u5": [
+      1946,
+      218266022
+     ]
+    },
+    "2023": {
+     "sf": [
+      1380,
+      359926627
+     ],
+     "u2": [
+      236,
+      31901637
+     ],
+     "u34": [
+      114,
+      15862372
+     ],
+     "u5": [
+      1665,
+      165069626
+     ]
+    },
+    "2024": {
+     "sf": [
+      1450,
+      390353598
+     ],
+     "u2": [
+      218,
+      28308500
+     ],
+     "u34": [
+      118,
+      15222631
+     ],
+     "u5": [
+      1543,
+      170792613
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 177530000,
+    "county_debt_retired": 290926000,
+    "county_general_revenue": 1507794000,
+    "county_general_spending": 1185320000,
+    "county_intergovernmental_revenue": 490791000,
+    "county_property_tax": 449233000,
+    "county_transfer_tax": 14405000,
+    "county_variable_spending": 194266000,
+    "municipality_debt_issued": 230134000,
+    "municipality_debt_retired": 183969000,
+    "municipality_general_revenue": 2122835000,
+    "municipality_general_spending": 1398540000,
+    "municipality_intergovernmental_revenue": 113681000,
+    "municipality_property_tax": 1739459000,
+    "municipality_variable_spending": 575188000,
+    "population": 930394,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 150501000,
+    "school_district_debt_retired": 58948000,
+    "school_district_general_revenue": 3161281000,
+    "school_district_general_spending": 3422817000,
+    "school_district_intergovernmental_revenue": 674873000,
+    "school_district_property_tax": 2377545000
+   },
+   "current_law_homes_five_year": {
+    "p10": 8715,
+    "p50": 15976,
+    "p90": 28228
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 441870,
+   "market_value_new_home": 1109500,
+   "market_value_new_home_ptr": "/value_gap/counties/1/market_value_new_home/p50",
+   "name": "Bergen County",
+   "property_tax_rate": 0.02073,
+   "property_tax_rate_ptr": "/value_gap/counties/1/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 3793908000,
+    "federal_revenue": 197968000,
+    "local_revenue": 2975623000,
+    "pupils": 132843,
+    "revenue": 4354463000,
+    "state_revenue": 1180872000
+   }
+  },
+  "34005": {
+   "acs": {
+    "b25077": {
+     "est": 354000.0,
+     "se": 1860.7902735562309
+    },
+    "b25103": {
+     "est": 7983.0,
+     "se": 47.41641337386018
+    },
+    "b25107": {
+     "est": 492200.0,
+     "se": 44777.50759878419
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      771,
+      113174722
+     ],
+     "u2": [
+      6,
+      154200
+     ],
+     "u34": [
+      14,
+      1557481
+     ],
+     "u5": [
+      958,
+      48637535
+     ]
+    },
+    "2021": {
+     "sf": [
+      1027,
+      153065213
+     ],
+     "u2": [
+      4,
+      29000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      1088,
+      107743687
+     ]
+    },
+    "2022": {
+     "sf": [
+      987,
+      140719883
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      108,
+      11924976
+     ],
+     "u5": [
+      903,
+      118277574
+     ]
+    },
+    "2023": {
+     "sf": [
+      1074,
+      154313078
+     ],
+     "u2": [
+      8,
+      988000
+     ],
+     "u34": [
+      125,
+      8647886
+     ],
+     "u5": [
+      469,
+      37673854
+     ]
+    },
+    "2024": {
+     "sf": [
+      1063,
+      154183585
+     ],
+     "u2": [
+      2,
+      345676
+     ],
+     "u34": [
+      101,
+      9915467
+     ],
+     "u5": [
+      988,
+      160200401
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 5710000,
+    "county_debt_retired": 35694000,
+    "county_general_revenue": 454587000,
+    "county_general_spending": 320527000,
+    "county_intergovernmental_revenue": 140640000,
+    "county_property_tax": 169717000,
+    "county_variable_spending": 63851000,
+    "municipality_debt_issued": 81175000,
+    "municipality_debt_retired": 68164000,
+    "municipality_general_revenue": 766241000,
+    "municipality_general_spending": 461808000,
+    "municipality_intergovernmental_revenue": 65334000,
+    "municipality_property_tax": 493713000,
+    "municipality_variable_spending": 132901000,
+    "population": 446596,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 21923000,
+    "school_district_debt_retired": 40660000,
+    "school_district_general_revenue": 1499934000,
+    "school_district_general_spending": 1651706000,
+    "school_district_intergovernmental_revenue": 591359000,
+    "school_district_property_tax": 864406000
+   },
+   "current_law_homes_five_year": {
+    "p10": 5908,
+    "p50": 8974,
+    "p90": 14197
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 199706,
+   "market_value_new_home": 492200,
+   "market_value_new_home_ptr": "/value_gap/counties/2/market_value_new_home/p50",
+   "name": "Burlington County",
+   "property_tax_rate": 0.02255,
+   "property_tax_rate_ptr": "/value_gap/counties/2/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1788349000,
+    "federal_revenue": 121266000,
+    "local_revenue": 1053727000,
+    "pupils": 68602,
+    "revenue": 1999839000,
+    "state_revenue": 824846000
+   }
+  },
+  "34007": {
+   "acs": {
+    "b25077": {
+     "est": 287100.0,
+     "se": 2237.689969604863
+    },
+    "b25103": {
+     "est": 8134.0,
+     "se": 58.96656534954407
+    },
+    "b25107": {
+     "est": 450700.0,
+     "se": 20409.726443768996
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      312,
+      37529148
+     ],
+     "u2": [
+      2,
+      300
+     ],
+     "u34": [
+      10,
+      1113144
+     ],
+     "u5": [
+      571,
+      39313039
+     ]
+    },
+    "2021": {
+     "sf": [
+      273,
+      51739044
+     ],
+     "u2": [
+      6,
+      481650
+     ],
+     "u34": [
+      3,
+      276857
+     ],
+     "u5": [
+      626,
+      37007257
+     ]
+    },
+    "2022": {
+     "sf": [
+      309,
+      50098790
+     ],
+     "u2": [
+      4,
+      252200
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      821,
+      79634600
+     ]
+    },
+    "2023": {
+     "sf": [
+      313,
+      70548622
+     ],
+     "u2": [
+      2,
+      131350
+     ],
+     "u34": [
+      7,
+      808066
+     ],
+     "u5": [
+      621,
+      60382811
+     ]
+    },
+    "2024": {
+     "sf": [
+      434,
+      66271424
+     ],
+     "u2": [
+      14,
+      2050232
+     ],
+     "u34": [
+      13,
+      1982337
+     ],
+     "u5": [
+      509,
+      35666141
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 10023000,
+    "county_debt_retired": 45598000,
+    "county_general_revenue": 780997000,
+    "county_general_spending": 743966000,
+    "county_intergovernmental_revenue": 228196000,
+    "county_property_tax": 338081000,
+    "county_variable_spending": 195091000,
+    "municipality_debt_issued": 49792000,
+    "municipality_debt_retired": 72011000,
+    "municipality_general_revenue": 881747000,
+    "municipality_general_spending": 602239000,
+    "municipality_intergovernmental_revenue": 220733000,
+    "municipality_property_tax": 507236000,
+    "municipality_variable_spending": 201725000,
+    "population": 506809,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 70052000,
+    "school_district_debt_retired": 15809000,
+    "school_district_general_revenue": 1457099000,
+    "school_district_general_spending": 1569390000,
+    "school_district_intergovernmental_revenue": 709719000,
+    "school_district_property_tax": 716976000
+   },
+   "current_law_homes_five_year": {
+    "p10": 2465,
+    "p50": 4535,
+    "p90": 7913
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 190853,
+   "market_value_new_home": 450700,
+   "market_value_new_home_ptr": "/value_gap/counties/3/market_value_new_home/p50",
+   "name": "Camden County",
+   "property_tax_rate": 0.0283,
+   "property_tax_rate_ptr": "/value_gap/counties/3/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1972597000,
+    "federal_revenue": 200173000,
+    "local_revenue": 893937000,
+    "pupils": 73226,
+    "revenue": 2361322000,
+    "state_revenue": 1267212000
+   }
+  },
+  "34009": {
+   "acs": {
+    "b25077": {
+     "est": 434600.0,
+     "se": 5655.927051671732
+    },
+    "b25103": {
+     "est": 5306.0,
+     "se": 82.06686930091185
+    },
+    "b25107": {
+     "est": 647800.0,
+     "se": 142670.51671732523
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      474,
+      201637576
+     ],
+     "u2": [
+      172,
+      38443410
+     ],
+     "u34": [
+      19,
+      2478900
+     ],
+     "u5": [
+      10,
+      636200
+     ]
+    },
+    "2021": {
+     "sf": [
+      680,
+      251433832
+     ],
+     "u2": [
+      200,
+      40366051
+     ],
+     "u34": [
+      27,
+      2207425
+     ],
+     "u5": [
+      10,
+      749000
+     ]
+    },
+    "2022": {
+     "sf": [
+      593,
+      277296890
+     ],
+     "u2": [
+      162,
+      41604644
+     ],
+     "u34": [
+      36,
+      17006985
+     ],
+     "u5": [
+      47,
+      761667
+     ]
+    },
+    "2023": {
+     "sf": [
+      548,
+      227144233
+     ],
+     "u2": [
+      160,
+      32182354
+     ],
+     "u34": [
+      75,
+      8582123
+     ],
+     "u5": [
+      20,
+      1602150
+     ]
+    },
+    "2024": {
+     "sf": [
+      660,
+      308753446
+     ],
+     "u2": [
+      120,
+      33504156
+     ],
+     "u34": [
+      80,
+      10217460
+     ],
+     "u5": [
+      35,
+      5055197
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 60000000,
+    "county_debt_retired": 12790000,
+    "county_general_revenue": 235431000,
+    "county_general_spending": 226296000,
+    "county_intergovernmental_revenue": 48727000,
+    "county_property_tax": 152109000,
+    "county_variable_spending": 51119000,
+    "municipality_debt_issued": 43688000,
+    "municipality_debt_retired": 42830000,
+    "municipality_general_revenue": 460400000,
+    "municipality_general_spending": 334052000,
+    "municipality_intergovernmental_revenue": 38944000,
+    "municipality_property_tax": 298758000,
+    "municipality_variable_spending": 105131000,
+    "population": 91546,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 29525000,
+    "school_district_debt_retired": 5025000,
+    "school_district_general_revenue": 303693000,
+    "school_district_general_spending": 313585000,
+    "school_district_intergovernmental_revenue": 120879000,
+    "school_district_property_tax": 175077000
+   },
+   "current_law_homes_five_year": {
+    "p10": 2814,
+    "p50": 4201,
+    "p90": 6701
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 28065,
+   "market_value_new_home": 647800,
+   "market_value_new_home_ptr": "/value_gap/counties/4/market_value_new_home/p50",
+   "name": "Cape May County",
+   "property_tax_rate": 0.01228,
+   "property_tax_rate_ptr": "/value_gap/counties/4/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 347014000,
+    "federal_revenue": 34512000,
+    "local_revenue": 239963000,
+    "pupils": 11814,
+    "revenue": 401202000,
+    "state_revenue": 126727000
+   }
+  },
+  "34011": {
+   "acs": {
+    "b25077": {
+     "est": 221400.0,
+     "se": 2841.337386018237
+    },
+    "b25103": {
+     "est": 5052.0,
+     "se": 86.32218844984803
+    },
+    "b25107": {
+     "est": 363200.0,
+     "se": 20590.881458966564
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      179,
+      46102838
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      122,
+      14213361
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      63,
+      6315507
+     ]
+    },
+    "2022": {
+     "sf": [
+      115,
+      16077173
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      5,
+      501231
+     ]
+    },
+    "2023": {
+     "sf": [
+      103,
+      14699207
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      120,
+      19553499
+     ],
+     "u2": [
+      4,
+      674044
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      129,
+      14990136
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 22694000,
+    "county_general_revenue": 267613000,
+    "county_general_spending": 280325000,
+    "county_intergovernmental_revenue": 108147000,
+    "county_property_tax": 103461000,
+    "county_variable_spending": 29781000,
+    "municipality_debt_issued": 15936000,
+    "municipality_debt_retired": 17710000,
+    "municipality_general_revenue": 378597000,
+    "municipality_general_spending": 285332000,
+    "municipality_intergovernmental_revenue": 33644000,
+    "municipality_property_tax": 144476000,
+    "municipality_variable_spending": 56429000,
+    "population": 147008,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 3060000,
+    "school_district_debt_retired": 2770000,
+    "school_district_general_revenue": 616492000,
+    "school_district_general_spending": 679107000,
+    "school_district_intergovernmental_revenue": 521884000,
+    "school_district_property_tax": 83066000
+   },
+   "current_law_homes_five_year": {
+    "p10": 541,
+    "p50": 818,
+    "p90": 1310
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 47846,
+   "market_value_new_home": 363200,
+   "market_value_new_home_ptr": "/value_gap/counties/5/market_value_new_home/p50",
+   "name": "Cumberland County",
+   "property_tax_rate": 0.0228,
+   "property_tax_rate_ptr": "/value_gap/counties/5/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 699448000,
+    "federal_revenue": 108233000,
+    "local_revenue": 122775000,
+    "pupils": 27943,
+    "revenue": 790613000,
+    "state_revenue": 559605000
+   }
+  },
+  "34013": {
+   "acs": {
+    "b25077": {
+     "est": 524100.0,
+     "se": 6758.662613981763
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 694600.0,
+     "se": 87598.78419452887
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      421,
+      86127802
+     ],
+     "u2": [
+      306,
+      26152181
+     ],
+     "u34": [
+      120,
+      10184390
+     ],
+     "u5": [
+      1858,
+      210710526
+     ]
+    },
+    "2021": {
+     "sf": [
+      420,
+      108431892
+     ],
+     "u2": [
+      214,
+      18851527
+     ],
+     "u34": [
+      99,
+      8603428
+     ],
+     "u5": [
+      2684,
+      298813785
+     ]
+    },
+    "2022": {
+     "sf": [
+      362,
+      98527323
+     ],
+     "u2": [
+      278,
+      35969512
+     ],
+     "u34": [
+      54,
+      4294726
+     ],
+     "u5": [
+      2776,
+      319860055
+     ]
+    },
+    "2023": {
+     "sf": [
+      273,
+      84351204
+     ],
+     "u2": [
+      312,
+      42806986
+     ],
+     "u34": [
+      76,
+      9218056
+     ],
+     "u5": [
+      3120,
+      448871180
+     ]
+    },
+    "2024": {
+     "sf": [
+      298,
+      108397158
+     ],
+     "u2": [
+      308,
+      40639833
+     ],
+     "u34": [
+      193,
+      19389654
+     ],
+     "u5": [
+      3028,
+      387235849
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 113162000,
+    "county_debt_retired": 88040000,
+    "county_general_revenue": 679391000,
+    "county_general_spending": 833255000,
+    "county_intergovernmental_revenue": 118489000,
+    "county_property_tax": 437115000,
+    "county_transfer_tax": 16381000,
+    "county_variable_spending": 332477000,
+    "municipality_debt_issued": 84257000,
+    "municipality_debt_retired": 122341000,
+    "municipality_general_revenue": 2677331000,
+    "municipality_general_spending": 2744584000,
+    "municipality_intergovernmental_revenue": 1023617000,
+    "municipality_property_tax": 1200988000,
+    "municipality_variable_spending": 684740000,
+    "population": 800501,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 154873000,
+    "school_district_debt_retired": 38917000,
+    "school_district_general_revenue": 2580142000,
+    "school_district_general_spending": 2910184000,
+    "school_district_intergovernmental_revenue": 1618091000,
+    "school_district_property_tax": 918128000
+   },
+   "current_law_homes_five_year": {
+    "p10": 10181,
+    "p50": 18647,
+    "p90": 32864
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 295575,
+   "market_value_new_home": 694600,
+   "market_value_new_home_ptr": "/value_gap/counties/6/market_value_new_home/p50",
+   "name": "Essex County",
+   "property_tax_rate": 0.02073,
+   "property_tax_rate_ptr": "/value_gap/counties/6/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 3839342000,
+    "federal_revenue": 394779000,
+    "local_revenue": 1430940000,
+    "pupils": 124759,
+    "revenue": 4318925000,
+    "state_revenue": 2493206000
+   }
+  },
+  "34015": {
+   "acs": {
+    "b25077": {
+     "est": 310400.0,
+     "se": 2580.547112462006
+    },
+    "b25103": {
+     "est": 8055.0,
+     "se": 60.790273556231
+    },
+    "b25107": {
+     "est": 439100.0,
+     "se": 15143.465045592706
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      634,
+      81973563
+     ],
+     "u2": [
+      2,
+      6000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      73,
+      7685093
+     ]
+    },
+    "2021": {
+     "sf": [
+      583,
+      88221105
+     ],
+     "u2": [
+      6,
+      31896
+     ],
+     "u34": [
+      35,
+      2916480
+     ],
+     "u5": [
+      51,
+      4123360
+     ]
+    },
+    "2022": {
+     "sf": [
+      793,
+      110159744
+     ],
+     "u2": [
+      4,
+      21264
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      44,
+      9102317
+     ]
+    },
+    "2023": {
+     "sf": [
+      889,
+      131369810
+     ],
+     "u2": [
+      6,
+      41264
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      45,
+      1032114
+     ]
+    },
+    "2024": {
+     "sf": [
+      787,
+      109941099
+     ],
+     "u2": [
+      2,
+      13755
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      110,
+      11388545
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 13205000,
+    "county_debt_retired": 25549000,
+    "county_general_revenue": 474836000,
+    "county_general_spending": 360516000,
+    "county_intergovernmental_revenue": 191206000,
+    "county_property_tax": 162426000,
+    "county_variable_spending": 65402000,
+    "municipality_debt_issued": 13805000,
+    "municipality_debt_retired": 38791000,
+    "municipality_general_revenue": 475305000,
+    "municipality_general_spending": 424489000,
+    "municipality_intergovernmental_revenue": 31681000,
+    "municipality_property_tax": 302841000,
+    "municipality_variable_spending": 105988000,
+    "population": 293245,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 2996000,
+    "school_district_debt_retired": 23610000,
+    "school_district_general_revenue": 954405000,
+    "school_district_general_spending": 1064871000,
+    "school_district_intergovernmental_revenue": 434644000,
+    "school_district_property_tax": 493539000
+   },
+   "current_law_homes_five_year": {
+    "p10": 3017,
+    "p50": 4573,
+    "p90": 7247
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 107864,
+   "market_value_new_home": 439100,
+   "market_value_new_home_ptr": "/value_gap/counties/7/market_value_new_home/p50",
+   "name": "Gloucester County",
+   "property_tax_rate": 0.02593,
+   "property_tax_rate_ptr": "/value_gap/counties/7/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1147387000,
+    "federal_revenue": 68110000,
+    "local_revenue": 631363000,
+    "pupils": 46533,
+    "revenue": 1271477000,
+    "state_revenue": 572004000
+   }
+  },
+  "34017": {
+   "acs": {
+    "b25077": {
+     "est": 539700.0,
+     "se": 6800.607902735563
+    },
+    "b25103": {
+     "est": 9555.0,
+     "se": 84.4984802431611
+    },
+    "b25107": {
+     "est": 868900.0,
+     "se": 31560.486322188448
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      235,
+      53066651
+     ],
+     "u2": [
+      132,
+      17370948
+     ],
+     "u34": [
+      142,
+      18532008
+     ],
+     "u5": [
+      6441,
+      861806598
+     ]
+    },
+    "2021": {
+     "sf": [
+      416,
+      42660929
+     ],
+     "u2": [
+      186,
+      27027828
+     ],
+     "u34": [
+      149,
+      18113473
+     ],
+     "u5": [
+      4506,
+      584901749
+     ]
+    },
+    "2022": {
+     "sf": [
+      355,
+      53032093
+     ],
+     "u2": [
+      146,
+      21983820
+     ],
+     "u34": [
+      110,
+      17519509
+     ],
+     "u5": [
+      5445,
+      1213188547
+     ]
+    },
+    "2023": {
+     "sf": [
+      444,
+      40795721
+     ],
+     "u2": [
+      196,
+      20248726
+     ],
+     "u34": [
+      147,
+      15195221
+     ],
+     "u5": [
+      4525,
+      606020876
+     ]
+    },
+    "2024": {
+     "sf": [
+      917,
+      76470145
+     ],
+     "u2": [
+      144,
+      20134441
+     ],
+     "u34": [
+      70,
+      8475155
+     ],
+     "u5": [
+      4005,
+      742617386
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 121788000,
+    "county_debt_retired": 178481000,
+    "county_general_revenue": 699049000,
+    "county_general_spending": 612540000,
+    "county_intergovernmental_revenue": 219738000,
+    "county_property_tax": 399181000,
+    "county_transfer_tax": 12394000,
+    "county_variable_spending": 242671000,
+    "municipality_debt_issued": 350462000,
+    "municipality_debt_retired": 110383000,
+    "municipality_general_revenue": 2032389000,
+    "municipality_general_spending": 2402794000,
+    "municipality_intergovernmental_revenue": 978594000,
+    "municipality_property_tax": 766485000,
+    "municipality_variable_spending": 527614000,
+    "population": 671666,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 6349000,
+    "school_district_general_revenue": 472642000,
+    "school_district_general_spending": 514453000,
+    "school_district_intergovernmental_revenue": 224655000,
+    "school_district_property_tax": 241865000
+   },
+   "current_law_homes_five_year": {
+    "p10": 12377,
+    "p50": 22689,
+    "p90": 40334
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 253652,
+   "market_value_new_home": 868900,
+   "market_value_new_home_ptr": "/value_gap/counties/8/market_value_new_home/p50",
+   "name": "Hudson County",
+   "property_tax_rate": 0.01772,
+   "property_tax_rate_ptr": "/value_gap/counties/8/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 2302980000,
+    "federal_revenue": 254826000,
+    "local_revenue": 980724000,
+    "pupils": 83290,
+    "revenue": 2678594000,
+    "state_revenue": 1443044000
+   }
+  },
+  "34019": {
+   "acs": {
+    "b25077": {
+     "est": 517200.0,
+     "se": 7807.90273556231
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 709700.0,
+     "se": 54691.18541033434
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      130,
+      26249702
+     ],
+     "u2": [
+      12,
+      1546901
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      177,
+      12339061
+     ]
+    },
+    "2021": {
+     "sf": [
+      171,
+      28983174
+     ],
+     "u2": [
+      14,
+      1793500
+     ],
+     "u34": [
+      7,
+      1544656
+     ],
+     "u5": [
+      496,
+      62139872
+     ]
+    },
+    "2022": {
+     "sf": [
+      135,
+      36841648
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      348,
+      23747213
+     ]
+    },
+    "2023": {
+     "sf": [
+      133,
+      33547871
+     ],
+     "u2": [
+      6,
+      342206
+     ],
+     "u34": [
+      4,
+      800000
+     ],
+     "u5": [
+      167,
+      6138692
+     ]
+    },
+    "2024": {
+     "sf": [
+      149,
+      36015193
+     ],
+     "u2": [
+      4,
+      287703
+     ],
+     "u34": [
+      3,
+      600000
+     ],
+     "u5": [
+      180,
+      6216228
+     ]
+    }
+   },
+   "cog": {
+    "county_general_revenue": 89964000,
+    "county_general_spending": 58245000,
+    "county_intergovernmental_revenue": 6199000,
+    "county_property_tax": 71209000,
+    "county_transfer_tax": 1323000,
+    "county_variable_spending": 30176000,
+    "municipality_debt_issued": 8474000,
+    "municipality_debt_retired": 31044000,
+    "municipality_general_revenue": 271354000,
+    "municipality_general_spending": 134247000,
+    "municipality_intergovernmental_revenue": 18309000,
+    "municipality_property_tax": 209293000,
+    "municipality_variable_spending": 42516000,
+    "population": 124797,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 985000,
+    "school_district_debt_retired": 15031000,
+    "school_district_general_revenue": 495315000,
+    "school_district_general_spending": 546578000,
+    "school_district_intergovernmental_revenue": 78352000,
+    "school_district_property_tax": 384786000
+   },
+   "current_law_homes_five_year": {
+    "p10": 1274,
+    "p50": 1954,
+    "p90": 3075
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 45700,
+   "market_value_new_home": 709700,
+   "market_value_new_home_ptr": "/value_gap/counties/9/market_value_new_home/p50",
+   "name": "Hunterdon County",
+   "property_tax_rate": 0.02124,
+   "property_tax_rate_ptr": "/value_gap/counties/9/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 542708000,
+    "federal_revenue": 17270000,
+    "local_revenue": 448802000,
+    "pupils": 17657,
+    "revenue": 613312000,
+    "state_revenue": 147240000
+   }
+  },
+  "34021": {
+   "acs": {
+    "b25077": {
+     "est": 377700.0,
+     "se": 3714.285714285714
+    },
+    "b25103": {
+     "est": 8909.0,
+     "se": 89.96960486322189
+    },
+    "b25107": {
+     "est": 779500.0,
+     "se": 61696.6565349544
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      220,
+      64611202
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      25,
+      2114500
+     ],
+     "u5": [
+      587,
+      48530424
+     ]
+    },
+    "2021": {
+     "sf": [
+      278,
+      40808570
+     ],
+     "u2": [
+      2,
+      20000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      264,
+      12499734
+     ]
+    },
+    "2022": {
+     "sf": [
+      165,
+      21963585
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      7,
+      14150
+     ],
+     "u5": [
+      471,
+      27761053
+     ]
+    },
+    "2023": {
+     "sf": [
+      402,
+      85693144
+     ],
+     "u2": [
+      8,
+      1437404
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      559,
+      39903117
+     ]
+    },
+    "2024": {
+     "sf": [
+      827,
+      181612321
+     ],
+     "u2": [
+      16,
+      13644101
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      1183,
+      151948145
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 11287000,
+    "county_debt_retired": 65548000,
+    "county_general_revenue": 527504000,
+    "county_general_spending": 473746000,
+    "county_intergovernmental_revenue": 156560000,
+    "county_property_tax": 277421000,
+    "county_variable_spending": 171929000,
+    "municipality_debt_issued": 4489000,
+    "municipality_debt_retired": 57917000,
+    "municipality_general_revenue": 1052736000,
+    "municipality_general_spending": 1004295000,
+    "municipality_intergovernmental_revenue": 422778000,
+    "municipality_property_tax": 464917000,
+    "municipality_variable_spending": 178659000,
+    "population": 367239,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 17451000,
+    "school_district_debt_retired": 37022000,
+    "school_district_general_revenue": 1000929000,
+    "school_district_general_spending": 1187612000,
+    "school_district_intergovernmental_revenue": 259345000,
+    "school_district_property_tax": 720808000
+   },
+   "current_law_homes_five_year": {
+    "p10": 4532,
+    "p50": 6898,
+    "p90": 11206
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 208192,
+   "market_value_new_home": 779500,
+   "market_value_new_home_ptr": "/value_gap/counties/10/market_value_new_home/p50",
+   "name": "Mercer County",
+   "property_tax_rate": 0.02357,
+   "property_tax_rate_ptr": "/value_gap/counties/10/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1589354000,
+    "federal_revenue": 105367000,
+    "local_revenue": 857116000,
+    "pupils": 59215,
+    "revenue": 1796439000,
+    "state_revenue": 833956000
+   }
+  },
+  "34023": {
+   "acs": {
+    "b25077": {
+     "est": 462900.0,
+     "se": 1647.4164133738602
+    },
+    "b25103": {
+     "est": 9712.0,
+     "se": 41.33738601823708
+    },
+    "b25107": {
+     "est": 619800.0,
+     "se": 29652.88753799392
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      789,
+      114844927
+     ],
+     "u2": [
+      18,
+      1414571
+     ],
+     "u34": [
+      72,
+      3349126
+     ],
+     "u5": [
+      1878,
+      197404901
+     ]
+    },
+    "2021": {
+     "sf": [
+      922,
+      133215530
+     ],
+     "u2": [
+      36,
+      4407718
+     ],
+     "u34": [
+      88,
+      1775289
+     ],
+     "u5": [
+      2223,
+      169428221
+     ]
+    },
+    "2022": {
+     "sf": [
+      769,
+      167495673
+     ],
+     "u2": [
+      26,
+      1540526
+     ],
+     "u34": [
+      20,
+      1327582
+     ],
+     "u5": [
+      1659,
+      124628587
+     ]
+    },
+    "2023": {
+     "sf": [
+      745,
+      154384500
+     ],
+     "u2": [
+      18,
+      1994900
+     ],
+     "u34": [
+      22,
+      802569
+     ],
+     "u5": [
+      1550,
+      141012792
+     ]
+    },
+    "2024": {
+     "sf": [
+      677,
+      207427928
+     ],
+     "u2": [
+      26,
+      2734126
+     ],
+     "u34": [
+      16,
+      775997
+     ],
+     "u5": [
+      1073,
+      127322407
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 102062000,
+    "county_debt_retired": 87198000,
+    "county_general_revenue": 837683000,
+    "county_general_spending": 625138000,
+    "county_intergovernmental_revenue": 188635000,
+    "county_property_tax": 433377000,
+    "county_variable_spending": 195376000,
+    "municipality_debt_issued": 241746000,
+    "municipality_debt_retired": 216498000,
+    "municipality_general_revenue": 2161123000,
+    "municipality_general_spending": 1895999000,
+    "municipality_intergovernmental_revenue": 436381000,
+    "municipality_property_tax": 1239624000,
+    "municipality_variable_spending": 425970000,
+    "population": 822736,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 25268000,
+    "school_district_debt_retired": 51371000,
+    "school_district_general_revenue": 2259513000,
+    "school_district_general_spending": 2695362000,
+    "school_district_intergovernmental_revenue": 945763000,
+    "school_district_property_tax": 1266262000
+   },
+   "current_law_homes_five_year": {
+    "p10": 5037,
+    "p50": 9218,
+    "p90": 16274
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 434143,
+   "market_value_new_home": 619800,
+   "market_value_new_home_ptr": "/value_gap/counties/11/market_value_new_home/p50",
+   "name": "Middlesex County",
+   "property_tax_rate": 0.02098,
+   "property_tax_rate_ptr": "/value_gap/counties/11/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 3369530000,
+    "federal_revenue": 245408000,
+    "local_revenue": 1843830000,
+    "pupils": 125656,
+    "revenue": 3616789000,
+    "state_revenue": 1527551000
+   }
+  },
+  "34025": {
+   "acs": {
+    "b25077": {
+     "est": 606100.0,
+     "se": 3367.7811550151973
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 929900.0,
+     "se": 56794.52887537994
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      1282,
+      302255828
+     ],
+     "u2": [
+      2,
+      144000
+     ],
+     "u34": [
+      24,
+      1730933
+     ],
+     "u5": [
+      1330,
+      149710004
+     ]
+    },
+    "2021": {
+     "sf": [
+      1545,
+      357559861
+     ],
+     "u2": [
+      6,
+      454133
+     ],
+     "u34": [
+      11,
+      1040000
+     ],
+     "u5": [
+      788,
+      45736391
+     ]
+    },
+    "2022": {
+     "sf": [
+      1611,
+      424385502
+     ],
+     "u2": [
+      22,
+      407381
+     ],
+     "u34": [
+      46,
+      3926303
+     ],
+     "u5": [
+      715,
+      44437339
+     ]
+    },
+    "2023": {
+     "sf": [
+      1962,
+      448894767
+     ],
+     "u2": [
+      6,
+      3011676
+     ],
+     "u34": [
+      53,
+      12190177
+     ],
+     "u5": [
+      504,
+      61770581
+     ]
+    },
+    "2024": {
+     "sf": [
+      2151,
+      516127223
+     ],
+     "u2": [
+      24,
+      7219022
+     ],
+     "u34": [
+      164,
+      5124428
+     ],
+     "u5": [
+      443,
+      40497165
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 116465000,
+    "county_debt_retired": 69910000,
+    "county_general_revenue": 669057000,
+    "county_general_spending": 435583000,
+    "county_intergovernmental_revenue": 219252000,
+    "county_property_tax": 318717000,
+    "county_variable_spending": 183987000,
+    "municipality_debt_issued": 109239000,
+    "municipality_debt_retired": 128284000,
+    "municipality_general_revenue": 1235922000,
+    "municipality_general_spending": 1031088000,
+    "municipality_intergovernmental_revenue": 111223000,
+    "municipality_property_tax": 787306000,
+    "municipality_variable_spending": 347159000,
+    "population": 618381,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 14460000,
+    "school_district_debt_retired": 47683000,
+    "school_district_general_revenue": 2247826000,
+    "school_district_general_spending": 2491303000,
+    "school_district_intergovernmental_revenue": 707738000,
+    "school_district_property_tax": 1483913000
+   },
+   "current_law_homes_five_year": {
+    "p10": 8154,
+    "p50": 12266,
+    "p90": 19416
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 257734,
+   "market_value_new_home": 929900,
+   "market_value_new_home_ptr": "/value_gap/counties/12/market_value_new_home/p50",
+   "name": "Monmouth County",
+   "property_tax_rate": 0.02124,
+   "property_tax_rate_ptr": "/value_gap/counties/12/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 2516004000,
+    "federal_revenue": 152244000,
+    "local_revenue": 1751328000,
+    "pupils": 91526,
+    "revenue": 2814470000,
+    "state_revenue": 910898000
+   }
+  },
+  "34027": {
+   "acs": {
+    "b25077": {
+     "est": 582500.0,
+     "se": 3428.5714285714284
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 853500.0,
+     "se": 67861.3981762918
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      964,
+      155183177
+     ],
+     "u2": [
+      8,
+      500661
+     ],
+     "u34": [
+      36,
+      945000
+     ],
+     "u5": [
+      622,
+      33758497
+     ]
+    },
+    "2021": {
+     "sf": [
+      1011,
+      188777778
+     ],
+     "u2": [
+      20,
+      2184946
+     ],
+     "u34": [
+      10,
+      1081796
+     ],
+     "u5": [
+      1086,
+      163031749
+     ]
+    },
+    "2022": {
+     "sf": [
+      843,
+      179960547
+     ],
+     "u2": [
+      12,
+      925555
+     ],
+     "u34": [
+      47,
+      1952237
+     ],
+     "u5": [
+      1261,
+      199593557
+     ]
+    },
+    "2023": {
+     "sf": [
+      708,
+      170670787
+     ],
+     "u2": [
+      8,
+      928396
+     ],
+     "u34": [
+      30,
+      4982551
+     ],
+     "u5": [
+      733,
+      104832850
+     ]
+    },
+    "2024": {
+     "sf": [
+      864,
+      242589546
+     ],
+     "u2": [
+      4,
+      91150
+     ],
+     "u34": [
+      26,
+      2488256
+     ],
+     "u5": [
+      1161,
+      168518899
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 125063000,
+    "county_debt_retired": 128946000,
+    "county_general_revenue": 674009000,
+    "county_general_spending": 587957000,
+    "county_intergovernmental_revenue": 174865000,
+    "county_property_tax": 254513000,
+    "county_variable_spending": 198941000,
+    "municipality_debt_issued": 76835000,
+    "municipality_debt_retired": 117565000,
+    "municipality_general_revenue": 1061851000,
+    "municipality_general_spending": 798767000,
+    "municipality_intergovernmental_revenue": 62645000,
+    "municipality_property_tax": 661493000,
+    "municipality_variable_spending": 264839000,
+    "population": 491087,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 24861000,
+    "school_district_debt_retired": 41775000,
+    "school_district_general_revenue": 1851369000,
+    "school_district_general_spending": 2044926000,
+    "school_district_intergovernmental_revenue": 402769000,
+    "school_district_property_tax": 1391977000
+   },
+   "current_law_homes_five_year": {
+    "p10": 5323,
+    "p50": 8041,
+    "p90": 12830
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 301249,
+   "market_value_new_home": 853500,
+   "market_value_new_home_ptr": "/value_gap/counties/13/market_value_new_home/p50",
+   "name": "Morris County",
+   "property_tax_rate": 0.02124,
+   "property_tax_rate_ptr": "/value_gap/counties/13/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 2050585000,
+    "federal_revenue": 71431000,
+    "local_revenue": 1607535000,
+    "pupils": 73106,
+    "revenue": 2293441000,
+    "state_revenue": 614475000
+   }
+  },
+  "34029": {
+   "acs": {
+    "b25077": {
+     "est": 398400.0,
+     "se": 1996.3525835866262
+    },
+    "b25103": {
+     "est": 6562.0,
+     "se": 33.43465045592705
+    },
+    "b25107": {
+     "est": 593000.0,
+     "se": 30154.407294832825
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      3108,
+      470135925
+     ],
+     "u2": [
+      54,
+      4989508
+     ],
+     "u34": [
+      42,
+      2170900
+     ],
+     "u5": [
+      421,
+      13086062
+     ]
+    },
+    "2021": {
+     "sf": [
+      3075,
+      658369817
+     ],
+     "u2": [
+      96,
+      17687599
+     ],
+     "u34": [
+      8,
+      861483
+     ],
+     "u5": [
+      579,
+      27609743
+     ]
+    },
+    "2022": {
+     "sf": [
+      2988,
+      597078443
+     ],
+     "u2": [
+      120,
+      16032845
+     ],
+     "u34": [
+      53,
+      3508837
+     ],
+     "u5": [
+      630,
+      63777655
+     ]
+    },
+    "2023": {
+     "sf": [
+      2885,
+      578450521
+     ],
+     "u2": [
+      270,
+      28065743
+     ],
+     "u34": [
+      3,
+      180414
+     ],
+     "u5": [
+      848,
+      72470158
+     ]
+    },
+    "2024": {
+     "sf": [
+      2808,
+      560305892
+     ],
+     "u2": [
+      114,
+      8018235
+     ],
+     "u34": [
+      35,
+      1666353
+     ],
+     "u5": [
+      749,
+      48887849
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 818000,
+    "county_general_revenue": 608838000,
+    "county_general_spending": 484299000,
+    "county_intergovernmental_revenue": 139872000,
+    "county_property_tax": 398705000,
+    "county_variable_spending": 146913000,
+    "municipality_debt_issued": 161388000,
+    "municipality_debt_retired": 238088000,
+    "municipality_general_revenue": 1240003000,
+    "municipality_general_spending": 889755000,
+    "municipality_intergovernmental_revenue": 69612000,
+    "municipality_property_tax": 791319000,
+    "municipality_variable_spending": 249156000,
+    "population": 614237,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 36957000,
+    "school_district_general_revenue": 1647349000,
+    "school_district_general_spending": 1835488000,
+    "school_district_intergovernmental_revenue": 662555000,
+    "school_district_property_tax": 937677000
+   },
+   "current_law_homes_five_year": {
+    "p10": 11621,
+    "p50": 17342,
+    "p90": 27344
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 172650,
+   "market_value_new_home": 593000,
+   "market_value_new_home_ptr": "/value_gap/counties/14/market_value_new_home/p50",
+   "name": "Ocean County",
+   "property_tax_rate": 0.01648,
+   "property_tax_rate_ptr": "/value_gap/counties/14/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1759599000,
+    "federal_revenue": 212346000,
+    "local_revenue": 1063547000,
+    "pupils": 66756,
+    "revenue": 1983175000,
+    "state_revenue": 707282000
+   }
+  },
+  "34031": {
+   "acs": {
+    "b25077": {
+     "est": 459500.0,
+     "se": 2271.12462006079
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 486100.0,
+     "se": 52187.23404255319
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      113,
+      25733285
+     ],
+     "u2": [
+      24,
+      1792216
+     ],
+     "u34": [
+      6,
+      111109
+     ],
+     "u5": [
+      1171,
+      79243559
+     ]
+    },
+    "2021": {
+     "sf": [
+      176,
+      35090548
+     ],
+     "u2": [
+      36,
+      3197249
+     ],
+     "u34": [
+      26,
+      1235483
+     ],
+     "u5": [
+      906,
+      62375100
+     ]
+    },
+    "2022": {
+     "sf": [
+      225,
+      43247143
+     ],
+     "u2": [
+      2,
+      96535
+     ],
+     "u34": [
+      24,
+      1299128
+     ],
+     "u5": [
+      935,
+      51397918
+     ]
+    },
+    "2023": {
+     "sf": [
+      196,
+      42050777
+     ],
+     "u2": [
+      20,
+      1828835
+     ],
+     "u34": [
+      15,
+      1213157
+     ],
+     "u5": [
+      553,
+      27241210
+     ]
+    },
+    "2024": {
+     "sf": [
+      209,
+      44878119
+     ],
+     "u2": [
+      20,
+      2085673
+     ],
+     "u34": [
+      9,
+      799157
+     ],
+     "u5": [
+      614,
+      34691619
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 48180000,
+    "county_debt_retired": 27618000,
+    "county_general_revenue": 634351000,
+    "county_general_spending": 443067000,
+    "county_intergovernmental_revenue": 246000000,
+    "county_property_tax": 347571000,
+    "county_variable_spending": 194577000,
+    "municipality_debt_issued": 57933000,
+    "municipality_debt_retired": 37898000,
+    "municipality_general_revenue": 1006730000,
+    "municipality_general_spending": 741371000,
+    "municipality_intergovernmental_revenue": 214972000,
+    "municipality_property_tax": 602365000,
+    "municipality_variable_spending": 283362000,
+    "population": 500382,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 168282000,
+    "school_district_debt_retired": 11094000,
+    "school_district_general_revenue": 1991403000,
+    "school_district_general_spending": 2206127000,
+    "school_district_intergovernmental_revenue": 1326293000,
+    "school_district_property_tax": 628160000
+   },
+   "current_law_homes_five_year": {
+    "p10": 1974,
+    "p50": 3627,
+    "p90": 6380
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 146956,
+   "market_value_new_home": 486100,
+   "market_value_new_home_ptr": "/value_gap/counties/15/market_value_new_home/p50",
+   "name": "Passaic County",
+   "property_tax_rate": 0.02176,
+   "property_tax_rate_ptr": "/value_gap/counties/15/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 2336753000,
+    "federal_revenue": 282187000,
+    "local_revenue": 866503000,
+    "pupils": 78361,
+    "revenue": 2618928000,
+    "state_revenue": 1470238000
+   }
+  },
+  "34033": {
+   "acs": {
+    "b25077": {
+     "est": 239500.0,
+     "se": 4358.662613981763
+    },
+    "b25103": {
+     "est": 7018.0,
+     "se": 117.32522796352583
+    },
+    "b25107": {
+     "est": 612500.0,
+     "se": 53452.88753799392
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      35,
+      6885646
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      82,
+      15033230
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      6,
+      780000
+     ]
+    },
+    "2022": {
+     "sf": [
+      91,
+      17025964
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      5,
+      650000
+     ]
+    },
+    "2023": {
+     "sf": [
+      61,
+      16932749
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      64,
+      15110739
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 6644000,
+    "county_debt_retired": 13182000,
+    "county_general_revenue": 138441000,
+    "county_general_spending": 130965000,
+    "county_intergovernmental_revenue": 35391000,
+    "county_property_tax": 57298000,
+    "county_variable_spending": 24051000,
+    "municipality_debt_retired": 2625000,
+    "municipality_general_revenue": 138685000,
+    "municipality_general_spending": 57098000,
+    "municipality_intergovernmental_revenue": 14232000,
+    "municipality_property_tax": 103513000,
+    "municipality_variable_spending": 17432000,
+    "population": 62451,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 4464000,
+    "school_district_general_revenue": 239246000,
+    "school_district_general_spending": 246374000,
+    "school_district_intergovernmental_revenue": 146477000,
+    "school_district_property_tax": 88788000
+   },
+   "current_law_homes_five_year": {
+    "p10": 218,
+    "p50": 331,
+    "p90": 532
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 17630,
+   "market_value_new_home": 612500,
+   "market_value_new_home_ptr": "/value_gap/counties/16/market_value_new_home/p50",
+   "name": "Salem County",
+   "property_tax_rate": 0.02915,
+   "property_tax_rate_ptr": "/value_gap/counties/16/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 280813000,
+    "federal_revenue": 26694000,
+    "local_revenue": 128875000,
+    "pupils": 10924,
+    "revenue": 331012000,
+    "state_revenue": 175443000
+   }
+  },
+  "34035": {
+   "acs": {
+    "b25077": {
+     "est": 552100.0,
+     "se": 4482.674772036474
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 721000.0,
+     "se": 45392.09726443769
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      357,
+      60820175
+     ],
+     "u2": [
+      4,
+      470108
+     ],
+     "u34": [
+      49,
+      6663201
+     ],
+     "u5": [
+      1503,
+      134577856
+     ]
+    },
+    "2021": {
+     "sf": [
+      360,
+      75958686
+     ],
+     "u2": [
+      6,
+      2183000
+     ],
+     "u34": [
+      38,
+      5068395
+     ],
+     "u5": [
+      857,
+      57033305
+     ]
+    },
+    "2022": {
+     "sf": [
+      311,
+      73886364
+     ],
+     "u2": [
+      6,
+      499500
+     ],
+     "u34": [
+      27,
+      3395263
+     ],
+     "u5": [
+      563,
+      47783466
+     ]
+    },
+    "2023": {
+     "sf": [
+      323,
+      79109571
+     ],
+     "u2": [
+      4,
+      333000
+     ],
+     "u34": [
+      22,
+      1879016
+     ],
+     "u5": [
+      228,
+      19018373
+     ]
+    },
+    "2024": {
+     "sf": [
+      320,
+      87669023
+     ],
+     "u2": [
+      6,
+      499500
+     ],
+     "u34": [
+      24,
+      2074617
+     ],
+     "u5": [
+      285,
+      30868883
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 61220000,
+    "county_debt_retired": 37269000,
+    "county_general_revenue": 338113000,
+    "county_general_spending": 247600000,
+    "county_intergovernmental_revenue": 81681000,
+    "county_property_tax": 202541000,
+    "county_variable_spending": 83154000,
+    "municipality_debt_issued": 7041000,
+    "municipality_debt_retired": 29700000,
+    "municipality_general_revenue": 596292000,
+    "municipality_general_spending": 378173000,
+    "municipality_intergovernmental_revenue": 35975000,
+    "municipality_property_tax": 428082000,
+    "municipality_variable_spending": 143977000,
+    "population": 329331,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 34543000,
+    "school_district_general_revenue": 1255224000,
+    "school_district_general_spending": 1381647000,
+    "school_district_intergovernmental_revenue": 320029000,
+    "school_district_property_tax": 908731000
+   },
+   "current_law_homes_five_year": {
+    "p10": 2157,
+    "p50": 3271,
+    "p90": 5300
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 188127,
+   "market_value_new_home": 721000,
+   "market_value_new_home_ptr": "/value_gap/counties/17/market_value_new_home/p50",
+   "name": "Somerset County",
+   "property_tax_rate": 0.02124,
+   "property_tax_rate_ptr": "/value_gap/counties/17/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 1405113000,
+    "federal_revenue": 64820000,
+    "local_revenue": 1043811000,
+    "pupils": 50691,
+    "revenue": 1592830000,
+    "state_revenue": 484199000
+   }
+  },
+  "34037": {
+   "acs": {
+    "b25077": {
+     "est": 369400.0,
+     "se": 2800.0
+    },
+    "b25103": {
+     "est": 8568.0,
+     "se": 62.006079027355625
+    },
+    "b25107": {
+     "est": 598100.0,
+     "se": 42009.726443768996
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      208,
+      34667396
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      12,
+      1455300
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2021": {
+     "sf": [
+      128,
+      26134050
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      24,
+      3003600
+     ],
+     "u5": [
+      12,
+      2246500
+     ]
+    },
+    "2022": {
+     "sf": [
+      92,
+      26262780
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      28,
+      3597000
+     ],
+     "u5": [
+      100,
+      12861000
+     ]
+    },
+    "2023": {
+     "sf": [
+      65,
+      12155463
+     ],
+     "u2": [
+      6,
+      338100
+     ],
+     "u34": [
+      23,
+      2614200
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2024": {
+     "sf": [
+      116,
+      25210494
+     ],
+     "u2": [
+      4,
+      39473
+     ],
+     "u34": [
+      20,
+      2816400
+     ],
+     "u5": [
+      18,
+      2000000
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 35735000,
+    "county_debt_retired": 11838000,
+    "county_general_revenue": 182388000,
+    "county_general_spending": 181976000,
+    "county_intergovernmental_revenue": 31136000,
+    "county_property_tax": 103056000,
+    "county_variable_spending": 36732000,
+    "municipality_debt_issued": 9350000,
+    "municipality_debt_retired": 18540000,
+    "municipality_general_revenue": 268346000,
+    "municipality_general_spending": 140455000,
+    "municipality_intergovernmental_revenue": 20380000,
+    "municipality_property_tax": 219646000,
+    "municipality_variable_spending": 46759000,
+    "population": 140002,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 9501000,
+    "school_district_debt_retired": 7995000,
+    "school_district_general_revenue": 477915000,
+    "school_district_general_spending": 540531000,
+    "school_district_intergovernmental_revenue": 141921000,
+    "school_district_property_tax": 324882000
+   },
+   "current_law_homes_five_year": {
+    "p10": 377,
+    "p50": 571,
+    "p90": 900
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 32211,
+   "market_value_new_home": 598100,
+   "market_value_new_home_ptr": "/value_gap/counties/18/market_value_new_home/p50",
+   "name": "Sussex County",
+   "property_tax_rate": 0.02319,
+   "property_tax_rate_ptr": "/value_gap/counties/18/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 565174000,
+    "federal_revenue": 27193000,
+    "local_revenue": 379632000,
+    "pupils": 19432,
+    "revenue": 607093000,
+    "state_revenue": 200268000
+   }
+  },
+  "34039": {
+   "acs": {
+    "b25077": {
+     "est": 529200.0,
+     "se": 5020.060790273556
+    },
+    "b25103": null,
+    "b25107": {
+     "est": 1096000.0,
+     "se": 40872.94832826748
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      232,
+      54223049
+     ],
+     "u2": [
+      224,
+      18644290
+     ],
+     "u34": [
+      18,
+      854411
+     ],
+     "u5": [
+      2176,
+      140018860
+     ]
+    },
+    "2021": {
+     "sf": [
+      230,
+      62759768
+     ],
+     "u2": [
+      82,
+      9063190
+     ],
+     "u34": [
+      3,
+      45700
+     ],
+     "u5": [
+      2892,
+      215715757
+     ]
+    },
+    "2022": {
+     "sf": [
+      237,
+      59764072
+     ],
+     "u2": [
+      100,
+      8516108
+     ],
+     "u34": [
+      25,
+      3281800
+     ],
+     "u5": [
+      2785,
+      398798755
+     ]
+    },
+    "2023": {
+     "sf": [
+      221,
+      52966225
+     ],
+     "u2": [
+      96,
+      9416253
+     ],
+     "u34": [
+      12,
+      567433
+     ],
+     "u5": [
+      1633,
+      153738897
+     ]
+    },
+    "2024": {
+     "sf": [
+      212,
+      49845168
+     ],
+     "u2": [
+      90,
+      11358576
+     ],
+     "u34": [
+      14,
+      2004466
+     ],
+     "u5": [
+      1380,
+      115024672
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_issued": 49805000,
+    "county_debt_retired": 98741000,
+    "county_general_revenue": 556627000,
+    "county_general_spending": 510841000,
+    "county_intergovernmental_revenue": 95498000,
+    "county_property_tax": 367295000,
+    "county_transfer_tax": 8992000,
+    "county_variable_spending": 175988000,
+    "municipality_debt_issued": 116514000,
+    "municipality_debt_retired": 114895000,
+    "municipality_general_revenue": 1302111000,
+    "municipality_general_spending": 1103849000,
+    "municipality_intergovernmental_revenue": 197795000,
+    "municipality_property_tax": 881958000,
+    "municipality_variable_spending": 392397000,
+    "population": 555394,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_issued": 38714000,
+    "school_district_debt_retired": 18970000,
+    "school_district_general_revenue": 2165252000,
+    "school_district_general_spending": 2364901000,
+    "school_district_intergovernmental_revenue": 1229972000,
+    "school_district_property_tax": 886587000
+   },
+   "current_law_homes_five_year": {
+    "p10": 4440,
+    "p50": 8074,
+    "p90": 14207
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 208505,
+   "market_value_new_home": 1096000,
+   "market_value_new_home_ptr": "/value_gap/counties/19/market_value_new_home/p50",
+   "name": "Union County",
+   "property_tax_rate": 0.02073,
+   "property_tax_rate_ptr": "/value_gap/counties/19/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 2533012000,
+    "federal_revenue": 174118000,
+    "local_revenue": 1193068000,
+    "pupils": 97529,
+    "revenue": 2901006000,
+    "state_revenue": 1533820000
+   }
+  },
+  "34041": {
+   "acs": {
+    "b25077": {
+     "est": 346500.0,
+     "se": 4100.303951367781
+    },
+    "b25103": {
+     "est": 8119.0,
+     "se": 96.65653495440729
+    },
+    "b25107": {
+     "est": 461300.0,
+     "se": 14737.993920972644
+    }
+   },
+   "bps": {
+    "2020": {
+     "sf": [
+      151,
+      20038348
+     ],
+     "u2": [
+      10,
+      1678500
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      143,
+      11555012
+     ]
+    },
+    "2021": {
+     "sf": [
+      176,
+      23778853
+     ],
+     "u2": [
+      8,
+      1644000
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      5,
+      500
+     ]
+    },
+    "2022": {
+     "sf": [
+      218,
+      35213863
+     ],
+     "u2": [
+      8,
+      1142000
+     ],
+     "u34": [
+      4,
+      60000
+     ],
+     "u5": [
+      0,
+      0
+     ]
+    },
+    "2023": {
+     "sf": [
+      204,
+      33699825
+     ],
+     "u2": [
+      0,
+      0
+     ],
+     "u34": [
+      0,
+      0
+     ],
+     "u5": [
+      198,
+      40666634
+     ]
+    },
+    "2024": {
+     "sf": [
+      298,
+      52403175
+     ],
+     "u2": [
+      4,
+      571000
+     ],
+     "u34": [
+      15,
+      15
+     ],
+     "u5": [
+      403,
+      45295726
+     ]
+    }
+   },
+   "cog": {
+    "county_debt_retired": 850000,
+    "county_general_revenue": 130800000,
+    "county_general_spending": 143899000,
+    "county_intergovernmental_revenue": 36595000,
+    "county_property_tax": 71400000,
+    "county_variable_spending": 29283000,
+    "municipality_debt_retired": 5514000,
+    "municipality_general_revenue": 237610000,
+    "municipality_general_spending": 126232000,
+    "municipality_intergovernmental_revenue": 14703000,
+    "municipality_property_tax": 181722000,
+    "municipality_variable_spending": 37947000,
+    "population": 105624,
+    "population_basis": "Census of Governments directory, county government",
+    "school_district_debt_retired": 6419000,
+    "school_district_general_revenue": 369029000,
+    "school_district_general_spending": 387699000,
+    "school_district_intergovernmental_revenue": 167524000,
+    "school_district_property_tax": 194123000
+   },
+   "current_law_homes_five_year": {
+    "p10": 1613,
+    "p50": 2394,
+    "p90": 3813
+   },
+   "density_class": null,
+   "fee_per_home": null,
+   "jobs": 28428,
+   "market_value_new_home": 461300,
+   "market_value_new_home_ptr": "/value_gap/counties/20/market_value_new_home/p50",
+   "name": "Warren County",
+   "property_tax_rate": 0.02341,
+   "property_tax_rate_ptr": "/value_gap/counties/20/property_tax_rate/pooled",
+   "school": {
+    "current_spending": 408579000,
+    "federal_revenue": 32327000,
+    "local_revenue": 247280000,
+    "pupils": 15512,
+    "revenue": 472508000,
+    "state_revenue": 192901000
+   }
+  }
+ },
+ "crosscheck_school_millage": null,
+ "decision": "D-354",
+ "files": [
+  {
+   "bytes": 18496426,
+   "file": "acsdt5y2024-b25077.dat",
+   "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 15291783,
+   "file": "acsdt5y2024-b25103.dat",
+   "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 60658106,
+   "file": "acsdt5y2024-b25107.dat",
+   "sha256": "97e0ad8d74f9b825d72dc01c2c152791b526793ee94da67b1f9449908c9147e4",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 369908,
+   "file": "co2020a.txt",
+   "sha256": "04efba6d3ffecd19340dece9d76d01343f8b97647617c79422c04e227e2d7293",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10432,
+   "file": "st2020a.txt",
+   "sha256": "446533087cb10997e488f081d05a2f04179468a04bd543316c0167763965cfd4",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 372012,
+   "file": "co2021a.txt",
+   "sha256": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10616,
+   "file": "st2021a.txt",
+   "sha256": "82fea768a93c91a702c91727d8dea64d2573f835dc9858b11d0e63a4092c524b",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374937,
+   "file": "co2022a.txt",
+   "sha256": "0a88c16861ede81b04f8785e1c626e772510f33f1de9452f7592d86d308e2b5c",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10731,
+   "file": "st2022a.txt",
+   "sha256": "c973dde1f227de2c825ac0ce20b604979291080c7a1f70e9c953bf5a13980790",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 374707,
+   "file": "co2023a.txt",
+   "sha256": "fab11d759e905ff61838b8dfa41c0f2082e150cad07a20c65ddd620a007aa158",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10676,
+   "file": "st2023a.txt",
+   "sha256": "c3915919cc2b58ccb2be6c9e6000f064236aeaa9d032f9352d60c0f484b4a583",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 375214,
+   "file": "co2024a.txt",
+   "sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 10681,
+   "file": "st2024a.txt",
+   "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "bytes": 9719280,
+   "file": "2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5",
+   "source": "fiscal_cog_finance_2022"
+  },
+  {
+   "bytes": 8679168,
+   "file": "elsec23.txt",
+   "sha256": "db51c7cef12fbe388b231dc498d73a93549174c8783772462c4bd474c879afd0",
+   "source": "fiscal_school_finance_2023"
+  },
+  {
+   "bytes": 12919520,
+   "file": "cbp23co.zip",
+   "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603",
+   "source": "fiscal_cbp_jobs"
+  },
+  {
+   "bytes": 25414160,
+   "file": "csv_hnj.zip",
+   "sha256": "e91c105bd414e7412d3e5ebd6250ad25a583dc38937029ece9c8e5165d714ba5",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 64157781,
+   "file": "csv_pnj.zip",
+   "sha256": "42a717626e260e1c537d6ab3d177594edc952926f1b68480a717e67fa88df680",
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "bytes": 486485,
+   "file": "EC2223BASIC.zip",
+   "sha256": "a6e36d8584616ac18009ecf6b6473b5df3bd3b3c6ef24fc2b6037f7e6f9e9e4e",
+   "source": "census_econ_census_construction"
+  },
+  {
+   "bytes": 1122723,
+   "file": "1040i.pdf",
+   "sha256": "e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4",
+   "source": "fiscal_nj_tax_rates"
+  },
+  {
+   "bytes": 50109,
+   "file": "salestax.html",
+   "sha256": "b6d21277152b28a163f8ad860ac27075c17c2cbf5ddc268ee125447d52125650",
+   "source": "fiscal_nj_tax_rates"
+  },
+  {
+   "bytes": 17917916,
+   "file": "acsdt5y2024-b19013.dat",
+   "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+   "source": "fiscal_acs5_values"
+  },
+  {
+   "bytes": 45827971,
+   "file": "acsdt5y2024-b11001.dat",
+   "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+   "source": "fiscal_acs5_values"
+  }
+ ],
+ "income_basis": {
+  "counties": {
+   "34001": {
+    "married_couple_share": 0.4482,
+    "median_household_income": 78050.0
+   },
+   "34003": {
+    "married_couple_share": 0.5555,
+    "median_household_income": 124884.0
+   },
+   "34005": {
+    "married_couple_share": 0.521,
+    "median_household_income": 108111.0
+   },
+   "34007": {
+    "married_couple_share": 0.4352,
+    "median_household_income": 88755.0
+   },
+   "34009": {
+    "married_couple_share": 0.5156,
+    "median_household_income": 91128.0
+   },
+   "34011": {
+    "married_couple_share": 0.4419,
+    "median_household_income": 67436.0
+   },
+   "34013": {
+    "married_couple_share": 0.3965,
+    "median_household_income": 80789.0
+   },
+   "34015": {
+    "married_couple_share": 0.5248,
+    "median_household_income": 105115.0
+   },
+   "34017": {
+    "married_couple_share": 0.3818,
+    "median_household_income": 91795.0
+   },
+   "34019": {
+    "married_couple_share": 0.6166,
+    "median_household_income": 141715.0
+   },
+   "34021": {
+    "married_couple_share": 0.4631,
+    "median_household_income": 100645.0
+   },
+   "34023": {
+    "married_couple_share": 0.5458,
+    "median_household_income": 111549.0
+   },
+   "34025": {
+    "married_couple_share": 0.5485,
+    "median_household_income": 124845.0
+   },
+   "34027": {
+    "married_couple_share": 0.5903,
+    "median_household_income": 137326.0
+   },
+   "34029": {
+    "married_couple_share": 0.5294,
+    "median_household_income": 89863.0
+   },
+   "34031": {
+    "married_couple_share": 0.4614,
+    "median_household_income": 87522.0
+   },
+   "34033": {
+    "married_couple_share": 0.449,
+    "median_household_income": 79960.0
+   },
+   "34035": {
+    "married_couple_share": 0.5777,
+    "median_household_income": 140374.0
+   },
+   "34037": {
+    "married_couple_share": 0.5497,
+    "median_household_income": 116186.0
+   },
+   "34039": {
+    "married_couple_share": 0.4944,
+    "median_household_income": 103202.0
+   },
+   "34041": {
+    "married_couple_share": 0.5131,
+    "median_household_income": 100869.0
+   }
+  },
+  "source": "ACS 2020-2024 5-year, tables B19013 and B11001 (fiscal_acs5_values)"
+ },
+ "rates": {
+  "levies_none": {
+   "local_sales_tax": {
+    "citation": "N.J.S.A. 54:32B-3",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)",
+    "why": "New Jersey has a single rate sales tax for the entire State, so no county or city sales tax applies to building materials."
+   }
+  },
+  "local_sales_tax": {},
+  "local_transfer_tax_split": null,
+  "not_read": {
+   "realty_transfer_tax_state": "New Jersey's realty transfer fee is charged in steps that rise with the price and is shared between the State and the county, so no single rate is read in this pass and transfer tax on resales is not counted."
+  },
+  "rates": {
+   "personal_income_tax": {
+    "brackets": {
+     "joint": [
+      [
+       20000,
+       0.014
+      ],
+      [
+       50000,
+       0.0175
+      ],
+      [
+       70000,
+       0.0245
+      ],
+      [
+       80000,
+       0.035
+      ],
+      [
+       150000,
+       0.05525
+      ],
+      [
+       500000,
+       0.0637
+      ],
+      [
+       1000000,
+       0.0897
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ],
+     "single": [
+      [
+       20000,
+       0.014
+      ],
+      [
+       35000,
+       0.0175
+      ],
+      [
+       40000,
+       0.035
+      ],
+      [
+       75000,
+       0.05525
+      ],
+      [
+       500000,
+       0.0637
+      ],
+      [
+       1000000,
+       0.0897
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ]
+    },
+    "citation": "N.J.S.A. 54A:2-1 (rates and brackets) and 54A:3-1 (exemptions), as published in the 2026 Form NJ-1040 booklet",
+    "exemption": {
+     "joint": 2000,
+     "single": 1000
+    },
+    "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+    "label": "estimated",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, 2026 Form NJ-1040 booklet, Tax Rate Schedules and Line 6 Regular Exemptions)",
+    "standard_deduction": {
+     "joint": 0,
+     "single": 0
+    },
+    "value": null,
+    "why_estimated": "The brackets and exemptions are statutory, as published in the 2026 Form NJ-1040 booklet; New Jersey allows no standard deduction (the booklet's tax computation has none), so it is set at zero. The household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, regular exemptions only) is an assumption, applied to construction wages."
+   },
+   "sales_use_tax_state": {
+    "citation": "N.J.S.A. 54:32B-3",
+    "label": "measured",
+    "note": "Applied to building materials as for the other states; New Jersey guidance on how contractors are taxed on materials was not read. The reduced rate in Urban Enterprise Zones is not applied.",
+    "source": "fiscal_nj_tax_rates (New Jersey Division of Taxation, Sales and Use Tax Rates and Boundaries page)",
+    "value": 0.06625
+   }
+  }
+ },
+ "rates_not_available": null,
+ "run": {
+  "extract": "docs/generated/runs/nj.json",
+  "full_run_sha256": "d520c0113e19350fddbd30fd884a58d9480fd2ad794ceedaf9ba147869f90f39",
+  "run_id": "e501f18ec047"
+ },
+ "run_scenarios": {
+  "adu_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 6,
+      "p50": 35,
+      "p90": 142
+     },
+     "geoid": "34001"
+    },
+    {
+     "five_year_total": {
+      "p10": 366,
+      "p50": 910,
+      "p90": 2297
+     },
+     "geoid": "34003"
+    },
+    {
+     "five_year_total": {
+      "p10": 136,
+      "p50": 348,
+      "p90": 897
+     },
+     "geoid": "34005"
+    },
+    {
+     "five_year_total": {
+      "p10": 56,
+      "p50": 147,
+      "p90": 382
+     },
+     "geoid": "34007"
+    },
+    {
+     "five_year_total": {
+      "p10": 1,
+      "p50": 20,
+      "p90": 102
+     },
+     "geoid": "34009"
+    },
+    {
+     "five_year_total": {
+      "p10": 7,
+      "p50": 19,
+      "p90": 52
+     },
+     "geoid": "34011"
+    },
+    {
+     "five_year_total": {
+      "p10": 60,
+      "p50": 208,
+      "p90": 607
+     },
+     "geoid": "34013"
+    },
+    {
+     "five_year_total": {
+      "p10": 65,
+      "p50": 174,
+      "p90": 434
+     },
+     "geoid": "34015"
+    },
+    {
+     "five_year_total": {
+      "p10": 17,
+      "p50": 84,
+      "p90": 277
+     },
+     "geoid": "34017"
+    },
+    {
+     "five_year_total": {
+      "p10": 22,
+      "p50": 57,
+      "p90": 144
+     },
+     "geoid": "34019"
+    },
+    {
+     "five_year_total": {
+      "p10": 61,
+      "p50": 157,
+      "p90": 395
+     },
+     "geoid": "34021"
+    },
+    {
+     "five_year_total": {
+      "p10": 249,
+      "p50": 619,
+      "p90": 1559
+     },
+     "geoid": "34023"
+    },
+    {
+     "five_year_total": {
+      "p10": 283,
+      "p50": 710,
+      "p90": 1843
+     },
+     "geoid": "34025"
+    },
+    {
+     "five_year_total": {
+      "p10": 213,
+      "p50": 552,
+      "p90": 1372
+     },
+     "geoid": "34027"
+    },
+    {
+     "five_year_total": {
+      "p10": 246,
+      "p50": 623,
+      "p90": 1495
+     },
+     "geoid": "34029"
+    },
+    {
+     "five_year_total": {
+      "p10": 92,
+      "p50": 231,
+      "p90": 587
+     },
+     "geoid": "34031"
+    },
+    {
+     "five_year_total": {
+      "p10": 2,
+      "p50": 6,
+      "p90": 16
+     },
+     "geoid": "34033"
+    },
+    {
+     "five_year_total": {
+      "p10": 59,
+      "p50": 152,
+      "p90": 402
+     },
+     "geoid": "34035"
+    },
+    {
+     "five_year_total": {
+      "p10": 15,
+      "p50": 39,
+      "p90": 99
+     },
+     "geoid": "34037"
+    },
+    {
+     "five_year_total": {
+      "p10": 134,
+      "p50": 339,
+      "p90": 854
+     },
+     "geoid": "34039"
+    },
+    {
+     "five_year_total": {
+      "p10": 11,
+      "p50": 29,
+      "p90": 74
+     },
+     "geoid": "34041"
+    }
+   ],
+   "county_pointer": "/scenarios/0/counties",
+   "five_year_total": {
+    "p05": 3194,
+    "p10": 3797,
+    "p15": 4218,
+    "p20": 4584,
+    "p25": 4925,
+    "p30": 5274,
+    "p35": 5628,
+    "p40": 5972,
+    "p45": 6277,
+    "p50": 6611,
+    "p55": 6980,
+    "p60": 7390,
+    "p65": 7830,
+    "p70": 8293,
+    "p75": 8814,
+    "p80": 9356,
+    "p85": 10018,
+    "p90": 11108,
+    "p95": 12589
+   },
+   "pointer": "/scenarios/0/increment_vs_baseline/five_year_total"
+  },
+  "fee_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 64,
+      "p50": 183,
+      "p90": 442
+     },
+     "geoid": "34001"
+    },
+    {
+     "five_year_total": {
+      "p10": 473,
+      "p50": 1447,
+      "p90": 3748
+     },
+     "geoid": "34003"
+    },
+    {
+     "five_year_total": {
+      "p10": 354,
+      "p50": 1006,
+      "p90": 2427
+     },
+     "geoid": "34005"
+    },
+    {
+     "five_year_total": {
+      "p10": 176,
+      "p50": 525,
+      "p90": 1375
+     },
+     "geoid": "34007"
+    },
+    {
+     "five_year_total": {
+      "p10": 52,
+      "p50": 152,
+      "p90": 363
+     },
+     "geoid": "34009"
+    },
+    {
+     "five_year_total": {
+      "p10": 30,
+      "p50": 88,
+      "p90": 212
+     },
+     "geoid": "34011"
+    },
+    {
+     "five_year_total": {
+      "p10": 661,
+      "p50": 1971,
+      "p90": 5038
+     },
+     "geoid": "34013"
+    },
+    {
+     "five_year_total": {
+      "p10": 166,
+      "p50": 462,
+      "p90": 1089
+     },
+     "geoid": "34015"
+    },
+    {
+     "five_year_total": {
+      "p10": 702,
+      "p50": 2129,
+      "p90": 5638
+     },
+     "geoid": "34017"
+    },
+    {
+     "five_year_total": {
+      "p10": 80,
+      "p50": 227,
+      "p90": 531
+     },
+     "geoid": "34019"
+    },
+    {
+     "five_year_total": {
+      "p10": 253,
+      "p50": 728,
+      "p90": 1746
+     },
+     "geoid": "34021"
+    },
+    {
+     "five_year_total": {
+      "p10": 357,
+      "p50": 1068,
+      "p90": 2804
+     },
+     "geoid": "34023"
+    },
+    {
+     "five_year_total": {
+      "p10": 344,
+      "p50": 958,
+      "p90": 2302
+     },
+     "geoid": "34025"
+    },
+    {
+     "five_year_total": {
+      "p10": 238,
+      "p50": 693,
+      "p90": 1641
+     },
+     "geoid": "34027"
+    },
+    {
+     "five_year_total": {
+      "p10": 537,
+      "p50": 1575,
+      "p90": 3635
+     },
+     "geoid": "34029"
+    },
+    {
+     "five_year_total": {
+      "p10": 176,
+      "p50": 540,
+      "p90": 1391
+     },
+     "geoid": "34031"
+    },
+    {
+     "five_year_total": {
+      "p10": 9,
+      "p50": 27,
+      "p90": 63
+     },
+     "geoid": "34033"
+    },
+    {
+     "five_year_total": {
+      "p10": 119,
+      "p50": 343,
+      "p90": 812
+     },
+     "geoid": "34035"
+    },
+    {
+     "five_year_total": {
+      "p10": 17,
+      "p50": 47,
+      "p90": 111
+     },
+     "geoid": "34037"
+    },
+    {
+     "five_year_total": {
+      "p10": 322,
+      "p50": 988,
+      "p90": 2539
+     },
+     "geoid": "34039"
+    },
+    {
+     "five_year_total": {
+      "p10": 82,
+      "p50": 236,
+      "p90": 557
+     },
+     "geoid": "34041"
+    }
+   ],
+   "county_pointer": "/scenarios/4/counties",
+   "five_year_total": {
+    "p05": 5588,
+    "p10": 6532,
+    "p15": 7377,
+    "p20": 8325,
+    "p25": 9297,
+    "p30": 10639,
+    "p35": 12459,
+    "p40": 14218,
+    "p45": 16256,
+    "p50": 18308,
+    "p55": 20321,
+    "p60": 22075,
+    "p65": 24048,
+    "p70": 26052,
+    "p75": 28512,
+    "p80": 31334,
+    "p85": 34835,
+    "p90": 39651,
+    "p95": 49819
+   },
+   "pointer": "/scenarios/4/increment_vs_baseline/five_year_total",
+   "saving_per_home": 25000
+  },
+  "missing_middle_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 11,
+      "p50": 69,
+      "p90": 254
+     },
+     "geoid": "34001"
+    },
+    {
+     "five_year_total": {
+      "p10": 168,
+      "p50": 844,
+      "p90": 1867
+     },
+     "geoid": "34003"
+    },
+    {
+     "five_year_total": {
+      "p10": 220,
+      "p50": 1101,
+      "p90": 3610
+     },
+     "geoid": "34005"
+    },
+    {
+     "five_year_total": {
+      "p10": 90,
+      "p50": 455,
+      "p90": 1038
+     },
+     "geoid": "34007"
+    },
+    {
+     "five_year_total": {
+      "p10": 1,
+      "p50": 16,
+      "p90": 103
+     },
+     "geoid": "34009"
+    },
+    {
+     "five_year_total": {
+      "p10": 41,
+      "p50": 206,
+      "p90": 552
+     },
+     "geoid": "34011"
+    },
+    {
+     "five_year_total": {
+      "p10": 29,
+      "p50": 153,
+      "p90": 451
+     },
+     "geoid": "34013"
+    },
+    {
+     "five_year_total": {
+      "p10": 104,
+      "p50": 535,
+      "p90": 1460
+     },
+     "geoid": "34015"
+    },
+    {
+     "five_year_total": {
+      "p10": 21,
+      "p50": 146,
+      "p90": 710
+     },
+     "geoid": "34017"
+    },
+    {
+     "five_year_total": {
+      "p10": 27,
+      "p50": 136,
+      "p90": 296
+     },
+     "geoid": "34019"
+    },
+    {
+     "five_year_total": {
+      "p10": 64,
+      "p50": 328,
+      "p90": 763
+     },
+     "geoid": "34021"
+    },
+    {
+     "five_year_total": {
+      "p10": 231,
+      "p50": 1164,
+      "p90": 3118
+     },
+     "geoid": "34023"
+    },
+    {
+     "five_year_total": {
+      "p10": 111,
+      "p50": 573,
+      "p90": 1253
+     },
+     "geoid": "34025"
+    },
+    {
+     "five_year_total": {
+      "p10": 107,
+      "p50": 544,
+      "p90": 1219
+     },
+     "geoid": "34027"
+    },
+    {
+     "five_year_total": {
+      "p10": 295,
+      "p50": 1467,
+      "p90": 3798
+     },
+     "geoid": "34029"
+    },
+    {
+     "five_year_total": {
+      "p10": 70,
+      "p50": 343,
+      "p90": 784
+     },
+     "geoid": "34031"
+    },
+    {
+     "five_year_total": {
+      "p10": 9,
+      "p50": 46,
+      "p90": 113
+     },
+     "geoid": "34033"
+    },
+    {
+     "five_year_total": {
+      "p10": 85,
+      "p50": 408,
+      "p90": 952
+     },
+     "geoid": "34035"
+    },
+    {
+     "five_year_total": {
+      "p10": 34,
+      "p50": 176,
+      "p90": 389
+     },
+     "geoid": "34037"
+    },
+    {
+     "five_year_total": {
+      "p10": 73,
+      "p50": 385,
+      "p90": 829
+     },
+     "geoid": "34039"
+    },
+    {
+     "five_year_total": {
+      "p10": 27,
+      "p50": 144,
+      "p90": 335
+     },
+     "geoid": "34041"
+    }
+   ],
+   "county_pointer": "/scenarios/1/counties",
+   "five_year_total": {
+    "p05": 4403,
+    "p10": 5368,
+    "p15": 5888,
+    "p20": 6491,
+    "p25": 7030,
+    "p30": 7581,
+    "p35": 8196,
+    "p40": 8751,
+    "p45": 9326,
+    "p50": 9952,
+    "p55": 10608,
+    "p60": 11330,
+    "p65": 12113,
+    "p70": 12951,
+    "p75": 13984,
+    "p80": 15323,
+    "p85": 16935,
+    "p90": 19321,
+    "p95": 23852
+   },
+   "pointer": "/scenarios/1/increment_vs_baseline/five_year_total"
+  },
+  "parking_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 10,
+      "p50": 40,
+      "p90": 163
+     },
+     "geoid": "34001"
+    },
+    {
+     "five_year_total": {
+      "p10": 93,
+      "p50": 406,
+      "p90": 1854
+     },
+     "geoid": "34003"
+    },
+    {
+     "five_year_total": {
+      "p10": 43,
+      "p50": 172,
+      "p90": 746
+     },
+     "geoid": "34005"
+    },
+    {
+     "five_year_total": {
+      "p10": 40,
+      "p50": 162,
+      "p90": 656
+     },
+     "geoid": "34007"
+    },
+    {
+     "five_year_total": {
+      "p10": 5,
+      "p50": 21,
+      "p90": 101
+     },
+     "geoid": "34009"
+    },
+    {
+     "five_year_total": {
+      "p10": 2,
+      "p50": 9,
+      "p90": 39
+     },
+     "geoid": "34011"
+    },
+    {
+     "five_year_total": {
+      "p10": 158,
+      "p50": 682,
+      "p90": 3129
+     },
+     "geoid": "34013"
+    },
+    {
+     "five_year_total": {
+      "p10": 6,
+      "p50": 25,
+      "p90": 104
+     },
+     "geoid": "34015"
+    },
+    {
+     "five_year_total": {
+      "p10": 143,
+      "p50": 630,
+      "p90": 3134
+     },
+     "geoid": "34017"
+    },
+    {
+     "five_year_total": {
+      "p10": 19,
+      "p50": 74,
+      "p90": 270
+     },
+     "geoid": "34019"
+    },
+    {
+     "five_year_total": {
+      "p10": 44,
+      "p50": 179,
+      "p90": 732
+     },
+     "geoid": "34021"
+    },
+    {
+     "five_year_total": {
+      "p10": 87,
+      "p50": 347,
+      "p90": 1417
+     },
+     "geoid": "34023"
+    },
+    {
+     "five_year_total": {
+      "p10": 44,
+      "p50": 170,
+      "p90": 680
+     },
+     "geoid": "34025"
+    },
+    {
+     "five_year_total": {
+      "p10": 36,
+      "p50": 149,
+      "p90": 693
+     },
+     "geoid": "34027"
+    },
+    {
+     "five_year_total": {
+      "p10": 54,
+      "p50": 208,
+      "p90": 786
+     },
+     "geoid": "34029"
+    },
+    {
+     "five_year_total": {
+      "p10": 52,
+      "p50": 203,
+      "p90": 722
+     },
+     "geoid": "34031"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 2
+     },
+     "geoid": "34033"
+    },
+    {
+     "five_year_total": {
+      "p10": 27,
+      "p50": 106,
+      "p90": 409
+     },
+     "geoid": "34035"
+    },
+    {
+     "five_year_total": {
+      "p10": 2,
+      "p50": 8,
+      "p90": 35
+     },
+     "geoid": "34037"
+    },
+    {
+     "five_year_total": {
+      "p10": 82,
+      "p50": 343,
+      "p90": 1546
+     },
+     "geoid": "34039"
+    },
+    {
+     "five_year_total": {
+      "p10": 8,
+      "p50": 33,
+      "p90": 143
+     },
+     "geoid": "34041"
+    }
+   ],
+   "county_pointer": "/scenarios/2/counties",
+   "five_year_total": {
+    "p05": 858,
+    "p10": 1180,
+    "p15": 1555,
+    "p20": 1912,
+    "p25": 2285,
+    "p30": 2641,
+    "p35": 3083,
+    "p40": 3557,
+    "p45": 4020,
+    "p50": 4615,
+    "p55": 5226,
+    "p60": 6020,
+    "p65": 7035,
+    "p70": 8299,
+    "p75": 9985,
+    "p80": 12418,
+    "p85": 15329,
+    "p90": 19619,
+    "p95": 28943
+   },
+   "pointer": "/scenarios/2/increment_vs_baseline/five_year_total"
+  },
+  "tod_benchmark": {
+   "counties": [
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34001"
+    },
+    {
+     "five_year_total": {
+      "p10": 688,
+      "p50": 1555,
+      "p90": 2361
+     },
+     "geoid": "34003"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34005"
+    },
+    {
+     "five_year_total": {
+      "p10": 11,
+      "p50": 27,
+      "p90": 50
+     },
+     "geoid": "34007"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34009"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34011"
+    },
+    {
+     "five_year_total": {
+      "p10": 145,
+      "p50": 675,
+      "p90": 1861
+     },
+     "geoid": "34013"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34015"
+    },
+    {
+     "five_year_total": {
+      "p10": 709,
+      "p50": 1601,
+      "p90": 2266
+     },
+     "geoid": "34017"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34019"
+    },
+    {
+     "five_year_total": {
+      "p10": 114,
+      "p50": 259,
+      "p90": 400
+     },
+     "geoid": "34021"
+    },
+    {
+     "five_year_total": {
+      "p10": 76,
+      "p50": 171,
+      "p90": 241
+     },
+     "geoid": "34023"
+    },
+    {
+     "five_year_total": {
+      "p10": 123,
+      "p50": 291,
+      "p90": 486
+     },
+     "geoid": "34025"
+    },
+    {
+     "five_year_total": {
+      "p10": 26,
+      "p50": 59,
+      "p90": 89
+     },
+     "geoid": "34027"
+    },
+    {
+     "five_year_total": {
+      "p10": 24,
+      "p50": 55,
+      "p90": 78
+     },
+     "geoid": "34029"
+    },
+    {
+     "five_year_total": {
+      "p10": 176,
+      "p50": 404,
+      "p90": 632
+     },
+     "geoid": "34031"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34033"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34035"
+    },
+    {
+     "five_year_total": {
+      "p10": 1,
+      "p50": 2,
+      "p90": 3
+     },
+     "geoid": "34037"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34039"
+    },
+    {
+     "five_year_total": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "geoid": "34041"
+    }
+   ],
+   "county_pointer": "/scenarios/3/counties",
+   "five_year_total": {
+    "p05": 1643,
+    "p10": 2262,
+    "p15": 2780,
+    "p20": 3284,
+    "p25": 3661,
+    "p30": 3999,
+    "p35": 4301,
+    "p40": 4588,
+    "p45": 4879,
+    "p50": 5169,
+    "p55": 5435,
+    "p60": 5708,
+    "p65": 6026,
+    "p70": 6377,
+    "p75": 6711,
+    "p80": 7092,
+    "p85": 7539,
+    "p90": 8153,
+    "p95": 9003
+   },
+   "pointer": "/scenarios/3/increment_vs_baseline/five_year_total"
+  }
+ },
+ "state": {
+  "bps": {
+   "2020": {
+    "sf": [
+     12289,
+     2327018000
+    ],
+    "u2": [
+     1238,
+     145215000
+    ],
+    "u34": [
+     636,
+     56774000
+    ],
+    "u5": [
+     21983,
+     2267431000
+    ]
+   },
+   "2021": {
+    "sf": [
+     13913,
+     2905710000
+    ],
+    "u2": [
+     1192,
+     160591000
+    ],
+    "u34": [
+     645,
+     58718000
+    ],
+    "u5": [
+     21344,
+     2109037000
+    ]
+   },
+   "2022": {
+    "sf": [
+     13185,
+     2882444000
+    ],
+    "u2": [
+     1230,
+     181512000
+    ],
+    "u34": [
+     693,
+     84406000
+    ],
+    "u5": [
+     21798,
+     2984198000
+    ]
+   },
+   "2023": {
+    "sf": [
+     13228,
+     2899625000
+    ],
+    "u2": [
+     1406,
+     184920000
+    ],
+    "u34": [
+     728,
+     83543000
+    ],
+    "u5": [
+     17478,
+     1992425000
+    ]
+   },
+   "2024": {
+    "sf": [
+     14807,
+     3360968000
+    ],
+    "u2": [
+     1140,
+     174567000
+    ],
+    "u34": [
+     901,
+     83552000
+    ],
+    "u5": [
+     18084,
+     2322366000
+    ]
+   }
+  },
+  "bps_california": {
+   "2020": {
+    "sf": [
+     59043,
+     16507110000
+    ],
+    "u2": [
+     2140,
+     403077000
+    ],
+    "u34": [
+     1677,
+     327938000
+    ],
+    "u5": [
+     43215,
+     8184995000
+    ]
+   },
+   "2021": {
+    "sf": [
+     65890,
+     18779857000
+    ],
+    "u2": [
+     2408,
+     531442000
+    ],
+    "u34": [
+     1631,
+     353962000
+    ],
+    "u5": [
+     49507,
+     9059617000
+    ]
+   },
+   "2022": {
+    "sf": [
+     63628,
+     18519075000
+    ],
+    "u2": [
+     2602,
+     524570000
+    ],
+    "u34": [
+     1778,
+     371251000
+    ],
+    "u5": [
+     52772,
+     9606382000
+    ]
+   },
+   "2023": {
+    "sf": [
+     58534,
+     17917089000
+    ],
+    "u2": [
+     2458,
+     513578000
+    ],
+    "u34": [
+     1444,
+     396185000
+    ],
+    "u5": [
+     49324,
+     9036498000
+    ]
+   },
+   "2024": {
+    "sf": [
+     61143,
+     19271917000
+    ],
+    "u2": [
+     3232,
+     597746000
+    ],
+    "u34": [
+     1085,
+     259672000
+    ],
+    "u5": [
+     36085,
+     6668228000
+    ]
+   }
+  },
+  "cog": {
+   "population": 8882371
+  },
+  "econ_census": {
+   "mf": null,
+   "remodel": {
+    "materials_share": {
+     "high": 0.42631,
+     "low": 0.37035
+    },
+    "naics": "236118",
+    "subcontracted_share": 0.18217,
+    "wage_share": {
+     "high": 0.1364,
+     "low": 0.10204
+    }
+   },
+   "sf": null,
+   "trades_materials_share": 0.30719,
+   "trades_wage_share": 0.18863
+  },
+  "pums": {
+   "adu_proxy": {
+    "homes_weighted": 170937,
+    "persons_per_home": {
+     "est": 1.71021,
+     "se": 0.01559
+    },
+    "pupils_per_home": {
+     "est": 0.14088,
+     "se": 0.00766
+    },
+    "sample_homes": 6914,
+    "vacant_share": {
+     "est": 0.09799,
+     "se": 0.00358
+    }
+   },
+   "all_homes": {
+    "homes_weighted": 3507701,
+    "persons_per_home": {
+     "est": 2.58547,
+     "se": 0.00424
+    },
+    "pupils_per_home": {
+     "est": 0.3748,
+     "se": 0.00119
+    },
+    "sample_homes": 167976
+   },
+   "mf": {
+    "homes_weighted": 112359,
+    "persons_per_home": {
+     "est": 1.92681,
+     "se": 0.02156
+    },
+    "pupils_per_home": {
+     "est": 0.18083,
+     "se": 0.0123
+    },
+    "sample_homes": 4259,
+    "vacant_share": {
+     "est": 0.07704,
+     "se": 0.00497
+    }
+   },
+   "mm": {
+    "homes_weighted": 23226,
+    "persons_per_home": {
+     "est": 2.82877,
+     "se": 0.08738
+    },
+    "pupils_per_home": {
+     "est": 0.45871,
+     "se": 0.03918
+    },
+    "sample_homes": 831,
+    "vacant_share": {
+     "est": 0.09994,
+     "se": 0.0101
+    }
+   },
+   "movers_into_homes_built_2020_on_from_another_state": {
+    "est": 0.27836,
+    "se": 0.03228
+   },
+   "owner_turnover_per_year": {
+    "est": 0.05828,
+    "se": 0.00094
+   },
+   "renter_turnover_per_year": {
+    "est": 0.18517,
+    "se": 0.00216
+   },
+   "sf": {
+    "homes_weighted": 106469,
+    "persons_per_home": {
+     "est": 3.12055,
+     "se": 0.03036
+    },
+    "pupils_per_home": {
+     "est": 0.48151,
+     "se": 0.01471
+    },
+    "sample_homes": 5365,
+    "vacant_share": {
+     "est": 0.12018,
+     "se": 0.0051
+    }
+   }
+  },
+  "pums_not_available": null
+ },
+ "state_fips": "34",
+ "state_name": "New Jersey",
+ "what": "Committed inputs of the fiscal calculation (pipeline/fiscal.py). Aggregates only; every block names its source files with SHA-256."
+}

@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FISCAL_STATES, FISCAL_TEXT, LEVELS, fiscalView, get, isMiddle, marketValueSchool, parseFiscal, scenarioFor, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView } from "../../app/lib/fiscal.ts";
+import { FISCAL_STATES, FISCAL_TEXT, LEVELS, districtFile, fiscalAbbr, fiscalView, get, isMiddle, marketValueSchool, parseFiscal, scenarioFor, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView } from "../../app/lib/fiscal.ts";
 import { BANNED, checkDoc, docHtml, figuresOf, segsText, type Seg } from "../../app/lib/outputs/doc.ts";
 import { generate, makeCtx, type DocKind } from "../../app/lib/outputs/generate.ts";
 import type { Geo, PolicyId } from "../../app/lib/workspace.ts";
@@ -209,6 +209,25 @@ test("Indiana: lines without published rates read not available; Kansas reads it
   assert.equal(v.scenario, "fee_companion_documented_fees");
   assert.ok(v.lines.some((x) => /documented level after the cut/.test(x.label) && "fig" in x.cell));
   assert.equal(scenarioFor(bundle("pa"), "hb2155")!.key, "parking_benchmark");
+});
+
+test("D-545: district public budgets outside Pennsylvania load from the state's own folder and read from its district file", () => {
+  assert.equal(fiscalAbbr("20"), "ks");
+  assert.equal(fiscalAbbr("11"), "dc");
+  assert.equal(districtFile(fiscalAbbr("20"), "current_law"), "app/public/bundles/ks/fiscal_districts/current_law.json");
+  for (const [abbr, name] of [["ks", "Kansas"], ["in", "Indiana"], ["ok", "Oklahoma"], ["nh", "New Hampshire"]] as const) {
+    const b = bundle(abbr);
+    const dpath = districtFile(fiscalAbbr(b.state_fips), "current_law");
+    assert.equal(dpath, `app/public/bundles/${abbr}/fiscal_districts/current_law.json`);
+    const dfile = JSON.parse(readFileSync(join(ROOT, dpath), "utf8")) as { lower: Record<string, unknown>; upper: Record<string, unknown> };
+    for (const [kind, ch] of [["house", "lower"], ["senate", "upper"]] as const) {
+      const id = Object.keys(dfile[ch])[0]!;
+      const v = ok(fiscalView(b, "current", { kind, id }, name, undefined, dfile));
+      assert.equal(v.area, "district");
+      assert.ok(v.readings.find((r) => r.isDefault)!.rows.some((x) => "fig" in x.revenue && x.revenue.fig.file === dpath), `${abbr} ${kind}`);
+      assert.ok(v.districtNotes!.some((t) => /shared from the county by the district's share of added homes/.test(t)));
+    }
+  }
 });
 
 test("the plain-words framing is neutral: no dashes, no banned words, no loaded phrases, no figures", () => {

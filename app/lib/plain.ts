@@ -253,6 +253,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-535": d("a data grade for every state, a check that every listed state shows its full depth, and how ranges held in calm and bust years"),
   "D-537": d("Rounded home counts, the number check page and presenter mode"),
   "D-540": d("what a bill means for a town: the constituent page, in English and Spanish"),
+  "D-545": d("public budget effects for every working state: revenue and service costs by district"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),

@@ -1,0 +1,7681 @@
+{
+ "built_by": "uv run --frozen python -m pipeline.fiscal --state 11",
+ "cautions": [
+  "Supporting insight: homes are the headline result; these amounts describe what the added homes would mean for public budgets under the stated inputs.",
+  "Revenue and costs are shown separately for each level of government. A sum across levels is not a budget result: each level has its own budget.",
+  "State: state revenue only. State costs are not counted (the school appropriation is fixed; highways and other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are also left out), so no state net is shown.",
+  "Default reading: residents and pupils of reform-added homes counted at an assumed share new to the county (net-new), average cost, aid not counted where the state treats it as fixed, full district cost per pupil. Current-law homes are counted gross. The gross reading (every resident new) is stored beside the default for every local level as the bound on costs.",
+  "Aid: a new pupil brings no state aid in the default reading, so school districts bear the full cost per pupil (direction: school revenue lower than if aid grew with enrollment; the average-aid sensitivity shows that reading). County and municipal aid and the spending it pays for are both left out, so their nets do not depend on it.",
+  "Average cost: county, municipal and school costs are average spending per resident or pupil. Where services and schools have room this overstates the added cost (direction: costs too high); the marginal-cost sensitivity, which keeps courts, corrections and human services, shows a lower reading.",
+  "Residential share: county and municipal spending and other revenue are apportioned to homes by residents over residents plus jobs (private jobs only, so the share leans high: both sides lean high). School costs and revenue are not apportioned (share 1).",
+  "Ranges: every P10 to P90 range of a dollar amount is a range under the stated assumptions. It spreads the measured, estimated and assumed inputs as labelled; it is not a tested interval, and no dollar amount has been checked against an observed change after a past reform.",
+  "Sign of local nets: the default reading draws the share of residents new to the county over its assumed range; the gross reading sets it to one. A local net that is positive in the default reading can be negative in the gross reading, so its sign can turn on that assumed share. Nets at single shares inside the range are not stored, so the share at which a net crosses zero is not reported.",
+  "Multi-home buildings and ADUs are valued at construction value (permit valuation, which runs below full cost): property and transfer tax lean low for them; the market-value sensitivity shows the higher reading. This default is the opposite of the supply model's own condition for building, under which homes are counted only where market value covers cost plus a required return, so it reads their value low by construction; the market-value reading is the one consistent with that condition. The school-district net can change sign between the two readings.",
+  "Missing-middle scenarios: the home counts for missing-middle bills and benchmarks likely run high (the blind tests and the Portland past-reform check of this kind of reform ran high). Every amount takes the homes as given, so that lean passes straight into the dollars, and homes torn down to make way for new buildings are not netted out.",
+  "Items that lean toward a higher local net (in the policy's favour): capital costs of new schools, roads and water or sewer capacity are not counted, and borrowing is taken out of the spending base, so capital paid for with debt is outside the costs; state costs are not counted, so the state line leans high; one-time sales and income tax from construction is counted as wholly new, with no allowance for construction work it displaces; and one share new to the county is applied at the municipal and school levels too, although a move between two municipalities or school districts inside a county is new to the one it moves into, so municipal and school costs lean low in the default reading. Items that lean toward a lower net: average cost, no aid for a new pupil, construction value and the revenue left out. These items are not sized against each other, so no overall direction can be stated.",
+  "Persons and pupils per home are for occupied homes; the occupancy sensitivity applies the vacancy share. Transfer tax uses the owner turnover rate; the renter-turnover sensitivity is an upper bound.",
+  "The closure figures are a consistency check of the average existing home, not validation: they cannot detect errors in aid, attribution or average versus marginal cost.",
+  "Census of Governments figures: the U.S. Census Bureau is the source of the original data only; it has not sanctioned, conducted or reviewed this analysis.",
+  "The Census Bureau has not reviewed the individual unit data as separate time series, so caution must be exercised in their use and interpretation.",
+  "These data may contain high levels of non-sampling error (coverage, nonresponse, interpretation, recording and processing)."
+ ],
+ "closure": {
+  "levels": {
+   "county": null,
+   "municipality": {
+    "by_county": {
+     "11001": {
+      "cost_per_home": 29833,
+      "gap_over_all_revenue": -0.0227,
+      "gap_over_property_tax": -0.1536,
+      "property_tax_per_home": 4312,
+      "revenue_per_home": 29171
+     }
+    },
+    "counties": 1,
+    "gap_over_all_revenue": {
+     "county_gap_p10": -0.0227,
+     "county_gap_p50": -0.0227,
+     "county_gap_p90": -0.0227,
+     "statewide_gap_weighted_by_residents": -0.0227,
+     "within_tolerance": true
+    },
+    "gap_over_property_tax": {
+     "county_gap_p10": -0.1536,
+     "county_gap_p50": -0.1536,
+     "county_gap_p90": -0.1536,
+     "note": "reported only, no pass or fail",
+     "statewide_gap_weighted_by_residents": -0.1536
+    }
+   },
+   "school_district": null
+  },
+  "method": "Consistency check, not validation: it confirms that revenue and costs are assembled on one basis for the average existing home, and it cannot detect errors in aid, in attribution (who is new) or in average versus marginal cost. For each county and local level, with aid at its average on both sides (existing homes do receive aid): revenue = ACS median real estate taxes (B25103) times the level's share of property tax (for the municipality, plus the transfer tax on the median value B25077 at the owner turnover rate), plus other revenue with aid per resident times persons per home (all homes; schools: per pupil times pupils per home); cost = cost with aid per resident (or per pupil, residential share 1) times the same persons (or pupils). Two forms: gap over all revenue (tested against the tolerance in pipeline/fiscal_assumptions.yaml) and gap over property tax (reported, no pass or fail). Statewide gaps are weighted by residents.",
+  "tolerance_all_revenue_form": 0.25,
+  "what": "consistency check of the average existing home (not validation)"
+ },
+ "crosscheck_school_millage": null,
+ "decision": "D-354, revised by D-355 and D-356",
+ "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
+ "draws": 2000,
+ "formulas": {
+  "assessed_value": "Value on the tax roll = for a single-family home, the run's value of a new home in the county (ACS median value of homes built 2020 or later), drawn within its ACS margin; for other types, the construction value (the cost approach assessors use for new buildings).",
+  "construction_value": "Construction value per home = for single-family, 2 to 4 and 5 or more home buildings, the county's building permit valuation per home in one of the years 2020 to 2024 (drawn evenly between the lowest and highest year with enough homes; the state's when the county has too few); for a detached ADU, the model's California ADU cost per square foot times the benchmark's minimum ADU size times the county's single-family permit valuation per home divided by California's; other ADU types are the detached ADU cost times the model's cost ratio for the type.",
+  "fee_benchmark": "Fee benchmark only: the homes the cut adds pay the benchmark's fee after the cut (the benchmark's fee per home times one minus the cut share), and the fees given up on current-law homes = the cut per home times the current-law homes (drawn at the same point of their range), shown as a negative one-time amount to the municipality. These replace the fee line above, so fees are counted once.",
+  "fees": "Permit, connection and impact fees (one-time, municipality and its authorities) = the run's fee per new home in the county (the same figure the model uses), for single-family and multi-home buildings; no ADU fee sample is recorded, so ADU fees are left at zero.",
+  "homes_by_type": "Homes of each type in an area = the area's homes added over five years (one draw from the run's stored range) times the type's share of the scenario's homes.",
+  "income_tax_wages": "Income tax on construction wages (one-time) = construction value times the construction workers' wage share of construction value (Economic Census 2022: the general contractor's own construction workers at the low end, plus its trade subcontractors' at the high end) times the state income tax rate. Direct construction labour only: no multiplier and no spending by the workers.",
+  "net": "Net per year for a local level = its yearly revenue minus its yearly costs, level by level only. No state net is shown (state costs are not counted) and no net across levels is made; the stored sum across levels is labelled as not a budget result. One-time amounts are shown separately and are not added.",
+  "other_revenue": "Other revenue per year for a local level = the same residents (or pupils) times that level's non-property revenue per resident (or pupil) without aid: general revenue less property tax, transfer tax and intergovernmental aid (non-property taxes such as earned income and local services taxes, charges and miscellaneous revenue); for the county and municipality times the residential share. A new pupil brings no aid, as the state line assumes; the average-aid sensitivity adds it back.",
+  "property_tax": "Property tax per year for a level = value times the county's effective property tax rate (the run's rate: ACS median taxes paid divided by median value, drawn within its ACS margins) times that level's share of the property tax collected in the county (2022 Census of Governments: county government; cities and townships; school districts).",
+  "sales_tax_materials": "Sales and use tax on materials (one-time) = construction value times the materials share of construction value (Economic Census 2022, the general contractor's materials at the low end, plus its trade subcontractors' at the high end) times the state rate; a local rate where one applies, to its level.",
+  "school_costs": "School costs per year = public-school pupils of the homes (ACS pupils enrolled in public kindergarten to grade 12 per home of the type; the same new-resident rule) times the full district cost per pupil: general spending less net new borrowing, divided by pupils (Census of Governments spending; FY 2023 school finance pupils). No residential share is applied: every pupil lives in a home.",
+  "service_costs": "Service costs per year for the county and the municipality = residents of the homes (ACS persons per home of the type, built 2010 or later; for ADUs, homes of one bedroom or fewer in buildings of 1 to 4 homes), counted at the assumed share new to the county for reform-added homes (all of them for current-law homes and in the gross reading), times that level's cost per resident: the residential share times general spending less net new borrowing less intergovernmental aid, divided by residents (2022 Census of Governments). Aid and the spending it pays for are both left out. The residential share is residents over residents plus jobs.",
+  "state_line": "State: sales and use tax on materials, income tax on construction workers' wages and transfer tax on resales only. No yearly state cost: the school appropriation is fixed, so an added pupil costs the state almost nothing at the margin, and highways and other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are left out together.",
+  "state_total": "Statewide amounts = the state's homes added (one draw from the run's statewide range) times the average per-home amount across counties, each county weighted by its share of the scenario's median homes; county ranges come from each county's own homes range, so county ranges do not add up to the state range.",
+  "transfer_tax": "Realty transfer tax per year = value times the yearly share of homes that sell (ACS owner turnover) times the rate: the state rate to the state; the municipality's half of the local rate to the municipality. The school district's half is part of its other taxes and is counted in its other revenue per pupil, so it has no line of its own (no double counting)."
+ },
+ "inputs": "validation/fiscal/inputs_11.json",
+ "kinds": {
+  "annual_costs_at_build_out": "yearly costs once the five years' homes are all lived in",
+  "annual_net_by_level_at_build_out": "yearly revenue minus yearly costs, level by level; no net across levels is made",
+  "annual_revenue_at_build_out": "yearly revenue once the five years' homes are all lived in",
+  "costs_range_across_attribution_and_cost_basis": "statewide costs by level under gross and net-new attribution and average and marginal cost",
+  "gross_reading_annual_net_at_build_out": "yearly revenue minus yearly costs in the every-occupant-counted reading, local levels only, from the same draws (by_attribution/gross for the state, gross_reading for each county); no state net, no net across levels",
+  "one_time_five_year": "one-time amounts over the five years, from building the homes",
+  "sensitivities": "statewide revenue and costs under each labelled alternative reading",
+  "sum_across_levels_not_a_budget_result": "a sum across levels, stored for reference only: not a budget result"
+ },
+ "levels": {
+  "county": "the county government",
+  "municipality": "cities, boroughs and townships (and their authorities, for fees)",
+  "school_district": "the school districts",
+  "state": "the state government"
+ },
+ "not_available": [
+  "County local income tax on construction wages: The District of Columbia has no county or city level below it, so no local income tax is added; the District's own income tax is counted.",
+  "Local sales tax on materials: The District of Columbia has no county or city level below it, so no local sales tax is added; the District's own rate is counted as the state rate.",
+  "Local realty transfer tax on resales: The District of Columbia has no county or city level below it; its deed recordation and transfer taxes are counted once, as the District's tax.",
+  "School districts: the Census of Governments records no school district government in every county (schools there are run by the county, city or state), so school costs and revenue are inside the county or municipal figures per resident (or not counted, where the state runs the schools) and the school district level reads zero",
+  "ADU fees: no open fee sample for ADUs (left at zero)",
+  "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
+  "First sale of a new home: its transfer tax is not counted (resales only)",
+  "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
+  "Legislative district amounts: Washington, D.C. has no state legislature, so none are made"
+ ],
+ "parameters": [
+  {
+   "citation": "D.C. Code 47-1806.03 (rates, tax years after 2021), as published by the Office of Tax and Revenue; standard deduction for tax years 2026 to 2029 as stated in the Office of Tax and Revenue notice of October 1, 2026 tax changes",
+   "id": "personal_income_tax",
+   "income_basis": "ACS 2020-2024 5-year B19013 (median household income) and B11001 (married-couple share of households), county",
+   "label": "estimated",
+   "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Individual and Fiduciary Income Tax Rates page; Notice of October 1, 2026 tax changes, standard deduction)",
+   "value": {
+    "brackets": {
+     "joint": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ],
+     "single": [
+      [
+       10000,
+       0.04
+      ],
+      [
+       40000,
+       0.06
+      ],
+      [
+       60000,
+       0.065
+      ],
+      [
+       250000,
+       0.085
+      ],
+      [
+       500000,
+       0.0925
+      ],
+      [
+       1000000,
+       0.0975
+      ],
+      [
+       null,
+       0.1075
+      ]
+     ]
+    },
+    "exemption": {
+     "joint": 0,
+     "single": 0
+    },
+    "standard_deduction": {
+     "joint": 30000,
+     "single": 15000
+    }
+   },
+   "why": "The brackets and the 2026 standard deduction are the Office of Tax and Revenue's published figures (the brackets are the same for every filing status); the household the rate is worked out for (the county median household income, married couples filing jointly and other households singly, no dependents, standard deduction) is an assumption, applied to construction wages. No personal exemption is counted. Income tax credits are not counted, so the rate leans high for lower income households."
+  },
+  {
+   "citation": "D.C. Code 42-1103 (deed recordation tax) and 47-903 (deed transfer tax)",
+   "id": "realty_transfer_tax_state",
+   "label": "measured",
+   "note": "The deed recordation tax and the deed transfer tax, each 1.45 percent of the price for homes of $400,000 or more, 2.9 percent in all; homes under $400,000 pay 1.1 percent each, so the tax on them leans high. The first time buyer reduced recordation rate is not counted.",
+   "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Recorder of Deeds questions and answers)",
+   "value": 0.029
+  },
+  {
+   "citation": "D.C. Code 47-2002 (sales tax) and 47-2202 (use tax), as published by the Office of Tax and Revenue",
+   "id": "sales_use_tax_state",
+   "label": "measured",
+   "note": "The 7 percent rate in force from October 1, 2027 is used, as it covers most of the model's years; before then the rate is 6 percent, so the first year leans high. Applied to building materials as for the other states; District guidance on how contractors are taxed on materials was not read. The District has no local sales tax below it.",
+   "source": "fiscal_dc_tax_rates (District of Columbia Office of Tax and Revenue, Notice of October 1, 2026 tax changes)",
+   "value": 0.07
+  },
+  {
+   "est": 2.55204,
+   "id": "persons_per_home_sf",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.11879,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.30239,
+   "id": "pupils_per_home_sf",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.05786,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 1.83979,
+   "id": "persons_per_home_mm",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.16078,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.27336,
+   "id": "pupils_per_home_mm",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.09821,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 1.50112,
+   "id": "persons_per_home_mf",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.02486,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.08959,
+   "id": "pupils_per_home_mf",
+   "label": "measured",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.01361,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 1.45221,
+   "id": "persons_per_home_adu_proxy",
+   "label": "estimated",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.04135,
+   "source": "fiscal_acs_pums",
+   "why": "ACS has no ADU code: homes of one bedroom or fewer in buildings of 1 to 4 homes stand in"
+  },
+  {
+   "est": 0.08125,
+   "id": "pupils_per_home_adu_proxy",
+   "label": "estimated",
+   "range": "normal, estimate and replicate-weight standard error",
+   "se": 0.02037,
+   "source": "fiscal_acs_pums",
+   "why": "ACS has no ADU code: homes of one bedroom or fewer in buildings of 1 to 4 homes stand in"
+  },
+  {
+   "est": 0.09264,
+   "id": "owner_turnover_per_year",
+   "label": "measured",
+   "note": "share of owner homes whose householder moved in within 12 months; used for rental buildings too (assumed: no open sales-rate series for rental buildings)",
+   "se": 0.00592,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "id": "materials_share_mf",
+   "label": "measured",
+   "naics": "236116",
+   "range": {
+    "high": 0.3265,
+    "low": 0.3265
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "id": "construction_wage_share_mf",
+   "label": "measured",
+   "naics": "236116",
+   "range": {
+    "high": 0.06001,
+    "low": 0.06001
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "id": "materials_share_remodel",
+   "label": "measured",
+   "naics": "236118",
+   "range": {
+    "high": 0.43318,
+    "low": 0.43318
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "id": "construction_wage_share_remodel",
+   "label": "measured",
+   "naics": "236118",
+   "range": {
+    "high": 0.10402,
+    "low": 0.10402
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "id": "materials_share_sf",
+   "label": "measured",
+   "naics": "236115",
+   "range": {
+    "high": 0.35438,
+    "low": 0.22773
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "id": "construction_wage_share_sf",
+   "label": "measured",
+   "naics": "236115",
+   "range": {
+    "high": 0.2299,
+    "low": 0.14732
+   },
+   "source": "census_econ_census_construction (2022 Economic Census)"
+  },
+  {
+   "distribution": {
+    "max": 330,
+    "min": 250,
+    "mode": 305,
+    "type": "triangular"
+   },
+   "id": "adu_all_in_cost_per_sqft_ca",
+   "label": "measured",
+   "source": "assumptions/scenarios.yaml (the model's own assumption, read unchanged)",
+   "value": 305
+  },
+  {
+   "distribution": {
+    "type": "fixed"
+   },
+   "id": "adu_min_size_sqft",
+   "label": "assumed",
+   "source": "assumptions/benchmarks.yaml (the model's own assumption, read unchanged)",
+   "value": 600
+  },
+  {
+   "distribution": {
+    "max": 1.0,
+    "min": 0.7,
+    "mode": 0.83,
+    "type": "triangular"
+   },
+   "id": "adu_types_cost_ratio_attached",
+   "label": "estimated",
+   "source": "assumptions/scenarios.yaml (the model's own assumption, read unchanged)",
+   "value": 0.83
+  },
+  {
+   "distribution": {
+    "max": 0.85,
+    "min": 0.45,
+    "mode": 0.63,
+    "type": "triangular"
+   },
+   "id": "adu_types_cost_ratio_garage",
+   "label": "estimated",
+   "source": "assumptions/scenarios.yaml (the model's own assumption, read unchanged)",
+   "value": 0.63
+  },
+  {
+   "distribution": {
+    "max": 0.8,
+    "min": 0.4,
+    "mode": 0.58,
+    "type": "triangular"
+   },
+   "id": "adu_types_cost_ratio_interior",
+   "label": "estimated",
+   "source": "assumptions/scenarios.yaml (the model's own assumption, read unchanged)",
+   "value": 0.58
+  },
+  {
+   "applies_to": "county, municipal and school costs and per-resident revenue of the residents and pupils of reform-added homes only; current-law homes are counted gross (D-356); the gross reading is stored beside it for every local level",
+   "distribution": {
+    "max": 0.8,
+    "min": 0.3,
+    "mode": 0.5,
+    "type": "triangular"
+   },
+   "id": "new_resident_share_local",
+   "label": "assumed",
+   "source": "pipeline/fiscal_assumptions.yaml",
+   "why": "Moving-chain research finds that the people who move into new homes mostly already live in the area, and that each move frees a home for someone else until the chain ends with a newcomer, a newly formed household or a vacancy (Mast 2023, Journal of Urban Economics 133:103383; Bratu, Harjunen and Saarimaa 2023, Journal of Urban Economics 133:103528; both in validation/evidence/k12_w6_rent_price.json). Neither reports the share of a chain that ends in a resident new to a county, so the range is assumed: the costs of residents already in the county were already being paid. The gross figure (share 1) is kept beside it as an upper bound on costs. The sign of a local net can turn on this share: a net that is positive over the assumed range can be negative at share 1. Nets at single shares inside the range are not stored. The same share is applied at the municipal and school levels, although a move between two municipalities or school districts inside one county is new to the one it moves into, so those costs lean low in the default reading."
+  },
+  {
+   "applies_to": "state lines that depend on residents (none under the chosen state treatment, so it changes no amount; kept for the offset reading)",
+   "distribution": {
+    "max": 0.5,
+    "min": 0.1,
+    "mode": 0.26,
+    "type": "triangular"
+   },
+   "id": "new_resident_share_state",
+   "label": "assumed",
+   "source": "pipeline/fiscal_assumptions.yaml",
+   "why": "The mode is the measured first link of the chain (ACS PUMS: residents of homes built 2020 or later who moved in the last year and lived in another state or abroad a year earlier; validation/fiscal/inputs_<fips>.json); the chain's later links are mostly within the state, so the range runs below and above it. Assumed."
+  },
+  {
+   "applies_to": "the marginal-cost sensitivity only (school costs)",
+   "distribution": {
+    "max": 0.75,
+    "min": 0.25,
+    "type": "uniform"
+   },
+   "id": "school_marginal_share",
+   "label": "assumed",
+   "source": "pipeline/fiscal_assumptions.yaml",
+   "why": "Where enrollment is falling, an added pupil fills an existing seat and classroom, so the added cost is a share of average spending per pupil (instruction materials, aides, transport) rather than all of it. No Pennsylvania estimate was found; the range is assumed and wide. Applied in every county because county enrollment trends were not fetched."
+  },
+  {
+   "est": 0.48726,
+   "id": "movers_into_homes_built_2020_on_from_another_state",
+   "label": "measured",
+   "note": "reference point for new_resident_share_state (first link of the chain only)",
+   "se": 0.05697,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.06917,
+   "id": "vacant_share_sf",
+   "label": "measured",
+   "note": "occupancy sensitivity only",
+   "se": 0.01921,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.14522,
+   "id": "vacant_share_mm",
+   "label": "measured",
+   "note": "occupancy sensitivity only",
+   "se": 0.038,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.11078,
+   "id": "vacant_share_mf",
+   "label": "measured",
+   "note": "occupancy sensitivity only",
+   "se": 0.00912,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.16651,
+   "id": "vacant_share_adu_proxy",
+   "label": "measured",
+   "note": "occupancy sensitivity only",
+   "se": 0.01575,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "est": 0.28737,
+   "id": "renter_turnover_per_year",
+   "label": "measured",
+   "note": "renter-turnover sensitivity only (an upper bound)",
+   "se": 0.00679,
+   "source": "fiscal_acs_pums"
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_cost_aid_fixed",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "dollars per resident per year",
+   "value": 9675.61
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_cost_marginal",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "dollars per resident per year",
+   "value": 4299.21
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_cost_with_aid",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "dollars per resident per year",
+   "value": 15398.82
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_other_revenue_aid_fixed",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "dollars per resident per year",
+   "value": 7108.06
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_other_revenue_with_aid",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "dollars per resident per year",
+   "value": 12831.26
+  },
+  {
+   "basis": "residents-weighted average of the county values the calculation uses (pipeline/fiscal.py per_unit_terms)",
+   "id": "municipality_residential_share",
+   "label": "estimated",
+   "source": "fiscal_cog_finance_2022; fiscal_school_finance_2023; fiscal_cbp_jobs",
+   "units": "share",
+   "value": 0.55
+  },
+  {
+   "id": "county_effective_property_tax_rate",
+   "label": "measured",
+   "range": "normal, the run's rate with the ACS margins of B25103 and B25077",
+   "source": "the run's value_gap/counties/*/property_tax_rate/pooled; fiscal_acs5_values"
+  },
+  {
+   "id": "county_new_home_value",
+   "label": "measured",
+   "range": "normal, the run's value with the ACS margin of B25107_002; counties without it use the widest relative margin in the state (0.0560, estimated)",
+   "source": "the run's value_gap/counties/*/market_value_new_home; fiscal_acs5_values"
+  },
+  {
+   "id": "county_construction_value_per_home",
+   "label": "measured",
+   "range": "uniform between the lowest and highest year 2020-2024 with at least 10 homes; the state's years otherwise",
+   "source": "fiscal_bps_valuation"
+  },
+  {
+   "id": "county_fee_per_home",
+   "label": "estimated",
+   "range": "the run's P10, P50 and P90",
+   "source": "the run's fee_companion_documented_fees/fee_level_by_county (E-101 pooled fee prior)"
+  },
+  {
+   "id": "adu_fee_per_home",
+   "label": "assumed",
+   "value": 0,
+   "why": "no Pennsylvania ADU fee sample; left at zero, so fee revenue leans low for ADU scenarios"
+  },
+  {
+   "id": "county_property_tax_shares_by_level",
+   "label": "measured",
+   "source": "fiscal_cog_finance_2022 (item T01 by type of government)"
+  },
+  {
+   "id": "state_yearly_costs",
+   "label": "assumed",
+   "value": 0,
+   "why": "the state's school appropriation is fixed and its other services are paid by fuel taxes, registrations and residents' income and sales taxes, which are left out together (D-355)"
+  },
+  {
+   "id": "homes_added",
+   "label": "estimated",
+   "source": "the published run (homes_source of each scenario)"
+  }
+ ],
+ "scenarios": {
+  "adu_benchmark": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 196654,
+        "p50": 508403,
+        "p90": 1234462
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -193838,
+       "p50": -71391,
+       "p90": -24237
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 169977,
+        "p50": 434533,
+        "p90": 1046596
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 10977,
+        "p50": 27631,
+        "p90": 65982
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 382973,
+        "p50": 951825,
+        "p90": 2283315
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -461824,
+        "p50": -192357,
+        "p90": -76815
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 305367,
+        "p50": 760013,
+        "p90": 1823316
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10977,
+        "p50": 27631,
+        "p90": 65982
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 27,
+      "p50": 67,
+      "p90": 162
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 125706,
+        "p50": 327876,
+        "p90": 756497
+       }
+      }
+     }
+    }
+   },
+   "fee_treatment": "documented",
+   "home_mix": {
+    "rule": "adu_detached",
+    "statewide": {
+     "adu_detached": 1.0
+    }
+   },
+   "homes_source": {
+    "county_pointer": "/run_scenarios/adu_benchmark/counties",
+    "file": "validation/fiscal/inputs_11.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/run_scenarios/adu_benchmark/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "adu_benchmark",
+   "label": "ADU benchmark: homes added relative to current law",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 190388,
+       "p50": 506881,
+       "p90": 1293728
+      },
+      "total": {
+       "p10": 190388,
+       "p50": 506881,
+       "p90": 1293728
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 190388,
+      "p50": 506881,
+      "p90": 1293728
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -201158,
+      "p50": -72101,
+      "p90": -23771
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 5521,
+       "p50": 7380,
+       "p90": 9568
+      },
+      "revenue": {
+       "p10": 4931,
+       "p50": 6309,
+       "p90": 7911
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 363,
+       "p50": 409,
+       "p90": 452
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 139866,
+       "p50": 372373,
+       "p90": 950419
+      },
+      "property_tax": {
+       "p10": 23683,
+       "p50": 60652,
+       "p90": 147014
+      },
+      "total": {
+       "p10": 165467,
+       "p50": 438768,
+       "p90": 1094643
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 10756,
+       "p50": 28150,
+       "p90": 68005
+      },
+      "total": {
+       "p10": 10756,
+       "p50": 28150,
+       "p90": 68005
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 177100,
+      "p50": 465923,
+      "p90": 1161670
+     }
+    },
+    "by_attribution": {
+     "default": "net_new",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 375730,
+        "p50": 950451,
+        "p90": 2284609
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -467721,
+        "p50": -192700,
+        "p90": -76132
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 298851,
+        "p50": 758739,
+        "p90": 1821828
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "net_new": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 190388,
+        "p50": 506881,
+        "p90": 1293728
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 165467,
+        "p50": 438768,
+        "p90": 1094643
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 190388,
+        "p50": 506881,
+        "p90": 1293728
+       },
+       "gross, average cost": {
+        "p10": 375730,
+        "p50": 950451,
+        "p90": 2284609
+       },
+       "gross, marginal cost": {
+        "p10": 166950,
+        "p50": 422318,
+        "p90": 1015130
+       },
+       "net-new, marginal cost": {
+        "p10": 84596,
+        "p50": 225225,
+        "p90": 574848
+       }
+      },
+      "highest_p90": 2284609,
+      "lowest_p10": 84596,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 27,
+     "p50": 67,
+     "p90": 162
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 42385,
+       "p50": 111767,
+       "p90": 275260
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 81215,
+       "p50": 213247,
+       "p90": 531246
+      },
+      "total": {
+       "p10": 126111,
+       "p50": 322568,
+       "p90": 793114
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 126111,
+      "p50": 322568,
+      "p90": 793114
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 303004,
+        "p50": 806706,
+        "p90": 2058978
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 279170,
+        "p50": 739386,
+        "p90": 1858064
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 375730,
+        "p50": 950451,
+        "p90": 2284609
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 298851,
+        "p50": 758739,
+        "p90": 1821828
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 166950,
+        "p50": 422318,
+        "p90": 1015130
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 298851,
+        "p50": 758739,
+        "p90": 1821828
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 84596,
+        "p50": 225225,
+        "p90": 574848
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 165467,
+        "p50": 438768,
+        "p90": 1094643
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 190388,
+        "p50": 506881,
+        "p90": 1293728
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 205275,
+        "p50": 542111,
+        "p90": 1345310
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 29024,
+        "p50": 75962,
+        "p90": 183509
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 159381,
+        "p50": 422936,
+        "p90": 1080560
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 141613,
+        "p50": 376239,
+        "p90": 936219
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 190388,
+        "p50": 506881,
+        "p90": 1293728
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 165467,
+        "p50": 438768,
+        "p90": 1094643
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 10756,
+        "p50": 28150,
+        "p90": 68005
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 126111,
+        "p50": 322568,
+        "p90": 793114
+       }
+      }
+     }
+    }
+   }
+  },
+  "current_law": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 85658754,
+        "p50": 157704890,
+        "p90": 276304836
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -56215039,
+       "p50": -32054902,
+       "p90": -17602220
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 68427631,
+        "p50": 125551119,
+        "p90": 220482881
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 2438803,
+        "p50": 4461924,
+        "p90": 7742963
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 85658754,
+        "p50": 157704890,
+        "p90": 276304836
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -56215039,
+        "p50": -32054902,
+        "p90": -17602220
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68427631,
+        "p50": 125551119,
+        "p90": 220482881
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2438803,
+        "p50": 4461924,
+        "p90": 7742963
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 5708,
+      "p50": 10380,
+      "p90": 18325
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 21027470,
+        "p50": 38684829,
+        "p90": 66859300
+       }
+      }
+     }
+    }
+   },
+   "fee_treatment": "documented",
+   "home_mix": {
+    "rule": "bps",
+    "statewide": {
+     "mf": 0.9352,
+     "mm": 0.0145,
+     "sf": 0.0503
+    }
+   },
+   "homes_source": {
+    "county_pointer": "validation/fiscal/inputs_<fips>.json /counties/<geoid>/current_law_homes_five_year",
+    "file": "docs/generated/runs/dc.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/baseline/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "current_law",
+   "label": "Current law: every new home permitted over five years",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 86395020,
+       "p50": 157217567,
+       "p90": 275762811
+      },
+      "total": {
+       "p10": 86395020,
+       "p50": 157217567,
+       "p90": 275762811
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 86395020,
+      "p50": 157217567,
+      "p90": 275762811
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -56076814,
+      "p50": -32071272,
+      "p90": -17545186
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 14709,
+       "p50": 15084,
+       "p90": 15463
+      },
+      "revenue": {
+       "p10": 11719,
+       "p50": 12013,
+       "p90": 12303
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 384,
+       "p50": 425,
+       "p90": 469
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 63468919,
+       "p50": 115497733,
+       "p90": 202585374
+      },
+      "property_tax": {
+       "p10": 5276183,
+       "p50": 9742865,
+       "p90": 16907516
+      },
+      "total": {
+       "p10": 68850751,
+       "p50": 125379651,
+       "p90": 219451751
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 2430693,
+       "p50": 4504987,
+       "p90": 7792393
+      },
+      "total": {
+       "p10": 2430693,
+       "p50": 4504987,
+       "p90": 7792393
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 71337414,
+      "p50": 129924024,
+      "p90": 226989151
+     }
+    },
+    "by_attribution": {
+     "default": "gross",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -56076814,
+        "p50": -32071272,
+        "p90": -17545186
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68850751,
+        "p50": 125379651,
+        "p90": 219451751
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "net_new": "not applied: current-law homes are not reform-added homes, so every resident is counted (gross)",
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "gross, average cost": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "gross, marginal cost": {
+        "p10": 38388281,
+        "p50": 69857177,
+        "p90": 122530909
+       },
+       "net-new, marginal cost": {
+        "p10": 38388281,
+        "p50": 69857177,
+        "p90": 122530909
+       }
+      },
+      "highest_p90": 275762811,
+      "lowest_p10": 38388281,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 5708,
+     "p50": 10380,
+     "p90": 18325
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 3162863,
+       "p50": 5785441,
+       "p90": 10112760
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 17494699,
+       "p50": 32771391,
+       "p90": 56621362
+      },
+      "total": {
+       "p10": 20630951,
+       "p50": 38642311,
+       "p90": 66737809
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 20630951,
+      "p50": 38642311,
+      "p90": 66737809
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 137498389,
+        "p50": 250213058,
+        "p90": 438878793
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 119950721,
+        "p50": 218546142,
+        "p90": 382424165
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68850751,
+        "p50": 125379651,
+        "p90": 219451751
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 38388281,
+        "p50": 69857177,
+        "p90": 122530909
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68850751,
+        "p50": 125379651,
+        "p90": 219451751
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 38388281,
+        "p50": 69857177,
+        "p90": 122530909
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68850751,
+        "p50": 125379651,
+        "p90": 219451751
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 76078715,
+        "p50": 138335688,
+        "p90": 241934151
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 5674389,
+        "p50": 10475399,
+        "p90": 18120584
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 76987028,
+        "p50": 140706185,
+        "p90": 245492539
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 62054843,
+        "p50": 113222356,
+        "p90": 197239419
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 2430693,
+        "p50": 4504987,
+        "p90": 7792393
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 86395020,
+        "p50": 157217567,
+        "p90": 275762811
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 68850751,
+        "p50": 125379651,
+        "p90": 219451751
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 6443962,
+        "p50": 11911096,
+        "p90": 20556582
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 20630951,
+        "p50": 38642311,
+        "p90": 66737809
+       }
+      }
+     }
+    }
+   }
+  },
+  "fee_benchmark": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 2615691,
+        "p50": 8247036,
+        "p90": 21074037
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -3332010,
+       "p50": -1184108,
+       "p90": -342371
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 2232826,
+        "p50": 7014662,
+        "p90": 17887413
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 146146,
+        "p50": 439524,
+        "p90": 1093573
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 4984011,
+        "p50": 15220050,
+        "p90": 39143110
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -7965005,
+        "p50": -3123251,
+        "p90": -1023193
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 3991804,
+        "p50": 12145473,
+        "p90": 31196797
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 146146,
+        "p50": 439524,
+        "p90": 1093573
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 333,
+      "p50": 1007,
+      "p90": 2599
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 1225956,
+        "p50": 3771077,
+        "p90": 9515910
+       }
+      }
+     }
+    }
+   },
+   "fee_benchmark": {
+    "after": 25000.0,
+    "before": 50000,
+    "saving": 25000
+   },
+   "fee_treatment": "benchmark_cut",
+   "home_mix": {
+    "rule": "bps",
+    "statewide": {
+     "mf": 0.9352,
+     "mm": 0.0145,
+     "sf": 0.0503
+    }
+   },
+   "homes_source": {
+    "county_pointer": "/run_scenarios/fee_benchmark/counties",
+    "file": "validation/fiscal/inputs_11.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/run_scenarios/fee_benchmark/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "fee_benchmark",
+   "label": "Fee benchmark: homes added relative to current law",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 2588952,
+       "p50": 8234212,
+       "p90": 22662234
+      },
+      "total": {
+       "p10": 2588952,
+       "p50": 8234212,
+       "p90": 22662234
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 2588952,
+      "p50": 8234212,
+      "p90": 22662234
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -3566185,
+      "p50": -1187345,
+      "p90": -344410
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 5917,
+       "p50": 7918,
+       "p90": 10252
+      },
+      "revenue": {
+       "p10": 5276,
+       "p50": 6745,
+       "p90": 8459
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 384,
+       "p50": 425,
+       "p90": 469
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 1901938,
+       "p50": 6049151,
+       "p90": 16648500
+      },
+      "property_tax": {
+       "p10": 308867,
+       "p50": 957173,
+       "p90": 2475342
+      },
+      "total": {
+       "p10": 2209417,
+       "p50": 7039777,
+       "p90": 19033951
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 140958,
+       "p50": 437931,
+       "p90": 1152640
+      },
+      "total": {
+       "p10": 140958,
+       "p50": 437931,
+       "p90": 1152640
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 2339688,
+      "p50": 7496529,
+      "p90": 20159326
+     }
+    },
+    "by_attribution": {
+     "default": "net_new",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 4991535,
+        "p50": 15372422,
+        "p90": 39811621
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -8130708,
+        "p50": -3133328,
+        "p90": -1018343
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 3975994,
+        "p50": 12251147,
+        "p90": 31615819
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "net_new": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2588952,
+        "p50": 8234212,
+        "p90": 22662234
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2209417,
+        "p50": 7039777,
+        "p90": 19033951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 2588952,
+        "p50": 8234212,
+        "p90": 22662234
+       },
+       "gross, average cost": {
+        "p10": 4991535,
+        "p50": 15372422,
+        "p90": 39811621
+       },
+       "gross, marginal cost": {
+        "p10": 2217911,
+        "p50": 6830496,
+        "p90": 17689674
+       },
+       "net-new, marginal cost": {
+        "p10": 1150361,
+        "p50": 3658744,
+        "p90": 10069611
+       }
+      },
+      "highest_p90": 39811621,
+      "lowest_p10": 1150361,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 333,
+     "p50": 1007,
+     "p90": 2599
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "fees_given_up_on_current_law_homes": {
+       "p10": -458125625,
+       "p50": -259500602,
+       "p90": -142708412
+      },
+      "total": {
+       "p10": -458125625,
+       "p50": -259500602,
+       "p90": -142708412
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 186836,
+       "p50": 566381,
+       "p90": 1477323
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 1037457,
+       "p50": 3200701,
+       "p90": 8349593
+      },
+      "total": {
+       "p10": 1224263,
+       "p50": 3768055,
+       "p90": 9807268
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": -448625161,
+      "p50": -255611631,
+      "p90": -141526742
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 4120339,
+        "p50": 13104816,
+        "p90": 36067133
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 3738782,
+        "p50": 11879125,
+        "p90": 32429806
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 4991535,
+        "p50": 15372422,
+        "p90": 39811621
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 3975994,
+        "p50": 12251147,
+        "p90": 31615819
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2217911,
+        "p50": 6830496,
+        "p90": 17689674
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 3975994,
+        "p50": 12251147,
+        "p90": 31615819
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1150361,
+        "p50": 3658744,
+        "p90": 10069611
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2209417,
+        "p50": 7039777,
+        "p90": 19033951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2588952,
+        "p50": 8234212,
+        "p90": 22662234
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2612066,
+        "p50": 8310028,
+        "p90": 22308849
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 328840,
+        "p50": 1025359,
+        "p90": 2691983
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2303998,
+        "p50": 7317344,
+        "p90": 20077864
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2002797,
+        "p50": 6387177,
+        "p90": 17245721
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 140958,
+        "p50": 437931,
+        "p90": 1152640
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2588952,
+        "p50": 8234212,
+        "p90": 22662234
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2209417,
+        "p50": 7039777,
+        "p90": 19033951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 378942,
+        "p50": 1161378,
+        "p90": 3019222
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -458125625,
+        "p50": -259500602,
+        "p90": -142708412
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 1224263,
+        "p50": 3768055,
+        "p90": 9807268
+       }
+      }
+     }
+    }
+   }
+  },
+  "missing_middle_benchmark": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 193197,
+        "p50": 1048953,
+        "p90": 2651788
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -501012,
+       "p50": -185425,
+       "p90": -32900
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 160693,
+        "p50": 860132,
+        "p90": 2148481
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 7995,
+        "p50": 41263,
+        "p90": 100147
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 393142,
+        "p50": 2017576,
+        "p90": 4898201
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -1079840,
+        "p50": -445429,
+        "p90": -86362
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 306686,
+        "p50": 1572119,
+        "p90": 3822096
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 7995,
+        "p50": 41263,
+        "p90": 100147
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 22,
+      "p50": 112,
+      "p90": 276
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 78391,
+        "p50": 408955,
+        "p90": 985095
+       }
+      }
+     }
+    }
+   },
+   "fee_treatment": "documented",
+   "home_mix": {
+    "rule": "mm",
+    "statewide": {
+     "mm": 1.0
+    }
+   },
+   "homes_source": {
+    "county_pointer": "/run_scenarios/missing_middle_benchmark/counties",
+    "file": "validation/fiscal/inputs_11.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/run_scenarios/missing_middle_benchmark/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "missing_middle_benchmark",
+   "label": "Missing-middle benchmark: homes added relative to current law",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 207381,
+       "p50": 1052545,
+       "p90": 2841575
+      },
+      "total": {
+       "p10": 207381,
+       "p50": 1052545,
+       "p90": 2841575
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 207381,
+      "p50": 1052545,
+      "p90": 2841575
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -535006,
+      "p50": -182993,
+      "p90": -36209
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 6830,
+       "p50": 9343,
+       "p90": 12231
+      },
+      "revenue": {
+       "p10": 5826,
+       "p50": 7648,
+       "p90": 9801
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 321,
+       "p50": 365,
+       "p90": 415
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 152350,
+       "p50": 773238,
+       "p90": 2087524
+      },
+      "property_tax": {
+       "p10": 17809,
+       "p50": 89224,
+       "p90": 229386
+      },
+      "total": {
+       "p10": 172850,
+       "p50": 866520,
+       "p90": 2296944
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 8211,
+       "p50": 41539,
+       "p90": 105477
+      },
+      "total": {
+       "p10": 8211,
+       "p50": 41539,
+       "p90": 105477
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 181293,
+      "p50": 909376,
+      "p90": 2389533
+     }
+    },
+    "by_attribution": {
+     "default": "net_new",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 397152,
+        "p50": 2014639,
+        "p90": 5116046
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -1137758,
+        "p50": -444884,
+        "p90": -87654
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 310189,
+        "p50": 1572110,
+        "p90": 3987491
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "net_new": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 207381,
+        "p50": 1052545,
+        "p90": 2841575
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 172850,
+        "p50": 866520,
+        "p90": 2296944
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 207381,
+        "p50": 1052545,
+        "p90": 2841575
+       },
+       "gross, average cost": {
+        "p10": 397152,
+        "p50": 2014639,
+        "p90": 5116046
+       },
+       "gross, marginal cost": {
+        "p10": 176468,
+        "p50": 895174,
+        "p90": 2273235
+       },
+       "net-new, marginal cost": {
+        "p10": 92146,
+        "p50": 467682,
+        "p90": 1262610
+       }
+      },
+      "highest_p90": 5116046,
+      "lowest_p10": 92146,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 22,
+     "p50": 112,
+     "p90": 276
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 10218,
+       "p50": 51394,
+       "p90": 131343
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 69537,
+       "p50": 349742,
+       "p90": 893810
+      },
+      "total": {
+       "p10": 79755,
+       "p50": 401136,
+       "p90": 1025153
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 79755,
+      "p50": 401136,
+      "p90": 1025153
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 330048,
+        "p50": 1675134,
+        "p90": 4522391
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 295284,
+        "p50": 1488074,
+        "p90": 3977805
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 397152,
+        "p50": 2014639,
+        "p90": 5116046
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 310189,
+        "p50": 1572110,
+        "p90": 3987491
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 176468,
+        "p50": 895174,
+        "p90": 2273235
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 310189,
+        "p50": 1572110,
+        "p90": 3987491
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 92146,
+        "p50": 467682,
+        "p90": 1262610
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 172850,
+        "p50": 866520,
+        "p90": 2296944
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 207381,
+        "p50": 1052545,
+        "p90": 2841575
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 202767,
+        "p50": 1019686,
+        "p90": 2680368
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 22157,
+        "p50": 112091,
+        "p90": 284626
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 178006,
+        "p50": 905804,
+        "p90": 2424577
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 148660,
+        "p50": 754239,
+        "p90": 1985594
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 8211,
+        "p50": 41539,
+        "p90": 105477
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 207381,
+        "p50": 1052545,
+        "p90": 2841575
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 172850,
+        "p50": 866520,
+        "p90": 2296944
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 25492,
+        "p50": 128053,
+        "p90": 325382
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 79755,
+        "p50": 401136,
+        "p90": 1025153
+       }
+      }
+     }
+    }
+   }
+  },
+  "parking_benchmark": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 610723,
+        "p50": 2998122,
+        "p90": 13071171
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -2031241,
+       "p50": -453036,
+       "p90": -80773
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 529552,
+        "p50": 2559247,
+        "p90": 11077805
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 32698,
+        "p50": 153529,
+        "p90": 691665
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1175362,
+        "p50": 5310708,
+        "p90": 24582668
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -4984324,
+        "p50": -1093501,
+        "p90": -238674
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 934985,
+        "p50": 4207552,
+        "p90": 19632407
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 32698,
+        "p50": 153529,
+        "p90": 691665
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 78,
+      "p50": 346,
+      "p90": 1626
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 285241,
+        "p50": 1302755,
+        "p90": 6003134
+       }
+      }
+     }
+    }
+   },
+   "fee_treatment": "documented",
+   "home_mix": {
+    "rule": "bps",
+    "statewide": {
+     "mf": 0.9352,
+     "mm": 0.0145,
+     "sf": 0.0503
+    }
+   },
+   "homes_source": {
+    "county_pointer": "/run_scenarios/parking_benchmark/counties",
+    "file": "validation/fiscal/inputs_11.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/run_scenarios/parking_benchmark/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "parking_benchmark",
+   "label": "Parking benchmark: homes added relative to current law",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 631860,
+       "p50": 3047093,
+       "p90": 14139259
+      },
+      "total": {
+       "p10": 631860,
+       "p50": 3047093,
+       "p90": 14139259
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 631860,
+      "p50": 3047093,
+      "p90": 14139259
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -2179368,
+      "p50": -449881,
+      "p90": -87745
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 5917,
+       "p50": 7918,
+       "p90": 10252
+      },
+      "revenue": {
+       "p10": 5276,
+       "p50": 6745,
+       "p90": 8459
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 384,
+       "p50": 425,
+       "p90": 469
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 464187,
+       "p50": 2238505,
+       "p90": 10387213
+      },
+      "property_tax": {
+       "p10": 73079,
+       "p50": 329635,
+       "p90": 1553641
+      },
+      "total": {
+       "p10": 534373,
+       "p50": 2586147,
+       "p90": 12072986
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 33363,
+       "p50": 153556,
+       "p90": 722499
+      },
+      "total": {
+       "p10": 33363,
+       "p50": 153556,
+       "p90": 722499
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 566400,
+      "p50": 2735620,
+      "p90": 12751594
+     }
+    },
+    "by_attribution": {
+     "default": "net_new",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1189099,
+        "p50": 5315049,
+        "p90": 24770096
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -5058761,
+        "p50": -1092085,
+        "p90": -241405
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 946405,
+        "p50": 4225449,
+        "p90": 19737232
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "net_new": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 631860,
+        "p50": 3047093,
+        "p90": 14139259
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 534373,
+        "p50": 2586147,
+        "p90": 12072986
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 631860,
+        "p50": 3047093,
+        "p90": 14139259
+       },
+       "gross, average cost": {
+        "p10": 1189099,
+        "p50": 5315049,
+        "p90": 24770096
+       },
+       "gross, marginal cost": {
+        "p10": 528358,
+        "p50": 2361659,
+        "p90": 11006206
+       },
+       "net-new, marginal cost": {
+        "p10": 280757,
+        "p50": 1353928,
+        "p90": 6282560
+       }
+      },
+      "highest_p90": 24770096,
+      "lowest_p10": 280757,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 78,
+     "p50": 346,
+     "p90": 1627
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 43955,
+       "p50": 197975,
+       "p90": 927671
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 245093,
+       "p50": 1107561,
+       "p90": 5219769
+      },
+      "total": {
+       "p10": 287887,
+       "p50": 1305132,
+       "p90": 6150350
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 287887,
+      "p50": 1305132,
+      "p90": 6150350
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1005610,
+        "p50": 4849474,
+        "p90": 22502748
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 908916,
+        "p50": 4382334,
+        "p90": 20338860
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1189099,
+        "p50": 5315049,
+        "p90": 24770096
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 946405,
+        "p50": 4225449,
+        "p90": 19737232
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 528358,
+        "p50": 2361659,
+        "p90": 11006206
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 946405,
+        "p50": 4225449,
+        "p90": 19737232
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 280757,
+        "p50": 1353928,
+        "p90": 6282560
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 534373,
+        "p50": 2586147,
+        "p90": 12072986
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 631860,
+        "p50": 3047093,
+        "p90": 14139259
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 628286,
+        "p50": 3024205,
+        "p90": 14076397
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 78002,
+        "p50": 358796,
+        "p90": 1686874
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 565673,
+        "p50": 2726750,
+        "p90": 12561229
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 485951,
+        "p50": 2331576,
+        "p90": 10951890
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 33363,
+        "p50": 153556,
+        "p90": 722499
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 631860,
+        "p50": 3047093,
+        "p90": 14139259
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 534373,
+        "p50": 2586147,
+        "p90": 12072986
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 88367,
+        "p50": 398422,
+        "p90": 1887540
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 287887,
+        "p50": 1305132,
+        "p90": 6150350
+       }
+      }
+     }
+    }
+   }
+  },
+  "tod_benchmark": {
+   "counties": {
+    "11001": {
+     "annual_costs_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 1400336,
+        "p50": 3085673,
+        "p90": 5151840
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      }
+     },
+     "annual_net_by_level_at_build_out": {
+      "county": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "municipality": {
+       "p10": -922287,
+       "p50": -488214,
+       "p90": -212249
+      },
+      "school_district": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "annual_revenue_at_build_out": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 1179120,
+        "p50": 2617654,
+        "p90": 4217466
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 65966,
+        "p50": 149154,
+        "p90": 216685
+       }
+      }
+     },
+     "gross_reading": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2763309,
+        "p50": 6291406,
+        "p90": 8886884
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -1885544,
+        "p50": -1333360,
+        "p90": -588440
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2183805,
+        "p50": 4950168,
+        "p90": 6992164
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 65966,
+        "p50": 149154,
+        "p90": 216685
+       }
+      }
+     },
+     "homes_five_year": {
+      "p10": 190,
+      "p50": 432,
+      "p90": 611
+     },
+     "name": "Washington  DC",
+     "one_time_five_year": {
+      "county": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "municipality": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "school_district": {
+       "total": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "state": {
+       "total": {
+        "p10": 651726,
+        "p50": 1472006,
+        "p90": 2103172
+       }
+      }
+     }
+    }
+   },
+   "fee_treatment": "documented",
+   "home_mix": {
+    "rule": "mf",
+    "statewide": {
+     "mf": 1.0
+    }
+   },
+   "homes_source": {
+    "county_pointer": "/run_scenarios/tod_benchmark/counties",
+    "file": "validation/fiscal/inputs_11.json",
+    "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
+    "pointer": "/run_scenarios/tod_benchmark/five_year_total",
+    "run_id": "cadd3d97ab49"
+   },
+   "key": "tod_benchmark",
+   "label": "Transit-oriented benchmark: homes added relative to current law",
+   "state": {
+    "annual_costs_at_build_out": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "services_for_residents": {
+       "p10": 1311300,
+       "p50": 3135614,
+       "p90": 5108745
+      },
+      "total": {
+       "p10": 1311300,
+       "p50": 3135614,
+       "p90": 5108745
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 1311300,
+      "p50": 3135614,
+      "p90": 5108745
+     }
+    },
+    "annual_net_by_level_at_build_out": {
+     "county": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     },
+     "municipality": {
+      "p10": -918275,
+      "p50": -493423,
+      "p90": -194285
+     },
+     "school_district": {
+      "p10": 0,
+      "p50": 0,
+      "p90": 0
+     }
+    },
+    "annual_per_home_by_level_at_build_out": {
+     "county": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "costs": {
+       "p10": 5687,
+       "p50": 7626,
+       "p90": 9864
+      },
+      "revenue": {
+       "p10": 4947,
+       "p50": 6366,
+       "p90": 8018
+      }
+     },
+     "school_district": {
+      "costs": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "revenue": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "note": "state revenue only: state costs are not counted",
+      "revenue": {
+       "p10": 315,
+       "p50": 351,
+       "p90": 389
+      }
+     }
+    },
+    "annual_revenue_at_build_out": {
+     "county": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "other_revenue_per_resident": {
+       "p10": 963329,
+       "p50": 2303536,
+       "p90": 3753070
+      },
+      "property_tax": {
+       "p10": 142540,
+       "p50": 328659,
+       "p90": 473296
+      },
+      "total": {
+       "p10": 1108622,
+       "p50": 2641180,
+       "p90": 4182722
+      }
+     },
+     "school_district": {
+      "property_tax": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      },
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "realty_transfer_tax_on_resales": {
+       "p10": 64099,
+       "p50": 147987,
+       "p90": 217369
+      },
+      "total": {
+       "p10": 64099,
+       "p50": 147987,
+       "p90": 217369
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 1171652,
+      "p50": 2794755,
+      "p90": 4397924
+     }
+    },
+    "by_attribution": {
+     "default": "net_new",
+     "gross": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2748439,
+        "p50": 6259380,
+        "p90": 8902870
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_net_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": -1897725,
+        "p50": -1328780,
+        "p90": -586972
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2165058,
+        "p50": 4927273,
+        "p90": 7002951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "net_new": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1311300,
+        "p50": 3135614,
+        "p90": 5108745
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1108622,
+        "p50": 2641180,
+        "p90": 4182722
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "note": "the net-new reading counts the assumed share of residents and pupils new to the county; the gross reading counts all of them and bounds costs from above"
+    },
+    "costs_range_across_attribution_and_cost_basis": {
+     "county": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "municipality": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 1311300,
+        "p50": 3135614,
+        "p90": 5108745
+       },
+       "gross, average cost": {
+        "p10": 2748439,
+        "p50": 6259380,
+        "p90": 8902870
+       },
+       "gross, marginal cost": {
+        "p10": 1221226,
+        "p50": 2781258,
+        "p90": 3955852
+       },
+       "net-new, marginal cost": {
+        "p10": 582656,
+        "p50": 1393261,
+        "p90": 2269991
+       }
+      },
+      "highest_p90": 8902870,
+      "lowest_p10": 582656,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "school_district": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     },
+     "state": {
+      "costs_by_reading": {
+       "default (net-new for reforms, gross for current law; average cost)": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, average cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "gross, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "net-new, marginal cost": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "highest_p90": 0,
+      "lowest_p10": 0,
+      "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"
+     }
+    },
+    "homes_five_year": {
+     "p10": 190,
+     "p50": 432,
+     "p90": 611
+    },
+    "one_time_five_year": {
+     "county": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "municipality": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "school_district": {
+      "total": {
+       "p10": 0,
+       "p50": 0,
+       "p90": 0
+      }
+     },
+     "state": {
+      "income_tax_on_construction_wages": {
+       "p10": 81499,
+       "p50": 187480,
+       "p90": 271612
+      },
+      "sales_use_tax_on_materials": {
+       "p10": 554614,
+       "p50": 1275835,
+       "p90": 1848369
+      },
+      "total": {
+       "p10": 636113,
+       "p50": 1463315,
+       "p90": 2119982
+      }
+     },
+     "sum_across_levels_not_a_budget_result": {
+      "p10": 636113,
+      "p50": 1463315,
+      "p90": 2119982
+     }
+    },
+    "sensitivities": {
+     "average_aid": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2086945,
+        "p50": 4990356,
+        "p90": 8130610
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1880695,
+        "p50": 4498897,
+        "p90": 7207709
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "changes": {
+       "aid": "average"
+      },
+      "label": "Aid at its average per resident and per pupil: school districts receive their average aid per pupil for each new pupil (as if aid grew with enrollment); county and municipal nets are unchanged, because their aid and the spending it pays for move together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "gross_attribution": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2748439,
+        "p50": 6259380,
+        "p90": 8902870
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2165058,
+        "p50": 4927273,
+        "p90": 7002951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "changes": {
+       "attribution": "gross"
+      },
+      "label": "Every resident and pupil counted as new to the place (share 1): the bound on costs, shown beside the default.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "gross_marginal": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1221226,
+        "p50": 2781258,
+        "p90": 3955852
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 2165058,
+        "p50": 4927273,
+        "p90": 7002951
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "changes": {
+       "attribution": "gross",
+       "cost_basis": "marginal"
+      },
+      "label": "Gross attribution and marginal cost together.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "marginal_cost": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 582656,
+        "p50": 1393261,
+        "p90": 2269991
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1108622,
+        "p50": 2641180,
+        "p90": 4182722
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "changes": {
+       "cost_basis": "marginal"
+      },
+      "label": "Marginal cost: county and municipal costs from current spending on corrections, fire, courts, health, highways, parks, police and public welfare less its aid-funded share (no capital, no central administration); school costs at an assumed marginal share of the full cost per pupil; aid not counted.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "multi_home_at_market_value": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1311300,
+        "p50": 3135614,
+        "p90": 5108745
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1349357,
+        "p50": 3220457,
+        "p90": 4970675
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 172967,
+        "p50": 399337,
+        "p90": 586560
+       }
+      },
+      "changes": {
+       "value_basis": "market"
+      },
+      "label": "Multi-home buildings and ADUs valued at the county's ratio of new-home market value to single-family permit valuation times their construction value, instead of construction value alone.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "occupancy": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1173229,
+        "p50": 2788933,
+        "p90": 4527675
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1003557,
+        "p50": 2387287,
+        "p90": 3766997
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 64099,
+        "p50": 147987,
+        "p90": 217369
+       }
+      },
+      "changes": {
+       "occupancy": true
+      },
+      "label": "Persons and pupils per home reduced by the share of homes of the type that stand vacant (ACS PUMS).",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     },
+     "renter_turnover": {
+      "annual_costs_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1311300,
+        "p50": 3135614,
+        "p90": 5108745
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       }
+      },
+      "annual_revenue_at_build_out": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 1108622,
+        "p50": 2641180,
+        "p90": 4182722
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 202548,
+        "p50": 465621,
+        "p90": 672740
+       }
+      },
+      "changes": {
+       "rental_turnover": "renter"
+      },
+      "label": "Transfer tax on multi-home buildings at the renter move rate instead of the owner rate: an upper bound, since a tenant moving out is not a sale.",
+      "one_time_five_year": {
+       "county": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "municipality": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "school_district": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+       },
+       "state": {
+        "p10": 636113,
+        "p50": 1463315,
+        "p90": 2119982
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "seed": 20261108,
+ "state_fips": "11",
+ "state_name": "District of Columbia",
+ "state_tax_lines": {
+  "county/local_income_tax_on_construction_wages": {
+   "label": "County local income tax on construction wages",
+   "level": "county",
+   "status": "not worked out",
+   "why": "The District of Columbia has no county or city level below it, so no local income tax is added; the District's own income tax is counted."
+  },
+  "county/local_sales_tax_on_materials": {
+   "label": "Local sales tax on materials",
+   "level": "county",
+   "status": "not worked out",
+   "why": "The District of Columbia has no county or city level below it, so no local sales tax is added; the District's own rate is counted as the state rate."
+  },
+  "municipality/local_sales_tax_on_materials": {
+   "label": "Local sales tax on materials",
+   "level": "municipality",
+   "status": "not worked out",
+   "why": "The District of Columbia has no county or city level below it, so no local sales tax is added; the District's own rate is counted as the state rate."
+  },
+  "municipality/realty_transfer_tax_on_resales": {
+   "label": "Local realty transfer tax on resales",
+   "level": "municipality",
+   "status": "not worked out",
+   "why": "The District of Columbia has no county or city level below it; its deed recordation and transfer taxes are counted once, as the District's tax."
+  }
+ },
+ "tax_line_notes": {
+  "state/sales_use_tax_on_materials": "Uses the 7 percent rate in force from October 1, 2027; until then the rate is 6 percent."
+ },
+ "what": "Public revenue and service costs that the homes in each published run would bring, by level of government, statewide and by county, P10, P50 and P90 (dollars). Supporting insight: homes are the headline."
+}

@@ -14,7 +14,7 @@
 import { namedCodes, plainCodes } from "../../lib/plain.ts";
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { FISCAL_TEXT, LEVELS, closureRows, districtFile, exactWords, fiscalView, scenarioFor, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
+import { FISCAL_TEXT, LEVELS, closureRows, districtFile, exactWords, fiscalAbbr, fiscalView, scenarioFor, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { Fig, PanelSources } from "./workspace/Sources.tsx";
 
@@ -53,7 +53,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
 }) {
   // D-402: a district's figures live in the scenario's district file, loaded when a district is in scope
   const dkey = b && (geo.kind === "house" || geo.kind === "senate") ? scenarioFor(b, policy)?.key ?? null : null;
-  const dpath = dkey && (b!.scenarios[dkey] as { districts?: { file?: string } } | undefined)?.districts?.file ? districtFile(b!.state_fips === "42" ? "pa" : b!.state_fips, dkey) : null;
+  const dpath = dkey && (b!.scenarios[dkey] as { districts?: { file?: string } } | undefined)?.districts?.file ? districtFile(fiscalAbbr(b!.state_fips), dkey) : null;
   const [dd, setDd] = useState<{ path: string; data: unknown } | null>(null);
   useEffect(() => {
     if (!dpath) return;

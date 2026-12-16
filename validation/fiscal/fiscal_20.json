@@ -1,5 +1,5 @@
 {
- "built_by": "uv run --frozen python -m pipeline.fiscal --state 20",
+ "built_by": "uv run --frozen python -m pipeline.fiscal --state 20 --district-parts outputs/fiscal_district_parts",
  "cautions": [
   "Supporting insight: homes are the headline result; these amounts describe what the added homes would mean for public budgets under the stated inputs.",
   "Revenue and costs are shown separately for each level of government. A sum across levels is not a budget result: each level has its own budget.",
@@ -2172,6 +2172,7 @@
  "crosscheck_school_millage": null,
  "decision": "D-354, revised by D-355 and D-356",
  "default_reading": "net-new for reform-added homes (gross for current-law homes), average cost, aid not counted where the state treats it as fixed, full district cost per pupil; the gross reading is stored beside it (by_attribution, and gross_reading for each county)",
+ "district_parts": "--district-parts (D-402): shared from the county by the district's share of added homes",
  "draws": 2000,
  "formulas": {
   "assessed_value": "Value on the tax roll = for a single-family home, the run's value of a new home in the county (ACS median value of homes built 2020 or later), drawn within its ACS margin; for other types, the construction value (the cost approach assessors use for new buildings).",
@@ -2214,7 +2215,6 @@
   "Residents' state income, sales and fuel taxes and the state's yearly costs for them: left out together (D-355)",
   "First sale of a new home: its transfer tax is not counted (resales only)",
   "Capital costs of new school buildings, roads and water or sewer capacity beyond yearly spending: not counted",
-  "Legislative district amounts: the published runs keep only the median homes per district, so no district range is made",
   "Real estate transfer tax: no rate is recorded for this state, so transfer tax on resales is not counted"
  ],
  "parameters": [
@@ -21600,6 +21600,17 @@
      }
     }
    },
+   "districts": {
+    "file": "validation/fiscal/districts_20/adu_benchmark.json",
+    "identity": {
+     "max_relative_gap": 1.1077026584177741e-07,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "b66d411ec3a5de23e91330227287674ffa94effe0e39fd205513ee84afd06f65"
+   },
    "fee_treatment": "documented",
    "home_mix": {
     "rule": "adu_detached",
@@ -40785,6 +40796,17 @@
      }
     }
    },
+   "districts": {
+    "file": "validation/fiscal/districts_20/current_law.json",
+    "identity": {
+     "max_relative_gap": 1.0974483469563735e-07,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "b476f608f1a4cb0e43b1ecda32745b4a7bbca2358a0f3d5f454fe47135021cb6"
+   },
    "fee_treatment": "documented",
    "home_mix": {
     "rule": "bps",
@@ -59904,6 +59926,17 @@
       }
      }
     }
+   },
+   "districts": {
+    "file": "validation/fiscal/districts_20/fee_benchmark.json",
+    "identity": {
+     "max_relative_gap": 1.0970051199135218e-07,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "17301166caa3b4b673d212f64af6fb2fa2cd029e70ae1e754576d0ff564799ca"
    },
    "fee_benchmark": {
     "after": 25000.0,
@@ -79102,6 +79135,17 @@
      }
     }
    },
+   "districts": {
+    "file": "validation/fiscal/districts_20/missing_middle_benchmark.json",
+    "identity": {
+     "max_relative_gap": 1.1028867227466302e-07,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "ca3961cc05b82b56bb7636e347297ca198a5d58efbed736c7563dd21d8040edb"
+   },
    "fee_treatment": "documented",
    "home_mix": {
     "rule": "mm",
@@ -98286,6 +98330,17 @@
       }
      }
     }
+   },
+   "districts": {
+    "file": "validation/fiscal/districts_20/parking_benchmark.json",
+    "identity": {
+     "max_relative_gap": 1.0720699953531644e-07,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "3ef288c66c35c742c47021e4413a53b02c065242ae7856735b258c0768b78034"
    },
    "fee_treatment": "documented",
    "home_mix": {
@@ -117473,6 +117528,17 @@
       }
      }
     }
+   },
+   "districts": {
+    "file": "validation/fiscal/districts_20/tod_benchmark.json",
+    "identity": {
+     "max_relative_gap": 9.267396323662659e-08,
+     "pass": true,
+     "rule": "per draw, each county's district parts add up to the same county draw in the House and the Senate split (the run splits the county draw itself)"
+    },
+    "label": "shared from the county by the district's share of added homes",
+    "medians_note": "District medians do not add up to the county median: each draw splits the county's homes among its districts at random, so the parts add up draw by draw, but the middle of each part is not the middle of the whole.",
+    "sha256": "c97f12d573a0d67a8ab1783f156a3c21f1c70727c50a4617bcd68915e01956cf"
    },
    "fee_treatment": "documented",
    "home_mix": {
