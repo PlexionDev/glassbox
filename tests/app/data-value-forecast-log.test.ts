@@ -38,6 +38,7 @@ test("what better data would buy: shown figures are rounded", () => {
   assert.equal(roundShown(8232), 8200);
   assert.equal(roundShown(138620), 139000);
   assert.equal(roundShown(324), 320);
+  assert.equal(roundShown(1234567), 1230000);
   assert.equal(rangeShort({ p10: 4612, p50: 8232, p90: 14107 }), "4,600 to 14,100");
   assert.equal(percentWords(0.21), "about 20%");
   assert.equal(percentWords(0.01), "under 5%");
