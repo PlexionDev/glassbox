@@ -96,6 +96,8 @@ export default defineConfig({
         present: resolve(root, "present/index.html"),
         methods: resolve(root, "methods/index.html"),
         billcheck: resolve(root, "bill-check/index.html"),
+        forecasts: resolve(root, "forecasts/index.html"),
+        dataValue: resolve(root, "data-value/index.html"),
         town: resolve(root, "town/index.html"),
       },
     },

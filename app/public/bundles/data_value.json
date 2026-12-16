@@ -1,0 +1,2306 @@
+{
+ "schema_version": "1",
+ "decision": "D-538",
+ "method": "For each input, the existing sensitivity step measures how much of the spread in the statewide result moves with it across the model's own simulated futures (the squared correlation). Measuring the input in the state removes that part, so the range narrows by the square root of what is left, around the same middle figure. A straight-line reading: where the real value lands moves the middle figure too, which this does not say.",
+ "cost_note": "Every cost shown is our own rough estimate, made from the scale of similar public data projects. None is an agency figure or a quote, and no agency was asked.",
+ "catalogue": "pipeline/data_value_inputs.yaml",
+ "command": "make data-value",
+ "check": "validation/data_value/kansas_check.json",
+ "sources": [
+  {
+   "state": "KS",
+   "run": "current",
+   "run_id": "bb92665c1440",
+   "path": "outputs/app-runs/ks-current/run_20.json",
+   "sha256": "e47e611da22b09c8f02ba97674e48a8bcbd835185f941444339360e62d8fdaf5"
+  },
+  {
+   "state": "OK",
+   "run": "current",
+   "run_id": "6f78c7216a95",
+   "path": "outputs/app-runs/ok-current/run_40.json",
+   "sha256": "b19af46fb1d04a131d4339febde49b74031f818afcb7237b00109dad58fc2111"
+  },
+  {
+   "state": "IN",
+   "run": "current",
+   "run_id": "ee236148aef1",
+   "path": "outputs/app-runs/in-current/run_18.json",
+   "sha256": "544522776c9af0061a9349d43ee480acd9da74929e65d78a0c1d0d188f667852"
+  },
+  {
+   "state": "NH",
+   "run": "current",
+   "run_id": "7481ca6041d8",
+   "path": "outputs/app-runs/nh-current/run_33.json",
+   "sha256": "cd58907bb6117c8614a9d048538ec9e292d5f480aeed932870ed46c87c3b81c0"
+  },
+  {
+   "state": "PA",
+   "run": "current",
+   "run_id": "d424139f12b9",
+   "path": "outputs/app-runs/pa-current/run_42.json",
+   "sha256": "b6b6f817c43f7c02e4bba5621703830f4cef8572c77cb2f07c523c4baa867813"
+  },
+  {
+   "state": "PA",
+   "run": "hb2186",
+   "run_id": "71dffcf468e1",
+   "path": "outputs/app-runs/pa-hb2186/run_42.json",
+   "sha256": "f51e653750cf93ae25247fd30af44ae7636364081c95ed61e5cc3975fb88a90c"
+  },
+  {
+   "state": "PA",
+   "run": "sb1346",
+   "run_id": "7b56d58fc3e1",
+   "path": "outputs/app-runs/pa-sb1346/run_42.json",
+   "sha256": "0743e8269d7615fecd985a44eb0dc8f30be2237d418e7e2deafc0440990e92eb"
+  },
+  {
+   "state": "PA",
+   "run": "hb2185",
+   "run_id": "24e73bebca91",
+   "path": "outputs/app-runs/pa-hb2185/run_42.json",
+   "sha256": "cf7b23f7277f5dd2589e213c961d19b7100e6d4da2881d9e05a7e4055d21a82b"
+  }
+ ],
+ "states": [
+  {
+   "abbr": "KS",
+   "name": "Kansas",
+   "data_tier": "T4",
+   "rows": [
+    {
+     "state": "Kansas",
+     "choice": "adu",
+     "kind": "reform",
+     "label": "ADU benchmark",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": null,
+     "range": {
+      "p10": 142,
+      "p50": 610,
+      "p90": 2060
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.5619,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Kansas Housing Resources Corporation",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 300,
+       "p50": 610,
+       "p90": 1570
+      },
+      "narrowing": 0.3381
+     },
+     "others": [
+      {
+       "id": "adu_transfer_factor_outside_ca",
+       "name": "How many owners build an ADU, compared with California",
+       "share": 0.0793,
+       "borrowed": "California's ADU permits, scaled by a judgment factor",
+       "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+       "collector": "Kansas Department of Commerce",
+       "collector_role": "the state planning or community development office",
+       "with": "town and county permit offices",
+       "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+       "range": {
+        "p10": 161,
+        "p50": 610,
+        "p90": 2001
+       },
+       "narrowing": 0.0405
+      },
+      {
+       "id": "adu_rent_to_median_ratio",
+       "name": "ADU rents compared with typical local rents",
+       "share": 0.0047,
+       "borrowed": "a judgment range",
+       "measure": "A survey of rents for existing ADUs and small rentals",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 143,
+        "p50": 610,
+        "p90": 2057
+       },
+       "narrowing": 0.0024
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0307
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0003
+      }
+     ],
+     "unexplained_share": 0.2842,
+     "sentence": "If Kansas measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 140 to 2,100 to about 300 to 1,600, about 35% narrower.",
+     "checked_narrowing": 0.4706
+    },
+    {
+     "state": "Kansas",
+     "choice": "middle",
+     "kind": "reform",
+     "label": "Missing-middle benchmark",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": null,
+     "range": {
+      "p10": 227,
+      "p50": 918,
+      "p90": 2288
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.6045,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Kansas Housing Resources Corporation",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 483,
+       "p50": 918,
+       "p90": 1780
+      },
+      "narrowing": 0.3711
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.125,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "Kansas Department of Commerce",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 272,
+        "p50": 918,
+        "p90": 2200
+       },
+       "narrowing": 0.0646
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.0639,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 249,
+        "p50": 918,
+        "p90": 2244
+       },
+       "narrowing": 0.0325
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0191
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0001
+      }
+     ],
+     "unexplained_share": 0.1277,
+     "sentence": "If Kansas measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 230 to 2,300 to about 480 to 1,800, about 35% narrower.",
+     "checked_narrowing": 0.4064
+    },
+    {
+     "state": "Kansas",
+     "choice": "parking",
+     "kind": "reform",
+     "label": "Parking benchmark",
+     "read_first": "No past reform to test against.",
+     "status": null,
+     "range": {
+      "p10": 189,
+      "p50": 744,
+      "p90": 3312
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "parking_cost_per_space",
+      "name": "Cost to build one parking space",
+      "share": 0.2488,
+      "borrowed": "Portland and Seattle studies",
+      "measure": "Parking costs from recent project cost records and builder bids in the state",
+      "collector": "Kansas Housing Resources Corporation",
+      "collector_role": "the state housing finance agency",
+      "with": "builders' cost records it already receives",
+      "cost": "$10,000 to $50,000, one time",
+      "range": {
+       "p10": 263,
+       "p50": 744,
+       "p90": 2970
+      },
+      "narrowing": 0.1333
+     },
+     "others": [
+      {
+       "id": "yield_dispersion",
+       "name": "How much project returns vary from one project to the next within a county",
+       "share": 0.1016,
+       "borrowed": "fitted to California ADU permits",
+       "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$100,000 to $300,000, one time",
+       "range": {
+        "p10": 218,
+        "p50": 744,
+        "p90": 3178
+       },
+       "narrowing": 0.0521
+      },
+      {
+       "id": "parking_spaces_required_per_unit",
+       "name": "Parking spaces zoning requires for each home",
+       "share": 0.0188,
+       "borrowed": "a judgment range set for Pennsylvania",
+       "measure": "The parking minimums in each town's zoning code, compiled into one table",
+       "collector": "Kansas Department of Commerce",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$50,000 to $200,000, one time, then yearly updates",
+       "range": {
+        "p10": 194,
+        "p50": 744,
+        "p90": 3288
+       },
+       "narrowing": 0.0095
+      }
+     ],
+     "after_law": [
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0212
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.0031
+      }
+     ],
+     "unexplained_share": 0.5616,
+     "sentence": "If Kansas measured this one input locally (cost to build one parking space), the range would narrow from 190 to 3,300 to about 260 to 3,000, about 15% narrower.",
+     "checked_narrowing": 0.2973
+    },
+    {
+     "state": "Kansas",
+     "choice": "tod",
+     "kind": "reform",
+     "label": "Transit-oriented benchmark",
+     "read_first": "No past reform to test against; the one direct US study found no effect.",
+     "status": null,
+     "range": {
+      "p10": 1,
+      "p50": 17,
+      "p90": 111
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.7646,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Kansas Housing Resources Corporation",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 9,
+       "p50": 17,
+       "p90": 63
+      },
+      "narrowing": 0.5148
+     },
+     "others": [
+      {
+       "id": "tod_anchor_pencil_share",
+       "name": "Share of projects near major transit stops that pay",
+       "share": 0.0071,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of sites near the state's major transit stops",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "the transit agencies' land records",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 1,
+        "p50": 17,
+        "p90": 111
+       },
+       "narrowing": 0.0036
+      },
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.0009,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 1,
+        "p50": 17,
+        "p90": 111
+       },
+       "narrowing": 0.0004
+      }
+     ],
+     "after_law": [
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.1134
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.001
+      }
+     ],
+     "unexplained_share": 0.0856,
+     "sentence": "If Kansas measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 1 to 110 to about 9 to 63, about 50% narrower.",
+     "checked_narrowing": 0.6309
+    },
+    {
+     "state": "Kansas",
+     "choice": "fees",
+     "kind": "reform",
+     "label": "Fee benchmark",
+     "read_first": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+     "status": null,
+     "range": {
+      "p10": 1400,
+      "p50": 3991,
+      "p90": 8374
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4616,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Kansas Housing Resources Corporation",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 2090,
+       "p50": 3991,
+       "p90": 7207
+      },
+      "narrowing": 0.2662
+     },
+     "others": [
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.052,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Kansas Housing Resources Corporation",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 1468,
+        "p50": 3991,
+        "p90": 8259
+       },
+       "narrowing": 0.0263
+      },
+      {
+       "id": "land_share_of_cost",
+       "name": "Land as a share of what a project costs",
+       "share": 0.0099,
+       "borrowed": "a judgment range",
+       "measure": "Land sale prices against building costs, from the state's property sales records",
+       "collector": "Kansas Department of Revenue, Property Valuation Division",
+       "collector_role": "the state property valuation office",
+       "with": "a state university",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 1413,
+        "p50": 3991,
+        "p90": 8352
+       },
+       "narrowing": 0.005
+      }
+     ],
+     "after_law": [
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0117
+      },
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0002
+      }
+     ],
+     "unexplained_share": 0.4327,
+     "sentence": "If Kansas measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 1,400 to 8,400 to about 2,100 to 7,200, about 25% narrower.",
+     "checked_narrowing": 0.5287
+    }
+   ]
+  },
+  {
+   "abbr": "OK",
+   "name": "Oklahoma",
+   "data_tier": "T4",
+   "rows": [
+    {
+     "state": "Oklahoma",
+     "choice": "adu",
+     "kind": "reform",
+     "label": "ADU benchmark",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": null,
+     "range": {
+      "p10": 400,
+      "p50": 1084,
+      "p90": 2596
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4348,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Oklahoma Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 570,
+       "p50": 1084,
+       "p90": 2221
+      },
+      "narrowing": 0.2482
+     },
+     "others": [
+      {
+       "id": "adu_transfer_factor_outside_ca",
+       "name": "How many owners build an ADU, compared with California",
+       "share": 0.1447,
+       "borrowed": "California's ADU permits, scaled by a judgment factor",
+       "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+       "collector": "Oklahoma Department of Commerce",
+       "collector_role": "the state planning or community development office",
+       "with": "town and county permit offices",
+       "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+       "range": {
+        "p10": 451,
+        "p50": 1084,
+        "p90": 2482
+       },
+       "narrowing": 0.0752
+      },
+      {
+       "id": "adu_rent_to_median_ratio",
+       "name": "ADU rents compared with typical local rents",
+       "share": 0.0059,
+       "borrowed": "a judgment range",
+       "measure": "A survey of rents for existing ADUs and small rentals",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 402,
+        "p50": 1084,
+        "p90": 2592
+       },
+       "narrowing": 0.003
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0532
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0007
+      }
+     ],
+     "unexplained_share": 0.3204,
+     "sentence": "If Oklahoma measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 400 to 2,600 to about 570 to 2,200, about 25% narrower."
+    },
+    {
+     "state": "Oklahoma",
+     "choice": "middle",
+     "kind": "reform",
+     "label": "Missing-middle benchmark",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": null,
+     "range": {
+      "p10": 708,
+      "p50": 2259,
+      "p90": 4247
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.3468,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Oklahoma Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 1005,
+       "p50": 2259,
+       "p90": 3866
+      },
+      "narrowing": 0.1918
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.1949,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "Oklahoma Department of Commerce",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 867,
+        "p50": 2259,
+        "p90": 4043
+       },
+       "narrowing": 0.1027
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.1493,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 828,
+        "p50": 2259,
+        "p90": 4093
+       },
+       "narrowing": 0.0777
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0359
+      },
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0002
+      }
+     ],
+     "unexplained_share": 0.1822,
+     "sentence": "If Oklahoma measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 710 to 4,200 to about 1,000 to 3,900, about 20% narrower."
+    },
+    {
+     "state": "Oklahoma",
+     "choice": "parking",
+     "kind": "reform",
+     "label": "Parking benchmark",
+     "read_first": "No past reform to test against.",
+     "status": null,
+     "range": {
+      "p10": 168,
+      "p50": 652,
+      "p90": 2632
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "parking_cost_per_space",
+      "name": "Cost to build one parking space",
+      "share": 0.3101,
+      "borrowed": "Portland and Seattle studies",
+      "measure": "Parking costs from recent project cost records and builder bids in the state",
+      "collector": "Oklahoma Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "builders' cost records it already receives",
+      "cost": "$10,000 to $50,000, one time",
+      "range": {
+       "p10": 250,
+       "p50": 652,
+       "p90": 2297
+      },
+      "narrowing": 0.1694
+     },
+     "others": [
+      {
+       "id": "yield_dispersion",
+       "name": "How much project returns vary from one project to the next within a county",
+       "share": 0.1387,
+       "borrowed": "fitted to California ADU permits",
+       "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$100,000 to $300,000, one time",
+       "range": {
+        "p10": 203,
+        "p50": 652,
+        "p90": 2490
+       },
+       "narrowing": 0.0719
+      },
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0226,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 174,
+        "p50": 652,
+        "p90": 2609
+       },
+       "narrowing": 0.0114
+      }
+     ],
+     "after_law": [
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0226
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.0041
+      }
+     ],
+     "unexplained_share": 0.4511,
+     "sentence": "If Oklahoma measured this one input locally (cost to build one parking space), the range would narrow from 170 to 2,600 to about 250 to 2,300, about 15% narrower."
+    },
+    {
+     "state": "Oklahoma",
+     "choice": "tod",
+     "kind": "reform",
+     "label": "Transit-oriented benchmark",
+     "read_first": "No past reform to test against; the one direct US study found no effect.",
+     "status": null,
+     "range": {
+      "p10": 5,
+      "p50": 44,
+      "p90": 175
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.7137,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Oklahoma Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 23,
+       "p50": 44,
+       "p90": 114
+      },
+      "narrowing": 0.4649
+     },
+     "others": [
+      {
+       "id": "tod_anchor_pencil_share",
+       "name": "Share of projects near major transit stops that pay",
+       "share": 0.0084,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of sites near the state's major transit stops",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "the transit agencies' land records",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 5,
+        "p50": 44,
+        "p90": 174
+       },
+       "narrowing": 0.0042
+      },
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.001,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 5,
+        "p50": 44,
+        "p90": 175
+       },
+       "narrowing": 0.0005
+      }
+     ],
+     "after_law": [
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.1578
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0009
+      }
+     ],
+     "unexplained_share": 0.0899,
+     "sentence": "If Oklahoma measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 5 to 180 to about 23 to 110, about 45% narrower."
+    },
+    {
+     "state": "Oklahoma",
+     "choice": "fees",
+     "kind": "reform",
+     "label": "Fee benchmark",
+     "read_first": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+     "status": null,
+     "range": {
+      "p10": 2184,
+      "p50": 6035,
+      "p90": 12741
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4349,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Oklahoma Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 3140,
+       "p50": 6035,
+       "p90": 11076
+      },
+      "narrowing": 0.2483
+     },
+     "others": [
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0588,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Oklahoma Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 2299,
+        "p50": 6035,
+        "p90": 12541
+       },
+       "narrowing": 0.0298
+      },
+      {
+       "id": "land_share_of_cost",
+       "name": "Land as a share of what a project costs",
+       "share": 0.0134,
+       "borrowed": "a judgment range",
+       "measure": "Land sale prices against building costs, from the state's property sales records",
+       "collector": "Oklahoma Tax Commission, Ad Valorem Division",
+       "collector_role": "the state property valuation office",
+       "with": "a state university",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 2210,
+        "p50": 6035,
+        "p90": 12696
+       },
+       "narrowing": 0.0067
+      }
+     ],
+     "after_law": [
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0115
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0006
+      }
+     ],
+     "unexplained_share": 0.4485,
+     "sentence": "If Oklahoma measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 2,200 to 12,700 to about 3,100 to 11,100, about 25% narrower."
+    }
+   ]
+  },
+  {
+   "abbr": "IN",
+   "name": "Indiana",
+   "data_tier": "T2",
+   "rows": [
+    {
+     "state": "Indiana",
+     "choice": "adu",
+     "kind": "reform",
+     "label": "ADU benchmark",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": null,
+     "range": {
+      "p10": 421,
+      "p50": 1554,
+      "p90": 4050
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.5635,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Indiana Housing and Community Development Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 805,
+       "p50": 1554,
+       "p90": 3203
+      },
+      "narrowing": 0.3393
+     },
+     "others": [
+      {
+       "id": "adu_transfer_factor_outside_ca",
+       "name": "How many owners build an ADU, compared with California",
+       "share": 0.1168,
+       "borrowed": "California's ADU permits, scaled by a judgment factor",
+       "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+       "collector": "Indiana Office of Community and Rural Affairs",
+       "collector_role": "the state planning or community development office",
+       "with": "town and county permit offices",
+       "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+       "range": {
+        "p10": 489,
+        "p50": 1554,
+        "p90": 3900
+       },
+       "narrowing": 0.0602
+      },
+      {
+       "id": "adu_rent_to_median_ratio",
+       "name": "ADU rents compared with typical local rents",
+       "share": 0.0076,
+       "borrowed": "a judgment range",
+       "measure": "A survey of rents for existing ADUs and small rentals",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 425,
+        "p50": 1554,
+        "p90": 4040
+       },
+       "narrowing": 0.0038
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0428
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0003
+      }
+     ],
+     "unexplained_share": 0.2272,
+     "sentence": "If Indiana measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 420 to 4,000 to about 800 to 3,200, about 35% narrower."
+    },
+    {
+     "state": "Indiana",
+     "choice": "middle",
+     "kind": "reform",
+     "label": "Missing-middle benchmark",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": null,
+     "range": {
+      "p10": 807,
+      "p50": 2791,
+      "p90": 6224
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.5628,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Indiana Housing and Community Development Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 1479,
+       "p50": 2791,
+       "p90": 5061
+      },
+      "narrowing": 0.3388
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.1533,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "Indiana Office of Community and Rural Affairs",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 965,
+        "p50": 2791,
+        "p90": 5950
+       },
+       "narrowing": 0.0798
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.0653,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 873,
+        "p50": 2791,
+        "p90": 6110
+       },
+       "narrowing": 0.0332
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0263
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0004
+      }
+     ],
+     "unexplained_share": 0.1273,
+     "sentence": "If Indiana measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 810 to 6,200 to about 1,500 to 5,100, about 35% narrower."
+    },
+    {
+     "state": "Indiana",
+     "choice": "parking",
+     "kind": "reform",
+     "label": "Parking benchmark",
+     "read_first": "No past reform to test against.",
+     "status": null,
+     "range": {
+      "p10": 419,
+      "p50": 1612,
+      "p90": 7031
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "parking_cost_per_space",
+      "name": "Cost to build one parking space",
+      "share": 0.1266,
+      "borrowed": "Portland and Seattle studies",
+      "measure": "Parking costs from recent project cost records and builder bids in the state",
+      "collector": "Indiana Housing and Community Development Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "builders' cost records it already receives",
+      "cost": "$10,000 to $50,000, one time",
+      "range": {
+       "p10": 497,
+       "p50": 1612,
+       "p90": 6676
+      },
+      "narrowing": 0.0654
+     },
+     "others": [
+      {
+       "id": "yield_dispersion",
+       "name": "How much project returns vary from one project to the next within a county",
+       "share": 0.049,
+       "borrowed": "fitted to California ADU permits",
+       "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$100,000 to $300,000, one time",
+       "range": {
+        "p10": 449,
+        "p50": 1612,
+        "p90": 6897
+       },
+       "narrowing": 0.0248
+      },
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0082,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 424,
+        "p50": 1612,
+        "p90": 7009
+       },
+       "narrowing": 0.0041
+      }
+     ],
+     "after_law": [
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0055
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.002
+      }
+     ],
+     "unexplained_share": 0.7777,
+     "sentence": "If Indiana measured this one input locally (cost to build one parking space), the range would narrow from 420 to 7,000 to about 500 to 6,700, about 5% narrower."
+    },
+    {
+     "state": "Indiana",
+     "choice": "tod",
+     "kind": "reform",
+     "label": "Transit-oriented benchmark",
+     "read_first": "No past reform to test against; the one direct US study found no effect.",
+     "status": null,
+     "range": {
+      "p10": 45,
+      "p50": 492,
+      "p90": 2070
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.7237,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Indiana Housing and Community Development Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 257,
+       "p50": 492,
+       "p90": 1321
+      },
+      "narrowing": 0.4744
+     },
+     "others": [
+      {
+       "id": "tod_anchor_pencil_share",
+       "name": "Share of projects near major transit stops that pay",
+       "share": 0.0081,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of sites near the state's major transit stops",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "the transit agencies' land records",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 47,
+        "p50": 492,
+        "p90": 2064
+       },
+       "narrowing": 0.0041
+      },
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.001,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 45,
+        "p50": 492,
+        "p90": 2069
+       },
+       "narrowing": 0.0005
+      }
+     ],
+     "after_law": [
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.1504
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0009
+      }
+     ],
+     "unexplained_share": 0.0876,
+     "sentence": "If Indiana measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 45 to 2,100 to about 260 to 1,300, about 45% narrower."
+    },
+    {
+     "state": "Indiana",
+     "choice": "fees",
+     "kind": "reform",
+     "label": "Fee benchmark",
+     "read_first": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+     "status": null,
+     "range": {
+      "p10": 3750,
+      "p50": 10260,
+      "p90": 21023
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.2225,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Indiana Housing and Community Development Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 4520,
+       "p50": 10260,
+       "p90": 19751
+      },
+      "narrowing": 0.1182
+     },
+     "others": [
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0265,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Indiana Housing and Community Development Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 3837,
+        "p50": 10260,
+        "p90": 20879
+       },
+       "narrowing": 0.0133
+      },
+      {
+       "id": "land_share_of_cost",
+       "name": "Land as a share of what a project costs",
+       "share": 0.0085,
+       "borrowed": "a judgment range",
+       "measure": "Land sale prices against building costs, from the state's property sales records",
+       "collector": "Indiana Department of Local Government Finance",
+       "collector_role": "the state property valuation office",
+       "with": "a state university",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 3778,
+        "p50": 10260,
+        "p90": 20977
+       },
+       "narrowing": 0.0042
+      }
+     ],
+     "after_law": [
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0044
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.0004
+      }
+     ],
+     "unexplained_share": 0.7108,
+     "sentence": "If Indiana measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 3,800 to 21,000 to about 4,500 to 19,800, about 10% narrower."
+    }
+   ]
+  },
+  {
+   "abbr": "NH",
+   "name": "New Hampshire",
+   "data_tier": "T2",
+   "rows": [
+    {
+     "state": "New Hampshire",
+     "choice": "adu",
+     "kind": "reform",
+     "label": "ADU benchmark",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": null,
+     "range": {
+      "p10": 9,
+      "p50": 20,
+      "p90": 41
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "adu_transfer_factor_outside_ca",
+      "name": "How many owners build an ADU, compared with California",
+      "share": 0.1793,
+      "borrowed": "California's ADU permits, scaled by a judgment factor",
+      "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+      "collector": "New Hampshire Office of Planning and Development",
+      "collector_role": "the state planning or community development office",
+      "with": "town and county permit offices",
+      "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+      "range": {
+       "p10": 10,
+       "p50": 20,
+       "p90": 39
+      },
+      "narrowing": 0.0941
+     },
+     "others": [
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.1089,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 10,
+        "p50": 20,
+        "p90": 40
+       },
+       "narrowing": 0.056
+      },
+      {
+       "id": "nh_adu_parking_required_share",
+       "name": "Share of towns that require a parking space for an ADU",
+       "share": 0.0335,
+       "borrowed": "a judgment range",
+       "measure": "Each town's ADU rules compiled into one table",
+       "collector": "New Hampshire Office of Planning and Development",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$25,000 to $150,000, one time, then yearly updates",
+       "range": {
+        "p10": 9,
+        "p50": 20,
+        "p90": 41
+       },
+       "narrowing": 0.0169
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0757
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0004
+      }
+     ],
+     "unexplained_share": 0.5195,
+     "sentence": "If New Hampshire measured this one input locally (how many owners build an ADU, compared with California), the range would narrow from 9 to 41 to about 10 to 39, about 10% narrower."
+    },
+    {
+     "state": "New Hampshire",
+     "choice": "middle",
+     "kind": "reform",
+     "label": "Missing-middle benchmark",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": null,
+     "range": {
+      "p10": 187,
+      "p50": 580,
+      "p90": 1277
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4549,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "New Hampshire Housing Finance Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 290,
+       "p50": 580,
+       "p90": 1095
+      },
+      "narrowing": 0.2617
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.1541,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "New Hampshire Office of Planning and Development",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 219,
+        "p50": 580,
+        "p90": 1221
+       },
+       "narrowing": 0.0803
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.0484,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 197,
+        "p50": 580,
+        "p90": 1260
+       },
+       "narrowing": 0.0245
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0301
+      },
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0003
+      }
+     ],
+     "unexplained_share": 0.2534,
+     "sentence": "If New Hampshire measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 190 to 1,300 to about 290 to 1,100, about 25% narrower."
+    },
+    {
+     "state": "New Hampshire",
+     "choice": "parking",
+     "kind": "reform",
+     "label": "Parking benchmark",
+     "read_first": "No past reform to test against.",
+     "status": null,
+     "range": {
+      "p10": 70,
+      "p50": 270,
+      "p90": 1201
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "parking_cost_per_space",
+      "name": "Cost to build one parking space",
+      "share": 0.3664,
+      "borrowed": "Portland and Seattle studies",
+      "measure": "Parking costs from recent project cost records and builder bids in the state",
+      "collector": "New Hampshire Housing Finance Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "builders' cost records it already receives",
+      "cost": "$10,000 to $50,000, one time",
+      "range": {
+       "p10": 111,
+       "p50": 270,
+       "p90": 1011
+      },
+      "narrowing": 0.204
+     },
+     "others": [
+      {
+       "id": "yield_dispersion",
+       "name": "How much project returns vary from one project to the next within a county",
+       "share": 0.1345,
+       "borrowed": "fitted to California ADU permits",
+       "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$100,000 to $300,000, one time",
+       "range": {
+        "p10": 84,
+        "p50": 270,
+        "p90": 1136
+       },
+       "narrowing": 0.0697
+      },
+      {
+       "id": "parking_spaces_required_per_unit",
+       "name": "Parking spaces zoning requires for each home",
+       "share": 0.0286,
+       "borrowed": "a judgment range set for Pennsylvania",
+       "measure": "The parking minimums in each town's zoning code, compiled into one table",
+       "collector": "New Hampshire Office of Planning and Development",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$50,000 to $200,000, one time, then yearly updates",
+       "range": {
+        "p10": 73,
+        "p50": 270,
+        "p90": 1188
+       },
+       "narrowing": 0.0144
+      }
+     ],
+     "after_law": [
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0198
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.0045
+      }
+     ],
+     "unexplained_share": 0.3995,
+     "sentence": "If New Hampshire measured this one input locally (cost to build one parking space), the range would narrow from 70 to 1,200 to about 110 to 1,000, about 20% narrower."
+    },
+    {
+     "state": "New Hampshire",
+     "choice": "tod",
+     "kind": "reform",
+     "label": "Transit-oriented benchmark",
+     "read_first": "No past reform to test against; the one direct US study found no effect.",
+     "status": null,
+     "range": {
+      "p10": 7,
+      "p50": 39,
+      "p90": 116
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.6442,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "New Hampshire Housing Finance Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 20,
+       "p50": 39,
+       "p90": 85
+      },
+      "narrowing": 0.4035
+     },
+     "others": [
+      {
+       "id": "tod_anchor_pencil_share",
+       "name": "Share of projects near major transit stops that pay",
+       "share": 0.01,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of sites near the state's major transit stops",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "the transit agencies' land records",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 7,
+        "p50": 39,
+        "p90": 116
+       },
+       "narrowing": 0.005
+      },
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.0011,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 7,
+        "p50": 39,
+        "p90": 116
+       },
+       "narrowing": 0.0005
+      }
+     ],
+     "after_law": [
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.2201
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0008
+      }
+     ],
+     "unexplained_share": 0.0937,
+     "sentence": "If New Hampshire measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 7 to 120 to about 20 to 85, about 40% narrower."
+    },
+    {
+     "state": "New Hampshire",
+     "choice": "fees",
+     "kind": "reform",
+     "label": "Fee benchmark",
+     "read_first": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+     "status": null,
+     "range": {
+      "p10": 597,
+      "p50": 1678,
+      "p90": 3557
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4072,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "New Hampshire Housing Finance Authority",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 846,
+       "p50": 1678,
+       "p90": 3125
+      },
+      "narrowing": 0.2301
+     },
+     "others": [
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0471,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "New Hampshire Housing Finance Authority",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 623,
+        "p50": 1678,
+        "p90": 3512
+       },
+       "narrowing": 0.0238
+      },
+      {
+       "id": "land_share_of_cost",
+       "name": "Land as a share of what a project costs",
+       "share": 0.0118,
+       "borrowed": "a judgment range",
+       "measure": "Land sale prices against building costs, from the state's property sales records",
+       "collector": "New Hampshire Department of Revenue Administration",
+       "collector_role": "the state property valuation office",
+       "with": "a state university",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 603,
+        "p50": 1678,
+        "p90": 3546
+       },
+       "narrowing": 0.0059
+      }
+     ],
+     "after_law": [
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0103
+      },
+      {
+       "id": "parking_response_ramp_years",
+       "name": "Years for builders to respond to a parking change",
+       "share": 0.0007
+      }
+     ],
+     "unexplained_share": 0.4928,
+     "sentence": "If New Hampshire measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 600 to 3,600 to about 850 to 3,100, about 25% narrower."
+    }
+   ]
+  },
+  {
+   "abbr": "PA",
+   "name": "Pennsylvania",
+   "data_tier": "T3",
+   "rows": [
+    {
+     "state": "Pennsylvania",
+     "choice": "hb2186",
+     "kind": "bill",
+     "label": "HB 2186 (House ADU bill)",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+     "range": {
+      "p10": 3872,
+      "p50": 7501,
+      "p90": 13477
+     },
+     "panel_basis": "This panel is the detached ADU benchmark's (one assumption pinned at a time); no panel is computed for the all-types total.",
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.3361,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 4544,
+       "p50": 7501,
+       "p90": 12370
+      },
+      "narrowing": 0.1852
+     },
+     "others": [
+      {
+       "id": "adu_transfer_factor_outside_ca",
+       "name": "How many owners build an ADU, compared with California",
+       "share": 0.2143,
+       "borrowed": "California's ADU permits, scaled by a judgment factor",
+       "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "town and county permit offices",
+       "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+       "range": {
+        "p10": 4284,
+        "p50": 7501,
+        "p90": 12798
+       },
+       "narrowing": 0.1136
+      },
+      {
+       "id": "local_adu_unknown_in_force",
+       "name": "Where a town's ADU rules are unknown, how many ADUs they already allow",
+       "share": 0.0186,
+       "borrowed": "a judgment range",
+       "measure": "Each town's ADU rules compiled into one table",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$25,000 to $150,000, one time, then yearly updates",
+       "range": {
+        "p10": 3906,
+        "p50": 7501,
+        "p90": 13421
+       },
+       "narrowing": 0.0093
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0838
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0005
+      }
+     ],
+     "unexplained_share": 0.276,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 3,900 to 13,500 to about 4,500 to 12,400, about 20% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "sb1346",
+     "kind": "bill",
+     "label": "SB 1346 (Senate ADU bill)",
+     "read_first": "Likely high: on ADU permits held back from all tuning and scored once, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2). No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.",
+     "status": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+     "range": {
+      "p10": 3772,
+      "p50": 7269,
+      "p90": 13086
+     },
+     "panel_basis": "This panel is the detached ADU benchmark's, computed without SB 1346's municipal exclusions (the run reuses the cached panel, whose key does not include bill overlays), so its results run slightly higher than this bill's detached ADUs; no panel is computed for the all-types total.",
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.3261,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 4398,
+       "p50": 7269,
+       "p90": 12044
+      },
+      "narrowing": 0.1791
+     },
+     "others": [
+      {
+       "id": "adu_transfer_factor_outside_ca",
+       "name": "How many owners build an ADU, compared with California",
+       "share": 0.2163,
+       "borrowed": "California's ADU permits, scaled by a judgment factor",
+       "measure": "ADU permits counted separately from other permits by the towns that already allow them, reported each year",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "town and county permit offices",
+       "cost": "$50,000 to $150,000 to set up, then a small yearly cost",
+       "range": {
+        "p10": 4173,
+        "p50": 7269,
+        "p90": 12419
+       },
+       "narrowing": 0.1147
+      },
+      {
+       "id": "local_adu_unknown_in_force",
+       "name": "Where a town's ADU rules are unknown, how many ADUs they already allow",
+       "share": 0.0196,
+       "borrowed": "a judgment range",
+       "measure": "Each town's ADU rules compiled into one table",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$25,000 to $150,000, one time, then yearly updates",
+       "range": {
+        "p10": 3806,
+        "p50": 7269,
+        "p90": 13029
+       },
+       "narrowing": 0.0099
+      }
+     ],
+     "after_law": [
+      {
+       "id": "adu_ramp_years",
+       "name": "Years for ADU building to reach its full pace after a law passes",
+       "share": 0.0842
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0004
+      }
+     ],
+     "unexplained_share": 0.2808,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 3,800 to 13,100 to about 4,400 to 12,000, about 20% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "hb2185",
+     "kind": "bill",
+     "label": "HB 2185 (missing middle)",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+     "range": {
+      "p10": 2117,
+      "p50": 4381,
+      "p90": 7609
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.3506,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 2557,
+       "p50": 4381,
+       "p90": 6982
+      },
+      "narrowing": 0.1942
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.318,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 2511,
+        "p50": 4381,
+        "p90": 7047
+       },
+       "narrowing": 0.1742
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.0737,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 2202,
+        "p50": 4381,
+        "p90": 7488
+       },
+       "narrowing": 0.0376
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.056
+      },
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.0014
+      }
+     ],
+     "unexplained_share": 0.1252,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 2,100 to 7,600 to about 2,600 to 7,000, about 20% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "hb2155",
+     "kind": "bill",
+     "label": "HB 2155 (parking minimums)",
+     "read_first": "No past reform to test against.",
+     "status": "died at the end of the 2025 to 2026 session; analyzed as a proposal.",
+     "range": {
+      "p10": 490,
+      "p50": 1923,
+      "p90": 8312
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "parking_cost_per_space",
+      "name": "Cost to build one parking space",
+      "share": 0.03,
+      "borrowed": "Portland and Seattle studies",
+      "measure": "Parking costs from recent project cost records and builder bids in the state",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "builders' cost records it already receives",
+      "cost": "$10,000 to $50,000, one time",
+      "range": {
+       "p10": 512,
+       "p50": 1923,
+       "p90": 8216
+      },
+      "narrowing": 0.0151
+     },
+     "others": [
+      {
+       "id": "yield_dispersion",
+       "name": "How much project returns vary from one project to the next within a county",
+       "share": 0.0119,
+       "borrowed": "fitted to California ADU permits",
+       "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$100,000 to $300,000, one time",
+       "range": {
+        "p10": 499,
+        "p50": 1923,
+        "p90": 8274
+       },
+       "narrowing": 0.006
+      },
+      {
+       "id": "parking_spaces_required_per_unit",
+       "name": "Parking spaces zoning requires for each home",
+       "share": 0.0033,
+       "borrowed": "a judgment range set for Pennsylvania",
+       "measure": "The parking minimums in each town's zoning code, compiled into one table",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "regional planning commissions",
+       "cost": "$50,000 to $200,000, one time, then yearly updates",
+       "range": {
+        "p10": 492,
+        "p50": 1923,
+        "p90": 8301
+       },
+       "narrowing": 0.0017
+      }
+     ],
+     "after_law": [
+      {
+       "id": "parking_share_dropped",
+       "name": "Share of parking builders leave out once it is not required",
+       "share": 0.002
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0013
+      }
+     ],
+     "unexplained_share": 0.9178,
+     "sentence": "If Pennsylvania measured this one input locally (cost to build one parking space), the range would narrow from 490 to 8,300 to about 510 to 8,200, under 5% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "middle",
+     "kind": "reform",
+     "label": "Missing-middle benchmark",
+     "read_first": "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.",
+     "status": null,
+     "range": {
+      "p10": 2014,
+      "p50": 5165,
+      "p90": 9495
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.4208,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 2767,
+       "p50": 5165,
+       "p90": 8460
+      },
+      "narrowing": 0.239
+     },
+     "others": [
+      {
+       "id": "mm_portland_rate_per_1000",
+       "name": "How many two- to four-home buildings owners build on each 1,000 lots once allowed",
+       "share": 0.2443,
+       "borrowed": "Portland's reform",
+       "measure": "Permits for two- to four-home buildings in the towns that already allow them, matched to their lot counts",
+       "collector": "Pennsylvania Department of Community and Economic Development",
+       "collector_role": "the state planning or community development office",
+       "with": "the state geographic information office for lot counts",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 2426,
+        "p50": 5165,
+        "p90": 8929
+       },
+       "narrowing": 0.1307
+      },
+      {
+       "id": "parking_cost_per_space",
+       "name": "Cost to build one parking space",
+       "share": 0.1053,
+       "borrowed": "Portland and Seattle studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 2185,
+        "p50": 5165,
+        "p90": 9261
+       },
+       "narrowing": 0.0541
+      }
+     ],
+     "after_law": [
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0428
+      },
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.0001
+      }
+     ],
+     "unexplained_share": 0.1138,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 2,000 to 9,500 to about 2,800 to 8,500, about 25% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "tod",
+     "kind": "reform",
+     "label": "Transit-oriented benchmark",
+     "read_first": "No past reform to test against; the one direct US study found no effect.",
+     "status": null,
+     "range": {
+      "p10": 2038,
+      "p50": 7740,
+      "p90": 20058
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.5954,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 4113,
+       "p50": 7740,
+       "p90": 15575
+      },
+      "narrowing": 0.3639
+     },
+     "others": [
+      {
+       "id": "tod_anchor_pencil_share",
+       "name": "Share of projects near major transit stops that pay",
+       "share": 0.0106,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of sites near the state's major transit stops",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "the transit agencies' land records",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 2068,
+        "p50": 7740,
+        "p90": 19992
+       },
+       "narrowing": 0.0053
+      },
+      {
+       "id": "adu_surface_parking_cost",
+       "name": "Cost of a parking space for an ADU",
+       "share": 0.0011,
+       "borrowed": "national cost studies",
+       "measure": "Parking costs from recent project cost records and builder bids in the state",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "builders' cost records it already receives",
+       "cost": "$10,000 to $50,000, one time",
+       "range": {
+        "p10": 2041,
+        "p50": 7740,
+        "p90": 20051
+       },
+       "narrowing": 0.0005
+      }
+     ],
+     "after_law": [
+      {
+       "id": "tod_five_year_share_of_stock",
+       "name": "Share of homes near transit rebuilt within five years of a change",
+       "share": 0.2735
+      },
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0007
+      }
+     ],
+     "unexplained_share": 0.0897,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 2,000 to 20,100 to about 4,100 to 15,600, about 35% narrower."
+    },
+    {
+     "state": "Pennsylvania",
+     "choice": "fees",
+     "kind": "reform",
+     "label": "Fee benchmark",
+     "read_first": "This result fails its check against published studies: long-run studies put the response of construction to cost higher than the model does.",
+     "status": null,
+     "range": {
+      "p10": 3674,
+      "p50": 10193,
+      "p90": 20874
+     },
+     "panel_basis": null,
+     "best": {
+      "id": "yield_dispersion",
+      "name": "How much project returns vary from one project to the next within a county",
+      "share": 0.0546,
+      "borrowed": "fitted to California ADU permits",
+      "measure": "Costs, rents and land prices of recent small housing projects across the state's counties, to fit the spread locally",
+      "collector": "Pennsylvania Housing Finance Agency",
+      "collector_role": "the state housing finance agency",
+      "with": "a state university housing research centre",
+      "cost": "$100,000 to $300,000, one time",
+      "range": {
+       "p10": 3855,
+       "p50": 10193,
+       "p90": 20578
+      },
+      "narrowing": 0.0277
+     },
+     "others": [
+      {
+       "id": "share_penciling_now",
+       "name": "Share of possible projects that pay at today's costs",
+       "share": 0.0072,
+       "borrowed": "a judgment range",
+       "measure": "A feasibility check of recent and proposed projects at today's costs and rents",
+       "collector": "Pennsylvania Housing Finance Agency",
+       "collector_role": "the state housing finance agency",
+       "with": "a state university housing research centre",
+       "cost": "$50,000 to $150,000, one time",
+       "range": {
+        "p10": 3698,
+        "p50": 10193,
+        "p90": 20835
+       },
+       "narrowing": 0.0036
+      },
+      {
+       "id": "land_share_of_cost",
+       "name": "Land as a share of what a project costs",
+       "share": 0.0049,
+       "borrowed": "a judgment range",
+       "measure": "Land sale prices against building costs, from the state's property sales records",
+       "collector": "Pennsylvania State Tax Equalization Board",
+       "collector_role": "the state property valuation office",
+       "with": "a state university",
+       "cost": "$25,000 to $75,000, one time",
+       "range": {
+        "p10": 3690,
+        "p50": 10193,
+        "p90": 20848
+       },
+       "narrowing": 0.0025
+      }
+     ],
+     "after_law": [
+      {
+       "id": "fee_response_ramp_years",
+       "name": "Years for builders to respond to a fee cut",
+       "share": 0.0048
+      },
+      {
+       "id": "mm_ramp_years",
+       "name": "Years for two- to four-home building to reach its full pace",
+       "share": 0.0006
+      }
+     ],
+     "unexplained_share": 0.898,
+     "sentence": "If Pennsylvania measured this one input locally (how much project returns vary from one project to the next within a county), the range would narrow from 3,700 to 20,900 to about 3,900 to 20,600, about 5% narrower."
+    }
+   ]
+  }
+ ],
+ "kansas_check": {
+  "reforms": 5,
+  "within_10_points": 1,
+  "at_least_as_much": 5,
+  "gap_points": [
+   4,
+   26
+  ],
+  "text": "In Kansas the model was re-run with each reform's input held at five points across its range. For 5 of 5 reforms the range narrowed at least as much as this page shows (by 4 to 26 percentage points more); within 10 points for 1 of 5. The reading shown is the cautious one."
+ }
+}

@@ -114,6 +114,7 @@ export function Scorecard() {
       <p>For each test, the forecast and the rule for passing were committed to the project's code repository, with a fingerprint of the file, before the answer existed. The answer was then read and scored one time. No test was scored again, and a failed test stays on this page. Where a rule was changed before scoring, the change is stated with the test and in its files.</p>
       <p className="sc-tally" aria-live="polite">{n.scored} tests scored: {n.Pass} passed, {n.Fail} failed, {n["Not enough evidence"]} gave not enough evidence. {n.waiting} waiting for data.</p>
       <p className="sc-fresh">{f.fresh_cases.text}</p>
+      <p className="sc-fresh" data-forecast-log="1">Every forecast Glassbox has published for the years ahead is also written down with its scoring rule and scored once when the Census counts arrive, misses shown like hits: <a href={`${import.meta.env.BASE_URL}forecasts/`}>the forecast log</a>.</p>
       {stateCov && <p className="sc-fresh" data-state-coverage="1" title={namedCodes(stateCov.cites.join("; "))}>{stateCov.text}</p>}
       <details className="sc-how">
         <summary>How to read this page</summary>

@@ -1,0 +1,146 @@
+{
+ "decision": "D-538",
+ "what": "Kansas check of the straight-line reading: each reform's top measurable input held at five points across its range with the model's own --set, other inputs drawn as published; the average width of the five ranges beside the reading's width",
+ "commands": [
+  "node cli/run.ts --state 20 --economy typical --sensitivity skip --set <input>=<value>"
+ ],
+ "published_run": {
+  "state": "KS",
+  "run": "current",
+  "run_id": "bb92665c1440",
+  "path": "outputs/app-runs/ks-current/run_20.json",
+  "sha256": "e47e611da22b09c8f02ba97674e48a8bcbd835185f941444339360e62d8fdaf5"
+ },
+ "rows": [
+  {
+   "choice": "adu",
+   "label": "ADU benchmark",
+   "input": "yield_dispersion",
+   "width_now": 1918,
+   "width_reading": 1270,
+   "width_checked": 1015,
+   "narrowing_reading": 0.3379,
+   "narrowing_checked": 0.4706,
+   "pinned_at": {
+    "p10": 0.346,
+    "p30": 0.458,
+    "p50": 0.57,
+    "p70": 1.142,
+    "p90": 1.714
+   },
+   "pinned_widths": [
+    263,
+    450,
+    666,
+    1601,
+    2097
+   ]
+  },
+  {
+   "choice": "middle",
+   "label": "Missing-middle benchmark",
+   "input": "yield_dispersion",
+   "width_now": 2061,
+   "width_reading": 1297,
+   "width_checked": 1223,
+   "narrowing_reading": 0.3707,
+   "narrowing_checked": 0.4064,
+   "pinned_at": {
+    "p10": 0.346,
+    "p30": 0.458,
+    "p50": 0.57,
+    "p70": 1.142,
+    "p90": 1.714
+   },
+   "pinned_widths": [
+    771,
+    883,
+    998,
+    1549,
+    1916
+   ]
+  },
+  {
+   "choice": "tod",
+   "label": "Transit-oriented benchmark",
+   "input": "yield_dispersion",
+   "width_now": 110,
+   "width_reading": 54,
+   "width_checked": 41,
+   "narrowing_reading": 0.5091,
+   "narrowing_checked": 0.6309,
+   "pinned_at": {
+    "p10": 0.346,
+    "p30": 0.458,
+    "p50": 0.57,
+    "p70": 1.142,
+    "p90": 1.714
+   },
+   "pinned_widths": [
+    2,
+    9,
+    19,
+    72,
+    101
+   ]
+  },
+  {
+   "choice": "fees",
+   "label": "Fee benchmark",
+   "input": "yield_dispersion",
+   "width_now": 6974,
+   "width_reading": 5117,
+   "width_checked": 3287,
+   "narrowing_reading": 0.2663,
+   "narrowing_checked": 0.5287,
+   "pinned_at": {
+    "p10": 0.346,
+    "p30": 0.458,
+    "p50": 0.57,
+    "p70": 1.142,
+    "p90": 1.714
+   },
+   "pinned_widths": [
+    5843,
+    4339,
+    3455,
+    1684,
+    1114
+   ]
+  },
+  {
+   "choice": "parking",
+   "label": "Parking benchmark",
+   "input": "parking_cost_per_space",
+   "width_now": 3123,
+   "width_reading": 2707,
+   "width_checked": 2195,
+   "narrowing_reading": 0.1332,
+   "narrowing_checked": 0.2973,
+   "pinned_at": {
+    "p10": 6000.0,
+    "p30": 8000.0,
+    "p50": 10000.0,
+    "p70": 26800.0,
+    "p90": 43600.0
+   },
+   "pinned_widths": [
+    693,
+    928,
+    1165,
+    3202,
+    4985
+   ]
+  }
+ ],
+ "summary": {
+  "reforms": 5,
+  "within_10_points": 1,
+  "at_least_as_much": 5,
+  "gap_points": [
+   4,
+   26
+  ],
+  "text": "In Kansas the model was re-run with each reform's input held at five points across its range. For 5 of 5 reforms the range narrowed at least as much as this page shows (by 4 to 26 percentage points more); within 10 points for 1 of 5. The reading shown is the cautious one."
+ }
+}
