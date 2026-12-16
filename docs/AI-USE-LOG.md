@@ -2140,3 +2140,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | Coordinator: make forecast-scores after the dataval merge; 4 waiting lines appended by the tool, none scored (D-538 follow-up 4) | forecast_scores tests 14 pass; log check ok | None |
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | Merged f7/dataval into f5/build; make test gated by merge5b | Branch reviewed; tests and golden green on the merge |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/archive; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
+| 2026-12-16 | Claude Code / Claude Opus 5.5 | Coordinator: archive lane, duplicate Montana filter dropped from hero baselines; replication record rebuilt by make archive (D-536 follow-up 3) | hero baselines and replication archive tests 22 pass | None |

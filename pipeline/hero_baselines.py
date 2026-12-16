@@ -48,10 +48,6 @@ CODE = {
     "SC": "45", "SD": "46", "TN": "47", "TX": "48", "UT": "49", "VT": "50", "VA": "51", "WA": "53", "WV": "54", "WI": "55",
     "WY": "56",
 }
-# D-536 follow-up 2: a held-back state (Montana, the sealed test; app/bundles.config.json held_back) is neither rerun nor
-# opened here, so its sealed run files stay unread. Its committed extract is left as it is.
-from tools.published_names import held_back_abbrs  # noqa: E402
-CODE = {k: v for k, v in CODE.items() if k.lower() not in held_back_abbrs()}
 
 
 def se_median(q: dict, n: int) -> float:
