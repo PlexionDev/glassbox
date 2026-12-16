@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 from pipeline.freeze_regenerate import _hashes, model_code_hash
+from tools.published_names import held_back
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD = "validation/regeneration_record.json"
@@ -56,6 +57,8 @@ def _git(root: Path, *args: str) -> str | None:
 def run_files(root: Path = ROOT) -> list[dict]:
     out = []
     for f in sorted((root / RUNS).glob("*.json")):
+        if held_back(f.name):  # D-536 follow-up: a held-back state's run file is sealed; skipped by name, never opened
+            continue
         doc = json.loads(f.read_text())
         codes = sorted({v for _p, v in _hashes(doc) if _p.endswith("model_code_sha256")})
         out.append({"file": f.relative_to(root).as_posix(), "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),

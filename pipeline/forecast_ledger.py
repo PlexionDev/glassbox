@@ -40,6 +40,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.published_names import held_back
+
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "docs/generated/runs"
 LEDGER = ROOT / "validation/forecast_ledger.jsonl"
@@ -50,6 +52,8 @@ def published(root: Path = ROOT) -> list[dict]:
     """Published run extracts: run files in docs/generated/runs/ that carry a run_id."""
     out = []
     for f in sorted((root / "docs/generated/runs").glob("*.json")):
+        if held_back(f.name):  # D-536 follow-up: a held-back state's run file is sealed; skipped by name, never opened
+            continue
         doc = json.loads(f.read_text())
         if isinstance(doc, dict) and doc.get("run_id"):
             out.append({"run_id": doc["run_id"], "file": f.relative_to(root).as_posix(),

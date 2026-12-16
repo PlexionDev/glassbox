@@ -36,6 +36,12 @@ import { plainDeep } from "../lib/workspace.ts";
 import type { AssumptionRecord, ProvenanceFile, RegistrySource, ReproduceRoute, RunRecord, DataVersionRecord } from "../lib/provenance.ts";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
+/** D-536 follow-up: held-back states (bundles.config.json held_back) are sealed; their files are skipped by name, never opened. */
+const HELD = ((JSON.parse(readFileSync(join(ROOT, "app", "bundles.config.json"), "utf8")).held_back ?? []) as { abbr: string }[]).map((h) => h.abbr.toLowerCase());
+const heldBack = (name: string): boolean => {
+  const stem = (name.split("/").pop() ?? "").split(".")[0]?.toLowerCase() ?? "";
+  return HELD.some((a) => stem === a || stem.startsWith(`${a}_`));
+};
 const OUT = join(ROOT, "app", "public", "bundles", "provenance.json");
 const J = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : typeof v === "number" ? String(v) : undefined);
@@ -83,12 +89,12 @@ export function buildProvenance(): ProvenanceFile {
   // the published run files, tied to the freeze tag by the regeneration record
   const regen = J("validation/regeneration_record.json") as { tag: { tag: string; tag_commit: string }; model_code_sha256: string; built_from_commit: string; run_files: { file: string; sha256: string; run_id: string }[] };
   for (const f of regen.run_files) {
-    if (!existsSync(join(ROOT, f.file))) continue;
+    if (heldBack(f.file) || !existsSync(join(ROOT, f.file))) continue;
     const d = J(f.file) as { run_id?: string; reproduce?: RawRun; state_fips?: string };
     if (!d.reproduce) continue;
     addRun({ ...d.reproduce, run_id: d.run_id ?? f.run_id }, f.file, f.sha256, runLabel(f.file));
   }
-  for (const f of readdirSync(join(ROOT, "docs", "generated", "runs")).filter((n) => n.endsWith(".json")).sort()) {
+  for (const f of readdirSync(join(ROOT, "docs", "generated", "runs")).filter((n) => n.endsWith(".json") && !heldBack(n)).sort()) {
     const file = `docs/generated/runs/${f}`;
     const d = J(file) as { run_id?: string; reproduce?: RawRun };
     if (d.run_id && d.reproduce) addRun({ ...d.reproduce, run_id: d.run_id }, file, undefined, runLabel(file));
@@ -225,7 +231,7 @@ function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
   const qdir = join(ROOT, "validation", "repro", "quantiles");
   if (!existsSync(qdir)) return undefined;
   const labelOf = new Map<string, string>();
-  for (const f of readdirSync(qdir).filter((n) => n.endsWith(".json")).sort()) {
+  for (const f of readdirSync(qdir).filter((n) => n.endsWith(".json") && !heldBack(n)).sort()) {
     const q = J(`validation/repro/quantiles/${f}`) as { run: { run_id: string; label: string } };
     if (!labelOf.has(q.run.run_id)) labelOf.set(q.run.run_id, q.run.label);
   }

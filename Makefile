@@ -88,6 +88,14 @@
 #   make outputs-samples  the R14-checked output samples in docs/generated/outputs, then a check that they are current (D-352)
 #   make regeneration-record  validation/regeneration_record.json: published run hashes, model code hash, the current freeze tag (pending until cut at the merge; D-363)
 #                     (D-362); make test checks it
+#   make archive      the replication archive: the exact input tables of every published state run, the published quantiles,
+#                     the citable CSV with its data dictionary and citation file, licences, MANIFEST.json and SHA256SUMS
+#                     -> outputs/replication/ (folder and reproducible .tar.gz; nothing is uploaded) and the committed
+#                     record replication/archive_manifest.json (D-536)
+#   make rebuild-state STATE=oh [ARCHIVE=dir] [ADU_HOLDOUT=file]  one state's published run remade offline from the archive's
+#                     tables, every quantile compared with the committed quantile file; prints PASS or FAIL (D-536)
+#   make state-scenarios-csv  the citable CSV alone -> outputs/replication/glassbox_state_scenarios.csv, from the committed
+#                     quantile files (also inside the archive; its SHA-256 is pinned in replication/archive_manifest.json; D-536)
 #   make forecast-scores  the forecast log that scores itself (D-538): appends a waiting line for each new published forecast
 #                     and, once Census posts a forecast's annual state file, scores it once into validation/forecast_scores.jsonl
 #                     (append-only; Montana never read); then the page data app/public/bundles/forecast_log.json
@@ -96,7 +104,7 @@
 #   make data-value-check  the Kansas check of that reading: the runs with the input pinned at five of its quantiles
 # No API keys are needed for any target.
 
-.PHONY: forecast-scores forecast-scores-reading forecast-scores-dry-run data-value data-value-check repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page
+.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page forecast-scores forecast-scores-reading forecast-scores-dry-run data-value data-value-check
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -420,6 +428,17 @@ golden-ci:
 repro-check:
 	uv run --frozen python -m tools.repro_quantiles check outputs/run_42.json --label pa --offline
 	uv run --frozen python -m tools.repro_quantiles check outputs/run_33.json --label nh --offline
+
+# Replication archive (D-536): every input table of the published state runs, one offline rebuild per state.
+archive:
+	uv run --frozen python -m tools.replication_archive build
+
+rebuild-state:
+	@test -n "$(STATE)" || { echo "usage: make rebuild-state STATE=oh [ARCHIVE=dir] [ADU_HOLDOUT=file]"; exit 2; }
+	uv run --frozen python -m tools.replication_archive rebuild --state $(STATE) $(if $(ARCHIVE),--archive $(ARCHIVE),) $(if $(ADU_HOLDOUT),--adu-holdout $(ADU_HOLDOUT),)
+
+state-scenarios-csv:
+	uv run --frozen python -m tools.replication_archive csv
 
 repro-quantiles:
 	uv run --frozen python -m tools.repro_quantiles build

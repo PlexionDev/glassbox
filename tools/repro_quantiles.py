@@ -1,6 +1,6 @@
 """Committed quantiles of every published run, and the check a rerun is compared with (replication review, finding 3).
 
-What:   build   For every published run (docs/generated/runs/*.json, through `_extract.full_run_sha256`, and every run of
+What:   build   For every published run (docs/generated/runs/<name>.json for the names in tools/published_names.py, through `_extract.full_run_sha256`, and every run of
                 validation/app_run_records.json), finds its full run file under the search folders (default outputs/)
                 by SHA-256, and writes validation/repro/quantiles/<label>.json: every five-year figure of the run at
                 state, county and House and Senate district level (current law and every reform scenario), with every
@@ -34,6 +34,11 @@ import os
 import re
 import sys
 from pathlib import Path
+
+try:
+    from tools.published_names import published_run_stems
+except ImportError:  # run as a script (python tools/<name>.py)
+    from published_names import published_run_stems
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "validation/repro/quantiles"
@@ -125,7 +130,12 @@ def ungroup(groups: dict[str, dict]) -> dict[str, dict[str, float]]:
 def published() -> list[dict]:
     """Every published run: label, committed record, full run SHA-256 and size."""
     runs = []
-    for f in sorted(RUNS.glob("*.json")):
+    # D-536 follow-up: by name from the configuration (working states and the bill runs), never a listing of the folder,
+    # so a held-back state's sealed run file is never opened
+    for stem in sorted(published_run_stems()):
+        f = RUNS / f"{stem}.json"
+        if not f.is_file():
+            continue
         doc = json.loads(f.read_text())
         ex = doc.get("_extract") if isinstance(doc, dict) else None
         if not ex or "full_run_sha256" not in ex:
@@ -203,12 +213,10 @@ def build(roots: list[Path], allow_missing: bool) -> int:
         text = text.replace(',"/', ',\n"/').replace('{"/', '{\n"/')
         (OUT / f"{r['label']}.json").write_text(text)
         total += len(text.encode())
-    # a run no longer published (its record or app run was retired) leaves no quantile file behind
-    gone = sorted(f.stem for f in OUT.glob("*.json") if f.stem not in {r["label"] for r in want})
-    for stem in gone:
-        (OUT / f"{stem}.json").unlink()
+    # D-536 follow-up: the folder is not listed (a held-back state's file there is sealed), so a quantile file of a run
+    # no longer published is not removed here; delete it by name with its decision row
     print(f"repro-quantiles: {len(want) - len(missing)} runs, {total / 1e6:.2f} MB in {OUT.relative_to(ROOT)}"
-          + (f"; missing: {', '.join(missing)}" if missing else "") + (f"; removed (no longer published): {', '.join(gone)}" if gone else ""))
+          + (f"; missing: {', '.join(missing)}" if missing else ""))
     return 0
 
 
@@ -239,7 +247,7 @@ def check(path: Path, label: str | None, tolerance: float, offline: bool = False
     doc = json.loads(path.read_text())
     if label is None:
         body = _body((doc.get("reproduce") or {}).get("command"))
-        hits = [f.stem for f in sorted(OUT.glob("*.json")) if _body(load(f.stem)["run"]["command"]) == body]
+        hits = [lab for lab in sorted(r["label"] for r in published()) if (OUT / f"{lab}.json").is_file() and _body(load(lab)["run"]["command"]) == body]
         if not hits:
             print(f"repro-check: no published run has the model command `{body}`; name one with --label", file=sys.stderr)
             return 2
@@ -305,10 +313,7 @@ def verify() -> list[str]:
     the committed extract at the same pointer. Reads committed files only."""
     problems = []
     want = published()
-    labels = {r["label"] for r in want}
-    for f in OUT.glob("*.json"):
-        if f.stem not in labels:
-            problems.append(f"{f.relative_to(ROOT)}: no published run has this label (stale file)")
+    # D-536 follow-up: files are read by the published runs' labels only; the folder is never listed
     for r in want:
         f = OUT / f"{r['label']}.json"
         if not f.exists():

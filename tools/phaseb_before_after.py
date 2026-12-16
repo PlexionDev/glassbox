@@ -25,6 +25,11 @@ import re
 import subprocess
 from pathlib import Path
 
+try:
+    from tools.published_names import held_back
+except ImportError:  # run as a script (python tools/<name>.py)
+    from published_names import held_back
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "validation/phaseB"
 PUBLISHED = ("docs/generated/runs", "app/public/bundles", "bills/results", "bills/definitions")
@@ -91,6 +96,7 @@ def group(f: str, ptr: str) -> str:
 def build(a) -> int:
     ref = a.before
     files = sorted(set(git_files(ref)) | {str(q.relative_to(ROOT)) for d in PUBLISHED for q in (ROOT / d).rglob("*.json")})
+    files = [f for f in files if not (f.startswith("docs/generated/runs/") and held_back(f))]  # D-536 follow-up: sealed
     rows, added, removed, same = [], [], [], 0
     for f in files:
         try:

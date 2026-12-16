@@ -1,7 +1,7 @@
 {
  "decision": "D-362",
  "what": "Regeneration record (D-362, D-363): the published run files tied to a commit, the current freeze tag and the model code hash",
- "built_from_commit": "4a85dce58157e0a13ddff8fec2873b2affd6cd92",
+ "built_from_commit": "dbfce80f220e98f04a5e7af36b4b8a2f38e86526",
  "model_code_sha256": "f8f9e6babeabb1b4",
  "tag": {
   "tag": "freeze-6",
@@ -367,14 +367,6 @@
    "sha256": "ca24dc6347874127dff7ec2bf37919404d25e9b05ab61a347511babc7e9c4d8a",
    "run_id": null,
    "model_code_sha256": []
-  },
-  {
-   "file": "docs/generated/runs/mt.json",
-   "sha256": "17edf066daf10cbabeaedff1c87f567cb73f3dad6803dc46e1b569e0ea86c2af",
-   "run_id": "74538cfcb69b",
-   "model_code_sha256": [
-    "f8f9e6babeabb1b4"
-   ]
   },
   {
    "file": "docs/generated/runs/nc.json",
@@ -754,7 +746,7 @@
   }
  ],
  "bundles": {
-  "model_code_hashes": 107,
+  "model_code_hashes": 108,
   "distinct": [
    "f8f9e6babeabb1b4"
   ]
