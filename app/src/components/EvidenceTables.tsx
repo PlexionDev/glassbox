@@ -22,7 +22,7 @@ export function LeverCard({ lv }: { lv: Lever }) {
           <li key={p.id} data-src={`${p.file}#${p.id}`}>{p.label}: {fig(p.central)}{p.low !== null && p.high !== null ? ` (range ${fig(p.low)} to ${fig(p.high)})` : ""}, {p.units}; evidence: {p.evidence_kind}.</li>
         ))}
       </ul>
-      {lv.model_vs_published && <p data-src={lv.model_vs_published.source}>{lv.model_vs_published.model_label}: {lv.model_vs_published.model_central} ({lv.model_vs_published.model_low} to {lv.model_vs_published.model_high}). Published long-run estimates, {lv.model_vs_published.published_n} studies: middle {lv.model_vs_published.published_median}, from {lv.model_vs_published.published_low} to {lv.model_vs_published.published_high}.</p>}
+      {lv.model_vs_published && <p data-src={lv.model_vs_published.source}>{lv.model_vs_published.model_label}: {lv.model_vs_published.model_central} ({lv.model_vs_published.model_low} to {lv.model_vs_published.model_high}). Published long-run estimates, {lv.model_vs_published.published_n} studies: middle {lv.model_vs_published.published_median}, from {lv.model_vs_published.published_low} to {lv.model_vs_published.published_high}.{lv.model_vs_published.note ? ` ${lv.model_vs_published.note}` : ""}</p>}
       <div className="table-wrap">
         <table className="data-table">
           <caption>Studies behind this lever</caption>
@@ -100,6 +100,7 @@ export function CalibrationSection({ f }: { f: EvidenceFile }) {
       <GroupTable groups={[...c.groups, ...c.families]} />
       <CalTable rows={c.rows} caption="Each reform forecast already scored" />
       <p data-src={c.locked_adu.source}><strong>{c.locked_adu.name}.</strong> As recorded: {c.locked_adu.result_as_recorded}. {c.locked_adu.note}</p>
+      {c.adu_reading && <p data-adu-reading="1">{c.adu_reading}</p>}
     </section>
   );
 }

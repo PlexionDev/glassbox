@@ -8,7 +8,7 @@ with the challenge's open-source and downstream-use requirements.
 
 Records are cited by name, never by number. A decision record is a row of [DECISIONS.md](DECISIONS.md); an experiment or test record is a row of [EXPERIMENTS.md](EXPERIMENTS.md) (generated from validation/experiments.json); a Rules Gate check is a row of [RULES-GATE.md](../RULES-GATE.md).
 
-> **Status:** final draft for submission, 2026-10-19; re-checked in the release audit before the repository goes public (dependency table against the SBOM, AI terms, services list).
+> **Status (2026-12-16):** submission draft for model version 6 (`freeze-6`, the version the web app names; the tag is cut at submission). The repository is private today and is made public at submission. The AI tools, plan terms, services and dependencies below are those in use as of this status.
 
 # AI-Assisted Code Generation
 

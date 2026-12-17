@@ -12,6 +12,7 @@ import { sourceShort } from "../../../lib/chartMarks.ts";
 import { middleBand, parseDisplayFigures, type CensusMark, type DisplayFiguresFile, type LowerEstimate } from "../../../lib/displayFigures.ts";
 import { namedCodes } from "../../../lib/plain.ts";
 import { lockedAdu, type LockedAdu } from "../../../lib/resultLabels.ts";
+import { HELD_OUT_GROUP, heldOutLine, parseEvidence, type EvidenceFile } from "../../../lib/evidence.ts";
 
 let cache: Promise<DisplayFiguresFile> | null = null;
 /** D-429: bundles/display_figures.json, read once per page (null while loading or if it fails: the drawing is left out). */
@@ -24,6 +25,28 @@ export function useDisplayFigures(): DisplayFiguresFile | null {
     return () => { live = false; };
   }, []);
   return f;
+}
+
+let evCache: Promise<EvidenceFile> | null = null;
+/** bundles/evidence.json, read once per page, for the held-out reform line beside the ADU label and in the tested panel. */
+export function useEvidenceFile(): EvidenceFile | null {
+  const [f, setF] = useState<EvidenceFile | null>(null);
+  useEffect(() => {
+    let live = true;
+    evCache ??= fetchReader(`${import.meta.env.BASE_URL}bundles`).json("evidence.json").then(parseEvidence);
+    evCache.then((x) => { if (live) setF(x); }, () => { evCache = null; });
+    return () => { live = false; };
+  }, []);
+  return f;
+}
+
+/** The held-out reform line (lib/evidence.ts heldOutLine), with its source on hover; nothing while loading. */
+export function HeldOutLine({ className }: { className?: string }) {
+  const f = useEvidenceFile();
+  const line = heldOutLine(f);
+  if (!f || !line) return null;
+  const src = `bundles/evidence.json#/calibration/groups/${f.calibration.groups.findIndex((x) => x.label === HELD_OUT_GROUP)}`;
+  return <p className={className ?? "answer-line text-small"} data-held-out="1" data-src={src} title={src}>{line}</p>;
 }
 
 let accCache: Promise<unknown> | null = null;

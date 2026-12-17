@@ -122,7 +122,8 @@ LEVERS: list[dict] = [
     {
         "id": "fees", "name": "Development fees cut", "bills": [],
         "params": [(SCENARIOS, "yield_dispersion"), (SCENARIOS, "share_penciling_now")],
-        "derived": {"k": "k01_output_response", "group": "Flow elasticity of permits/starts to price, long run (US)", "label": "Model's implied response of building to a 1% lower cost, in % (central, then the 5th to 95th percentile of its draws)"},
+        "derived": {"k": "k01_output_response", "group": "Flow elasticity of permits/starts to price, long run (US)", "label": "The literature check's own model figure, in % more homes per 1% lower cost (the response to a very small cost change at its two inputs' central values, then the 5th to 95th percentile over draws of those two inputs)",
+                    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range."},
         "central_kind": "fitted_response",
         "central_plain": "The fee result rests on how strongly building responds to a lower cost, which the model sets from the spread of project returns fitted on California data. Its central response is below every long-run published estimate, which is why the fee scenario is labelled as failing its check against published studies. The model also gives builders the whole fee cut; published studies find that part of a fee falls on land prices, which would make the result smaller. The two gaps pull in opposite directions.",
         "studies": [
@@ -290,6 +291,7 @@ def build_effects(src: Sources) -> dict:
                 "published_group": syn["group"], "published_n": lit["n"], "published_median": lit["median"],
                 "published_low": lit["min"], "published_high": lit["max"],
                 "source": f"validation/evidence/{L['derived']['k']}.json",
+                **({"note": L["derived"]["note"]} if "note" in L["derived"] else {}),
             }
         levers.append(row)
     return {
@@ -397,7 +399,23 @@ def build_calibration(src: Sources) -> dict:
               "actual_over_estimate": float(m.group(1)) if m else None,
               "source": f"{CARD}#/locked_test_set/adu_uptake",
               "note": "Copied as recorded; never recomputed. It is a pooled ratio over many county-years, so it has no single forecast range."}
+    # The ADU rows beside the ADU result's "likely high" label (Paul, 2026-12-10): same direction of ratio, different quantity
+    adu = [x for x in rows if x["family"] == "ADU"]
+    adu_g = next(g for g in fams if g["label"] == "ADU")
+    permits = [x for x in adu if "ADU permits" in x["quantity"]]
+    held_all = [x for x in adu if x["held_out"] and x["quantity"].startswith("all homes permitted")]
+    if not (all(not x["held_out"] for x in permits) and len(permits) + len(held_all) == len(adu) and locked["actual_over_estimate"]):
+        raise SystemExit("the ADU reading no longer matches the ADU rows; rewrite it")
+    adu_reading = (
+        f"How the ADU rows read beside the ADU result's \"likely high\" label: both are actual divided by the estimate, so "
+        f"below one means the model ran high. The ADU rows' middle ratio, {adu_g['median_ratio']:.2f}, is above one, but none of them "
+        f"tests ADU permits on evidence kept out of tuning: the {len(permits)} that count ADU permits "
+        f"({', '.join(x['name'].split(' ADU')[0] for x in permits)}) are tuning cases, and the {len(held_all)} held out count all "
+        f"homes permitted in the area, so they mostly test the no-reform baseline. The label rests on the held-back ADU test, the "
+        f"only one that counts ADU permits on evidence kept out of all tuning: actual over estimate {locked['actual_over_estimate']:.2f}, "
+        f"so the model ran high.")
     return {
+        "adu_reading": adu_reading,
         "about": "Every reform forecast already scored and on record, pooled in one table: the forecast range, the actual count, the actual divided by the middle estimate, whether the actual fell inside the range, and whether the case was held out of tuning. Copied from the approved calibration card; nothing was scored, rescored or read anew (pipeline/evidence_tables.py).",
         "decision": "D-532",
         "ratio_rule": "actual divided by the forecast's middle estimate (above 1: the model ran low; below 1: it ran high); arithmetic on the two recorded figures",
@@ -662,7 +680,7 @@ def render_tables(eff: dict, cal: dict, base: dict, out: dict) -> str:
         L.append(f"**Model's current central value** ({lv['central_kind_plain']}): {params}. {lv['central_plain']}\n")
         if "model_vs_published" in lv:
             mv = lv["model_vs_published"]
-            L.append(f"**Model against published estimates.** {mv['model_label']}: {mv['model_central']} ({mv['model_low']} to {mv['model_high']}); published long-run estimates ({mv['published_n']} studies): middle {mv['published_median']}, {mv['published_low']} to {mv['published_high']}.\n")
+            L.append(f"**Model against published estimates.** {mv['model_label']}: {mv['model_central']} ({mv['model_low']} to {mv['model_high']}); published long-run estimates ({mv['published_n']} studies): middle {mv['published_median']}, {mv['published_low']} to {mv['published_high']}.{' ' + mv['note'] if mv.get('note') else ''}\n")
         L.append("| Study | Place, years | Design | Comparison group | Measured effect | Range | How it carries to a new place | Grade |")
         L.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
         for s in lv["studies"]:
@@ -685,6 +703,7 @@ def render_tables(eff: dict, cal: dict, base: dict, out: dict) -> str:
         L.append(f"| {g['label']} | {g['cases']} | {g['median_ratio']:.2f} | {g['inside_80']} of {g['cases']} | {g['within_factor_1_5']} of {g['cases']} | {g['beat_no_reform_range']} of {g['compared_with_no_reform_range']} |")
     lk = cal["locked_adu"]
     L.append(f"\n**{lk['name']}**, as recorded: {lk['result_as_recorded']}. {lk['note']}\n")
+    L.append(f"{cal['adu_reading']}\n")
     L.append("### 3. The no-reform baseline against the naive rule\n")
     L.append(f"Naive rule: {base['naive_rule']}.\n")
     L.append("| Level | Start years | Forecasts | Measure | Model | Naive rule | Naive minus model | Reading |")

@@ -71,6 +71,7 @@ export function pointer(doc: unknown, p: string): unknown {
 const q3 = (q: Summary) => ({ p10: q.p10, p50: q.p50, p90: q.p90 });
 const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const readRel = (rel: string) => JSON.parse(readFileSync(join(ROOT, rel), "utf8")) as Json;
+const RUN_IDS = (existsSync(join(ROOT, "validation/run_ids.json")) ? readRel("validation/run_ids.json").runs : {}) as Record<string, { run_id: string }>;
 
 export async function buildHero(outputsDir: string): Promise<HeroBundle> {
   const outputs = isAbsolute(outputsDir) ? outputsDir : join(ROOT, outputsDir);
@@ -90,7 +91,10 @@ export async function buildHero(outputsDir: string): Promise<HeroBundle> {
     const run = JSON.parse(buf.toString("utf8")) as Json;
     const h = (run.reproduce as Json | undefined)?.model_code_sha256;
     if (h !== want) throw new Error(`${rel}: model code ${String(h)} is not the expected hash ${want}`);
-    runs[key] = { path: rel, run_id: String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis, ...(committed ? { committed } : {}) };
+    // one run ID per figure (pipeline/run_ids.py): a committed run extract is the committed copy of the app's run (same
+    // figures), so the card names that run
+    const copyOf = committed ? RUN_IDS[String(run.run_id)]?.run_id : undefined;
+    runs[key] = { path: rel, run_id: copyOf ?? String(run.run_id), sha256: createHash("sha256").update(buf).digest("hex"), bytes: buf.length, draws, basis, ...(committed ? { committed } : {}), ...(copyOf ? { copy_run_id: String(run.run_id) } : {}) };
     return run;
   };
 

@@ -47,6 +47,7 @@ import yaml
 
 from pipeline.fiscal_states import USPS as USPS_ALL
 from pipeline.fiscal_states import check_not_sealed
+from pipeline.run_ids import canonical  # one run ID per figure: the app's run, whose committed copy the homes are read from
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "validation" / "fiscal"
@@ -882,7 +883,7 @@ def run_scenario(inp: Inputs, spec: dict, params: dict, n: int, root: Path = ROO
         rng_out[lv] = {"costs_by_reading": per, "lowest_p10": min(v["p10"] for v in per.values()), "highest_p90": max(v["p90"] for v in per.values()),
                        "revenue_note": "revenue depends on attribution and cost basis only through the per-resident other revenue, which moves with the same new residents"}
     out = {"key": spec["key"], "label": spec["label"], "homes_source": {"file": spec["extract"], "pointer": spec["homes"], "county_pointer": spec["counties"]
-           or "validation/fiscal/inputs_<fips>.json /counties/<geoid>/current_law_homes_five_year", "run_id": ext.get("run_id") or ext["run"]["run_id"],
+           or "validation/fiscal/inputs_<fips>.json /counties/<geoid>/current_law_homes_five_year", "run_id": canonical(ext.get("run_id") or ext["run"]["run_id"]),
            "note": "homes drawn from the run's stored quantiles (the published runs keep quantiles, not their draws)",
            **({"county_shares": "every county median is zero, so the homes are shared by the counties' P90s"} if weight_basis == "p90" else {})},
            "home_mix": {"rule": spec["mix"], "statewide": {k: round(v, 4) for k, v in mix_for(spec, inp, None, ext).items()}},

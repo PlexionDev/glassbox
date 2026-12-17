@@ -89,7 +89,8 @@ SOURCES = {"idx": "app/public/bundles/index.json",  # D-4xx (docs lane): the cov
            "power": "validation/experiments/e108c/power.json", "med": "validation/input_medians.json",
            "eps": "validation/revision1/frozen_episode_scores.json",  # D-362: the held-out episodes' scored years and no-reform comparator
            # D-428: the Spokane tuning case scored once (E-196): its result and forecast records, never edited
-           "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json"}
+           "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json",
+           "ids": "app/public/bundles/provenance.json"}  # one run ID per figure: committed_copies names the app's run (pipeline/run_ids.py)
 CASE_NAMES = {"ca_adu_2017": "California ADU laws", "mpls_2040_2019": "Minneapolis's citywide plan (three homes and parking)",
               "nh_adu_2017": "New Hampshire ADU law", "portland_rip_2020": "Portland Residential Infill Project",
               "houston_lot_size_2013": "Houston minimum lot size", "austin_home_2023": "Austin HOME"}
@@ -669,7 +670,7 @@ RUN_ID_BLOCKS = {"overview_run_id_pa": "run", "overview_run_id_nh": "nh", "overv
 
 def run_id_block(src: str):
     def block(c: Ctx) -> str:
-        return md([c.n(src, "/run_id", "str", code=True)])
+        return md([c.rid(src)])
     return block
 
 

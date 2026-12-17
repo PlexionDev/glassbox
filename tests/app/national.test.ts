@@ -12,6 +12,7 @@ import { NATIONAL_BREAKS, NATIONAL_CLASSES, SMALL_AREA, STATES_WITH_PAGES, alber
 import { hasCode } from "../../app/lib/plain.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
+const RUN_IDS = (JSON.parse(readFileSync(join(ROOT, "validation/run_ids.json"), "utf8")) as { runs: Record<string, { run_id: string }> }).runs;
 const APP = join(ROOT, "app");
 const hero = JSON.parse(readFileSync(join(APP, "public", "bundles", "hero.json"), "utf8")) as HeroBundle & { freeze_tag: string; model_code_sha256: string };
 const geo = JSON.parse(readFileSync(join(APP, "public", "hero", "geo.json"), "utf8")) as { land: { features: { properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } }[] } };
@@ -27,7 +28,9 @@ test("every state's figure equals its committed run file at the recorded pointer
     const buf = readFileSync(join(ROOT, r.path));
     assert.equal(createHash("sha256").update(buf).digest("hex"), r.sha256, `${r.abbr}: ${r.path} SHA-256`);
     const run = JSON.parse(buf.toString("utf8")) as { run_id: string };
-    assert.equal(run.run_id, r.runId, `${r.abbr}: run ID`);
+    // lane oneid: a committed copy keeps its own ID in the file; the row names the run whose figures it holds (validation/run_ids.json)
+    assert.equal(run.run_id, r.copyRunId ?? r.runId, `${r.abbr}: run ID`);
+    if (r.copyRunId) assert.equal(RUN_IDS[r.copyRunId]?.run_id, r.runId, `${r.abbr}: committed copy of run ${r.runId}`);
     const q = ptr(run, r.pointer) as { p10: number; p50: number; p90: number };
     assert.deepEqual([r.p10, r.p50, r.p90], [q.p10, q.p50, q.p90], `${r.abbr}: figures`);
     assert.ok(r.p10 <= r.p50 && r.p50 <= r.p90, r.abbr);

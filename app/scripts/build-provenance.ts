@@ -33,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import YAML from "yaml";
 import { stripPlanningDeep } from "../lib/plain.ts";
 import { plainDeep } from "../lib/workspace.ts";
-import type { AssumptionRecord, ProvenanceFile, RegistrySource, ReproduceRoute, RunRecord, DataVersionRecord } from "../lib/provenance.ts";
+import type { AssumptionRecord, CommittedCopy, ProvenanceFile, RegistrySource, ReproduceRoute, RunRecord, DataVersionRecord } from "../lib/provenance.ts";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 /** D-536 follow-up: held-back states (bundles.config.json held_back) are sealed; their files are skipped by name, never opened. */
@@ -86,18 +86,22 @@ export function buildProvenance(): ProvenanceFile {
     runs[r.run_id] = Object.fromEntries(Object.entries(rec).filter(([, v]) => v !== undefined)) as RunRecord;
   };
 
+  // one run ID per figure (pipeline/run_ids.py): a committed run extract that is the committed copy of an app run (same
+  // figures; the ID differs by the --economy typical and --sensitivity skip flags only) is not a run of its own: it is
+  // recorded in committed_copies under its own ID, naming the run it copies, so every view names one run for one figure
+  const copies = (existsSync(join(ROOT, "validation/run_ids.json")) ? (J("validation/run_ids.json") as { runs: Record<string, RunIdAlias> }).runs : {});
   // the published run files, tied to the freeze tag by the regeneration record
   const regen = J("validation/regeneration_record.json") as { tag: { tag: string; tag_commit: string }; model_code_sha256: string; built_from_commit: string; run_files: { file: string; sha256: string; run_id: string }[] };
   for (const f of regen.run_files) {
     if (heldBack(f.file) || !existsSync(join(ROOT, f.file))) continue;
     const d = J(f.file) as { run_id?: string; reproduce?: RawRun; state_fips?: string };
-    if (!d.reproduce) continue;
+    if (!d.reproduce || (d.run_id && copies[d.run_id])) continue;
     addRun({ ...d.reproduce, run_id: d.run_id ?? f.run_id }, f.file, f.sha256, runLabel(f.file));
   }
   for (const f of readdirSync(join(ROOT, "docs", "generated", "runs")).filter((n) => n.endsWith(".json") && !heldBack(n)).sort()) {
     const file = `docs/generated/runs/${f}`;
     const d = J(file) as { run_id?: string; reproduce?: RawRun };
-    if (d.run_id && d.reproduce) addRun({ ...d.reproduce, run_id: d.run_id }, file, undefined, runLabel(file));
+    if (d.run_id && d.reproduce && !copies[d.run_id]) addRun({ ...d.reproduce, run_id: d.run_id }, file, undefined, runLabel(file));
   }
 
   // the runs the answer bundles were built from (the app's own run files, outputs/app-runs/, are not committed;
@@ -144,7 +148,7 @@ export function buildProvenance(): ProvenanceFile {
   for (const [k, r] of Object.entries(ws.runs)) if (runs[r.run_id] && !runs[r.run_id]!.file && r.path) runs[r.run_id]!.file = `outputs/${r.path}`;
   const hero = J("app/public/bundles/hero.json") as { runs: Record<string, { run_id: string; path: string; sha256: string }> };
   bundleRuns["bundles/hero.json"] = Object.fromEntries(Object.entries(hero.runs).map(([k, r]) => [k, r.run_id]));
-  for (const r of Object.values(hero.runs)) if (runs[r.run_id] && !runs[r.run_id]!.sha256) runs[r.run_id]!.sha256 = r.sha256;
+  for (const r of Object.values(hero.runs)) if (runs[r.run_id] && !runs[r.run_id]!.sha256 && !(r as { committed?: boolean }).committed) runs[r.run_id]!.sha256 = r.sha256;
 
   // the app's run files' own reproduce blocks, committed in validation/app_run_records.json (the files are generated
   // output, not committed): they fill each run's file path, command, model code and data versions where a bundle left them out
@@ -162,9 +166,19 @@ export function buildProvenance(): ProvenanceFile {
     if (!cur.data.length && rec.reproduce.data_versions?.length) cur.data = rec.reproduce.data_versions.map(dataIndex);
   }
 
+  const committedCopies: Record<string, CommittedCopy> = {};
+  for (const [copyId, a] of Object.entries(copies)) {
+    if (!runs[a.run_id]) throw new Error(`validation/run_ids.json: run ${a.run_id} (committed copy ${copyId}) is not named by any bundle`);
+    committedCopies[copyId] = {
+      run_id: a.run_id, file: a.committed_copy.file, sha256: a.committed_copy.sha256, command: a.committed_copy.command,
+      quantiles: a.committed_copy.quantiles,
+      note: `The same figures as run ${a.run_id}, committed so they can be read without rebuilding: ${a.figures_compared} groups of quantiles equal (${a.quantiles} and ${a.committed_copy.quantiles}). Its own ID differs because its command differs by ${a.differs_by.join(" and ")}, which adds or leaves out a reporting panel and changes no published figure.`,
+    };
+  }
+
   // how each run is remade from the repository (replication review): its committed quantiles, and the offline command
   // with its measured result where the committed extracts cover the state (tools/offline_record.py)
-  const reproduceRoute = addRepro(runs);
+  const reproduceRoute = addRepro(runs, new Map(Object.entries(copies).map(([copyId, a]) => [a.run_id, copyId])));
 
   // the assumption rows the answer bundles show (their sensitivity panels), with each parameter's own source and
   // citation from assumptions/*.yaml (the current files; the rows' values stay the bundles')
@@ -218,16 +232,17 @@ export function buildProvenance(): ProvenanceFile {
     schema_version: "1",
     about: "Records behind every sources view (app/scripts/build-provenance.ts): the source registry (pipeline/sources.yaml), the published runs and their data versions, and which run each figures bundle names. Copied, never computed.",
     model: { tag: regen.tag.tag, tag_commit: regen.tag.tag_commit, model_code: regen.model_code_sha256 },
-    sources, data, runs, assumptions, bundle_runs: bundleRuns, choice_runs: choiceRuns, bundle_sources: bundleSources,
+    sources, data, runs, committed_copies: committedCopies, assumptions, bundle_runs: bundleRuns, choice_runs: choiceRuns, bundle_sources: bundleSources,
     ...(reproduceRoute ? { reproduce_route: reproduceRoute } : {}),
   };
   return noCodesDeep(stripPlanningDeep(plainDeep(doc)));
 }
 
+interface RunIdAlias { run_id: string; quantiles: string; figures_compared: number; differs_by: string[]; committed_copy: { run_id: string; file: string; sha256: string; command: string; quantiles: string } }
 interface OfflineRun { label: string; published_run_id: string; offline_command: string; current_law_identical: boolean; largest_statewide_reform_p50_difference: number; result: string }
 
 /** Fills each run's repro block from the committed quantile files and offline record; returns the route's plain text. */
-function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
+function addRepro(runs: Record<string, RunRecord>, copyOf: Map<string, string> = new Map()): ReproduceRoute | undefined {
   const qdir = join(ROOT, "validation", "repro", "quantiles");
   if (!existsSync(qdir)) return undefined;
   const labelOf = new Map<string, string>();
@@ -242,14 +257,17 @@ function addRepro(runs: Record<string, RunRecord>): ReproduceRoute | undefined {
   for (const [id, r] of Object.entries(runs)) {
     const label = labelOf.get(id);
     if (!label) continue;
-    const o = offline.get(id);
+    // the offline record measured the committed copy of a run's figures (validation/run_ids.json): its route is this run's
+    const viaCopy = !offline.has(id) && copyOf.has(id) && offline.has(copyOf.get(id)!);
+    const o = offline.get(id) ?? (viaCopy ? offline.get(copyOf.get(id)!) : undefined);
     const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
+    const against = viaCopy ? `the committed copy of this run's figures (run ${copyOf.get(id)})` : "the published run";
     r.repro = {
       quantiles: `validation/repro/quantiles/${label}.json`,
       ...(o ? {
         offline_command: o.offline_command,
-        offline_result: o.result === "identical" ? "Every figure identical to the published run."
-          : `${o.current_law_identical ? "Current-law figures identical to the published run (every quantile, every county and district)" : "Current-law figures close to the published run"}; reform figures within ${pct(o.largest_statewide_reform_p50_difference)} of it statewide (median), for the reason below.`,
+        offline_result: o.result === "identical" ? `Every figure identical to ${against}.`
+          : `${o.current_law_identical ? `Current-law figures identical to ${against} (every quantile, every county and district)` : `Current-law figures close to ${against}`}; reform figures within ${pct(o.largest_statewide_reform_p50_difference)} of it statewide (median), for the reason below.`,
       } : {}),
       check: `uv run --frozen python -m tools.repro_quantiles check <your run file> --label ${label}${o ? " --offline" : ""}`,
     };

@@ -90,7 +90,7 @@ export interface HeroBaseline { abbr: string; name: string; run: string; pointer
 export interface HeroBundle {
   freeze_tag?: string;
   forecast_years: number[];
-  runs: Record<string, { path: string; run_id: string; sha256: string; draws: number; basis: string }>;
+  runs: Record<string, { path: string; run_id: string; sha256: string; draws: number; basis: string; committed?: boolean; copy_run_id?: string }>;
   baselines: HeroBaseline[];
   baselines_missing: { abbr: string; name: string; reason: string }[];
   counties: Record<string, Record<string, Partial<Record<Economy, HeroCounties | null>> & { notes: string[] }>>;
@@ -112,7 +112,7 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
     if (k) {
       for (const r of k.rows) figures.set(r.geoid, { id: r.geoid, name: r.name, q: { p10: r.p10, p50: r.p50, p90: r.p90 }, reached: true });
       const r = hero!.runs[k.run];
-      return { level, figures, source: `${r?.path ?? k.run} (run ${r?.run_id ?? ""}, SHA-256 ${r?.sha256.slice(0, 12) ?? ""}), ${k.pointer}; app/public/bundles/hero.json`, gap: null };
+      return { level, figures, source: `${r?.path ?? k.run} (${r?.committed ? "committed copy of run" : "run"} ${r?.run_id ?? ""}, SHA-256 ${r?.sha256.slice(0, 12) ?? ""}), ${k.pointer}; app/public/bundles/hero.json`, gap: null };
     }
     const byName = new Map([...countyNames].map(([g, n]) => [n, g]));
     for (const t of c.top_counties) {

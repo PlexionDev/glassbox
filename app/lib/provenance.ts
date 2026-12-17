@@ -31,6 +31,9 @@ export interface DataVersionRecord { source: string; vintage?: string; fetched?:
  * quantiles, the offline command and the measured result where the committed extracts cover the state, and the check.
  */
 export interface RunRepro { quantiles?: string; offline_command?: string; offline_result?: string; check: string }
+/** A committed run extract that holds a run's figures (pipeline/run_ids.py), keyed by its own run ID: run_id is the run
+ *  it copies (the one every view names), with the extract's file, SHA-256, its own command and quantiles. */
+export interface CommittedCopy { run_id: string; file: string; sha256: string; command: string; quantiles: string; note: string }
 export interface RunRecord { label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[]; repro?: RunRepro }
 /** The offline route in plain words (validation/repro/offline_record.json): why reforms differ offline, what the live command does. */
 export interface ReproduceRoute { reason: string; live_refresh: string; other_states: string }
@@ -42,6 +45,8 @@ export interface ProvenanceFile {
   sources: Record<string, RegistrySource>;
   data: DataVersionRecord[];
   runs: Record<string, RunRecord>;
+  /** Committed run extracts that copy a run's figures, by their own run ID (one run ID per figure). */
+  committed_copies?: Record<string, CommittedCopy>;
   /** The assumption rows' own records (assumptions/*.yaml): units, source, citation, evidence label. */
   assumptions: Record<string, AssumptionRecord>;
   /** For a figures bundle, which run each of its keys names ("bundles/pa/workspace.json" -> { hb2186: run ID }). */
@@ -121,6 +126,8 @@ export interface RunFacts {
   check: string | null;
   quantiles: string | null;
   route: ReproduceRoute | null;
+  /** The committed run extract with the same figures (pipeline/run_ids.py), where there is one. */
+  committedCopy?: { file: string; runId: string; note: string } | null;
 }
 
 export interface MethodFacts { text: string; section: string; href: string }
@@ -278,8 +285,10 @@ export function refsIn(line: string): RefFacts[] {
 /** The run IDs a line resolves to: run IDs it names, and the runs its bundle pointers name through the bundle's keys. */
 export function runsIn(p: ProvenanceFile, line: string, refs: RefFacts[]): string[] {
   const ids = new Set<string>();
-  for (const m of line.matchAll(RUN_ID)) if (p.runs[m[1]!]) ids.add(m[1]!);
-  for (const m of line.matchAll(HEX12)) if (p.runs[m[0]]) ids.add(m[0]);
+  // a committed copy's own ID resolves to the run it copies (one run per figure)
+  const named = (id: string) => p.runs[id] ? id : p.committed_copies?.[id]?.run_id;
+  for (const m of line.matchAll(RUN_ID)) { const id = named(m[1]!); if (id) ids.add(id); }
+  for (const m of line.matchAll(HEX12)) { const id = named(m[0]); if (id) ids.add(id); }
   for (const r of refs) {
     // a folder of per-area files ("bundles/pa/funnel_geo/") names one run for all of them
     const folder = Object.keys(p.bundle_runs).find((k) => k.endsWith("/") && r.file.startsWith(k));
@@ -367,6 +376,7 @@ export function runFacts(p: ProvenanceFile, runId: string): RunFacts {
     check: r?.repro?.check ?? null,
     quantiles: r?.repro?.quantiles ?? null,
     route: p.reproduce_route ?? null,
+    committedCopy: ((c) => c ? { file: c[1].file, runId: c[0], note: c[1].note } : null)(Object.entries(p.committed_copies ?? {}).find(([, x]) => x.run_id === runId)),
   };
 }
 

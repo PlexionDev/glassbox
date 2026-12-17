@@ -69,8 +69,8 @@
     "p10": 120183,
     "p50": 138064,
     "p90": 168972,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [
     {
@@ -126,8 +126,8 @@
     "p10": 148082,
     "p50": 166269,
     "p90": 197579,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [
     {
@@ -159,8 +159,8 @@
     "p10": 1431,
     "p50": 3298,
     "p90": 6669,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -193,8 +193,8 @@
     "p10": 2014,
     "p50": 5165,
     "p90": 9495,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -227,8 +227,8 @@
     "p10": 490,
     "p50": 1923,
     "p90": 8312,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -261,8 +261,8 @@
     "p10": 2038,
     "p50": 7740,
     "p90": 20058,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -295,8 +295,8 @@
     "p10": 3674,
     "p50": 10193,
     "p90": 20874,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -329,8 +329,8 @@
     "p10": 701,
     "p50": 2031,
     "p90": 5130,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -363,8 +363,8 @@
     "p10": 3872,
     "p50": 7501,
     "p90": 13477,
-    "run_id": "9dca9260bbef",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
+    "run_id": "71dffcf468e1",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --adu-headline all_types",
     "source": "docs/generated/runs/pa_hb2186.json"
    },
    "comparisons": [
@@ -405,8 +405,8 @@
     "p10": 1431,
     "p50": 3298,
     "p90": 6669,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    }
   },
   {
@@ -420,8 +420,8 @@
     "p10": 3772,
     "p50": 7269,
     "p90": 13086,
-    "run_id": "07c17bd9636c",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+    "run_id": "7b56d58fc3e1",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
     "source": "docs/generated/runs/pa_sb1346.json"
    },
    "comparisons": [],
@@ -464,8 +464,8 @@
     "p10": 2117,
     "p50": 4381,
     "p90": 7609,
-    "run_id": "d9e850e5cb6c",
-    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185"
+    "run_id": "24e73bebca91",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -532,8 +532,8 @@
     "p10": 490,
     "p50": 1923,
     "p90": 8312,
-    "run_id": "a1c908a4dc5d",
-    "command": "make setup && make data-live && node cli/run.ts --state 42"
+    "run_id": "d424139f12b9",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -566,8 +566,8 @@
     "p10": 22354,
     "p50": 27889,
     "p90": 38389,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [
     {
@@ -638,8 +638,8 @@
     "p10": 21593,
     "p50": 27145,
     "p90": 37627,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [
     {
@@ -671,8 +671,8 @@
     "p10": 9,
     "p50": 20,
     "p90": 41,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -698,8 +698,8 @@
     "p10": 187,
     "p50": 580,
     "p90": 1277,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -725,8 +725,8 @@
     "p10": 70,
     "p50": 270,
     "p90": 1201,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -752,8 +752,8 @@
     "p10": 7,
     "p50": 39,
     "p90": 116,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,
@@ -779,8 +779,8 @@
     "p10": 597,
     "p50": 1678,
     "p90": 3557,
-    "run_id": "d3142160b6ad",
-    "command": "make setup && make data-live && node cli/run.ts --state 33"
+    "run_id": "7481ca6041d8",
+    "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical"
    },
    "comparisons": [],
    "no_comparable_published_projection": true,

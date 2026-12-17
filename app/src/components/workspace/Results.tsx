@@ -17,6 +17,7 @@ import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
 import { PanelSources } from "./Sources.tsx";
+import { HeldOutLine } from "./RangeContext.tsx";
 import { FunnelStages, LensStrip } from "./Funnel.tsx";
 import type { FunnelViewPick, LensPick } from "../../../lib/funnel.ts";
 
@@ -159,6 +160,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
           {mech === "adu" && acc.notes.locked_adu?.result ? <li>Held-back ADU check, scored once: {plainCodes(String(acc.notes.locked_adu.result))}.</li> : null}
           {acc.notes.register_v2 ? <li>Six more past reforms held out and scored once: {String(acc.notes.register_v2.inside_80pct)} of {String(acc.notes.register_v2.scored)} inside their range; {plainCodes(String(acc.notes.register_v2.label))}.</li> : null}
         </ul>
+        <HeldOutLine className="ws-note" />
         <p className="ws-note" data-acc="record">{recordLine(record)} <a href={`${import.meta.env.BASE_URL}scorecard/`}>test record</a> page.</p>
       </section>
       <PanelSources panel="results" lines={[
