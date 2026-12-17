@@ -18,7 +18,7 @@ export function ZeroReason({ state, level, id, bill, billName }: { state: string
     if (state !== "PA" || !KIND[level]) return;
     let live = true;
     fetchReader(`${import.meta.env.BASE_URL}bundles/pa/funnel_geo/${KIND[level]}`).json(`${id}.json`)
-      .then((x) => { const o = (x as { bills?: Record<string, { settings?: { official?: Official } }> }).bills?.[bill]?.settings?.official; if (live) setLine(zeroReason(o, billName)); })
+      .then((x) => { const o = (x as { bills?: Record<string, { settings?: { official?: Official } }> }).bills?.[bill]?.settings?.official; if (live) setLine(zeroReason(o, billName, level === "counties" ? id : undefined)); })
       .catch(() => live && setLine(null));
     return () => { live = false; };
   }, [state, level, id, bill, billName]);

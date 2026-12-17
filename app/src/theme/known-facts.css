@@ -12,3 +12,13 @@
 .result-label-likely_high { border-left-style: dashed; }
 .answer-scenario { font-size: var(--font-size-small); color: var(--color-muted); margin: 0 0 var(--space-1); }
 .ws-answer-scenario { margin: var(--space-1) 0; }
+/* search lane: on a narrow screen the "likely high" label shows its first sentence; "Why?" opens the rest in place */
+.result-label-why { display: none; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0 2px; text-decoration: underline; cursor: pointer; min-height: 24px; }
+@media (max-width: 640px) {
+  .result-label-why { display: inline; }
+  .result-label[data-open="false"] .result-label-rest { display: none; }
+}
+@media print {
+  .result-label-why { display: none; }
+  .result-label .result-label-rest { display: inline; }
+}

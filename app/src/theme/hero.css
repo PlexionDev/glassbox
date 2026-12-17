@@ -24,7 +24,7 @@
 
 /* Control card (the white nav card across the top) */
 .hero-topbar { position: absolute; z-index: 10; top: 14px; left: 16px; right: 16px;
-  display: flex; align-items: flex-end; gap: 12px; padding: 10px 16px; }
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; padding: 10px 16px; }
 /* The logo lockup (front lane; Paul, 2026-12-10: the tagline sat off axis). The bar logo is one picture, icon and
  * wordmark side by side (430 x 112 at 2x: icon at x 0 to 161, wordmark at x 176 to 428, its letters at y 24 to 70), so
  * it is drawn as two crops of the same file: the icon on the left, centred on two lines, and the wordmark with the
@@ -47,8 +47,8 @@
   background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; }
 .hero-select:disabled { color: var(--hero-muted); cursor: not-allowed; }
 .hero-select-active { border: 2px solid var(--hero-cobalt); }
-.hero-field-state .hero-select { width: clamp(140px, 11vw, 200px); }
-.hero-field-bill .hero-select { width: clamp(200px, 24vw, 420px); }
+.hero-field-state .hero-select { width: clamp(170px, 14vw, 220px); }
+.hero-field-bill .hero-select { width: clamp(200px, 21vw, 420px); }
 .hero-field-economy .hero-select { width: clamp(120px, 10vw, 180px); }
 .hero-btn { font: inherit; font-weight: 600; font-size: 14.5px; border-radius: var(--hero-radius-control); height: 42px; padding: 0 16px; cursor: pointer;
   border: 1px solid transparent; text-decoration: none; display: inline-flex; align-items: center; justify-content: flex-start; white-space: nowrap; }
@@ -57,7 +57,7 @@
 .hero-btn-cobalt { background: var(--hero-cobalt); color: var(--hero-primary-fg); }
 .hero-btn-ghost { background: #ffffff; color: var(--hero-ink); border-color: var(--hero-line); }
 .hero-btn:hover { filter: brightness(1.08); }
-.hero-topbar-actions { display: flex; gap: 8px; align-items: flex-end; }
+.hero-topbar-actions { display: flex; gap: 8px; align-items: flex-end; margin-left: auto; }
 /* More: every page of the site (the site header's links), a small menu under the control card */
 .hero-links { position: relative; }
 .hero-links > summary { list-style: none; }
@@ -72,7 +72,7 @@
 
 /* Prompt (national view) and status */
 /* front lane (Paul, 2026-12-10: the cards covered too much of the state): the prompt and the reading card are narrow */
-.hero-prompt { position: absolute; z-index: 6; top: 96px; right: 16px; width: min(372px, 28vw); padding: 18px 20px 20px;
+.hero-prompt { position: absolute; z-index: 6; top: var(--hero-top, 106px); right: 16px; width: min(372px, 28vw); padding: 18px 20px 20px;
   transition: opacity 400ms ease, transform 400ms ease; }
 .hero-prompt[data-shown="false"] { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .hero-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hero-muted); margin: 0; }
@@ -82,13 +82,13 @@
 .hero-reading { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.4; margin: 10px 0 0; }
 .hero-reading strong { color: var(--hero-cobalt); font-weight: 600; }
 .hero-source { font-size: 12.5px; color: var(--hero-muted); margin: 8px 0 0; overflow-wrap: anywhere; }
-.hero-prompt { font-variant-numeric: tabular-nums; max-height: calc(100% - 120px); overflow-y: auto; }
+.hero-prompt { font-variant-numeric: tabular-nums; max-height: calc(100% - var(--hero-top, 106px) - 16px); overflow-y: auto; }
 .hero-status { position: absolute; z-index: 6; left: 50%; bottom: 4vh; transform: translateX(-50%); background: var(--hero-primary); color: var(--hero-primary-fg);
   border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 500; transition: opacity 250ms ease; }
 .hero-status[data-shown="false"] { opacity: 0; }
 
 /* Answer panel */
-.hero-panel { position: absolute; z-index: 8; top: 96px; right: 16px; width: min(372px, 28vw); max-height: calc(100% - 112px);
+.hero-panel { position: absolute; z-index: 8; top: var(--hero-top, 106px); right: 16px; width: min(372px, 28vw); max-height: calc(100% - var(--hero-top, 106px) - 16px);
   overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 20px; transition: opacity 420ms ease, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .hero-panel[data-shown="false"] { opacity: 0; transform: translateX(48px); pointer-events: none; visibility: hidden; transition: opacity 250ms ease, transform 250ms ease, visibility 0s 250ms; }
 .hero-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -199,11 +199,10 @@
   .hero-field-bill { grid-column: 1 / -1; order: 2; }
   .hero-field-state { order: 1; grid-column: 1 / -1; }
   .hero-field-economy { order: 3; }
-  .hero-topbar-actions { order: 4; grid-column: 1 / -1; }
+  .hero-topbar-actions { order: 4; grid-column: 1 / -1; margin-left: 0; }
   .hero-topbar-actions .hero-btn-primary { flex: 1; height: 44px; justify-content: center; }
   /* bill reader lane: other states carry a second button; the row wraps and the Pennsylvania-only line takes a row of its own */
   .hero-topbar-actions { flex-wrap: wrap; }
-  .hero-upload-avail { max-width: none; flex-basis: 100%; order: 5; }
   .hero-links > summary { height: 44px; }
   .hero-field-economy { grid-column: 1 / -1; }
   .hero-stage { position: relative; background: #ffffff; }
@@ -246,7 +245,7 @@
 
 /* Area reading (a county or district picked on the map or from Find a district) */
 .hero-area { padding: 12px 14px; font-variant-numeric: tabular-nums; }
-.hero-dock { max-height: calc(100% - 120px); overflow-y: auto; }
+.hero-dock { max-height: calc(100% - var(--hero-top, 106px) - 16px); overflow-y: auto; }
 .hero-area h2 { font-size: 17px; margin: 4px 0 6px; font-weight: 600; }
 .hero-area p { font-size: 13px; line-height: 1.45; margin: 6px 0 0; }
 .hero-area .hero-area-figure { font-size: 15px; color: var(--hero-ink); }
@@ -291,6 +290,7 @@
 .hero-find-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 6px 0; }
 .hero-find-chips button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hero-line); background: #ffffff; color: var(--hero-ink); cursor: pointer; }
 .hero-find-chips button:hover, .hero-find-chips button:focus-visible { border-color: var(--hero-cobalt); }
+.hero-find-chips button span { color: var(--hero-muted); }
 .hero-test-bill { white-space: nowrap; }
 .hero-area-why { font-size: 13px; color: var(--hero-ink-soft); margin: 6px 0; }
 
@@ -300,8 +300,12 @@
 .hero-sentence.hero-sentence-scenario { font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--hero-ink-soft); }
 .hero-sentence.hero-sentence-scenario .hero-median { color: inherit; font-weight: 600; }
 /* upload lane's mount point for states other than Pennsylvania: its one line, sized for the control card */
-.hero-upload-avail { max-width: 260px; align-self: center; }
-.hero-upload-avail .upl-avail { font-size: 12px; line-height: 1.35; color: var(--hero-ink-soft); margin: 0; }
+/* search lane: the Pennsylvania-only note is a line of the state's card, under the header */
+.hero-upload-avail { margin: 10px 0 0; }
+.hero-upload-avail .upl-avail { font-size: 13px; line-height: 1.4; color: var(--hero-ink-soft); margin: 0; }
+/* search lane: the state's data grade, a small badge beside the State label */
+.hero-grade-badge { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--hero-line); background: #ffffff;
+  color: var(--hero-ink); font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.03em; vertical-align: top; }
 /* the labels lane's KnownFacts lines in the reading card: the card's small type, label and line run on together */
 .hero-panel .hero-known { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--hero-ink-soft); }
 .hero-panel .hero-known .known-fact { display: block; }
