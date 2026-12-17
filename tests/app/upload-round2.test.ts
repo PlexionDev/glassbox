@@ -33,9 +33,9 @@ test("funder's four sections: the ADU fee clause is a fee change, not a ban; no 
   assert.match(fee.why, /fee change that makes ADUs easier to build, not a ban/);
   assert.equal(fee.conflicts, undefined);
   // the duplex clause maps to the missing-middle lever, limited to towns above 10,000 (that clause's part only)
-  assert.deepEqual(by(m), { adu_per_lot: "1", homes_per_lot: 2, reach_population: "10000" });
+  assert.deepEqual(by(m), { adu_per_lot: "1", by_right: "by_right", homes_per_lot: 2, reach_population: "10000" });
   const parts = partsOf(m, {});
-  assert.deepEqual(parts, [{ base: "adu", user: { adu_per_lot: "1" } }, { base: "middle", user: { homes_per_lot: 2, reach_population: "10000" } }]);
+  assert.deepEqual(parts, [{ base: "adu", user: { adu_per_lot: "1", by_right: "by_right" } }, { base: "middle", user: { homes_per_lot: 2, reach_population: "10000" } }]);
   const g = figureGate(m, {}, F);
   assert.deepEqual(g.contradictions, []);
   assert.ok(g.show, "a figure shows");
@@ -52,7 +52,7 @@ test("House member's ADU draft: the towns of 10,000 or more clause maps to the r
   assert.equal(reach.base, REACH_BASE, "an applicability section of its own limits every part");
   assert.equal(reach.value, "10000");
   assert.match(reach.quote, /population of 10,000 or more/);
-  assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred", reach_population: "10000" } }]);
+  assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", by_right: "by_right", owner_occupancy: "barred", reach_population: "10000" } }]);
   const g = figureGate(m, {}, F);
   assert.ok(g.show && g.partial);
   // the 800 square foot cap and the 60-day decision clock (no deemed approval) are listed as not counted
@@ -79,7 +79,7 @@ test("a draft whose settings equal HB 2186's computes its own figure from its ow
   assert.ok(g.show, "before: refused with 'No figure is shown here'");
   assert.equal(g.partial, false);
   const parts = partsOf(m, {});
-  assert.deepEqual(parts, [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred" } }]);
+  assert.deepEqual(parts, [{ base: "adu", user: { adu_per_lot: "1", by_right: "by_right", owner_occupancy: "barred" } }]);
   const r = ownResult(F, parts[0]!, STATE, "Pennsylvania");
   assert.ok(r.figure, "the figure is read from the lever grid at the text's own settings");
   const up = SRC("app/src/components/BillUpload.tsx");

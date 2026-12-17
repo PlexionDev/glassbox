@@ -21,13 +21,13 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, NOT_COUNTED_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, namedBillDiff, namedDiffLine, sameNote, sameStored, sameStoredBill, valueOf, type Edits, type Mapping } from "../../lib/billMapper.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, COUNTED_HEAD, EVERY_RUN_HEAD, NOT_COUNTED_HEAD, NO_SETTING_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, TIMING_BASE, UNREAD_HEAD, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, namedBillDiff, namedDiffLine, sameNote, sameStored, sameStoredBill, valueOf, type Edits, type Mapping, type NotModelled } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, publishedResult, type OwnResult, type OwnState } from "../../lib/ownScenario.ts";
 import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, type Demoted } from "../../lib/resultLabels.ts";
 import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
-import { matchStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
+import { matchStoredBill, namedBillLine, namedStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
 import { fetchReader } from "../../lib/loader.ts";
 
 export type { Edits };
@@ -69,6 +69,8 @@ export function partLabel(base: string, adu: Parameters<typeof aduLikelyHigh>[0]
   const d = DEMOTED_BASE[base];
   return d ? RESULT_LABELS[d] : null;
 }
+/** The starting point of each reviewed bill, for its label when its own text is pasted. */
+const REVIEWED_BASE: Record<string, string> = { hb2186: "adu", sb1346: "adu", hb2185: "middle", hb2155: "parking" };
 /** Whether a part's result has a figure to show (a stored run, a straight line, or a line of its own). */
 const hasFigure = (r: OwnResult): boolean => (r.kind === "lines" ? r.lines.some((l) => !!l.figure) : r.kind !== "none" && !r.reason && !!r.figure);
 
@@ -81,7 +83,7 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
  * The mapped levers (editable), the clauses not modelled, any out-of-range setting and contradiction, and the result of
  * each part when a figure may show. clausesOnly (states other than Pennsylvania): the clauses and levers found, never a figure.
  */
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null }: {
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null, reviewNote = null }: {
   f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
   /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
   sameBill?: string | null;
@@ -91,6 +93,8 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   published?: WorkspaceFile | null;
   /** the pasted text: when it names a reviewed bill whose settings differ, a line names each lever that differs */
   pastedText?: string | null;
+  /** reader lane 2: said in place of "Glassbox has not reviewed this bill" when the text is, or names, a bill Glassbox reviewed */
+  reviewNote?: string | null;
 }) {
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
@@ -109,12 +113,13 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
     .map((p) => ({ id: p.id, quote: p.quote, text: `${LEVER_GROUPS.find((x) => x.control?.lever === p.lever)?.label ?? p.lever}: ${settingText(p.lever!, valueOf(p, edits) as string | number)}.` }));
   const sameAs = (p: OwnState): string | null => (sameBill === null ? sameStored(p) : null);
   const set = (id: string, v: string | number | false) => onEdits({ ...edits, [id]: v });
-  const levers = mapping.proposals.filter((p) => p.lever || p.note);
+  // the settings read, and the timing note; "no change needed" notes go under "Already in every run" (Coverage)
+  const levers = mapping.proposals.filter((p) => p.lever || p.base === TIMING_BASE);
   const flagOf = (id: string) => gate.outOfRange.find((x) => x.id === id);
   return (
     <div className="upl-view" data-mapped-label={Object.keys(edits).length ? "adjusted" : "auto"} data-figure={results.length ? "shown" : "none"}>
       <p className="ws-badge ws-badge-yours" data-auto-label="1">{label}</p>
-      <p className="ws-note">{AUTO_NOTE} Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}; each setting below shows the words it came from{clausesOnly ? "" : ", and you can change or drop it"}.</p>
+      <p className="ws-note" data-review-note={reviewNote ? "reviewed" : "not-reviewed"}>{reviewNote ?? AUTO_NOTE} Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}; each setting below shows the words it came from{clausesOnly ? "" : ", and you can change or drop it"}.</p>
       {clausesOnly && <p className="ws-caveat" data-clauses-only="1">{CLAUSES_ONLY_NOTE} No figure is shown.</p>}
       {clausesOnly && <p className="ws-note" data-reading-summary="1">{readingSummary(mapping)}</p>}
       {mapping.proposals.every((p) => !p.lever) && <p className="ws-caveat" data-no-lever="1">The written rules found no lever the model supports in this text, so no figure is shown.</p>}
@@ -171,11 +176,10 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
           </div>
         </div>
       ))}
-      {mapping.notModelledTotal > 0 && !results.length && (
+      {!results.length && (
         <details className="ws-table" data-not-modelled-clauses="1" open>
-          <summary>Not modelled: {mapping.notModelledTotal === 1 ? "one clause" : `${mapping.notModelledTotal} clauses`}</summary>
-          <ul className="upl-list">{mapping.notModelled.map((n, i) => <li key={i}><q className="upl-quote">{n.quote}</q> <span className="ws-note">Not modelled: {n.why}.</span></li>)}</ul>
-          {mapping.notModelled.length < mapping.notModelledTotal && <p className="ws-note">The rest are in the official text.</p>}
+          <summary>{mapping.notModelledTotal === 0 ? "How each clause was read" : `Not counted: ${mapping.notModelledTotal === 1 ? "one clause" : `${mapping.notModelledTotal} clauses`}`}</summary>
+          <Coverage mapping={mapping} counted={counted} noFig={[]} countedHead={sameBill !== null ? "Read from this text by the written rules" : "Settings read from this text"} />
         </details>
       )}
       {!clausesOnly && !gate.noLever && !gate.show && (
@@ -199,20 +203,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
                 {partial && <p className="ws-badge ws-badge-yours" data-partial-label="1">{i === 0 ? PARTIAL_LABEL : `${PARTIAL_LABEL.replace(/below$/, "under the first figure")}`}</p>}
                 <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
                   howOverride={pub ? undefined : r.kind === "official" ? "A stored full model run at the settings read from this text." : r.kind === "exact" ? "A stored full model run at exactly the settings read from this text (an untested combination, not checked against past reforms)." : undefined} />
-                {i === 0 && partial && (
-                  <div className="upl-coverage" data-coverage="1">
-                    {counted.length > 0 && <>
-                      <p className="ws-note"><strong>Counted in this figure:</strong></p>
-                      <ul className="upl-list" data-counted="1">{counted.map((c) => <li key={c.id}>{c.text} <q className="upl-quote">{c.quote}</q></li>)}</ul>
-                    </>}
-                    <p className="ws-note"><strong>{NOT_COUNTED_HEAD}:</strong></p>
-                    <ul className="upl-list" data-not-counted="1">
-                      {mapping.notModelled.map((n, k) => <li key={`c${k}`} data-not-counted-clause={n.clause}><q className="upl-quote">{n.quote}</q> <span className="ws-note">{n.why}.</span></li>)}
-                      {noFig.map((x) => <li key={`p${x.base}`} data-not-counted-part={x.base}>{baseOf(x.base).label}: <span className="ws-note">{x.why}</span></li>)}
-                    </ul>
-                    {mapping.notModelled.length < mapping.notModelledTotal && <p className="ws-note">The rest are in the official text.</p>}
-                  </div>
-                )}
+                {i === 0 && <Coverage mapping={mapping} counted={counted} noFig={noFig} countedHead={COUNTED_HEAD} />}
                 {sameAs(p) && <p className="ws-note" data-same-as={sameAs(p)}>{sameNote(sameAs(p)!)}</p>}
                 {onOpen && <button type="button" className="ws-more" onClick={() => onOpen(p)} data-open-own={p.base}>Adjust these settings in Build your own scenario</button>}
               </div>
@@ -221,6 +212,56 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
           {results.length > 1 && <p className="ws-caveat">This bill touches more than one kind of change. Each is shown alone; combining them is under "Combine bills".</p>}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Clauses not counted, with the same reason given once for clauses next to each other that share it (the setback clause's two sentences). */
+function mergeSame(ns: NotModelled[]): { quotes: string[]; why: string; clause: number }[] {
+  const out: { quotes: string[]; why: string; clause: number }[] = [];
+  for (const n of ns) {
+    const last = out[out.length - 1];
+    if (last && last.why === n.why) last.quotes.push(n.quote); else out.push({ quotes: [n.quote], why: n.why, clause: n.clause });
+  }
+  return out;
+}
+/**
+ * Reader lane 2: what the reading counts and what it leaves out, in four plain groups: the settings counted (each with
+ * the lever it maps to and the bill's words); already in every run (no setting needed); in the bill, but no setting in
+ * the model for it; and clauses the reader's rules did not read. Parts with no stored figure are listed with the last.
+ */
+function Coverage({ mapping, counted, noFig, countedHead }: {
+  mapping: Mapping; counted: { id: string; quote: string; text: string }[]; noFig: { base: string; why: string }[]; countedHead: string;
+}) {
+  const everyRun = mapping.proposals.filter((p) => !p.lever && p.note && p.base !== TIMING_BASE);
+  const noSetting = mergeSame(mapping.notModelled.filter((n) => n.group === "no_setting"));
+  const unread = mergeSame(mapping.notModelled.filter((n) => n.group !== "no_setting"));
+  const item = (n: { quotes: string[]; why: string; clause: number }, k: number) => (
+    <li key={`c${k}`} data-not-counted-clause={n.clause}>{n.quotes.map((q, j) => <q key={j} className="upl-quote">{q}</q>)} <span className="ws-note">{n.why[0]!.toUpperCase() + n.why.slice(1)}.</span></li>
+  );
+  return (
+    <div className="upl-coverage" data-coverage="1">
+      {counted.length > 0 && <>
+        <p className="ws-note"><strong>{countedHead}:</strong></p>
+        <ul className="upl-list" data-counted="1">{counted.map((c) => <li key={c.id}>{c.text} <q className="upl-quote">{c.quote}</q></li>)}</ul>
+      </>}
+      {everyRun.length > 0 && <>
+        <p className="ws-note"><strong>{EVERY_RUN_HEAD} (no setting needed):</strong></p>
+        <ul className="upl-list" data-every-run="1">{everyRun.map((p) => <li key={p.id} data-every-run-rule={p.rule}><q className="upl-quote">{p.quote}</q> <span className="ws-note">{p.note![0]!.toUpperCase() + p.note!.slice(1)}.</span></li>)}</ul>
+      </>}
+      {(noSetting.length > 0 || unread.length > 0 || noFig.length > 0) && <p className="ws-note"><strong>{NOT_COUNTED_HEAD}:</strong></p>}
+      {noSetting.length > 0 && <>
+        <p className="ws-note">{NO_SETTING_HEAD}:</p>
+        <ul className="upl-list" data-not-counted="1" data-not-counted-group="no_setting">{noSetting.map(item)}</ul>
+      </>}
+      {(unread.length > 0 || noFig.length > 0) && <>
+        <p className="ws-note">{UNREAD_HEAD}{noFig.length > 0 ? ", or no stored figure holds it" : ""}:</p>
+        <ul className="upl-list" data-not-counted="1" data-not-counted-group="unread">
+          {unread.map(item)}
+          {noFig.map((x) => <li key={`p${x.base}`} data-not-counted-part={x.base}>{baseOf(x.base).label}: <span className="ws-note">{x.why}</span></li>)}
+        </ul>
+      </>}
+      {mapping.notModelled.length < mapping.notModelledTotal && <p className="ws-note">The rest are in the official text.</p>}
     </div>
   );
 }
@@ -277,13 +318,19 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
   };
   const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
+  // reader lane 2: a text that names a reviewed bill without being its printing word for word is never called "not reviewed"
+  const named = value && !same ? namedStoredBill(value.text ?? "", texts) : null;
+  const adu = useLockedAdu();
   return (
     <div className="upl" data-bill-upload="1">
       <p className="ws-note">Paste a bill's text or load a plain text file (PDF files cannot be read here: copy the text out of the PDF and paste it). It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
       <BillInput onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); onChange(null); }} />
       {value && same && (
         <div className="upl-same" data-same-bill={same.policy}>
-          <p className="own-figure">{sameBillLine(same.number)}</p>
+          <p className="own-figure" data-matches-reviewed={same.policy}>{sameBillLine(same)}</p>
+          {/* Paul's rulings: the ADU bills lead with "likely high"; a parking or missing-middle bill keeps its plain label first, as a scenario */}
+          {partLabel(REVIEWED_BASE[same.policy] ?? "", adu) && <p className="ws-caveat" data-result-label={REVIEWED_BASE[same.policy]}>{partLabel(REVIEWED_BASE[same.policy]!, adu)}</p>}
+          {REVIEWED_BASE[same.policy] && REVIEWED_BASE[same.policy] !== "adu" && <p className="ws-note">{SCENARIO_NOTE}</p>}
           {reviewed?.(same.policy)}
           {outcomeLine(same) && <p className="ws-note" data-bill-outcome={same.policy}><span className="ws-badge ws-badge-official" data-reviewed="1">Reviewed by Glassbox</span> {outcomeLine(same)}</p>}
         </div>
@@ -291,10 +338,13 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
       {value && (same
         ? <details className="ws-table" data-same-bill-reading="1"><summary>How the written rules read this text (no figure of their own)</summary>
         <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={same?.number ?? null} published={published}
+          reviewNote={`This is ${same.number} as reviewed; below is how the written rules read the same text, for reference.`}
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </details>
         : <>
+        {named && <p className="ws-caveat" data-names-reviewed={named.bill.policy}>{namedBillLine(named.bill, named.printing)}</p>}
         <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null} published={published} pastedText={value.text ?? null}
+          reviewNote={named ? `This text is not ${named.bill.number}'s reviewed printing word for word, so this reading is the written rules' own.` : null}
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </>)}
     </div>
