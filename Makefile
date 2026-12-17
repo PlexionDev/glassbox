@@ -104,7 +104,7 @@
 #   make data-value-check  the Kansas check of that reading: the runs with the input pinned at five of its quantiles
 # No API keys are needed for any target.
 
-.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page forecast-scores forecast-scores-reading forecast-scores-dry-run data-value data-value-check
+.PHONY: archive rebuild-state state-scenarios-csv repro-check repro-quantiles offline-record states-runs states-rollout state-maps states-fiscal bill-watch members state-channels bills-bundle lenses-runs lenses-f5 lenses-release-check dashboard-data lever-grid bill-combos hero-baselines fiscal-bundles state-bundles accuracy-bundle outputs-samples regeneration-record outputs asof-fresh prereg-fresh prereg-fresh-stage prereg-fresh-publish prereg-fresh-status prereg-fresh-dry-run bandwidth bulk-archives setup data data-live test test-law test-lenses lenses citation-check trap-citations law-data law-starter law-starter-nh law-loopholes law-preflight law-loopholes-nh law-reach law-health law-replicate law-repull law-diff app all rules-check validate final-accuracy freeze-regenerate freeze-regenerate-dry-run clean data-flood-national purge-fema scorecard diagnostics golden golden-ci profile experiments sensitivity sensitivity-sobol replicate all-states districts districts-check district-places districts-profile humming eval-breakdowns noworse-proposal briefs briefs-runs briefs-pdf deliverable-pages deliverable-record turbo-t1 turbo-t2 turbo-t3 turbo-t3b turbo-t4 lenses-publish lenses-validate lenses-all-states eval-recompute eval-forecasts parta scoring-v4 e188-score e188-development e189-score e189-dry-run sbom sbom-lock fiscal-data fiscal town-bundle states-fiscal-parts spread spread-page forecast-scores forecast-scores-reading forecast-scores-dry-run data-value data-value-check
 
 # Optional local settings (never committed); nothing in them is required.
 -include .env
@@ -487,6 +487,9 @@ districts:
 
 districts-check:
 	uv run --frozen python -m districts.check
+
+district-places:  ## town and county search for every state but PA and MT (app/public/bundles/<st>/places.json; needs make districts)
+	uv run --frozen python -m pipeline.district_places
 
 districts-profile:
 	uv run --frozen python -m districts.profile

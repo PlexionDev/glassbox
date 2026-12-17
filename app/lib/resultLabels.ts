@@ -102,3 +102,10 @@ export function rankEffects<T>(items: T[], kind: (t: T) => Kind, value: (t: T) =
 export function leadChoice<T extends Kind & Pick<Choice, "kind"> & Partial<Pick<Choice, "not_available">>>(choices: T[]): T | null {
   return choices.find((c) => c.mechanism === "adu" && c.kind === "bill" && headlineEligible(c)) ?? choices.find(headlineEligible) ?? null;
 }
+
+/** Search lane: a label's first sentence and the rest (a stop followed by a space and a capital, so "0.69" does not
+ *  split). ResultLabel.tsx shows the first and, on a narrow screen, keeps the rest behind "Why?"; the words are unchanged. */
+export function splitLabel(text: string): [string, string] {
+  const m = /^(.+?\.)\s+(?=[A-Z])([\s\S]+)$/.exec(text);
+  return m ? [m[1]!, m[2]!] : [text, ""];
+}
