@@ -2173,3 +2173,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/oneid; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | Merged f7/oneid into f5/build; make test gated by merge5b | Branch reviewed; tests and golden green on the merge |
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | Coordinator: /methods/ fee note shows the run's own response, 1.42 (0.53 to 2.78), beside the literature check's 1.54 (D-552 follow-up) | Evidence tests and number checks pass | None |
+| 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/feenote; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
