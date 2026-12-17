@@ -1,0 +1,218 @@
+{
+ "schema_version": 1,
+ "decision": "D-556",
+ "as_of": "2026-12-16",
+ "what": "Statewide ADU statute audit (judging round 5, urban economist defect 1). For each state checked: whether a statewide statute already requires ADUs to be allowed by right or nearly so, its citation and the recorded source it was confirmed from. The ADU benchmark result is credited with a state's ADU law only where the run carries the state's current-law ADU path (cli/run.ts ADU_CURRENT_LAW, D-052; the run's adu_benchmark block has current_law_alone_five_year). Today that is New Hampshire alone. Every other state listed here as by_right or partial gets a plain note on its ADU card that the figure does not take the law into account (app/scripts/build-bundles.ts alreadyLaw; tests/app/adu-statute-credit.test.ts). Crediting another state needs new state parameters in the model, which is stopped; it is listed as a next step, to be tested before adoption.",
+ "statuses": {
+  "by_right": "a statewide statute requires ADUs to be allowed by right, or nearly so, across most of the state's single-family lots",
+  "partial": "a statute requires ADUs by right or by administrative approval in part of the state only (named places)",
+  "left": "a statute exists but is too narrow, not by right, or its source is not confirmed; the card is unchanged and the reason is given",
+  "none_found": "no statewide ADU statute found in the recorded screen"
+ },
+ "note_rule": "by_right: 'This figure does not take that law into account, so it likely overstates the homes this reform would add in <State>.' partial: the same with 'may overstate'. A credited state keeps the register's note that the figure is small because the law is already in place. A record that names more than one law (laws_plural) says 'those laws'.",
+ "states": {
+  "CA": {
+   "status": "by_right",
+   "allows": "has state ADU laws, in force since 2017",
+   "citation": "SB 1069 and AB 2299, in force January 1, 2017, with AB 494 of 2017",
+   "credited": false,
+   "source": {
+    "kind": "precedent record",
+    "path": "bills/precedents/precedents.json",
+    "id": "ca_adu_2017",
+    "text": "statute text not read (site refuses automated reading)",
+    "refusal": "leginfo.legislature.ca.gov answers automated requests with HTTP 403 (Cloudflare challenge), recorded as limited in pipeline/law/sources.json ca_leginfo; final, not retried"
+   },
+   "laws_plural": true
+  },
+  "NH": {
+   "status": "by_right",
+   "allows": "allows one ADU, attached or detached, by right wherever single-family homes are allowed",
+   "citation": "RSA 674:71 to 674:73",
+   "credited": true,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/nh.json",
+    "id": "NH-RSA674-72-2016",
+    "url": "https://gc.nh.gov/rsa/html/LXIV/674/674-mrg.htm"
+   }
+  },
+  "WA": {
+   "status": "by_right",
+   "allows": "requires cities and counties planning under the Growth Management Act to allow two ADUs on each lot in urban growth areas where single-family homes are allowed",
+   "citation": "Laws of 2023, ch. 334, EHB 1337",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/wa.json",
+    "id": "WA-HB1337-2023",
+    "url": "https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bills/Session%20Laws/House/1337.SL.pdf"
+   }
+  },
+  "OR": {
+   "status": "by_right",
+   "allows": "requires cities of more than 2,500 people and counties of more than 15,000 to allow at least one ADU for each detached home in areas zoned for them inside urban growth boundaries, with no owner-occupancy or added parking rule",
+   "citation": "ORS 197A.425, formerly ORS 197.312",
+   "credited": false,
+   "source": {
+    "kind": "statute text, read through pipeline/source_access.py",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors197A.html",
+    "accessed_utc": "2026-12-16T22:09:13Z",
+    "verdict": "read",
+    "bytes": 741946,
+    "sha256": "fc49b49581b6c41b955bff7b25d7eb47351351e312894c8149fa7cd636e78cb6",
+    "excerpt": "bills/sources/adu_statutes/or_ors197a_425.txt",
+    "quote": "shall allow in areas within the urban growth boundary that are zoned for detached single-unit dwellings the development of at least one accessory dwelling unit for each detached single-unit dwelling"
+   },
+   "register_note": "The register's Oregon ledger screen covers the 2023 to 2026 sessions only, so it lists no ADU law (none_in_screen); this section dates from before that window."
+  },
+  "MA": {
+   "status": "by_right",
+   "allows": "allows one ADU by right in single-family districts statewide from February 2, 2025",
+   "citation": "Chapter 150 of the Acts of 2024, H 4977",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/ma.json",
+    "id": "MA-H4977-2024",
+    "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter150"
+   }
+  },
+  "ME": {
+   "status": "by_right",
+   "allows": "requires towns to allow one ADU on a lot with a single-family home wherever homes are allowed, from 2024",
+   "citation": "P.L. 2023, ch. 192, LD 1706",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/me.json",
+    "id": "ME-LD1706-2023",
+    "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1095&item=5&snum=131"
+   }
+  },
+  "VT": {
+   "status": "by_right",
+   "allows": "makes one ADU a permitted use with the same review as the home",
+   "citation": "24 V.S.A. § 4412, as amended by 2026 Acts and Resolves No. 179, S 328",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/vt.json",
+    "id": "VT-S328-2025",
+    "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT179/ACT179%20As%20Enacted.pdf"
+   }
+  },
+  "IA": {
+   "status": "by_right",
+   "allows": "requires cities and counties to allow one ADU on each single-family lot from July 1, 2025",
+   "citation": "2025 Iowa Acts, SF 592",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/ia.json",
+    "id": "IA-SF592-2025",
+    "url": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF592.html"
+   }
+  },
+  "CO": {
+   "status": "partial",
+   "allows": "requires larger cities and places in its metropolitan areas to approve one ADU per detached home administratively, from June 30, 2025",
+   "citation": "HB24-1152, 2024",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/co.json",
+    "id": "CO-HB24-1152-2024",
+    "url": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/2024a_1152_enr.pdf"
+   }
+  },
+  "AZ": {
+   "status": "partial",
+   "allows": "requires cities and towns of more than 75,000 people to allow one attached and one detached ADU on single-family lots as a permitted use, from January 1, 2025",
+   "citation": "A.R.S. 9-461.18",
+   "credited": false,
+   "source": {
+    "kind": "statute text, read through pipeline/source_access.py (the host's 120 s Crawl-delay honoured inside honour_long_crawl_delay)",
+    "url": "https://www.azleg.gov/ars/9/00461-18.htm",
+    "accessed_utc": "2026-12-16T22:09:51Z",
+    "verdict": "read",
+    "bytes": 5867,
+    "sha256": "bc89729daaf2be5c39ea78b63c69234c5e80c198ce1a7ffa0a4527744db3b4d4",
+    "excerpt": "bills/sources/adu_statutes/az_ars_9_461_18.txt",
+    "quote": "At least one attached and one detached accessory dwelling unit as a permitted use."
+   }
+  },
+  "WV": {
+   "status": "partial",
+   "allows": "requires its municipalities, but not its counties, to allow one ADU by right on a single-family lot, from June 4, 2026",
+   "citation": "W. Va. Code §§ 8-40-1 to 8-40-3, SB 659 of 2026",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/wv.json",
+    "id": "WV-SB659-2026",
+    "url": "https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=sb659%20sub1%20enr.htm&yr=2026&sesstype=RS&i=659"
+   }
+  },
+  "NC": {
+   "status": "partial",
+   "allows": "requires cities of 50,000 or more outside the coastal area to allow one ADU per detached home with no parking minimum, for applications from January 15, 2027",
+   "citation": "S.L. 2026-59, S 445, Section 44",
+   "credited": false,
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/nc.json",
+    "id": "NC-S445-2026-ADU",
+    "url": "https://www.ncleg.gov/Sessions/2025/Bills/Senate/PDF/S445v7.pdf"
+   }
+  },
+  "RI": {
+   "status": "left",
+   "reason": "By right only on residential lots of at least 20,000 square feet, inside an existing building's footprint, or for a family member with disabilities; elsewhere not by right. Too narrow to say the benchmark mostly repeats current law; the card is unchanged.",
+   "citation": "S 2998 Sub A and H 7062 Sub A (2024)",
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/ri.json",
+    "id": "RI-S2998-2024"
+   }
+  },
+  "MD": {
+   "status": "left",
+   "reason": "Localities must adopt a law authorizing ADUs by October 1, 2026, but approval is not by right, no number is set and extra parking may be required. Not by right; the card is unchanged.",
+   "citation": "2025 Md. Laws ch. 197 (HB 1466)",
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/md.json",
+    "id": "MD-HB1466-2025"
+   }
+  },
+  "NV": {
+   "status": "left",
+   "reason": "Large counties and cities only, and approval is not stated to be by right unless no ordinance is adopted. Not by right; the card is unchanged.",
+   "citation": "Statutes of Nevada 2025, chapter 365 (AB 396)",
+   "source": {
+    "kind": "law ledger",
+    "path": "bills/ledger/nv.json",
+    "id": "NV-AB396-2025"
+   }
+  },
+  "CT": {
+   "status": "left",
+   "reason": "No Connecticut legislature host is registered with the access guard, so no statute text was read and no statewide ADU rule is confirmed. Source not confirmed; the card is unchanged.",
+   "citation": null,
+   "source": {
+    "kind": "none",
+    "text": "not read: no registered host for cga.ct.gov in pipeline/law/sources.json"
+   }
+  },
+  "UT": {
+   "status": "left",
+   "reason": "No Utah legislature host is registered with the access guard, so no statute text was read and no statewide ADU rule is confirmed. Source not confirmed; the card is unchanged.",
+   "citation": null,
+   "source": {
+    "kind": "none",
+    "text": "not read: no registered host for le.utah.gov in pipeline/law/sources.json"
+   }
+  }
+ }
+}
