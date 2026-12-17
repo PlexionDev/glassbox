@@ -19,7 +19,7 @@ export interface Lever {
   central_kind: string; central_kind_plain: string; central_is_raw_post_reform_rate: boolean; central_plain: string;
   studies: Study[]; own_estimates: { case: string; text: string; source: string }[];
   grade: string; grade_why: string;
-  model_vs_published?: { model_label: string; model_central: number; model_low: number; model_high: number; published_group: string; published_n: number; published_median: number; published_low: number; published_high: number; source: string };
+  model_vs_published?: { model_label: string; model_central: number; model_low: number; model_high: number; published_group: string; published_n: number; published_median: number; published_low: number; published_high: number; source: string; note?: string };
 }
 export interface Quant3 { p10: number; p50: number; p90: number }
 export interface CalRow {
@@ -44,7 +44,7 @@ export interface EvidenceFile {
   schema_version: string; about: string; sources: Record<string, string>;
   effects: { about: string; grades: Record<string, string>; levers: Lever[] };
   calibration: { about: string; ratio_rule: string; range_rule: string; important: string; rows: CalRow[]; groups: CalGroup[]; families: CalGroup[];
-    locked_adu: { name: string; result_as_recorded: string; rule_as_recorded: string; actual_over_estimate: number | null; source: string; note: string } };
+    locked_adu: { name: string; result_as_recorded: string; rule_as_recorded: string; actual_over_estimate: number | null; source: string; note: string }; adu_reading?: string };
   baseline: { about: string; naive_rule: string; rows: BaseRow[]; reading: string; headline_check: { plain: string; p50: number; run_id: string; source: string } };
   outside: { about: string; panel_retrieved: string; headlines: Headline[]; reform_rates: ReformRate[] };
 }
@@ -111,9 +111,18 @@ export function figureSentence(c: Choice): string | null {
   return `About ${int(q.p50)} homes over five years, relative to current law. Between ${int(q.p10)} and ${int(q.p90)} ${RANGE_CHANCE}.`;
 }
 
+/** The held-out group of the pooled calibration, as the methods page's summary table shows it. */
+export const HELD_OUT_GROUP = "Held out or blind only (not used in tuning)";
+/** The reform part's record on the past reforms held out of tuning: the same figures as the methods page's summary row. */
+export function heldOutLine(f: EvidenceFile | null): string | null {
+  const g = f?.calibration.groups.find((x) => x.label === HELD_OUT_GROUP);
+  if (!g) return null;
+  return `On the ${g.cases} past reforms held out of tuning or forecast blind, the reform part of the range beat the model's own no-reform range in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range} (methods page, pooled calibration).`;
+}
+
 export function trackSentence(f: EvidenceFile, mechanism: string): string {
   const { group } = trackRecord(f, mechanism);
   if (!group) return "No past reform of this kind has been forecast and scored, so there is no track record to show.";
-  return `Past reforms of this kind forecast and scored so far: ${group.cases}. The actual count fell inside the forecast range in ${group.inside_80} of them; the middle of the actual-over-forecast ratios is ${dp(group.median_ratio)} (below one means the model ran high). The reform part of the range beat the model's own no-reform range in ${group.beat_no_reform_range} of ${group.compared_with_no_reform_range}.`;
+  return `Past reforms of this kind forecast and scored so far: ${group.cases}. The actual count fell inside the forecast range in ${group.inside_80} of them; the middle of the actual-over-forecast ratios is ${dp(group.median_ratio)} (below one means the model ran high). The reform part of the range beat the model's own no-reform range in ${group.beat_no_reform_range} of ${group.compared_with_no_reform_range}.${mechanism === "adu" && f.calibration.adu_reading ? ` ${f.calibration.adu_reading}` : ""}`;
 }
 

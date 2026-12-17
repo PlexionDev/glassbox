@@ -40,12 +40,19 @@ export const STATES_WITH_PAGES = ["PA", "NH", "IN", "KS", "OK"] as const;
 export interface NationalRow {
   abbr: string; name: string; p10: number; p50: number; p90: number; cls: number;
   /** run file, run ID, JSON Pointer of the five-year total (the p10, p50 and p90 sit under it) */
-  path: string; runId: string; pointer: string; sha256: string; draws: number;
+  path: string; runId: string; pointer: string;
+  /** lane oneid: the file's own ID when it is the committed copy of run runId (validation/run_ids.json) */
+  copyRunId?: string; sha256: string; draws: number;
   hasPages: boolean;
   /** D-460 (states lane): the state's coverage label from bundles/index.json, or why it has none (not covered). */
   coverage?: Coverage | null; notCovered?: string | null;
   /** D-535: the state's A, B or C data grade from bundles/index.json (null when not covered). */
   grade?: DataGrade | null;
+}
+
+/** How a row names its run: a committed copy says so, so the file it points to and the ID it shows agree. */
+export function runWords(r: { runId: string; copyRunId?: string }): string {
+  return r.copyRunId ? `committed copy of run ${r.runId}` : `run ${r.runId}`;
 }
 
 export function nationalRows(h: HeroBundle, index?: CoverageIndex | null): NationalRow[] {
@@ -54,7 +61,7 @@ export function nationalRows(h: HeroBundle, index?: CoverageIndex | null): Natio
     if (!r) throw new Error(`hero.json: no run record ${b.run} for ${b.abbr}`);
     return {
       abbr: b.abbr, name: b.name, p10: b.p10, p50: b.p50, p90: b.p90, cls: classOf(b.p50),
-      path: r.path, runId: r.run_id, pointer: b.pointer, sha256: r.sha256, draws: r.draws,
+      path: r.path, runId: r.run_id, ...(r.copy_run_id ? { copyRunId: r.copy_run_id } : {}), pointer: b.pointer, sha256: r.sha256, draws: r.draws,
       hasPages: index ? index.states.some((s) => s.abbr === b.abbr) : (STATES_WITH_PAGES as readonly string[]).includes(b.abbr),
       ...(index ? { coverage: index.states.find((s) => s.abbr === b.abbr)?.coverage ?? null, grade: index.states.find((s) => s.abbr === b.abbr)?.grade ?? null, notCovered: index.not_covered?.find((s) => s.abbr === b.abbr)?.reason ?? null } : {}),
     };

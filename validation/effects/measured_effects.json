@@ -583,7 +583,7 @@
    "grade": "B",
    "grade_why": "Published responses come from causal designs, but they measure price rather than cost, and the land share rests on few studies.",
    "model_vs_published": {
-    "model_label": "Model's implied response of building to a 1% lower cost, in % (central, then the 5th to 95th percentile of its draws)",
+    "model_label": "The literature check's own model figure, in % more homes per 1% lower cost (the response to a very small cost change at its two inputs' central values, then the 5th to 95th percentile over draws of those two inputs)",
     "model_central": 1.54,
     "model_low": 0.44,
     "model_high": 2.95,
@@ -592,7 +592,8 @@
     "published_median": 3.85,
     "published_low": 2.2,
     "published_high": 9.5,
-    "source": "validation/evidence/k01_output_response.json"
+    "source": "validation/evidence/k01_output_response.json",
+    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range."
    }
   },
   {

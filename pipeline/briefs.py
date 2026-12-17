@@ -354,6 +354,22 @@ class Ctx:
             raise BriefError(f"rule {rule}")
         return Num(text, src, pointer, rule, path2, dp if rule in ("pct", "pct_of") else None, code)
 
+    def rid(self, src: str, pointer: str = "/run_id") -> Num:
+        """A run ID as every surface shows it (pipeline/run_ids.py): where the source is a committed copy of the app's
+        run (same figures; the ID differs by reporting flags only), the app's run ID, anchored to the provenance bundle's
+        committed_copies (app/scripts/build-provenance.ts, from validation/run_ids.json)."""
+        v = self.s[src].v(pointer)
+        if "ids" in self.s and self.s["ids"].has(f"/committed_copies/{v}"):
+            return self.n("ids", f"/committed_copies/{v}/run_id", "str", code=True)
+        return self.n(src, pointer, "str", code=True)
+
+    def cmd(self, src: str) -> Num:
+        """The command that made a run, as rid names it."""
+        v = self.s[src].v("/run_id")
+        if "ids" in self.s and self.s["ids"].has(f"/committed_copies/{v}"):
+            return self.n("ids", f"/runs/{self.s['ids'].v(f'/committed_copies/{v}/run_id')}/command", "str", code=True)
+        return self.n(src, "/reproduce/command", "str", code=True)
+
     def year(self, src: str, pointer: str) -> Num:
         """A calendar year: rule exact, shown without a thousands separator."""
         v = self.s[src].v(pointer)
@@ -794,11 +810,11 @@ def reproduce_line(c: Ctx, full_href: str | None, state: str = "42") -> list[Seg
     # the offline route docs/REPLICATION.md documents goes beside it where one exists
     offline: list[Seg] = ([" To reproduce offline: " + OFFLINE_REPRODUCE + " (docs/REPLICATION.md)."] if state in OFFLINE_STATES
                           else [" There is no offline route for this state yet."])
-    segs: list[Seg] = [*lab, "The command that made this run (run ", c.n("run", "/run_id", "str", code=True), ", model code ",
+    segs: list[Seg] = [*lab, "The command that made this run (run ", c.rid("run"), ", model code ",
                        c.n("run", "/reproduce/model_code_sha256", "str", code=True), "): ",
-                       c.n("run", "/reproduce/command", "str", code=True), ".", *offline]
+                       c.cmd("run"), ".", *offline]
     if full_href:
-        segs += [" Show the math, editable assumptions and sources: ", Link("full brief", full_href), "."]
+        segs += [" The math, assumptions and sources: ", Link("full brief", full_href), "."]
     return segs
 
 
@@ -1040,8 +1056,8 @@ def limits_for(c: Ctx, spec: Spec, r: str, full: bool) -> list[list[Seg]]:
                     "with no delay for entitlement or land prices, so the result likely leans high (Model and Assumptions ", Lit("ref", "limit 59"), ")."])
     # D-428: public budgets are estimated (the Public budgets panel and the district report; validation/fiscal), so the
     # briefs no longer say they are not. The state line is revenue only; where a local net changes sign is not stored.
-    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are "
-                "estimated in the Public budgets panel." if not full else
+    out.append(["Supply alone is not an affordability policy: the tool counts homes, not who can afford them; public budgets: "
+                "full brief." if not full else
                 "Supply alone is not an affordability policy: the tool counts homes, not who can afford them. Public budgets are "
                 "estimated in the Public budgets panel (assumed inputs, not checked against actual budgets); the state line counts "
                 "revenue only, and the share of new residents at which a local net changes sign is not reported."])
@@ -1364,9 +1380,9 @@ def model_fee_response(c: Ctx, rng: bool = False) -> list[Seg]:
         except Exception:  # noqa: BLE001 (a run without the fee benchmark)
             q = None
     if q and c.s["run"].has(q + "/p50"):
-        return ["median of ", c.n("run", q + "/p50", "dp2"), *([" (range ", c.n("run", q + "/p10", "dp2"), " to ",
+        return ["the model's response in this run, a median of ", c.n("run", q + "/p50", "dp2"), *([" (range ", c.n("run", q + "/p10", "dp2"), " to ",
                                                                   c.n("run", q + "/p90", "dp2"), ")"] if rng else [])]
-    return ["marginal response in the literature comparison, ", c.n("k1", "/syntheses/0/glassbox_range/median", "dp2")]
+    return ["the model's marginal response in the literature comparison, ", c.n("k1", "/syntheses/0/glassbox_range/median", "dp2")]
 
 
 def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
@@ -1375,12 +1391,12 @@ def k1_note(c: Ctx, short: bool = False) -> list[Seg]:
     g = "/syntheses/0"
     if short:  # D-4xx (docs lane): fewer words for the comparison's page limit, the same figures and caveats
         return ["Long-run studies put the response of construction to cost higher: a median of ", c.n("k1", g + "/result/median", "dp2"),
-                " percent more homes per percent of cost removed, against the model's ", *model_fee_response(c),
+                " percent more homes per percent of cost removed, against ", *model_fee_response(c),
                 " (only ", c.n("k1", g + "/result/n", "int"), " estimates, of the response to price; fees partly fall back on land). σ, the "
                 "decisive input here, fails this check; disclosed, its centre kept at the California fit (Model and Assumptions ", Lit("ref", "limit 54"), ")."]
     return ["The long-run literature (", c.n("k1", g + "/result/n", "int"), " US studies) puts the response of construction higher than the "
             "model's: a median of ", c.n("k1", g + "/result/median", "dp2"), " percent more homes for each percent of cost "
-            "removed, against the model's ", *model_fee_response(c, rng=True), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
+            "removed, against ", *model_fee_response(c, rng=True), ". Caveats: only ", c.n("k1", g + "/result/n", "int"),
             " estimates, by different methods, one with standard errors; they measure the response to price, not to development cost; "
             "fees partly fall back on land prices (", Lit("ref", "K7"), "). "
             "σ, the spread of project returns, is the decisive input here and fails this check: the response at its central value and "
@@ -1917,7 +1933,7 @@ def join(items: list[Seg], sep: str = ", ") -> list[Seg]:
 def meta_line(c: Ctx, spec: Spec) -> list[Seg]:
     kind = {"state": "State brief", "reform": "Reform brief", "bill": "Bill brief",
             "lever": "Policy lever brief (one variant shown; others in the run JSON)"}[spec.kind]
-    segs: list[Seg] = [f"{kind} · Glassbox · run ", c.n("run", "/run_id", "str", code=True), " · outcome: ", c.text("run", "/outcome")]
+    segs: list[Seg] = [f"{kind} · Glassbox · run ", c.rid("run"), " · outcome: ", c.text("run", "/outcome")]
     if spec.kind == "bill":
         # Paul's ruling of 2026-12-10: a bill that died says so in the record's exact words (status.outcome)
         st = "/status/outcome" if "outcome" in (c.s["bill"].v("/status") or {}) else "/status/last_action"
@@ -2062,7 +2078,7 @@ def durability_blocks(c: Ctx, spec: Spec) -> list[tuple]:
             why += (["; "] if why else []) + [f"{x['direction']}: ", c.text("dur", f"{b}/biases/{k}/reason")]
         est.append([c.text("dur", b + "/bill"), ", ", c.text("dur", b + "/label"), ": ", c.n("dur", b + "/p50", "homes"), " homes at stake over five years (",
                     *label, c.n("dur", b + "/p10", "homes"), " to ", c.n("dur", b + "/p90", "homes"), "); ", c.text("dur", b + "/status"), " (pushes it ", *why, ")",
-                    "; run ", *join([c.text("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
+                    "; run ", *join([c.rid("dur", f"{b}/runs/{k}/run_id") for k in range(len(e["runs"]))], " and "), "."])
     return [("p", ["Each bill's text was scanned for the limiting-practice types in the law package's library: practices other states' legislatures "
                    "have since prohibited (snapshot ", c.text("dur", "/as_of"), "). The evidence grade is shown for each: an enacted prohibition "
                    "shows that a legislature acted against a practice, not how often towns used it. A practice is closed or partly open where the "
@@ -2312,6 +2328,7 @@ def build_state(c: Ctx, spec: Spec, rels: dict[str, str]) -> tuple[Doc, Doc]:
 # template's sections, every number anchored to the committed run files, written as Markdown to the deliverable's place
 # and as HTML (printed to PDF by make briefs-pdf) beside the briefs.
 PSC_MD = "docs/POLICY_SCENARIO_COMPARISON.md"
+RUN_IDS = "app/public/bundles/provenance.json"  # one run ID per figure: committed_copies names the app's run for each committed run copy (pipeline/run_ids.py)
 PSC_HTML = f"{GEN}/policy-scenario-comparison/comparison.html"
 COMBOS_CHECKS = "validation/combos/checks.json"  # D-367 combined bills, D-369: featured in the comparison
 PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS}/pa_hb2186.json", "sb1346": f"{RUNS}/pa_sb1346.json",
@@ -2322,7 +2339,7 @@ PSC_RELS = {"run": f"{RUNS}/pa.json", "nh": f"{RUNS}/nh.json", "hb2186": f"{RUNS
             # D-426: the Spokane result (E-196, scored once) in "What the Tool Cannot Say"
             "e196": "validation/accuracy/e196/result.json", "e196f": "validation/accuracy/e196/forecast.json",
             # D-4xx (docs lane, economist review finding 4): the locked ADU set's pooled result (scored once at model-freeze-3)
-            "fa": "validation/final_accuracy.json", "regen": "validation/regeneration_record.json", "fl": FEE_LEVELS}
+            "fa": "validation/final_accuracy.json", "regen": "validation/regeneration_record.json", "fl": FEE_LEVELS, "ids": RUN_IDS}
 # Confidence labels follow the app's published display rules (D-174) and the committed validation results; they are read
 # here as words, not numbers.
 DISPLAY_RULES = "app/display_rules.json"
@@ -2628,7 +2645,7 @@ def psc_label(c: Ctx, k: str) -> list[Seg]:
     if k == "fee_benchmark":
         g = "/syntheses/0"
         return ["Fails its check against published studies: long-run studies put the response of construction to cost at a median of ",
-                c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed; the model's ",
+                c.n("k1", g + "/result/median", "dp2"), " percent more homes per percent of cost removed, against ",
                 *model_fee_response(c, rng=True), " (only ", c.n("k1", g + "/result/n", "int"),
                 " studies; fees partly fall back on land)."]
     if k == "parking_benchmark":  # lead's decision (2026-12-10): the study clause is transit's; parking waits for Paul
@@ -2997,7 +3014,7 @@ def lens_blocks(c: Ctx, spec: Spec) -> list[tuple]:
 
 
 def source_rels(spec: Spec) -> dict[str, str]:
-    rels = {"run": f"{RUNS}/{spec.run}.json"}
+    rels = {"run": f"{RUNS}/{spec.run}.json", "ids": RUN_IDS}
     if spec.compare:
         rels["compare"] = f"{RUNS}/{spec.compare}.json"
     if spec.bill:
@@ -3045,7 +3062,7 @@ def read_as_is(rel: str) -> bool:
     """--extract: a source read as committed (bill files, validation records, the durability and reach files, both lens
     files), not a full run in outputs/briefs/runs. D-424: the freeze-5 lens bundle file (LENS_F5, D-411) was missing here,
     so the freeze regeneration stopped with KeyError '42' (its stem) at the briefs step."""
-    return rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, *LENS_DOCS.values(), *LENS_F5.values())
+    return rel.startswith(("bills/", "validation/")) or rel in (DUR, REACH, RUN_IDS, *LENS_DOCS.values(), *LENS_F5.values())
 
 
 def load_json(path: Path) -> dict:
@@ -3237,7 +3254,7 @@ def hearing_card(c: Ctx, bill: str) -> Doc:
                   "; the Policy Scenario Comparison compares all four bills."], "meta")
     # lane f7/handon (D-531): the run ID in the footer, and where the per-district hearing brief is made
     doc.add("p", ["For one district and its member, with three likely questions and their answers, use Hearing brief on the district "
-                  "card in the app. Run ", c.n(src, "/run_id", "str", code=True), "."], "meta")
+                  "card in the app. Run ", c.rid(src), "."], "meta")
     return doc
 
 
@@ -3335,9 +3352,9 @@ def legislator_table(c: Ctx) -> Doc:
     doc.add("table", [["Bill or reform"], ["Read first"], ["In one sentence (added homes)"]], rows)
     doc.add("p", ["Each result runs alone, so results do not add. The figures count homes likely to be permitted, not who can afford "
                   "them or what they rent for. This page describes likely effects; it does not recommend a vote."])
-    doc.add("p", ["Runs: ", hb, " ", c.n("hb2186", "/run_id", "str", code=True), "; ", sb, " ", c.n("sb1346", "/run_id", "str", code=True),
-                  "; ", c.text("bill_hb2185", "/bill"), " ", c.n("hb2185", "/run_id", "str", code=True), "; current law and the benchmarks ",
-                  c.n("run", "/run_id", "str", code=True), ". Every figure traces to its run file."], "meta")
+    doc.add("p", ["Runs: ", hb, " ", c.rid("hb2186"), "; ", sb, " ", c.rid("sb1346"),
+                  "; ", c.text("bill_hb2185", "/bill"), " ", c.rid("hb2185"), "; current law and the benchmarks ",
+                  c.rid("run"), ". Every figure traces to its run file."], "meta")
     return doc
 
 

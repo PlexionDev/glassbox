@@ -31,7 +31,7 @@ import type { Bundle } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../../lib/knownFacts.ts";
-import { STATES_WITH_PAGES, nationalRows, yearsWords, type NationalRow } from "../../../lib/national.ts";
+import { STATES_WITH_PAGES, nationalRows, runWords, yearsWords, type NationalRow } from "../../../lib/national.ts";
 import {
   LEVELS, areaSet, coverageLine, type ScorecardLike, plain, choiceName, fullResult, heroAnswer, labelPoint, levelsFor,
   type AreaSet, type HeroBundle, type Level,
@@ -148,7 +148,7 @@ function StateReading({ row, years }: { row: NationalRow; years: string }) {
   return (
     <>
       <p className="hero-reading">Under current law, about <strong>{formatCount(row.p50)} homes</strong> are likely to be permitted in {row.abbr === "DC" ? "the District of Columbia" : row.name} over five years ({years}), between {formatCount(row.p10)} and {formatCount(row.p90)} {RANGE_CHANCE}.</p>
-      <p className="hero-source">From {row.path}, run {row.runId}.</p>
+      <p className="hero-source">From {row.path}, {runWords(row)}.</p>
     </>
   );
 }

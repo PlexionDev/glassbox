@@ -1,4 +1,5 @@
 {
+ "adu_reading": "How the ADU rows read beside the ADU result's \"likely high\" label: both are actual divided by the estimate, so below one means the model ran high. The ADU rows' middle ratio, 1.28, is above one, but none of them tests ADU permits on evidence kept out of tuning: the 2 that count ADU permits (California, New Hampshire) are tuning cases, and the 4 held out count all homes permitted in the area, so they mostly test the no-reform baseline. The label rests on the held-back ADU test, the only one that counts ADU permits on evidence kept out of all tuning: actual over estimate 0.69, so the model ran high.",
  "about": "Every reform forecast already scored and on record, pooled in one table: the forecast range, the actual count, the actual divided by the middle estimate, whether the actual fell inside the range, and whether the case was held out of tuning. Copied from the approved calibration card; nothing was scored, rescored or read anew (pipeline/evidence_tables.py).",
  "decision": "D-532",
  "ratio_rule": "actual divided by the forecast's middle estimate (above 1: the model ran low; below 1: it ran high); arithmetic on the two recorded figures",

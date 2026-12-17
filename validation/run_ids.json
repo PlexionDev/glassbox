@@ -1,0 +1,1007 @@
+{
+ "about": "One run ID per figure (pipeline/run_ids.py). Keyed by the run ID that a committed extract in docs/generated/runs/ carries; run_id is the run every surface names: the app's run, made by the same command with --economy typical, which adds the economy panel and changes the run ID but no other figure. The two runs' quantile files are equal, group for group (figures_compared). The extract is that run's committed copy.",
+ "runs": {
+  "73b2d8211658": {
+   "run_id": "c8b50fa84cea",
+   "command": "make setup && make data-live && node cli/run.ts --state 02 --economy typical",
+   "file": "outputs/app-runs/ak-current/run_02.json",
+   "sha256": "821c18e64c8057c798a7cd403a77a71bb99e29e2ab410e4ad3c35ddc2300cc1d",
+   "quantiles": "validation/repro/quantiles/app-ak-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "73b2d8211658",
+    "file": "docs/generated/runs/ak.json",
+    "sha256": "2857f7483055d85f55bf7c3a971661705fe109e906bb29fbae259a0e6f00b3bc",
+    "command": "make setup && make data-live && node cli/run.ts --state 02 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ak.json"
+   }
+  },
+  "b648f28954af": {
+   "run_id": "a852e456c4cb",
+   "command": "make setup && make data-live && node cli/run.ts --state 01 --economy typical",
+   "file": "outputs/app-runs/al-current/run_01.json",
+   "sha256": "7632409ad8a1143c0ab08743b143524af9e01941459240544723df782d706aaf",
+   "quantiles": "validation/repro/quantiles/app-al-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "b648f28954af",
+    "file": "docs/generated/runs/al.json",
+    "sha256": "f67a8c0d8026f37b67b4fbac07fc684a0a2e45522398e1e8161ae93bcff7d2a1",
+    "command": "make setup && make data-live && node cli/run.ts --state 01 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/al.json"
+   }
+  },
+  "d2a558087d3a": {
+   "run_id": "83dcbbaa0c06",
+   "command": "make setup && make data-live && node cli/run.ts --state 05 --economy typical",
+   "file": "outputs/app-runs/ar-current/run_05.json",
+   "sha256": "75e82e10da873e4fc5a0385fce865fd9142d00cc461c7cf03b4f1a8aa1732308",
+   "quantiles": "validation/repro/quantiles/app-ar-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "d2a558087d3a",
+    "file": "docs/generated/runs/ar.json",
+    "sha256": "627380e85b1c0c7319d77511f7ba6366e44aa3cb24362b783a8f1096a90fc10f",
+    "command": "make setup && make data-live && node cli/run.ts --state 05 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ar.json"
+   }
+  },
+  "0581c2f981da": {
+   "run_id": "8dfb3aa7f37c",
+   "command": "make setup && make data-live && node cli/run.ts --state 04 --economy typical",
+   "file": "outputs/app-runs/az-current/run_04.json",
+   "sha256": "de83199febb3bb230a334ffb6f1b5285bafa51b541b08521c27b59ed0dcaa013",
+   "quantiles": "validation/repro/quantiles/app-az-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0581c2f981da",
+    "file": "docs/generated/runs/az.json",
+    "sha256": "4630b336305bb882931cce0d3f2533301ffe317af21f5987ab491f2d92dac7c3",
+    "command": "make setup && make data-live && node cli/run.ts --state 04 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/az.json"
+   }
+  },
+  "9445f0cf24d1": {
+   "run_id": "56d59d48c0d7",
+   "command": "make setup && make data-live && node cli/run.ts --state 06 --economy typical",
+   "file": "outputs/app-runs/ca-current/run_06.json",
+   "sha256": "2e3b27cb3d4bd5fde0895e0934cde9521152ae9844d5014b04e3fec3e12dc5b0",
+   "quantiles": "validation/repro/quantiles/app-ca-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "9445f0cf24d1",
+    "file": "docs/generated/runs/ca.json",
+    "sha256": "7ae561e5181d784825c3b691adc3636a70bc82756a6c097d7a8baa414edb33de",
+    "command": "make setup && make data-live && node cli/run.ts --state 06 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ca.json"
+   }
+  },
+  "03c54509952a": {
+   "run_id": "0e8edbc85a88",
+   "command": "make setup && make data-live && node cli/run.ts --state 08 --economy typical",
+   "file": "outputs/app-runs/co-current/run_08.json",
+   "sha256": "f44267d7f844864578ac1745081a10ebae795ed51522becdb59f72d035fe7fdf",
+   "quantiles": "validation/repro/quantiles/app-co-current.json",
+   "figures_compared": 20,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "03c54509952a",
+    "file": "docs/generated/runs/co.json",
+    "sha256": "123fdccffdb205552498b9f50c9aa709b68a7508d2d7b303220a0cf81c77fcfe",
+    "command": "make setup && make data-live && node cli/run.ts --state 08 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/co.json"
+   }
+  },
+  "aab049008f75": {
+   "run_id": "00915b6dadb5",
+   "command": "make setup && make data-live && node cli/run.ts --state 09 --economy typical",
+   "file": "outputs/app-runs/ct-current/run_09.json",
+   "sha256": "f94d08275878b1f781d20ef20de6e59bd0111068cc15bee0cdc8607f1faa0bbd",
+   "quantiles": "validation/repro/quantiles/app-ct-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "aab049008f75",
+    "file": "docs/generated/runs/ct.json",
+    "sha256": "29e0ebc11e69795372285db854c0e417612b6c0e57cc9b197b37455db3b1378b",
+    "command": "make setup && make data-live && node cli/run.ts --state 09 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ct.json"
+   }
+  },
+  "cadd3d97ab49": {
+   "run_id": "58078bab7018",
+   "command": "make setup && make data-live && node cli/run.ts --state 11 --economy typical",
+   "file": "outputs/app-runs/dc-current/run_11.json",
+   "sha256": "04c861dfc9cc10fbe7bbfac4e28fcafb0c0d611c0c24be5dc3d3bdc48de2c1be",
+   "quantiles": "validation/repro/quantiles/app-dc-current.json",
+   "figures_compared": 12,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "cadd3d97ab49",
+    "file": "docs/generated/runs/dc.json",
+    "sha256": "c95fdcef1110d0a9be4949534bfd1205aea84d7234cefb3759251a9c9e7dbec5",
+    "command": "make setup && make data-live && node cli/run.ts --state 11 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/dc.json"
+   }
+  },
+  "e58bd867c70c": {
+   "run_id": "6bca3ff8c91d",
+   "command": "make setup && make data-live && node cli/run.ts --state 10 --economy typical",
+   "file": "outputs/app-runs/de-current/run_10.json",
+   "sha256": "8d3892fa032d3a0465489046fa34464b0403b5e09453cad7899eb0938aaa5d9c",
+   "quantiles": "validation/repro/quantiles/app-de-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "e58bd867c70c",
+    "file": "docs/generated/runs/de.json",
+    "sha256": "ebd5dbe2088884b5fffed9dec74c2922556f8282d57c509baaf41a721f0c1c88",
+    "command": "make setup && make data-live && node cli/run.ts --state 10 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/de.json"
+   }
+  },
+  "2adc4f46e33e": {
+   "run_id": "b2bf83a4ab10",
+   "command": "make setup && make data-live && node cli/run.ts --state 12 --economy typical",
+   "file": "outputs/app-runs/fl-current/run_12.json",
+   "sha256": "f0c364deda4ce9c35103bc021b626c5fcac5e678d85f8b1aeefedf3b6e6afa11",
+   "quantiles": "validation/repro/quantiles/app-fl-current.json",
+   "figures_compared": 22,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "2adc4f46e33e",
+    "file": "docs/generated/runs/fl.json",
+    "sha256": "5ac43a1c964bfb83351f939648f8a39e44d8a460fd5e758249cbb9258b6493c5",
+    "command": "make setup && make data-live && node cli/run.ts --state 12 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/fl.json"
+   }
+  },
+  "36591351b3ea": {
+   "run_id": "8962b619c668",
+   "command": "make setup && make data-live && node cli/run.ts --state 13 --economy typical",
+   "file": "outputs/app-runs/ga-current/run_13.json",
+   "sha256": "7bf0fea0fc6203f809edc8395e3a1b78636039a86177b953414004d12711dcdb",
+   "quantiles": "validation/repro/quantiles/app-ga-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "36591351b3ea",
+    "file": "docs/generated/runs/ga.json",
+    "sha256": "fc1f41744eac1c6f0c14604644efa24e4989b52089606414aff7f8352b370c63",
+    "command": "make setup && make data-live && node cli/run.ts --state 13 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ga.json"
+   }
+  },
+  "e4b7ce50e482": {
+   "run_id": "9c9f8e1aa01f",
+   "command": "make setup && make data-live && node cli/run.ts --state 15 --economy typical",
+   "file": "outputs/app-runs/hi-current/run_15.json",
+   "sha256": "d10f504a4194c2cfc871da4b385a5dcef16db5d79ed3fdc088d85f2f27207961",
+   "quantiles": "validation/repro/quantiles/app-hi-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "e4b7ce50e482",
+    "file": "docs/generated/runs/hi.json",
+    "sha256": "591d4704f178e4fa29e6fc729dd19db4ee1cdfe1618649525f304d109e94a218",
+    "command": "make setup && make data-live && node cli/run.ts --state 15 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/hi.json"
+   }
+  },
+  "0a5dab7c41e4": {
+   "run_id": "224f61833f8a",
+   "command": "make setup && make data-live && node cli/run.ts --state 19 --economy typical",
+   "file": "outputs/app-runs/ia-current/run_19.json",
+   "sha256": "83aa3855ca3e0a33f7ab2f67bbe5a383d7f0523983d28102d201cfe259dd38e9",
+   "quantiles": "validation/repro/quantiles/app-ia-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0a5dab7c41e4",
+    "file": "docs/generated/runs/ia.json",
+    "sha256": "cea35524fa5cd31ef886e75107ba74b1bcd52062c17c9d73156ee9d52edef136",
+    "command": "make setup && make data-live && node cli/run.ts --state 19 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ia.json"
+   }
+  },
+  "e0fdc5a851b5": {
+   "run_id": "9218d1be34e8",
+   "command": "make setup && make data-live && node cli/run.ts --state 16 --economy typical",
+   "file": "outputs/app-runs/id-current/run_16.json",
+   "sha256": "0d7667742aab3d2c7b08fff87f8e03067eab16e50d9595d11a60d55bab05ac65",
+   "quantiles": "validation/repro/quantiles/app-id-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "e0fdc5a851b5",
+    "file": "docs/generated/runs/id.json",
+    "sha256": "cc5bc744db43f848e422aaf9b7e7c5764ae95f83d518ab2b6986b8ad8b281fba",
+    "command": "make setup && make data-live && node cli/run.ts --state 16 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/id.json"
+   }
+  },
+  "154fb9ac4228": {
+   "run_id": "b457e3f8a01e",
+   "command": "make setup && make data-live && node cli/run.ts --state 17 --economy typical",
+   "file": "outputs/app-runs/il-current/run_17.json",
+   "sha256": "08c7dc71d111a8f8ef27d3b747f9ec4527287a82faf76a09d5e890944c26584a",
+   "quantiles": "validation/repro/quantiles/app-il-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "154fb9ac4228",
+    "file": "docs/generated/runs/il.json",
+    "sha256": "557bf72f4de508f340e5bb93b93b5a9e6663a5086cfc8afa35452152f9d26293",
+    "command": "make setup && make data-live && node cli/run.ts --state 17 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/il.json"
+   }
+  },
+  "065b156a5688": {
+   "run_id": "ee236148aef1",
+   "command": "make setup && make data-live && node cli/run.ts --state 18 --economy typical",
+   "file": "outputs/app-runs/in-current/run_18.json",
+   "sha256": "544522776c9af0061a9349d43ee480acd9da74929e65d78a0c1d0d188f667852",
+   "quantiles": "validation/repro/quantiles/app-in-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "065b156a5688",
+    "file": "docs/generated/runs/in.json",
+    "sha256": "1692944dda54e8a3946e93264c4909f444033db29f19d2a4f89660add47fee7e",
+    "command": "make setup && make data-live && node cli/run.ts --state 18 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/in.json"
+   }
+  },
+  "3665ee971a26": {
+   "run_id": "bb92665c1440",
+   "command": "make setup && make data-live && node cli/run.ts --state 20 --economy typical",
+   "file": "outputs/app-runs/ks-current/run_20.json",
+   "sha256": "e47e611da22b09c8f02ba97674e48a8bcbd835185f941444339360e62d8fdaf5",
+   "quantiles": "validation/repro/quantiles/app-ks-current.json",
+   "figures_compared": 22,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "3665ee971a26",
+    "file": "docs/generated/runs/ks.json",
+    "sha256": "6a48830de1ec2c7ba453ea0012e741527e4c4d9e3584605a676b4b02051a72aa",
+    "command": "make setup && make data-live && node cli/run.ts --state 20 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ks.json"
+   }
+  },
+  "512a422c8a94": {
+   "run_id": "dbd69a09c9f5",
+   "command": "make setup && make data-live && node cli/run.ts --state 21 --economy typical",
+   "file": "outputs/app-runs/ky-current/run_21.json",
+   "sha256": "10aff19f926fe405ebbc8567c66a982bebdc942b194ad77738c362f97125f42b",
+   "quantiles": "validation/repro/quantiles/app-ky-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "512a422c8a94",
+    "file": "docs/generated/runs/ky.json",
+    "sha256": "c509bdcc44aa3fd72f8cc90b4bb5eb03c72146f4d297b573f8d486747895ad74",
+    "command": "make setup && make data-live && node cli/run.ts --state 21 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ky.json"
+   }
+  },
+  "5fcd1b1b81cd": {
+   "run_id": "333947105fc7",
+   "command": "make setup && make data-live && node cli/run.ts --state 22 --economy typical",
+   "file": "outputs/app-runs/la-current/run_22.json",
+   "sha256": "e84e269783a69cfded30ab5c9c48f9b3c89aacda0e9951e28d4fb6998bcd3d9c",
+   "quantiles": "validation/repro/quantiles/app-la-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "5fcd1b1b81cd",
+    "file": "docs/generated/runs/la.json",
+    "sha256": "ce0abcb2327a09c40b6953b33cfd70f6c3313b759030a92e753f56d52b3a37ea",
+    "command": "make setup && make data-live && node cli/run.ts --state 22 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/la.json"
+   }
+  },
+  "52d3dec4f165": {
+   "run_id": "780b48711bf7",
+   "command": "make setup && make data-live && node cli/run.ts --state 25 --economy typical",
+   "file": "outputs/app-runs/ma-current/run_25.json",
+   "sha256": "015db5ac3e3e613fc713da06cb07b983efad50bb70e36ac08bd3f9722813e156",
+   "quantiles": "validation/repro/quantiles/app-ma-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "52d3dec4f165",
+    "file": "docs/generated/runs/ma.json",
+    "sha256": "646a3c5da379def3f6c144ebf2b92b8e9c303be20529733403dfcc4cbe9d975d",
+    "command": "make setup && make data-live && node cli/run.ts --state 25 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ma.json"
+   }
+  },
+  "a1aa8e2460c4": {
+   "run_id": "93d390cb4534",
+   "command": "make setup && make data-live && node cli/run.ts --state 24 --economy typical",
+   "file": "outputs/app-runs/md-current/run_24.json",
+   "sha256": "023d88aaab6feeb841016bbaf617cf000cd2547ddc5dc7551fc689e447434487",
+   "quantiles": "validation/repro/quantiles/app-md-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "a1aa8e2460c4",
+    "file": "docs/generated/runs/md.json",
+    "sha256": "7c43778cb7b82dbea4be14cca79c40d5dca1ffd7278ce941ee6e33a64eeeea0c",
+    "command": "make setup && make data-live && node cli/run.ts --state 24 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/md.json"
+   }
+  },
+  "0c67367fe078": {
+   "run_id": "f7ee1e32a5ed",
+   "command": "make setup && make data-live && node cli/run.ts --state 23 --economy typical",
+   "file": "outputs/app-runs/me-current/run_23.json",
+   "sha256": "4ec054c50ea64f89c83d7748f4a82fa169e058160e1166c3aaf96ebcbd8a5f62",
+   "quantiles": "validation/repro/quantiles/app-me-current.json",
+   "figures_compared": 22,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0c67367fe078",
+    "file": "docs/generated/runs/me.json",
+    "sha256": "fd1ed33c1dc0005061de9d566bfdb01f738f5fea493882f76722c3efe1ce879c",
+    "command": "make setup && make data-live && node cli/run.ts --state 23 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/me.json"
+   }
+  },
+  "7ac65ffb74e9": {
+   "run_id": "d35fb13380f3",
+   "command": "make setup && make data-live && node cli/run.ts --state 26 --economy typical",
+   "file": "outputs/app-runs/mi-current/run_26.json",
+   "sha256": "319bb8639f9a23ca943620bc7524d862f621eced5f12c80a96713a28d14f9a0b",
+   "quantiles": "validation/repro/quantiles/app-mi-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "7ac65ffb74e9",
+    "file": "docs/generated/runs/mi.json",
+    "sha256": "004f43378aaa99e93165d72fcda4ad00766b801ae5e2302239fcf68510d15514",
+    "command": "make setup && make data-live && node cli/run.ts --state 26 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/mi.json"
+   }
+  },
+  "b440b11aa117": {
+   "run_id": "3a5d74952bee",
+   "command": "make setup && make data-live && node cli/run.ts --state 27 --economy typical",
+   "file": "outputs/app-runs/mn-current/run_27.json",
+   "sha256": "a878101755088883087f1a42b164807051fc26e766bb28d3b38c0afca143bd20",
+   "quantiles": "validation/repro/quantiles/app-mn-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "b440b11aa117",
+    "file": "docs/generated/runs/mn.json",
+    "sha256": "cadde68d5918b1e43cecacbc9de53258a8a251e807faeb399699499e2a18ee91",
+    "command": "make setup && make data-live && node cli/run.ts --state 27 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/mn.json"
+   }
+  },
+  "16b7154112d0": {
+   "run_id": "96bf46126384",
+   "command": "make setup && make data-live && node cli/run.ts --state 29 --economy typical",
+   "file": "outputs/app-runs/mo-current/run_29.json",
+   "sha256": "3ae1b83ab4a20268e2f659387fda852118ee0e0d7fb9673b072f7bf76251ef16",
+   "quantiles": "validation/repro/quantiles/app-mo-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "16b7154112d0",
+    "file": "docs/generated/runs/mo.json",
+    "sha256": "061ed24e9b37aac34a9918dcc0ffa36b1ba08ed96fb44f97fb9920ada1c19341",
+    "command": "make setup && make data-live && node cli/run.ts --state 29 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/mo.json"
+   }
+  },
+  "365e90ed4941": {
+   "run_id": "22e82d5667f6",
+   "command": "make setup && make data-live && node cli/run.ts --state 28 --economy typical",
+   "file": "outputs/app-runs/ms-current/run_28.json",
+   "sha256": "73484e65f169d0aad5c4c1e09f3a9f55ee8210027ca56f0205558a092237d872",
+   "quantiles": "validation/repro/quantiles/app-ms-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "365e90ed4941",
+    "file": "docs/generated/runs/ms.json",
+    "sha256": "afe09da25b5c96e0ed87cb839aa8ae96dbfadcd1b2e832b0cf7e09865a51ab0a",
+    "command": "make setup && make data-live && node cli/run.ts --state 28 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ms.json"
+   }
+  },
+  "a97f696f6d80": {
+   "run_id": "cca19af6803a",
+   "command": "make setup && make data-live && node cli/run.ts --state 37 --economy typical",
+   "file": "outputs/app-runs/nc-current/run_37.json",
+   "sha256": "39ab3aa884fbfe6b116f834ff3e78d9aa76944c6b8a754b5eb6772c42b49d06d",
+   "quantiles": "validation/repro/quantiles/app-nc-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "a97f696f6d80",
+    "file": "docs/generated/runs/nc.json",
+    "sha256": "1f677d80b134d56d044776ac3e02ded1b2abb48df7148f26ae823867fc56723e",
+    "command": "make setup && make data-live && node cli/run.ts --state 37 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/nc.json"
+   }
+  },
+  "bdb297ff2047": {
+   "run_id": "9ccb41cc7bb7",
+   "command": "make setup && make data-live && node cli/run.ts --state 38 --economy typical",
+   "file": "outputs/app-runs/nd-current/run_38.json",
+   "sha256": "f5c81dd5c0815a661097239640a9797dbacdb0c777950a4a5b4639ffe90193eb",
+   "quantiles": "validation/repro/quantiles/app-nd-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "bdb297ff2047",
+    "file": "docs/generated/runs/nd.json",
+    "sha256": "380a0aefafc629ea90470e399ef603d0320db4fa50d71d177a12f46e1bf67c1e",
+    "command": "make setup && make data-live && node cli/run.ts --state 38 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/nd.json"
+   }
+  },
+  "0ca43cbddf2b": {
+   "run_id": "4d91d166bd09",
+   "command": "make setup && make data-live && node cli/run.ts --state 31 --economy typical",
+   "file": "outputs/app-runs/ne-current/run_31.json",
+   "sha256": "d57ab26b7277621e56b066b1b4e23b60efadce8e5b0c6ccb552878fe0833f9d6",
+   "quantiles": "validation/repro/quantiles/app-ne-current.json",
+   "figures_compared": 12,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0ca43cbddf2b",
+    "file": "docs/generated/runs/ne.json",
+    "sha256": "680fcd6c8c55a2f1e93e55d7d895024d2f723b5dd5a70570be5eb4fe488c9245",
+    "command": "make setup && make data-live && node cli/run.ts --state 31 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ne.json"
+   }
+  },
+  "d3142160b6ad": {
+   "run_id": "7481ca6041d8",
+   "command": "make setup && make data-live && node cli/run.ts --state 33 --economy typical",
+   "file": "outputs/app-runs/nh-current/run_33.json",
+   "sha256": "cd58907bb6117c8614a9d048538ec9e292d5f480aeed932870ed46c87c3b81c0",
+   "quantiles": "validation/repro/quantiles/app-nh-current.json",
+   "figures_compared": 22,
+   "differs_by": [
+    "--economy typical (app run only)"
+   ],
+   "committed_copy": {
+    "run_id": "d3142160b6ad",
+    "file": "docs/generated/runs/nh.json",
+    "sha256": "15cb7b7f1d792f37d11842572d6cbed752e1b41bbeab556686f96e392ce1259e",
+    "command": "make setup && make data-live && node cli/run.ts --state 33",
+    "quantiles": "validation/repro/quantiles/nh.json"
+   }
+  },
+  "e501f18ec047": {
+   "run_id": "672d08ae3522",
+   "command": "make setup && make data-live && node cli/run.ts --state 34 --economy typical",
+   "file": "outputs/app-runs/nj-current/run_34.json",
+   "sha256": "67502b169a1d28e1ed8698c2c7cf6427d33e0f6fac387a62969933887c1b1fc6",
+   "quantiles": "validation/repro/quantiles/app-nj-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "e501f18ec047",
+    "file": "docs/generated/runs/nj.json",
+    "sha256": "86cb09dc22fb4c8c6885abb50db1e526c481ad689aba8131e5e5379d44b583ab",
+    "command": "make setup && make data-live && node cli/run.ts --state 34 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/nj.json"
+   }
+  },
+  "32538ebcb5a5": {
+   "run_id": "7accfd50564c",
+   "command": "make setup && make data-live && node cli/run.ts --state 35 --economy typical",
+   "file": "outputs/app-runs/nm-current/run_35.json",
+   "sha256": "e74252939243268356af9074126af9cb08f817845be0a98d620424744786bfb8",
+   "quantiles": "validation/repro/quantiles/app-nm-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "32538ebcb5a5",
+    "file": "docs/generated/runs/nm.json",
+    "sha256": "5556800b7ff2fb8f4017a6dc5e8432fd532dcbd8c5287444331bbefeee97598b",
+    "command": "make setup && make data-live && node cli/run.ts --state 35 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/nm.json"
+   }
+  },
+  "bdf054eefced": {
+   "run_id": "a5f093d822c4",
+   "command": "make setup && make data-live && node cli/run.ts --state 32 --economy typical",
+   "file": "outputs/app-runs/nv-current/run_32.json",
+   "sha256": "c36af0e706d37d5fb4e976a310093f3d6e1d533c781d635abe53f4e00b4ecc81",
+   "quantiles": "validation/repro/quantiles/app-nv-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "bdf054eefced",
+    "file": "docs/generated/runs/nv.json",
+    "sha256": "9bb9b9886850fc577a339089fbd85cf0b5be41259a32e53a70a9e3c1ca41f0c0",
+    "command": "make setup && make data-live && node cli/run.ts --state 32 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/nv.json"
+   }
+  },
+  "6be667c56ce1": {
+   "run_id": "430100dbd7b8",
+   "command": "make setup && make data-live && node cli/run.ts --state 36 --economy typical",
+   "file": "outputs/app-runs/ny-current/run_36.json",
+   "sha256": "91d2f19e6719f2da05383634a83c27ec7b269914d4524ec364745f072b580514",
+   "quantiles": "validation/repro/quantiles/app-ny-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "6be667c56ce1",
+    "file": "docs/generated/runs/ny.json",
+    "sha256": "da6aaa6022d6f4b9921149e5f43aa8d458e41eb0c40421f1fb2abde25e4bf859",
+    "command": "make setup && make data-live && node cli/run.ts --state 36 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ny.json"
+   }
+  },
+  "4b96944ebbce": {
+   "run_id": "6ba8ffa02258",
+   "command": "make setup && make data-live && node cli/run.ts --state 39 --economy typical",
+   "file": "outputs/app-runs/oh-current/run_39.json",
+   "sha256": "867b24b83cd813fa5de8ee15c7cff745fb72b2665ffaf57b57ba57c2585fe3da",
+   "quantiles": "validation/repro/quantiles/app-oh-current.json",
+   "figures_compared": 16,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "4b96944ebbce",
+    "file": "docs/generated/runs/oh.json",
+    "sha256": "8f8c003944d30e0d53c1c35cc1029156905b828b28a9e84c8b0f60034f0d7e54",
+    "command": "make setup && make data-live && node cli/run.ts --state 39 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/oh.json"
+   }
+  },
+  "3d6fa8fbfc9f": {
+   "run_id": "6f78c7216a95",
+   "command": "make setup && make data-live && node cli/run.ts --state 40 --economy typical",
+   "file": "outputs/app-runs/ok-current/run_40.json",
+   "sha256": "b19af46fb1d04a131d4339febde49b74031f818afcb7237b00109dad58fc2111",
+   "quantiles": "validation/repro/quantiles/app-ok-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "3d6fa8fbfc9f",
+    "file": "docs/generated/runs/ok.json",
+    "sha256": "8818fcec251131e50700ce48ccdbc11645d29ae7f84fa8c8a29ac1fa9313617c",
+    "command": "make setup && make data-live && node cli/run.ts --state 40 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ok.json"
+   }
+  },
+  "ceaed9880783": {
+   "run_id": "e2467732533a",
+   "command": "make setup && make data-live && node cli/run.ts --state 41 --economy typical",
+   "file": "outputs/app-runs/or-current/run_41.json",
+   "sha256": "b97cbd85822c7955de8f7fcb3b1e1c1769e6b95a0733d1406d21b511af29e9dd",
+   "quantiles": "validation/repro/quantiles/app-or-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "ceaed9880783",
+    "file": "docs/generated/runs/or.json",
+    "sha256": "35d5db09b1fe1cf03314882fcbd107beb15f4f1112298e7fb158b1bf61022937",
+    "command": "make setup && make data-live && node cli/run.ts --state 41 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/or.json"
+   }
+  },
+  "a1c908a4dc5d": {
+   "run_id": "d424139f12b9",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical",
+   "file": "outputs/app-runs/pa-current/run_42.json",
+   "sha256": "b6b6f817c43f7c02e4bba5621703830f4cef8572c77cb2f07c523c4baa867813",
+   "quantiles": "validation/repro/quantiles/app-pa-current.json",
+   "figures_compared": 20,
+   "differs_by": [
+    "--economy typical (app run only)"
+   ],
+   "committed_copy": {
+    "run_id": "a1c908a4dc5d",
+    "file": "docs/generated/runs/pa.json",
+    "sha256": "2c8714e48140e7c9558d1c9f7dcf453678dcced2b4c5a23b8fbed1e9ab5d9980",
+    "command": "make setup && make data-live && node cli/run.ts --state 42",
+    "quantiles": "validation/repro/quantiles/pa.json"
+   }
+  },
+  "d9e850e5cb6c": {
+   "run_id": "24e73bebca91",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+   "file": "outputs/app-runs/pa-hb2185/run_42.json",
+   "sha256": "cf7b23f7277f5dd2589e213c961d19b7100e6d4da2881d9e05a7e4055d21a82b",
+   "quantiles": "validation/repro/quantiles/app-pa-hb2185.json",
+   "figures_compared": 20,
+   "differs_by": [
+    "--economy typical (app run only)"
+   ],
+   "committed_copy": {
+    "run_id": "d9e850e5cb6c",
+    "file": "docs/generated/runs/pa_hb2185.json",
+    "sha256": "55f889fbade7df6158fba44555f00d83133527f9ec5ea2af20d2bbc214eb5d37",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185",
+    "quantiles": "validation/repro/quantiles/pa_hb2185.json"
+   }
+  },
+  "9dca9260bbef": {
+   "run_id": "71dffcf468e1",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --adu-headline all_types",
+   "file": "outputs/app-runs/pa-hb2186/run_42.json",
+   "sha256": "f51e653750cf93ae25247fd30af44ae7636364081c95ed61e5cc3975fb88a90c",
+   "quantiles": "validation/repro/quantiles/app-pa-hb2186.json",
+   "figures_compared": 28,
+   "differs_by": [
+    "--economy typical (app run only)"
+   ],
+   "committed_copy": {
+    "run_id": "9dca9260bbef",
+    "file": "docs/generated/runs/pa_hb2186.json",
+    "sha256": "431eab8c2ab12c9364367c9050e7f071868db99064be6a12723bad36c04eb86c",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --adu-headline all_types",
+    "quantiles": "validation/repro/quantiles/pa_hb2186.json"
+   }
+  },
+  "07c17bd9636c": {
+   "run_id": "7b56d58fc3e1",
+   "command": "make setup && make data-live && node cli/run.ts --state 42 --economy typical --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+   "file": "outputs/app-runs/pa-sb1346/run_42.json",
+   "sha256": "0743e8269d7615fecd985a44eb0dc8f30be2237d418e7e2deafc0440990e92eb",
+   "quantiles": "validation/repro/quantiles/app-pa-sb1346.json",
+   "figures_compared": 33,
+   "differs_by": [
+    "--economy typical (app run only)"
+   ],
+   "committed_copy": {
+    "run_id": "07c17bd9636c",
+    "file": "docs/generated/runs/pa_sb1346.json",
+    "sha256": "4b9e7f2e20ca52ebfa190127e84fb8411e086277a6677799c15113131bd8af2d",
+    "command": "make setup && make data-live && node cli/run.ts --state 42 --exclude-places 4260000:42101,4261000:42003 --approval-clock pa_sb1346 --adu-headline all_types",
+    "quantiles": "validation/repro/quantiles/pa_sb1346.json"
+   }
+  },
+  "ca0134523208": {
+   "run_id": "dafd695d7d68",
+   "command": "make setup && make data-live && node cli/run.ts --state 44 --economy typical",
+   "file": "outputs/app-runs/ri-current/run_44.json",
+   "sha256": "400e64bccc5fabc15d2c43853c404be628856cce9e5f9da13b30c8d34db3bc17",
+   "quantiles": "validation/repro/quantiles/app-ri-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "ca0134523208",
+    "file": "docs/generated/runs/ri.json",
+    "sha256": "bbaa043a13a35aa2fdf9aedaaf0aa596377912f711f5bee0a6fbff0cbde0f0f2",
+    "command": "make setup && make data-live && node cli/run.ts --state 44 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ri.json"
+   }
+  },
+  "ee71de7d2106": {
+   "run_id": "3bae4f99fb53",
+   "command": "make setup && make data-live && node cli/run.ts --state 45 --economy typical",
+   "file": "outputs/app-runs/sc-current/run_45.json",
+   "sha256": "68f907a20a45453f720dbdcc3c15108fdaf94859f03788b88cf65e81dbe8a385",
+   "quantiles": "validation/repro/quantiles/app-sc-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "ee71de7d2106",
+    "file": "docs/generated/runs/sc.json",
+    "sha256": "2f389ba85d77003b309bc04b02f9c0a6e19879da5720755fe631c7f9ccd95a52",
+    "command": "make setup && make data-live && node cli/run.ts --state 45 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/sc.json"
+   }
+  },
+  "24f45efedb21": {
+   "run_id": "6da673a7d6c9",
+   "command": "make setup && make data-live && node cli/run.ts --state 46 --economy typical",
+   "file": "outputs/app-runs/sd-current/run_46.json",
+   "sha256": "69147441633c201dd8bb2267f5019ee46b67f0ef8442e89e57d5ddd84835ab70",
+   "quantiles": "validation/repro/quantiles/app-sd-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "24f45efedb21",
+    "file": "docs/generated/runs/sd.json",
+    "sha256": "8af542255dbb6e3949f88dad60600c9dac8d755a677145ace0830aa8eca21f3e",
+    "command": "make setup && make data-live && node cli/run.ts --state 46 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/sd.json"
+   }
+  },
+  "c3f9cbb846e8": {
+   "run_id": "97b41f1dcbaa",
+   "command": "make setup && make data-live && node cli/run.ts --state 47 --economy typical",
+   "file": "outputs/app-runs/tn-current/run_47.json",
+   "sha256": "a1473f89c4c84ba557cbcd4648f4cf077c7953db411b8dc187dd68c8394c4f31",
+   "quantiles": "validation/repro/quantiles/app-tn-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "c3f9cbb846e8",
+    "file": "docs/generated/runs/tn.json",
+    "sha256": "ed9b60801df6c8d225573dcbf91de152a339a077fb8fc1909e30913e3d69fadb",
+    "command": "make setup && make data-live && node cli/run.ts --state 47 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/tn.json"
+   }
+  },
+  "0cc254a3d03e": {
+   "run_id": "721017e3dc1b",
+   "command": "make setup && make data-live && node cli/run.ts --state 48 --economy typical",
+   "file": "outputs/app-runs/tx-current/run_48.json",
+   "sha256": "4db507e4ee9ef6b55bda4ea5c7c73330921d3b73f478bf81bea85e26fa8cde8a",
+   "quantiles": "validation/repro/quantiles/app-tx-current.json",
+   "figures_compared": 20,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0cc254a3d03e",
+    "file": "docs/generated/runs/tx.json",
+    "sha256": "ea4b911cc830546554709323487dfec71aa839bdcc846a1852d1899674d399c9",
+    "command": "make setup && make data-live && node cli/run.ts --state 48 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/tx.json"
+   }
+  },
+  "90218a9287ff": {
+   "run_id": "95a62b1618b1",
+   "command": "make setup && make data-live && node cli/run.ts --state 49 --economy typical",
+   "file": "outputs/app-runs/ut-current/run_49.json",
+   "sha256": "23e98c4cc33a4470bd8af1c478bfefb92568130413335d9bbd632dae7dc6a42b",
+   "quantiles": "validation/repro/quantiles/app-ut-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "90218a9287ff",
+    "file": "docs/generated/runs/ut.json",
+    "sha256": "2d7e7f29665dda5ed330197eb97e6c4ea61a949f917db48848796827ca2da0a0",
+    "command": "make setup && make data-live && node cli/run.ts --state 49 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/ut.json"
+   }
+  },
+  "f92e76ecb576": {
+   "run_id": "ee2bdfea86e9",
+   "command": "make setup && make data-live && node cli/run.ts --state 51 --economy typical",
+   "file": "outputs/app-runs/va-current/run_51.json",
+   "sha256": "1810f98c5e1c237c58bb1c00e20fd8295dbcf748ca96e5dad7d06030111b8077",
+   "quantiles": "validation/repro/quantiles/app-va-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "f92e76ecb576",
+    "file": "docs/generated/runs/va.json",
+    "sha256": "ffcfba1311480c639a585c62578e8f2413a35cf8f9a4ca78854684bf0bfca4b8",
+    "command": "make setup && make data-live && node cli/run.ts --state 51 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/va.json"
+   }
+  },
+  "bc258627bdc3": {
+   "run_id": "b3f65508f448",
+   "command": "make setup && make data-live && node cli/run.ts --state 50 --economy typical",
+   "file": "outputs/app-runs/vt-current/run_50.json",
+   "sha256": "bb9ac28c37df44567b2ef1d6ee0c7f8caab0b42b823d86422c5849a8fd3f59df",
+   "quantiles": "validation/repro/quantiles/app-vt-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "bc258627bdc3",
+    "file": "docs/generated/runs/vt.json",
+    "sha256": "9e7699ed62d1428f62a3ed3582f7e94607a285ae50f7d0894cb5d1f3b7421295",
+    "command": "make setup && make data-live && node cli/run.ts --state 50 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/vt.json"
+   }
+  },
+  "b947329015be": {
+   "run_id": "5543f4803600",
+   "command": "make setup && make data-live && node cli/run.ts --state 53 --economy typical",
+   "file": "outputs/app-runs/wa-current/run_53.json",
+   "sha256": "ed1059a4a6c3024f08e2b6b49734c06b752e15e28d85100e52f0a8cf9eb8be90",
+   "quantiles": "validation/repro/quantiles/app-wa-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "b947329015be",
+    "file": "docs/generated/runs/wa.json",
+    "sha256": "87097367f11c32243495d03c6e0b5afe7e7b7d0640ba3e4027048d7742a9e080",
+    "command": "make setup && make data-live && node cli/run.ts --state 53 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/wa.json"
+   }
+  },
+  "aca1c4cabfb0": {
+   "run_id": "d79459f6dd79",
+   "command": "make setup && make data-live && node cli/run.ts --state 55 --economy typical",
+   "file": "outputs/app-runs/wi-current/run_55.json",
+   "sha256": "59f6b349f4fc4ae4a428c6098d7e6171b323d2184458af75f2100757b9278a8d",
+   "quantiles": "validation/repro/quantiles/app-wi-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "aca1c4cabfb0",
+    "file": "docs/generated/runs/wi.json",
+    "sha256": "37556317c01bbc1c7171d2937cc15575dc9bf41ce5cb512a1974f3e1d7aa6b8d",
+    "command": "make setup && make data-live && node cli/run.ts --state 55 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/wi.json"
+   }
+  },
+  "0d12c5d06cb9": {
+   "run_id": "8bf59c2465d5",
+   "command": "make setup && make data-live && node cli/run.ts --state 54 --economy typical",
+   "file": "outputs/app-runs/wv-current/run_54.json",
+   "sha256": "0bd8fc8ff83a245ae979ed3f4fb164241ca6859117c46c72aa7fb5de7d22eedf",
+   "quantiles": "validation/repro/quantiles/app-wv-current.json",
+   "figures_compared": 18,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "0d12c5d06cb9",
+    "file": "docs/generated/runs/wv.json",
+    "sha256": "b83ff5712894369c1bc13e47b9aab3f6dd8da077cc81274c36fd9cad8f2a45e9",
+    "command": "make setup && make data-live && node cli/run.ts --state 54 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/wv.json"
+   }
+  },
+  "33e0860836b3": {
+   "run_id": "577d714aa6ea",
+   "command": "make setup && make data-live && node cli/run.ts --state 56 --economy typical",
+   "file": "outputs/app-runs/wy-current/run_56.json",
+   "sha256": "0e39e60c35953e8cfd68484cab756365df44b2c7da696c50717e707f5a0b0df0",
+   "quantiles": "validation/repro/quantiles/app-wy-current.json",
+   "figures_compared": 22,
+   "differs_by": [
+    "--economy typical (app run only)",
+    "--sensitivity skip (committed copy only)"
+   ],
+   "committed_copy": {
+    "run_id": "33e0860836b3",
+    "file": "docs/generated/runs/wy.json",
+    "sha256": "68ec9889ecdfa8322837d4cd912169ad621fbfbf552d716540834889489b2645",
+    "command": "make setup && make data-live && node cli/run.ts --state 56 --sensitivity skip",
+    "quantiles": "validation/repro/quantiles/wy.json"
+   }
+  }
+ }
+}

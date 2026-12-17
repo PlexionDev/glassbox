@@ -16,7 +16,7 @@ import type { PolicyId } from "../../lib/workspace.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { baselineFacts, knownFacts, plainLimit, RANGE_HIGH, RANGE_LOW } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
-import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
+import { HeldOutLine, MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
 import { ShareCard } from "./ShareCard.tsx";
 import { ReporterQuestions } from "./ReporterQuestions.tsx";
@@ -99,6 +99,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {/* Paul (2026-12-10): the plain label comes before any number; a demoted result is a scenario, not the headline */}
         {choice.already_law && <p className="answer-line answer-already-law" data-already-law="1">{choice.already_law}</p>}
         <ResultLabel label={resultLabel(choice, adu)} />
+        {choice.mechanism === "adu" && <HeldOutLine />}
         {isDemoted(choice) && <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>}
         <p className={isDemoted(choice) ? "answer-line" : "answer-sentence"}><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && !repeatsLabel(choice.headline_caution, resultLabel(choice, adu)) && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}

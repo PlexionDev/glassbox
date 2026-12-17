@@ -17,7 +17,7 @@ import { recordName } from "../../lib/provenance.ts";
 import { FigureSources } from "./Provenance.tsx";
 import { formatCount, formatWhole } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
-import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
+import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, runWords, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { coverageText, gradeShort } from "../../lib/coverage.ts";
@@ -42,13 +42,13 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
         : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
-      <p className="text-small nat-src" data-path={`${row.path}#${row.pointer}`}>Source: {recordName(row.path)}, run {row.runId}.</p>
+      <p className="text-small nat-src" data-path={`${row.path}#${row.pointer}`}>Source: {recordName(row.path)}, {runWords(row)}.</p>
       <FigureSources key={row.abbr} label="Show sources" meta={{
         id: `state-${row.abbr.toLowerCase()}`, topic: "national",
         title: `${row.name}: homes likely permitted under current law`,
         figure: `${row.name}: range ${formatCount(row.p10)} to ${formatCount(row.p90)} homes, median ${formatCount(row.p50)}`,
         what: `median and range of homes likely permitted over five years under current law (${years}), no reform`,
-        lines: [`${row.path}#${row.pointer}`, `run ${row.runId}`],
+        lines: [`${row.path}#${row.pointer}`, runWords(row)],
       }} />
     </>
   );
@@ -189,7 +189,7 @@ export function NationalMap() {
                   <td className="nat-shade-col"><span className={`nat-swatch nat-c${r.cls}`} aria-hidden="true" /> {NATIONAL_CLASSES[r.cls]!.label}</td>
                 </tr>
                 <tr className={`nat-src-row${r.abbr === row.abbr ? " nat-row-sel" : ""}`}>
-                  <td colSpan={4} className="nat-src" data-path={`${r.path}#${r.pointer}`}>Source for {r.name}: {recordName(r.path)}, run {r.runId}</td>
+                  <td colSpan={4} className="nat-src" data-path={`${r.path}#${r.pointer}`} data-run={r.runId}>Source for {r.name}: {recordName(r.path)}, {runWords(r)}</td>
                 </tr>
               </Fragment>
             ))}

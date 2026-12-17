@@ -265,6 +265,7 @@ export function ProvenanceBody({ v, headingLevel = 3 }: { v: ProvenanceView; hea
               <div><dt>Run file SHA-256</dt><dd className="pv-mono pv-wrap">{r.fileSha256}</dd></div>
               <div><dt>Assumption versions</dt><dd>{r.assumptions}</dd></div>
               {r.quantiles && <div><dt>Every figure's quantiles</dt><dd className="pv-mono pv-wrap">{r.quantiles}</dd></div>}
+              {r.committedCopy && <div><dt>Committed copy of its figures</dt><dd><span className="pv-mono pv-wrap">{r.committedCopy.file}</span> (its own ID {r.committedCopy.runId}). {r.committedCopy.note}</dd></div>}
             </dl>
           </div>
         ))}

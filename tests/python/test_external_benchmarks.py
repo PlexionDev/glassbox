@@ -129,7 +129,10 @@ def test_bill_rows_lead_with_their_published_extract():
             node = node[k]
         g = by_bill[bill]["glassbox"]
         assert {k: g[k] for k in ("p10", "p50", "p90")} == {k: node[k] for k in ("p10", "p50", "p90")}, bill
-        assert g["run_id"] == ex["run_id"] and g["command"] == ex["reproduce"]["command"], bill
+        # lane oneid: the row names the one canonical run of these figures (validation/run_ids.json), not the extract's copy ID
+        from pipeline.run_ids import canonical, canonical_command
+        assert g["run_id"] == canonical(ex["run_id"]), bill
+        assert g["command"] == canonical_command(ex["run_id"], ex["reproduce"]["command"]), bill
         lfl = by_bill[bill]["like_for_like"]
         assert LIKE_FOR_LIKE_LABEL in lfl["label"] and lfl["run_id"] and lfl["command"].startswith("make setup"), bill
         assert lfl["p10"] <= lfl["p50"] <= lfl["p90"] and lfl["p50"] != g["p50"], bill

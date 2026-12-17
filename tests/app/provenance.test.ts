@@ -70,7 +70,8 @@ test("every source a published run read has its registry entry, or is listed as 
   }
   // the published run files and the app's answer bundles are all there
   const regen = J<{ run_files: { run_id: string }[] }>(join(ROOT, "validation", "regeneration_record.json"));
-  for (const f of regen.run_files.filter((x) => x.run_id)) assert.ok(P.runs[f.run_id], `published run ${f.run_id}`);
+  // a committed copy (validation/run_ids.json) is reached through the run whose figures it holds (lane oneid)
+  for (const f of regen.run_files.filter((x) => x.run_id)) assert.ok(P.runs[f.run_id] ?? P.runs[P.committed_copies?.[f.run_id]?.run_id ?? ""], `published run ${f.run_id}`);
 });
 
 test("each answer bundle choice: Show the math's view resolves its run, its inputs and its sources", () => {
@@ -279,6 +280,10 @@ test("Reproduce this: every run names its committed quantiles and check; offline
   }
   // every published run the offline record measured (its run IDs) shows the offline route
   const measured = new Set((JSON.parse(readFileSync(join(ROOT, "validation/repro/offline_record.json"), "utf8")) as { runs: { published_run_id: string }[] }).runs.map((x) => x.published_run_id));
-  const listed = Object.keys(P.runs).filter((id) => measured.has(id)).length;
-  assert.ok(offline >= 9 && offline === listed, `${offline} runs with an offline route, ${listed} measured runs listed`);
+  // lane oneid: a measured committed copy (validation/run_ids.json) is one run with the run it copies, so the ten measured
+  // IDs are six runs; every measured ID, copy or not, must lead to a run that shows the offline route
+  const canon = (id: string) => P.committed_copies?.[id]?.run_id ?? id;
+  for (const id of measured) if (P.runs[canon(id)]) assert.ok(P.runs[canon(id)]!.repro?.offline_command, `measured run ${id}: no offline route on run ${canon(id)}`);
+  const listed = new Set([...measured].map(canon).filter((id) => P.runs[id])).size;
+  assert.ok(measured.size >= 9 && offline >= 6 && offline === listed, `${offline} runs with an offline route, ${listed} measured runs listed`);
 });

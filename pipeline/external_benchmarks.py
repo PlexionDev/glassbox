@@ -31,6 +31,7 @@ from pathlib import Path
 from pipeline import cycle_bias
 from pipeline.no_inspection import is_masked
 from pipeline.provenance_doc import plain_dashes
+from pipeline.run_ids import canonical, canonical_command
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "validation/external_benchmarks.json"
@@ -176,8 +177,8 @@ def build() -> dict:
     rows: list[dict] = []
 
     def gb(run: dict, label: str, measure: str, rng: dict) -> dict:
-        return {"label": label, "measure": measure, **_p(rng), "run_id": run["run_id"],
-                "command": run["reproduce"]["command"]}
+        return {"label": label, "measure": measure, **_p(rng), "run_id": canonical(run["run_id"]),
+                "command": canonical_command(run["run_id"], run["reproduce"]["command"])}
 
     # ---------------- Pennsylvania baseline
     hap_need_5 = 450_000 / 10 * YEARS            # 225,000
@@ -351,8 +352,8 @@ def lead_with_extracts(rows: list[dict]) -> list[dict]:
                 lfl = dict(r["glassbox"])
                 lfl["label"] = f"{r['bill']}, {LIKE_FOR_LIKE_LABEL}"
                 r["like_for_like"] = lfl
-            r["glassbox"] = {"label": label, "measure": r["glassbox"]["measure"], **_p(node), "run_id": ex["run_id"],
-                             "command": ex["reproduce"]["command"], "source": f"docs/generated/runs/{name}.json"}
+            r["glassbox"] = {"label": label, "measure": r["glassbox"]["measure"], **_p(node), "run_id": canonical(ex["run_id"]),
+                             "command": canonical_command(ex["run_id"], ex["reproduce"]["command"]), "source": f"docs/generated/runs/{name}.json"}
         elif r["id"] == "PA-HB2185statewide" and WHAT_IF_LABEL not in r["glassbox"]["label"]:
             r["glassbox"]["label"] += f"; {WHAT_IF_LABEL}"
     return rows
@@ -421,6 +422,22 @@ BEGIN, END = "<!-- BEGIN TABLE (pipeline/external_benchmarks.py) -->", "<!-- END
 BEGIN_S, END_S = "<!-- BEGIN SEARCHED (pipeline/external_benchmarks.py) -->", "<!-- END SEARCHED -->"
 
 
+def name_canonical_runs(node) -> None:
+    """One run ID per figure (pipeline/run_ids.py): every Glassbox figure names the app's run, whose committed copy it was
+    read from (same figures), with that run's command."""
+    if isinstance(node, dict):
+        if isinstance(node.get("run_id"), str):
+            rid = node["run_id"]
+            node["run_id"] = canonical(rid)
+            if isinstance(node.get("command"), str):
+                node["command"] = canonical_command(rid, node["command"])
+        for v in node.values():
+            name_canonical_runs(v)
+    elif isinstance(node, list):
+        for v in node:
+            name_canonical_runs(v)
+
+
 def main(argv: list[str] | None = None) -> None:
     import sys
     args = sys.argv[1:] if argv is None else argv
@@ -429,6 +446,7 @@ def main(argv: list[str] | None = None) -> None:
         lead_with_extracts(doc["rows"])
     else:
         doc = build()
+    name_canonical_runs(doc)
     OUT_JSON.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     md = OUT_MD.read_text()
     a, b = md.index(BEGIN) + len(BEGIN), md.index(END)

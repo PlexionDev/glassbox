@@ -13,6 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from pipeline import forecast_scores as fs
+from pipeline.run_ids import canonical
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = "app/public/bundles/forecast_log.json"
@@ -38,12 +39,15 @@ def build(root: Path = ROOT) -> dict:
     for i, r in enumerate(rows):
         order.setdefault((r["state"], r["run_id"], r["terms_sha256"]), i)
     for r in latest.values():
-        v = versions[r["state"]].setdefault((r["run_id"], r["terms_sha256"]), {"run_id": r["run_id"], "file_sha256": r["terms_sha256"],
+        # the version is registered by its committed file (file_sha256); the page names the run that file copies (one
+        # run ID per figure, pipeline/run_ids.py)
+        v = versions[r["state"]].setdefault((r["run_id"], r["terms_sha256"]), {"run_id": canonical(r["run_id"]), "file_sha256": r["terms_sha256"],
                                                                                    "fixed": r["fixed"], "items": []})
         v["items"].append({k: r[k] for k in ITEM_KEYS})
     states = []
     for st in sorted(versions, key=lambda s: NAMES.get(s, s)):
-        vs = sorted(versions[st].values(), key=lambda v: (v["fixed"] or "", order[(st, v["run_id"], v["file_sha256"])]), reverse=True)
+        vs = sorted(versions[st].items(), key=lambda kv: (kv[1]["fixed"] or "", order[(st, *kv[0])]), reverse=True)
+        vs = [v for _, v in vs]
         for v in vs:
             v["items"].sort(key=lambda it: (it["year"] is not None, it["year"] or 0))
         states.append({"abbr": st, "name": NAMES.get(st, st), "versions": vs})
