@@ -107,6 +107,9 @@ def gate_words() -> re.Pattern:
     file counts them (left_out_by_word_rules)."""
     cfg = yaml.safe_load(RULES.read_text())
     pats = [r["pattern"] for r in cfg.get("restricted_patterns", [])] + list(cfg.get("banned_copy_patterns", []))
+    # The neutrality rule (D-228) bars party names from every generated file, so a place named after a party
+    # (Indiana's Democrat and Republican townships, Republican City in Nebraska) is left out the same way.
+    pats.append(r"\b(?:Democrat\w*|Republican\w*|GOP|Independent Party)\b")
     return re.compile("|".join(f"(?:{p})" for p in pats), re.I)
 
 
