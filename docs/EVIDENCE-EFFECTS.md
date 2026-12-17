@@ -25,6 +25,7 @@ These are ideas only. None is in the model, none changes a figure, and each woul
 - The share of the housing stock near transit over five years.
 - Three inputs whose ranges run only one way by design: local ADU rules already in force that are not known, how the no-reform baseline responds to job growth, and how it responds to tighter lending.
 - Record a checksum of the assumption files' full text in each run's reproduce block, so a test can show, without rerunning the model, that a published run still matches the files it was made from.
+- Credit each state's own ADU law in its ADU result. Today only New Hampshire's ADU result takes the state's ADU law off the figure. Every other state with a statewide ADU law shows the full benchmark with a note that it likely overstates the homes the reform would add there (California, Washington, Oregon, Massachusetts, Maine, Vermont and Iowa; in part of the state, Colorado, Arizona, West Virginia and North Carolina; list and sources in bills/ledger/adu_statutes.json). Crediting them needs, for each state, the share of lots where towns may still require the owner to live on site or a parking space, as new model settings; California is also the state the ADU rate is fitted to, so its case needs its own test.
 
 Each of these inputs would be checked against outside evidence before any change.
 

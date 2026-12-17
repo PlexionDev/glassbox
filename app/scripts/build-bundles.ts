@@ -335,13 +335,38 @@ export function sensitivityFor(note: string | null, fips: string): string | null
  * result of about 21 homes read as "ADUs do nothing" without it). Only the register's own words and citation are used.
  */
 const BENCH_KIND: Record<string, string> = { adu: "adu", missing_middle: "missing_middle", tod: "tod", parking: "parking", fees: "fees" };
-export function alreadyLaw(abbr: string, stateName: string, mechanism: string, kind: string): string | null {
+/**
+ * D-556 (lane f7/adulaw): the "figure is small" reason is given only where the run really takes the state's law off the
+ * result (`credited`: the scenario block carries current_law_alone_five_year, the D-052 current-law path; today New
+ * Hampshire's ADU result alone). Every other state whose law already makes the rule says plainly that the figure does
+ * not take the law into account. ADU statutes come from the statewide ADU statute audit (bills/ledger/adu_statutes.json),
+ * other levers from the register; a state the audit leaves out keeps its card unchanged.
+ */
+export function alreadyLaw(abbr: string, stateName: string, mechanism: string, kind: string, credited = false): string | null {
   if (kind !== "reform") return null;
   const reg = JSON.parse(readFileSync(join(ROOT, "bills", "ledger", "benchmark_register.json"), "utf8")) as { states: Record<string, { levers: Record<string, { status: string; note?: string | null; citation?: string | null }> }> };
   const b = BENCH_KIND[mechanism] ? reg.states[abbr]?.levers[BENCH_KIND[mechanism]!] : undefined;
+  const small = (citation: string, note: string | null | undefined) =>
+    `Read this first: ${stateName} already has this rule in state law (${citation}).${note ? ` ${note.replace(/\.$/, "")}.` : ""} So the benchmark adds only what goes beyond current law, which is why the figure is small; most of the reform is already in place.`;
+  const notTaken = (what: string, likely: boolean, plural = false) =>
+    `Read this first: ${what}. This figure does not take ${plural ? "those laws" : "that law"} into account, so it ${likely ? "likely overstates" : "may overstate"} the homes this reform would add in ${stateName}.`;
+  if (mechanism === "adu") {
+    const audit = (JSON.parse(readFileSync(join(ROOT, "bills", "ledger", "adu_statutes.json"), "utf8")) as { states: Record<string, { status: string; allows?: string; citation?: string | null; credited?: boolean; laws_plural?: boolean }> }).states[abbr];
+    if (!audit || (audit.status !== "by_right" && audit.status !== "partial")) return null;
+    if (!audit.allows || !audit.citation) throw new Error(`${abbr}: bills/ledger/adu_statutes.json lists a ${audit.status} ADU statute without its wording or citation`);
+    if (!!audit.credited !== credited) throw new Error(`${abbr}: bills/ledger/adu_statutes.json says credited ${!!audit.credited}, but the run ${credited ? "carries" : "does not carry"} the current-law ADU path`);
+    if (credited) {
+      if (b?.status !== "state_law" || !b.citation) throw new Error(`${abbr}: the run credits a state ADU law the register does not list as state law`);
+      return small(b.citation, b.note);
+    }
+    return notTaken(`${stateName} already ${audit.allows} (${audit.citation})`, audit.status === "by_right", audit.laws_plural === true);
+  }
   if (!b || b.status !== "state_law" || !b.citation) return null;
-  const note = b.note ? ` ${b.note.replace(/\.$/, "")}.` : "";
-  return `Read this first: ${stateName} already has this rule in state law (${b.citation}).${note} So the benchmark adds only what goes beyond current law, which is why the figure is small; most of the reform is already in place.`;
+  return credited ? small(b.citation, b.note) : notTaken(`${stateName} already has this rule in state law (${b.citation})`, true);
+}
+/** D-556: whether a run's scenario block takes the state's current law off the result (the D-052 current-law path). */
+export function creditsCurrentLaw(sc: AnyRec | null | undefined): boolean {
+  return !!sc && sc.current_law_alone_five_year !== undefined && sc.current_law_alone_five_year !== null;
 }
 
 const EQUATION = "Added homes = Σ over building types k of Eligible lots × P(project pencils) × Uptake × Homes per project × Demand absorption × Capacity limit − Homes built anyway (the method in the Model and Assumptions Overview)";
@@ -579,7 +604,7 @@ export function buildAnswers(cfg: BundlesConfig, s: StateConfig, runs: Record<st
       headline_caution: (labels.rules.confidence.validation.mechanisms[mechanism] as { headline_caution?: string } | undefined)?.headline_caution ?? null,
       // Paul's ruling of 2026-12-10: the plain label before the number
       read_first: readFirst(mechanism),
-      already_law: alreadyLaw(s.abbr, s.name, mechanism, c.kind),
+      already_law: alreadyLaw(s.abbr, s.name, mechanism, c.kind, creditsCurrentLaw(sc)),
       // D-228 (Paul, C1): the held E-074 alternative estimate for this state, shown in place of the odds lines.
       alternative_estimate: (labels.rules.confidence.validation.mechanisms[mechanism] as { alternative_estimate?: Record<string, string> } | undefined)?.alternative_estimate?.[s.fips] ?? null,
       // D-287 (Paul, 2026-10-24): the Census-basis sensitivity note beside missing-middle and HB 2185 results.
@@ -921,7 +946,11 @@ async function main(): Promise<void> {
         const m = (rules.confidence.validation.mechanisms as Record<string, { sensitivity_note?: string }>)[c.mechanism];
         c.read_first = readFirst(c.mechanism);
         c.sensitivity_note = sensitivityFor(m?.sensitivity_note ?? null, s.fips);
-        c.already_law = alreadyLaw(s.abbr, s.name, c.mechanism, c.kind);
+        // D-556: whether the run takes the state's law off this result is read from the run itself
+        const rf = join(runFolder(cfg, s, c.run), `run_${s.fips}.json`);
+        const credited = c.kind === "reform" && existsSync(rf) ? creditsCurrentLaw(scenarioBlock(JSON.parse(readFileSync(rf, "utf8")) as AnyRec, c.scenario)) : false;
+        if (c.kind === "reform" && !existsSync(rf)) throw new Error(`${s.abbr} choice ${c.id}: run file ${rf} not found (needed to know whether the run credits current law)`);
+        c.already_law = alreadyLaw(s.abbr, s.name, c.mechanism, c.kind, credited);
       }
       writeFileSync(f, deadBills(JSON.stringify(a)) + "\n");
       console.log(`${s.abbr}: label texts rewritten in ${f}`);
