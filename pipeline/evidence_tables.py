@@ -58,6 +58,8 @@ PA_ANSWERS = "app/public/bundles/pa/answers.json"
 SEALED_PREFIXES = ("validation/locked_test_set.json", "validation/sealed_county_years.json", "validation/retrocasts",
                    "validation/fresh_adu", "data/asof", "data/raw_asof", "data/partc_parcels", "docs/generated/runs")
 
+DISPLAY_FIGURES = "app/public/bundles/display_figures.json"
+
 GRADES = {
     "A": "A causal design with a comparison group, measuring the same quantity the model uses, in US places like the target.",
     "B": "A causal design with a comparison group, but a different quantity or a different kind of place, so carrying it to Pennsylvania needs a stated step.",
@@ -123,7 +125,8 @@ LEVERS: list[dict] = [
         "id": "fees", "name": "Development fees cut", "bills": [],
         "params": [(SCENARIOS, "yield_dispersion"), (SCENARIOS, "share_penciling_now")],
         "derived": {"k": "k01_output_response", "group": "Flow elasticity of permits/starts to price, long run (US)", "label": "The literature check's own model figure, in % more homes per 1% lower cost (the response to a very small cost change at its two inputs' central values, then the 5th to 95th percentile over draws of those two inputs)",
-                    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range."},
+                    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range.",
+                    "own_run": True},
         "central_kind": "fitted_response",
         "central_plain": "The fee result rests on how strongly building responds to a lower cost, which the model sets from the spread of project returns fitted on California data. Its central response is below every long-run published estimate, which is why the fee scenario is labelled as failing its check against published studies. The model also gives builders the whole fee cut; published studies find that part of a fee falls on land prices, which would make the result smaller. The two gaps pull in opposite directions.",
         "studies": [
@@ -293,6 +296,14 @@ def build_effects(src: Sources) -> dict:
                 "source": f"validation/evidence/{L['derived']['k']}.json",
                 **({"note": L["derived"]["note"]} if "note" in L["derived"] else {}),
             }
+            if L["derived"].get("own_run"):
+                # The run's own response beside the check's figure, so the page shows both numbers (D-552 follow-up).
+                # Read from app/public/bundles/display_figures.json, whose fee_response_* entries the Rules Gate checks
+                # against the Pennsylvania run; this module never opens the run files themselves.
+                f = src.get(DISPLAY_FIGURES)["figures"]
+                p50, p10, p90 = (f[f"fee_response_{q}"]["text"] for q in ("p50", "p10", "p90"))
+                row["model_vs_published"]["note"] += f" In the Pennsylvania run that response is a median of {p50} ({p10} to {p90})."
+                row["model_vs_published"]["run_source"] = DISPLAY_FIGURES
         levers.append(row)
     return {
         "about": "Measured effects behind each reform lever: every study's design, comparison group, measured effect and range, how it carries to a new place, and an evidence grade; beside it the model's current central value and what kind of figure that value is. Evidence shown beside the current figures; no model value or shipped figure was changed (pipeline/evidence_tables.py).",

@@ -593,7 +593,8 @@
     "published_low": 2.2,
     "published_high": 9.5,
     "source": "validation/evidence/k01_output_response.json",
-    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range."
+    "note": "This is a different quantity from the fee result's own response, which the Policy Scenario Comparison and the fee brief show: the Pennsylvania run's median over its finite cut of all four cost inputs, with its range. In the Pennsylvania run that response is a median of 1.42 (0.53 to 2.78).",
+    "run_source": "app/public/bundles/display_figures.json"
    }
   },
   {
