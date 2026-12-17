@@ -466,7 +466,7 @@ docs/EVIDENCE-EFFECTS.md and the app's Methods and evidence page place evidence 
 
 ## 7.9 Next steps, to be tested before adoption
 
-Ideas only, none in the model, each checked against outside evidence before any change: reform effects that move with the economy; county responses that differ for measured reasons; land and rent feedback; central values drawn from the measured-effects table; a recheck of inputs whose ranges sit at an edge or run one way; a checksum of the assumption files in each run's reproduce block; and crediting each state's own ADU law in its ADU result, since today only New Hampshire's ADU result takes its state law off the figure and every other state with a statewide ADU law, California first, carries a note that its figure likely overstates (full list: docs/EVIDENCE-EFFECTS.md).
+Ideas only, none in the model, each checked against outside evidence before any change: reform effects that move with the economy; county responses that differ for measured reasons; land and rent feedback; central values drawn from the measured-effects table; a recheck of inputs whose ranges sit at an edge or run one way; a checksum of the assumption files in each run's reproduce block; and crediting each state's ADU law, as New Hampshire's is today (full list: docs/EVIDENCE-EFFECTS.md).
 
 ---
 
