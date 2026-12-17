@@ -9,9 +9,12 @@
  *       (checked separately), unifies quotes and dashes, lowercases and collapses whitespace. billNumbersIn finds
  *       the House and Senate bill numbers a text names. matchStoredBill hashes the normalized text (SHA-256, Web Crypto)
  *       and looks it up in bundles/pa/bill_texts.json (app/scripts/bill-text-hashes.ts writes it from bills/sources).
+ *       Reader lane 2: the printed text alone (no bill number in it) matches too; a text naming only another bill does not.
  * Inputs/outputs: strings in, plain values out; the text never leaves the browser (hashing is local).
  */
 export interface StoredBillText { policy: string; number: string; pn: string; source: string; sha256: string;
+  /** the session the printing belongs to ("2025 to 2026"): a printer's number is unique within a session only */
+  session?: string;
   /** Paul's ruling (bills/rules status.outcome): "died at the end of the 2025 to 2026 session; analyzed as a proposal" */
   outcome: string | null }
 export interface BillTextsFile { about: string; normalization: string; bills: StoredBillText[] }
@@ -29,6 +32,20 @@ export function billNumbersIn(text: string): string[] {
   }
   return out;
 }
+
+/**
+ * Printing markup that is not wording: the margin arrows the Legislature prints beside an amended line ("<--"), and
+ * empty brackets left where struck words were dropped. The bill's own words are never touched.
+ */
+export const PRINT_MARKUP = /<-+|-+>|\[\s*\]/g;
+/** The printer's numbers a text names ("Printer's No. 3373", "PN 3373"), as digits, in order, without repeats. */
+export function printersNumbersIn(text: string): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(PN_PHRASE)) { const n = String(Number(/\d{1,5}/.exec(m[0])![0])); if (!out.includes(n)) out.push(n); }
+  return out;
+}
+/** The session years a text names ("Session of 2025"): none when it names no session. */
+export const sessionYearsIn = (text: string): number[] => [...text.matchAll(/\bsession\s+of\s+(\d{4})\b/gi)].map((m) => Number(m[1]));
 
 /** The official PDF's page footer ("20250HB2186PN3373 - 3 -"): formatting, not wording. */
 const PDF_FOOTER = /\b\d{5}[HS]B\d{1,5}PN\d{1,5}\s*-\s*\d+\s*-/g;
@@ -55,7 +72,7 @@ export function stripMarginNumbers(lines: string[]): string[] {
 
 export function normalizeBillText(text: string): string {
   const lines = text.normalize("NFKC").replace(/\r/g, "").split("\n")
-    .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, "").replace(PDF_FOOTER, " "));
+    .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, "").replace(PDF_FOOTER, " ").replace(PRINT_MARKUP, " "));
   return stripMarginNumbers(lines).join("\n")
     // a word broken at a line wrap ("dwell-" then "ing"), then any hyphen inside a word: formatting, not wording
     .replace(/(\p{L})-[ \t]*\n\s*(\p{L})/gu, "$1$2")
@@ -65,6 +82,10 @@ export function normalizeBillText(text: string): string {
     .replace(/[‘’]/g, "'").replace(/[“”]/g, "\"").replace(/[‐-―]/g, "-")
     .toLowerCase()
     .replace(/\s+/g, " ")
+    // reader lane 2: a space before punctuation ("6303 . Application") and the punctuation a removed number phrase leaves at
+    // the start ("HB 2186, Printer's No. 3373" then the text) are spacing, not wording
+    .replace(/\s+([,.;:])/g, "$1")
+    .replace(/^[\s,.;:]+/, "")
     .trim();
 }
 
@@ -73,14 +94,41 @@ export async function sha256Hex(s: string): Promise<string> {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The stored bill this text is, or null: the normalized text's hash must match exactly and the text must name that bill's number. */
+/**
+ * The stored bill this text is, or null (reader lane 2): the normalized text's hash must match the reviewed printing's
+ * exactly, and the text must not name a different bill instead (a text that names no bill number at all, such as the
+ * printed text in bills/sources, is that bill's own text; one that names only another bill's number is not).
+ */
 export async function matchStoredBill(text: string, f: BillTextsFile | null): Promise<StoredBillText | null> {
   if (!f || !text.trim()) return null;
   const h = await sha256Hex(normalizeBillText(text));
   const hit = f.bills.find((b) => b.sha256 === h);
-  return hit && billNumbersIn(text).includes(hit.number) ? hit : null;
+  if (!hit) return null;
+  const named = billNumbersIn(text);
+  return named.length === 0 || named.includes(hit.number) ? hit : null;
+}
+/**
+ * A reviewed bill this text names without being its reviewed printing word for word: by its number, and by the printer's
+ * number when the text gives one (then it must be the reviewed printing's, in its session). Used to say plainly that
+ * Glassbox reviewed that bill and that this text differs from it; never to show that bill's figure for this text.
+ */
+export function namedStoredBill(text: string, f: BillTextsFile | null): { bill: StoredBillText; printing: boolean } | null {
+  if (!f) return null;
+  const named = billNumbersIn(text);
+  const bill = f.bills.find((b) => named.includes(b.number));
+  if (!bill) return null;
+  const pns = printersNumbersIn(text);
+  const years = sessionYearsIn(text);
+  const inSession = years.length === 0 || years.some((y) => (bill.session ?? "").includes(String(y)));
+  return { bill, printing: pns.includes(bill.pn) && inSession };
 }
 
-export const sameBillLine = (number: string): string => `This is ${number}'s text; this is its reviewed answer.`;
+/** Said above a reviewed bill's own text: it matches the printing Glassbox reviewed, and the figure is that bill's own. */
+export const sameBillLine = (b: Pick<StoredBillText, "number" | "pn" | "session">): string =>
+  `This text matches ${b.number} as reviewed by Glassbox (Printer's No. ${b.pn}${b.session ? `, ${b.session} session` : ""}), word for word. The figure is ${b.number}'s own published figure, the same as its answer card.`;
+/** Said above a text that names a reviewed bill but is not its reviewed printing word for word. */
+export const namedBillLine = (b: Pick<StoredBillText, "number" | "pn">, printing: boolean): string =>
+  `This text names ${b.number}${printing ? `, Printer's No. ${b.pn}` : ""}, which Glassbox reviewed, but it is not that printing word for word, so what follows is the written rules' reading of this text. Where its settings differ from ${b.number} as reviewed, the line above its figure says where.`;
+
 /** The bill's outcome line, exactly as Paul ruled; a dead bill is never called pending. */
 export const outcomeLine = (b: StoredBillText): string | null => (b.outcome ? `${b.number} ${b.outcome}.` : null);

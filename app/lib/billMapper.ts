@@ -21,7 +21,7 @@
 import { LEVER_GROUPS, POLICY_LEVERS, effectiveSettings, ledger, settingText, type LeverId, type LeversFile, type Settings } from "./levers.ts";
 import { baseOf, gridRange, type OwnState } from "./ownScenario.ts";
 import type { PolicyId } from "./workspace.ts";
-import { billNumbersIn } from "./billText.ts";
+import { PRINT_MARKUP, billNumbersIn, stripMarginNumbers } from "./billText.ts";
 
 /** Paul's ruling (D-442): one path and one label for every bill not reviewed by us, uploaded or found by the watch. */
 export const AUTO_LABEL = "Mapped automatically from the bill text";
@@ -36,8 +36,19 @@ export interface Proposal {
   /** Upload lane: for a value the lever does not hold, what the bill says in plain words (the value is kept as read, never clamped). */
   said?: string;
 }
+/**
+ * Reader lane 2: which list a clause not counted goes under. no_setting: in the bill, but the model has no setting for it
+ * (or reads it and, like the reviewed runs, leaves it out); unread: the written rules did not read it.
+ */
+export type NotCountedGroup = "no_setting" | "unread";
+export const NO_SETTING_HEAD = "In the bill, but no setting in the model for it";
+export const UNREAD_HEAD = "The reader's rules did not read it";
+export const EVERY_RUN_HEAD = "Already in every run";
+export const COUNTED_HEAD = "Counted in this figure";
 export interface NotModelled {
   clause: number; quote: string; why: string;
+  /** reader lane 2: the list it goes under (absent in stored mappings made before: read as unread) */
+  group?: NotCountedGroup;
   /** Upload lane follow-up: a ban or a requirement that runs against what other clauses allow: the base ("adu", "middle")
    * or the rule ("adu_parking", "parking_cap", "parking_none") it contradicts; figureGate pairs it with those clauses. */
   conflicts?: string;
@@ -55,14 +66,15 @@ const num = (s: string | undefined): number | null => {
 
 /**
  * Bill reader lane: formatting a pasted bill carries that is not wording: the source files' page and line tags ("p1 l7:"),
- * a PDF's margin line numbers (a line that is only a number), a page header ("Req. No. 10331 Page 2") and a printed
- * page footer ("SENATE BILL No. 418", an em dash, then "page 8"). Words are never changed.
+ * a PDF's margin line numbers (a line that is only a number, or a run of numbered lines), a page header ("Req. No. 10331
+ * Page 2"), a printed page footer ("SENATE BILL No. 418", an em dash, then "page 8"; "20250HB2186PN3373 - 3 -"), and
+ * (reader lane 2) the margin arrows beside an amended line ("<--") and empty brackets. Words are never changed.
  */
 export function cleanPaste(text: string): string {
-  return text.replace(/\r/g, "").split("\n")
-    .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, ""))
-    .filter((l) => !/^\s*\d{1,3}\s*$/.test(l) && !/^\s*Req\.\s*No\.\s*\d+\s+Page\s+\d+\s*$/i.test(l) && !/^\s*(?:HOUSE|SENATE) BILL No\.\s*\d+\s*[\u2014-]+\s*page\s+\d+\s*$/i.test(l))
-    .join("\n");
+  const lines = text.replace(/\r/g, "").split("\n")
+    .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, "").replace(/\b\d{5}[HS]B\d{1,5}PN\d{1,5}\s*-\s*\d+\s*-/g, " ").replace(PRINT_MARKUP, " "))
+    .filter((l) => !/^\s*\d{1,3}\s*$/.test(l) && !/^\s*Req\.\s*No\.\s*\d+\s+Page\s+\d+\s*$/i.test(l) && !/^\s*(?:HOUSE|SENATE) BILL No\.\s*\d+\s*[\u2014-]+\s*page\s+\d+\s*$/i.test(l));
+  return stripMarginNumbers(lines).join("\n");
 }
 
 /** Clauses: numbered paragraphs and sentences, whitespace collapsed; very short fragments dropped. */
@@ -99,8 +111,8 @@ interface Rule {
   read: (m: RegExpExecArray) => string | number | null | Out | Nm;
 }
 interface Out { out: string | number; said: string }
-/** A clause the rule recognises but cannot set: listed as not modelled with why. */
-interface Nm { nm: string }
+/** A clause the rule recognises but cannot set: listed as not counted with why (under "no setting" unless said). */
+interface Nm { nm: string; group?: NotCountedGroup }
 const choice = (lever: LeverId, v: string, said: string): string | Out => (LEVER_GROUPS.find((d) => d.control?.lever === lever)?.control as { options?: { value: string }[] } | undefined)?.options?.some((o) => o.value === v) ? v : { out: v, said };
 
 /** The base of a timing note: no starting point, never a part. */
@@ -123,6 +135,10 @@ export const ADU_TENURE_NOTE = "already the model's setting: every ADU run price
 /** demofix: a clause that bars requiring parking spaces a conversion or a demolition removes to be replaced. */
 const PARKING_REPLACE = /\b(?:may not|shall not|cannot|must not)\s+(?:require|mandate|impose)\b[^.;]*\bparking\b[^.;]*\b(?:be\s+)?replaced\b|\b(?:may not|shall not|cannot|must not)\s+(?:require|mandate|impose)\b[^.;]*\breplacement\b[^.;]*\bparking\b|\bparking\b[^.;]*\b(?:need not|shall not|may not)\s+be\s+replaced\b/i;
 
+/** Reader lane 2: why a setback limit is not counted, in one plain line (the reviewed encodings' own reading). */
+export const SETBACK_WHY = "a limit on ADU setbacks: not counted, the same as Glassbox's reviewed runs of HB 2186 and SB 1346, which read this clause and keep local setback rules because setbacks were not an input when those bills were encoded. Counting it can only add homes; the Setbacks setting (4 ft side and rear) under Build your own scenario shows by how much";
+const HEARING_WORDS = /\b(?:special exception|conditional use|special use permit|special permit|public hearing)\b/i;
+
 /** The written rules, applied to every clause in order. */
 export const MAP_RULES: Rule[] = [
   // a pure effective-date clause and nothing else: set by the bill, not modelled, shown as a note (as in the encoded bills'
@@ -131,7 +147,7 @@ export const MAP_RULES: Rule[] = [
     re: /^(?:section\s+\d+\.\s*)?this act shall take effect\s+(?:immediately|in\s+[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)|[\w-]+(?:\s+\(\d+\))?\s+(?:days?|months?|years?)\s+after\s+(?:final\s+)?enactment|upon\s+(?:final\s+)?enactment|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4}|[\w-]+(?:\s+\(\d+\))?\s+days?\s+after\s+its\s+passage|and be in force from and after its publication in the statute book)\.?$|^(?:section\s+\d+\.\s*)?this act shall become effective\s+(?:immediately|(?:on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2},\s+\d{4})\.?$|^\d+\s+effective date\.\s*this act shall take effect\s+[\w-]+(?:\s+\(\d+\))?\s+days?\s+after\s+its\s+passage\.?$/i,
     note: EFFECTIVE_NOTE, read: () => null },
   // only a clause that bars requiring parking for an ADU (a clause that requires spaces is caught before the rules run)
-  { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b/i,
+  { id: "adu_parking", base: "adu", lever: null, stop: true, re: /\b(?:may not|shall not|cannot|must not)\s+(?:require|impose|mandate|enforce)\b[^.;]*\bparking\b[^.;]*\baccessory dwelling units?\b|\baccessory dwelling units?\b[^.;]*\b(?:no|without)\s+(?:off-street\s+)?parking\b[^.;]*\b(?:required|requirement)\b|\bparking\s+(?:shall|may|must)\s+not\s+be\s+required\b[^.;]*\baccessory dwelling units?\b|\bno\s+(?:additional\s+)?(?:off-street\s+)?parking\b[^.;]*\brequired\b[^.;]*\baccessory dwelling units?\b/i,
     note: "already the model's setting: every ADU run requires no parking for an ADU", read: () => null },
   // demofix: who may rent or buy an ADU (rented separately from the house; a town's power to bar its separate sale or
   // rentals under 30 days) is a rule on tenure, not on whether ADUs may be built. Every ADU run prices the unit as a
@@ -148,13 +164,19 @@ export const MAP_RULES: Rule[] = [
     read: () => ({ nm: "a rule on replacing parking spaces that a conversion or a demolition removes: not a parking minimum for new homes, which is what the parking lever sets" }) },
   { id: "adu_per_lot", base: "adu", lever: "adu_per_lot", re: /\b(one|two|1|2)\s+accessory dwelling units?\s+(?:per|on (?:each|a|any|every))\s+(?:residential\s+)?lot\b/i,
     read: (m) => String(num(m[1])) },
+  // reader lane 2: the core grant. ADUs allowed by right are what every ADU run models (approval without a hearing), so
+  // the grant is counted under the by-right setting; a clause that denies it, or names a hearing, is read elsewhere
+  { id: "adu_by_right", base: "adu", lever: "by_right", re: /\b(?:permitted use|permitted|allowed|approved)\s+by right\b|\bby right\b/i,
+    read: (m) => (ADU_WORDS.test(m.input) && !/\bnot\s+(?:be\s+)?(?:a\s+)?(?:permitted|allowed|approved)\b/i.test(m.input) && !HEARING_WORDS.test(m.input) ? "by_right" : null) },
   { id: "adu_min_size", base: "adu", lever: "adu_min_size", re: /accessory dwelling units?\b[^.;]*?\b(?:at least|a minimum of|no less than|not less than)\s+([\d,]+)\s+square feet/i,
     read: (m) => { const v = num(m[1]); return v !== null && v >= 400 && v <= 1000 ? Math.round(v / 50) * 50 : v === null ? null : { out: v, said: `${m[1]} square feet` }; } },
   { id: "adu_owner", base: "adu", lever: "owner_occupancy", re: /\b(?:may not|shall not|cannot)\s+require\s+(?:that\s+)?(?:the\s+)?owner\b[^.;]*\b(?:occupy|reside|live)\b|\b(may not|shall not|cannot|prohibit\w*)\b[^.;]*\bowner[- ]occupan\w*|\bowner[- ]occupan\w*[^.;]*\b(may not|shall not|is prohibited|are prohibited)\b/i,
     read: () => "barred" },
   { id: "adu_owner_may", base: "adu", lever: "owner_occupancy", re: /\bmay require\b[^.;]*\bowner[- ]occupan\w*/i, read: () => "may_require" },
-  { id: "adu_setback", base: "adu", lever: "setbacks", re: /\bsetbacks?\b[^.;]*?\b(?:greater than|more than|exceed\w*|in excess of)\s+(\w+)\s+(?:\(\d+\)\s+)?feet/i,
-    read: (m) => { const v = num(m[1]); return v === 0 ? "none" : v !== null && v <= 4 ? "bill_4ft" : { out: `${m[1]}_ft`, said: `a ${m[1]} foot limit` }; } },
+  // reader lane 2: a limit on ADU setbacks is read the way the reviewed encodings read it (bills/definitions/hb2186.json and
+  // sb1346.json, clause setbacks: read, not modelled, local setback rules kept), so the bill's own text gives the bill's own run
+  { id: "adu_setback", base: "adu", lever: "setbacks", re: /\bsetbacks?\b[^.;]*?\b(?:greater than|more than|exceed\w*|in excess of)\s+(\w+)\s+(?:\(\d+\)\s+)?feet|\b(?:a|no)\s+setbacks?\s+(?:shall|may)\s+(?:not\s+)?be\s+required\b/i,
+    read: (m) => (ADU_WORDS.test(m.input) ? { nm: SETBACK_WHY } : null) },
   { id: "adu_clock", base: "adu", lever: "adu_clock", re: /\b(?:within|after|not later than)\s+(\w+)\s+(?:\(\d+\)\s+)?(?:calendar\s+|business\s+)?days\b[^.;]*\bdeemed (?:approved|granted)|\bdeemed (?:approved|granted)\b[^.;]*?\b(\w+)\s+(?:\(\d+\)\s+)?(?:calendar\s+)?days/i,
     read: (m) => num(m[1] ?? m[2]) === 14 ? "on" : { out: `${m[1] ?? m[2]}_days`, said: `a ${m[1] ?? m[2]} day deadline` } },
   { id: "adu_any", base: "adu", lever: null, re: /\baccessory dwelling units?\b/i, read: () => null },
@@ -195,7 +217,7 @@ export const MAP_RULES: Rule[] = [
     read: (m) => choice("single_stair", String(num(m[1])), `${m[1]} stories`) },
   // bill reader lane: the levers no rule read before. Kinds of ADU: a clause allowing attached, interior or converted ADUs
   // counts every kind (the stored ADU bills' setting); a clause allowing detached ADUs only counts detached ones
-  { id: "adu_types_all", base: "adu", lever: "adu_types", re: /\b(?:may be|shall (?:be )?(?:permit|allow)\w*|by right)\b[^.;]*\b(?:attached|interior|internal|within the (?:principal|primary)|convert\w*|garage)\b/i,
+  { id: "adu_types_all", base: "adu", lever: "adu_types", re: /\b(?:may be(?!\s+required)|shall (?:be )?(?:permit|allow)\w*|by right)\b[^.;]*\b(?:attached|interior|internal|within the (?:principal|primary)|convert\w*|garage)\b/i,
     read: (m) => (ADU_WORDS.test(m.input) ? "all" : null) },
   { id: "adu_types_detached", base: "adu", lever: "adu_types", re: /\b(?:shall (?:be )?(?:permit|allow)\w*|by right)\b[^.;]*\bdetached accessory dwelling units?\b[^.;]*\bonly\b|\bonly\s+(?:one\s+)?detached accessory dwelling units?\b/i, read: () => "detached" },
   // a hearing or a special permit in place of approval by right (its approval odds are a model assumption, not bill text)
@@ -260,10 +282,14 @@ const DENSITY_WORDS = /\b(?:dwelling units?|density|homes|residential use|height
 
 /** Bill reader lane: a title ("AN ACT relating to"), a short title ("shall be known and may be cited as"), a bill's own
  * summary ("This bill ..."), or a definition ("\"ADU\" means"): never operative, so never listed as not modelled. */
-export const NON_OPERATIVE = /^(?:an act\b|(?:\(?\w{1,4}\)\s*)*(?:\(?\d+\)?\.?\s*)?(?:this (?:act|section|chapter) shall be known and may be cited as)|this bill\b|explanation:|analysis\b|(?:\(?\w{1,4}[).]\s*)*(?:\d+\.\s+)?["\u201c][^"\u201d]{1,80}["\u201d](?:\s+or\s+["\u201c][^"\u201d]{1,40}["\u201d])?\s+(?:means|refers to|is a|includes)\b|as used in this\b)/i;
+export const NON_OPERATIVE = /^(?:an act\b|(?:\(?\w{1,4}\)\s*)*(?:\(?\d+\)?\.?\s*)?(?:this (?:act|section|chapter) shall be known and may be cited as)|this bill\b|explanation:|analysis\b|the following words and phrases\b|(?:\(?\w{1,4}[).]\s*)*(?:\d+\.\s+)?["\u201c][^"\u201d]{1,80}["\u201d](?:\s+or\s+["\u201c][^"\u201d]{1,40}["\u201d])?\s+(?:means|refers to|is a|includes)\b|as used in this\b)/i;
 /** A section heading ("1 On-site Parking Requirement for Accessory Dwelling Units."): short, title case, no command. */
 export function isHeading(c: string): boolean {
   const w = c.replace(/^[\d.()\s]+/, "").replace(/[.;:]$/, "").split(/\s+/).filter(Boolean);
+  // reader lane 2: a numbered section title ("§ 6302. Permitted use by right.", "6302. Permitted use by right.") with no
+  // verb of command is a heading even when its words name a grant; the grant itself is in the section's body
+  // and so is a short title standing alone once its number is split off ("Permitted use by right.")
+  if (w.length <= (/^(?:§\s*)?\d{2,5}(?:\.\d+)?\s*\.\s+\S/.test(c) ? 8 : 5) && /^(?:§\s*)?[\d.\s]*[A-Z]/.test(c) && /\.$/.test(c) && !/\b(?:shall|may|must|will|is|are|be)\b/i.test(c)) return true;
   if (!w.length || w.length > 10 || OPERATIVE.test(c)) return false;
   const big = w.filter((x) => /^[A-Z]/.test(x)).length;
   return big / w.length >= 0.6;
@@ -271,16 +297,57 @@ export function isHeading(c: string): boolean {
 /** An operative clause: one that commands, allows or forbids. */
 const OPERATIVE = /\b(?:shall|may not|must|prohibit\w*|is permitted|are permitted|is allowed|are allowed|by right)\b/i;
 
+/**
+ * Reader lane 2: clauses no lever rule reads, sorted by what they are. "every_run": already how every run of that kind
+ * works (shown under "Already in every run", like the other "no change needed" notes); "no_setting": in the bill, but the
+ * model has no setting for it. The reasons follow the reviewed encodings' own (bills/rules/hb2186.yaml, sb1346.yaml).
+ * Only for a clause about ADUs (its own words, or the lead-in it continues).
+ */
+interface Topic { id: string; re: RegExp; /** read in a clause that does not name ADUs too (its words are specific enough) */ any?: boolean; read: (m: RegExpExecArray) => { group: "every_run" | NotCountedGroup; why: string } }
+export const ADU_TOPICS: Topic[] = [
+  { id: "adu_min_area", re: /\bminimum\b[^.;]*\b(?:floor area|size)\b[^.;]*?\b(?:more than|greater than|exceed\w*|larger than)\s+([\d,]+)\s+square feet/i,
+    read: (m) => (Number(m[1]!.replace(/,/g, "")) <= 200
+      ? { group: "every_run", why: "already in every run: every ADU size the model prices, in every draw, is at least 200 square feet, so a town minimum no larger than this rules none out" }
+      : { group: "no_setting", why: "a limit on towns' minimum ADU size: the model has no setting for towns' size rules" }) },
+  { id: "adu_max_area", re: /\bmaximum\b[^.;]*\b(?:floor area|size)\b[^.;]*?\b(?:not less than|no less than|at least)\b[^.;]*?([\d,]+)\s+square feet/i,
+    read: (m) => (Number(m[1]!.replace(/,/g, "")) >= 850
+      ? { group: "every_run", why: "already in every run: every ADU size the model prices, in every draw, is at most 850 square feet, so a town cap no lower than this rules none out" }
+      : { group: "no_setting", why: "a limit on towns' maximum ADU size: the model has no setting for towns' size rules" }) },
+  { id: "adu_familial", re: /\bfamilial\b|\brelated\b[^.;]*\boccupant/i, read: () => ({ group: "every_run", why: "already in every run: the model prices the ADU as a rental open to anyone" }) },
+  { id: "adu_density", re: /\ballowable density\b|\bexceed\b[^.;]*\bdensity\b|\baccessory use or an accessory building\b/i,
+    read: () => ({ group: "every_run", why: "already in every run: every ADU run adds the ADU to each eligible lot whatever the town's density limits" }) },
+  { id: "adu_height", re: /\bheight\b/i, read: () => ({ group: "no_setting", why: "a height limit: the ADU model has no height setting" }) },
+  { id: "adu_cover", re: /\b(?:building|impervious|lot)\s+cover(?:age)?\b/i, read: () => ({ group: "no_setting", why: "lot coverage: not a setting in the model, which reads lot room from lot size only" }) },
+  { id: "adu_storm", re: /\bstorm\s*water\b|\bwater quality\b/i, read: () => ({ group: "no_setting", why: "stormwater rules: the model has no stormwater cost setting for ADUs" }) },
+  { id: "adu_design", re: /\b(?:building material|architectural|design|color)\b[^.;]*\bmore restrictive\b/i, read: () => ({ group: "no_setting", why: "design rules no stricter than the house's: the model has no cost setting for this rule" }) },
+  { id: "adu_passage", re: /\bpassageway\b/i, read: () => ({ group: "no_setting", why: "a passageway rule: the model has no setting for this design requirement" }) },
+  { id: "adu_nonconforming", re: /\bnonconforming\b|\bsprinklers?\b/i, read: () => ({ group: "no_setting", why: "nonconforming lots and sprinkler costs: not settings in the model" }) },
+  { id: "adu_process", any: true, re: /\b(?:applications?|inspections?)\b[^.;]*\b(?:construction code|building code|as provided under)\b/i, read: () => ({ group: "no_setting", why: "how applications and inspections are handled: the model has no setting for this procedure" }) },
+];
+/** Reader lane 2: an exception for deed restrictions, covenants or a planned community's rules inside a grant. */
+const COVENANT = /\b(?:deed restrictions?|covenants?|planned communit(?:y|ies)|homeowners'? associations?)\b/i;
+export const COVENANT_WHY = "lots bound by deed restrictions, covenants or a planned community's rules: the model has no data on them and counts them as eligible, so the figure leans high on this point";
+/** A lead-in that only introduces a list ("The following restrictions shall apply to an accessory dwelling unit:",
+ * "Accessory dwelling units may be:", "... shall be deemed to be:"): it commands nothing until its items say what. */
+const LEAD_IN = /^(?:\(?\w{1,4}\)\s*)?the following\b[^.;]*:$|\b(?:may|shall) be(?: deemed to be)?:$/i;
+const words = (t: string): number => t.split(" ").length;
+const LIST_ITEM = /^\(?[a-z0-9]{1,4}\)\s/i;
+
 export function mapBill(text: string): Mapping {
   const clauses = clausesOf(text);
   const proposals: Proposal[] = [];
   const notModelled: NotModelled[] = [];
+  let lead = "";
   clauses.forEach((c, i) => {
     let hit = false;
+    // a list item continues the lead-in above it ("Accessory dwelling units may be:" then "(1) attached to ..."); any other clause ends it
+    const ctx = LIST_ITEM.test(c) && words(lead) <= 20 ? lead : "";
+    if (!LIST_ITEM.test(c)) lead = "";
     // a title, a short title, a summary or a definition changes nothing on its own: not a clause to model or flag
     if (NON_OPERATIVE.test(c) || isHeading(c)) return;
-    const nm = (why: string, conflicts?: string) => notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why, ...(conflicts ? { conflicts } : {}) });
-    const adu = ADU_WORDS.test(c);
+    const nm = (why: string, conflicts?: string, group: NotCountedGroup = "no_setting", at?: { index: number; length: number }) =>
+      notModelled.push({ clause: i, quote: at ? quoteAround(c, at.index, at.length) : quoteAround(c, 0, 0), why, group, ...(conflicts ? { conflicts } : {}) });
+    const adu = ADU_WORDS.test(c) || ADU_WORDS.test(ctx);
     // a waiver or a prohibition of fees is a fee change, never a ban on homes: for ADUs alone it is read but not counted
     // (the fee lever is for every new home); otherwise the fee rules below read it
     const feeChange = FEE_WAIVE.test(c);
@@ -301,43 +368,75 @@ export function mapBill(text: string): Mapping {
         return;
       }
     }
-    for (const r of MAP_RULES) {
-      if (r.lever === "tod_radius" && (!DENSITY_WORDS.test(c) || /\bparking\b/i.test(c))) continue;
-      // an ADU clause names house types only to say where ADUs go; it is never a homes-per-lot setting
-      if (r.lever === "homes_per_lot" && /\baccessory dwelling/i.test(c)) continue;
-      if ((r.id === "adu_tenure" || r.id === "adu_parking_replace") && !adu) continue;
-      const m = r.re.exec(c);
-      if (!m) continue;
-      const v = r.read(m);
-      const quote = quoteAround(c, m.index, m[0].length);
-      if (r.lever === null) {
-        // a clause naming ADUs with no lever counts as read only when the rule says why no setting is needed
-        if (r.note) hit = true;
-        if (!proposals.some((p) => p.rule === r.id)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: r.base, lever: null, value: null, quote, clause: i, note: r.note ?? null });
+    /** The written rules on one text (the clause, or a list item with its lead-in): whether any read it. */
+    const run = (t: string): boolean => {
+      let read = false;
+      for (const r of MAP_RULES) {
+        if (r.lever === "tod_radius" && (!DENSITY_WORDS.test(t) || /\bparking\b/i.test(t))) continue;
+        // an ADU clause names house types only to say where ADUs go; it is never a homes-per-lot setting
+        if (r.lever === "homes_per_lot" && /\baccessory dwelling/i.test(t)) continue;
+        if ((r.id === "adu_tenure" || r.id === "adu_parking_replace") && !ADU_WORDS.test(t)) continue;
+        const m = r.re.exec(t);
+        if (!m) continue;
+        const v = r.read(m);
+        const quote = quoteAround(t, m.index, m[0].length);
+        if (r.lever === null) {
+          // a clause naming ADUs with no lever counts as read only when the rule says why no setting is needed
+          if (r.note) read = true;
+          if (!proposals.some((p) => p.rule === r.id)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: r.base, lever: null, value: null, quote, clause: i, note: r.note ?? null });
+          if (r.stop) break;
+          continue;
+        }
+        if (v === null) continue;
+        read = true;
+        if (typeof v === "object" && "nm" in v) {
+          notModelled.push({ clause: i, quote, why: v.nm, group: v.group ?? "no_setting" });
+          if (r.stop) break;
+          continue;
+        }
+        // a value the lever does not hold is kept as read, flagged beside the lever (figureGate), never clamped
+        const out = typeof v === "object" ? v as Out : null;
+        const val = out ? out.out : v as string | number;
+        if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: SHARED_RULES.has(r.id) ? sharedBase(t) : r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
         if (r.stop) break;
-        continue;
       }
-      if (v === null) continue;
-      hit = true;
-      if (typeof v === "object" && "nm" in v) { nm(v.nm); if (r.stop) break; continue; }
-      // a value the lever does not hold is kept as read, flagged beside the lever (figureGate), never clamped
-      const out = typeof v === "object" ? v as Out : null;
-      const val = out ? out.out : v as string | number;
-      if (!proposals.some((p) => p.lever === r.lever && p.value === val)) proposals.push({ id: `${r.id}-${i}`, rule: r.id, base: SHARED_RULES.has(r.id) ? sharedBase(c) : r.base, lever: r.lever, value: val, quote, clause: i, note: null, ...(out ? { said: out.said } : {}) });
-      if (r.stop) break;
-    }
+      return read;
+    };
+    hit = run(c);
+    // a list item no rule reads on its own is read again with its lead-in ("may be:" then "(1) attached to ...")
+    // (only after a short lead-in, so a long clause ending in a colon never lends its words to the items under it)
+    if (!hit && ctx && words(ctx) <= 8) hit = run(`${ctx} ${c}`);
     // a population floor inside a clause that sets another lever limits that part only
     const reach = proposals.find((p) => p.clause === i && p.lever === "reach_population");
     const other = proposals.find((p) => p.clause === i && p.lever && p.lever !== "reach_population");
     if (reach && other) reach.base = other.base;
+    // a grant that keeps deed restrictions and covenants in force: the grant is counted, the exception is listed
+    const cov = adu && hit ? COVENANT.exec(c) : null;
+    if (cov) nm(COVENANT_WHY, undefined, "no_setting", { index: cov.index, length: cov[0].length });
+    // a lead-in to a list commands nothing on its own: its items are read with it
+    if (/:$/.test(c)) lead = c;
+    if (!hit && LEAD_IN.test(c)) return;
+    // reader lane 2: an ADU clause no lever rule reads, sorted by what it is (already in every run, or no setting for it)
+    if (!hit && OPERATIVE.test(`${ctx} ${c}`)) {
+      for (const t of ADU_TOPICS) {
+        if (!adu && !t.any) continue;
+        const m = t.re.exec(c);
+        if (!m) continue;
+        const r = t.read(m);
+        if (r.group === "every_run") { if (!proposals.some((p) => p.rule === t.id)) proposals.push({ id: `${t.id}-${i}`, rule: t.id, base: "adu", lever: null, value: null, quote: quoteAround(c, m.index, m[0].length), clause: i, note: r.why }); }
+        else nm(r.why, undefined, r.group, { index: m.index, length: m[0].length });
+        hit = true;
+        break;
+      }
+    }
     // a parking clause the rules could not classify is never guessed: not modelled
-    if (!hit && /\bparking\b/i.test(c) && !OPERATIVE.test(c)) nm("a parking clause the written rules cannot classify as a requirement, a cap or a repeal");
-    if (!hit && OPERATIVE.test(c)) notModelled.push({ clause: i, quote: quoteAround(c, 0, 0), why: "no written rule matches this clause; the model has no lever for it, or the rules do not read it" });
+    if (!hit && /\bparking\b/i.test(c) && !OPERATIVE.test(c)) nm("a parking clause the written rules cannot classify as a requirement, a cap or a repeal", undefined, "unread");
+    if (!hit && OPERATIVE.test(c)) nm("no written rule matches this clause; the model has no lever for it, or the rules do not read it", undefined, "unread");
   });
   // the story lever is the height limit of the two to six home buildings a bill allows: without such a building, a story
   // limit (an elevator or code threshold, say) is not that lever
   if (!proposals.some((p) => p.lever === "homes_per_lot")) {
-    for (const p of proposals.filter((x) => x.lever === "max_stories")) notModelled.push({ clause: p.clause, quote: p.quote, why: "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules" });
+    for (const p of proposals.filter((x) => x.lever === "max_stories")) notModelled.push({ clause: p.clause, quote: p.quote, why: "a story limit counts here only as the height limit of two to six home buildings the bill allows, and this bill allows none under the written rules", group: "no_setting" });
     const keep = proposals.filter((x) => x.lever !== "max_stories");
     proposals.length = 0;
     proposals.push(...keep);
@@ -534,7 +633,7 @@ export function namedBillDiff(text: string, part: OwnState): { name: string; row
 const lowerFirst = (t: string): string => (/^[A-Z][a-z]/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
 const PLACES = ["", "one place", "two places", "three places", "four places", "five places"];
 export const namedDiffLine = (d: { name: string; rows: { label: string; text: string; reviewed: string }[] }): string =>
-  `This text names ${d.name}. Its settings differ from ${d.name} as reviewed by Glassbox in ${PLACES[d.rows.length] ?? `${d.rows.length} places`}: ${d.rows.map((r) => `${r.label.toLowerCase()} (this text: ${r.text}; as reviewed: ${r.reviewed})`).join("; ")}. The figure below is this text's own.`;
+  `This text names ${d.name}. Its settings differ from ${d.name} as reviewed by Glassbox in ${PLACES[d.rows.length] ?? `${d.rows.length} places`}: ${d.rows.map((r) => `${lowerFirst(r.label.replace(/\s*\([^)]*\)$/, ""))} (this text: ${r.text}; as reviewed: ${r.reviewed})`).join("; ")}. The figure below is this text's own.`;
 export const sameLabel = (name: string): string => `same settings as ${name}`;
 /** Said beside a figure whose settings, read from the pasted text, equal a stored bill's: the figure shown is that bill's
  *  own published figure (the same as its answer card, D-550 follow-up), never a separate run with the same settings. */

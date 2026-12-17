@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { NEW_LABEL, encodedLine, longDate, mappingOf, parseBillWatch, watchHeading, billTitle, type StoredMapping } from "../../app/lib/billWatch.ts";
 import { LEVER_GROUPS, joinLevers, type LeversFile } from "../../app/lib/levers.ts";
 import { OFFICIAL_LABEL, OWN_BASES, OWN_LABEL, gridValues, ownQuery, ownResult, parseOwn } from "../../app/lib/ownScenario.ts";
-import { ADJUSTED_LABEL, AUTO_LABEL, AUTO_NOTE, MAX_QUOTE_WORDS, REVIEWED_LABEL, mapBill, mappedLabel, partsOf } from "../../app/lib/billMapper.ts";
+import { ADJUSTED_LABEL, AUTO_LABEL, AUTO_NOTE, MAX_QUOTE_WORDS, REVIEWED_LABEL, SETBACK_WHY, mapBill, mappedLabel, partsOf } from "../../app/lib/billMapper.ts";
 import { stackView } from "../../app/lib/stack.ts";
 import type { CombosFile } from "../../app/lib/combos.ts";
 import { plainDeep } from "../../app/lib/workspace.ts";
@@ -159,7 +159,8 @@ test("map a bill's text: proposals from written rules with quotes under fifteen 
   const adu = readFileSync(join(ROOT, "tests", "fixtures", "bill_mapper", "adu_test_bill.txt"), "utf8");
   const m = mapBill(adu);
   const by = Object.fromEntries(m.proposals.filter((p) => p.lever).map((p) => [p.lever, p.value]));
-  assert.deepEqual(by, { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" });
+  // reader lane 2: the 4-foot setback cap is read the way the reviewed encodings read it (not counted, local rules kept)
+  assert.deepEqual(by, { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "on" });
   const flat = adu.replace(/\s+/g, " ");
   for (const p of m.proposals) {
     assert.ok(p.quote.split(" ").length <= MAX_QUOTE_WORDS, p.quote);
@@ -167,12 +168,14 @@ test("map a bill's text: proposals from written rules with quotes under fifteen 
   }
   assert.ok(m.proposals.some((p) => p.rule === "adu_parking" && p.note), "ADU parking: already the model's setting");
   // upload lane follow-up: a pure effective-date clause is a note ("set by the bill, not modelled"), as in the encoded bills
-  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance."]);
+  // reader lane 2: the setback cap is listed as in the bill but not counted, with the reviewed encodings' reason
+  assert.deepEqual(m.notModelled.map((n) => n.quote).sort(), ["(f) Each accessory dwelling unit shall have a separate entrance.", "impose rear or side setbacks greater than four (4) feet on an accessory dwelling"]);
+  assert.equal(m.notModelled.find((n) => /setbacks/.test(n.quote))!.why, SETBACK_WHY);
   assert.ok(m.proposals.some((p) => p.rule === "effective_date" && p.note && p.quote === "This act shall take effect in 60 days."));
-  assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred", setbacks: "bill_4ft", adu_clock: "on" } }]);
+  assert.deepEqual(partsOf(m, {}), [{ base: "adu", user: { adu_per_lot: "1", owner_occupancy: "barred", adu_clock: "on" } }]);
   // the user drops the deadline and keeps one ADU per lot: an official setting, so the stored run at the starting point
   const ids = Object.fromEntries(m.proposals.map((p) => [p.rule, p.id]));
-  const parts = partsOf(m, { [ids.adu_clock!]: false, [ids.adu_owner!]: false, [ids.adu_setback!]: false });
+  const parts = partsOf(m, { [ids.adu_clock!]: false, [ids.adu_owner!]: false });
   assert.deepEqual(parts, [{ base: "adu", user: { adu_per_lot: "1" } }]);
   const mid = mapBill(readFileSync(join(ROOT, "tests", "fixtures", "bill_mapper", "middle_test_bill.txt"), "utf8"));
   const mby = Object.fromEntries(mid.proposals.filter((p) => p.lever).map((p) => [p.lever, p.value]));
