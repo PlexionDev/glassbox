@@ -12,11 +12,12 @@
 import { existsSync, readFileSync } from "node:fs";
 
 /**
- * D-536: the one sealed input a normal run reads, behind one named input. The ADU uptake hold-out list (the California
- * counties and county-years kept out of every ADU fit: `locked.adu_uptake` and `adu_uptake_final_test`) lives in the
- * sealed locked test set, which stays sealed and is never published (Paul's ruling). A run reads it from
- * GLASSBOX_ADU_HOLDOUT_FILE when that is set, else from its place in the repository. Every other input of a published run
- * is in the replication archive (docs/REPLICATION.md, "The one sealed input").
+ * D-536, D-558: the one input of a normal run that is in the repository but not the archive, behind one named input. The
+ * ADU uptake hold-out list (the California counties and county-years kept out of every ADU fit: `locked.adu_uptake` and
+ * `adu_uptake_final_test`) lives in the locked test set, sealed while the model was built and tested and published with
+ * the repository at submission (D-558). A run reads it from GLASSBOX_ADU_HOLDOUT_FILE when that is set, else from its place
+ * in the repository. Every other input of a published run is in the replication archive (docs/REPLICATION.md, "The ADU
+ * hold-out list: published with the repository").
  */
 export const ADU_HOLDOUT_ENV = "GLASSBOX_ADU_HOLDOUT_FILE";
 export const ADU_HOLDOUT_DEFAULT = "validation/locked_test_set.json";
@@ -24,7 +25,7 @@ export function aduHoldoutFile(): string {
   const path = process.env[ADU_HOLDOUT_ENV] || ADU_HOLDOUT_DEFAULT;
   if (!existsSync(path)) {
     throw new Error(`the ADU uptake hold-out list is missing (${path}; set ${ADU_HOLDOUT_ENV} to its path). It names the California counties `
-      + "kept out of every ADU fit; it is sealed and is not in the replication archive (docs/REPLICATION.md, \"The one sealed input\").");
+      + "kept out of every ADU fit; it is in the repository, not the replication archive (docs/REPLICATION.md, \"The ADU hold-out list: published with the repository\").");
   }
   return path;
 }

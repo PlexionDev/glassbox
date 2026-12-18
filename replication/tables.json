@@ -5,8 +5,8 @@
     "name": "ADU uptake hold-out list",
     "input": "GLASSBOX_ADU_HOLDOUT_FILE (default: the locked test set in validation/)",
     "what": "The California counties, and county-years, kept out of every ADU fit so that the held-back ADU test stays a test: the locked set's adu_uptake county names and its adu_uptake_final_test entry (counties, years, all_counties_years).",
-    "why_sealed": "It is part of the locked test set, which is sealed until its one scoring and is not published (Paul's ruling). Publishing the names would let anyone, the team included, see which counties the held-back test uses.",
-    "effect": "Every published state run reads it to leave those counties out of the ADU calibration. Without it a run stops with a message naming this input; with it, every other input comes from the archive and the run is fully offline.",
+    "why_sealed": "It is part of the locked test set, which was sealed while the model was built and tested and until its one scoring, so that no one, the team included, could see which counties the held-back test used. That test has been scored once; the list is published with the repository at submission so that anyone can rebuild every published run.",
+    "effect": "Every published state run reads it to leave those counties out of the ADU calibration. It is in the repository, so a clone has it; if it is missing a run stops with a message naming this input. With it, every other input comes from the archive and the run is fully offline.",
     "in_archive": false
   },
   "tables": [
