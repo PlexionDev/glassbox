@@ -20,7 +20,7 @@ import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit } from "../../lib/knownFacts.ts";
 import { repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
-import { ResultLabel } from "./ResultLabel.tsx";
+import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
 import { KnownFacts } from "./KnownFacts.tsx";
 
 const MAX = 4;
@@ -100,8 +100,8 @@ export function Compare() {
               return (
                 <article key={c.id} className="compare-card" aria-labelledby={`cmp-${c.id}`}>
                   <h2 id={`cmp-${c.id}`}>{c.label}</h2>
-                  {c.already_law && <p className="text-small answer-already-law" data-already-law="1">{c.already_law}</p>}
-                  <ResultLabel label={resultLabel(c, adu)} className="text-small" />
+                  {c.already_law && !lawFolds(resultLabel(c, adu), c.already_law) && <p className="text-small answer-already-law" data-already-law="1">{c.already_law}</p>}
+                  <ResultLabel label={resultLabel(c, adu)} className="text-small" law={c.already_law} />
                   {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                   <p className="text-small">{c.description}</p>
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />
@@ -113,7 +113,7 @@ export function Compare() {
                   <OtherEstimates block={otherEstimates(c)} className="text-small" />
                   {c.back_tested === false && <p className="text-small">No odds: this result's method has not been back-tested on past reforms.</p>}
                   {showsOdds(c) && <p className="text-small">Chance it adds any homes: {formatChance(o.any)}. Chance it clears the meaningful threshold (at least {formatCount(o.threshold)} homes, {pct}% of the {formatCount(o.baseline_median)} likely under current law): {formatChance(o.meaningful)}.</p>}
-                  <KnownFacts facts={knownFacts(answers, c, econ, { backtests: backtests(figs) })} className="text-small" onAbout={openAboutLabels} />
+                  <KnownFacts facts={knownFacts(answers, c, econ, { backtests: backtests(figs) })} className="text-small" onAbout={openAboutLabels} heldOut={carriesHeldOut(resultLabel(c, adu))} />
                   {zoningLine(c) && <p className="text-small" data-zoning="borrowed">{zoningLine(c)}</p>}
                   {c.separate_lines.map((l) => <p key={l.id} className="text-small separate-line">{l.in_headline ? (econ !== "typical" ? "Part of the typical-economy figure" : "Included") : "Separate line, not added"}: {l.label}: <RangeText q={l.five_year} choice={c} what={l.label} onShowMath={openMath} steps={l.steps} /> added homes, relative to current law.</p>)}
                   <p className="text-small">{whyLine(c) ?? "No precomputed sensitivity panel for this reform."}</p>

@@ -17,7 +17,7 @@ import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { baselineFacts, knownFacts, plainLimit, RANGE_HIGH, RANGE_LOW } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
-import { ResultLabel } from "./ResultLabel.tsx";
+import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
 import { ShareCard } from "./ShareCard.tsx";
 import { ReporterQuestions } from "./ReporterQuestions.tsx";
 import { FREEZE } from "../../lib/freeze.ts";
@@ -97,8 +97,8 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
       <h2 id="answer-title">{answers.state}: {choice.label}{choice.stand_in && <> <span className="badge badge-stand-in">{choice.stand_in}</span></>}</h2>
       <div aria-live="polite">
         {/* Paul (2026-12-10): the plain label comes before any number; a demoted result is a scenario, not the headline */}
-        {choice.already_law && <p className="answer-line answer-already-law" data-already-law="1">{choice.already_law}</p>}
-        <ResultLabel label={resultLabel(choice, adu)} />
+        {choice.already_law && !lawFolds(resultLabel(choice, adu), choice.already_law) && <p className="answer-line answer-already-law" data-already-law="1">{choice.already_law}</p>}
+        <ResultLabel label={resultLabel(choice, adu)} law={choice.already_law} />
         {isDemoted(choice) && <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>}
         <p className={isDemoted(choice) ? "answer-line" : "answer-sentence"}><Parts parts={parts} choice={choice} onShowMath={onShowMath} /></p>
         {choice.headline_caution && !repeatsLabel(choice.headline_caution, resultLabel(choice, adu)) && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
@@ -108,7 +108,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
         <RangesNote ranges={answers.ranges} />
-        <KnownFacts facts={knownFacts(answers, choice, economy, { backtests: backtests(figs) })} onAbout={openAboutLabels} />
+        <KnownFacts facts={knownFacts(answers, choice, economy, { backtests: backtests(figs) })} onAbout={openAboutLabels} heldOut={carriesHeldOut(resultLabel(choice, adu))} />
         {/* lane f6/headline: one figure above; the other estimates in one titled block, each saying what it is */}
         <OtherEstimates block={otherEstimates(choice)}>
           {choice.mechanism === "missing_middle" && <MiddleRange q={[r.five_year.p10, r.five_year.p50, r.five_year.p90]} mark={censusBasis(figs, answers.state_abbr, choice.id)} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(choice)}/conditions/${economy}/five_year`} />}

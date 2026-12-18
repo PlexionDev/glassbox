@@ -24,3 +24,10 @@
   .result-label-why { display: none; }
   .result-label .result-label-rest { display: inline; }
 }
+/* r7fix: a state ADU law the figure does not take into account is folded into the label: the overstatement shows beside
+ * the first sentence, and the law, the rest of the label and the track record wait behind "Why?" on every width */
+.result-label-law { font-weight: 600; }
+@media screen {
+  .result-label[data-fold="1"] .result-label-why { display: inline; }
+  .result-label[data-fold="1"][data-open="false"] .result-label-rest { display: none; }
+}

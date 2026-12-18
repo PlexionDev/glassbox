@@ -213,6 +213,8 @@ export function FrontDoor() {
   const [scorecard, setScorecard] = useState<ScorecardLike | null>(null);
   /** A shared link that names a bill opens with the answer card first (on a phone, above the map) and scrolled to. */
   const deepLink = useRef(!!readParam("bill"));
+  // r7fix: a bill chosen in the Bill or reform list (the card then comes to the top on a phone)
+  const billPicked = useRef(false);
   const el = useRef<HTMLDivElement>(null);
   // search lane (round 5: the header covered the first line of the answer card): the cards start under the header's
   // real height, which grows when its controls wrap onto a second row on a narrower screen
@@ -251,6 +253,10 @@ export function FrontDoor() {
   const rows = useMemo(() => (hero ? nationalRows(hero, stateIndex) : []), [hero, stateIndex]);
   const row = rows.find((r) => r.abbr === sel) ?? null;
   useEffect(() => { if (hero && sel !== "US" && !row) setSel("US"); }, [hero, sel, row]);
+  // r7fix (senator, round 7: /?state=MT fell back to "Choose a state first" in silence): a state the site holds back
+  // (bundles/index.json not_covered) gets its reason on the front page, the same reason the workspace and state pages give
+  const [askedAbbr] = useState(() => readParam("state")?.toUpperCase() ?? null);
+  const heldBack = sel === "US" ? stateIndex?.not_covered?.find((x) => x.abbr === askedAbbr) ?? null : null;
   const years = hero ? yearsWords(hero.forecast_years) : "";
   // the states with their own pages come from the site index (bundles/index.json); the fixed list only until it is read
   const pages = sel !== "US" && (stateIndex ? statesWithPages(stateIndex).includes(sel) : hasPages(sel));
@@ -785,10 +791,15 @@ export function FrontDoor() {
     pickArea(id);
   });
   useEffect(() => {
-    if (!deepLink.current || !panelShown || !answer) return;
+    if (!(deepLink.current || billPicked.current) || !panelShown || !answer) return;
+    const viaLink = deepLink.current;
     deepLink.current = false;
+    billPicked.current = false;
     if (wide()) return; // on a wide screen the card is already beside the map, in view
-    document.querySelector(".hero-stage .hero-panel")?.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+    // r7fix (house member, round 7): on a phone the answer card comes to the top once a bill is chosen, by a shared link
+    // (at once, so the first screen is the card every time) or in the Bill or reform list, so the hearing brief button
+    // sits whole on the screen (tools/phone_close_check.ts tests its bottom edge)
+    document.querySelector(".hero-stage .hero-panel")?.scrollIntoView({ block: "start", behavior: viaLink || reduced() ? "auto" : "smooth" });
   }, [panelShown, answer]);
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
 
@@ -810,6 +821,7 @@ export function FrontDoor() {
   const card = (
     <section className="hero-prompt hero-card" data-shown={flat ? true : !(panelShown && answer) && !status} aria-labelledby="hero-card-title">
       <h2 className="hero-kicker" id="hero-card-title">{sel === "US" ? "Start with a state" : stateName}</h2>
+      {heldBack && <p className="hero-prompt-text" role="status" data-held-back={heldBack.abbr}>{heldBack.reason} Every other state and DC is in the State list.</p>}
       {sel === "US" && <>
         <p className="hero-prompt-text">Choose a state and a bill to see how many homes it would likely add, and where.</p>
         <p className="hero-prompt-note">Height and color show each state's current-law path per square mile, smoothed between states: the median number of homes likely to be permitted over five years ({years}) with no reform, from its published run at model version {FREEZE.tag}. Each state's range is in its reading.</p>
@@ -843,7 +855,7 @@ export function FrontDoor() {
         <label className="hero-field hero-field-bill">
           <span className="hero-field-label">Bill or reform</span>
           <select className={`hero-select${choice ? " hero-select-active" : ""}`} value={choice?.id ?? ""} disabled={!answers}
-            onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
+            onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); billPicked.current = !!e.target.value; }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
             <option value="">{answers ? "Choose a bill or reform" : pickerNote ?? "Loading"}</option>
             {menu.lead.length > 0 && <optgroup label="Accessory dwelling unit bills">
               {menu.lead.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
@@ -888,7 +900,7 @@ export function FrontDoor() {
           </div>
         </div>
       ) : (
-        <div className="hero-stage" data-first={readParam("bill") ? "answer" : "map"}>
+        <div className="hero-stage" data-first={readParam("bill") || choice ? "answer" : "map"}>
           <div ref={el} className="hero-map" role="group"
             aria-label={sel === "US" ? "Map of the United States, its surface raised by each state's current-law five-year path per square mile." : `Map of ${stateName}${choice && drawable ? ` ${levelLabel.label.toLowerCase()}, its surface raised by the median added homes in each area under ${choiceName(choice)}. Find a ${levelLabel.one} lists every area with its figure` : ""}.`} />
           {!mapReady && <p className="hero-loading" aria-hidden="true">Loading the map</p>}

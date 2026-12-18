@@ -30,7 +30,7 @@ function Row({ r }: { r: DataValueRow }) {
       <td>
         {b ? <>
           <strong>{b.measure}.</strong>{" "}
-          <span className="step-note">In place of {lowerFirst(b.name)}, now {b.borrowed}. Collected by {b.collector}{b.with ? `, with ${b.with}` : ""}. Our rough estimate of the cost, not an agency figure: {b.cost}.</span>
+          <span className="step-note">In place of {lowerFirst(b.name)}, now {b.borrowed}. Could be collected by {b.collector} (listed in our data plan as {b.collector_role}){b.with ? `, with ${b.with}` : ""}; no agency was asked. Our rough estimate of the cost, not an agency figure: {b.cost}.</span>
         </> : "No dataset collected today moves this range much."}
         {later && <span className="step-note" data-after-law="1"> {later}</span>}
         {r.panel_basis && <span className="step-note"> {plainCodes(r.panel_basis)}</span>}

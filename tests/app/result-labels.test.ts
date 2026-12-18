@@ -119,7 +119,7 @@ test("rankings of effects leave the demoted results out, so transit is never ran
 test("the guided answer, comparison cards and workspace answer render the label before any number, and demote the four", () => {
   const src = (p: string) => readFileSync(join(ROOT, p), "utf8");
   const card = src("app/src/components/AnswerCard.tsx");
-  const iLabel = card.indexOf("<ResultLabel label={resultLabel(choice, adu)} />");
+  const iLabel = card.indexOf("<ResultLabel label={resultLabel(choice, adu)}");
   assert.ok(iLabel > 0 && iLabel < card.indexOf("<Parts parts={parts}"), "guided answer: label before the answer sentence");
   assert.match(card, /className=\{isDemoted\(choice\) \? "answer-line" : "answer-sentence"\}/, "a demoted result is not set as the headline sentence");
   const cmp = src("app/src/components/Compare.tsx");

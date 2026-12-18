@@ -30,7 +30,7 @@ To check the archive alone: `uv run --frozen python -m tools.replication_archive
 
 ## The one input kept in the repository: the ADU hold-out list
 
-A published run reads one input that is not in this archive: the ADU uptake hold-out list. It names the California counties, and the county-years, that were kept out of every fit of the ADU uptake rate, so that the held-back ADU test was a real test. That test was scored once, and its result is recorded. The list is part of the project's locked test set, which was sealed while the model was built and tested and is published with the repository at submission, so that anyone can rebuild every published run. The team never opened it while building the model, and the model is frozen.
+A published run reads one input that is not in this archive: the ADU uptake hold-out list. It names the California counties, and the county-years, that were kept out of every fit of the ADU uptake rate, so that the held-back ADU test was a real test. That test was scored once, and its result is recorded. The list is part of the project's locked test set, which was sealed while the model was built and tested and is published with the repository at submission, so that anyone holding this archive and a clone of the repository can rebuild every published run. The team never opened it while building the model, and the model is frozen.
 
 A run reads the list through one named input, the environment variable `GLASSBOX_ADU_HOLDOUT_FILE` (by default its place in the repository). In a clone of the public repository the list is present, so the rebuild above runs as written. If the list is missing, the run stops with a message naming this input; nothing is guessed or filled in.
 
