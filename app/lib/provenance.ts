@@ -34,7 +34,7 @@ export interface RunRepro { quantiles?: string; offline_command?: string; offlin
 /** A committed run extract that holds a run's figures (pipeline/run_ids.py), keyed by its own run ID: run_id is the run
  *  it copies (the one every view names), with the extract's file, SHA-256, its own command and quantiles. */
 export interface CommittedCopy { run_id: string; file: string; sha256: string; command: string; quantiles: string; note: string }
-export interface RunRecord { label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[]; repro?: RunRepro }
+export interface RunRecord { /** r6fix: the run's own ID (the key it is filed under) */ run_id?: string; label: string; file?: string; sha256?: string; command?: string; model?: string; assumptions?: string[]; data_mode?: string; data: number[]; repro?: RunRepro }
 /** The offline route in plain words (validation/repro/offline_record.json): why reforms differ offline, what the live command does. */
 export interface ReproduceRoute { reason: string; live_refresh: string; other_states: string }
 export interface AssumptionRecord { file: string; units?: string; source?: string; citation?: string; evidence?: string; borrowed_from?: string }

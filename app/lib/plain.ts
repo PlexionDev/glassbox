@@ -257,6 +257,7 @@ export const RECORD_NAMES: Record<string, { kind: RecordKind; name: string; file
   "D-545": d("public budget effects for every working state: revenue and service costs by district"),
   "D-549": d("home counts rounded the same way in the documents as in the tool"),
   "D-550": d("live page checks: every state page loads, and the bill reader shows one figure for one bill"),
+  "D-557": d("round 6 fixes: the bill reader lists the sentences it did not read, town pages by state, plain track-record line"),
   "E-043": e("recession stress path"),
   "E-053": e("ADU other-types variant"),
   "E-054": e("detached ADU benchmark refit"),

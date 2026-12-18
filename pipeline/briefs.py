@@ -360,6 +360,10 @@ class Ctx:
         committed_copies (app/scripts/build-provenance.ts, from validation/run_ids.json)."""
         v = self.s[src].v(pointer)
         if "ids" in self.s and self.s["ids"].has(f"/committed_copies/{v}"):
+            # r6fix (D-557): the hidden source tag names the tool's own run record, never the copy's ID
+            canon = self.s["ids"].v(f"/committed_copies/{v}/run_id")
+            if self.s["ids"].has(f"/runs/{canon}/run_id"):
+                return self.n("ids", f"/runs/{canon}/run_id", "str", code=True)
             return self.n("ids", f"/committed_copies/{v}/run_id", "str", code=True)
         return self.n(src, pointer, "str", code=True)
 

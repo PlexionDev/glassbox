@@ -47,9 +47,11 @@ function ReadingTable({ r, file }: { r: Reading; file: string }) {
   );
 }
 
-export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, loadError, areaName }: {
+export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, loadError, areaName, textNote = null }: {
   b: FiscalBundle | null; file: string; stateName: string; policy: string; geo: { kind: string; id: string | null };
   yours: boolean; economy: string; loadError?: string | null; areaName?: string;
+  /** r6fix (D-557): with a pasted bill text on the page, which text these amounts are for */
+  textNote?: string | null;
 }) {
   // D-402: a district's figures live in the scenario's district file, loaded when a district is in scope
   const dkey = b && (geo.kind === "house" || geo.kind === "senate") ? scenarioFor(b, policy)?.key ?? null : null;
@@ -63,6 +65,7 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
   }, [dpath]);
   const v = fiscalView(b, policy, geo, stateName, areaName, dd && dd.path === dpath ? dd.data ?? undefined : undefined);
   const flags = <>
+    {textNote && <p className="fiscal-flag" data-fiscal-text="reviewed">{textNote}</p>}
     {yours && <p className="fiscal-flag" data-fiscal-yours="true">{FISCAL_TEXT.yours}</p>}
     {economy !== "typical" && <p className="fiscal-flag" data-fiscal-economy="true">{FISCAL_TEXT.economy}</p>}
   </>;

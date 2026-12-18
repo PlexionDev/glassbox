@@ -17,7 +17,7 @@ import { formatCount } from "../../../lib/stats.ts";
 import { citeSource, series, triple, type ForecastSeries, type Q, type WorkspaceFile } from "../../../lib/workspace.ts";
 import { BandChart, RangeRows, Tornado } from "./Charts.tsx";
 import { PanelSources } from "./Sources.tsx";
-import { HeldOutLine } from "./RangeContext.tsx";
+import { AllHomesCaveat, HeldOutLine } from "./RangeContext.tsx";
 import { FunnelStages, LensStrip } from "./Funnel.tsx";
 import type { FunnelViewPick, LensPick } from "../../../lib/funnel.ts";
 
@@ -141,6 +141,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
       <section className="ws-res-block" aria-labelledby="ws-ra">
         <h3 id="ws-ra" className="ws-h3">How well tested is this kind of result?</h3>
         {mech && <p className="ws-sub">Past reforms of this kind ({MECHANISM_LABEL[mech]}), re-run with only the data available before them; then the blind tests, forecast before the outcome was seen. These are some of the tests on the test record page.</p>}
+        {acc.rows.length > 0 && <AllHomesCaveat />}
         {acc.rows.length > 0 && <RangeRows ownScale title="Past reforms: the range against what happened" rows={acc.rows.map((r) => ({ label: `${caseName(r.id)}: ${r.verdict}`, q: r.forecast ? [r.forecast.p10, r.forecast.p50, r.forecast.p90] : null, mark: r.actual, markLabel: "actual", src: `${accuracy.source.path}#${r.ptr}`, cls: r.inside ? "ws-acc-in" : "ws-acc-out" }))} />}
         {acc.none && <p className="ws-na">{acc.none}</p>}
         {!mech && <p className="ws-na">Choose a policy to see the tests for its kind of reform.</p>}

@@ -16,6 +16,8 @@ import type { Mapping, NotModelled, Proposal } from "./billMapper.ts";
 export interface StoredMapping {
   printers_number: string | null; clause_count: number; not_modelled_total: number;
   proposals: Proposal[]; not_modelled: NotModelled[];
+  /** r6fix (D-557): the sentences the written rules did not read (the first 25; null text: left to the official page) */
+  sentence_count?: number; unread?: { clause: number; text: string | null }[]; unread_total?: number;
 }
 export interface WatchedBill {
   number: string | null; title: string | null; plain_title: string | null; sponsor: string | null; chamber: string | null;
@@ -43,7 +45,8 @@ export interface BillWatchFile { schema_version: number; about: string; states: 
 export const NEW_LABEL = "New";
 /** A stored mapping as the mapper's own shape, so watched and uploaded bills take one path. */
 export function mappingOf(m: StoredMapping): Mapping {
-  return { clauseCount: m.clause_count, proposals: m.proposals.map((p) => ({ ...p, quote: p.quote ?? "quote on the official page" })), notModelled: m.not_modelled.map((n) => ({ ...n, quote: n.quote ?? "quote on the official page" })), notModelledTotal: m.not_modelled_total };
+  return { clauseCount: m.clause_count, proposals: m.proposals.map((p) => ({ ...p, quote: p.quote ?? "quote on the official page" })), notModelled: m.not_modelled.map((n) => ({ ...n, quote: n.quote ?? "quote on the official page" })), notModelledTotal: m.not_modelled_total,
+    ...(m.unread ? { sentenceCount: m.sentence_count, unreadTotal: m.unread_total, unread: m.unread.map((u) => ({ clause: u.clause, text: u.text ?? "sentence on the official page" })) } : {}) };
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

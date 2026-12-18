@@ -80,7 +80,8 @@ export function buildProvenance(): ProvenanceFile {
   const addRun = (r: RawRun, file: string | undefined, sha: string | undefined, label: string) => {
     if (!r.run_id || runs[r.run_id]) return;
     const rec: RunRecord = {
-      label, file, sha256: sha, command: str(r.command), model: str(r.model_code_sha256),
+      // r6fix (D-557): the run's own ID inside its record, so a document's hidden source tag can point at the tool's ID
+      run_id: r.run_id, label, file, sha256: sha, command: str(r.command), model: str(r.model_code_sha256),
       assumptions: r.assumptions_versions, data_mode: str(r.data_mode), data: (r.data_versions ?? []).map(dataIndex),
     };
     runs[r.run_id] = Object.fromEntries(Object.entries(rec).filter(([, v]) => v !== undefined)) as RunRecord;

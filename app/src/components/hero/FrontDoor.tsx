@@ -954,7 +954,7 @@ export function FrontDoor() {
       )}
 
       <HowDialog open={how} onClose={() => setHow(false)} answers={answers} choice={choice} economy={econ} areas={areas} fullHref={full.href} />
-      <FindDialog open={find} onClose={() => setFind(false)} areas={areas} names={findNames} onPick={pickArea} levelLabel={`${levelLabel.label} of ${stateName}`} title={`Find a ${levelLabel.one}`}
+      <FindDialog open={find} onClose={() => setFind(false)} areas={areas} names={findNames} onPick={pickArea} levelLabel={`${levelLabel.label} of ${stateName}`} title={`Find a ${levelLabel.one}`} alreadyLaw={choice?.already_law ?? null}
         places={sel === "PA" && munis?.length ? { counties: [...countyNames].map(([id, name]) => ({ id, name })), munis, level, one: levelLabel.one } satisfies FindPlaces
           : otherPlaces ? { counties: otherPlaces.counties, munis: otherPlaces.munis, countyDistricts: otherPlaces.countyDistricts, level, one: levelLabel.one } satisfies FindPlaces : null} />
     </div>

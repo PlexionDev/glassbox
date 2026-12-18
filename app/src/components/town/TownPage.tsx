@@ -18,6 +18,8 @@ import { diedLine } from "../hero/rulings.ts";
 import { ReadAloud } from "./ReadAloud.tsx";
 import { StreetIllustration } from "./StreetIllustration.tsx";
 import { QrCode } from "./QrCode.tsx";
+import { STATE_NAMES, askedState } from "../NotCovered.tsx";
+import { readParam } from "../url.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const reader = fetchReader(`${BASE}bundles`);
@@ -106,7 +108,36 @@ function Handout({ view, kind, url, lang, shown }: { view: TownView; kind: "adu"
   );
 }
 
+/**
+ * r6fix (D-557; senator, round 6): /town/?state=TX once answered "Austin" with Austin Borough, Pennsylvania. Outside
+ * Pennsylvania the page answers with no Pennsylvania place: it sends the reader to the front page's Find, which works
+ * in every state and DC.
+ */
+export function OtherStateTown({ abbr, lang }: { abbr: string; lang: Lang }) {
+  const t = UI[lang];
+  const name = STATE_NAMES[abbr] ?? abbr;
+  return (
+    <div className="town-page" lang={lang} data-town-other-state={abbr}>
+      <div className="town-screen">
+        <h1 className="town-title">{t.pageTitle}</h1>
+        <div className="notice" role="status">
+          <p>{t.otherStateLine(name)}</p>
+          <p><a className="button button-primary" href={`${BASE}?state=${abbr}`} data-town-front={abbr}>{t.otherStateLink(name.replace(/^the /, ""))}</a></p>
+          <p className="text-small"><a href={`${BASE}town/?state=PA`}>{t.paLink}</a></p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function TownPage() {
+  const asked = typeof window === "undefined" ? null : askedState(readParam("state"));
+  const lang = typeof window === "undefined" ? "en" : parseTownHash(window.location.hash).lang;
+  if (asked && asked !== "PA") return <OtherStateTown abbr={asked} lang={lang} />;
+  return <PaTownPage />;
+}
+
+function PaTownPage() {
   const { data, error } = useTownData();
   const [st, set] = useHashState();
   const [query, setQuery] = useState("");
@@ -139,7 +170,7 @@ export function TownPage() {
       <div className="town-screen">
         <p className="town-lang"><a href={townHash({ ...st, lang: t.otherHref })} onClick={(e) => { e.preventDefault(); set({ lang: t.otherHref }); }} lang={t.otherHref} hrefLang={t.otherHref}>{t.other}</a></p>
         <h1 className="town-title">{t.pageTitle}</h1>
-        <p className="town-intro">{t.intro} <span className="text-small">{t.pennsylvaniaOnly}</span></p>
+        <p className="town-intro">{t.intro} <span className="text-small" data-town-pa-only="1">{t.pennsylvaniaOnly} {t.otherStates} <a href={BASE}>{t.otherStatesLink}</a>.</span></p>
         <form className="town-search" role="search" onSubmit={submit} autoComplete="off">
           <label htmlFor="town-q">{t.searchLabel}</label>
           <div className="town-search-row">

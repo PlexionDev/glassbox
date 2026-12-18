@@ -1810,7 +1810,10 @@ def app_file() -> dict:
             return None
         return {"printers_number": m["printers_number"], "clause_count": m["clause_count"], "not_modelled_total": m["not_modelled_total"],
                 "proposals": [p | {"quote": screen(p["quote"], rules)} for p in m["proposals"]],
-                "not_modelled": [n | {"quote": screen(n["quote"], rules)} for n in m["not_modelled"]]}
+                "not_modelled": [n | {"quote": screen(n["quote"], rules)} for n in m["not_modelled"]]} | (
+                    # r6fix (D-557): the sentences the written rules did not read, with the count line's totals
+                    {"sentence_count": m["sentence_count"], "unread_total": m["unread_total"],
+                     "unread": [u | {"text": screen(u["text"], rules)} for u in m["unread"]]} if "unread" in m else {})
 
     def outcome_of(e: dict) -> str | None:
         d = json.loads((ROOT / e["definition"]).read_text()) if e.get("definition") else {}

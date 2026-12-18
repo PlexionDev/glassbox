@@ -435,6 +435,10 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const turnRows = st === "PA" || !nh ? paTurnRows(ws, view.geo, view.policy, view.economy, choice?.mechanism ?? null) : nhTurnRows(nh, nhB ?? null, view.geo, choice, view.economy, { abbr: st, name: stName });
   const compare: CompareSide[] = choice ? [sideFor(view.policy, wsE, resolved.kind), ...(cmpId ? [sideFor(cmpId as PolicyId, ws, "official")] : [])] : [];
 
+  // r6fix (D-557): with a pasted text on the page, the card and the budget panel say which text they describe
+  const pastedFor = st === "PA" && mapped && choice && policyLabel ? plainText(policyLabel) : null;
+  const pastedCardNote = pastedFor ? `This card describes ${pastedFor} as reviewed by Glassbox, not the text you pasted; that text's own figure is under "Map a bill's text".` : null;
+  const pastedFiscalNote = pastedFor ? `These amounts are for ${pastedFor} as reviewed by Glassbox, not the text you pasted.` : null;
   // "Test your bill text" (upload=1, or #test-bill): the paste box leads the page, above the answer card
   const uploadMode = (uploadOpen || testBill) && st === "PA";
   const buildOwn = st === "PA" && lv ? (
@@ -451,7 +455,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             {!uploadMode && buildOwn}
             <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
               <summary className="ws-h3">Map a bill's text</summary>
-              <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE} published={ws}
+              <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE} published={ws} chosen={choice ? view.policy : null}
                 reviewed={(p) => <>
                   <p className="own-figure" data-reviewed-figure={p}>Added homes over five years in {name}, {ECONOMY_LABEL[view.economy].toLowerCase()} economy, relative to current law: {ws ? qText(triple(forecastFor(ws, view.geo, p as PolicyId, view.economy)?.addedFive ?? null)) : <span className="ws-na">{NOT_AVAILABLE}</span>}.</p>
                 </>} onOpen={(x) => { setOwn(x); document.getElementById("ws-own")?.scrollIntoView(); }} />
@@ -483,7 +487,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <label className="ws-field"><span>State</span>
           <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
             {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
-            <option disabled>Other states: national view only</option>
+            {/* r6fix (D-557): every state and DC has a workspace; a state still held back is named with its reason */}
+            {(grades?.not_covered ?? []).map((n) => <option key={n.abbr} disabled>{`${n.name}: not shown yet (kept back for a later test of the model)`}</option>)}
           </select>
         </label>
         <label className="ws-field"><span>Geography</span>
@@ -539,6 +544,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
       {uploadMode && ownSection}
       <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
+        {pastedCardNote && <p className="ws-caveat" data-card-describes="reviewed">{pastedCardNote}</p>}
         {/* Paul (2026-12-10): missing middle, fees, parking and transit leave the headline: the heading names the scenario,
             the plain label comes before any number, and the figure follows as a scenario line */}
         {demoted ? <>
@@ -662,7 +668,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
           <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
           <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
-            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} />
+            geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} textNote={pastedFiscalNote} />
           {st === "PA" && <FiscalNoteDownload policy={view.policy} answers={pa.answers} fiscal={fiscal} base={BASE} />}
         </section>
 

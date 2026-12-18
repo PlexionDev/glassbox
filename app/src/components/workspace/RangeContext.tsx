@@ -40,13 +40,32 @@ export function useEvidenceFile(): EvidenceFile | null {
   return f;
 }
 
-/** The held-out reform line (lib/evidence.ts heldOutLine), with its source on hover; nothing while loading. */
-export function HeldOutLine({ className }: { className?: string }) {
+/** Where the held-out reform line's entry is on the test record page (its pooled calibration table). */
+export const HELD_OUT_HREF = (base: string = import.meta.env.BASE_URL): string => `${base}scorecard/#calibration`;
+/**
+ * The held-out reform line (lib/evidence.ts heldOutLine), with its source on hover and a link to its entry on the test
+ * record page; nothing while loading. inline (r6fix): a span, for inside the "likely high" label, where on a phone it
+ * waits behind the label's "Why?" tap with the rest of the label.
+ */
+export function HeldOutLine({ className, inline = false }: { className?: string; inline?: boolean }) {
   const f = useEvidenceFile();
   const line = heldOutLine(f);
   if (!f || !line) return null;
   const src = `bundles/evidence.json#/calibration/groups/${f.calibration.groups.findIndex((x) => x.label === HELD_OUT_GROUP)}`;
-  return <p className={className ?? "answer-line text-small"} data-held-out="1" data-src={src} title={src}>{line}</p>;
+  const body = <>{line} <a href={HELD_OUT_HREF()} data-held-out-link="1">See it on the test record</a>.</>;
+  return inline
+    ? <span className={className ?? "result-label-more"} data-held-out="1" data-src={src} title={src}>{body}</span>
+    : <p className={className ?? "answer-line text-small"} data-held-out="1" data-src={src} title={src}>{body}</p>;
+}
+/**
+ * r6fix (D-557; econometrician, round 6): beside the past-reform rows that read "inside the range", the record's own
+ * caveat, word for word as /methods/ and the test record print it: most of them count all homes permitted, so a hit
+ * mostly tests the no-reform baseline, not the reform.
+ */
+export function AllHomesCaveat({ className = "ws-note" }: { className?: string }) {
+  const f = useEvidenceFile();
+  if (!f?.calibration.important) return null;
+  return <p className={className} data-all-homes-caveat="1" data-src="bundles/evidence.json#/calibration/important">{f.calibration.important}</p>;
 }
 
 let accCache: Promise<unknown> | null = null;

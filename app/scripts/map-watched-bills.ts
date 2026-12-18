@@ -4,7 +4,7 @@
  * What: for every listed bill with no final action and no definition whose printed text the watch read
  *       (bills/watch/<state>.json, text.path, git-ignored), runs app/lib/billMapper.ts mapBill on that text and writes
  *       bills/watch/mapped.json: per bill, the text's SHA-256, the proposals (lever, setting, the quoted words), and the
- *       clauses not modelled (the first 25 and the total). The file records the mapper file's SHA-256, so a change to
+ *       clauses not modelled (the first 25 and the total), and the sentences the rules did not read (the first 25 and the total). The file records the mapper file's SHA-256, so a change to
  *       the rules shows as stale (python -m bills.watch check). Then `python -m bills.watch app` folds it into the app file.
  *       With --next (f7/record, bills/first_reading.py): the same for the next-session files in bills/watch/next/,
  *       written to bills/watch/next/mapped.json.
@@ -46,6 +46,8 @@ for (const st of (existsSync(join(ROOT, DIR)) ? readdirSync(join(ROOT, DIR)) : [
       text_sha256: b.text.sha256, printers_number: b.text.printers_number ?? null, clause_count: m.clauseCount,
       proposals: m.proposals.map(({ id, rule, base, lever, value, quote, note, said }) => ({ id, rule, base, lever, value, quote: screened(quote), note, ...(said ? { said } : {}) })),
       not_modelled: m.notModelled.slice(0, KEEP).map((n) => ({ ...n, quote: screened(n.quote) })), not_modelled_total: m.notModelledTotal,
+      // r6fix (D-557): the sentences the written rules did not read (the first 25, quoted in full) and the count line's totals
+      sentence_count: m.sentenceCount, unread: (m.unread ?? []).slice(0, KEEP).map((u) => ({ clause: u.clause, text: screened(u.text) })), unread_total: m.unreadTotal,
     };
   }
   out.bills[w.state] = rows;

@@ -14,6 +14,8 @@
 .ws-answer-scenario { margin: var(--space-1) 0; }
 /* search lane: on a narrow screen the "likely high" label shows its first sentence; "Why?" opens the rest in place */
 .result-label-why { display: none; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0 2px; text-decoration: underline; cursor: pointer; min-height: 24px; }
+/* r6fix: the ADU track-record line sits in the label, on its own line; on a narrow screen it waits behind "Why?" */
+.result-label-more { display: block; margin-top: 4px; font-size: 0.95em; }
 @media (max-width: 640px) {
   .result-label-why { display: inline; }
   .result-label[data-open="false"] .result-label-rest { display: none; }

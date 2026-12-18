@@ -103,6 +103,11 @@ test("4. each audited statute is confirmed from a recorded source", () => {
       const p = JSON.stringify(J(src.path!));
       assert.ok(p.includes(`"id":"${src.id}"`), `${abbr}: precedent ${src.id} not found`);
       for (const bill of ["SB 1069", "AB 2299", "AB 494"]) assert.ok(p.includes(bill) && a.citation!.includes(bill), `${abbr}: ${bill}`);
+    } else if (src.kind === "test record") {
+      // r6fix (D-557): a held-out case in the project's own test record; the record holds the case and the quoted words
+      const rec = readFileSync(src.path!, "utf8");
+      assert.ok(rec.includes(`"${src.id}"`), `${abbr}: ${src.id} not in ${src.path}`);
+      assert.ok(rec.includes((src as { record_text?: string }).record_text ?? "\u0000"), `${abbr}: the record does not hold the quoted words`);
     } else {
       assert.match(src.kind, /read through pipeline\/source_access\.py/, abbr);
       assert.match(src.sha256 ?? "", /^[0-9a-f]{64}$/, abbr);
@@ -110,4 +115,16 @@ test("4. each audited statute is confirmed from a recorded source", () => {
       assert.ok(ex.includes(src.quote!), `${abbr}: the excerpt does not hold the quoted words`);
     }
   }
+});
+
+test("5. r6fix (D-557): every ADU case in the test record has a status that agrees with it (Utah and DC)", () => {
+  const ev = J("app/public/bundles/evidence.json") as { calibration: { rows: { case: string; family: string; name: string }[] } };
+  const aduCases = ev.calibration.rows.filter((r) => r.family === "ADU").map((r) => r.case);
+  assert.ok(aduCases.includes("ut_hb82_2021") && aduCases.includes("dc_zr16_adu_2016"));
+  assert.equal(audit.UT?.status, "partial");
+  assert.equal(audit.DC?.status, "by_right");
+  for (const abbr of ["UT", "DC"]) assert.equal(audit[abbr]!.credited, false, abbr);
+  // the cards carry the note, citing the law the record names
+  assert.match(aduCard(answersOf("UT"))!.already_law ?? "", /Utah HB 82, 2021\)\. This figure does not take that law into account, so it may overstate/);
+  assert.match(aduCard(answersOf("DC"))!.already_law ?? "", /Zoning Commission Order 08-06A.*likely overstates/);
 });
