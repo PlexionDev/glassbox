@@ -21,9 +21,10 @@ What:   build    `make archive`. Copies the exact input tables every published s
                  the repository except small extracts (R4).
 Why:    Econometrician's item 3 and funder's item 6 (judges' round 2): the published figures of every state, not only
         Pennsylvania and New Hampshire, rebuilt exactly and offline from one archive, and a dataset a researcher can cite.
-The one sealed input: a run reads the ADU uptake hold-out list (the California counties kept out of every ADU fit) from
-        the sealed locked test set. It stays sealed and is not in the archive (Paul's ruling). The run reads it through
-        one named input, GLASSBOX_ADU_HOLDOUT_FILE (cli/adu-lock.ts); this tool never opens, copies or hashes it.
+The one input outside the archive: a run reads the ADU uptake hold-out list (the California counties kept out of every
+        ADU fit) from the locked test set, which is published with the repository at submission (D-558), not in the
+        archive. The run reads it through one named input, GLASSBOX_ADU_HOLDOUT_FILE (cli/adu-lock.ts); this tool never
+        opens, copies or hashes it.
 Usage:  uv run --frozen python -m tools.replication_archive build [--out DIR] [--no-tar]
         uv run --frozen python -m tools.replication_archive csv [--out DIR]
         uv run --frozen python -m tools.replication_archive verify [ARCHIVE]

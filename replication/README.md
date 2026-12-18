@@ -12,7 +12,7 @@ This archive holds the exact input tables behind every published state run of Gl
 | `DATA_DICTIONARY.md` | Every column of the CSV, and how to read a range |
 | `CITATION.cff` | How to cite this archive |
 | `LICENSES.md` | Each table's sources, publishers and the terms that allow it to be redistributed |
-| `MANIFEST.json` | Every table's size and SHA-256, every state's published run ID and model command, the source commit, and the one sealed input (below) |
+| `MANIFEST.json` | Every table's size and SHA-256, every state's published run ID and model command, the source commit, and the one input kept in the repository (below) |
 | `SHA256SUMS` | The SHA-256 of every file in the archive |
 
 ## Rebuild one state
@@ -28,11 +28,11 @@ The command checks every file of the archive against its checksums, runs the mod
 
 To check the archive alone: `uv run --frozen python -m tools.replication_archive verify /path/to/this/folder`.
 
-## The one sealed input
+## The one input kept in the repository: the ADU hold-out list
 
-A published run reads one input that is not in this archive: the ADU uptake hold-out list. It names the California counties, and the county-years, that are kept out of every fit of the ADU uptake rate, so that the held-back ADU test stays a real test. The list is part of the project's locked test set, which stays sealed and is not published: publishing the names would let anyone, the team included, see which counties that test uses.
+A published run reads one input that is not in this archive: the ADU uptake hold-out list. It names the California counties, and the county-years, that were kept out of every fit of the ADU uptake rate, so that the held-back ADU test was a real test. That test was scored once, and its result is recorded. The list is part of the project's locked test set, which was sealed while the model was built and tested and is published with the repository at submission, so that anyone can rebuild every published run. The team never opened it while building the model, and the model is frozen.
 
-A run reads the list through one named input, the environment variable `GLASSBOX_ADU_HOLDOUT_FILE` (by default its place in the repository). Where the list is present (the project's own checkout), the rebuild above runs as written. Without it, the run stops with a message naming this input; nothing is guessed or filled in. Everything else the published figures need is in this archive or committed in the repository, and rebuilds offline.
+A run reads the list through one named input, the environment variable `GLASSBOX_ADU_HOLDOUT_FILE` (by default its place in the repository). In a clone of the public repository the list is present, so the rebuild above runs as written. If the list is missing, the run stops with a message naming this input; nothing is guessed or filled in.
 
 ## Where the tables came from
 
