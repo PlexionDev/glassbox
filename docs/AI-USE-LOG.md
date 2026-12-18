@@ -2179,3 +2179,4 @@ Commits with the trailer `AI-Assisted: yes` must add a line here (Rules Gate R11
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | Coordinator: documented the ADU hold-out list as published with the repository at submission (D-558); no figure, run or test changed | Archive and release archive tests pass | None |
 | 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/holdout; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | Merged f7/holdout into f5/build; make test gated by merge5b | Branch reviewed; tests and golden green on the merge |
+| 2026-12-13 | Claude Code / Claude Opus 5.5 | Coordinator: merged f5/build into f7/r6fix; reprinted briefs and rebuilt the deliverable record | brief_check and record clean before the gate | None |
