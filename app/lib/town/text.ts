@@ -221,7 +221,9 @@ export function townView(o: ViewInput): TownView {
     `Lots are counted from Census homes and county parcel records; their range reflects how well the two match. Likely homes are the town's share of its county's run figure, split by homes that fit.`,
     `Rounding on screen: under 100 as is, under 1,000 to the nearest 10, under 100,000 to the nearest 100, else three significant figures.`,
   ];
-  return { lang, title: en ? `What ${name} means for ${town ? townTitle(town.name) : "Pennsylvania"}` : `Qué significa ${name} para ${town ? townTitle(town.name) : "Pennsylvania"}`, sections, illustration: { ...illustration, parts }, sources };
+  // r6fix (D-557; senator, round 6): the handout title names the county and the state, so a printed page cannot be read as another state's town
+  const where = town ? `${townTitle(town.name)}, ${file.counties[town.county]?.name ?? town.county}, Pennsylvania` : "Pennsylvania";
+  return { lang, title: en ? `What ${name} means for ${where}` : `Qué significa ${name} para ${where}`, sections, illustration: { ...illustration, parts }, sources };
 }
 
 /** Every line in reading order, for read aloud and the reading-level check (headings included). */

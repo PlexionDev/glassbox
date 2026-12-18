@@ -35,7 +35,12 @@ export const UI = {
     error: "The town data did not load:",
     handoutTitle: "Housing bill handout",
     handoutFoot: "Glassbox Housing. An open model of housing bills. Every number can be traced to its source.",
-    pennsylvaniaOnly: "This page covers Pennsylvania towns.",
+    pennsylvaniaOnly: "Town handouts are for Pennsylvania bills.",
+    otherStates: "For a town in any other state, use Find on the front page, which works in every state and DC.",
+    otherStatesLink: "Open the front page",
+    otherStateLine: (name: string) => `Town handouts are for Pennsylvania bills, so this page does not answer for ${name}. To find your town in ${name}, open the front page for ${name} and use its Find button: it finds every county, city and town in ${name}, with its district's figure.`,
+    otherStateLink: (name: string) => `Find your town in ${name}`,
+    paLink: "Pennsylvania town handouts",
   },
   es: {
     pageTitle: "Qué significa para mi pueblo",
@@ -66,7 +71,12 @@ export const UI = {
     error: "Los datos de los pueblos no se cargaron:",
     handoutTitle: "Hoja informativa sobre un proyecto de ley de vivienda",
     handoutFoot: "Glassbox Housing. Un modelo abierto de proyectos de ley de vivienda. Cada cifra se puede rastrear hasta su fuente.",
-    pennsylvaniaOnly: "Esta página cubre pueblos de Pennsylvania.",
+    pennsylvaniaOnly: "Las hojas informativas son para proyectos de ley de Pennsylvania.",
+    otherStates: "Para un pueblo de otro estado, use Buscar en la página principal, que funciona en todos los estados y en DC.",
+    otherStatesLink: "Abrir la página principal",
+    otherStateLine: (name: string) => `Las hojas informativas son para proyectos de ley de Pennsylvania, así que esta página no responde para ${name}. Para buscar su pueblo en ${name}, abra la página principal de ${name} y use su botón de búsqueda: encuentra cada condado, ciudad y pueblo de ${name}, con la cifra de su distrito.`,
+    otherStateLink: (name: string) => `Buscar su pueblo en ${name}`,
+    paLink: "Hojas informativas de Pennsylvania",
   },
 } as const;
 

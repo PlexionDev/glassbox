@@ -10,7 +10,6 @@ import { ONE_SIGNED, type HeroAnswer } from "../../../lib/hero.ts";
 import type { Choice, Economy } from "../../../lib/answers.ts";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { HeroCombine } from "./HeroCombine.tsx";
-import { HeldOutLine } from "../workspace/RangeContext.tsx";
 import { ResultLabel } from "../ResultLabel.tsx";
 import { KnownFacts } from "../KnownFacts.tsx";
 
@@ -111,7 +110,6 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
               middle, fees, parking, transit) is a scenario, so its sentence is never set as the big number */}
           {a.already && <p className="hero-already-law" data-already-law="1">{a.already}</p>}
           {a.label && <ResultLabel label={a.label} className="hero-ruling-label" />}
-          {a.label?.mechanism === "adu" && <HeldOutLine className="hero-held-out" />}
           <h2 id="hero-answer" className={`hero-sentence${!a.headline ? " hero-sentence-scenario" : ""}`}>
             {a.lead}<span className="hero-median">{a.median}</span>{a.tail}{a.low} and {a.high}.
           </h2>

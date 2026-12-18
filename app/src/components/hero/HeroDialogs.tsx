@@ -10,6 +10,7 @@ import { ProvenanceFor } from "../Provenance.tsx";
 import { recordName } from "../../../lib/provenance.ts";
 import { plain, type AreaSet } from "../../../lib/hero.ts";
 import { formatCount } from "../../../lib/stats.ts";
+import { figureWords } from "./findWords.ts";
 import { DISTRICT_SPLIT_LINE } from "../../../lib/select.ts";
 
 function useDialog(open: boolean, onClose: () => void) {
@@ -83,14 +84,10 @@ export type FindPlaces = {
   level: "counties" | "house" | "senate"; one: string;
 };
 
-/** An area's figure in the find list: its median and range, "not reached", or "no figure". */
-function figureWords(areas: AreaSet, id: string): string {
-  const f = areas.figures.get(id);
-  return f ? (f.q ? `median ${formatCount(f.q.p50)}, range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}` : "not reached: 0 homes") : "no figure";
-}
-
-export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title, places }: {
+export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, title, places, alreadyLaw = null }: {
   open: boolean; onClose: () => void; areas: AreaSet | null; names: { id: string; name: string }[]; onPick: (id: string) => void; levelLabel: string; title: string; places?: FindPlaces | null;
+  /** r6fix: the result's "already state law" line (answers.json already_law), when the state's law already does what the reform does */
+  alreadyLaw?: string | null;
 }) {
   const ref = useDialog(open, onClose);
   const input = useRef<HTMLInputElement>(null);
@@ -108,6 +105,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         <button type="button" className="hero-btn hero-btn-ghost hero-dialog-close" onClick={onClose}>Close</button>
         <h2 id="find-title">{title}</h2>
         <p>{areas ? `${levelLabel}, with each one's median added homes. Choose one to centre the map on it and read its range.` : `${levelLabel}. Choose one to centre the map on it.`}{places ? " Type a county or town to see the districts that cover it." : ""}</p>
+        {alreadyLaw && areas && <p className="hero-meta" data-find-already-law="1">{alreadyLaw.replace(/^Read this first: /, "")}</p>}
         <label className="visually-hidden" htmlFor="find-q">{places ? "Search by name, number, county or municipality" : "Search by name or number"}</label>
         {/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the dialog opens in the search box, so typing filters at once (a space typed on the Close button closed it) */}
         <input id="find-q" className="hero-find-input" type="search" placeholder={places ? "Name, number, county or town" : "Name or number"} value={q} onChange={(e) => setQ(e.target.value)} ref={input} aria-controls="find-list" />
@@ -123,7 +121,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
                     ? (h.kind === "county" ? "This county:" : `${h.name} is in ${h.countyName}:`)
                     : ids.length ? `${places.one[0]!.toUpperCase()}${places.one.slice(1)}${ids.length > 1 ? "s" : ""} covering ${h.kind === "municipality" ? `${h.name} (${h.countyName})` : h.name}:`
                     : `No ${places.one} is listed for ${h.name}.`}</p>
-                  <ul className="hero-find-chips">{ids.map((id) => <li key={id}><button type="button" onClick={() => { onPick(id); onClose(); }}>{nameOf.get(id) ?? id}{areas ? <span>: {figureWords(areas, id)}</span> : null}</button></li>)}</ul>
+                  <ul className="hero-find-chips">{ids.map((id) => <li key={id}><button type="button" onClick={() => { onPick(id); onClose(); }}>{nameOf.get(id) ?? id}{areas ? <span>: {figureWords(areas, id, !!alreadyLaw)}</span> : null}</button></li>)}</ul>
                 </section>
               );
             })}
@@ -131,7 +129,7 @@ export function FindDialog({ open, onClose, areas, names, onPick, levelLabel, ti
         )}
         <ul className="hero-find-list" id="find-list">
           {list.map((n) => {
-            const fig = areas ? figureWords(areas, n.id) : "";
+            const fig = areas ? figureWords(areas, n.id, !!alreadyLaw) : "";
             return <li key={n.id}><button type="button" onClick={() => { onPick(n.id); onClose(); }}>{n.name}<span>{fig}</span></button></li>;
           })}
         </ul>

@@ -53,7 +53,25 @@ export interface NotModelled {
    * or the rule ("adu_parking", "parking_cap", "parking_none") it contradicts; figureGate pairs it with those clauses. */
   conflicts?: string;
 }
-export interface Mapping { clauseCount: number; proposals: Proposal[]; notModelled: NotModelled[]; /** all unmatched operative clauses (a stored mapping keeps the first ones only) */ notModelledTotal: number }
+export interface Mapping { clauseCount: number; proposals: Proposal[]; notModelled: NotModelled[]; /** all unmatched operative clauses (a stored mapping keeps the first ones only) */ notModelledTotal: number;
+  /** r6fix (D-557): the sentences of the text, section headings aside (absent in stored mappings made before) */
+  sentenceCount?: number;
+  /** r6fix (D-557): every sentence the written rules did not read, in full, in the bill's order: no setting, no note and
+   * no "not counted" line quotes it (a stored mapping keeps the first ones only) */
+  unread?: UnreadSentence[];
+  /** all sentences not read (unread may hold fewer in a stored mapping) */
+  unreadTotal?: number;
+}
+/** r6fix (D-557): a sentence the written rules did not read, quoted in full. */
+export interface UnreadSentence { clause: number; text: string }
+/** r6fix (D-557): the count line above the reading, "Read 35 of 44 sentences." */
+export function readCountLine(m: Pick<Mapping, "sentenceCount" | "unreadTotal" | "unread" | "clauseCount">): string {
+  const total = m.sentenceCount ?? m.clauseCount;
+  const notRead = m.unreadTotal ?? m.unread?.length ?? 0;
+  return `Read ${total - notRead} of ${total} ${total === 1 ? "sentence" : "sentences"}.`;
+}
+export const UNREAD_SENTENCES_HEAD = "Sentences the written rules did not read";
+export const UNREAD_SENTENCES_NOTE = "Each is quoted in full. None of them is counted in any figure here, and none is flagged as a ban, a limit or a requirement: read them yourself, or with counsel.";
 
 const WORDS: Record<string, number> = { zero: 0, no: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10, fourteen: 14, fifteen: 15, twenty: 20, "twenty-five": 25, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, "seventy-five": 75, eighty: 80, ninety: 90, "one hundred": 100, hundred: 100, "one-half": 0.5, "one half": 0.5, half: 0.5, "one-quarter": 0.25, quarter: 0.25, "three-quarters": 0.75, "three-quarter": 0.75 };
 const num = (s: string | undefined): number | null => {
@@ -338,13 +356,21 @@ export function mapBill(text: string): Mapping {
   const proposals: Proposal[] = [];
   const notModelled: NotModelled[] = [];
   let lead = "";
+  let leadAt = -1;
+  // r6fix (D-557): section headings are not sentences; a lead-in counts as read when an item read with it was
+  const headings = new Set<number>();
+  const leadsRead = new Set<number>();
+  const readAt = new Set<number>();
   clauses.forEach((c, i) => {
     let hit = false;
     // a list item continues the lead-in above it ("Accessory dwelling units may be:" then "(1) attached to ..."); any other clause ends it
     const ctx = LIST_ITEM.test(c) && words(lead) <= 20 ? lead : "";
+    const itemOf = LIST_ITEM.test(c) && lead ? leadAt : -1;
     if (!LIST_ITEM.test(c)) lead = "";
+    if (isHeading(c) && !NON_OPERATIVE.test(c)) { headings.add(i); return; }
     // a title, a short title, a summary or a definition changes nothing on its own: not a clause to model or flag
-    if (NON_OPERATIVE.test(c) || isHeading(c)) return;
+    // (r6fix: it is listed with the sentences the rules did not read)
+    if (NON_OPERATIVE.test(c)) return;
     const nm = (why: string, conflicts?: string, group: NotCountedGroup = "no_setting", at?: { index: number; length: number }) =>
       notModelled.push({ clause: i, quote: at ? quoteAround(c, at.index, at.length) : quoteAround(c, 0, 0), why, group, ...(conflicts ? { conflicts } : {}) });
     const adu = ADU_WORDS.test(c) || ADU_WORDS.test(ctx);
@@ -414,7 +440,7 @@ export function mapBill(text: string): Mapping {
     const cov = adu && hit ? COVENANT.exec(c) : null;
     if (cov) nm(COVENANT_WHY, undefined, "no_setting", { index: cov.index, length: cov[0].length });
     // a lead-in to a list commands nothing on its own: its items are read with it
-    if (/:$/.test(c)) lead = c;
+    if (/:$/.test(c)) { lead = c; leadAt = i; }
     if (!hit && LEAD_IN.test(c)) return;
     // reader lane 2: an ADU clause no lever rule reads, sorted by what it is (already in every run, or no setting for it)
     if (!hit && OPERATIVE.test(`${ctx} ${c}`)) {
@@ -429,6 +455,7 @@ export function mapBill(text: string): Mapping {
         break;
       }
     }
+    if (hit) { readAt.add(i); if (itemOf >= 0) leadsRead.add(itemOf); }
     // a parking clause the rules could not classify is never guessed: not modelled
     if (!hit && /\bparking\b/i.test(c) && !OPERATIVE.test(c)) nm("a parking clause the written rules cannot classify as a requirement, a cap or a repeal", undefined, "unread");
     if (!hit && OPERATIVE.test(c)) nm("no written rule matches this clause; the model has no lever for it, or the rules do not read it", undefined, "unread");
@@ -441,7 +468,11 @@ export function mapBill(text: string): Mapping {
     proposals.length = 0;
     proposals.push(...keep);
   }
-  return { clauseCount: clauses.length, proposals, notModelled, notModelledTotal: notModelled.length };
+  // r6fix (D-557): a sentence is read when a setting, a note or a "not counted" line quotes it
+  const read = new Set<number>([...readAt, ...proposals.filter((p) => p.lever || p.note).map((p) => p.clause), ...notModelled.map((n) => n.clause), ...leadsRead]);
+  const unread = clauses.map((text, clause) => ({ clause, text })).filter((x) => !headings.has(x.clause) && !read.has(x.clause));
+  return { clauseCount: clauses.length, proposals, notModelled, notModelledTotal: notModelled.length,
+    sentenceCount: clauses.length - headings.size, unread, unreadTotal: unread.length };
 }
 
 /** The parts the proposals make: one per starting point, its settings as mapped or as the user changed them. */
@@ -629,6 +660,32 @@ export function namedBillDiff(text: string, part: OwnState): { name: string; row
   }));
   return rows.length ? { name, rows } : null;
 }
+/**
+ * r6fix (D-557; senator and house member, round 6): the reviewed bill a pasted text is weighed against, and each lever
+ * whose setting differs: the bill the text names, or else the reviewed bill chosen on the page (the one the card and
+ * the budget panel below describe), when it is of the same kind. Null when there is none, or no setting differs.
+ */
+export function reviewedDiff(text: string | null, part: OwnState, chosen: string | null): { policy: PolicyId; name: string; rows: { label: string; text: string; reviewed: string }[] } | null {
+  const b = baseOf(part.base);
+  const p = POLICY_LEVERS[b.policy];
+  if (!p?.family) return null;
+  const named = text ? billNumbersIn(text) : [];
+  const hit = STORED_BILLS.find(([pol, name]) => named.includes(name) && POLICY_LEVERS[pol]?.family === p.family)
+    ?? STORED_BILLS.find(([pol]) => pol === chosen && POLICY_LEVERS[pol]?.family === p.family);
+  if (!hit) return null;
+  const [pol, name] = hit;
+  const eff = effectiveSettings(b.policy, part.user) as Record<string, unknown>;
+  const rev = effectiveSettings(pol, {}) as Record<string, unknown>;
+  const rows = [...new Set([...p.levers, ...POLICY_LEVERS[pol]!.levers])].filter((k) => eff[k] !== rev[k]).map((k) => ({
+    label: LEVER_GROUPS.find((d) => d.control?.lever === k)?.label ?? k, text: lowerFirst(settingText(k, eff[k])), reviewed: lowerFirst(settingText(k, rev[k])),
+  }));
+  return rows.length ? { policy: pol, name, rows } : null;
+}
+/** r6fix (D-557): the one line above both figures, "Differs from HB 2186 as reviewed on: ... This text: 7,100; the bill as reviewed: 7,500." */
+export const differsLine = (d: { name: string; rows: { label: string; text: string; reviewed: string }[] }, mine: string | null, reviewed: string | null): string =>
+  `Differs from ${d.name} as reviewed on: ${d.rows.map((r) => `${lowerFirst(r.label.replace(/\s*\([^)]*\)$/, ""))} (this text: ${r.text}; as reviewed: ${r.reviewed})`).join("; ")}.`
+  + (mine && reviewed ? ` This text: ${mine}; the bill as reviewed: ${reviewed}.` : "")
+  + ` The card and the budget panel further down describe ${d.name} as reviewed, not this text.`;
 /** "Local rules" reads "local rules" inside a sentence; "ADUs" or "HB 2186" keep their capitals. */
 const lowerFirst = (t: string): string => (/^[A-Z][a-z]/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
 const PLACES = ["", "one place", "two places", "three places", "four places", "five places"];

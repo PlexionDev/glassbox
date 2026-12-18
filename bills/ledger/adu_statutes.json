@@ -2,10 +2,10 @@
  "schema_version": 1,
  "decision": "D-556",
  "as_of": "2026-12-16",
- "what": "Statewide ADU statute audit (judging round 5, urban economist defect 1). For each state checked: whether a statewide statute already requires ADUs to be allowed by right or nearly so, its citation and the recorded source it was confirmed from. The ADU benchmark result is credited with a state's ADU law only where the run carries the state's current-law ADU path (cli/run.ts ADU_CURRENT_LAW, D-052; the run's adu_benchmark block has current_law_alone_five_year). Today that is New Hampshire alone. Every other state listed here as by_right or partial gets a plain note on its ADU card that the figure does not take the law into account (app/scripts/build-bundles.ts alreadyLaw; tests/app/adu-statute-credit.test.ts). Crediting another state needs new state parameters in the model, which is stopped; it is listed as a next step, to be tested before adoption.",
+ "what": "Statewide ADU statute audit (judging round 5, urban economist defect 1; Utah and DC added from the project's own test record, round 6, D-557). For each state checked: whether a statewide statute already requires ADUs to be allowed by right or nearly so, its citation and the recorded source it was confirmed from. The ADU benchmark result is credited with a state's ADU law only where the run carries the state's current-law ADU path (cli/run.ts ADU_CURRENT_LAW, D-052; the run's adu_benchmark block has current_law_alone_five_year). Today that is New Hampshire alone. Every other state listed here as by_right or partial gets a plain note on its ADU card that the figure does not take the law into account (app/scripts/build-bundles.ts alreadyLaw; tests/app/adu-statute-credit.test.ts). Crediting another state needs new state parameters in the model, which is stopped; it is listed as a next step, to be tested before adoption.",
  "statuses": {
   "by_right": "a statewide statute requires ADUs to be allowed by right, or nearly so, across most of the state's single-family lots",
-  "partial": "a statute requires ADUs by right or by administrative approval in part of the state only (named places)",
+  "partial": "a statute requires ADUs by right or by administrative approval in part of the state only (named places), or for some kinds of ADU only (for example ADUs inside the house)",
   "left": "a statute exists but is too narrow, not by right, or its source is not confirmed; the card is unchanged and the reason is given",
   "none_found": "no statewide ADU statute found in the recorded screen"
  },
@@ -206,12 +206,31 @@
    }
   },
   "UT": {
-   "status": "left",
-   "reason": "No Utah legislature host is registered with the access guard, so no statute text was read and no statewide ADU rule is confirmed. Source not confirmed; the card is unchanged.",
-   "citation": null,
+   "status": "partial",
+   "allows": "requires towns to allow an ADU inside a single-family home (an internal ADU), though not the detached ADUs this reform also allows",
+   "citation": "Utah HB 82, 2021",
+   "credited": false,
    "source": {
-    "kind": "none",
-    "text": "not read: no registered host for le.utah.gov in pipeline/law/sources.json"
+    "kind": "test record",
+    "path": "validation/protocol_v2.json",
+    "id": "ut_hb82_2021",
+    "record_text": "Utah HB 82 internal ADUs",
+    "shown_as": "Utah ADU law, 2021 (/methods/ and the test record, app/public/bundles/evidence.json)",
+    "text": "statute text not read: no registered host for le.utah.gov in pipeline/law/sources.json; the status rests on the project's own record of the held-out Utah case"
+   }
+  },
+  "DC": {
+   "status": "by_right",
+   "allows": "allows accessory apartments by right in its residential zones, under its 2016 zoning regulations",
+   "citation": "District of Columbia Zoning Regulations of 2016, Zoning Commission Order 08-06A, effective September 6, 2016",
+   "credited": false,
+   "source": {
+    "kind": "test record",
+    "path": "validation/episode_search/search_registration.json",
+    "id": "dc_zr16_accessory_apartments_2016",
+    "record_text": "District of Columbia Zoning Regulations of 2016 (Zoning Commission Order 08-06A): accessory apartments by right in residential zones; effective 2016-09-06",
+    "shown_as": "Washington, DC ADU rules, 2016 (/methods/ and the test record, app/public/bundles/evidence.json)",
+    "text": "regulation text not read: no District of Columbia zoning host is registered with the access guard; the status rests on the project's own record of the held-out DC case"
    }
   }
  }

@@ -117,7 +117,8 @@ export const HELD_OUT_GROUP = "Held out or blind only (not used in tuning)";
 export function heldOutLine(f: EvidenceFile | null): string | null {
   const g = f?.calibration.groups.find((x) => x.label === HELD_OUT_GROUP);
   if (!g) return null;
-  return `On the ${g.cases} past reforms held out of tuning or forecast blind, the reform part of the range beat the model's own no-reform range in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range} (methods page, pooled calibration).`;
+  // r6fix (D-557; funder, senator and house member, round 6): plain words, the same figures read live from the record
+  return `Track record: in ${g.cases} past reforms kept out of the model's tuning, its estimate of what the reform added did better than simply assuming the reform changed nothing in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range === g.cases ? "them" : `the ${g.compared_with_no_reform_range} that could be compared`}.`;
 }
 
 export function trackSentence(f: EvidenceFile, mechanism: string): string {

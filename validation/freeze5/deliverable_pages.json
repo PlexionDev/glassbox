@@ -12,8 +12,8 @@
  "deliverables": {
   "overview": {
    "source": "docs/MODEL_ASSUMPTIONS_OVERVIEW.md",
-   "source_sha256": "0a8915b4fe778c0d2634811f6add208950463ab7a6dc1fd1e48b3ccf60fc5575",
-   "pages": 24,
+   "source_sha256": "c3179991efb108a7d308f34152581441552d5e1e1502b1caca8862ca40c69ab8",
+   "pages": 25,
    "limit": 25,
    "within_limit": true
   },
@@ -28,42 +28,42 @@
  "one_page_documents": {
   "hearing-card-hb2186": {
    "source": "docs/generated/hearing-cards/hb2186.html",
-   "source_sha256": "55207b9342bc78f8b9137d6d161529144c496e61eab5a9ecc1fad9141dad12cc",
+   "source_sha256": "8ad4298f44e821960a462b14f9cc4764ab767ca58aec4296bcbd075369d661cc",
    "pages": 1,
    "limit": 1,
    "within_limit": true
   },
   "hearing-card-sb1346": {
    "source": "docs/generated/hearing-cards/sb1346.html",
-   "source_sha256": "567c52cc1551afef328b1836946c6f82cce93b11375ded71018d6ff080686201",
+   "source_sha256": "907ab806103ded5045612d641d84d5afd92b3c322247cd2105c38f7dedc020d3",
    "pages": 1,
    "limit": 1,
    "within_limit": true
   },
   "hearing-card-hb2185": {
    "source": "docs/generated/hearing-cards/hb2185.html",
-   "source_sha256": "b91c3c5738ddbf4af945667ec877fceebbfcc329044c202689ea5a4169644f39",
+   "source_sha256": "7abd70c294e5cc9abebfde23b2ccd673d54a1cb965adb278671dc385ce7daf6a",
    "pages": 1,
    "limit": 1,
    "within_limit": true
   },
   "hearing-card-hb2155": {
    "source": "docs/generated/hearing-cards/hb2155.html",
-   "source_sha256": "f515022014e42bcd080b6d05e83ee04f3688888dcc6411943a98d92390ffda37",
+   "source_sha256": "5a7c9325b6a9a0521d3d24f3f2f3fa5c812cbff739d287f8a9d9fc3f08d849ee",
    "pages": 1,
    "limit": 1,
    "within_limit": true
   },
   "legislator-table": {
    "source": "docs/generated/legislator-comparison/legislator-table.html",
-   "source_sha256": "9e3ec84f78027bf975bf21e4b5d3902c144f9acaf12f87482f20e4e2ed2aaf14",
+   "source_sha256": "e58beaff4c9d666e70006171921c0227b6fa361bbec75ceedf7906112180ac42",
    "pages": 1,
    "limit": 1,
    "within_limit": true
   }
  },
  "anchored_numbers": {
-  "total": 6199202,
+  "total": 6199205,
   "files": 641,
   "pdfs": 86,
   "problems": 0,
@@ -72,7 +72,7 @@
    "answer_bundle_problems": 97218,
    "combos_problems": 10563,
    "display_figures_problems": 31,
-   "documents": 2460,
+   "documents": 2463,
    "fiscal_bundle_problems": 5102583,
    "generated": 32521,
    "hero_problems": 753,

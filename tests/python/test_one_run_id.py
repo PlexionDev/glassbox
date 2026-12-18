@@ -125,3 +125,36 @@ def test_each_bill_and_current_law_has_one_id_across_surfaces():
     for k, v in shown.items():
         assert v not in COPIES, k
         assert v in known, f"{k}: run {v} has no provenance record a reader can open"
+
+
+DATA_PATH = re.compile(r'data-path="([^"]*)"')
+
+
+def test_no_document_source_tag_names_a_committed_copy_id():
+    """r6fix (D-557; urban economist, round 6): the hidden source tags too. A figure's data-path in the Overview, the
+    legislator table, the briefs and the hearing cards points at the tool's own run record (provenance.json
+    /runs/<id>/run_id), never at a committed copy's ID."""
+    files = [f for f in tracked("docs/generated", *DOCS) if f.endswith((".md", ".html"))]
+    assert "docs/generated/legislator-comparison/legislator-table.md" in files
+    bad = []
+    for rel in files:
+        for m in DATA_PATH.finditer((ROOT / rel).read_text(errors="ignore")):
+            for c in ID.finditer(m.group(1)):
+                if c.group(0) in COPIES:
+                    bad.append(f"{rel}: data-path {m.group(1)}")
+    assert not bad, "\n".join(bad[:30])
+
+
+# run IDs that are no longer any surface's: the README once explained run IDs with them (econometrician, round 6)
+RETIRED = {"c5abf58fb399", "746410975399"}
+
+
+def test_readme_prose_names_only_current_run_ids():
+    """r6fix (D-557): every 12-hex run ID the README's prose names is a run the provenance bundle records."""
+    prov = json.loads((ROOT / "app/public/bundles/provenance.json").read_text())
+    known = set(prov["runs"]) | {e["run_id"] for e in IDS.values()}
+    text = visible((ROOT / "README.md").read_text())
+    named = set(re.findall(r"`([0-9a-f]{12})`", text))
+    assert not (named & RETIRED), sorted(named & RETIRED)
+    assert not (named - known), sorted(named - known)
+    assert "d424139f12b9" in named, "the run ID paragraph names Pennsylvania's current-law run"
