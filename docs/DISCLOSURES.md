@@ -8,7 +8,7 @@ with the challenge's open-source and downstream-use requirements.
 
 Records are cited by name, never by number. A decision record is a row of [DECISIONS.md](DECISIONS.md); an experiment or test record is a row of [EXPERIMENTS.md](EXPERIMENTS.md) (generated from validation/experiments.json); a Rules Gate check is a row of [RULES-GATE.md](../RULES-GATE.md).
 
-> **Status (2026-12-16):** submission draft for model version 6 (`freeze-6`, the version the web app names; the tag is cut at submission). The repository is private today and is made public at submission. The AI tools, plan terms, services and dependencies below are those in use as of this status.
+> **Status (2026-12-16):** submission draft for model version 6 (`freeze-6`, the version the web app names; the tag is cut at submission). The repository is private today and is made public at submission. With it, the locked test set is published, including the ADU uptake hold-out list that every run reads. The set was sealed while the model was built and tested; its ADU test has been scored once and its result is recorded, and the model is frozen. Publishing it lets anyone rebuild every published run, and those counties can no longer serve as a blind test (decision record "ADU hold-out list published with the repository"). The AI tools, plan terms, services and dependencies below are those in use as of this status.
 
 # AI-Assisted Code Generation
 
