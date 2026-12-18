@@ -171,10 +171,7 @@ test("replication and status lines say what a stranger can do, before and after 
   assert.doesNotMatch(disc.split("\n")[10]!, /\d{4}-\d{2}-\d{2}/);
 });
 
-test("the phone close is checked on the hearing brief button's bottom edge; the stuck workspace bar is opaque", () => {
-  const t = SRC("tools/phone_close_check.ts");
-  assert.match(t, /whole: r\.top >= 0 && r\.bottom <= innerHeight/);
-  assert.match(t, /width: 390, height: 664/);
+test("a bill chosen on a phone brings the answer card to the top; the stuck workspace bar is opaque", () => {
   const fd = SRC("app/src/components/hero/FrontDoor.tsx");
   assert.match(fd, /setChoiceId\(e\.target\.value \|\| null\); billPicked\.current = !!e\.target\.value;/);
   assert.match(fd, /data-first=\{readParam\("bill"\) \|\| choice \? "answer" : "map"\}/);

@@ -798,7 +798,7 @@ export function FrontDoor() {
     if (wide()) return; // on a wide screen the card is already beside the map, in view
     // r7fix (house member, round 7): on a phone the answer card comes to the top once a bill is chosen, by a shared link
     // (at once, so the first screen is the card every time) or in the Bill or reform list, so the hearing brief button
-    // sits whole on the screen (tools/phone_close_check.ts tests its bottom edge)
+    // sits whole on the screen
     document.querySelector(".hero-stage .hero-panel")?.scrollIntoView({ block: "start", behavior: viaLink || reduced() ? "auto" : "smooth" });
   }, [panelShown, answer]);
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
