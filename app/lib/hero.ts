@@ -162,7 +162,11 @@ export function coverageLine(sc: ScorecardLike | null): string | null {
     const inside = fig("/county/arms/freeze3/coverage80");
     if (!inside) continue;
     const n = fig("/rows/county"), months = fig("/month");
-    return `Measured so far: ${inside} of ${n ?? "the"} counties scored${months ? ` over the first ${months} months of this year` : ""} fell inside the published county ranges (test record result: ${t.result.text}).`;
+    const what = `Measured so far: ${inside} of ${n ?? "the"} counties scored${months ? ` over the first ${months} months of this year` : ""} fell inside the published county ranges`;
+    // r7fix (senator, rounds 5 to 7: the bare result read like a pass): the plain reason, from the result's own protocol
+    // note (validation/accuracy/e189_result.json readings.protocol_v2_why: one period, below the minimum counts)
+    if (t.result.text === "Not enough evidence") return `${what}, but the test record calls this not enough evidence: part of one year is a single period, its rule needs at least three periods before it judges the ranges, and more years of permits scored against their ranges would settle it.`;
+    return `${what} (test record result: ${t.result.text}).`;
   }
   return null;
 }

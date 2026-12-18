@@ -158,7 +158,7 @@ test("5. New Hampshire's ADU result says first that ADUs are already state law",
   assert.match(adu.already_law ?? "", /^Read this first: New Hampshire already has this rule in state law \(RSA 674:71 to 674:73\)/);
   for (const s of STATES) for (const c of answers[s]!.choices) if (!(s === "nh" && c.id === adu.id)) assert.ok(!c.already_law, `${s} ${c.id}`);
   const card = read("app/src/components/AnswerCard.tsx");
-  assert.ok(card.indexOf("choice.already_law &&") < card.indexOf("<ResultLabel label={resultLabel(choice, adu)} />"));
+  assert.ok(card.indexOf("choice.already_law &&") < card.indexOf("<ResultLabel label={resultLabel(choice, adu)}"));
   assert.ok(heroAnswer(answers.nh!, adu, "typical")!.already);
 });
 

@@ -16,7 +16,9 @@ export interface StoredBillText { policy: string; number: string; pn: string; so
   /** the session the printing belongs to ("2025 to 2026"): a printer's number is unique within a session only */
   session?: string;
   /** Paul's ruling (bills/rules status.outcome): "died at the end of the 2025 to 2026 session; analyzed as a proposal" */
-  outcome: string | null }
+  outcome: string | null;
+  /** r7fix: the first 16 hex digits of the SHA-256 of each normalized sentence of the printing (nearStoredBill) */
+  sentences?: string[] }
 export interface BillTextsFile { about: string; normalization: string; bills: StoredBillText[] }
 
 const NUMBER_PHRASE = /\b(?:house|senate)\s+bill\s+(?:no\.?\s*|number\s+)?(\d{1,5})\b|\b([hs])\.?\s?b\.?\s?(?:no\.?\s*)?(\d{1,5})\b/gi;
@@ -71,16 +73,19 @@ export function stripMarginNumbers(lines: string[]): string[] {
 }
 
 export function normalizeBillText(text: string): string {
+  return keepCase(text).toLowerCase();
+}
+/** normalizeBillText before lowercasing (lowercasing last gives the same result): the form a differing sentence is quoted in. */
+function keepCase(text: string, quote = false): string {
   const lines = text.normalize("NFKC").replace(/\r/g, "").split("\n")
     .map((l) => l.replace(/^\s*p\d+\s+l\d+:\s?/, "").replace(PDF_FOOTER, " ").replace(PRINT_MARKUP, " "));
   return stripMarginNumbers(lines).join("\n")
     // a word broken at a line wrap ("dwell-" then "ing"), then any hyphen inside a word: formatting, not wording
-    .replace(/(\p{L})-[ \t]*\n\s*(\p{L})/gu, "$1$2")
-    .replace(/(\p{L})-(\p{L})/gu, "$1$2")
+    .replace(/(\p{L})-[ \t]*\n\s*(\p{L})/gu, quote ? "$1-$2" : "$1$2")
+    .replace(/(\p{L})-(\p{L})/gu, quote ? "$1-$2" : "$1$2")
     .replace(NUMBER_PHRASE, " ")
     .replace(PN_PHRASE, " ")
     .replace(/[‘’]/g, "'").replace(/[“”]/g, "\"").replace(/[‐-―]/g, "-")
-    .toLowerCase()
     .replace(/\s+/g, " ")
     // reader lane 2: a space before punctuation ("6303 . Application") and the punctuation a removed number phrase leaves at
     // the start ("HB 2186, Printer's No. 3373" then the text) are spacing, not wording
@@ -122,6 +127,56 @@ export function namedStoredBill(text: string, f: BillTextsFile | null): { bill: 
   const inSession = years.length === 0 || years.some((y) => (bill.session ?? "").includes(String(y)));
   return { bill, printing: pns.includes(bill.pn) && inSession };
 }
+
+/**
+ * r7fix (judging panel round 7): a text pasted without its bill number and without a bill chosen on the page is still
+ * weighed against the reviewed bill it is a near copy of. Sentences are the normalized text split after a full stop or
+ * semicolon; bill_texts.json holds a short hash of each reviewed printing's sentences (no bill text is copied into the
+ * app). A text is a near copy when it holds at least NEAR_SHARE of a reviewed printing's distinct sentences.
+ */
+export const NEAR_SHARE = 0.85;
+const sentencesOf = (t: string): string[] => t.split(/(?<=[.;])\s+/).map((x) => x.trim()).filter((x) => /\p{L}/u.test(x));
+/** The hash bill_texts.json stores for one normalized sentence: the first 16 hex digits of its SHA-256. */
+export const sentenceKey = async (s: string): Promise<string> => (await sha256Hex(s.toLowerCase())).slice(0, 16);
+/** The normalized sentences of a text, each with its key and its wording before lowercasing (for quoting). */
+export const sentenceTexts = (text: string): string[] => sentencesOf(keepCase(text));
+/** Each sentence's key, and its wording for quoting: before lowercasing, with the bill's own hyphens kept. */
+export async function sentenceKeys(text: string): Promise<{ key: string; text: string }[]> {
+  const shown = sentencesOf(keepCase(text, true));
+  return Promise.all(sentenceTexts(text).map(async (t, i) => ({ key: await sentenceKey(t), text: shown[i] ?? t })));
+}
+export interface NearBill { bill: StoredBillText; found: number; total: number; differing: string[] }
+/**
+ * The reviewed printing this text is a near copy of, or null: the one whose distinct sentences it holds the largest
+ * share of, at least NEAR_SHARE; never one whose number the text does not name when it names another bill instead.
+ * differing: the text's own sentences that are not in that printing, as written (before lowercasing).
+ */
+export async function nearStoredBill(text: string, f: BillTextsFile | null): Promise<NearBill | null> {
+  if (!f || !text.trim()) return null;
+  const mine = await sentenceKeys(text);
+  const keys = new Set(mine.map((m) => m.key));
+  const named = billNumbersIn(text);
+  let best: NearBill | null = null;
+  for (const b of f.bills) {
+    if (!b.sentences?.length || (named.length > 0 && !named.includes(b.number))) continue;
+    const theirs = new Set(b.sentences);
+    const found = [...theirs].filter((k) => keys.has(k)).length;
+    if (found / theirs.size < NEAR_SHARE || (best && found / theirs.size <= best.found / best.total)) continue;
+    best = { bill: b, found, total: theirs.size, differing: mine.filter((m) => !theirs.has(m.key)).map((m) => m.text) };
+  }
+  return best;
+}
+/** Said above a near copy of a reviewed printing that names no bill number. */
+export const nearBillLine = (n: NearBill): string =>
+  `This text holds ${n.found} of the ${n.total} sentences of ${n.bill.number} as reviewed by Glassbox (Printer's No. ${n.bill.pn}), but it is not that printing word for word, so what follows is the written rules' reading of this text. The line above its figure says where it differs from ${n.bill.number} as reviewed.`;
+/**
+ * The line above both figures when a near copy's settings are the same as the reviewed bill's but its wording is not:
+ * each sentence of the text that is not in the reviewed printing, quoted, then both figures.
+ */
+export const wordingDiffLine = (name: string, differing: string[], mine: string | null, reviewed: string | null, cardBelow = true): string =>
+  `Differs from ${name} as reviewed on: the wording of ${differing.length === 1 ? "one sentence" : `${differing.length} sentences`} (${differing.map((d) => `"${d}"`).join("; ")}). The settings read from this text are the same as ${name}'s as encoded.`
+  + (mine && reviewed ? ` This text: ${mine}; the bill as reviewed: ${reviewed}.` : "")
+  + (cardBelow ? ` The card and the budget panel further down describe ${name} as reviewed, not this text.` : "");
 
 /** Said above a reviewed bill's own text: it matches the printing Glassbox reviewed, and the figure is that bill's own. */
 export const sameBillLine = (b: Pick<StoredBillText, "number" | "pn" | "session">): string =>

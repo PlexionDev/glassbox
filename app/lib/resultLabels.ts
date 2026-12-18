@@ -105,6 +105,19 @@ export function leadChoice<T extends Kind & Pick<Choice, "kind"> & Partial<Pick<
 
 /** Search lane: a label's first sentence and the rest (a stop followed by a space and a capital, so "0.69" does not
  *  split). ResultLabel.tsx shows the first and, on a narrow screen, keeps the rest behind "Why?"; the words are unchanged. */
+/**
+ * r7fix (judging panel round 7: the law note, "likely high" and the track record stacked above the number): a state ADU
+ * law the run does not take into account (build-bundles alreadyLaw, not credited) is folded into the "likely high"
+ * label. overstates: the note's second sentence, naming the state's law in place of "that law", shown beside the label's
+ * first sentence; law: the note's first sentence (the law and its citation), behind the label's "Why?" with the rest.
+ * Null for any other note (New Hampshire's credited law keeps its own line first).
+ */
+const NOT_TAKEN = /^Read this first: (.+)\. (This figure does not take (that law|those laws) into account, so it (?:likely overstates|may overstate) the homes this reform would add in (.+)\.)$/;
+export function foldedLaw(note: string | null | undefined): { law: string; overstates: string } | null {
+  const m = NOT_TAKEN.exec(note ?? "");
+  if (!m) return null;
+  return { law: `${m[1]}.`, overstates: m[2]!.replace(m[3]!, `${m[4]}'s ADU ${m[3] === "those laws" ? "laws" : "law"}`) };
+}
 export function splitLabel(text: string): [string, string] {
   const m = /^(.+?\.)\s+(?=[A-Z])([\s\S]+)$/.exec(text);
   return m ? [m[1]!, m[2]!] : [text, ""];

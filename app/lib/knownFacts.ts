@@ -215,6 +215,12 @@ function reformTrack(t: Exclude<TrackFacts, { kind: "baseline" }>, names: boolea
   return n === 1 ? fill(TRACK_WORDS.open_one, { cases }) : fill(TRACK_WORDS.open, { n: countWord(n), cases });
 }
 
+/**
+ * r7fix (judging panel round 7: one ADU card gave two track records): where the result label carries the held-out
+ * track-record line (the ADU "likely high" label, components/ResultLabel.tsx carriesHeldOut), the card's own lines leave
+ * out their track line, which names the past reforms the ADU rule was tuned on, so a card gives one track record.
+ */
+export const withoutTrack = (f: KnownFactsView): KnownFactsView => ({ ...f, lines: f.lines.filter((l) => l.key !== "track") });
 /** The three lines, in order. */
 export function factLines(range: Pick<Quant, "p10" | "p90">, data: string, track: string): KnownFactsView {
   return { lines: [

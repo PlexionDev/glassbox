@@ -27,7 +27,7 @@ import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, type Demoted } from "../..
 import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
-import { matchStoredBill, namedBillLine, namedStoredBill, outcomeLine, sameBillLine, type BillTextsFile, type StoredBillText } from "../../lib/billText.ts";
+import { matchStoredBill, namedBillLine, namedStoredBill, nearBillLine, nearStoredBill, outcomeLine, sameBillLine, wordingDiffLine, type BillTextsFile, type NearBill, type StoredBillText } from "../../lib/billText.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
 
@@ -87,7 +87,7 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
 /** A figure and its range in short: "7,100 (3,700 to 12,900)". */
 const qShort = (q: readonly number[]): string => `${formatCount(q[1]!)} (${formatCount(q[0]!)} to ${formatCount(q[2]!)})`;
 
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null, reviewNote = null, chosen = null }: {
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null, reviewNote = null, chosen = null, near = null }: {
   f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
   /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
   sameBill?: string | null;
@@ -101,6 +101,8 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   reviewNote?: string | null;
   /** r6fix: the reviewed bill chosen on the page (its card and budget panel are below): a text that differs from it says where, with both figures */
   chosen?: string | null;
+  /** r7fix: the reviewed printing the pasted text is a near copy of (most of its sentences word for word), with the text's sentences not in it */
+  near?: { policy: string; name: string; differing: string[] } | null;
 }) {
   const label = mappedLabel(edits);
   const gate = figureGate(mapping, edits, f);
@@ -207,10 +209,15 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
                 {!lead && p.base !== "lots" && <p className="ws-note">{SCENARIO_NOTE}</p>}
                 {(() => {
                   // r6fix (D-557): one line above both figures, naming each setting that differs from the reviewed bill
-                  const d = sameBill === null && !sameAs(p) ? reviewedDiff(pastedText, p, chosen) : null;
+                  const d = sameBill === null && !sameAs(p) ? reviewedDiff(pastedText, p, near?.policy ?? chosen) : null;
+                  // r7fix: a near copy whose settings equal the bill's as encoded still says which sentences differ, with both figures
+                  if (!d && near && sameAs(p) === near.name && near.differing.length > 0) {
+                    const rev = published ? publishedResult(published, near.policy as Parameters<typeof publishedResult>[1], near.name, geo, areaName)?.figure : null;
+                    return <p className="ws-caveat upl-differs" data-differs-from={near.policy} data-wording-differs={near.differing.length}>{wordingDiffLine(near.name, near.differing, r.figure ? qShort(r.figure.q) : null, rev ? qShort(rev.q) : null, near.policy === chosen)}</p>;
+                  }
                   if (!d) return null;
                   const rev = published ? publishedResult(published, d.policy, d.name, geo, areaName)?.figure : null;
-                  return <p className="ws-caveat upl-differs" data-differs-from={d.policy} data-named-differs={d.name}>{differsLine(d, r.figure ? qShort(r.figure.q) : null, rev ? qShort(rev.q) : null)}</p>;
+                  return <p className="ws-caveat upl-differs" data-differs-from={d.policy} data-named-differs={d.name}>{differsLine(d, r.figure ? qShort(r.figure.q) : null, rev ? qShort(rev.q) : null, d.policy === chosen)}</p>;
                 })()}
                 {partial && <p className="ws-badge ws-badge-yours" data-partial-label="1">{i === 0 ? PARTIAL_LABEL : `${PARTIAL_LABEL.replace(/below$/, "under the first figure")}`}</p>}
                 <ResultBox r={r} labelOverride={r.kind === "approximate" ? `${label} (approximate)` : label}
@@ -338,6 +345,8 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
 }) {
   const [texts, setTexts] = useState<BillTextsFile | null>(null);
   const [same, setSame] = useState<StoredBillText | null>(null);
+  // r7fix: the reviewed printing a text is a near copy of, found by its sentences when the text names no bill number
+  const [near, setNear] = useState<NearBill | null>(null);
   const latest = useRef("");
   useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => setTexts(x as BillTextsFile)).catch(() => setTexts(null)); }, [base]);
   // a text pasted before the stored texts loaded is checked again once they are here (else a stored bill's own text
@@ -346,11 +355,14 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
     const t = latest.current;
     if (!texts || !t.trim()) return;
     void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
+    void nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null));
   }, [texts]);
   const read = (t: string, n: string) => {
     latest.current = t;
     setSame(null);
+    setNear(null);
     if (t.trim()) void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
+    if (t.trim()) void nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null));
     if (!t.trim()) { onChange(null); return; }
     const mapping = mapBill(t);
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
@@ -358,11 +370,14 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
   const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
   // reader lane 2: a text that names a reviewed bill without being its printing word for word is never called "not reviewed"
   const named = value && !same ? namedStoredBill(value.text ?? "", texts) : null;
+  // r7fix (judging panel round 7): a near copy of a reviewed printing that names no bill number is weighed against that bill
+  const nearBy = value && !same && !named && near ? near : null;
+  const notWord = named?.bill.number ?? nearBy?.bill.number;
   const adu = useLockedAdu();
   return (
     <div className="upl" data-bill-upload="1">
       <p className="ws-note">Paste a bill's text or load a plain text file (PDF files cannot be read here: copy the text out of the PDF and paste it). It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
-      <BillInput onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); onChange(null); }} />
+      <BillInput onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); setNear(null); onChange(null); }} />
       {value && same && (
         <div className="upl-same" data-same-bill={same.policy}>
           <p className="own-figure" data-matches-reviewed={same.policy}>{sameBillLine(same)}</p>
@@ -384,8 +399,10 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
         </details>
         : <>
         {named && <p className="ws-caveat" data-names-reviewed={named.bill.policy}>{namedBillLine(named.bill, named.printing)}</p>}
-        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null} published={published} pastedText={value.text ?? null} chosen={chosen}
-          reviewNote={named ? `This text is not ${named.bill.number}'s reviewed printing word for word, so this reading is the written rules' own.` : null}
+        {nearBy && <p className="ws-caveat" data-near-reviewed={nearBy.bill.policy}>{nearBillLine(nearBy)}</p>}
+        <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null} published={published} pastedText={value.text ?? null}
+          chosen={chosen} near={nearBy ? { policy: nearBy.bill.policy, name: nearBy.bill.number, differing: nearBy.differing } : null}
+          reviewNote={notWord ? `This text is not ${notWord}'s reviewed printing word for word, so this reading is the written rules' own.` : null}
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </>)}
     </div>

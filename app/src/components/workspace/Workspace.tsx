@@ -35,7 +35,7 @@ import { MEDIANS_NOTE, answerLine, knownPlain, workspaceCaveats } from "../../..
 import { KnownFacts } from "../KnownFacts.tsx";
 import { backtests, bustCoverage, censusBasis, lowerEstimates, parseDisplayFigures, stateCoverage, type DisplayFiguresFile } from "../../../lib/displayFigures.ts";
 import { BustCoverage, LowerEstimates, useLockedAdu } from "./RangeContext.tsx";
-import { ResultLabel } from "../ResultLabel.tsx";
+import { ResultLabel, carriesHeldOut, lawFolds } from "../ResultLabel.tsx";
 import { SCENARIO_NOTE, isDemoted, resultLabel as plainLabel } from "../../../lib/resultLabels.ts";
 import { CaveatLine } from "./CaveatLine.tsx";
 import { DOC_KINDS } from "../../../lib/outputs/generate.ts";
@@ -553,8 +553,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <p className="answer-scenario" data-scenario="true">{SCENARIO_NOTE}</p>
           <p className="ws-answer-scenario" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></p>
         </> : <>
-          {choice?.already_law && view.geo.kind === "state" && !yours && <p className="ws-note" data-already-law="1">{choice.already_law}</p>}
-          {choice && <ResultLabel label={plainLabel(choice, adu)} />}
+          {choice?.already_law && view.geo.kind === "state" && !yours && !lawFolds(plainLabel(choice, adu), choice.already_law) && <p className="ws-note" data-already-law="1">{choice.already_law}</p>}
+          {choice && <ResultLabel label={plainLabel(choice, adu)} law={view.geo.kind === "state" && !yours ? choice.already_law : null} />}
           <h1 id="ws-answer-title" className="ws-h1 ws-answer-line" aria-live="polite" aria-atomic="true"><span className="ws-fig" title={namedCodes(answerSrc)} data-src={answerSrc}>{answer}</span></h1>
         </>}
         <CaveatLine set={caveatsHere} where="answer" />
@@ -564,7 +564,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         {(addedQ || (!choice && currentQ)) && !reach && <BustCoverage line={stateCov} />}
         <div className="ws-answer-meta">
           {badge}{backToOfficial}
-          {knownLines && <KnownFacts facts={knownLines.facts} note={knownLines.note} className="ws-conf" />}
+          {knownLines && <KnownFacts facts={knownLines.facts} note={knownLines.note} className="ws-conf" heldOut={!demoted && !!choice && carriesHeldOut(plainLabel(choice, adu))} />}
           {knownLines?.facts && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
         {districtNote && <p className="ws-note">{districtNote}</p>}

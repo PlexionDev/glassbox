@@ -17,6 +17,12 @@ body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); backgro
 .ws { min-height: 100vh; padding: 16px 20px 32px; --ws-bar-clearance: 150px; }
 html { scroll-padding-top: 150px; }
 .ws-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; background: var(--hero-card); border-radius: var(--hero-radius-card); box-shadow: var(--hero-card-shadow); padding: 14px 20px; position: sticky; top: 10px; z-index: 5; }
+/* r7fix (senator, round 7: at 1440 px the bill status line showed through the stuck bar and in the gap above it): the
+ * bar is opaque and sticks flush to the top of the window, so nothing scrolls behind or above it */
+@media (min-width: 981px) {
+  .ws-bar { background: var(--hero-panel-bg); top: 0; border-radius: 0; }
+}
+
 .ws-logo { width: 160px; height: 42px; margin-right: auto; align-self: center; background: image-set(url("./assets/glassbox-logo-bar-1x.png") 1x, url("./assets/glassbox-logo-bar-2x.png") 2x) left center / contain no-repeat; }
 /* D-453: plain links to the rest of the site above the question bar (the D-436 site menu is gone) */
 .ws-site-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 4px 12px; font-size: 14px; }

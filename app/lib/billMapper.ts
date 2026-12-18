@@ -682,10 +682,11 @@ export function reviewedDiff(text: string | null, part: OwnState, chosen: string
   return rows.length ? { policy: pol, name, rows } : null;
 }
 /** r6fix (D-557): the one line above both figures, "Differs from HB 2186 as reviewed on: ... This text: 7,100; the bill as reviewed: 7,500." */
-export const differsLine = (d: { name: string; rows: { label: string; text: string; reviewed: string }[] }, mine: string | null, reviewed: string | null): string =>
+export const differsLine = (d: { name: string; rows: { label: string; text: string; reviewed: string }[] }, mine: string | null, reviewed: string | null, cardBelow = true): string =>
   `Differs from ${d.name} as reviewed on: ${d.rows.map((r) => `${lowerFirst(r.label.replace(/\s*\([^)]*\)$/, ""))} (this text: ${r.text}; as reviewed: ${r.reviewed})`).join("; ")}.`
   + (mine && reviewed ? ` This text: ${mine}; the bill as reviewed: ${reviewed}.` : "")
-  + ` The card and the budget panel further down describe ${d.name} as reviewed, not this text.`;
+  // r7fix: said only when that bill is the one chosen on the page (a near copy found with no bill chosen has no card below)
+  + (cardBelow ? ` The card and the budget panel further down describe ${d.name} as reviewed, not this text.` : "");
 /** "Local rules" reads "local rules" inside a sentence; "ADUs" or "HB 2186" keep their capitals. */
 const lowerFirst = (t: string): string => (/^[A-Z][a-z]/.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t);
 const PLACES = ["", "one place", "two places", "three places", "four places", "five places"];

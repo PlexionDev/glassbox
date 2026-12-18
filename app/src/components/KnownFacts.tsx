@@ -4,9 +4,12 @@
  * lib/knownFacts.ts (knownFacts for a bill or reform, baselineFacts for current law; hero.ts puts them on HeroAnswer
  * as `known`); this component only lays them out. The specific "likely high" cautions stay where they are, beside it.
  */
-import type { KnownFactsView } from "../../lib/knownFacts.ts";
+import { withoutTrack, type KnownFactsView } from "../../lib/knownFacts.ts";
 
-export function KnownFacts({ facts, note, className, onAbout }: { facts: KnownFactsView | null; note?: string | null; className?: string; onAbout?: () => void }) {
+export function KnownFacts({ facts: all, note, className, onAbout, heldOut = false }: { facts: KnownFactsView | null; note?: string | null; className?: string; onAbout?: () => void;
+  /** r7fix: the result label above carries the held-out track-record line (ResultLabel carriesHeldOut), so the track line here is left out */
+  heldOut?: boolean }) {
+  const facts = all && heldOut ? withoutTrack(all) : all;
   if (!facts && !note) return null;
   return (
     <div className={`known-facts${className ? ` ${className}` : ""}`} data-known-facts={facts ? "lines" : "note"}>

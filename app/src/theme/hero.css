@@ -222,6 +222,12 @@
   .hero-dock { position: relative; left: 0; bottom: 0; width: auto; margin: 12px; }
   .hero-actions { grid-template-columns: 1fr; }
 }
+/* r7fix (house member, round 7: on a 390 by 664 phone the hearing brief button sat below the first screen): the card's two
+ * buttons share one row on a phone, so the share row, with the hearing brief, sits fully on the first screen */
+@media (max-width: 900px) and (min-width: 360px) {
+  .hero-actions { grid-template-columns: 1fr 1fr; }
+  .hero-actions .hero-btn { padding: 0 8px; }
+}
 @media (min-width: 901px) { .hero-stage { position: absolute; inset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
