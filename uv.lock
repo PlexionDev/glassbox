@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -42,7 +42,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "openpyxl", specifier = ">=3.1" },
-    { name = "polars", specifier = ">=1.30" },
+    { name = "polars", specifier = ">=2.1.0" },
     { name = "pypdf", specifier = ">=6.21.4,<7" },
     { name = "pyshp", specifier = ">=2.3" },
     { name = "pyyaml", specifier = ">=6.0" },
