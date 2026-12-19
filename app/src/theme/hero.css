@@ -1,12 +1,10 @@
 /*
  * The home map (/; the 3D map intro of D-437, home again by the front lane's D-4xx; docs/HERO-PROTOTYPE.md): every visual
  * rule for the front door's class names, from tokens.css only. Light only (Paul, 2026-12-10: white, not dark blue; no
- * dark version). Layout: a white control card across the top (the site header is gone from this page; its links are
- * under More), the full-bleed map, a narrow reading card on the right, the Areas tabs and legend at bottom left; on a phone
- * the controls stack in two columns, the map comes next and the cards follow it. The flat fallback (no WebGL) stacks
- * the cards above the national map.
+ * dark version). Explorer layout and responsive overrides are in explorer.css. The flat fallback keeps its national map.
  */
 @import "./tokens.css";
+@import "./explorer.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 /* The page around the front door: the site menu above, the footer below, the map full width between them. */
@@ -36,9 +34,6 @@
   background-size: calc(430 * var(--lk)) calc(112 * var(--lk)); }
 .hero-logo-icon { grid-row: 1 / span 2; width: calc(162 * var(--lk)); height: calc(108 * var(--lk)); background-position: 0 0; }
 .hero-logo-word { grid-column: 2; align-self: end; width: calc(254 * var(--lk)); height: calc(50 * var(--lk)); background-position: calc(-175 * var(--lk)) calc(-22 * var(--lk)); }
-/* Logo: Paul's file (private folder), derived web assets in ./assets (docs/HERO-PROTOTYPE-SOURCES.md). */
-/* Optional variant with the tagline; not used in the bar. */
-.hero-logo-full { display: block; width: 543px; height: 150px; max-width: 100%; background: url("./assets/glassbox-logo-full.png") left center / contain no-repeat; }
 .hero-field { display: flex; flex-direction: column; gap: 4px; }
 .hero-field-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-muted); }
 .hero-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 15px; color: var(--hero-ink); height: 42px;
@@ -64,12 +59,11 @@
 .hero-links > summary::-webkit-details-marker { display: none; }
 .hero-links > summary::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .hero-links[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-.hero-links-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 210px; padding: 8px; border-radius: 14px; background: #ffffff; }
+.hero-links-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 210px; padding: 8px; border-radius: 14px; background: #ffffff; border: 1px solid var(--hero-line); }
 .hero-links-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .hero .hero-links-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--hero-ink); text-decoration: none; font-size: 15px; }
 .hero .hero-links-menu a:hover, .hero .hero-links-menu a:focus-visible { background: var(--hero-cobalt-soft); }
 .hero-links-menu a[aria-current="page"] { font-weight: 600; }
-
 /* Prompt (national view) and status */
 /* front lane (Paul, 2026-12-10: the cards covered too much of the state): the prompt and the reading card are narrow */
 .hero-prompt { position: absolute; z-index: 6; top: var(--hero-top, 106px); right: 16px; width: min(372px, 28vw); padding: 18px 20px 20px;

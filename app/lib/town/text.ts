@@ -168,7 +168,7 @@ export function townView(o: ViewInput): TownView {
       sections.push({ id: "lots", heading: en ? `Lots in ${place}` : `Terrenos en ${place}`, lines: lots });
       const homes: Line[] = [...labelLines];
       if (f.homes) {
-        homes.push({ kind: "figure", text: en ? `New homes likely built in ${place} in five years: ${about(f.homes[1], lang)}.` : `Viviendas nuevas que probablemente se construyan en ${place} en cinco años: ${about(f.homes[1], lang)}.` });
+        homes.push({ kind: "figure", text: en ? `Additional homes likely permitted in ${place} in five years: ${about(f.homes[1], lang)}.` : `Viviendas adicionales que probablemente reciban permiso de construcción en ${place} en cinco años: ${about(f.homes[1], lang)}.` });
         homes.push({ kind: "range", text: between(f.homes, lang) });
       } else homes.push({ text: en ? `The data have no figure for likely homes in ${place}.` : `Los datos no tienen una cifra de viviendas probables en ${place}.` });
       const c = file.counties[town.county];
@@ -177,7 +177,7 @@ export function townView(o: ViewInput): TownView {
         homes.push({ kind: "figure", text: en ? `All of ${c.name}: ${about(ch[1], lang)}. ${between(ch, lang)}` : `Todo el condado de ${c.name.replace(/ County$/, "")}: ${about(ch[1], lang)}. ${between(ch, lang)}` });
         homes.push({ kind: "note", text: en ? `The number for ${place} is its share of the county's number. It is split by how many of these homes fit on each town's land.` : `La cifra de ${place} es su parte de la cifra del condado. Se reparte según cuántas de estas viviendas caben en el terreno de cada pueblo.` });
       }
-      sections.push({ id: "homes", heading: en ? "New homes in five years" : "Viviendas nuevas en cinco años", lines: homes });
+      sections.push({ id: "homes", heading: en ? "Additional homes permitted in five years" : "Viviendas adicionales con permiso en cinco años", lines: homes });
     }
   }
 
@@ -188,7 +188,7 @@ export function townView(o: ViewInput): TownView {
   const sw = o.statewide?.five_year;
   if (sw) {
     const q: Trio = [sw.p10, sw.p50, sw.p90];
-    card.push({ kind: "figure", text: en ? `New homes likely built in all of Pennsylvania in five years: ${about(sw.p50, lang)}.` : `Viviendas nuevas que probablemente se construyan en todo Pennsylvania en cinco años: ${about(sw.p50, lang)}.` });
+    card.push({ kind: "figure", text: en ? `Additional homes likely permitted in all of Pennsylvania in five years: ${about(sw.p50, lang)}.` : `Viviendas adicionales que probablemente reciban permiso de construcción en todo Pennsylvania en cinco años: ${about(sw.p50, lang)}.` });
     card.push({ kind: "range", text: between(q, lang) });
   } else card.push({ text: en ? "The data have no statewide figure for this bill." : "Los datos no tienen una cifra estatal para este proyecto." });
   card.push({ kind: "note", text: en ? "These are extra homes compared with today's law. Numbers are rounded." : "Son viviendas adicionales comparadas con la ley de hoy. Las cifras están redondeadas." });

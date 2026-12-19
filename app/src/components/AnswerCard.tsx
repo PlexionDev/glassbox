@@ -14,7 +14,7 @@ import { lensView, type LensArea, type LensIndex, type LensPick } from "../../li
 import { decodeLensArea } from "../../lib/lensFormat.ts";
 import type { PolicyId } from "../../lib/workspace.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
-import { baselineFacts, knownFacts, plainLimit, RANGE_HIGH, RANGE_LOW } from "../../lib/knownFacts.ts";
+import { baselineFacts, knownFacts, plainLimit, RANGE_CHANCE, RANGE_HIGH, RANGE_LOW } from "../../lib/knownFacts.ts";
 import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
@@ -61,8 +61,9 @@ export function Parts({ parts, choice, onShowMath, extra }: { parts: Part[]; cho
 export function RangeText({ q, choice, what, onShowMath, steps }: { q: Quant; choice: Choice; what: string; onShowMath: OpenMath; steps?: MathStep[] }) {
   return (
     <Parts choice={choice} onShowMath={onShowMath} extra={steps?.length ? { title: `This figure: ${what}`, steps } : undefined} parts={[
-      "Range ", { figure: formatCount(q.p10), label: `${RANGE_LOW}, ${what}` }, " to ", { figure: formatCount(q.p90), label: `${RANGE_HIGH}, ${what}` },
-      ", median ", { figure: formatCount(q.p50), label: `median, ${what}` },
+      "Median ", { figure: formatCount(q.p50), label: `median, ${what}` }, ". Between ",
+      { figure: formatCount(q.p10), label: `${RANGE_LOW}, ${what}` }, " and ",
+      { figure: formatCount(q.p90), label: `${RANGE_HIGH}, ${what}` }, " " + RANGE_CHANCE,
     ]} />
   );
 }
@@ -135,7 +136,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
           <RangeText q={mh} choice={choice} what="manufactured homes placed, current law" onShowMath={onShowMath} steps={answers.context.manufactured_steps} />. <span className="text-small">{plainCodes(answers.context.manufactured_note ?? "")}</span>
         </p>
       )}
-      <p className="text-note">Current law (the baseline) for comparison: <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} /> homes permitted over the same years.</p>
+      <p className="text-note">Homes likely to be permitted over the same years under current law (the baseline): <RangeText q={r.baseline_five_year} choice={choice} what="homes likely permitted under current law" onShowMath={onShowMath} />.</p>
       <p className="text-note" data-state-sum="1">{stateSumNote(answers.state_abbr)}</p>
       <KnownFacts facts={baselineFacts(r.baseline_five_year, backtests(figs))} className="known-facts-baseline" />
 

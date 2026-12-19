@@ -7,7 +7,7 @@
  * bundle (public domain). MapLibre GL, no tile server. The map is a picture for pointer users; the place list and the
  * ranked list beside it carry the same choices for keyboard and screen-reader use.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent } from "maplibre-gl";
 import type { GeoKind } from "../../../lib/workspace.ts";
 import type { MapLevel, StateAbbr } from "../../../lib/scope.ts";
@@ -50,6 +50,7 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
   const ready = useRef(false);
+  const [mapFailed, setMapFailed] = useState(false);
   const pick = useRef(onPick);
   pick.current = onPick;
   const latest = useRef({ areas, level, focus, selId, classes });
@@ -78,6 +79,7 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
               "fill-opacity": 0.92,
             } },
             { id: "area-lines", type: "line", source: "areas", paint: { "line-color": k.line, "line-width": 0.6 } },
+            { id: "sel-halo", type: "line", source: "areas", filter: ["==", ["get", "id"], ""], paint: { "line-color": k.line, "line-width": 6 } },
             { id: "sel-line", type: "line", source: "areas", filter: ["==", ["get", "id"], ""], paint: { "line-color": k.sel, "line-width": 3 } },
             { id: "state-line", type: "line", source: "land", filter: ["==", ["get", "abbr"], ""], paint: { "line-color": c.focus, "line-width": 1.6 } },
           ],
@@ -94,7 +96,7 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
       });
       m.on("mouseenter", "areas", () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", "areas", () => (m.getCanvas().style.cursor = ""));
-    });
+    }).catch(() => { if (!dead) setMapFailed(true); });
     return () => { dead = true; map.current?.remove(); map.current = null; ready.current = false; };
   }, [geo]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -105,6 +107,7 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
     const { areas: a, level: lv, focus: fo, selId: sel, classes: cl } = latest.current;
     const withCls = { type: "FeatureCollection", features: a.features.map((f) => ({ ...f, properties: { ...f.properties, cls: cl[String(f.properties.id)] ?? -1 } })) };
     (m.getSource("areas") as GeoJSONSource).setData(withCls as never);
+    m.setFilter("sel-halo", ["==", ["get", "id"], sel ?? ""]);
     m.setFilter("sel-line", ["==", ["get", "id"], sel ?? ""]);
     m.setFilter("state-line", ["==", ["get", "abbr"], lv === "states" ? "" : fo]);
     m.setLayoutProperty("land", "visibility", lv === "states" ? "none" : "visible");
@@ -119,5 +122,6 @@ export function WorkspaceMap({ geo, areas, level, focus, selId, classes, onPick,
   };
   useEffect(() => sync(), [areas, level, focus, selId, classes]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (mapFailed) return <p role="status" className="ws-note">The map could not load. Use the place list to choose an area and read its figures.</p>;
   return <div ref={el} className="ws-map" role="group" aria-label={label} />;
 }

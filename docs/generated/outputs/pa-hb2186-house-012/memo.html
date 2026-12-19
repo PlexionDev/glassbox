@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;fa&quot;:&quot;app/public/bundles/pa/funnel_geo/house/012.json&quot;,&quot;fi&quot;:&quot;app/public/bundles/pa/funnel_geo/index.json&quot;,&quot;figs&quot;:&quot;app/public/bundles/display_figures.json&quot;,&quot;fiscal&quot;:&quot;app/public/bundles/pa/fiscal.json&quot;,&quot;fiscald&quot;:&quot;app/public/bundles/pa/fiscal_districts/hb2186.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;la&quot;:&quot;app/public/bundles/pa/lenses/house/012.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;pa&quot;:&quot;app/public/bundles/pa/pencils/house/012.json&quot;,&quot;pair&quot;:&quot;app/public/bundles/pa/districts/draws.json&quot;,&quot;pi&quot;:&quot;app/public/bundles/pa/pencils/index.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/house/012.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
+<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;ev&quot;:&quot;app/public/bundles/evidence.json&quot;,&quot;fa&quot;:&quot;app/public/bundles/pa/funnel_geo/house/012.json&quot;,&quot;fi&quot;:&quot;app/public/bundles/pa/funnel_geo/index.json&quot;,&quot;figs&quot;:&quot;app/public/bundles/display_figures.json&quot;,&quot;fiscal&quot;:&quot;app/public/bundles/pa/fiscal.json&quot;,&quot;fiscald&quot;:&quot;app/public/bundles/pa/fiscal_districts/hb2186.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;la&quot;:&quot;app/public/bundles/pa/lenses/house/012.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;pa&quot;:&quot;app/public/bundles/pa/pencils/house/012.json&quot;,&quot;pair&quot;:&quot;app/public/bundles/pa/districts/draws.json&quot;,&quot;pi&quot;:&quot;app/public/bundles/pa/pencils/index.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/house/012.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
 <title>Briefing memo: House District 12, HB 2186</title>
 <style>
 /*
@@ -75,12 +75,58 @@ a { color: var(--doc-accent); }
   td.yours-run { display: table-cell; padding: 0 0 6px; font-size: 8.5pt; font-weight: 600; color: var(--doc-yours-edge); border-bottom: 1px solid var(--doc-yours-edge); }
 }
 
+/* The saved HTML carries only this stylesheet. Keep standalone defaults and leave the Letter layout intact. */
+@media screen {
+  :root {
+    --doc-ink: var(--hero-ink, #252327);
+    --doc-muted: var(--hero-muted, #615f66);
+    --doc-rule: var(--hero-line, #dfdeda);
+    --doc-accent: var(--hero-cobalt-text, #6b4066);
+    --doc-panel: var(--hero-well, #f7f7f4);
+    --doc-yours: var(--hero-badge-medium-bg, #fcf4e2);
+    --doc-yours-edge: var(--hero-badge-medium-fg, #865617);
+  }
+  body { font-family: var(--hero-font, system-ui, sans-serif); }
+  main.doc {
+    padding-block: clamp(24px, 4vw, 50px);
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: var(--doc-ink);
+    overflow-wrap: anywhere;
+  }
+  main.doc h1 {
+    margin-bottom: 14px;
+    font: 650 clamp(1.4rem, 1.1rem + 1vw, 1.85rem)/1.22 var(--hero-font-display, system-ui, sans-serif);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  main.doc h2 { margin: 28px 0 10px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--doc-rule); font-size: 1.14rem; letter-spacing: -0.015em; }
+  main.doc h3 { margin: 18px 0 6px; font-size: 1rem; }
+  main.doc p, main.doc li { margin-block: 7px; }
+  main.doc a { text-underline-offset: 3px; }
+  main.doc .caveat-line, main.doc .yours-banner { padding: 11px 14px; background: var(--doc-yours); font-size: 0.9rem; }
+  main.doc figure { margin: 20px 0; }
+  main.doc figcaption { margin-bottom: 8px; color: var(--doc-ink); font-weight: 600; font-size: 0.9rem; }
+  main.doc .doc-chart-key { padding: 0; margin-block: 10px; gap: 4px 12px; }
+  main.doc .doc-chart-note, main.doc .doc-chart-key { font-size: 0.81rem; }
+  main.doc .n, main.doc table { font-variant-numeric: tabular-nums; }
+  main.doc table { font-size: 0.85rem; line-height: 1.4; overflow-wrap: normal; }
+  main.doc th, main.doc td { padding: 8px; }
+  main.doc th { font-weight: 600; background: var(--doc-panel); }
+  main.doc tbody tr:hover { background: var(--doc-panel); }
+  main.doc details.more summary { padding-block: 10px; font-weight: 550; }
+  main.doc :focus-visible { outline: 3px solid var(--doc-accent); outline-offset: 2px; }
+}
+
 </style>
 </head>
 <body>
 <main class="doc doc-memo"><h1>Briefing memo: House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span>, <span class="k" data-lit="bill">HB 2186</span></h1>
 <p>Glassbox, an open model of housing legislation. Estimates relative to current law, typical economy. Official figures from the published runs. Informational: it describes likely effects and does not recommend a vote.</p>
 <p>To: members and staff. From: Glassbox (generated from the published runs). Subject: <span class="k" data-lit="bill">HB 2186</span> in House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span>.</p>
+<p>Status: <span class="n" data-src="bills" data-path="/bill_status/HB 2186/outcome" data-rule="str_plain">died at the end of the 2025 to 2026 session; analyzed as a proposal</span>.</p>
+<p class="result-label">Likely high: in the held-back ADU test, actual permits came in at about <span class="n" data-src="ev" data-path="/calibration/locked_adu/actual_over_estimate" data-rule="dp2">0.69</span> times the estimate, inside the registered band. No reform case forecast before its outcome was known has passed yet (test record). This check was scored once on an earlier model version; the current figures were not rescored.</p>
+<p class="result-label">Track record: in <span class="n" data-src="ev" data-path="/calibration/groups/1/cases" data-rule="exact">8</span> past reforms kept out of the model's tuning, its estimate of what the reform added did better than simply assuming the reform changed nothing in <span class="n" data-src="ev" data-path="/calibration/groups/1/beat_no_reform_range" data-rule="exact">2</span> of them.</p>
 <h2>Bottom line</h2>
 <p><span class="k" data-lit="bill">HB 2186</span> would likely add about <span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/1" data-rule="homes">13</span> homes in House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span> over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact">2031</span>), between <span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/0" data-rule="homes">1</span> and <span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/2" data-rule="homes">56</span> in four of every five of the model's simulated futures, relative to current law.</p>
 <p class="caveat-line">Reach in Philadelphia and Pittsburgh is a question for counsel. Glassbox reads <span class="k" data-lit="bill">HB 2186</span> as covering both cities (its own reading of <span class="k" data-lit="ref">Title 53</span>, not a court decision) and counts their homes in this figure.</p>
@@ -90,12 +136,11 @@ a { color: var(--doc-accent); }
 <figure class="tbl" data-table="key-figures"><figcaption>Homes likely to be permitted over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact">2031</span>), typical economy; range from the simulated futures.</figcaption><div class="tbl-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Figure</th><th scope="col">Low end (<span class="k" data-lit="quantile">P10</span>)</th><th scope="col">Median (<span class="k" data-lit="quantile">P50</span>)</th><th scope="col">High end (<span class="k" data-lit="quantile">P90</span>)</th></tr></thead><tbody><tr><td>House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span></td><td>If nothing changes</td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/current/five_year/q/0" data-rule="homes">550</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/current/five_year/q/1" data-rule="homes">1,600</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/current/five_year/q/2" data-rule="homes">3,500</span></td></tr><tr><td>House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span></td><td>With <span class="k" data-lit="bill">HB 2186</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/with_policy_five_year/q/0" data-rule="homes">560</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/with_policy_five_year/q/1" data-rule="homes">1,700</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/with_policy_five_year/q/2" data-rule="homes">3,500</span></td></tr><tr><td>House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span></td><td>Added homes, relative to current law</td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/0" data-rule="homes">1</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/1" data-rule="homes">13</span></td><td class="r"><span class="n" data-src="ws" data-path="/districts/house/012/policy/hb2186/added_five_year/typical/q/2" data-rule="homes">56</span></td></tr><tr><td>Pennsylvania</td><td>If nothing changes</td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/0" data-rule="homes">120,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/1" data-rule="homes">138,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/2" data-rule="homes">169,000</span></td></tr><tr><td>Pennsylvania</td><td>With <span class="k" data-lit="bill">HB 2186</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/0" data-rule="homes">127,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/1" data-rule="homes">146,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/with_policy_five_year/typical/q/2" data-rule="homes">178,000</span></td></tr><tr><td>Pennsylvania</td><td>Added homes, relative to current law</td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/0" data-rule="homes">3,900</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/1" data-rule="homes">7,500</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2186/added_five_year/typical/q/2" data-rule="homes">13,500</span></td></tr></tbody></table></div></figure>
 <h2>The policy</h2>
 <p>What it does: <span class="n" data-src="ans" data-path="/choices/0/description" data-rule="str_plain">One ADU per residential lot by right, in every municipality with zoning; covers Philadelphia and Pittsburgh (Title 53 reading). Detached and attached ADUs and conversions (Inglis; died at the end of the 2025 to 2026 session; analyzed as a proposal). Headline: all ADU types the bill allows, with detached ADUs and each other type shown as its own line.</span></p>
-<p>Status: <span class="n" data-src="bills" data-path="/bill_status/HB 2186/outcome" data-rule="str_plain">died at the end of the 2025 to 2026 session; analyzed as a proposal</span>.</p>
 <p>The Senate ADU bill, <span class="k" data-lit="bill">SB 1346</span>, in its official run: <span class="n" data-src="ws" data-path="/state/policy/sb1346/added_five_year/typical/q/1" data-rule="homes">7,300</span> homes statewide (range <span class="n" data-src="ws" data-path="/state/policy/sb1346/added_five_year/typical/q/0" data-rule="homes">3,800</span> to <span class="n" data-src="ws" data-path="/state/policy/sb1346/added_five_year/typical/q/2" data-rule="homes">13,100</span>), over the same five years, relative to current law. It is read as not reaching Philadelphia and Pittsburgh; the district report sets the two bills side by side.</p>
 <h2>Limits that change how to read it</h2>
 <ul><li>Counts single-family detached lots only (the bill's reach, or the run's setting): attached one-family lots are not ADU lots in this run. No house-size limit is applied in this run. Garage and interior conversions leave out the wind, seismic and snow hazard add-ons; outside California every ADU type takes the same transfer-factor draw.</li></ul>
 <h2>Questions staff may hear</h2>
-<ul><li>Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time.</li><li>Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures.</li><li>How sure is it? The range is the answer. The lines under it say what data it is built on and how this kind of reform has done against past reforms; the limits and caveats say where it may run high or low.</li><li>Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices.</li></ul>
+<ul><li>Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time.</li><li>Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures.</li><li>How sure is it? The range is the answer; the label, data and track-record lines above and the limits say how far to trust it.</li><li>Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices.</li></ul>
 <p>More in the district report for the same place and policy (District report: House District <span class="n" data-src="ws" data-path="/districts/house/012" data-rule="keynum">12</span>, <span class="k" data-lit="bill">HB 2186</span>): the other chamber's bill side by side, the steps from unlocked to likely permitted, what a district document has and does not have, public budgets (county documents), the other limits, main drivers and how the numbers were made. The research paper adds the method and the tests.</p>
 <h2>Sources</h2>
 <p>Homes are Census building permits (units authorized), as in every Glassbox figure.</p>

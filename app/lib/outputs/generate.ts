@@ -25,7 +25,9 @@ import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_
 import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
 import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
 import { stripPlanning } from "../plain.ts";
-import { DISTRICT_SPLIT_LINE } from "../select.ts";
+import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE } from "../select.ts";
+import { HELD_OUT_GROUP, type EvidenceFile } from "../evidence.ts";
+import { REFORM_TEST_LINE, resultLabel as cardLabel } from "../resultLabels.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
@@ -53,6 +55,9 @@ export interface Bundles {
   traps: { traps: { id: string; name: string; applies_to: string[]; address: { study?: string } }[] };
   /** Public budgets (bundles/pa/fiscal.json, a pruned copy of validation/fiscal/fiscal_42.json; D-357). */
   fiscal: FiscalBundle;
+  /** f7/audit item 4: bundles/evidence.json, for the track-record sentence and the held-back ADU ratio the card shows
+   *  beside an ADU "likely high" label; absent in a build without it (the label is then given in words). */
+  ev?: EvidenceFile | null;
   /** D-480: the figures shown beside ranges (bundles/display_figures.json), for the measured back-test hit rates; absent
    *  in a build without it (the track record then names no figure). */
   figs?: DisplayFiguresFile | null;
@@ -159,8 +164,8 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
   // D-402: a district reads its public budgets from the scenario's district file
   const dkey = v.geo.kind === "house" || v.geo.kind === "senate" ? scenarioFor(b.fiscal, v.policy)?.key ?? null : null;
   const fiscald = dkey ? b.fiscalDistricts?.[dkey] : undefined;
-  const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p, ...(fiscald ? { fiscald: districtFile("pa", dkey!) } : {}) };
-  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}), ...(b.figs ? { figs: b.figs } : {}),
+  const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p, ...(fiscald ? { fiscald: districtFile("pa", dkey!) } : {}), ...(b.ev ? { ev: `${B}/evidence.json` } : {}) };
+  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}), ...(b.figs ? { figs: b.figs } : {}), ...(b.ev ? { ev: b.ev } : {}),
     ...(b.f5 ? { fi: b.f5.fi, fa: b.f5.fa, pi: b.f5.pi, pa: b.f5.pa, ...(b.f5.la ? { la: b.f5.la } : {}) } : {}) }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
@@ -300,6 +305,8 @@ function knownBlock(c: Ctx): Block[] {
   }
   if (c.v.geo.kind !== "state") return [p(AREA_NOTE)];
   const data = c.choice ? dataFact(dataFacts(c.b.ans, c.choice)) : BASELINE_DATA;
+  // r7fix / f7/audit item 4: as on the card, an ADU result's one track record is the held-out line beside its label
+  if (heldOutSegs(c)) return [{ b: "list", items: [range, [`${FACT_LABELS.data}: ${data}`], ...(bt ? [["How the ranges held: ", ...btSegs(c, TRACK_WORDS.reform_range, "state")]] : [])] }];
   const track: Seg[] = c.choice
     ? [trackFact(trackFacts(c.b.ans, c.choice), { names: false }), ...(bt ? [" ", ...btSegs(c, TRACK_WORDS.reform_range, "state")] : [])]
     : bt ? btSegs(c, TRACK_WORDS.baseline_state, "state") : [TRACK_WORDS.baseline];
@@ -784,10 +791,49 @@ function paramSegs(c: Ctx, j: number): Seg[] {
   return ["see source"];
 }
 
+// ---------------------------------------------------------------- what the card carries (f7/audit item 4)
+
+/** The held-out track-record sentence the card shows beside an ADU "likely high" label (evidence.ts heldOutLine), anchored. */
+function heldOutSegs(c: Ctx): Seg[] | null {
+  if (!c.choice || c.choice.not_available || cardLabel(c.choice)?.kind !== "likely_high" || !c.b.ev) return null;
+  const gi = c.b.ev.calibration.groups.findIndex((g) => g.label === HELD_OUT_GROUP);
+  if (gi < 0) return null;
+  const g = c.b.ev.calibration.groups[gi]!;
+  const at = (k: string) => c.r.n("ev", `/calibration/groups/${gi}/${k}`, "exact");
+  return ["Track record: in ", at("cases"), " past reforms kept out of the model's tuning, its estimate of what the reform added did better than simply assuming the reform changed nothing in ", at("beat_no_reform_range"), " of ",
+    ...(g.compared_with_no_reform_range === g.cases ? ["them"] as Seg[] : ["the ", at("compared_with_no_reform_range"), " that could be compared"] as Seg[]), "."];
+}
+/**
+ * The lines the card on screen carries, at the top of every shareable document: the bill's status where it has one,
+ * the plain label before any number (the ADU "likely high" label with the held-back ratio read from evidence.json; its
+ * registered band is named, its figures are on the test record), the card's track-record sentence, the published run
+ * ID, and for a district the district caveat. The two-page memo (R16) gives its runs under Sources and leaves the
+ * district caveat to the district report it names.
+ */
+export function cardBlocks(c: Ctx, full = true): Block[] {
+  const out: Block[] = [...billStatusBlocks(c)];
+  const ch = c.choice;
+  const label = ch ? cardLabel(ch) : null;
+  if (ch && label) {
+    if (label.kind === "demoted") out.push({ b: "p", cls: "result-label", segs: ["Read first: ", label.text] });
+    else {
+      const ratio: Seg[] = c.b.ev?.calibration.locked_adu.actual_over_estimate != null ? ["at about ", c.r.n("ev", "/calibration/locked_adu/actual_over_estimate", "dp2"), " times the estimate"] : ["below the estimate"];
+      out.push({ b: "p", cls: "result-label", segs: ["Likely high: in the held-back ADU test, actual permits came in ", ...ratio, `, inside the registered band. ${REFORM_TEST_LINE} This check was scored once on an earlier model version; the current figures were not rescored.`] });
+    }
+  }
+  const ho = heldOutSegs(c);
+  if (ho) out.push({ b: "p", cls: "result-label", segs: ho });
+  const k = ch && ch.run in c.b.ans.runs ? ch.run : "current";
+  if (full && c.b.ans.runs[k]) out.push(p("Published run ", c.r.q("ans", `/runs/${k}/run_id`), c.yours ? " (the official run; your assumptions are marked below)." : "."));
+  if (full && c.district) out.push({ b: "p", cls: "caveat-line", segs: [`${DISTRICT_CAVEAT}: each county's added homes are shared out to its districts by where homes were built before, so the district range is likely too narrow.`] });
+  return out;
+}
+
 // ---------------------------------------------------------------- 1. district report
 
 export function districtReport(c: Ctx): Doc {
   return docOf(c, "report", [
+    ...cardBlocks(c),
     p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...knownBlock(c),
     h2(...c.name, " today"), todayTable(c, "area-today"),
     h2("Permits over time, by type, against the state"), chartBlock(c, "chart-permits", "permits-by-year"), ...historyBlocks(c, "permits-by-year"),
@@ -811,7 +857,7 @@ function staffQuestions(): Block[] {
   return [h2("Questions staff may hear"), { b: "list", items: [
     ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time."],
     ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
-    ["How sure is it? The range is the answer. The lines under it say what data it is built on and how this kind of reform has done against past reforms; the limits and caveats say where it may run high or low."],
+    ["How sure is it? The range is the answer; the label, data and track-record lines above and the limits say how far to trust it."],
     ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
   ] }];
 }
@@ -839,10 +885,12 @@ export function briefingMemo(c: Ctx): Doc {
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   return docOf(c, "memo", [
     p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
+    // two-page budget (R16): the runs are under Sources; the district caveat is in the district report
+    ...cardBlocks(c, false),
     h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
-    ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...billStatusBlocks(c), ...senateAduLine(c)] : []),
+    ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...senateAduLine(c)] : []),
     ...(c.choice?.limits.length ? [h2("Limits that change how to read it"), { b: "list", items: c.choice.limits.map((_, j): Seg[] => [c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]) } as Block] : []),
     ...staffQuestions(),
     ...(mm ? caveatsFull(c, true) : []),
@@ -877,6 +925,7 @@ export function plainSummary(c: Ctx): Doc {
   const f = forecast(c);
   const cur = c.fig(f?.currentFive ?? null);
   return docOf(c, "summary", [
+    ...cardBlocks(c),
     h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c),
     h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, ", ...between(cur[0], cur[2]), "."] : [`the path for this area is ${NA}.`])),
     ...(c.choice ? [p(...bills(c.policyText), " changes what may be built. Not every lot it opens will get a new home: builders and owners decide based on costs, rents, financing and demand, so the likely number is far smaller than what the law allows.")] : []),

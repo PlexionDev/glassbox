@@ -135,6 +135,8 @@ export function Presenter() {
     if (!on) return;
     stage.current?.focus();
     const onKey = (e: KeyboardEvent) => {
+      // Leave native activation to the focused presentation control.
+      if ((e.key === " " || e.key === "Enter") && e.target instanceof HTMLElement && e.target.closest("button, a")) return;
       const m = keyAction(e.key);
       if (!m || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();

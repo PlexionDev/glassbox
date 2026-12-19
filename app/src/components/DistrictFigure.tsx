@@ -4,18 +4,40 @@
  * them. A district the bill does not reach shows 0 homes (not reached; D-241). Measures the bundle marks not assessed
  * (D-246: the shortage balance) are named with the reason, never shown as a figure.
  */
-import { plainText } from "../../lib/workspace.ts";
+import { useMemo } from "react";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
+import { districtLabel, mechanismsOf, type Mechanisms } from "./labelText.ts";
+import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import { DISTRICT_CAVEAT } from "../../lib/select.ts";
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { plainCodes } from "../../lib/plain.ts";
+
+export { districtMechanism } from "./labelText.ts";
+
+/** The reform of each district scenario, read from the state's answers.json (named as in the district manifest), so
+ *  any bill gets its reform's label; empty while it loads or for a fixture. */
+export function useScenarioMechanisms(stateName: string | null): Mechanisms {
+  const { index } = useStateIndex();
+  const folder = (stateName && index?.states.find((s) => s.name === stateName)?.folder) || null;
+  const { answers } = useAnswers(folder);
+  return useMemo(() => mechanismsOf(answers?.choices ?? []), [answers]);
+}
+
+/** District bundles use choice IDs: the label is the reform's, with the locked ADU figures, as on the card. */
+export function DistrictLabel({ id, mechanisms }: { id: string; mechanisms: Mechanisms }) {
+  const adu = useLockedAdu();
+  const label = districtLabel(id, mechanisms, adu);
+  return label && <p className={`text-small result-label result-label-${label.kind}`} data-result-label={label.kind} data-mechanism={label.mechanism}>{label.text}</p>;
+}
 
 function Num({ v, path, run }: { v: number; path?: string; run?: string }) {
   return <span className="num" data-path={path} data-run={run}>{formatCount(v)}</span>;
 }
 
 export function RangeText({ s, path, run }: { s: Summary; path?: string; run?: string }) {
-  return <><Num v={s.p10} path={path && `${path}/p10`} run={run} /> to <Num v={s.p90} path={path && `${path}/p90`} run={run} /> (median <Num v={s.p50} path={path && `${path}/p50`} run={run} />)</>;
+  return <>between <Num v={s.p10} path={path && `${path}/p10`} run={run} /> and <Num v={s.p90} path={path && `${path}/p90`} run={run} /> {RANGE_CHANCE} (median <strong><Num v={s.p50} path={path && `${path}/p50`} run={run} /></strong>)</>;
 }
 
 /** The pointer of the district row (detail.source ends in /homes_added_five_year/<scenario>). */

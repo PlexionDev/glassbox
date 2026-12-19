@@ -42,10 +42,12 @@ test("the track-record line is plain words, read live from the record, linked to
   const rc = SRC("app/src/components/workspace/RangeContext.tsx");
   assert.match(rc, /scorecard\/#calibration/);
   assert.match(SRC("app/src/components/EvidenceTables.tsx"), /id="calibration"/);
-  // every ADU "likely high" label carries it inside the label, behind "Why?" on a narrow screen
+  // every ADU "likely high" label carries it inside the label, behind "Why?" on a narrow screen; D-561 (UI redesign):
+  // the label's own words always show in full, only the track-record line and a folded law wait behind "Why?"
   const rl = SRC("app/src/components/ResultLabel.tsx");
   assert.match(rl, /more \?\?= label\.kind === "likely_high" && label\.mechanism === "adu" \? <HeldOutLine inline \/> : undefined;/);
-  assert.match(rl, /<span className="result-label-rest" id=\{`rl-\$\{id\}`\}>\{rest\}\{more \?/);
+  assert.match(rl, /\{rest && <span className="result-label-detail"> \{rest\}<\/span>\}/);
+  assert.match(rl, /<span className="result-label-rest" id=\{`rl-\$\{id\}`\}>\{more \?/);
   assert.doesNotMatch(SRC("app/src/components/hero/HeroPanel.tsx"), /<HeldOutLine className="hero-held-out" \/>/);
 });
 

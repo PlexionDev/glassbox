@@ -1,0 +1,320 @@
+/* Compare. Vary column width with the number selected. Shared row tracks let
+   every interval line up even when the evidence paragraphs differ in length. */
+.cmp-page {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cmp-page .cmp-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(29rem, 51%);
+  align-items: end;
+  gap: var(--space-3) var(--space-5);
+  margin-block: var(--space-5) var(--space-2);
+}
+.cmp-page .cmp-header h1 {
+  font-size: clamp(1.45rem, 1.15rem + .8vw, 1.85rem);
+  line-height: 1.15;
+  margin: 0 0 var(--space-1);
+}
+.cmp-page .cmp-header p,
+.cmp-page .cmp-guide p,
+.cmp-page .cmp-economy {
+  margin: 0;
+  line-height: 1.4;
+  font-size: var(--font-size-note);
+  color: var(--hero-muted);
+}
+.cmp-page .cmp-header .controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10.5rem, 34%);
+  gap: var(--space-3);
+  margin: 0;
+}
+.cmp-page .controls > label {
+  font-size: var(--font-size-small);
+  text-transform: none;
+  letter-spacing: normal;
+  min-width: 0;
+}
+.cmp-page .controls select {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--font-size-note);
+}
+.cmp-page .cmp-economy {
+  font-size: var(--font-size-small);
+  margin-block: var(--space-3);
+}
+.cmp-page .step {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.cmp-page .step-legend {
+  font-size: var(--font-size-note);
+  font-weight: 600;
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  background: transparent;
+}
+.cmp-page .compare-picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.cmp-page .compare-picks .option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: none;
+  min-height: 2.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--hero-line);
+  padding: var(--space-1) var(--space-2);
+  line-height: 1.25;
+  background: var(--hero-panel-bg);
+  box-shadow: none;
+}
+.cmp-page .option > input {
+  flex: none;
+  margin: 0;
+}
+.cmp-page .option-title {
+  font-size: var(--font-size-note);
+  font-weight: 500;
+}
+.cmp-page .option-detail {
+  color: var(--hero-muted);
+  font-size: var(--font-size-small);
+}
+.cmp-page .compare-picks .option-checked {
+  border-color: var(--hero-cobalt-track);
+  background: var(--hero-well);
+}
+.cmp-page .option-checked .option-title {
+  font-weight: 600;
+  color: var(--hero-cobalt-text);
+}
+.cmp-page .compare-picks .option:has(input:disabled) {
+  cursor: not-allowed;
+}
+.cmp-page .compare-picks .option:is(:focus-within, :hover):not(:has(input:disabled)) {
+  border-color: var(--hero-cobalt-text);
+}
+
+/* The baseline comes from the same economy as the selected choices. */
+.cmp-page .cmp-baseline {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--hero-well);
+  border-inline-start: 3px solid var(--hero-cobalt-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  flex-wrap: wrap;
+}
+.cmp-page .cmp-baseline-title {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.25;
+  color: var(--hero-muted);
+}
+.cmp-page .cmp-baseline-title strong {
+  font-size: 1rem;
+  color: var(--hero-ink);
+}
+.cmp-page .cmp-baseline .cmp-quantity {
+  flex: 1 1 30rem;
+  min-width: 0;
+}
+.cmp-page .cmp-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  margin: var(--space-4) 0 var(--space-2);
+}
+.cmp-page .cmp-guide h2 {
+  margin: 0;
+  font-size: 1.16rem;
+}
+.cmp-page .cmp-guide p {
+  font-size: var(--font-size-small);
+}
+
+/* Two to four columns on a wide screen. Keep all original text on screen,
+   including the longer ADU qualification and statement of past results. */
+.cmp-page .compare-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--space-3) 0;
+  background: var(--hero-panel-bg);
+  border-block-end: 1px solid var(--hero-line);
+}
+.cmp-page .compare-card {
+  --cmp-series: var(--hero-cobalt-text);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3) clamp(.65rem, 1.1vw, 1rem) var(--space-4);
+  border: 0;
+  border-block-start: 3px solid var(--cmp-series);
+  border-inline-end: 1px solid var(--hero-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cmp-page .compare-card:last-child { border-inline-end: 0; }
+.cmp-page .compare-card[data-policy="adu"] { --cmp-series: var(--ws-added-strong); }
+.cmp-page .compare-card[data-policy="missing_middle"] { --cmp-series: var(--ws-yours-fg); }
+.cmp-page .compare-card[data-policy="fees"] { --cmp-series: var(--ws-middle-mark); }
+.cmp-page .compare-card[data-policy="parking"] { --cmp-series: var(--hero-ink-soft); }
+.cmp-page .compare-card.cmp-unavailable { --cmp-series: var(--hero-muted); }
+.cmp-page .compare-card > h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.cmp-page .cmp-qualifications,
+.cmp-page .cmp-evidence {
+  min-width: 0;
+}
+.cmp-page .cmp-qualifications p {
+  margin: var(--space-2) 0;
+}
+.cmp-page .cmp-qualifications .result-label {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  color: var(--hero-ink-soft);
+  line-height: 1.36;
+}
+.cmp-page .cmp-qualifications .result-label strong,
+.cmp-page .cmp-qualifications .result-label-likely_high {
+  color: var(--hero-badge-medium-fg);
+  font-weight: 600;
+}
+.cmp-page .cmp-qualifications .result-label .result-label-detail,
+.cmp-page .cmp-qualifications .result-label .result-label-rest {
+  display: inline;
+  font-weight: 400;
+  color: var(--hero-ink-soft);
+}
+.cmp-page .cmp-qualifications .result-label .result-label-more { font-size: inherit; }
+.cmp-page .cmp-qualifications .result-label .result-label-why { display: none; }
+.cmp-page .cmp-quantity {
+  margin: 0;
+  font-size: var(--font-size-note);
+  color: var(--hero-ink-soft);
+  line-height: 1.42;
+}
+.cmp-page .cmp-quantity .figure-link {
+  min-height: 1.5rem;
+  color: var(--hero-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+.cmp-page .cmp-quantity .figure-link:first-of-type {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-underline-offset: .12em;
+}
+.cmp-page .cmp-quantity .figure-link:is(:hover, :focus-visible) {
+  color: var(--hero-cobalt-text);
+  text-decoration-style: solid;
+}
+.cmp-page .compare-card > .range-bar-wide {
+  display: block;
+  margin: var(--space-2) 0 var(--space-3);
+  width: 100%;
+  color: var(--cmp-series);
+  overflow: visible;
+  background: var(--hero-well);
+}
+.cmp-page .range-bar-wide line:nth-of-type(2) { stroke-width: 4; }
+.cmp-page .range-bar-wide line:last-of-type { stroke: var(--hero-ink); stroke-width: 3; }
+.cmp-page .cmp-evidence > .button {
+  font-size: var(--font-size-note);
+  color: var(--hero-cobalt-text);
+  min-height: 2.3rem;
+}
+.cmp-page .cmp-evidence .text-small { line-height: 1.45; }
+.cmp-page .cmp-evidence > .reproduce-line {
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--hero-line);
+  padding-top: var(--space-3);
+}
+.cmp-page .cmp-pairing { margin-block: var(--space-3); }
+
+@supports (grid-template-rows: subgrid) {
+  .cmp-page .compare-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+  .cmp-page .cmp-unavailable > :nth-child(2) { grid-row: 2 / span 4; }
+}
+@media (max-width: 66rem) {
+  .cmp-page .cmp-header { grid-template-columns: minmax(0, 1fr); }
+  .cmp-page .cmp-header .controls { max-width: 40rem; }
+  .cmp-page .compare-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-page .compare-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr)); }
+}
+@media (max-width: 40rem) {
+  .cmp-page .cmp-header { margin-top: var(--space-3); }
+  .cmp-page .cmp-header .controls { grid-template-columns: minmax(0, 1fr); }
+  .cmp-page .compare-picks { gap: var(--space-2); }
+  .cmp-page .cmp-baseline { padding: var(--space-3); }
+  .cmp-page .compare-grid { grid-template-columns: minmax(0, 1fr); }
+  .cmp-page .compare-card {
+    display: block;
+    grid-row: auto;
+    border-inline-end: 0;
+    padding-inline: var(--space-3);
+  }
+  .cmp-page .compare-card + .compare-card { margin-block-start: var(--space-4); }
+  .cmp-page .cmp-evidence > .button { min-height: 2.75rem; }
+  /* The summary table stacks on a phone: name, label, then median and range, each row in reading order. */
+  .cmp-page .compare-summary-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp-page .compare-summary-table, .cmp-page .compare-summary-table tbody { display: block; }
+  .cmp-page .compare-summary-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); padding-block: var(--space-2); border-bottom: 1px solid var(--hero-line); }
+  .cmp-page .compare-summary-table th, .cmp-page .compare-summary-table td { display: block; padding: 0; border: 0; text-align: start; }
+  .cmp-page .compare-summary-table th[scope="row"], .cmp-page .compare-summary-table td[data-summary-label], .cmp-page .compare-summary-table td[colspan] { grid-column: 1 / -1; }
+  .cmp-page .compare-summary-table td.num { font-weight: 600; }
+  .cmp-page .compare-summary-table td.num::before { content: "Median "; font-weight: 400; }
+}
+@media (max-width: 23rem) {
+  .cmp-page .compare-picks { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .cmp-page .compare-grid { display: block; }
+  .cmp-page .compare-card { display: block; border-inline-end: 0; }
+  .cmp-page .cmp-qualifications, .cmp-page .cmp-quantity, .cmp-page .cmp-baseline { break-inside: avoid; }
+}
+
+/* Leave room for long state lists and qualifications on laptop displays. */
+@media (min-width: 66.01rem) and (max-height: 960px) {
+  .cmp-page .cmp-header { margin-top: 16px; }
+  .cmp-page .cmp-economy { margin-block: 8px; }
+  .cmp-page .cmp-baseline { margin-top: 10px; padding-block: 9px; }
+  .cmp-page .cmp-guide { margin-top: 10px; }
+  .cmp-page .compare-picks .option { min-height: 40px; padding-block: 3px; }
+  .cmp-page .compare-picks .option-detail { font-size: .8rem; }
+  .cmp-page .compare-card { padding-top: 10px; }
+  .cmp-page .cmp-qualifications .result-label { line-height: 1.33; }
+}

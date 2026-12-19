@@ -20,10 +20,9 @@ export type ResultKind = "official" | "exact" | "approximate" | "none";
 
 /** How a figure reads where a bill reaches no home: settled ("not reached") or a reading that is a question for counsel. */
 export type Reach = "not_reached" | "uncertain" | null;
-/** The range in the answer sentence: always named an 80% range, with the share of outcomes expected outside it. */
-/** D-480 (judging panel): what the 80% range is, without promising how often real outcomes fall in it (the track-record line says that). */
+/** The interval describes simulated outcomes. Track records are reported separately. */
 export const OUTSIDE_RANGE = `the result falls inside it ${RANGE_CHANCE}`;
-const rangePhrase = (q: Q) => `with a range of ${formatCount(q[0])} to ${formatCount(q[2])} (${OUTSIDE_RANGE})`;
+const rangePhrase = (q: Q) => `between ${formatCount(q[0])} and ${formatCount(q[2])} ${RANGE_CHANCE}`;
 
 export function answerLine(o: { policy: string | null; based?: string | null; q: Q | null; current: Q | null; area: string; period: string; kind: ResultKind; economy: Economy; reason?: string | null; notAvailable?: string | null; reach?: Reach; uncertainWhere?: string | null }): string {
   const econ = o.economy === "typical" ? "" : ` under ${o.economy === "expansion" ? "an expansion" : "a downturn"}`;
@@ -132,8 +131,8 @@ export function storyLines(o: { policy: string | null; lotsText: string | null; 
     ? `${o.policy} applies to ${o.lotsText} in ${o.area}. How many homes the law allows on them is not a separate output of the model.`
     : `${o.policy}: the run counts added homes only, not the lots it unlocks in ${o.area} as a separate figure.`;
   const two = o.built
-    ? `Factoring in adoption, costs and past reforms, about ${formatCount(o.built[1])} are likely to be built (${formatCount(o.built[0])} to ${formatCount(o.built[2])})${o.kind === "official" ? "" : ", under your assumptions"}.`
-    : "The run reports no likely number built for this area and setting.";
+    ? `Factoring in adoption, costs and past reforms, about ${formatCount(o.built[1])} additional homes are likely to be permitted (${formatCount(o.built[0])} to ${formatCount(o.built[2])})${o.kind === "official" ? "" : ", under your assumptions"}.`
+    : "The run reports no likely number of additional homes permitted for this area and setting.";
   const three = "Options to increase this (grants, tax abatements, the residential code, pre-approved plans) are listed without a figure: none has a response estimate from published evidence and a program cost in the model.";
   return [one, two, three];
 }

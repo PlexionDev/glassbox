@@ -16,7 +16,7 @@ import { FREEZE } from "../../lib/freeze.ts";
 import { recordName } from "../../lib/provenance.ts";
 import { FigureSources } from "./Provenance.tsx";
 import { formatCount, formatWhole } from "../../lib/stats.ts";
-import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
+import { rangeBetween, RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, runWords, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
@@ -35,10 +35,13 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
   return (
     <>
       <h2 id="nat-reading-title">{row.name}</h2>
-      <p>Homes likely to be permitted over five years under current law ({years}): range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
+      <p className="nat-outcome">Homes likely to be permitted over five years under current law ({years}):
+        <strong><span>Median</span> <Num v={row.p50} row={row} q="p50" />.</strong>
+        Between <Num v={row.p10} row={row} q="p10" /> and <Num v={row.p90} row={row} q="p90" /> {RANGE_CHANCE}.
+      </p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
-      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the grade is set</a>.</p>}
+      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
         : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
@@ -46,7 +49,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <FigureSources key={row.abbr} label="Show sources" meta={{
         id: `state-${row.abbr.toLowerCase()}`, topic: "national",
         title: `${row.name}: homes likely permitted under current law`,
-        figure: `${row.name}: range ${formatCount(row.p10)} to ${formatCount(row.p90)} homes, median ${formatCount(row.p50)}`,
+        figure: `${row.name}: median ${formatCount(row.p50)} homes, ${rangeBetween(formatCount(row.p10), formatCount(row.p90))}`,
         what: `median and range of homes likely permitted over five years under current law (${years}), no reform`,
         lines: [`${row.path}#${row.pointer}`, runWords(row)],
       }} />
@@ -116,7 +119,7 @@ export function NationalMap() {
             {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()}${r.grade ? `, data grade ${r.grade.grade}` : ""})` : index ? " (not yet)" : ""}</option>)}
           </select>
         </label>
-        <a href="#nat-table">Skip to the table of every state</a>
+        <a href="#nat-table">Skip to the table of 49 states and DC</a>
       </div>
 
       <div className="nat-grid">
@@ -132,7 +135,7 @@ export function NationalMap() {
                       <path key={s.abbr} ref={(n) => { if (n) pathRefs.current.set(s.abbr, n); else pathRefs.current.delete(s.abbr); }}
                         d={s.d} className={`nat-state nat-c${r.cls}`} role="option" aria-selected={r.abbr === row.abbr}
                         tabIndex={r.abbr === row.abbr ? 0 : -1}
-                        aria-label={`${r.name}: median ${formatCount(r.p50)} homes, range ${formatCount(r.p10)} to ${formatCount(r.p90)}`}
+                        aria-label={`${r.name}: median ${formatCount(r.p50)} homes, ${rangeBetween(formatCount(r.p10), formatCount(r.p90))}`}
                         onClick={() => choose(r.abbr)} onKeyDown={(e) => onKey(e, r.abbr)} />
                     );
                   })}
@@ -156,7 +159,7 @@ export function NationalMap() {
               <figcaption className="text-small">Alaska and Hawaii are drawn in the lower left, not to scale or position. Tap or click a state, pick one from the State list, or move with the arrow keys.</figcaption>
             </figure>
           ) : geoError
-            ? <p className="notice">The state shapes could not be loaded, so the map is not drawn. Every state's figures are in the table below.</p>
+            ? <p className="notice">The state shapes could not be loaded, so the map is not drawn. The figures for 49 states and DC are in the table below.</p>
             : <p aria-live="polite">Loading the map.</p>}
         </div>
         <aside className="panel nat-reading" aria-live="polite" aria-labelledby="nat-reading-title">
@@ -175,7 +178,7 @@ export function NationalMap() {
 
       <div className="table-wrap" id="nat-table" tabIndex={-1}>
         <table className="data-table nat-table">
-          <caption>Every state, in homes: homes likely to be permitted over five years under current law, {years}, with the run file each figure is read from</caption>
+          <caption>49 states and DC, in homes: homes likely to be permitted over five years under current law, {years}, with the run file each figure is read from</caption>
           <thead>
             <tr><th scope="col">State</th><th scope="col" className="num">Median</th><th scope="col">Range</th><th scope="col" className="nat-shade-col">Map shade</th></tr>
           </thead>
@@ -185,7 +188,7 @@ export function NationalMap() {
                 <tr className={`nat-fig-row${r.abbr === row.abbr ? " nat-row-sel" : ""}`}>
                   <th scope="row"><button type="button" className="link-button" aria-label={`Show ${r.name} on the map`} onClick={() => choose(r.abbr)}>{r.name}</button></th>
                   <td className="num"><Num v={r.p50} row={r} q="p50" /></td>
-                  <td className="nat-range"><Num v={r.p10} row={r} q="p10" /> to <Num v={r.p90} row={r} q="p90" /></td>
+                  <td className="nat-range">between <Num v={r.p10} row={r} q="p10" /> and <Num v={r.p90} row={r} q="p90" /></td>
                   <td className="nat-shade-col"><span className={`nat-swatch nat-c${r.cls}`} aria-hidden="true" /> {NATIONAL_CLASSES[r.cls]!.label}</td>
                 </tr>
                 <tr className={`nat-src-row${r.abbr === row.abbr ? " nat-row-sel" : ""}`}>

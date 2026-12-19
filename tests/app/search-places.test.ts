@@ -107,6 +107,6 @@ test("SB 1346, Philadelphia County: plain words, Philadelphia named, the other r
   assert.doesNotMatch(line, /run reading|other reading reached|city of the first class:/);
   assert.match(line, /^Why 0: under Glassbox's reading, SB 1346 does not reach Philadelphia \(a city of the first class\), so it counts no homes here\. Whether the bill reaches it is a question for counsel\./);
   assert.match(line, /If counsel reads it the other way, about 32,400 lots here would be eligible \(between 8,100 and 57,000\), and about 22,600 of them have room for an added home \(between 1,300 and 50,800\)\./);
-  assert.match(line, /The published run does not estimate how many homes would be built within five years under that reading\.$/);
+  assert.match(line, /The published run does not estimate how many additional homes would be permitted within five years under that reading\.$/);
   assert.match(read("app/src/components/hero/ZeroReason.tsx"), /zeroReason\(o, billName, level === "counties" \? id : undefined\)/);
 });

@@ -26,7 +26,7 @@ The model's own published figures (the Pennsylvania and New Hampshire runs) have
 The same prerequisites. One command sets up, one command tests; nothing else is needed (no API key, no data download, no manual step):
 
 ```sh
-git clone https://github.com/PlexionDev/permit.git glassbox && cd glassbox
+git clone https://github.com/PlexionDev/glassbox.git glassbox && cd glassbox
 make setup        # or: bash scripts/setup.sh (the organizers' CI test job calls this)
 make test         # or: bash scripts/test.sh; Python and TypeScript suites, the law and lens packages, network disabled
 make all FIXTURES=1   # optional: CI's reproduce job (setup, offline data build, tests, the PA and NH runs)
@@ -37,7 +37,7 @@ make all FIXTURES=1   # optional: CI's reproduce job (setup, offline data build,
 ## Commands (from a clean clone)
 
 ```sh
-git clone https://github.com/PlexionDev/permit.git glassbox && cd glassbox
+git clone https://github.com/PlexionDev/glassbox.git glassbox && cd glassbox
 git checkout <commit named in your invitation>   # stageD/w7 or later
 make setup        # Python + Node dependencies, pinned by uv.lock and package-lock.json          ~20 s
                   # (it also installs the app's packages, which replication does not need)

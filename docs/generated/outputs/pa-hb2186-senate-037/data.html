@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;fa&quot;:&quot;app/public/bundles/pa/funnel_geo/senate/037.json&quot;,&quot;fi&quot;:&quot;app/public/bundles/pa/funnel_geo/index.json&quot;,&quot;figs&quot;:&quot;app/public/bundles/display_figures.json&quot;,&quot;fiscal&quot;:&quot;app/public/bundles/pa/fiscal.json&quot;,&quot;fiscald&quot;:&quot;app/public/bundles/pa/fiscal_districts/hb2186.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;la&quot;:&quot;app/public/bundles/pa/lenses/senate/037.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;pa&quot;:&quot;app/public/bundles/pa/pencils/senate/037.json&quot;,&quot;pair&quot;:&quot;app/public/bundles/pa/districts/draws.json&quot;,&quot;pi&quot;:&quot;app/public/bundles/pa/pencils/index.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/senate/037.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
+<meta name="glassbox-sources" content="{&quot;acc&quot;:&quot;app/public/bundles/accuracy.json&quot;,&quot;ans&quot;:&quot;app/public/bundles/pa/answers.json&quot;,&quot;bills&quot;:&quot;app/public/bundles/pa/bills.json&quot;,&quot;ev&quot;:&quot;app/public/bundles/evidence.json&quot;,&quot;fa&quot;:&quot;app/public/bundles/pa/funnel_geo/senate/037.json&quot;,&quot;fi&quot;:&quot;app/public/bundles/pa/funnel_geo/index.json&quot;,&quot;figs&quot;:&quot;app/public/bundles/display_figures.json&quot;,&quot;fiscal&quot;:&quot;app/public/bundles/pa/fiscal.json&quot;,&quot;fiscald&quot;:&quot;app/public/bundles/pa/fiscal_districts/hb2186.json&quot;,&quot;hist&quot;:&quot;app/public/bundles/pa/history.json&quot;,&quot;la&quot;:&quot;app/public/bundles/pa/lenses/senate/037.json&quot;,&quot;lit&quot;:&quot;knowledge/econ-style/sources.json&quot;,&quot;lv&quot;:&quot;app/public/bundles/pa/levers.json&quot;,&quot;pa&quot;:&quot;app/public/bundles/pa/pencils/senate/037.json&quot;,&quot;pair&quot;:&quot;app/public/bundles/pa/districts/draws.json&quot;,&quot;pi&quot;:&quot;app/public/bundles/pa/pencils/index.json&quot;,&quot;place&quot;:&quot;app/public/bundles/pa/places/senate/037.json&quot;,&quot;stplace&quot;:&quot;app/public/bundles/pa/places/state/42.json&quot;,&quot;traps&quot;:&quot;knowledge/traps/catalog.json&quot;,&quot;ws&quot;:&quot;app/public/bundles/pa/workspace.json&quot;}">
 <title>Data downloads: Senate District 37, HB 2186</title>
 <style>
 /*
@@ -73,6 +73,49 @@ a { color: var(--doc-accent); }
   details.more > *:not(summary) { display: block; }
   table.yours-wrap > thead { display: table-header-group; }
   td.yours-run { display: table-cell; padding: 0 0 6px; font-size: 8.5pt; font-weight: 600; color: var(--doc-yours-edge); border-bottom: 1px solid var(--doc-yours-edge); }
+}
+
+/* The saved HTML carries only this stylesheet. Keep standalone defaults and leave the Letter layout intact. */
+@media screen {
+  :root {
+    --doc-ink: var(--hero-ink, #252327);
+    --doc-muted: var(--hero-muted, #615f66);
+    --doc-rule: var(--hero-line, #dfdeda);
+    --doc-accent: var(--hero-cobalt-text, #6b4066);
+    --doc-panel: var(--hero-well, #f7f7f4);
+    --doc-yours: var(--hero-badge-medium-bg, #fcf4e2);
+    --doc-yours-edge: var(--hero-badge-medium-fg, #865617);
+  }
+  body { font-family: var(--hero-font, system-ui, sans-serif); }
+  main.doc {
+    padding-block: clamp(24px, 4vw, 50px);
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: var(--doc-ink);
+    overflow-wrap: anywhere;
+  }
+  main.doc h1 {
+    margin-bottom: 14px;
+    font: 650 clamp(1.4rem, 1.1rem + 1vw, 1.85rem)/1.22 var(--hero-font-display, system-ui, sans-serif);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  main.doc h2 { margin: 28px 0 10px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--doc-rule); font-size: 1.14rem; letter-spacing: -0.015em; }
+  main.doc h3 { margin: 18px 0 6px; font-size: 1rem; }
+  main.doc p, main.doc li { margin-block: 7px; }
+  main.doc a { text-underline-offset: 3px; }
+  main.doc .caveat-line, main.doc .yours-banner { padding: 11px 14px; background: var(--doc-yours); font-size: 0.9rem; }
+  main.doc figure { margin: 20px 0; }
+  main.doc figcaption { margin-bottom: 8px; color: var(--doc-ink); font-weight: 600; font-size: 0.9rem; }
+  main.doc .doc-chart-key { padding: 0; margin-block: 10px; gap: 4px 12px; }
+  main.doc .doc-chart-note, main.doc .doc-chart-key { font-size: 0.81rem; }
+  main.doc .n, main.doc table { font-variant-numeric: tabular-nums; }
+  main.doc table { font-size: 0.85rem; line-height: 1.4; overflow-wrap: normal; }
+  main.doc th, main.doc td { padding: 8px; }
+  main.doc th { font-weight: 600; background: var(--doc-panel); }
+  main.doc tbody tr:hover { background: var(--doc-panel); }
+  main.doc details.more summary { padding-block: 10px; font-weight: 550; }
+  main.doc :focus-visible { outline: 3px solid var(--doc-accent); outline-offset: 2px; }
 }
 
 </style>

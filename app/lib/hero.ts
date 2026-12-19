@@ -181,7 +181,7 @@ export function coverageLine(sc: ScorecardLike | null): string | null {
  */
 export function fullResult(base: string, state: string, c: Choice | null, e: Economy, hasPages?: boolean): { href: string; note: string; kind: "workspace" | "guided" | "national" } {
   const econ = e !== "typical" ? `&economy=${e}` : "";
-  if (state === "US") return { href: `${base}national/`, note: "Opens the national map: every state's current-law path in a table.", kind: "national" };
+  if (state === "US") return { href: `${base}national/`, note: "Opens the national map: the current-law path of 49 states and DC in a table.", kind: "national" };
   // D-535: every state with bill and reform results opens in the workspace (hasPages: the site index lists it)
   // without the site index, only the states built before the rollout (the workspace's static list) count as having pages
   const pages = hasPages ?? WORKSPACE_STATES.some((s) => s.abbr === state);
@@ -190,7 +190,7 @@ export function fullResult(base: string, state: string, c: Choice | null, e: Eco
     return { href: `${base}workspace/?state=${state}&geo=state${c ? `&policy=${c.id}` : ""}${econ}`, note: "Opens the workspace with this state, bill or reform and economy: permit history, five-year ranges, the map and every district.", kind: "workspace" };
   }
   if (c) return { href: `${base}guided/?state=${state}&choice=${c.id}${econ}`, note: "Opens the guided answer for this state, bill or reform and economy, with every figure's calculation and the odds.", kind: "guided" };
-  return { href: `${base}national/?show=${state}`, note: "Opens the national map at this state, with every state's figures in a table.", kind: "national" };
+  return { href: `${base}national/?show=${state}`, note: "Opens the national map at this state, with the figures for 49 states and DC in a table.", kind: "national" };
 }
 
 // ---------------------------------------------------------------- answer panel text

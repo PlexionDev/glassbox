@@ -43,6 +43,8 @@ export interface ShareInput {
   adu: LockedAdu | null;
   /** The bill's status sentence where the data has one (rulings.ts diedLine). */
   billStatus?: string | null;
+  /** f7/audit item 4: the track-record sentence the card shows beside an ADU "likely high" label (evidence.ts heldOutLine). */
+  evidence?: string | null;
   area?: ShareArea | null;
   /** The address of the card on the tool's public site (the link back); null when the build has no public address. */
   link: string | null;
@@ -93,6 +95,8 @@ export function shareCard(x: ShareInput): OnePage | null {
   } else {
     const label = resultLabel(c, x.adu);
     if (label) blocks.push({ kind: "label", text: label.text });
+    // the card's one track record beside the ADU label (ResultLabel.tsx HeldOutLine; carriesHeldOut)
+    if (label?.kind === "likely_high" && x.evidence) blocks.push({ kind: "small", text: x.evidence });
     const state = r!.five_year;
     const lead = (place: string, q: Quant) => upper
       ? `The model's figure, read as an upper end: about ${formatCount(q.p50)} added homes in ${place} over five years (${period}), relative to current law${econ}.`

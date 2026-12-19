@@ -107,7 +107,7 @@ export const STAGE_TEXT = {
   unlocked: { label: "Homes the bill allows", plain: "Single-family lots where this bill lets an owner add homes, and how many homes that allows. It counts the law only, not whether the homes fit or pay." },
   fits: { label: "Homes that fit on the land", plain: "Of those lots, the ones with room for the homes at the bill's setbacks, with no deed rule, flood zone, missing sewer or protected land in the way. Some of these barriers are estimated, as marked." },
   pencils: { label: "Homes that pay to build", plain: "Of those lots, the ones where at least one common kind of builder would earn enough to go ahead at today's costs and rents." },
-  built: { label: "Homes likely to be built in five years", plain: "Homes likely to be permitted over five years, relative to current law, from the model's run." },
+  built: { label: "Additional homes likely permitted in five years", plain: "Homes likely to be permitted over five years, relative to current law, from the model's run." },
 } as const;
 /** Coordinator ruling 4: the one label the observed stand-in carries (the only allow-listed disclaimer, tests/app/f5-funnel.test.ts). */
 export const OBSERVED_LABEL = "Where small buildings were permitted in the last five years (observed, not a model estimate)";

@@ -61,8 +61,8 @@ export const GRADE_RULE =
   "eligible lots counted from county parcel records, in at least one county; a list of the state's housing laws already in force; " +
   "the state's year-by-year permit records in the workspace; and permit records for towns, below the county. " +
   "A: all but at most one are used. B: all but two are used. C: three or more are not used. " +
-  "Outside Pennsylvania, the permit records by year and for towns are not used because they include outcomes " +
-  "held back for future tests of the model; they count as not used. " +
+  "Where a state's permit records by year or for towns include outcomes held back for future tests of the model, they are not used and count as not used; " +
+  "each state's table says, from its own files, which kinds are used and which are held. " +
   "District figures and figures for the five contest benchmarks are results, not data, so they are shown beside the grade and not counted in it. " +
   "The grade describes the data under the figures, not the state, its laws or its housing market.";
 
@@ -91,10 +91,17 @@ export interface GradeFacts {
 /** Why a held kind is not shown (D-535; coordinator ruling): never called missing data. */
 export const HELD_DETAIL = "not shown: the permit records it comes from include outcomes held back for future tests of the model";
 
-/** On every state page but Pennsylvania's (D-535; coordinator ruling): what stays Pennsylvania only, and why. */
-export function paOnlyNote(name: string): string {
-  return `Live levers and figures for specific bills are made for Pennsylvania only, so ${name} shows its published figures for the five benchmarks. ` +
-    `Permit history by year and town figures are also shown for Pennsylvania only: elsewhere the permit records they come from include outcomes held back for future tests of the model.`;
+/**
+ * On every state page but Pennsylvania's (D-535; coordinator ruling): what stays Pennsylvania only, and why. f7/audit
+ * item 5: what is held is read from the state's own grade layers (the same record the grade table shows), so a state
+ * whose town permit records are in its files (New Hampshire) is never told they are held.
+ */
+export function paOnlyNote(name: string, g?: DataGrade | null): string {
+  const held = g ? g.layers.filter((l) => l.counted && l.status === "held").map((l) => l.id) : ["history", "towns"];
+  const words = held.map((id) => (id === "history" ? "permit history by year" : id === "towns" ? "town permit records" : id));
+  const list = words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+  return `Live levers and figures for specific bills are made for Pennsylvania only, so ${name} shows its published figures for the five benchmarks.` +
+    (held.length ? ` ${list[0]!.toUpperCase()}${list.slice(1)} ${held.length === 1 ? "is" : "are"} not used for ${name}: the permit records ${held.length === 1 ? "it comes" : "they come"} from include outcomes held back for future tests of the model.` : "");
 }
 
 export function gradeFromMissing(missing: number): Grade {
@@ -132,10 +139,10 @@ export function dataGradeOf(f: GradeFacts): DataGrade {
   return { grade: gradeFromMissing(missing), missing, layers };
 }
 
-/** "Data grade B: 3 of 5 kinds of local data" (only the counted kinds). */
+/** "Data grade B: 3 of 5 kinds of local data used" (only the counted kinds). */
 export function gradeShort(g: DataGrade): string {
   const applies = g.layers.filter((l) => l.counted && l.status !== "n/a").length;
-  return `Data grade ${g.grade}: ${applies - g.missing} of ${applies} kinds of local data`;
+  return `Data grade ${g.grade}: ${applies - g.missing} of ${applies} kinds of local data used`;
 }
 
 /** demofix: what the grade is based on, in plain words: the counted kinds used and those not used. */

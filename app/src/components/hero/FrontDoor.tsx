@@ -222,7 +222,7 @@ export function FrontDoor() {
   useEffect(() => {
     const bar = topbar.current, hero = bar?.closest<HTMLElement>(".hero");
     if (!bar || !hero || typeof ResizeObserver === "undefined") return;
-    const set = () => hero.style.setProperty("--hero-top", `${Math.ceil(bar.offsetTop + bar.offsetHeight + 12)}px`);
+    const set = () => hero.style.setProperty("--hero-top", `${Math.ceil(bar.offsetTop + bar.offsetHeight)}px`);
     const ro = new ResizeObserver(set);
     ro.observe(bar); set();
     return () => ro.disconnect();
@@ -462,8 +462,10 @@ export function FrontDoor() {
               { id: "area-hit", type: "fill", source: "areas", paint: { "fill-color": c.hoverFill, "fill-opacity": 0 } },
               // the hover highlight: the area under the pointer, lightly filled and outlined (mouse only; tap selects)
               { id: "hover-fill", type: "fill", source: "areas", filter: NONE, paint: { "fill-color": c.hoverFill, "fill-opacity": 0.16 } },
+              { id: "hover-halo", type: "line", source: "areas", filter: NONE, paint: { "line-color": c.mapLand, "line-width": 5 } },
               { id: "hover-line", type: "line", source: "areas", filter: NONE, paint: { "line-color": c.hoverLine, "line-width": 2.2 } },
               { id: "state-hover-fill", type: "fill", source: "land", filter: ["==", ["get", "abbr"], "\u0000"], paint: { "fill-color": c.hoverFill, "fill-opacity": 0.18 } },
+              { id: "state-hover-halo", type: "line", source: "land", filter: ["==", ["get", "abbr"], "\u0000"], paint: { "line-color": c.mapLand, "line-width": 5 } },
               { id: "state-hover-line", type: "line", source: "land", filter: ["==", ["get", "abbr"], "\u0000"], paint: { "line-color": c.hoverLine, "line-width": 2.2 } },
             ],
           } as never,
@@ -733,8 +735,10 @@ export function FrontDoor() {
     };
     const highlight = (area: string | null, abbr: string | null) => {
       m.setFilter("hover-fill", (area ? ["==", ["get", "id"], area] : NONE) as never);
+      m.setFilter("hover-halo", (area ? ["==", ["get", "id"], area] : NONE) as never);
       m.setFilter("hover-line", (area ? ["==", ["get", "id"], area] : NONE) as never);
       m.setFilter("state-hover-fill", ["==", ["get", "abbr"], abbr ?? "\u0000"]);
+      m.setFilter("state-hover-halo", ["==", ["get", "abbr"], abbr ?? "\u0000"]);
       m.setFilter("state-hover-line", ["==", ["get", "abbr"], abbr ?? "\u0000"]);
     };
     const move = (e: MapMouseEvent) => {
@@ -791,7 +795,7 @@ export function FrontDoor() {
     pickArea(id);
   });
   useEffect(() => {
-    if (!(deepLink.current || billPicked.current) || !panelShown || !answer) return;
+    if (!(deepLink.current || billPicked.current) || (!flat && !panelShown) || !answer) return;
     const viaLink = deepLink.current;
     deepLink.current = false;
     billPicked.current = false;
@@ -799,8 +803,8 @@ export function FrontDoor() {
     // r7fix (house member, round 7): on a phone the answer card comes to the top once a bill is chosen, by a shared link
     // (at once, so the first screen is the card every time) or in the Bill or reform list, so the hearing brief button
     // sits whole on the screen
-    document.querySelector(".hero-stage .hero-panel")?.scrollIntoView({ block: "start", behavior: viaLink || reduced() ? "auto" : "smooth" });
-  }, [panelShown, answer]);
+    document.querySelector('.hero-panel[data-shown="true"]')?.scrollIntoView({ block: "start", behavior: viaLink || reduced() ? "auto" : "smooth" });
+  }, [panelShown, answer, flat]);
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
 
   // ---------------------------------------------------------------- render
@@ -825,7 +829,7 @@ export function FrontDoor() {
       {sel === "US" && <>
         <p className="hero-prompt-text">Choose a state and a bill to see how many homes it would likely add, and where.</p>
         <p className="hero-prompt-note">Height and color show each state's current-law path per square mile, smoothed between states: the median number of homes likely to be permitted over five years ({years}) with no reform, from its published run at model version {FREEZE.tag}. Each state's range is in its reading.</p>
-        <p className="hero-prompt-note">Tap or click a state on the map, or use the State list. <a href={`${BASE}national/`}>Every state's figures in a table</a>.</p>
+        <p className="hero-prompt-note">Tap or click a state on the map, or use the State list. <a href={`${BASE}national/`}>The figures for 49 states and DC in a table</a>.</p>
       </>}
       {row && sel !== "US" && <StateReading row={row} years={years} />}
       {row && sel !== "US" && pages && !choice && <p className="hero-prompt-text hero-prompt-next">Choose a bill or reform to see what it would add{answers ? ` (${answers.choices.filter((c) => c.kind === "bill").length ? "bills and the contest's benchmark reforms" : "the contest's benchmark reforms"})` : ""}.</p>}
@@ -838,6 +842,7 @@ export function FrontDoor() {
     <div className="hero" data-mode={flat ? "flat" : "3d"}>
       <h1 className="visually-hidden">Glassbox Housing: what a housing bill would likely add, by state and district</h1>
       <div ref={topbar} className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
+        {/* Paul (D-453, front lane 2026-12-10): no site top bar on the home map; the logo, and every page under More */}
         <a className="hero-brand" href={BASE}><span className="hero-logo-icon" aria-hidden="true" /><span className="hero-logo-word" role="img" aria-label="Glassbox, home" /><span className="hero-tagline">{TAGLINE}</span></a>
         <label className="hero-field hero-field-state">
           {/* search lane: the data grade is a small badge beside the label, so the state's name is never clipped */}
@@ -915,6 +920,17 @@ export function FrontDoor() {
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
           {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
           <HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={<>{shareState && answer ? <><ShareCard input={shareState} /><ReporterQuestions input={shareState} /></> : null}{uploadNote}</>} />
+          {sel !== "US" && levels.length > 0 && <div className="hero-map-tools">
+            <button type="button" className="hero-place-search" aria-haspopup="dialog" onClick={() => { endHold(); setFind(true); }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+              Find a {levelLabel.one} by name{((sel === "PA" && munis?.length) || otherPlaces) ? " or town" : ""}
+            </button>
+            <div className="hero-toggle hero-card" role="group" aria-label="Areas">
+              {LEVELS.filter((l) => levels.includes(l.id)).map((l) => ({ ...l, label: levelTabLabel(sel, l.id, l.label) })).map((l) => (
+                <button key={l.id} type="button" aria-pressed={level === l.id} disabled={!!choice && withFigures.length > 0 && !withFigures.includes(l.id)} onClick={() => { endHold(); setLevel(l.id); setPicked(null); }}>{l.label}</button>
+              ))}
+            </div>
+          </div>}
           {sel !== "US" && <div className="hero-dock">
             {picked && choice && pickedName && (
               <section className="hero-area hero-card" aria-labelledby="hero-area-title" aria-live="polite">
@@ -926,7 +942,7 @@ export function FrontDoor() {
                 {pickedFig?.q && <p className="hero-area-figure">About <strong>{formatCount(pickedFig.q.p50)} added homes</strong> over five years, between {formatCount(pickedFig.q.p10)} and {formatCount(pickedFig.q.p90)} {RANGE_CHANCE}{econ !== "typical" ? `, under a ${econ} economy` : ""}.</p>}
                 {pickedFig?.q && <RangeGraphic a={{ q: pickedFig.q, mid: null }} />}
                 {pickedFig?.q && pickedFig.q.p50 === 0 && <ZeroReason state={sel} level={level} id={picked} bill={choice.id} billName={choiceName(choice)} />}
-                {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, range {formatCount(t.q.p10)} to {formatCount(t.q.p90)}.</p>)}
+                {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, between {formatCount(t.q.p10)} and {formatCount(t.q.p90)} {RANGE_CHANCE}.</p>)}
                 {level !== "counties" && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={level} districtId={picked} districtName={pickedName} heading={UNICAMERAL.has(sel) ? "Represented in the Legislature by" : level === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
                 {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
                 {level !== "counties" && pickedFig?.q && <p className="hero-area-src">{DISTRICT_SPLIT_LINE}</p>}
@@ -942,15 +958,9 @@ export function FrontDoor() {
                 </div>
               </section>
             )}
-            {levels.length > 0 && <div className="hero-toggle hero-card" role="group" aria-label="Areas">
-              {LEVELS.filter((l) => levels.includes(l.id)).map((l) => ({ ...l, label: levelTabLabel(sel, l.id, l.label) })).map((l) => (
-                <button key={l.id} type="button" aria-pressed={level === l.id} disabled={!!choice && withFigures.length > 0 && !withFigures.includes(l.id)} onClick={() => { endHold(); setLevel(l.id); setPicked(null); }}>{l.label}</button>
-              ))}
-            </div>}
-            {levels.length > 0 && !drawable && <button type="button" className="hero-btn hero-btn-ghost hero-find-btn" onClick={() => { endHold(); setFind(true); }}>Find a {levelLabel.one} by name or town</button>}
             <div className="hero-legend hero-card">
               {choice && drawable && anyAbove
-                ? <><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span><p className="hero-legend-line">{legendLine}</p></>
+                ? <><div className="hero-legend-key"><p className="hero-legend-title">Added homes by {levelLabel.one}</p><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span></div><p className="hero-legend-line">{legendLine}</p></>
                 : !choice && pages ? <p className="hero-legend-line">Choose a bill or reform to raise the map by its added homes.</p>
                 : !choice && levels.length ? <p className="hero-legend-line">Point at an area for its name; the card gives the statewide answer.</p> : null}
               {notYet && <p className="hero-legend-note" data-not-yet={sel}>{notYet}</p>}
@@ -982,22 +992,28 @@ function limitZoomOut(m: MlMap, mapEl: HTMLElement | null): void {
 }
 
 /**
- * The part of the map the cards leave free, as fitBounds padding: below the control card, left of the reading card,
- * right of the Areas and legend box, plus a margin, so a state shows whole and uncovered. On a phone the cards sit
- * below the map, so only a small margin is kept.
+ * Fit the state between the search row and the legend. When a place is open,
+ * reserve its column instead. At narrow widths the controls sit outside the map.
  */
 function freePadding(mapEl: HTMLElement | null, useDock = true): Pad {
   const margin = 24;
   if (!mapEl || !wide()) return { top: 28, bottom: 28, left: 20, right: 20 };
   const r = mapEl.getBoundingClientRect();
   const box = (sel: string) => { const n = document.querySelector<HTMLElement>(sel); const b = n?.getBoundingClientRect(); return b && b.width > 0 ? b : null; };
-  const top = box(".hero-topbar");
+  const top = (useDock && box(".hero-map-tools")) || box(".hero-topbar");
   const right = [box(".hero-panel"), box(".hero-prompt")].filter((b): b is DOMRect => !!b).reduce((a, b) => Math.min(a, b.left), r.right);
   const dock = useDock ? box(".hero-dock:not(.hero-dock-us)") : null;
+  const detail = dock && box(".hero-area");
+  // A tilted state projects its near edge beyond the flat bounds.
+  const visibleWidth = right - r.left;
+  const tilted = useDock && !detail;
+  const west = tilted ? Math.max(margin, visibleWidth * .13) : margin;
+  const east = tilted ? Math.max(margin, visibleWidth * .055) : margin;
+  const foot = dock && !detail ? Math.min(r.bottom - dock.top, r.height * .25) : 16;
   return {
     top: Math.max(margin, (top ? top.bottom - r.top : 0) + margin),
-    right: Math.max(margin, r.right - right + margin),
-    left: Math.max(margin, dock ? dock.right - r.left + margin : margin),
-    bottom: margin + 16,
+    right: Math.max(margin, r.right - right + east),
+    left: detail ? detail.right - r.left + margin : west,
+    bottom: margin + foot,
   };
 }
