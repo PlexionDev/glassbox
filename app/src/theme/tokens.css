@@ -1,36 +1,47 @@
 /*
  * Design tokens: the only place colour, type, spacing and radius values live (with theme.css and map-colors.ts,
- * which read these tokens). Neutral placeholder values (plain greys, system fonts); the designer's theme replaces
- * this file and theme.css. See app/README.md, "Swapping the theme".
+ * which read these tokens). The shared reading palette also serves the map, evidence and report views. See app/README.md, "Swapping the theme".
  */
 :root {
   /* D-454 (Paul, 2026-12-04): the site is always light, whatever the system setting; dark mode is a future design task.
    * Front lane (D-4xx, Paul 2026-12-10): the home map page is light too; no page has a dark version. */
   color-scheme: light;
-  --color-fg: #1a1a1a;
+  --atlas-paper: #fff;
+  --atlas-teal: #1c675e;
+  --atlas-hairline: #e2e7e5;
+  --atlas-rule: #aebbbd;
+  --atlas-plum: #70445f;
+  --atlas-wheat: #f4e3b8;
+  --atlas-sage: #e9f3f0;
+  --atlas-clay: #a55a4d;
+  --atlas-periwinkle: #706e97;
+  --atlas-gutter: clamp(16px, 2.6vw, 44px);
+  --atlas-header: 60px;
+  --color-fg: #202731;
   --color-bg: #ffffff;
-  --color-muted: #4d4d4d;
-  --color-line: #c4c4c4;
-  --color-surface: #f4f4f4;
-  --color-surface-strong: #e6e6e6;
-  --color-accent: #333333;
-  --color-focus: #000000;
-  --color-notice-bg: #ededed;
-  --color-notice-fg: #1a1a1a;
-  --color-error: #6b0000;
-  --color-map-bg: #ffffff;
-  --color-map-line: #333333;
-  /* front lane (judging panel: the district map was pale grey): the heat ramp of the home map, light to dark red */
-  --map-ramp-0: #fff1c9;
-  --map-ramp-1: #fdc77a;
-  --map-ramp-2: #f4894a;
-  --map-ramp-3: #d24a2c;
-  --map-ramp-4: #8f2620;
+  --color-muted: #505e69;
+  --color-line: #d7dede;
+  --color-surface: #f6f8f7;
+  --color-surface-strong: #f3eef3;
+  --color-accent: #653b5c;
+  --color-focus: #683963;
+  --color-notice-bg: #fbf5e9;
+  --color-notice-fg: #4f3a20;
+  --color-error: #873533;
+  --color-map-bg: #f6f8f7;
+  --color-map-line: #737e83;
+  --map-selection: #3d263f;
+  /* Use the same ordered lightness steps on district, national and workspace maps. */
+  --map-ramp-0: #f4e4bd;
+  --map-ramp-1: #a0d3c7;
+  --map-ramp-2: #94afd0;
+  --map-ramp-3: #806695;
+  --map-ramp-4: #8d4258;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--hero-font);
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
   --font-size-base: 16px;
-  --font-size-small: 0.85rem;
+  --font-size-small: 0.875rem;
   --font-size-note: 0.9rem;
   --font-size-big: 1.5rem;
   --line-height: 1.5;
@@ -41,8 +52,8 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --radius: 4px;
-  --page-width: 1100px;
+  --radius: 6px;
+  --page-width: 1260px;
 }
 /*
  * 3D map tokens (the 3D map intro at /3d-map/; docs/HERO-PROTOTYPE.md): matched to the target frame
@@ -54,121 +65,121 @@
 :root {
   --hero-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --hero-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --hero-ink: #0f1b2d;
-  --hero-ink-soft: #33465c;
+  --hero-ink: #202731;
+  --hero-ink-soft: #384450;
   /* a11y lane (docs/ACCESSIBILITY-CHECK.md): was #5d6e82, 4.45:1 on the grey panels of the workspace; AA needs 4.5:1 */
-  --hero-muted: #536377;
-  --hero-line: #dbe3ec;
-  --hero-card: rgba(255, 255, 255, 0.95);
-  --hero-card-soft: rgba(255, 255, 255, 0.86);
-  --hero-card-shadow: 0 18px 48px rgba(15, 27, 45, 0.16), 0 2px 6px rgba(15, 27, 45, 0.06);
-  --hero-radius-card: 22px;
-  --hero-radius-control: 12px;
+  --hero-muted: #53616b;
+  --hero-line: #d7dede;
+  --hero-card: #fff;
+  --hero-card-soft: rgba(255,255,255,0.96);
+  --hero-card-shadow: 0 2px 8px rgba(37, 46, 50, 0.07);
+  --hero-radius-card: 8px;
+  --hero-radius-control: 6px;
   /* f6 polish lane: the content pages (compare, chamber, guided, test record; site.css) use the home map's cards at a
    * reading scale: a smaller radius and a softer shadow for long, stacked cards, and a pale well for cards inside cards */
-  --hero-radius-panel: 16px;
-  --hero-panel-shadow: 0 6px 20px rgba(15, 27, 45, 0.07), 0 1px 3px rgba(15, 27, 45, 0.05);
-  --hero-well: #f5f8fb;
+  --hero-radius-panel: 8px;
+  --hero-panel-shadow: none;
+  --hero-well: #f5f7f6;
   --hero-panel-bg: #ffffff;
-  --hero-cobalt: #2f63e6;
-  --hero-cobalt-soft: #dfe8fd;
+  --hero-cobalt: #70445f;
+  --hero-cobalt-soft: #f3edf2;
   /* a11y lane (docs/ACCESSIBILITY-CHECK.md): cobalt text on the soft cobalt chip; #2f63e6 there was 4.2:1, under WCAG AA's 4.5:1 */
-  --hero-cobalt-text: #2552c8;
-  --hero-cobalt-track: #b9cdf8;
-  --hero-primary: #0f1b2d;
+  --hero-cobalt-text: #623751;
+  --hero-cobalt-track: #d3bfd0;
+  --hero-primary: #27313e;
   --hero-primary-fg: #ffffff;
-  --hero-focus-ring: #2f63e6;
-  --hero-badge-high-bg: #def5e6;
-  --hero-badge-high-fg: #12643a;
-  --hero-badge-medium-bg: #fdf0d5;
-  --hero-badge-medium-fg: #855300;
-  --hero-badge-low-bg: #fde3df;
-  --hero-badge-low-fg: #9a2617;
-  --hero-page: #edf2f7;
+  --hero-focus-ring: #6b355d;
+  --hero-badge-high-bg: #e4f2ed;
+  --hero-badge-high-fg: #1b5f52;
+  --hero-badge-medium-bg: #fcf5e6;
+  --hero-badge-medium-fg: #764912;
+  --hero-badge-low-bg: #fbece7;
+  --hero-badge-low-fg: #8b382b;
+  --hero-page: #f9faf9;
 
   /* map (read at runtime by map-colors.ts); terrain-dim caps the terrain images' brightness (1 = as drawn) */
   --hero-terrain-dim: 1;
-  --hero-water: #a9c9de;
-  --hero-land: #b8cba1;
-  --hero-land-dim: #cad5bf;
-  --hero-land-focus: #a7c18c;
-  --hero-veil: #eef2f4;
-  --hero-state-line: #ffffff;
-  --hero-county-line: #f4f8f0;
-  --hero-inset-frame: #7d9bb0;
-  --hero-tint: #2f63e6;
-  --hero-not-reached: #8d98a3;
-  --hero-col-accessory: #2f63e6;
-  --hero-col-middle: #f0a12c;
-  --hero-col-baseline: #50627a;
-  --hero-col-light: #f7fbff;
+  --hero-water: #e5eff1;
+  --hero-land: #fcfcf9;
+  --hero-land-dim: #f3f5f3;
+  --hero-land-focus: #fffdf9;
+  --hero-veil: #f3f5f3;
+  --hero-state-line: #a0acaf;
+  --hero-county-line: #d6dad6;
+  --hero-inset-frame: #798b8d;
+  --hero-tint: #714565;
+  --hero-not-reached: #a8b0b6;
+  --hero-col-accessory: #43827c;
+  --hero-col-middle: #af714e;
+  --hero-col-baseline: #6c6688;
+  --hero-col-light: #fffcf5;
 
   /* Home map tokens (front lane, D-4xx; Paul, 2026-12-10: white, not dark blue; light only): a quiet white base, the
-   * heat-topo surface's ramp (light to warm, read at runtime by map-colors.ts) and the hover outline */
-  --hero-map-bg: #eef2f6;
-  --hero-map-land: #ffffff;
-  --hero-map-veil: #eef2f6;
-  --hero-map-state-line: #b4bec9;
-  --hero-map-county-line: #cdd5dd;
-  --hero-map-area-line: #c3ccd5;
-  --hero-hover-fill: #2f63e6;
-  --hero-hover-line: #0f1b2d;
-  --hero-heat-shadow: rgba(70, 40, 20, 0.38);
-  --hero-heat-highlight: rgba(255, 255, 255, 0.5);
+   * heat-topo surface's ramp (read at runtime by map-colors.ts) and the hover outline */
+  --hero-map-bg: #e3eff0;
+  --hero-map-land: #fffefb;
+  --hero-map-veil: #f5f6f3;
+  --hero-map-state-line: #98a7aa;
+  --hero-map-county-line: #c4cdcb;
+  --hero-map-area-line: #899598;
+  --hero-hover-fill: #60284f;
+  --hero-hover-line: var(--map-selection);
+  --hero-heat-shadow: rgba(50, 49, 63, 0.31);
+  --hero-heat-highlight: rgba(255, 255, 255, 0.54);
   --hero-heat-clear: rgba(255, 255, 255, 0);
-  --hero-heat-1: #fff1c9;
-  --hero-heat-2: #fed98a;
-  --hero-heat-3: #fdae5c;
-  --hero-heat-4: #f47c3c;
-  --hero-heat-5: #d94a2b;
-  --hero-heat-6: #9e2a22;
+  --hero-heat-1: var(--map-ramp-0);
+  --hero-heat-2: var(--map-ramp-1);
+  --hero-heat-3: var(--map-ramp-2);
+  --hero-heat-4: #9b8ab2;
+  --hero-heat-5: #b96372;
+  --hero-heat-6: var(--map-ramp-4);
 
-  /* workspace timeline (placeholder theme) */
-  --ws-type-1: #8fb0d9;
-  --ws-type-24: #e3a857;
-  --ws-type-5: #6b7fa8;
-  --ws-band: rgba(47, 99, 230, 0.16);
-  --ws-band-strong: rgba(47, 99, 230, 0.35);
-  --ws-median: #1d3f9e;
-  --ws-added: rgba(32, 140, 96, 0.35);
-  --ws-added-strong: #1d8a5c;
+  /* Workspace timeline */
+  --ws-type-1: #548987;
+  --ws-type-24: #d6ad6e;
+  --ws-type-5: #8a81a7;
+  --ws-band: rgba(114, 127, 162, 0.17);
+  --ws-band-strong: rgba(109, 110, 153, 0.34);
+  --ws-median: #59547c;
+  --ws-added: rgba(43,130,121,0.29);
+  --ws-added-strong: #196a60;
   --ws-gap: rgba(93, 110, 130, 0.12);
-  --ws-brush: rgba(47, 99, 230, 0.12);
-  --ws-pol-band: rgba(32, 140, 96, 0.14);
+  --ws-brush: rgba(95,56,87,0.12);
+  --ws-pol-band: rgba(34,132,118,0.17);
   --ws-next-bg: #fffaf0;
   --ws-next-line: #d9b25f;
   --ws-next-bar: #c98a1b;
   --ws-next-bar-na: repeating-linear-gradient(45deg, #e2c58a 0 4px, #f6ead2 4px 8px);
 
   /* workspace map shading (Phase D; read at runtime by map-colors.ts): five sequential classes and "not available" */
-  --ws-choro-0: #eaf1fb;
-  --ws-choro-1: #b9cdf0;
-  --ws-choro-2: #7fa2e0;
-  --ws-choro-3: #4271c9;
-  --ws-choro-4: #173f8f;
-  --ws-choro-na: #d4d8dd;
+  --ws-choro-0: var(--map-ramp-0);
+  --ws-choro-1: var(--map-ramp-1);
+  --ws-choro-2: var(--map-ramp-2);
+  --ws-choro-3: var(--map-ramp-3);
+  --ws-choro-4: var(--map-ramp-4);
+  --ws-choro-na: #d6d9d9;
   --ws-choro-line: #ffffff;
-  --ws-choro-sel: #f0a12c;
-  --ws-row-sel: #fff1d6;
-  --ws-yours-bg: #f3e8ff;
-  --ws-yours-fg: #5b2a91;
-  --ws-yours-line: #8b5cc4;
-  --ws-acc-in: #1d8a5c;
+  --ws-choro-sel: var(--map-selection);
+  --ws-row-sel: #f4ebf2;
+  --ws-yours-bg: #f4edf3;
+  --ws-yours-fg: #643957;
+  --ws-yours-line: #956489;
+  --ws-acc-in: #266b60;
   --ws-acc-out: #b2361f;
   /* D-429: missing-middle range drawing (the Census-basis mark and the band to the median) and the charts' zero line */
   --ws-middle-band: rgba(201, 138, 27, 0.22);
   --ws-middle-mark: #8a4b00;
   --ws-zero: #33465c;
   /* national map (/national/): five fixed classes, state lines, labels on light and dark shades, the chosen state */
-  --nat-c0: #eaf1fb;
-  --nat-c1: #b9cdf0;
-  --nat-c2: #7fa2e0;
-  --nat-c3: #4271c9;
-  --nat-c4: #173f8f;
-  --nat-line: #5b6b7d;
-  --nat-label-on-light: #10203a;
+  --nat-c0: var(--map-ramp-0);
+  --nat-c1: var(--map-ramp-1);
+  --nat-c2: var(--map-ramp-2);
+  --nat-c3: var(--map-ramp-3);
+  --nat-c4: var(--map-ramp-4);
+  --nat-line: #59676d;
+  --nat-label-on-light: #202733;
   --nat-label-on-dark: #ffffff;
-  --nat-sel: #b35300;
+  --nat-sel: var(--map-selection);
 }
 
 /*
@@ -177,24 +188,24 @@
  * measured, dotted for estimated or borrowed, dashed for assumed), so colour is never the only signal.
  */
 :root {
-  --pv-ink: #0f1b2d;
-  --pv-ink-soft: #33465c;
-  --pv-muted: #5d6e82;
-  --pv-line: #d8e0ea;
+  --pv-ink: #202731;
+  --pv-ink-soft: #364854;
+  --pv-muted: #53606e;
+  --pv-line: #d7dede;
   --pv-card: #ffffff;
-  --pv-well: #f4f7fb;
-  --pv-accent: #2353c9;
-  --pv-accent-soft: #e6edfc;
-  --pv-code-bg: #0f1b2d;
-  --pv-code-fg: #e3ebf7;
-  --pv-measured: #11643a;
-  --pv-measured-bg: #e2f3e9;
-  --pv-estimated: #1f4598;
-  --pv-estimated-bg: #e5ecfa;
-  --pv-borrowed: #7a4c00;
-  --pv-borrowed-bg: #fbefd5;
-  --pv-assumed: #8c3412;
-  --pv-assumed-bg: #fbe7de;
+  --pv-well: #f5f7f6;
+  --pv-accent: #633451;
+  --pv-accent-soft: #f3edf2;
+  --pv-code-bg: #f2f5f4;
+  --pv-code-fg: #263746;
+  --pv-measured: #185d51;
+  --pv-measured-bg: #e5f3ed;
+  --pv-estimated: #4d4974;
+  --pv-estimated-bg: #eeedf7;
+  --pv-borrowed: #754915;
+  --pv-borrowed-bg: #f9f0d9;
+  --pv-assumed: #883927;
+  --pv-assumed-bg: #f8e7df;
   --pv-rule: #3d4a5c;
   --pv-rule-bg: #e8ecf1;
   --pv-result: #0f1b2d;

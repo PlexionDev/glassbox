@@ -116,7 +116,7 @@ export function OutputsPage() {
       <a href={`${BASE}workspace/${q({ doc: null })}`}>Back to the workspace</a>
       <span className="out-sep" aria-hidden="true" />
       {DOC_KINDS.map((d) => <a key={d.id} href={q({ doc: d.id })} aria-current={d.id === docKind ? "page" : undefined}>{d.label}</a>)}
-      <a href={`${BASE}outputs/`}>All standing pages</a>
+      <a href={`${BASE}outputs/`} aria-current={!docKind ? "page" : undefined}>All standing pages</a>
     </nav>
   );
 
@@ -173,13 +173,15 @@ function StandingIndex({ toolbar, base }: { toolbar: ReactElement; base: Base | 
       <h1 className="out-h1">Standing pages: every Pennsylvania area, each tracked bill</h1>
       <p className="out-note">A district report for each county, House district, Senate district and the state, under each bill in the library, from the current published runs. Open one, then switch to the memo, summary, paper, draft bill or data downloads in the bar above.</p>
       <label className="out-filter">Find a place <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="County or district" /></label>
-      <table className="out-index">
-        <thead><tr><th scope="col">Area</th><th scope="col">Kind</th>{TRACKED_BILLS.map((b) => <th key={b} scope="col">{label(b)}</th>)}</tr></thead>
-        <tbody>{shown.map((a) => (
-          <tr key={`${a.geo.kind}:${a.geo.id}`}><td>{a.name}</td><td>{a.kind}</td>
-            {TRACKED_BILLS.map((b) => <td key={b}><a href={`?state=PA&geo=${a.geo.kind === "state" ? "state" : `${a.geo.kind}:${a.geo.id}`}&policy=${b}&doc=report`}>Report</a></td>)}</tr>
-        ))}</tbody>
-      </table>
+      <div className="out-index-wrap" role="region" aria-label="Reports by area and bill" tabIndex={0}>
+        <table className="out-index">
+          <thead><tr><th scope="col">Area</th><th scope="col">Kind</th>{TRACKED_BILLS.map((b) => <th key={b} scope="col">{label(b)}</th>)}</tr></thead>
+          <tbody>{shown.map((a) => (
+            <tr key={`${a.geo.kind}:${a.geo.id}`} data-state={a.geo.kind === "state" || undefined}><th scope="row">{a.name}</th><td>{a.kind}</td>
+              {TRACKED_BILLS.map((b) => <td key={b}><a aria-label={`Report for ${a.name}, ${label(b)}`} href={`?state=PA&geo=${a.geo.kind === "state" ? "state" : `${a.geo.kind}:${a.geo.id}`}&policy=${b}&doc=report`}>Report</a></td>)}</tr>
+          ))}</tbody>
+        </table>
+      </div>
     </main>
   );
 }

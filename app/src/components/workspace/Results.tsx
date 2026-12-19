@@ -73,7 +73,7 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
       </section>
 
       <section className="ws-res-block ws-res-charts" aria-labelledby="ws-rc">
-        <h3 id="ws-rc" className="ws-h3">Charts</h3>
+        <h3 id="ws-rc" tabIndex={-1} className="ws-h3">Charts</h3>
         <div className="ws-chart-grid">
           <div>
             <h4 className="ws-h4">Added homes by year, with the range{tag}</h4>
@@ -96,8 +96,9 @@ export function Results({ answers, choice, policyLabel, kind, forecast, w, econo
             {choice && choice.assumptions.length && !yours ? <>
               {/* f7/audit item 6: what the bars measure, before the chart (the panel's own scenario and its median, as stored) */}
               {choice.sensitivity_measure && !choice.sensitivity_measure.same_as_headline && <p className="ws-chart-heading" data-sensitivity-heading="1">{choice.sensitivity_measure.label.replace(/\s*\(.*\)\s*$/, "")} only, reference {formatCount(choice.sensitivity_measure.p50)}</p>}
+              {choice.sensitivity_basis && <p className="ws-sensitivity-basis">{plainCodes(choice.sensitivity_basis)}</p>}
               <Tornado title="Sensitivity" median={null} rows={[...choice.assumptions].sort((a, b) => b.swing - a.swing).slice(0, 6).map((r) => ({ label: plainCodes(r.label), low: r.result_at_low, high: r.result_at_high, evidence: r.evidence }))} src={`bundles/${answers.state_abbr.toLowerCase()}/answers.json, choice ${choice.id} sensitivity panel`} />
-              <p className="ws-note">Statewide median with one assumption at the low or high end of its range, the others varying.{choice.sensitivity_basis ? ` ${plainCodes(choice.sensitivity_basis)}` : ""}</p>
+              <p className="ws-note">Statewide median with one assumption at the low or high end of its range, the others varying.</p>
             </> : <p className="ws-na">{yours ? "Shown for official settings only." : choice ? "The run has no sensitivity panel for this policy." : "Choose a policy."}</p>}
           </div>
           <div>

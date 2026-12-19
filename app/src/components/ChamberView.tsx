@@ -1,6 +1,5 @@
 /**
- * Chamber view: districts of one chamber with each bill's median and 80%
- * range, House bill and Senate bill side by side.
+ * Chamber view: districts of one chamber with each bill's median and range, House bill and Senate bill side by side.
  */
 import { Fragment, useMemo, useState } from "react";
 import type { Bundle, Chamber } from "../../lib/contract.ts";
@@ -8,7 +7,7 @@ import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, differ
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { RangeBar } from "./RangeBar.tsx";
-import { NotAssessedLines } from "./DistrictFigure.tsx";
+import { DistrictLabel, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS } from "../../lib/scope.ts";
 import { plainCodes } from "../../lib/plain.ts";
@@ -48,7 +47,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   return (
     <>
       <p>
-        Each cell gives the range (the district's result falls inside it {RANGE_CHANCE}) and the median, in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : bundle.draws.per_draw_check?.passed ? "Each district's range is its own (from the run's district draws); districts in a chamber add up to the state total in every draw (checked in the run)." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
+        Each row gives the median and the range. The result falls between the two ends of the range {RANGE_CHANCE}. Figures are in {scenarios[0]?.unit ?? "homes"}. Measure: {scenarios[0]?.measure}. {bundle.draws.mode === "draws" ? "Districts in a chamber add up to the state total in every draw." : bundle.draws.per_draw_check?.passed ? "Each district's range is its own (from the run's district draws); districts in a chamber add up to the state total in every draw (checked in the run)." : "This bundle holds summaries only, so district numbers were not checked against the state total."}
       </p>
 
       <section aria-label="State totals" className="grid-auto">
@@ -57,8 +56,9 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <h2>{s.bill}</h2>
             <p className="text-small">{s.label}</p>
             {s.stand_in && <p><span className="badge badge-stand-in">{s.stand_in}</span></p>}
-            {sum ? <p className="figure-big">{formatCount(sum.p10)} to {formatCount(sum.p90)} <span className="text-small">range; median {formatCount(sum.p50)}</span></p> : <p>State total not supplied.</p>}
-            <p className="text-small">State total, {s.measure.toLowerCase()}.{s.run_id ? ` Run ${s.run_id}.` : ""}</p>
+            {sum && !bundle.manifest.fixture && <DistrictLabel id={s.id} />}
+            {sum ? <p>State total in {s.unit}: <RangeText s={sum} />.</p> : <p>State total not supplied.</p>}
+            <p className="text-small">{s.measure}.{s.run_id ? ` Run ${s.run_id}.` : ""}</p>
             {/* D-4xx (docs lane, judging panel): the command line sits behind a closed toggle, not on the card */}
             {s.run_id && s.command && <details className="text-small"><summary>Reproduce this</summary><code>{s.command}</code></details>}
           </div>
@@ -117,15 +117,15 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                   const p = dt ? `${dt.source}/homes_added_five_year` : undefined;
                   return (
                     <Fragment key={s.id}>
-                      <td className="num"><span data-path={p && `${p}/p10`} data-run={s.run_id}>{formatCount(st.p10)}</span> to <span data-path={p && `${p}/p90`} data-run={s.run_id}>{formatCount(st.p90)}</span></td>
-                      <td className="num"><span data-path={p && `${p}/p50`} data-run={s.run_id}>{formatCount(st.p50)}</span></td>
+                      <td className="num">between <span data-path={p && `${p}/p10`} data-run={s.run_id}>{formatCount(st.p10)}</span> and <span data-path={p && `${p}/p90`} data-run={s.run_id}>{formatCount(st.p90)}</span></td>
+                      <td className="num">between <span data-path={p && `${p}/p50`} data-run={s.run_id}>{formatCount(st.p50)}</span></td>
                       <td><RangeBar lo={st.p10} mid={st.p50} hi={st.p90} max={max} /></td>
                     </Fragment>
                   );
                 })}
                 {diffs.map((x) => {
                   const st = differenceFor(bundle, x.id, chamber, r.id);
-                  return <td className="num" key={x.id}>{st ? <>{formatCount(st.p10)} to {formatCount(st.p90)} ({formatCount(st.p50)})</> : "no figure"}</td>;
+                  return <td className="num" key={x.id}>{st ? <>between {formatCount(st.p10)} and {formatCount(st.p90)} ({formatCount(st.p50)})</> : "no figure"}</td>;
                 })}
                 {medianDiff && (() => {
                   const d = r.stats[scenarios[1]!.id]!.p50 - r.stats[scenarios[0]!.id]!.p50;

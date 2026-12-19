@@ -67,7 +67,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <>
               <h3>{focus.extra.title}</h3>
               <Steps steps={focus.extra.steps} />
-              <p className="text-note">The headline's chain follows for context; this figure is not added to it.</p>
+              <p className="text-note">The headline's calculation follows for context.</p>
             </>
           )}
           <h3>Equation{focus.extra ? " (headline)" : ""}</h3>

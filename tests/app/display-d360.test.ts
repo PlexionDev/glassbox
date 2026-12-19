@@ -17,6 +17,7 @@ import { COST_RESPONSE_NOTE, LEVER_GROUPS } from "../../app/lib/levers.ts";
 import { bustCoverage, lowerEstimates, parseDisplayFigures } from "../../app/lib/displayFigures.ts";
 import { REACH_NOTES, zoningNote } from "../../app/scripts/build-state-panels.ts";
 import { PANEL_STATES, parseStatePanel } from "../../app/lib/statePanel.ts";
+import { RANGE_CHANCE } from "../../app/lib/knownFacts.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -29,10 +30,11 @@ test("the answer sentence names its range and says what it is, without promising
   const base = { area: "Pennsylvania", period: "2027 to 2031", economy: "typical" as const, kind: "official" as const };
   const a = answerLine({ ...base, policy: "HB 2185", q: [3530, 6364, 10398], current: null });
   // D-537: home counts shown to people are rounded by the display rule (6,364 shows as 6,400; 169,533 as 170,000)
-  assert.match(a, /about 6,400 homes .* relative to current law, with a range of 3,500 to 10,400 \(the result falls inside it in four of every five of the model's simulated futures\)\.$/);
+  // D-561: ranges in the binding words, "between X and Y in four of every five of the model's simulated futures"
+  assert.match(a, /about 6,400 homes .* relative to current law, between 3,500 and 10,400 in four of every five of the model's simulated futures\.$/);
   const c = answerLine({ ...base, policy: null, q: null, current: [120694, 138620, 169533] });
-  assert.match(c, /a range of 121,000 to 170,000/);
-  assert.ok(a.includes(OUTSIDE_RANGE) && c.includes(OUTSIDE_RANGE));
+  assert.match(c, /between 121,000 and 170,000 in four of every five of the model's simulated futures/);
+  assert.ok(OUTSIDE_RANGE.includes(RANGE_CHANCE) && a.includes(RANGE_CHANCE) && c.includes(RANGE_CHANCE));
   // a place the bill does not reach has no zero-width range; an uncertain reading says so
   assert.doesNotMatch(answerLine({ ...base, policy: "Transit", q: [0, 0, 0], current: null, reach: "not_reached" }), /between|range of/);
   assert.match(answerLine({ ...base, policy: "SB 1346", q: [0, 0, 0], current: null, reach: "uncertain", uncertainWhere: "Philadelphia and Pittsburgh" }), /uncertain reach.*question for counsel/);

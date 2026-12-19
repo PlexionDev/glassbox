@@ -54,9 +54,14 @@ test("3. a district at 0 says why, from the funnel's own figures; nothing invent
 });
 
 test("4. the district map is shaded with the warm heat ramp, not grey", () => {
+  // D-561 (UI redesign): an ordered multicolour ramp replaced the warm one; still never grey, and each step darker
   const t = read("app/src/theme/tokens.css");
-  assert.match(t, /--map-ramp-0: #fff1c9;/);
-  assert.match(t, /--map-ramp-4: #8f2620;/);
+  const ramp = [0, 1, 2, 3, 4].map((i) => new RegExp(`--map-ramp-${i}: #([0-9a-f]{6});`).exec(t)?.[1]);
+  assert.ok(ramp.every(Boolean), "five ramp steps");
+  const rgb = (h: string) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h: string) => { const [r, g, b] = rgb(h).map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
+  for (const h of ramp) { const [r, g, b] = rgb(h!); assert.ok(Math.max(r!, g!, b!) - Math.min(r!, g!, b!) >= 24, `#${h} is not grey`); }
+  for (let i = 1; i < 5; i++) assert.ok(lum(ramp[i]!) < lum(ramp[i - 1]!), `ramp step ${i} is darker than step ${i - 1}`);
 });
 
 test("5. answer first: a first visit lands in Pennsylvania with its first bill chosen; any choice ends that", () => {

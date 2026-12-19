@@ -64,7 +64,8 @@ test("text colours on the light site meet WCAG AA (4.5:1) on the backgrounds the
   for (const bg of ["#ebedf0", t["--hero-cobalt-soft"]!, t["--color-surface-strong"]!]) assert.ok(contrast(t["--hero-muted"]!, bg) >= 4.5, `--hero-muted on ${bg}`);
   // the chip's text is the contrast-safe token, not the plain cobalt (4.2:1 there)
   assert.match(src("src", "theme", "hero.css"), /\.hero-range-pill \{[^}]*color: var\(--hero-cobalt-text\)/);
-  assert.ok(contrast(t["--hero-cobalt"]!, t["--hero-cobalt-soft"]!) < 4.5, "the reason for the separate token still holds");
+  // D-561 (UI redesign): the darker plum cobalt passes on its soft tint too; the chip keeps the contrast-safe token
+  assert.ok(contrast(t["--hero-cobalt-text"]!, t["--hero-cobalt-soft"]!) >= contrast(t["--hero-cobalt"]!, t["--hero-cobalt-soft"]!), "the chip's token is at least as dark as the plain cobalt");
 });
 
 test("focus is visible: every stylesheet a page loads draws a focus ring of at least 3:1", () => {
@@ -176,10 +177,15 @@ test("from the home page (the 3D map), the guided answer and the workspace every
   // disclosure the keyboard opens (Escape closes it and returns focus); other pages keep the light header (Shell)
   assert.match(src("src", "entries", "home.tsx"), /<Shell siteNav=\{false\}>/);
   assert.match(src("src", "entries", "guided.tsx"), /<Shell>/);
-  const fd = src("src", "components", "hero", "FrontDoor.tsx");
-  assert.match(fd, /<details className="hero-links"[^\n]*\n\s*<summary className="hero-btn hero-btn-ghost">More<\/summary>\s*<nav aria-label="Main" className="hero-links-menu hero-card">\s*<ul>\s*\{SITE_LINKS\.map/);
-  assert.match(fd, /e\.key === "Escape"/);
-  assert.match(src("src", "components", "Shell.tsx"), /SITE_LINKS\.map/);
-  assert.match(src("src", "components", "workspace", "Workspace.tsx"), /<nav className="ws-site-links" aria-label="Main">\s*\{SITE_LINKS\.map/);
+  // D-561 (UI redesign): one shared header (SiteHeader) on the map page, the workspace and every Shell page; its More
+  // disclosure lists every SITE_LINKS page (Escape closes it and returns focus to its summary)
+  const sh = src("src", "components", "SiteHeader.tsx");
+  assert.match(sh, /<details ref=\{menu\} className="atlas-more"[^\n]*\n\s*<summary>More<\/summary>/);
+  assert.match(sh, /event\.key !== "Escape"/);
+  const grouped = new Set([...sh.matchAll(/\["(?:Explore|Policy|Evidence)", \[([^\]]*)\]\]/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]*)"/g)].map((x) => x[1]!)));
+  for (const [path, label] of SITE_LINKS) assert.ok(grouped.has(path), `${label} is under More`);
+  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /<SiteHeader query=/);
+  assert.match(src("src", "components", "Shell.tsx"), /\{siteNav && <SiteHeader query=\{q\} \/>\}/);
+  assert.match(src("src", "components", "workspace", "Workspace.tsx"), /<SiteHeader query=/);
   assert.match(src("src", "components", "Shell.tsx"), /className="skip-link" href="#main"/);
 });

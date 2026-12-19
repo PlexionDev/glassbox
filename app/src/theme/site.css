@@ -7,6 +7,7 @@
  * scroll (wide tables scroll inside their own box).
  */
 @import "./tokens.css";
+@import "./compare-polish.css";
 
 :root {
   --color-fg: var(--hero-ink);

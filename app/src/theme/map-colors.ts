@@ -6,10 +6,11 @@ function token(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-export function mapColors(): { background: string; line: string; ramp: string[] } {
+export function mapColors(): { background: string; line: string; selection: string; ramp: string[] } {
   return {
     background: token("--color-map-bg"),
     line: token("--color-map-line"),
+    selection: token("--map-selection"),
     ramp: [0, 1, 2, 3, 4].map((i) => token(`--map-ramp-${i}`)),
   };
 }

@@ -21,9 +21,9 @@ test("the site links: the home page (the 3D map, front lane) first, then the pag
   assert.ok(SITE_LINKS.some(([p, l]) => p === "workspace/" && l === "Workspace"));
   const vite = src("vite.config.ts");
   for (const [path] of SITE_LINKS) if (path) assert.ok(vite.includes(`"${path}index.html"`), `${path} is in the build`);
-  assert.match(src("src", "components", "Shell.tsx"), /SITE_LINKS\.map/);
-  assert.match(src("src", "components", "workspace", "Workspace.tsx"), /SITE_LINKS\.map/);
-  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /SITE_LINKS\.map/);
+  // D-561 (UI redesign): the three headers are one shared component that reads SITE_LINKS
+  assert.match(src("src", "components", "SiteHeader.tsx"), /new Map<string, string>\(SITE_LINKS\)/);
+  for (const f of [["Shell.tsx"], ["workspace", "Workspace.tsx"], ["hero", "FrontDoor.tsx"]]) assert.match(src("src", "components", ...f), /<SiteHeader query=/, f.join("/"));
 });
 
 test("the guided answer's link carries the state, the bill or reform and the economy, and the workspace reads them back", () => {
@@ -50,15 +50,13 @@ test("the guided answer's link carries the state, the bill or reform and the eco
   assert.match(g, /national\/\?show=/);
 });
 
-test("the workspace header: no site menu (D-453); the logo goes home and plain links sit above the bar", () => {
+test("the workspace header: the shared site header (D-561), whose logo goes home with the state kept", () => {
   const w = src("src", "components", "workspace", "Workspace.tsx");
   assert.ok(!existsSync(join(APP, "src", "components", "workspace", "SiteMenu.tsx")), "the D-436 site menu is gone");
   assert.doesNotMatch(w, /SiteMenu|<details className="ws-menu/);
-  assert.match(w, /<a className="ws-logo" href=\{`\$\{BASE\}\$\{stateQuery\(st\)\}`\} aria-label="Glassbox Housing home" \/>/);
-  assert.match(w, /<nav className="ws-site-links" aria-label="Main">/);
-  const css = src("src", "theme", "workspace.css");
-  assert.doesNotMatch(css, /\.ws-menu/);
-  assert.match(css, /\.ws-site-links \{/);
+  assert.match(w, /<SiteHeader query=\{stateQuery\(st\)\} \/>/);
+  assert.match(src("src", "components", "SiteHeader.tsx"), /<a href=\{BASE \+ query\} className="site-brand atlas-brand" aria-label="Glassbox Housing, home">/);
+  assert.doesNotMatch(src("src", "theme", "workspace.css"), /\.ws-menu/);
 });
 
 test("the landing's states line names the states and promises nothing more", () => {

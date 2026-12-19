@@ -432,10 +432,10 @@ export function answerParts(a: AnswersFile, c: Choice, e: Economy): Part[] | nul
   const q = r.five_year;
   const what = c.cost_only ? "Additional homes likely to be permitted from the cost saving alone" : "Additional homes likely to be permitted";
   return [
-    `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law: range `,
-    { figure: formatCount(q.p10), label: `${RANGE_LOW} (P10)` }, " to ", { figure: formatCount(q.p90), label: `${RANGE_HIGH} (P90)` },
-    ", median ", { figure: formatCount(q.p50), label: "median (P50)" },
-    `, under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions (the result falls inside the range ${RANGE_CHANCE}).`,
+    `${what} over ${periodLabel(a.forecast_years)} under ${under}${standIn}, relative to current law, are between `,
+    { figure: formatCount(q.p10), label: `${RANGE_LOW} (P10)` }, " and ", { figure: formatCount(q.p90), label: `${RANGE_HIGH} (P90)` },
+    ` ${RANGE_CHANCE}. The median is `, { figure: formatCount(q.p50), label: "median (P50)" },
+    ` under ${ECONOMY_LABEL[e].toLowerCase()} economic conditions.`,
   ];
 }
 

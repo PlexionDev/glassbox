@@ -71,7 +71,7 @@ import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
-import { SITE_LINKS } from "../siteLinks.ts";
+import { SiteHeader } from "../SiteHeader.tsx";
 import { NotCovered, askedState } from "../NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
@@ -114,14 +114,10 @@ export function Workspace() {
   if (!away) return <WorkspaceView list={list} grades={index} />;
   const open = (abbr: string) => { window.history.replaceState(null, "", `${window.location.pathname}?state=${abbr}`); setAsked(abbr); };
   return (
+    <>
+    <SiteHeader query={stateQuery(away)} />
     <div className="ws">
-      <nav className="ws-site-links" aria-label="Main">
-        {SITE_LINKS.map(([path, label]) => (
-          <a key={path} href={`${BASE}${path}?state=${away}`} aria-current={path === "workspace/" ? "page" : undefined}>{label}</a>
-        ))}
-      </nav>
       <header className="ws-bar" aria-label="Question">
-        <a className="ws-logo" href={`${BASE}?state=${away}`} aria-label="Glassbox Housing home" />
         <label className="ws-field"><span>State</span>
           <select value={away} onChange={(e) => open(e.target.value)}>
             <option value={away} disabled>Choose a state</option>
@@ -133,6 +129,7 @@ export function Workspace() {
         <NotCovered abbr={away} page="The workspace" covered={list} hrefFor={(a) => `${BASE}workspace/?state=${a}`} h1 />
       </main>
     </div>
+    </>
   );
 }
 
@@ -448,7 +445,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             </details>
   ) : null;
   const ownSection = st === "PA" ? (
-          <section className={`ws-card ws-own${uploadMode ? " ws-own-lead" : ""}`} id="ws-own" aria-labelledby="ws-own-title">
+          <section className={`ws-card ws-own${uploadMode ? " ws-own-lead" : ""}`} id="ws-own" tabIndex={-1} aria-labelledby="ws-own-title">
             <h2 id="ws-own-title" className="ws-h2">{uploadMode ? "Test your bill text" : "Build your own, map a bill's text, combine bills"}</h2>
             {uploadMode && <p className="ws-sub" data-upload-intro="1">Paste your bill's text in the box below; the figure comes from its own clauses.{choice ? ` ${policyLabel}, the bill you chose, stays selected: its own answer is in the card below.` : ""}</p>}
             <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
@@ -473,17 +470,12 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   ) : null;
   return (
     <SourcesContext.Provider value={{ all: allSources, setAll: setAllSources }}>
+    <a className="skip-link" href="#ws-answer">Skip to the answer</a>
+    <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
+    <SiteHeader query={stateQuery(st)} />
     <div className="ws">
-      <a className="skip-link" href="#ws-answer">Skip to the answer</a>
-      <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
-      {/* D-453: plain links to the rest of the site, in the page's light style (the D-436 site menu is gone) */}
-      <nav className="ws-site-links" aria-label="Main">
-        {SITE_LINKS.map(([path, label]) => (
-          <a key={path} href={`${BASE}${path}${stateQuery(st)}`} aria-current={path === "workspace/" ? "page" : undefined}>{label}</a>
-        ))}
-      </nav>
+      <div className="ws-tools">
       <header className="ws-bar" aria-label="Question">
-        <a className="ws-logo" href={`${BASE}${stateQuery(st)}`} aria-label="Glassbox Housing home" />
         <label className="ws-field"><span>State</span>
           <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
             {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
@@ -524,6 +516,18 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <button type="button" className="ws-share" onClick={() => void navigator.clipboard?.writeText(window.location.href)}>Copy link to this view</button>
         <GlobalSourcesToggle />
       </header>
+      <nav className="ws-jumps" aria-label="Workspace sections">
+        <a href="#ws-answer">Result</a>
+        <a className="ws-jump-extra" href="#ws-timeline">Permit history</a>
+        <a href="#ws-pol-title">Assumptions</a>
+        <a className="ws-jump-extra" href={st === "PA" ? "#ws-own" : "#ws-upload"}>Bill text</a>
+        <a className="ws-jump-extra" href="#ws-rc">Charts</a>
+        <a className="ws-jump-extra" href="#ws-fiscal">Public budgets</a>
+        <a href="#ws-map-title">Map</a>
+        <a href="#ws-out-title">Outputs</a>
+      </nav>
+      </div>
+      <div className={uploadMode ? "ws-intro-upload" : "ws-intro"}>
       {/* a11y lane (docs/ACCESSIBILITY-CHECK.md): the lines between the question bar and the answer sit in a named region, so no content is outside a landmark */}
       <section className="ws-scope-block" aria-label="Scope, bill status and members">
       <div className="ws-watch-line" data-watch-line="1">
@@ -543,7 +547,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       </section>
 
       {uploadMode && ownSection}
-      <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" aria-labelledby="ws-answer-title">
+      <section className={`ws-card ws-answer ${yours ? "ws-answer-yours" : ""}`} id="ws-answer" tabIndex={-1} aria-labelledby="ws-answer-title">
         {pastedCardNote && <p className="ws-caveat" data-card-describes="reviewed">{pastedCardNote}</p>}
         {/* Paul (2026-12-10): missing middle, fees, parking and transit leave the headline: the heading names the scenario,
             the plain label comes before any number, and the figure follows as a scenario line */}
@@ -571,13 +575,15 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
 
-      <section className="ws-card ws-market" id="ws-market" aria-labelledby="ws-market-title">
+      </div>
+
+      <section className="ws-card ws-market" id="ws-market" tabIndex={-1} aria-labelledby="ws-market-title">
         <h2 id="ws-market-title" className="ws-h2">If the market turns: {name}{policyLabel ? `, ${policyLabel}` : ", current law"}</h2>
         <MarketPanel rows={turnRows} policyLabel={policyLabel} area={name} period={period} market={market} marketError={marketErr} yours={yours} chosenLabel={ECONOMY_LABEL[view.economy]} />
       </section>
 
       <main className="ws-grid">
-        <section className="ws-card ws-timeline-card" id="ws-timeline" aria-labelledby="ws-tl-title">
+        <section className="ws-card ws-timeline-card" id="ws-timeline" tabIndex={-1} aria-labelledby="ws-tl-title">
           <h2 id="ws-tl-title" className="ws-h1">{name}: homes permitted per year</h2>
           {st === "PA" ? (() => {
             const history = historyFor(hist, view.geo);
@@ -634,7 +640,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         </section>
 
         <section className={`ws-card ws-policy ${yours ? "ws-policy-yours" : ""}`} aria-labelledby="ws-pol-title">
-          <h2 id="ws-pol-title" className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
+          <h2 id="ws-pol-title" tabIndex={-1} className="ws-h2">Policy panel{choice ? `: ${policyLabel}` : ""}</h2>
           {choice && <p className="ws-sub">{plainCodes(choice.description)}</p>}
           {choice?.mechanism === "tod" && <p className="ws-caveat" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
           {choice && <p>Effect in {name}{yoursTag}: {st === "PA" && reach ? <>{unreached(policyLabel ?? "the bill")}.</> : st === "PA" && na && !triple(forecast?.addedFive ?? null) ? <span className="ws-na" data-not-available="figure">{na}</span> : <>{st === "PA"
@@ -646,7 +652,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
         {!uploadMode && ownSection}
         {st !== "PA" && (
-          <section className="ws-card ws-own" id="ws-upload" aria-labelledby="ws-upload-title" data-upload-elsewhere={st}>
+          <section className="ws-card ws-own" id="ws-upload" tabIndex={-1} aria-labelledby="ws-upload-title" data-upload-elsewhere={st}>
             <h2 id="ws-upload-title" className="ws-h2">Test your own bill</h2>
             <UploadAvailability base={BASE} stateName={name} />
             <details className="ws-own-part">
@@ -665,7 +671,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} f5={f5r} />
         </section>
 
-        <section className="ws-card ws-fiscal" id="ws-fiscal" aria-labelledby="ws-fiscal-title">
+        <section className="ws-card ws-fiscal" id="ws-fiscal" tabIndex={-1} aria-labelledby="ws-fiscal-title">
           <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
           <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
             geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} textNote={pastedFiscalNote} />
@@ -673,7 +679,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         </section>
 
         <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">
-          <h2 id="ws-map-title" className="ws-h2">Map, places and ranking{yours && measure !== "current" ? " (your assumptions)" : ""}</h2>
+          <h2 id="ws-map-title" tabIndex={-1} className="ws-h2">Map, places and ranking{yours && measure !== "current" ? " (your assumptions)" : ""}</h2>
           <ScopePanel geo={geo} areas={areas} levels={levels} level={level} measure={measure} focus={st} focusName={stName} rows={rows} selId={selId}
             onLevel={(l) => { setLevel(l); setNationalPick(null); }} onMeasure={setMeasure} onPickArea={onPickArea}
             places={places} placeKey={`${view.geo.kind}:${view.geo.id ?? ""}`}
@@ -696,7 +702,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         </section>
 
         <section className="ws-card ws-outputs" aria-labelledby="ws-out-title">
-          <h2 id="ws-out-title" className="ws-h2">Outputs for {name}</h2>
+          <h2 id="ws-out-title" tabIndex={-1} className="ws-h2">Outputs for {name}</h2>
           <ul className="ws-out-list">
             <li><button type="button" className="ws-more" onClick={() => download(fileName, areaCsv(name, csvRows))}>Download this area's figures (CSV){yoursTag}</button> <span className="ws-note">P10, P50 and P90 with each figure's source; where the area has no such figure the cells are blank and the note says why.</span></li>
             {placeFile && <li><a href={placeFile}>Place data for {name}</a> <span className="ws-note">(Census figures for this area, JSON)</span></li>}

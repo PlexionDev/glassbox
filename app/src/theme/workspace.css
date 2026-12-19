@@ -3,10 +3,12 @@
  * names, from tokens.css only. A plain placeholder theme in the hero's tokens; the designer's theme replaces this file.
  */
 @import "./tokens.css";
+@import "./navigation.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 @import "./fiscal.css";
 @import "./provenance.css";
 @import "./known-facts.css";
+@import "./workspace-polish.css";
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--hero-font); color: var(--hero-ink); background: var(--hero-page); -webkit-font-smoothing: antialiased; }

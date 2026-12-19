@@ -4,18 +4,28 @@
  * them. A district the bill does not reach shows 0 homes (not reached; D-241). Measures the bundle marks not assessed
  * (D-246: the shortage balance) are named with the reason, never shown as a figure.
  */
-import { plainText } from "../../lib/workspace.ts";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
+import { resultLabel } from "../../lib/resultLabels.ts";
 import { DISTRICT_CAVEAT } from "../../lib/select.ts";
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { plainCodes } from "../../lib/plain.ts";
+
+/** District bundles use choice IDs. Display the existing caution for the corresponding reform. */
+export const districtMechanism = (id: string) =>
+  id === "hb2186" || id === "sb1346" ? "adu" : id === "middle" ? "missing_middle" : id;
+
+export function DistrictLabel({ id }: { id: string }) {
+  const label = resultLabel({ mechanism: districtMechanism(id) });
+  return label && <p className={`text-small result-label result-label-${label.kind}`} data-result-label={label.kind} data-mechanism={label.mechanism}>{label.text}</p>;
+}
 
 function Num({ v, path, run }: { v: number; path?: string; run?: string }) {
   return <span className="num" data-path={path} data-run={run}>{formatCount(v)}</span>;
 }
 
 export function RangeText({ s, path, run }: { s: Summary; path?: string; run?: string }) {
-  return <><Num v={s.p10} path={path && `${path}/p10`} run={run} /> to <Num v={s.p90} path={path && `${path}/p90`} run={run} /> (median <Num v={s.p50} path={path && `${path}/p50`} run={run} />)</>;
+  return <>between <Num v={s.p10} path={path && `${path}/p10`} run={run} /> and <Num v={s.p90} path={path && `${path}/p90`} run={run} /> {RANGE_CHANCE} (median <strong><Num v={s.p50} path={path && `${path}/p50`} run={run} /></strong>)</>;
 }
 
 /** The pointer of the district row (detail.source ends in /homes_added_five_year/<scenario>). */

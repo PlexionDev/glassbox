@@ -164,10 +164,9 @@ test("the home page is the 3D map again (front lane, Paul 2026-12-10); /guided/ 
   const menu = read("app/src/components/siteLinks.ts");
   assert.match(menu, /\["", "3D map"\]/);
   assert.match(menu, /\["guided\/", "Guided answer"\]/);
-  // the site's links are under More in the map's white control card
-  const fd = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(fd, /<nav aria-label="Main" className="hero-links-menu hero-card">/);
-  assert.match(fd, /SITE_LINKS\.map/);
+  // D-561 (UI redesign): the map page carries the shared header (SiteHeader), whose More menu lists the site's pages
+  assert.match(read("app/src/components/hero/FrontDoor.tsx"), /<SiteHeader query=/);
+  assert.match(read("app/src/components/SiteHeader.tsx"), /new Map<string, string>\(SITE_LINKS\)/);
 });
 
 test("light only: no page has a dark version, the map page included (front lane; D-454)", () => {
@@ -180,7 +179,9 @@ test("light only: no page has a dark version, the map page included (front lane;
   assert.doesNotMatch(read("app/src/theme/outputs-doc.css"), /prefers-color-scheme|data-theme/, "the documents have no dark version");
   assert.match(read("app/src/theme/outputs-doc.css"), /color-scheme: light;/);
   assert.doesNotMatch(tokens, /--hero-card-solid/);
-  assert.match(tokens, /--hero-map-land: #ffffff;/, "the map's land is white");
+  // D-561 (UI redesign): the land is a near-white paper tone, every channel at least 0xf8
+  const land = /--hero-map-land: #([0-9a-f]{6});/.exec(tokens)?.[1];
+  assert.ok(land && [0, 2, 4].every((i) => parseInt(land.slice(i, i + 2), 16) >= 0xf8), "the map's land is white or near white");
   // hero.css is loaded by the home map page only
   for (const f of readdirSync(join(APP, "src", "entries"))) {
     if (f === "home.tsx") continue;
@@ -204,8 +205,9 @@ test("tagline, level reason, scoped lenses and budgets, combined bills: present 
   const src = read("app/src/components/hero/FrontDoor.tsx");
   const tag = /export const TAGLINE = "([^"]+)"/.exec(read("app/src/components/tagline.ts"))?.[1] ?? "";
   assert.equal(tag, "Policy in plain sight"); // Paul's choice
-  assert.match(src, /\{TAGLINE\}/);
-  assert.doesNotMatch(read("app/src/components/Shell.tsx"), /TAGLINE|site-tagline/, "the light site header shows the name alone, as before D-437 (D-453)");
+  // D-561 (UI redesign): the shared header (SiteHeader) carries the tagline on every page, the map page included
+  assert.match(read("app/src/components/SiteHeader.tsx"), /\{TAGLINE\}/);
+  assert.match(src, /<SiteHeader query=/);
   clean(tag, "tagline");
   assert.match(src, /Showing House districts, the areas legislators represent/);
   assert.match(src, /has no \$\{LEVELS\.find\(\(l\) => l\.id === levelAsked\)!\.one\} figures in the committed outputs/);

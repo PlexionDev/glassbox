@@ -1,2 +1,32 @@
 /* Map page styles: MapLibre's own stylesheet (controls, canvas), loaded on the map page only. */
 @import "maplibre-gl/dist/maplibre-gl.css";
+
+.map-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  align-items: start;
+}
+.map-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.map-grid > .panel { margin: 0; }
+.map-grid .map-canvas {
+  height: clamp(17rem, 38vw, 32rem);
+  border-radius: var(--radius);
+  background-color: var(--color-map-bg);
+}
+.map-canvas .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--map-selection);
+  outline-offset: -4px;
+}
+.map-grid .map-legend {
+  margin-block: var(--space-3);
+  font-variant-numeric: tabular-nums;
+  row-gap: var(--space-1);
+}
+.map-grid .map-ramp { width: clamp(6rem, 28%, 14rem); border: 0; }
+.map-grid .map-not-reached { flex-shrink: 0; }
+.map-grid .map-not-reached + span { flex: 1 1 75%; }
+.map-grid + .table-wrap tr[aria-selected="true"] > * { background: var(--ws-row-sel); }
+.map-grid + .table-wrap tr[aria-selected="true"] th { box-shadow: inset 3px 0 var(--map-selection); }
+
+@media (max-width: 54rem) {
+  .map-grid { grid-template-columns: minmax(0, 1fr); }
+}

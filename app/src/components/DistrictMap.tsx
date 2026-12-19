@@ -11,7 +11,7 @@ import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
-import { DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
+import { districtMechanism, DistrictLabel, DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS, uncertainReachText } from "../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../lib/results.ts";
@@ -49,6 +49,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
   const membersRec = useMembersRecord(stateAbbr && !bundle.manifest.fixture ? stateAbbr : null);
 
   // D-271: the shading is one bill or a paired difference ("diff:<id>", one bill minus another, draw by draw).
@@ -88,6 +89,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
   // Create the map once.
   useEffect(() => {
     if (!el.current || !bundle.geometry) return;
+    setMapFailed(false);
     let dead = false;
     void import("maplibre-gl").then((maplibregl) => {
       maplibregl.setWorkerUrl(`${import.meta.env.BASE_URL}vendor/maplibre-gl-worker.mjs`);
@@ -108,6 +110,8 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
             },
             { id: "not-reached", type: "fill", source: "d", filter: ["==", ["get", "nr"], 1], paint: { "fill-pattern": "hatch" } },
             { id: "line", type: "line", source: "d", paint: { "line-color": colors.line, "line-width": 1 } },
+            { id: "selection-halo", type: "line", source: "d", filter: ["==", ["get", "district"], ""], paint: { "line-color": colors.background, "line-width": 5 } },
+            { id: "selection-line", type: "line", source: "d", filter: ["==", ["get", "district"], ""], paint: { "line-color": colors.selection, "line-width": 2.5 } },
           ],
         },
         bounds: boundsOf(bundle.geometry),
@@ -130,7 +134,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
       m.on("mouseenter", "fill", () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", "fill", () => (m.getCanvas().style.cursor = ""));
       map.current = m;
-    });
+    }).catch(() => { if (!dead) setMapFailed(true); });
     return () => {
       dead = true;
       map.current?.remove();
@@ -143,10 +147,19 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
     if (ready && geo) (map.current?.getSource("d") as GeoJSONSource | undefined)?.setData(geo as never);
   }, [ready, geo]);
 
+  useEffect(() => {
+    if (!ready) return;
+    for (const layer of ["selection-halo", "selection-line"]) {
+      map.current?.setFilter(layer, ["==", ["get", "district"], selected ?? ""]);
+    }
+  }, [ready, selected]);
+
   useEffect(() => setSelected(null), [chamber]);
   useEffect(() => setTab("estimate"), [selected]);
 
   const sc = scenarios.find((s) => s.id === scenario);
+  // The two bills in a paired view can have the same label. Keep it visible once, above the map.
+  const labelled = new Set((diff ? [diff.a, diff.b] : [scenario]).map(districtMechanism));
   const viewLabel = diff ? diff.label : sc?.bill ?? "";
   const unit = sc?.unit ?? scenarios[0]?.unit ?? "homes";
   const measureLabel = MAP_MEASURES.find((m) => m.id === measure)?.label ?? "";
@@ -174,10 +187,12 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
         </label>
       </div>
 
+      {!bundle.manifest.fixture && [...labelled].map((id) => <DistrictLabel id={id} key={id} />)}
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
-            <div ref={el} className="map-canvas" role="group" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts ${unsure ? "where the bill's reach is uncertain" : "the bill does not reach"} are hatched` : ""}. A table with the same numbers follows.`} />
+            {mapFailed && <p role="status" className="notice">The map could not load. The table below has the same district figures.</p>}
+            <div hidden={mapFailed} ref={el} className="map-canvas" role="group" aria-label={`Map of ${chamber} districts shaded by ${measureLabel} for ${viewLabel}${notReached.size ? `; ${notReached.size} districts ${unsure ? "where the bill's reach is uncertain" : "the bill does not reach"} are hatched` : ""}. A table with the same numbers follows.`} />
             <div className="map-legend" aria-hidden="true">
               <span>{formatCount(lo)}</span>
               <span className="map-ramp" />
@@ -206,7 +221,8 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
                     if (dt && !dt.reached) return isUncertain(s.id) ? <p data-reach="uncertain">{head}: {uncertainReachText(s.id)}.</p> : <p>{head}: 0 homes (not reached by the bill).</p>;
                     return (
                       <>
-                        <p>{head}: likely to be permitted over five years, range {dt ? <RangeText s={st} path={`${dt.source}/homes_added_five_year`} run={s.run_id} /> : <>{formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)})</>} added {s.unit}, relative to current law.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
+                        {!bundle.manifest.fixture && !labelled.has(districtMechanism(s.id)) && <DistrictLabel id={s.id} />}
+                        <p>{head}: additional {s.unit} likely to be permitted over five years relative to current law, <RangeText s={st} path={dt ? `${dt.source}/homes_added_five_year` : undefined} run={dt ? s.run_id : undefined} />.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
                         {dt && <DistrictDetailLines d={dt} runId={s.run_id} caveat={showDistrictCaveat(bundle.manifest)} />}
                       </>
                     );
@@ -215,7 +231,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
               ))}
               {diffs.map((x) => {
                 const st = differenceFor(bundle, x.id, chamber, selected);
-                return st && <p key={x.id}><strong>{x.label}</strong> (paired draws): range {formatCount(st.p10)} to {formatCount(st.p90)} (median {formatCount(st.p50)}) {unit}. <span className="text-small">{x.method} Runs {x.run_ids.join(" and ")}.</span></p>;
+                return st && <p key={x.id}><strong>{x.label}</strong> (paired draws, {unit}): <RangeText s={st} />. <span className="text-small">{x.method} Runs {x.run_ids.join(" and ")}.</span></p>;
               })}
               {/* D-246: the shortage balance (and the long-range shortage note built on it) is not assessed; named, not shown */}
               <NotAssessedLines items={bundle.manifest.not_assessed} />

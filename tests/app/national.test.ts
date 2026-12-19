@@ -84,6 +84,6 @@ test("the page: plain SVG (no WebGL), keyboard and tap readings, a table with ev
   assert.match(readFileSync(join(ROOT, "tools", "f5_live_check.ts"), "utf8"), /"\/national\/"/, "the live check opens the page");
   assert.doesNotMatch(c, /<tr[^>]*aria-selected/, "aria-selected only on the map's options, never on a plain table row");
   const css = readFileSync(join(APP, "src", "theme", "national.css"), "utf8");
-  assert.match(css, /@media \(max-width: 760px\)/, "phone layout");
+  assert.match(css, /@media \(max-width: 54rem\) \{ \.nat-grid \{ grid-template-columns: minmax\(0, 1fr\)/, "phone layout (D-561: the redesign's single-column breakpoint)");
   assert.match(css, /nat-outline-focus/, "visible focus on the map");
 });

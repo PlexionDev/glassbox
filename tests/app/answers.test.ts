@@ -27,7 +27,8 @@ for (const st of ["pa", "nh"]) {
     assert.equal(a.fixture, false);
     for (const c of a.choices) {
       const s = answerSentence(a, c, "typical")!;
-      assert.match(s, /\brange [\d,]+ to [\d,]+, median [\d,]+/);
+      // D-561: the range in the binding words ("between X and Y in four of every five ..."), then the median
+      assert.match(s, /\bbetween [\d,]+ and [\d,]+ in four of every five of the model's simulated futures\. The median is [\d,]+/);
       assert.match(s, /relative to current law/);
       assert.doesNotMatch(s, /will build/i);
       // D-228, D-271: odds lines only for a back-tested result with no held alternative estimate
