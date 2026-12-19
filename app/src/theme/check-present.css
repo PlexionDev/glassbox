@@ -136,12 +136,12 @@
 .present-pick input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ws-added-strong); }
 .present-form > .button { justify-self: start; }
 
-/* One result per screen. The document can scroll when text is enlarged. */
+/* One result per screen. Only slide content scrolls at enlarged sizes. */
 body:has(.present-stage) :is(.site-nav, .site-footer, .skip-link) { display: none; }
 body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
 .present-stage {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--hero-panel-bg);
@@ -149,12 +149,22 @@ body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
   outline: none;
   overflow-wrap: anywhere;
 }
-.present-stage:fullscreen { overflow-y: auto; background: var(--hero-panel-bg); }
-.present-stage > div[aria-live] { flex: 1 0 auto; display: flex; }
+/* Reserve the controls before distributing space to the content. Never
+   shrink or crop a warning to fit a short projector or a zoomed window. */
+.present-stage:fullscreen { background: var(--hero-panel-bg); }
+.present-screen {
+  flex: 1 1 auto;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.present-screen:focus-visible { outline: 2px solid var(--hero-cobalt-text); outline-offset: -3px; }
+.present-screen > .present-slide { margin-block: auto; flex-shrink: 0; flex-basis: auto; width: 100%; }
 .present-slide {
   flex: 1;
   min-width: 0;
-  padding: clamp(16px, 3vw, 56px) clamp(16px, 4vw, 80px);
+  padding: clamp(14px, 2.8vh, 48px) clamp(16px, 4vw, 80px);
   display: flex;
   flex-direction: column;
   gap: clamp(8px, min(1vw, 1.5vh), 20px);
@@ -187,15 +197,23 @@ body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
 .present-district { border-color: var(--hero-cobalt); }
 .present-big, .present-district-big {
   margin: 0;
-  font-size: clamp(2.5rem, min(6vw, 9.5vh), 9rem);
+  font-size: clamp(2.5rem, min(4vw, 6.7vh), 9rem);
   font-weight: 640;
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
-.present-district-big { font-size: clamp(1.9rem, min(4vw, 6.5vh), 6rem); color: var(--hero-cobalt-text); }
+.present-district-big { font-size: clamp(1.9rem, min(2.7vw, 4.2vh), 6rem); color: var(--hero-cobalt-text); }
 .present-district-name { margin: 0; font-weight: 600; }
+.present-unit {
+  display: block;
+  margin-block: 0.15em;
+  font-size: clamp(1.15rem, min(2vw, 3.25vh), 2.6rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.present-local-note { margin: .5em 0 0; font-size: max(1rem, .78em); color: var(--hero-ink-soft); }
 .present-range { margin: 0.4em 0 0; }
-.present-map { width: 100%; max-height: 25vh; display: block; margin-bottom: 0.3em; }
+.present-map { width: 100%; max-height: 15vh; display: block; margin-bottom: 0.3em; }
 .present-title .present-map { max-height: 44vh; max-width: 900px; }
 .present-map-other { fill: var(--hero-well); stroke: var(--hero-muted); stroke-width: 0.6; }
 .present-map-member { fill: var(--map-ramp-4); stroke: var(--hero-ink); stroke-width: 2; }
@@ -207,7 +225,7 @@ body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  padding: 12px clamp(16px, 4vw, 80px);
+  padding: 8px clamp(12px, 4vw, 80px) max(8px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--hero-line);
 }
 .present-nav .button { font-size: 1rem; padding: 8px 16px; min-height: 44px; }
@@ -216,7 +234,11 @@ body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
   .claim-controls, .present-form, .present-picks, .present-has-district .present-figures { grid-template-columns: minmax(0, 1fr); }
   .claim-examples .link-button { padding-block: 9px; }
   .present-count { flex-basis: 100%; order: -1; }
-  .present-nav .button { flex: 1 1 auto; padding-inline: 10px; }
+  .present-nav .button { flex: 1 1 auto; padding-inline: 6px; }
   .present-form > .button { justify-self: stretch; }
 }
-@media print { .present-nav { display: none; } }
+@media print {
+  .present-stage { height: auto; }
+  .present-screen { overflow: visible; }
+  .present-nav .button { display: none; }
+}

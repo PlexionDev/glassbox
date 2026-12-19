@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { diedLine } from "./hero/rulings.ts";
-import { hearingBrief, publicLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
+import { hearingBrief, resultLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
 import { paint, pdfBytes, pngSize } from "../../lib/onePage.ts";
 import { heldOutLine } from "../../lib/evidence.ts";
 import { useEvidenceFile } from "./workspace/RangeContext.tsx";
@@ -21,7 +21,7 @@ function save(name: string, blob: Blob) {
 }
 
 /** A bill's status line from the state's bills file, for a card that was not given one (the guided answer). */
-function useBillStatus(input: { answers: ShareInput["answers"]; choice: ShareInput["choice"]; billStatus?: string | null }): string | null {
+function useBillStatus(input: { answers: ShareInput["answers"]; choice: ShareInput["choice"]; billStatus?: string | null }): string | null | undefined {
   const abbr = input.answers.state_abbr;
   const need = input.billStatus === undefined && input.choice.kind === "bill";
   const [got, setGot] = useState<{ abbr: string; bills: unknown; watch: unknown } | null>(null);
@@ -34,21 +34,22 @@ function useBillStatus(input: { answers: ShareInput["answers"]; choice: ShareInp
     return () => { live = false; };
   }, [need, abbr, got?.abbr]);
   if (!need) return input.billStatus ?? null;
-  return got?.abbr === abbr ? diedLine(got.bills, got.watch, abbr, input.choice.id) : null;
+  return got?.abbr === abbr ? diedLine(got.bills, got.watch, abbr, input.choice.id) : undefined;
 }
-
-/** demofix: the printed link is the tool's public address (VITE_PUBLIC_URL at build time), never this browser's address. */
-const here = () => publicLink(import.meta.env.VITE_PUBLIC_URL as string | undefined, import.meta.env.BASE_URL, window.location.pathname, window.location.search);
 
 export function ShareCard({ input, className }: { input: Omit<ShareInput, "made" | "link"> & { link?: string }; className?: string }) {
   const [note, setNote] = useState<string | null>(null);
   const billStatus = useBillStatus(input);
   const evFile = useEvidenceFile();
-  const evidence = input.evidence ?? heldOutLine(evFile);
-  const build = () => shareCard({ ...input, billStatus, evidence, link: input.link ?? here(), made: new Date() });
+  const evidence = input.evidence ?? input.track ?? heldOutLine(evFile);
+  const link = resultLink(input, import.meta.env.VITE_PUBLIC_URL, window.location.origin);
+  const selection = () => ({ ...input, billStatus, evidence, link, made: new Date() });
+  const build = () => shareCard(selection());
   const page = build();
   if (!page) return null;
-  const name = shareFileName(input);
+  const run = input.area?.runId ?? input.answers.runs[input.choice.run]?.run_id;
+  const name = [shareFileName(input), input.economy, run?.replace(/[^A-Za-z0-9_-]/g, "")].filter(Boolean).join("-");
+  const pending = billStatus === undefined;
   const pdf = () => {
     const p = build();
     if (!p) return;
@@ -56,14 +57,15 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
     setNote("Saved a one-page PDF of this card.");
   };
   const brief = () => {
-    const p = hearingBrief({ ...input, billStatus, evidence, link: input.link ?? here(), made: new Date() });
+    const p = hearingBrief(selection());
     if (!p) return;
     save(`${name}-hearing-brief.pdf`, new Blob([pdfBytes(p) as BlobPart], { type: "application/pdf" }));
-    setNote("Saved a one-page hearing brief with three likely questions.");
+    setNote("Saved a one-page hearing brief.");
   };
   const png = () => {
     const p = build();
     if (!p) return;
+    if (p.brief) p.brief.type = "image";
     const { width, height } = pngSize(p);
     const cv = document.createElement("canvas");
     cv.width = width; cv.height = height;
@@ -75,10 +77,10 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
   return (
     <div className={`share-card${className ? ` ${className}` : ""}`} role="group" aria-label="Share this card" data-share="card">
       <span className="share-card-label">Share this card</span>
-      <button type="button" className="share-btn" onClick={pdf}>One-page PDF</button>
-      <button type="button" className="share-btn" onClick={png}>Image (PNG)</button>
-      <button type="button" className="share-btn" onClick={brief}>Hearing brief (PDF)</button>
-      <span className="share-card-note" aria-live="polite">{note ?? "With the figure, range, label, source and run ID; ready to send."}</span>
+      <button type="button" className="share-btn" disabled={pending} onClick={pdf}>One-page PDF</button>
+      <button type="button" className="share-btn" disabled={pending} onClick={png}>Image (PNG)</button>
+      <button type="button" className="share-btn" disabled={pending} onClick={brief}>Hearing brief (PDF)</button>
+      <span className="share-card-note" aria-live="polite">{note ?? "Includes the result, range, warning and published run."}</span>
     </div>
   );
 }

@@ -17,12 +17,18 @@ import { periodLabel, quantFor } from "./answers.ts";
 import { RANGE_CHANCE } from "./knownFacts.ts";
 import { formatCount } from "./stats.ts";
 import { resultLabel, type LockedAdu } from "./resultLabels.ts";
-import { DISTRICT_CAVEAT } from "./select.ts";
+import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LIMIT } from "./select.ts";
+import type { Outline, Marker } from "./briefLocator.ts";
 import type { OnePage, PageBlock } from "./onePage.ts";
 import { REACH_READINGS } from "./scope.ts";
 import type { PolicyId } from "./workspace.ts";
 
 export interface ShareArea {
+  /** Unmodified district or county key from the selected map feature, never guessed from its label. */
+  id?: string;
+  marker?: Marker;
+  /** Whether the source manifest calls for the legacy district uncertainty warning. */
+  caution?: boolean;
   /** "Senate District 9", "Allegheny County". */
   name: string;
   level: "house" | "senate" | "counties";
@@ -46,6 +52,10 @@ export interface ShareInput {
   /** f7/audit item 4: the track-record sentence the card shows beside an ADU "likely high" label (evidence.ts heldOutLine). */
   evidence?: string | null;
   area?: ShareArea | null;
+  workspace?: boolean;
+  outline?: Outline;
+  /** Same pooled test record displayed beside the result, read from the evidence file. */
+  track?: string | null;
   /** The address of the card on the tool's public site (the link back); null when the build has no public address. */
   link: string | null;
   /** The model version label (lib/freeze.ts freezeLabel or tagFor). */
@@ -77,6 +87,36 @@ export function publicLink(publicUrl: string | undefined, base: string, pathname
   return printableLink(`${publicUrl.replace(/\/+$/, "")}/${rest}${search}`);
 }
 
+/**
+ * Reconstruct the public result from the selection itself. Never pass through this tab's
+ * address, which might contain a private draft, unrelated area or stale search settings.
+ * An unconfigured build can print links only when served on the official HTTPS origin.
+ */
+export function resultLink(x: Pick<ShareInput, "answers" | "choice" | "area" | "economy" | "workspace">, publicUrl?: string, origin?: string): string | null {
+  const site = publicUrl || (origin === "https://glassbox.org" || origin === "https://www.glassbox.org" ? origin : "");
+  if (!site) return null;
+  try {
+    const root = new URL(site);
+    if (!["https://glassbox.org", "https://www.glassbox.org"].includes(root.origin)
+      || root.username || root.password || root.search || root.hash || root.pathname !== "/") return null;
+    if (x.workspace) {
+      if (x.area && !x.area.id) return null;
+      const geo = x.area ? (x.area.level === "counties" ? "county" : x.area.level) + ":" + x.area.id : "state";
+      const p = new URLSearchParams({ state: x.answers.state_abbr, geo, policy: x.choice.id });
+      if (x.economy !== "typical") p.set("economy", x.economy);
+      return publicLink(root.href, "/", "/workspace/", "?" + p.toString());
+    }
+    const p = new URLSearchParams({ state: x.answers.state_abbr, bill: x.choice.id });
+    if (x.economy !== "typical") p.set("economy", x.economy);
+    if (x.area) {
+      if (!x.area.id) return null;
+      p.set("level", x.area.level);
+      p.set("area", x.area.id);
+    }
+    return publicLink(root.href, "/", "/", "?" + p.toString());
+  } catch { return null; }
+}
+
 /** The share card's page, or null when the choice has no figure under this economy. */
 export function shareCard(x: ShareInput): OnePage | null {
   const { answers: a, choice: c, economy: e } = x;
@@ -84,7 +124,7 @@ export function shareCard(x: ShareInput): OnePage | null {
   if (!r && !c.not_available) return null;
   const period = periodLabel(a.forecast_years);
   const upper = c.mechanism === "missing_middle";
-  const econ = e === "typical" ? "" : `, under a ${e} economy`;
+  const econ = e === "typical" ? "" : `, under ${e === "expansion" ? "an" : "a"} ${e} economy`;
   const blocks: PageBlock[] = [];
   blocks.push({ kind: "kicker", text: `Glassbox Housing · ${a.state}${x.area ? ` · ${x.area.name}` : ""}` });
   blocks.push({ kind: "title", text: c.label });
@@ -95,8 +135,9 @@ export function shareCard(x: ShareInput): OnePage | null {
   } else {
     const label = resultLabel(c, x.adu);
     if (label) blocks.push({ kind: "label", text: label.text });
-    // the card's one track record beside the ADU label (ResultLabel.tsx HeldOutLine; carriesHeldOut)
-    if (label?.kind === "likely_high" && x.evidence) blocks.push({ kind: "small", text: x.evidence });
+    // Share the same track record as the on-screen ADU label, once per document.
+    const record = x.evidence ?? x.track;
+    if (label?.kind === "likely_high" && record) blocks.push({ kind: "small", text: record });
     const state = r!.five_year;
     const lead = (place: string, q: Quant) => upper
       ? `The model's figure, read as an upper end: about ${formatCount(q.p50)} added homes in ${place} over five years (${period}), relative to current law${econ}.`
@@ -109,28 +150,49 @@ export function shareCard(x: ShareInput): OnePage | null {
         blocks.push({ kind: "figure", text: `Not reached by ${subjectName(c)}: 0 added homes in ${x.area.name}.` });
       }
       blocks.push({ kind: "text", text: `Statewide, ${a.state}: about ${formatCount(state.p50)} added homes, between ${formatCount(state.p10)} and ${formatCount(state.p90)} ${RANGE_CHANCE}.` });
+      blocks.push({ kind: "text", text: `Under current law, about ${formatCount(r!.baseline_five_year.p50)} homes are likely to be permitted statewide over those years.` });
       if (x.area.level !== "counties") {
         blocks.push({ kind: "text", text: x.area.members.length
           ? `Represented in the ${chamberWord(x.area.level)} by ${x.area.members.join(" and ")}${x.area.membersAsOf ? ` (official record as of ${isoDay(x.area.membersAsOf)})` : ""}.`
-          : `No current member is listed for ${x.area.name} in the official record of this build.` });
+          : `Member details for ${x.area.name} are unavailable in this copy.` });
       }
-      if (x.area.q) blocks.push({ kind: "small", text: `${DISTRICT_CAVEAT}: each county's added homes are shared out to its ${x.area.level === "counties" ? "parts" : "districts"} by where homes were built before, so the ${x.area.level === "counties" ? "county" : "district"} range is likely too narrow.` });
+      if (x.area.q && x.area.level !== "counties") {
+        const note = x.area.caution === false ? DISTRICT_SPLIT_LIMIT : `${DISTRICT_CAVEAT}.`;
+        blocks.push({ kind: "small", text: note });
+      }
     } else {
       blocks.push({ kind: "figure", text: lead(a.state, state) });
       blocks.push({ kind: "range", text: between(state) });
       blocks.push({ kind: "text", text: `Under current law, about ${formatCount(r!.baseline_five_year.p50)} homes are likely to be permitted over the same years, between ${formatCount(r!.baseline_five_year.p10)} and ${formatCount(r!.baseline_five_year.p90)} ${RANGE_CHANCE}.` });
     }
   }
-  blocks.push({ kind: "small", text: "Homes are building permits (the Census Bureau's permit survey) over five years, relative to current law. The figures do not say who can afford the homes or what they rent for. This page describes likely effects; it does not recommend a vote." });
+  const scope = c.scenario === "adu_all_types"
+    ? "The change includes conversions and junior ADUs outside the Census new construction series. Do not add it to the current-law total."
+    : "The baseline uses the Census Bureau's survey of building permits.";
+  blocks.push({ kind: "small", text: `The estimates count homes authorized by permits. ${scope} Completions, rents and affordability are outside the estimate. Glassbox makes no voting recommendation.` });
   const run = a.runs[c.run];
   const runIds = [...new Set([run?.run_id, x.area?.runId].filter((v): v is string => !!v))];
   const model = run?.model_code_sha256 ?? null;
   blocks.push({ kind: "footer", text: `Source: Glassbox Housing, an open model of housing legislation. Published run ${runIds.join(" and ") || "not recorded"}${model ? `, model code ${model}` : ""}${x.modelVersion ? ` (${x.modelVersion})` : ""}.` });
-  const link = printableLink(x.link);
-  blocks.push({ kind: "footer", text: link
-    ? `Made ${dateText(x.made)}. Every figure opens to its calculation, assumptions and sources at ${link}`
-    : `Made ${dateText(x.made)} with Glassbox. Every figure opens to its calculation, assumptions and sources in the tool.` });
-  return { title: `Glassbox: ${c.label}, ${x.area ? `${x.area.name}, ` : ""}${a.state}`, blocks };
+  // Only verified, restorable scenarios get clickable links and a QR. A legacy caller
+  // can also supply a public state index as a source, never a raw tab or draft URL.
+  const source = printableLink(x.link) ? new URL(x.link!) : null;
+  const link = resultLink(x, undefined, source?.origin);
+  if (link) {
+    blocks.push({ kind: "footer", text: `Made ${dateText(x.made)}. Open this result` });
+    blocks.push({ kind: "footer", text: link });
+  } else {
+    const stateIndex = source?.protocol === "https:" && !source.username && !source.password
+      && source.pathname === "/" && source.searchParams.get("state") === a.state_abbr
+      ? `${source.origin}/?state=${encodeURIComponent(a.state_abbr)}` : null;
+    blocks.push({ kind: "footer", text: `Made ${dateText(x.made)} with Glassbox. Every figure opens to its calculation, assumptions and sources in the tool.` });
+    blocks.push({ kind: "footer", text: `No public link to this selection. Reopen the place, policy and economy shown above${stateIndex ? " at " + stateIndex : "."}` });
+  }
+  const values = r && !c.not_available ? (x.area ? x.area.q : r.five_year) : null;
+  return {
+    title: `Glassbox: ${c.label}, ${x.area ? `${x.area.name}, ` : ""}${a.state}`, blocks,
+    brief: { link, outline: x.outline, marker: x.area?.marker, economy: e, values, demoted: resultLabel(c, x.adu)?.kind === "demoted", type: "result" },
+  };
 }
 
 /** A file name for the card: glassbox-pa-sb1346-senate-district-9. */
@@ -143,15 +205,15 @@ export function shareFileName(x: Pick<ShareInput, "answers" | "choice" | "area">
 
 export interface QA { q: string; a: string }
 const sentences = (s: string, n: number) => (s.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [s]).slice(0, n).join(" ").trim();
-const AREA_SUM = "Each district's range is its own share of its county's simulated futures, and the districts add to the state total in every one. The middle figures do not add up, because the middle of a sum is not the sum of the middles.";
-const RENTS = "No. Glassbox counts homes likely to be permitted; it does not measure rents, prices or who can afford the new homes.";
+const AREA_SUM = "District totals add up to the state total in each simulated future. The middle estimate for each district can come from a different future, so those estimates need not add up.";
+const RENTS = "No. A permit does not tell us the rent, sale price or who can afford the home.";
 
 /**
  * Three to five short questions a member is likely to get about this result, each answered in two sentences at most,
  * in plain words drawn from what the result shows (its figures, label, reach reading and status), never more than it
  * says: no percentile, run ID or limit number. An area adds its own figure and why district figures do not add up.
  */
-export function reporterQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
+function allQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
   const { answers: a, choice: c, economy: e } = x;
   const r = quantFor(c, e);
   const who = c.kind === "bill" ? subjectName(c) : "this reform";
@@ -162,10 +224,10 @@ export function reporterQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
   const q = r.five_year;
   if (x.area) {
     out.push(x.area.q
-      ? { q: `What would ${who} do in ${x.area.name}?`, a: `About ${formatCount(x.area.q.p50)} more homes over five years (${period}) than under current law${upper ? ", read as an upper end" : ""}. ${between(x.area.q)}` }
-      : { q: `What would ${who} do in ${x.area.name}?`, a: `Nothing: ${who} does not reach ${x.area.name} in the project's reading, so it adds no homes there.` });
+      ? { q: `How would ${who} affect permits in ${x.area.name}?`, a: `About ${formatCount(x.area.q.p50)} more homes over five years (${period}) than under current law${upper ? ", read as an upper end" : ""}. ${between(x.area.q)}` }
+      : { q: `How would ${who} affect permits in ${x.area.name}?`, a: `The model assumes ${who} does not reach ${x.area.name}, so it counts no additional homes there.` });
   } else {
-    out.push({ q: `How many homes would ${who} add?`, a: `About ${formatCount(q.p50)} more homes in ${a.state} over five years (${period}) than under current law${upper ? ", read as an upper end" : ""}. ${between(q)}` });
+    out.push({ q: `How would ${who} affect permits?`, a: `About ${formatCount(q.p50)} more homes in ${a.state} over five years (${period}) than under current law${upper ? ", read as an upper end" : ""}. ${between(q)}` });
   }
   const checked: Record<string, string> = {
     adu: x.adu ? `Once, on ADU permits held back from all tuning: actual permits came in at about ${x.adu.ratio} times the estimate. So read the figure as likely high; no reform case forecast before its outcome was known has passed yet.`
@@ -195,7 +257,11 @@ export function reporterQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
   }
   out.push({ q: "Does it say what the new homes will rent for?", a: RENTS });
   if (!x.area) out.push({ q: `What happens without ${who}?`, a: `About ${formatCount(r.baseline_five_year.p50)} homes are likely to be permitted over the same years under current law. ${between(r.baseline_five_year)}` });
-  return out.slice(0, 5);
+  return out;
+}
+
+export function reporterQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
+  return allQuestions(x).slice(0, 5);
 }
 
 /**
@@ -205,10 +271,18 @@ export function reporterQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
 export function hearingBrief(x: ShareInput): OnePage | null {
   const card = shareCard(x);
   if (!card) return null;
-  const qs = reporterQuestions(x).slice(1, 4);
-  const at = card.blocks.findIndex((b) => b.kind === "small" && b.text.startsWith("Homes are building permits"));
-  const add: PageBlock[] = qs.length ? [{ kind: "heading", text: "Three likely questions" }, ...qs.flatMap((q): PageBlock[] => [{ kind: "q", text: q.q }, { kind: "a", text: q.a }])] : [];
+  const questions = allQuestions(x).slice(1);
+  if (questions.length) questions.push({
+    q: "Can I subtract the two middle estimates to get the change?",
+    a: "No. The model compares the policy with current law in each simulated future, then takes the middle of those changes. Subtracting two separate middle estimates can give a different answer.",
+  });
+  // Keep the questions specific to the hearing. The lead already states bill status
+  // and calibration, so give legal scope priority over repeating those statements.
+  const repeats = (item: QA) => /^(Has the model|Is this bill|What happens without)/.test(item.q);
+  const qs = [...questions.filter(item => !repeats(item)), ...questions.filter(repeats)].slice(0, 3);
+  const at = card.blocks.findIndex((b) => b.kind === "small" && b.text.startsWith("The estimates count"));
+  const add: PageBlock[] = qs.length ? [{ kind: "heading", text: qs.length === 3 ? "Three likely questions" : "Questions for the hearing" }, ...qs.flatMap((q): PageBlock[] => [{ kind: "q", text: q.q }, { kind: "a", text: q.a }])] : [];
   const blocks = [...card.blocks.slice(0, at), ...add, ...card.blocks.slice(at)];
   blocks[0] = { kind: "kicker", text: `Hearing brief · ${blocks[0]!.text}` };
-  return { title: `Hearing brief: ${card.title.replace(/^Glassbox: /, "")}`, blocks };
+  return { title: `Hearing brief: ${card.title.replace(/^Glassbox: /, "")}`, blocks, brief: { ...card.brief!, type: "hearing" } };
 }

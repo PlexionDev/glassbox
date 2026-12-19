@@ -4,7 +4,10 @@
  * "Reproduce this", "Cite this" and "Raw data" are the shared readable sources view (Provenance.tsx).
  */
 import { useEffect, useRef } from "react";
-import { derivedSteps, economyTraceSteps, periodLabel, ECONOMY_LABEL, type AnswersFile, type Choice, type Economy, type MathStep } from "../../lib/answers.ts";
+import { derivedSteps, economyTraceSteps, periodLabel, type AnswersFile, type Choice, type Economy, type MathStep } from "../../lib/answers.ts";
+import { resultLabel } from "../../lib/resultLabels.ts";
+import { useLockedAdu } from "./workspace/RangeContext.tsx";
+import { conditionTrace, quantileFields, TRACE_ROUNDING } from "../../lib/compareTrace.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { namedCodes, recordLabel } from "../../lib/plain.ts";
 import { ProvenanceFor } from "./Provenance.tsx";
@@ -15,6 +18,7 @@ export interface MathFocus {
   label: string;
   value: string;
   economy?: Economy;
+  baseline?: boolean;
   /** The clicked figure's own chain, when it is not the choice's headline (separate lines, pinned assumptions). */
   extra?: { title: string; steps: MathStep[] };
   /** The dialog's own title when the figure is not the choice's (the current-law comparison on Compare). */
@@ -28,7 +32,13 @@ function Steps({ steps }: { steps: MathStep[] }) {
         <li key={s.label}>
           <strong>{s.label}:</strong> {namedCodes(s.value)}
           {/* D-4xx (docs lane, judging panel): the record path behind a closed toggle, not on the card */}
-          {s.source && <details className="math-step-source"><summary>Where this comes from</summary>{namedCodes(s.source)}</details>}
+          {s.source && (
+            <details className="math-step-source">
+              <summary>Where this comes from</summary>
+              {namedCodes(s.source)}
+              {quantileFields(s.source).map(path => <div key={path}>{namedCodes(path)}</div>)}
+            </details>
+          )}
         </li>
       ))}
     </ol>
@@ -44,9 +54,16 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
     if (!focus && d.open) d.close();
   }, [focus]);
   const c = focus?.choice;
+  const adu = useLockedAdu();
+  const label = c && resultLabel(c, adu);
+  const ownChain = !!focus?.extra;
+  const economy = ownChain ? "typical" : focus?.economy ?? "typical";
+  const contextOnly = !ownChain && economy !== "typical";
+  const detail = contextOnly ? " (typical economy only)" : "";
+  const trace = c && focus && !ownChain
+    ? conditionTrace(answers, c, economy, focus.baseline, contextOnly ? economyTraceSteps(answers, c, focus.economy!) : [])
+    : [];
   const run = c ? answers.runs[c.run] : undefined;
-  const econ = focus?.economy && focus.economy !== "typical" ? ECONOMY_LABEL[focus.economy].toLowerCase() : null;
-  const typ = econ ? " (typical economy only)" : "";
   return (
     <dialog ref={ref} className="math-dialog" aria-labelledby="math-title" onClose={onClose}>
       {c && run && focus && (
@@ -55,14 +72,16 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <h2 id="math-title">Show the math: {focus.heading ?? c.label}</h2>
             <button type="button" className="button" onClick={onClose} autoFocus>Close</button>
           </div>
-          <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}{focus.economy && focus.economy !== "typical" ? `, ${focus.economy} economy` : ""}.</p>
-          {econ && (
-            <>
-              <h3>This figure under the {econ} economy</h3>
-              <p className="text-note">The {econ} economy's own figures, as the run file holds them, the field each is read from, and how each is rounded for the screen.{c.conditions[focus.economy!]?.same_as_typical ? " This reform's added homes do not move with the economy; only the current-law comparison does." : ""}</p>
-              <Steps steps={economyTraceSteps(answers, c, focus.economy!)} />
-              <p className="notice" data-typical-only="1">Everything below marked "typical economy only" (the calculation chain, the inputs, the by-year path and the counties) is the typical economy's, given for how the model works; it is not the {econ} figure you opened.</p>
-            </>
+          {label && <p className="text-note">{focus.baseline && <strong>{c.label} comparison. </strong>}{label.text}</p>}
+          <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}{ownChain ? "" : `, ${economy} economy`}.</p>
+          {trace.length > 0 && (
+            <section className="math-selected" aria-labelledby="math-selected-title">
+              <h3 id="math-selected-title">This figure under the {economy} economy</h3>
+              <p className="text-note">The published figures are shown first, followed by the rounded counts used on screen. Both ranges cover {periodLabel(answers.forecast_years)}.{contextOnly && c.conditions[economy]?.same_as_typical && " The policy effect is unchanged from the typical economy. Current law changes."}</p>
+              <Steps steps={trace} />
+              {!contextOnly && <p className="text-note">{TRACE_ROUNDING}</p>}
+              {contextOnly && <p className="notice" data-typical-only="1">The run also contains the typical calculation. Items marked “typical economy only” explain the method. Use the {economy} figures above for this comparison.</p>}
+            </section>
           )}
           {c.stand_in && <p className="notice">{c.label}: {c.stand_in}. The chain below is the stand-in scenario's.</p>}
           {focus.extra && (
@@ -72,21 +91,21 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
               <p className="text-note">The headline's chain follows for context; this figure is not added to it.</p>
             </>
           )}
-          <h3>Equation{focus.extra ? " (headline)" : ""}</h3>
+          <h3>Equation{focus.extra ? " (headline)" : ""}{detail}</h3>
           <p className="math-equation">{namedCodes(c.math.equation)}</p>
           <h3>Odds (worked out on this page from the run's quantiles), and what the data and track-record lines rest on</h3>
-          <Steps steps={derivedSteps(answers, c, focus.economy ?? "typical")} />
+          <Steps steps={derivedSteps(answers, c, economy)} />
           <p className="text-note">The odds cutoffs and the wording of the range, data and track-record lines are published under "About these labels" on this page (app/display_rules.json, {recordLabel(answers.display_rules.decision)}).</p>
           {c.math.notes.length > 0 && (
             <details>
-              <summary>Method notes from the run{typ}</summary>
+              <summary>Method notes from the run{detail}</summary>
               <ul>{c.math.notes.map((n) => <li key={n} className="text-note">{namedCodes(n)}</li>)}</ul>
             </details>
           )}
           {c.top_counties.length > 0 && (
             <div className="table-wrap">
               <table className="data-table">
-                <caption>Counties adding the most (each county's own range; county medians do not add to the state median){typ}</caption>
+                <caption>Counties adding the most (each county's own range; county medians do not add to the state median){detail}</caption>
                 <thead><tr><th scope="col">County</th><th scope="col" className="num">Range</th><th scope="col" className="num">Median</th></tr></thead>
                 <tbody>
                   {c.top_counties.map((t) => (
@@ -96,16 +115,17 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
               </table>
             </div>
           )}
-          <h3>Inputs, sources and how to cite{typ}</h3>
+          <h3>Inputs, sources and how to cite</h3>
+          {contextOnly && <p className="text-note">Model inputs, assumptions and calculation chain below are for the typical economy only. The selected result comes from the {economy} block in the same run.</p>}
           <ProvenanceFor headingLevel={4} meta={{
             id: `math-${c.id}`,
-            title: `${c.label}, ${answers.state}`,
-            figure: `${focus.value}, the ${focus.label}`,
-            what: `median and range of ${c.cost_only ? "added homes from the cost saving alone" : "added homes likely permitted"} over five years, ${periodLabel(answers.forecast_years)}, relative to current law, ${answers.state}`,
+            title: focus.heading ?? `${c.label}, ${answers.state}`,
+            figure: `${focus.value}, the ${focus.label}${ownChain ? "" : `, ${economy} economy`}`,
+            what: `${focus.extra?.title ?? (focus.baseline ? "homes permitted under current law" : "current law and additional homes permitted over five years")} in ${answers.state}, ${periodLabel(answers.forecast_years)}${ownChain ? "" : `, ${economy} economy`}`,
             topic: c.kind === "bill" ? "bills" : "reform",
-            lines: [`published run ${run.run_id}`, `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/math`],
+            lines: [`published run ${run.run_id}`, ...trace.flatMap(s => s.source ? [s.source, ...quantileFields(s.source)] : []), `bundles/${answers.state_abbr.toLowerCase()}/answers.json#/choices/${answers.choices.indexOf(c)}/math`],
             runIds: [run.run_id],
-            steps: [...(econ ? economyTraceSteps(answers, c, focus.economy!) : []), ...(focus.extra?.steps ?? []), ...(econ ? c.math.steps.map((x) => ({ ...x, label: `${x.label} (typical economy only)` })) : c.math.steps)],
+            steps: [...(focus.extra?.steps ?? trace), ...c.math.steps.map(s => ({ ...s, label: s.label + detail }))],
             assumptions: c.assumptions,
           }} />
         </>

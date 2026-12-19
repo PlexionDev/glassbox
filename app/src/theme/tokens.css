@@ -212,3 +212,5 @@
   --pv-result-bg: #e9edf3;
   --pv-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
+
+body .permit-scope { font-size: .875rem; line-height: 1.45; color: var(--hero-ink-soft); margin: .65rem 0; }

@@ -38,7 +38,7 @@ export function answerLine(o: { policy: string | null; based?: string | null; q:
   if (o.reach === "not_reached") return `${o.policy} does not reach ${o.area}: no added homes in any simulated future, so there is no range.`;
   if (!o.q) return `${who} added homes in ${o.area}: no figure${o.reason ? ` (${o.reason})` : " in the runs for this area"}.`;
   const about = o.kind === "approximate" ? "approximately" : "about";
-  return `${who} would likely add ${about} ${formatCount(o.q[1])} homes in ${o.area} over five years (${o.period}), relative to current law${econ}, ${rangePhrase(o.q)}.`;
+  return `${who} would likely add ${about} ${formatCount(o.q[1])} homes permitted in ${o.area} over five years (${o.period}), relative to current law${econ}, ${rangePhrase(o.q)}.`;
 }
 
 /**

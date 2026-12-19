@@ -1,12 +1,15 @@
-/**
- * Colours for the one-page hand-on PDF and PNG (app/lib/onePage.ts). The PDF is drawn without a page stylesheet,
- * so it needs colour values; they live here so the theme layer stays the only source of colour.
- */
+/** Local palette for PDF vector shapes and PNG canvas drawings. */
 export const PRINT_COLORS = {
-  muted: "#59636e",
-  ink: "#1b1f24",
-  status: "#7a4b00",
-  figure: "#0b4f9c",
+  muted: "#485f6b",
+  ink: "#152939",
+  status: "#794200",
+  figure: "#713e66",
   ground: "#ffffff",
-  accent: "#0b5cad",
+  accent: "#116861",
+  tint: "#e5f3ef",
+  warning: "#fff3db",
+  amber: "#cb8a30",
+  rail: "#bbdad3",
+  border: "#cedcdd",
+  paper: "#f2f6f6",
 } as const;

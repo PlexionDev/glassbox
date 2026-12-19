@@ -9,6 +9,7 @@
  * the one encoded. Reads app/public/bundles/bill_watch.json (lib/billWatch.ts).
  */
 import { useState } from "react";
+import { readingStatus } from "../../lib/readingStatus.ts";
 import { AUTO_LABEL, REVIEWED_LABEL } from "../../lib/billMapper.ts";
 import { NEW_LABEL, actionText, billTitle, encodedLine, longDate, mappingOf, sourceLine, watchFor, watchHeading, type BillWatchFile, type WatchedBill } from "../../lib/billWatch.ts";
 import type { LeversFile } from "../../lib/levers.ts";
@@ -42,9 +43,14 @@ export function BillWatchList({ watch, state, open = false, f = null, geo = STAT
   const w = watchFor(watch, state);
   if (!w) return <p className="bw-note" data-bill-watch="missing">The bill watch has no record for this state yet.</p>;
   const bills = w.new_bills;
+  const status = readingStatus(w.verdict, w.checked);
   return (
     <section className="bw" aria-label={`Bill watch for ${w.name}`} data-bill-watch={w.verdict === "read" ? "read" : "hand"}>
       <p className="bw-head">{watchHeading(w)}</p>
+      {status.note && <p data-watch-status={status.kind} className="bw-note">
+        {status.kind === "unavailable" && w.checked && <>Attempted {longDate(w.checked)}. </>}
+        {status.note}
+      </p>}
       {w.verdict === "read" && <p className="bw-note" data-bill-source={w.source === "official" || !w.source ? "official" : "third party"}>{sourceLine(w)}</p>}
       {w.cross_check && (
         <details className="bw-note" data-cross-check={w.cross_check.notes_total}>

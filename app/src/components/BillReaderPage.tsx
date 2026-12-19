@@ -37,9 +37,11 @@ export function BillReaderPage() {
       </div>
       {index && !st && <NotCovered abbr={abbr} page="Reading a bill's clauses" covered={index.states} hrefFor={(a) => `${BASE}bill/?state=${a}`} />}
       {st && st.abbr === "PA" && (
-        <p className="ws-note" data-pa-upload="1">
-          {PA_ONLY_LINE} There the clauses the model reads give a figure, with every clause not counted listed under it. <a href={paUploadHref(BASE)}>Test your bill text in Pennsylvania</a>
-        </p>
+        <section className="ws-card" aria-labelledby="bill-reader-title">
+          <h2 id="bill-reader-title" className="ws-h2">Pennsylvania clause preview</h2>
+          <p className="ws-note" data-pa-upload="1">For an estimate, <a href={paUploadHref(BASE)}>Test your bill text in Pennsylvania</a>. Text pasted here stays on this page.</p>
+          <ClauseReading key={st.abbr} stateName={st.name} />
+        </section>
       )}
       {st && st.abbr !== "PA" && (
         <section className="ws-card" aria-labelledby="bill-reader-title">

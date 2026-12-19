@@ -66,8 +66,10 @@ function marks(s: ChartSpec, cls: (k: string) => string, ticks: number[] = []): 
     return `<polygon class="${c}" points="${[...up, ...dn].join(" ")}"/>`;
   };
   const line = (p: { years: number[]; q: Q[] }, c: string) => `<polyline class="${c}" points="${p.years.map((yr, i) => `${(g.x(yr) + g.step / 2).toFixed(1)},${g.y(p.q[i]![1]).toFixed(1)}`).join(" ")}"/>`;
-  if (s.path) out.push(band(s.path, cls("band")), line(s.path, cls("median")));
-  if (s.policy) out.push(band(s.policy, cls("pband")), line(s.policy, cls("pline")));
+  if (s.path) out.push(band(s.path, cls("band")));
+  if (s.policy) out.push(band(s.policy, cls("pband")));
+  if (s.path) out.push(line(s.path, cls("median")));
+  if (s.policy) out.push(line(s.policy, cls("pline")));
   if (g.divider !== null) out.push(`<line class="${cls("divider")}" x1="${g.divider.toFixed(1)}" y1="${MT}" x2="${g.divider.toFixed(1)}" y2="${Hh - MB}"/>`);
   out.push(`<line class="${cls("axis")}" x1="${ML}" y1="${Hh - MB}" x2="${W - MR}" y2="${Hh - MB}"/>`);
   return out.join("");
@@ -115,18 +117,22 @@ export function keyLayout(items: { label: string }[], x0: number, x1: number, px
 }
 
 /** The same chart as a shareable image: title, scale, years, unit, divider and key written in, colours from the palette. */
-export function chartImage(s: ChartSpec, title: string, source: string, p: Palette): string {
+export function chartImage(s: ChartSpec, title: string, source: string, p: Palette, warning = ""): string {
   const g = geometry(s);
   const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const css = [
     ...p.types.map((c, k) => `.c-t${k}{fill:${c}}`),
-    `.c-band{fill:${p.band}}`, `.c-median{fill:none;stroke:${p.median};stroke-width:2.5}`,
+    `.c-band{fill:${p.band}}`, `.c-median{fill:none;stroke:${p.median};stroke-width:2.5;stroke-dasharray:5 3}`,
     `.c-pband{fill:${p.policyBand}}`, `.c-pline{fill:none;stroke:${p.policy};stroke-width:2.5}`, `.c-axis{stroke:${p.line}}`,
     `.c-grid{stroke:${p.line};stroke-dasharray:2 3}`, `.c-divider{stroke:${p.muted};stroke-dasharray:4 3}`,
     `text{${p.text};fill:${p.muted}}`, `.t{${p.title};fill:${p.ink}}`,
   ].join("");
   const tlines = wrap(title, W - ML - MR, 14);
-  const top = 14 + 18 * tlines.length + 10;
+  const warningLines = wrap(warning, W - ML - MR - 18);
+  const top = 14 + 18 * tlines.length + 10 + (warningLines.length ? 17 * warningLines.length + 20 : 0);
+  const capY = -top + 18 * tlines.length + 16;
+  const cap = warningLines.length ? `<rect x="${ML}" y="${capY}" width="${W - ML - MR}" height="${17 * warningLines.length + 8}" fill="${p.policyBand}" fill-opacity="0.54"/>` +
+    warningLines.map((l, i) => `<text style="fill:${p.ink}" x="${ML + 8}" y="${capY + 16 + 17 * i}">${esc(l)}</text>`).join("") : "";
   const titleSvg = tlines.map((l, i) => `<text class="t" x="${ML}" y="${-top + 22 + 18 * i}">${esc(l)}</text>`).join("");
   const unit = `<text x="${ML}" y="${MT - 4}">Homes a year</text>`;
   const ticks = [0, 0.5, 1].map((f) => `<text x="${ML - 6}" y="${(g.y(g.max * f) + 4).toFixed(1)}" text-anchor="end">${formatCount(Math.round(g.max * f))}</text>`).join("");
@@ -152,5 +158,5 @@ export function chartImage(s: ChartSpec, title: string, source: string, p: Palet
   const sy = ky + 20 * rows + 14;
   const src = slines.map((l, i) => `<text x="${ML}" y="${sy + 16 * i}">${esc(l)}</text>`).join("");
   const height = top + sy + 16 * (slines.length - 1) + 10;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-top} ${W} ${height}" width="${W}" height="${height}"><style>${css}</style><rect x="0" y="${-top}" width="${W}" height="${height}" fill="${p.page}"/>${titleSvg}${grid}${marks(s, (k) => `c-${k}`)}${unit}${ticks}${years}${div}${legend}${src}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-top} ${W} ${height}" width="${W}" height="${height}"><style>${css}</style><rect x="0" y="${-top}" width="${W}" height="${height}" fill="${p.page}"/>${titleSvg}${cap}${grid}${marks(s, (k) => `c-${k}`)}${unit}${ticks}${years}${div}${legend}${src}</svg>`;
 }

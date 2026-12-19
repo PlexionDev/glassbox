@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { parseAnswers, type AnswersFile } from "../../lib/answers.ts";
-import { keyAction, orderedChoices, outline, slidesFor, step, type Chamber, type DistrictDraws, type Shapes, type Slide } from "../../lib/presenter.ts";
+import { keyAction, orderedChoices, outline, slidesFor, slideRunId, step, type Chamber, type DistrictDraws, type Shapes, type Slide } from "../../lib/presenter.ts";
+import { FREEZE } from "../../lib/freeze.ts";
 import { MEMBERS_SOURCE, memberDistrictId, type MembersFile } from "../../lib/members.ts";
 import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
@@ -51,6 +52,14 @@ function DistrictMap({ shapes, chamber, id }: { shapes: Shapes; chamber: Chamber
   );
 }
 
+/** Keep the entire unit on a readable line even on a small projector. */
+function Count({ text, local = false }: { text: string; local?: boolean }) {
+  const split = text.indexOf(" more ");
+  return <p className={local ? "present-district-big" : "present-big"}>
+    {split < 0 ? text : <>{text.slice(0, split)} <span className="present-unit">{text.slice(split + 1)} permitted</span></>}
+  </p>;
+}
+
 function SlideView({ s, data, chamber, district }: { s: Slide; data: StateData; chamber: Chamber; district: string | null }) {
   if (s.kind === "title") return (
     <div className="present-slide present-title">
@@ -75,7 +84,7 @@ function SlideView({ s, data, chamber, district }: { s: Slide; data: StateData; 
       {s.scenario && <p className="present-scenario">{s.scenario}</p>}
       <div className="present-figures">
         <section className="present-state" aria-label="Statewide">
-          <p className="present-big">{s.big}</p>
+          <Count text={s.big} />
           <p className="present-what">{s.what}</p>
           <p className="present-range">{s.range}</p>
         </section>
@@ -84,8 +93,9 @@ function SlideView({ s, data, chamber, district }: { s: Slide; data: StateData; 
             {data.shapes && district && <DistrictMap shapes={data.shapes} chamber={chamber} id={district} />}
             {s.district ? <>
               <p className="present-district-name">{s.district.name}</p>
-              <p className="present-district-big">{s.district.big}</p>
+              <Count text={s.district.big} local />
               <p className="present-range">{s.district.range}</p>
+              <p className="present-local-note">District estimates share out county results. The local range may be too narrow.</p>
             </> : <p className="present-what">{s.districtNote}</p>}
           </section>
         )}
@@ -105,6 +115,8 @@ export function Presenter() {
   const [watch, setWatch] = useState<unknown>(null);
   const adu = useLockedAdu();
   const stage = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const start = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     fetchReader(`${BASE}bundles`).json("index.json").then((x) => setIndex((x as IndexFile).states)).catch(() => setIndex([]));
@@ -116,7 +128,7 @@ export function Presenter() {
   const picked = picks ?? choices.map((c) => c.id);
   const rows = (data?.rows ?? []).filter((r) => r.chamber === chamber);
   const row = rows.find((r) => r.district === district) ?? null;
-  const member = data?.members?.members.find((m) => m.chamber === chamber && memberDistrictId(m) === district)?.name ?? null;
+  const member = row ? data?.members?.members.find((m) => m.chamber === chamber && memberDistrictId(m) === row.district)?.name ?? null : null;
 
   const slides = useMemo(() => data ? slidesFor({
     answers: data.answers, picks: picked, draws: data.draws,
@@ -133,10 +145,14 @@ export function Presenter() {
 
   useEffect(() => {
     if (!on) return;
-    stage.current?.focus();
+    stage.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       // Leave native activation to the focused presentation control.
       if ((e.key === " " || e.key === "Enter") && e.target instanceof HTMLElement && e.target.closest("button, a")) return;
+      // A zoomed or small screen may need to scroll. Leave the vertical
+      // arrows available there. Left/right and clickers still change slides.
+      if (screen.current && screen.current.scrollHeight > screen.current.clientHeight &&
+        (e.key === "ArrowUp" || e.key === "ArrowDown") && e.target === screen.current) return;
       const m = keyAction(e.key);
       if (!m || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
@@ -147,6 +163,16 @@ export function Presenter() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [on, slides.length, fullscreen]);
+
+  useEffect(() => {
+    if (screen.current) screen.current.scrollTop = 0;
+  }, [at]);
+
+  const wasPresenting = useRef(false);
+  useEffect(() => {
+    if (!on && wasPresenting.current) start.current?.focus();
+    wasPresenting.current = on;
+  }, [on]);
 
   // keep the address in step with the setup, so a staff member can bookmark a member's deck
   useEffect(() => {
@@ -159,12 +185,14 @@ export function Presenter() {
 
   if (on && data && slides.length) {
     const s = slides[Math.min(at, slides.length - 1)]!;
+    const run = slideRunId(data.answers, s);
+    const citation = s.kind !== "result" ? FREEZE.tag : run ? `run ${run}` : "Run ID unavailable";
     return (
       <div className="present-stage" ref={stage} tabIndex={-1} role="region" aria-roledescription="presentation" aria-label={`Screen ${at + 1} of ${slides.length}`}>
-        <div aria-live="polite"><SlideView s={s} data={data} chamber={chamber} district={row?.district ?? null} /></div>
+        <div ref={screen} className="present-screen" tabIndex={0} role="region" aria-label="Slide content" aria-live="polite"><SlideView key={at} s={s} data={data} chamber={chamber} district={row?.district ?? null} /></div>
         <nav className="present-nav" aria-label="Presentation">
           <button type="button" className="button" onClick={() => setAt((x) => step(x, slides.length, "prev"))} disabled={at === 0}>Back</button>
-          <span className="present-count">{at + 1} of {slides.length} · {data.answers.state} · run {data.answers.runs[data.answers.choices[0]?.run ?? ""]?.run_id ?? ""}</span>
+          <span className="present-count">{at + 1} of {slides.length} · {data.answers.state} · {citation}</span>
           <button type="button" className="button" onClick={fullscreen}>Full screen</button>
           <button type="button" className="button" onClick={() => setOn(false)}>End</button>
           <button type="button" className="button button-primary" onClick={() => setAt((x) => step(x, slides.length, "next"))} disabled={at === slides.length - 1}>Next</button>
@@ -206,7 +234,7 @@ export function Presenter() {
             </label>
           ))}
         </fieldset>
-        <button type="submit" className="button button-primary" disabled={!data}>Start presenting</button>
+        <button ref={start} type="submit" className="button button-primary" disabled={!data || !choices.some((choice) => picked.includes(choice.id))}>Start presenting</button>
       </form>
     </section>
   );

@@ -44,6 +44,14 @@ export interface TitleSlide { kind: "title"; title: string; subtitle: string; me
 export interface CloseSlide { kind: "close"; title: string; lines: string[] }
 export type Slide = TitleSlide | ResultSlide | CloseSlide;
 
+/** Cite the displayed result, independent of selection and presentation order.
+ * Intro and reading notes apply to the whole deck and carry no single run. */
+export function slideRunId(a: Pick<AnswersFile, "choices" | "runs">, slide: Slide): string | null {
+  if (slide.kind !== "result") return null;
+  const choice = a.choices.find((c) => c.id === slide.id);
+  return choice ? a.runs[choice.run]?.run_id || null : null;
+}
+
 /** The results in show order: the lead (the ADU bills, which lead) first, then the rest in bundle order. */
 export function orderedChoices(a: AnswersFile): Choice[] {
   const shown = a.choices.filter((c) => !c.not_available && c.conditions.typical?.five_year);
@@ -95,7 +103,7 @@ export function slidesFor(i: SlidesInput): Slide[] {
       `Each figure is the middle of the model's simulated futures; the range holds the result ${RANGE_CHANCE}.`,
       RANGE_LIMIT,
       ROUNDING_RULE,
-      "District figures share each county's added homes out by where homes were built in recent years. Each district's range is its own; district middle estimates do not add up to the state's.",
+      "District figures allocate county results to districts. Local ranges may understate uncertainty. The middle district estimates need not add up to the state estimate.",
       "Every figure, its source file and the command that remakes it are on the result's card in the app.",
     ],
   });

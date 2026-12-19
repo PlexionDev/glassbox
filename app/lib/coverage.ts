@@ -67,9 +67,9 @@ export const GRADE_RULE =
   "The grade describes the data under the figures, not the state, its laws or its housing market.";
 
 export const GRADE_WORDS: Record<Grade, string> = {
-  A: "most local data sits under its figures",
-  B: "some local data; some inputs are national or statewide averages",
-  C: "little local data; most inputs are national or statewide averages",
+  A: "broad coverage of input types",
+  B: "some local input types are used",
+  C: "few local input types are used",
 };
 
 /** What the grade reads from a state's bundle folder (build-index.ts collects it; no figure is read). */
@@ -100,7 +100,7 @@ export function paOnlyNote(name: string, g?: DataGrade | null): string {
   const held = g ? g.layers.filter((l) => l.counted && l.status === "held").map((l) => l.id) : ["history", "towns"];
   const words = held.map((id) => (id === "history" ? "permit history by year" : id === "towns" ? "town permit records" : id));
   const list = words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
-  return `Live levers and figures for specific bills are made for Pennsylvania only, so ${name} shows its published figures for the five benchmarks.` +
+  return `Live levers and figures for specific bills are made for Pennsylvania only, so ${name} shows its published figures for the available benchmarks.` +
     (held.length ? ` ${list[0]!.toUpperCase()}${list.slice(1)} ${held.length === 1 ? "is" : "are"} not used for ${name}: the permit records ${held.length === 1 ? "it comes" : "they come"} from include outcomes held back for future tests of the model.` : "");
 }
 
@@ -250,10 +250,25 @@ export function coverageOf(f: FolderFacts): Coverage {
   return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: districtsNote, ...(shareNote ? { share_note: shareNote } : {}), missing };
 }
 
-/** "Complete", or "Partial: no public budgets panel; ..." for a hover or a reading panel. */
+/** Preserve the published coverage code for reproducibility. The label in the UI
+ * reports actual availability, since even a "complete" bundle can lack results. */
+export function coverageLabel(c: Coverage): string {
+  if (c.level === "not yet") return c.label;
+  const count = `${c.scenarios.with_figures.length} of ${BENCHMARKS.length} benchmarks`;
+  return c.level === "partial" ? `Partial, ${count}` : count;
+}
+
 export function coverageText(c: Coverage | undefined | null): string {
   if (!c) return LEVEL_LABEL["not yet"];
-  const base = c.missing.length ? `${c.label}: ${c.missing.map((m) => m.replace(/\.$/, "")).join("; ")}.` : `${c.label}: current-law path, ${c.scenarios.with_figures.length} of 5 benchmarks, district figures${c.chambers.length ? "" : " (none: see the note)"}, public budgets and state data.`;
+  const missing = c.missing.slice();
+  for (const absent of c.scenarios.missing) {
+    const name = BENCHMARKS.find((b) => b.id === absent.id)?.label ?? absent.id;
+    if (!missing.some((m) => m.includes(absent.reason.replace(/\.$/, "")))) missing.push(`${name} benchmark: ${absent.reason}`);
+  }
+  const details = missing.length
+    ? missing.map((m) => m.replace(/\.$/, "")).join(". ")
+    : `Current-law path, ${c.chambers.length ? "district figures, " : ""}public budgets and state data`;
+  const base = `${coverageLabel(c)}. ${details}.`;
   return c.share_note ? `${base} ${c.share_note}` : base;
 }
 
@@ -272,10 +287,10 @@ export function fiscalFolderOf(abbr: string, index: CoverageIndex | null | undef
   const s = index?.states.find((x) => x.abbr === abbr);
   return s?.coverage && !s.coverage.missing.some((m) => /public budgets/.test(m)) ? s.folder : null;
 }
-/** The menu text for a state: its name, coverage label and data grade ("Georgia (complete, data grade B)"). */
-export function menuName(s: IndexState): string {
+/** Include results available and data coverage as separate facts in each state menu. */
+export function menuName(s: { name: string; coverage?: Coverage | null; grade?: DataGrade | null }): string {
   const g = s.grade ? `, data grade ${s.grade.grade}` : "";
-  return s.coverage ? `${s.name} (${s.coverage.label.toLowerCase()}${g})` : s.name;
+  return s.coverage ? `${s.name} (${coverageLabel(s.coverage).toLowerCase()}${g})` : s.name;
 }
 /** "49 states and the District of Columbia", from a list of abbreviations. */
 export function statesCount(abbrs: string[]): string {

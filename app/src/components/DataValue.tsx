@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { afterLawWords, lowerFirst, parseDataValue, percentWords, rangeShort, type DataValueFile, type DataValueRow, type DataValueState } from "../../lib/dataValue.ts";
+import { afterLawWords, hasComparablePanel, lowerFirst, parseDataValue, percentWords, rangeShort, type DataValueFile, type DataValueRow, type DataValueState } from "../../lib/dataValue.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { plainCodes } from "../../lib/plain.ts";
 
@@ -19,16 +19,31 @@ export function useDataValue(): { f: DataValueFile | null; err: string | null } 
   return { f, err };
 }
 
+/** Keep the caveat ahead of a numerical example on both routes. */
+function Lead({ row, state }: { row: DataValueRow | undefined; state: string }) {
+  if (!row || !hasComparablePanel(row)) return null;
+  return <p data-lead="1">
+    <strong>{state}, {row.label}</strong>{" "}
+    {row.status && <span className="step-note">{row.status} </span>}
+    {row.read_first && <span className="step-note dv-label" data-label-note="1">{row.read_first} </span>}
+    {row.sentence}
+  </p>;
+}
+
 function Row({ r }: { r: DataValueRow }) {
-  const b = r.best;
-  const later = afterLawWords(r);
+  const comparable = hasComparablePanel(r);
+  const b = comparable ? r.best : null;
+  const later = comparable ? afterLawWords(r) : null;
   return (
     <tr data-choice={r.choice}>
       <th scope="row">{r.label}{r.read_first && <span className="step-note dv-label" data-label-note="1"> {r.read_first}</span>}{r.status && <span className="step-note"> {r.status[0]!.toUpperCase() + r.status.slice(1)}</span>}</th>
       <td className="num">{rangeShort(r.range)}</td>
-      <td className="num">{b ? <>{rangeShort(b.range)}<br /><span className="step-note">{percentWords(b.narrowing)} narrower</span>{r.checked_narrowing !== undefined && <><br /><span className="step-note" data-checked="1">re-run check: {percentWords(r.checked_narrowing)}</span></>}</> : "No change"}</td>
+      <td className="num">{!comparable ? <strong data-panel-mismatch="1">Not estimated</strong> : b ? <>{rangeShort(b.range)}<br /><span className="step-note">{percentWords(b.narrowing)} narrower</span>{r.checked_narrowing !== undefined && <><br /><span className="step-note" data-checked="1">re-run check: {percentWords(r.checked_narrowing)}</span></>}</> : "No change"}</td>
       <td>
-        {b ? <>
+        {!comparable ? <>
+          <strong>The sensitivity study does not cover this entire result.</strong>{" "}
+          The study must cover the same homes and places before we can estimate how much a new dataset would help.
+        </> : b ? <>
           <strong>{b.measure}.</strong>{" "}
           <span className="step-note">In place of {lowerFirst(b.name)}, now {b.borrowed}. Could be collected by {b.collector} (listed in our data plan as {b.collector_role}){b.with ? `, with ${b.with}` : ""}; no agency was asked. Our rough estimate of the cost, not an agency figure: {b.cost}.</span>
         </> : "No dataset collected today moves this range much."}
@@ -46,7 +61,7 @@ export function DataValueTable({ states, caption }: { states: DataValueState[]; 
       <caption>{caption}</caption>
       <thead><tr>
         <th scope="col">Reform or scenario</th><th scope="col" className="num">Range today</th>
-        <th scope="col" className="num">Range if measured</th><th scope="col">The one dataset that would narrow it most</th>
+        <th scope="col" className="num">Range if measured</th><th scope="col">What to measure and where the estimate applies</th>
       </tr></thead>
       {states.map((s) => (
         <tbody key={s.abbr} data-state={s.abbr}>
@@ -80,10 +95,10 @@ export function DataValueSection({ abbr, stateName }: { abbr: string; stateName:
       {!err && !f && <p aria-live="polite">Loading.</p>}
       {f && !s && <p className="na">Not worked out for {stateName}: it needs the state's published reform runs with their sensitivity step.</p>}
       {f && s && <>
-        {s.rows[0] && <p data-lead="1">{s.rows[0].sentence}</p>}
-        <DataValueTable states={[s]} caption={`${stateName}: for each reform, the one dataset that would narrow its range the most`} />
+        <Lead row={s.rows[0]} state={s.name} />
+        <DataValueTable states={[s]} caption={`${stateName}: estimated effect of measuring one input locally, where comparable`} />
         <DataValueNotes f={f} />
-        <p className="step-note"><a href={`${BASE}data-value/`}>Every state in one table</a>.</p>
+        <p className="step-note"><a href={`${BASE}data-value/`}>Compare all states in this study</a>.</p>
       </>}
     </section>
   );
@@ -97,9 +112,9 @@ export function DataValuePage() {
   return (
     <div className="state-page dv-page">
       <h1>What better data would buy</h1>
-      <p className="landing-lede">Much of each range comes from inputs the model borrows from other places, such as California's ADU permits or Portland's middle housing. For each state and reform, this page names the one input that, measured in the state, would narrow the range the most, by about how much, who would collect it and roughly what it would cost.</p>
-      {lead && <p data-lead="1"><strong>{f.states[0]!.name}, {lead.label}:</strong> {lead.sentence}</p>}
-      <DataValueTable states={f.states} caption="Every working state, thin-data states first: the one dataset that would narrow each range the most" />
+      <p className="landing-lede">Much of each range comes from inputs the model borrows from other places, such as California's ADU permits or Portland's middle housing. Where the study covers the same units and places as the result, compare what local data might change, who could collect it and what that might cost.</p>
+      {lead && <Lead row={lead} state={f.states[0]!.name} />}
+      <DataValueTable states={f.states} caption={`Estimated effect of measuring one input locally in ${f.states.length} ${f.states.length === 1 ? "state" : "states"}, where comparable`} />
       <DataValueNotes f={f} />
       <section className="panel reproduce" aria-labelledby="dv-check">
         <h2 id="dv-check">Check it yourself</h2>

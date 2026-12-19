@@ -79,7 +79,7 @@ export function parseClaim(text: string): ParsedClaim {
     billText = `${house ? "HB" : "SB"} ${Number(m[2])}`;
   }
   // numbers outside bill names; a bare 19xx or 20xx is a year unless homes follow it
-  const rest = t.replace(BILL, " ");
+  const rest = t.replace(BILL, " ").replace(DISTRICT, " ").replace(/\b\d+[ -]years?\b/gi, " ");
   const NUM = /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(k\b|thousand\b|million\b|mil\b|m\b)?/gi;
   const found: { v: number; text: string; homes: boolean }[] = [];
   for (const m of rest.matchAll(NUM)) {
@@ -94,7 +94,7 @@ export function parseClaim(text: string): ParsedClaim {
     if (Number.isFinite(v)) found.push({ v, text: m[0].trim(), homes });
   }
   const pick = found.find((f) => f.homes) ?? found[0] ?? null;
-  const state = ALL_STATES.find((s) => new RegExp(`\\b${s.name}\\b`, "i").test(t))
+  const state = [...ALL_STATES].sort((x, y) => y.name.length - x.name.length).find((s) => new RegExp(`\\b${s.name}\\b`, "i").test(t))
     ?? ALL_STATES.find((s) => s.abbr !== "IN" && s.abbr !== "OK" && s.abbr !== "ME" && new RegExp(`\\b${s.abbr}\\b`).test(t.replace(BILL, " ")))
     ?? null;
   const mechanism = bill ? null : (KIND_WORDS.find(([re]) => re.test(t))?.[1] ?? null);
@@ -130,6 +130,72 @@ export function matchTargets(a: AnswersFile, p: ParsedClaim): Target[] {
 const quantOf = (a: AnswersFile, t: Target, e: Economy): Quant | null =>
   t.choice ? (t.choice.conditions[e]?.five_year ?? null) : e === "typical" ? a.context.baseline_five_year : (a.choices.find((c) => c.conditions[e]?.baseline_five_year)?.conditions[e]?.baseline_five_year ?? null);
 
+/** A claim about a different outcome, place or period cannot be checked against a statewide five-year total.
+ * This is a conservative text screen. It never supplies an estimate or guesses a local share. */
+export interface ClaimIssue {
+  reason: "place" | "time" | "annual" | "measure" | "ambiguous";
+  message: string;
+  district?: { chamber: "house" | "senate"; id: string };
+}
+
+const DISTRICT = /\b(house|senate)(?:\s+legislative)?\s+district\s*(?:no\.?\s*|#\s*)?(\d{1,3})\b/i;
+const LOCAL = /\b(?:districts?|city|cities|boroughs?|municipalit(?:y|ies)|towns?|townships?|count(?:y|ies)|neighbou?rhoods?|precincts?|zip codes?|metro area|locally|Pittsburgh|Philadelphia|Doylestown)\b|\b(?:HD|SD)[ #\-]?\d+\b/i;
+
+/** Must run even when a user picks a result manually. Confirmation applies only to a repeated annual rate. */
+export function claimIssue(text: string, p: ParsedClaim, a: AnswersFile, pick = "auto", repeat = false): ClaimIssue | null {
+  const t = text.trim().replace(/\s+/g, " ");
+  const years = a.forecast_years;
+  const period = periodLabel(years);
+  const single = { reason: "ambiguous", message: "Check one count, one policy and one state at a time. Enter a single estimate rather than a range." } as const;
+  const billNames = [...t.matchAll(BILL)];
+  if (billNames.length > 1) return single;
+  // Remove each state once before testing for smaller areas. The order matters for West Virginia and DC.
+  let rest = t.replace(BILL, " ");
+  const states = new Set<string>();
+  for (const s of [...ALL_STATES].sort((x, y) => y.name.length - x.name.length)) {
+    const word = new RegExp(`\\b${s.name}\\b`, "gi");
+    if (word.test(rest)) { states.add(s.abbr); rest = rest.replace(word, "STATE"); }
+  }
+  for (const m of rest.matchAll(/\b[A-Z]{2}\b/g)) {
+    if (!["IN", "OK", "ME"].includes(m[0]) && ALL_STATES.some((s) => s.abbr === m[0])) states.add(m[0]);
+  }
+  if (states.size > 1 || (p.state && p.state.abbr !== a.state_abbr)) return single;
+  rest = rest.replace(new RegExp(`\\b${a.state_abbr}\\b`, "g"), "STATE");
+  const district = DISTRICT.exec(rest);
+  const localName = /\b(?:in|across|throughout|within|near|outside|around|homes? (?:to|for))\s+(?!(?:the\s+)?(?:STATE|state|statewide|state of|total|all|five|one|a|an|each|every|year|typical|this|that|new|additional|more|extra|housing|homes?|units?|permits?|[\d,]+|first|last|next|single|two|three|four|six|seven|eight|nine|ten|downturn|expansion|recession)\b)[a-z]/i;
+  // Treat unrecognised place names conservatively, including "in [town]" without a city suffix.
+  if (LOCAL.test(rest) || localName.test(rest)) {
+    return { reason: "place", message: "This sounds like a local claim. Only statewide results are checked here. Use the district or town view to verify the place and the permit count.",
+      ...(district && a.state_abbr === "PA" ? { district: { chamber: district[1]!.toLowerCase() === "house" ? "house" : "senate", id: district[2]!.padStart(3, "0") } } : {}) };
+  }
+  if (/\b(?:fall(?:s|ing)?|fell|drop(?:s|ped|ping)?|decreas\w*|declin\w*|reduces?|reduced|reduction in|los[est]+|lost|loss|fewer|less|minus|negative|down by|remove[sd]?)\b|(?:^|[\s(])[-\u2212]\s*\d/i.test(rest))
+    return { reason: "measure", message: "This may describe a decrease. A negative change cannot be checked as a positive count. Verify the direction in the published result." };
+  if (/\b(?:affordable|subsidized|low[- ]income|market[- ]rate|rentals?|vacancies|owners?|jobs?|people|residents?|households?|beds?|permits? (?:issued|filed)|permit (?:applications?|documents?)|starts?|complet(?:e[sd]?|ions?)|built|occupied|zoned|capacity|already|produced|built out|percent|dollars?)\b|[$%]/i.test(rest))
+    return { reason: "measure", message: "This measure may differ from permitted homes. The checker cannot verify subsets, affordability, completions or observed outcomes. Enter the number of homes permitted." };
+  const choice = pick === "auto" ? !!(p.bill || p.mechanism) : pick !== "baseline";
+  if ((p.bill && pick !== "auto" && p.bill !== pick) || (p.baseline && choice) ||
+      (pick !== "auto" && p.mechanism && !matchTargets(a, p).some((x) => x.id === pick)))
+    return { reason: "ambiguous", message: "The result you picked differs from the one in the claim. Choose the matching result or revise the text." };
+  if ((choice && /\b(?:in total|total (?:homes|units|permits)|(?:homes|units|permits) total|all (?:new )?homes|including (?:the )?baseline|under current law)\b/i.test(rest)) ||
+      (!choice && pick === "baseline" && /\b(?:add(?:s|ed|itional)?|extra|more)\b/i.test(rest)))
+    return { reason: "measure", message: "Check the total under current law or the additional homes due to the proposed change. These are different measures." };
+  if (/\b(?:downturn|expansion|recession|boom)\b/i.test(rest))
+    return { reason: "measure", message: "The claim specifies different economic conditions. Open Compare and select those conditions to check this figure." };
+  const dates = [...rest.matchAll(/\b(?:19|20)\d{2}\b(?!\s*(?:(?:new|additional|more) )?(?:homes?|houses?|units?|apartments?|permits?|adus?)\b)/gi)].map((v) => Number(v[0]));
+  const validDates = !dates.length || (dates.length === 1 && dates[0] === years.at(-1) && /\b(?:by|through)\s+(?:the end of )?\d{4}\b/i.test(rest))
+    || (dates.length === 2 && dates[0] === years[0] && dates[1] === years.at(-1));
+  const spans = [...rest.matchAll(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)[ -]years?\b/gi)];
+  if (!validDates || spans.some((s) => (s[1]!.toLowerCase() === "five" ? 5 : Number(s[1])) !== years.length)
+    || /\b(?:in|over|within|during|for) (?:a|the first) year\b|\b(?:(?:next|this|last|first|single) year|months?|monthly|decades?|weeks?|quarterly|daily|weekly)\b/i.test(rest))
+    return { reason: "time", message: `The published result covers ${period}. A claim for another period or a single year needs a matching result. No comparison was made.` };
+  const counts = rest.replace(/\b(?:19|20)\d{2}\b(?!\s*(?:homes?|units?|houses?|apartments?|adus?|permits?)\b)/gi, " ")
+    .replace(/\b\d+[ -]years?\b/gi, " ").match(/\d[\d,]*(?:\.\d+)?/g) ?? [];
+  if (counts.length > 1 || (p.number !== null && (!Number.isSafeInteger(p.number) || p.number < 0))) return single;
+  if (p.number !== null && p.perYear && !repeat)
+    return { reason: "annual", message: `This is an annual rate. The published result covers ${period}. Compare only if you meant the same amount every year for all ${years.length} years.` };
+  return null;
+}
+
 // ---------------------------------------------------------------- the comparison
 
 export type Where = "below" | "low_edge" | "inside" | "high_edge" | "above";
@@ -158,7 +224,9 @@ export function ratioWords(x: number, y: number): string {
   if (y <= 0) return "";
   const r = x / y;
   if (r >= 1.95) return `about ${Math.round(r)} times`;
-  if (r <= 0.5) return r <= 0 ? "none of" : `about one ${["", "", "half", "third", "quarter", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][Math.min(10, Math.round(1 / r))] ?? "tenth"} of`;
+  if (r <= 0) return "none of";
+  if (r < 0.095) return r < .001 ? "less than 0.1% of" : `about ${Math.round(1000 * r) / 10}% of`;
+  if (r <= 0.5) return `about one ${["", "", "half", "third", "quarter", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][Math.min(10, Math.round(1 / r))] ?? "tenth"} of`;
   const pct = Math.round(Math.abs(r - 1) * 10) * 10;
   return pct === 0 ? "about the same as" : `about ${pct}% ${r > 1 ? "more than" : "less than"}`;
 }
@@ -189,19 +257,21 @@ export interface CheckInput {
 export function checkClaim(i: CheckInput): ClaimResult | null {
   const { answers: a, target: t } = i;
   const q = quantOf(a, t, "typical");
-  if (!q || !Number.isFinite(i.claim)) return null;
+  if (!q || !Number.isFinite(i.claim) || i.claim < 0) return null;
   const years = a.forecast_years.length || 5;
   const compared = i.perYear ? i.claim * years : i.claim;
+  if (!Number.isSafeInteger(compared)) return null;
   const period = periodLabel(a.forecast_years);
-  const what = t.choice ? `homes added by ${t.choice.label} in ${a.state}, ${period}, relative to current law` : `homes permitted in ${a.state} under current law, ${period}`;
+  const what = t.choice ? `additional homes permitted under ${t.choice.label} in ${a.state}, ${period}, relative to current law` : `homes permitted in ${a.state} under current law, ${period}`;
   const where = whereIn(compared, q);
   const name = t.choice ? t.label : lowerFirst(t.label);
   // the claim is the user's own number: shown as typed (whole), never rounded into something they did not say
   const shown = formatWhole(compared);
+  const atMiddle = compared === roundHomes(q.p50) || compared === q.p50;
   const verdict = {
     below: `${shown} is below Glassbox's range for ${name}.`,
     low_edge: `${shown} is at the low end of Glassbox's range for ${name}.`,
-    inside: `${shown} is inside Glassbox's range for ${name}, ${compared < q.p50 ? "below" : compared > q.p50 ? "above" : "at"} its middle estimate.`,
+    inside: `${shown} is inside Glassbox's range for ${name}, ${atMiddle ? "at" : compared < q.p50 ? "below" : "above"} its displayed middle estimate.`,
     high_edge: `${shown} is at the high end of Glassbox's range for ${name}.`,
     above: `${shown} is above Glassbox's range for ${name}.`,
   }[where];
@@ -219,7 +289,9 @@ export function checkClaim(i: CheckInput): ClaimResult | null {
   if (where === "inside" || where === "low_edge" || where === "high_edge") {
     holds.push(`Nothing beyond the model's own settings: ${shown} sits ${where === "inside" ? "inside" : "at the edge of"} the range its simulated futures give.`);
   } else {
-    holds.push(`For ${shown} to hold, the result would have to be ${ratioWords(compared, q.p50)} the middle estimate (${formatCount(q.p50)}), beyond the ${where === "above" ? "high" : "low"} end of the range.`);
+    holds.push(q.p50 > 0
+      ? `For ${shown} to hold, the result would have to be ${ratioWords(compared, q.p50)} the middle estimate (${formatCount(q.p50)}), beyond the ${where === "above" ? "high" : "low"} end of the range.`
+      : `The published middle estimate is ${formatCount(q.p50)}. A ratio to this value would be misleading.`);
     // other economies the run publishes
     for (const e of ECONOMIES) {
       if (e === "typical") continue;
@@ -232,16 +304,17 @@ export function checkClaim(i: CheckInput): ClaimResult | null {
     }
     // the settings that move it most, with the medians the run wrote at each end of their ranges
     const c = t.choice;
-    if (c && c.assumptions.length) {
-      const base = c.sensitivity_measure && !c.sensitivity_measure.same_as_headline ? c.sensitivity_measure.p50 : q.p50;
-      const of = c.sensitivity_measure && !c.sensitivity_measure.same_as_headline ? ` (these medians are for ${lowerFirst(c.sensitivity_measure.label)}, part of the headline, whose median as configured is ${formatCount(base)})` : "";
+    if (c?.sensitivity_measure && !c.sensitivity_measure.same_as_headline) {
+      holds.push(`The sensitivity checks cover only ${lowerFirst(c.sensitivity_measure.label)}. They cannot establish what would move the total for this claim.`);
+    } else if (c && c.assumptions.length && q.p50 > 0) {
+      const base = q.p50;
       const top = [...c.assumptions].sort((x, y) => y.swing - x.swing).slice(0, 3);
       for (const s of top) {
         const best = where === "above" ? Math.max(s.result_at_low, s.result_at_high) : Math.min(s.result_at_low, s.result_at_high);
         const end = best === s.result_at_high ? "high" : "low";
-        holds.push(`${s.label} (${s.evidence}): at the ${end} end of its range the median is ${formatCount(best)}${of}, ${ratioWords(best, base)} the median as configured.`);
+        holds.push(`${s.label} (${s.evidence}): at the ${end} end of its range the median is ${formatCount(best)}, ${ratioWords(best, base)} the median as configured.`);
       }
-      const reach = Math.max(...top.map((s) => (where === "above" ? Math.max(s.result_at_low, s.result_at_high) : Math.min(s.result_at_low, s.result_at_high)) / base));
+      const reach = (where === "above" ? Math.max : Math.min)(...top.map((s) => (where === "above" ? Math.max(s.result_at_low, s.result_at_high) : Math.min(s.result_at_low, s.result_at_high)) / base));
       const need = compared / q.p50;
       holds.push(where === "above"
         ? (reach >= need ? `One of these settings at the end of its range moves the median about as far as ${shown} needs, so the claim rests on that setting being at its extreme.` : `No one of these settings, even at the end of its range, moves the median as far as ${shown} needs; several would have to sit at their extremes together, or the claim measures something else.`)
@@ -251,7 +324,7 @@ export function checkClaim(i: CheckInput): ClaimResult | null {
     const others = targets(a).filter((x) => x.id !== t.id).filter((x) => { const qx = quantOf(a, x, "typical"); return qx && compared >= qx.p10 && compared <= qx.p90; });
     holds.push(others.length
       ? `Other published results for ${a.state} whose range holds ${shown}: ${others.map((x) => x.label).join("; ")}. The number may describe one of these instead.`
-      : `No other published result for ${a.state} has a range that holds ${shown}.`);
+      : `No other statewide result checked here for ${a.state} has a range that holds ${shown}.`);
   }
   return {
     compared, where, verdict, published, label: lab, scenario: t.choice && isDemoted(t.choice) ? SCENARIO_NOTE : null,

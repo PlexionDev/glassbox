@@ -52,59 +52,160 @@ main.doc .doc-chart-key li { margin: 0; }
 .k-band { background: var(--doc-band); } .k-pband { background: var(--doc-pband); } .k-median { border-color: var(--doc-median); } .k-pline { border-color: var(--doc-policy); }
 .doc-chart-note { font-size: 9pt; color: var(--doc-muted); }
 a { color: var(--doc-accent); }
-@media (max-width: 480px) { main.doc { padding: 16px 16px 32px; } main.doc h1 { font-size: 14pt; } table { font-size: 9pt; } }
-@page { size: Letter; margin: 0.6in 0.55in 0.5in; }
-@media print {
-  :root { --doc-ink: #000; --doc-bg: #fff; --doc-panel: #f4f4f4; }
-  main.doc { max-width: none; padding: 0; }
-  a { color: inherit; }
-  figure, .caveat-line, tr { break-inside: avoid; }
-  h2, h3 { break-after: avoid; }
-  .tbl-scroll { overflow: visible; }
-  details.more > *:not(summary) { display: block; }
-  table.yours-wrap > thead { display: table-header-group; }
-  td.yours-run { display: table-cell; padding: 0 0 6px; font-size: 8.5pt; font-weight: 600; color: var(--doc-yours-edge); border-bottom: 1px solid var(--doc-yours-edge); }
+/* Publication typography, also embedded verbatim in the offline document. */
+:root {
+  --doc-ink: #192f40; --doc-muted: #445d68; --doc-rule: #ccd9da; --doc-panel: #f2f6f5;
+  --doc-accent: #11685f; --doc-plum: #713f65; --doc-yours-edge: #875209; --doc-yours: #fff3dc;
 }
-
-/* The saved HTML carries only this stylesheet. Keep standalone defaults and leave the Letter layout intact. */
+body { font-family: var(--hero-font, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif); }
+table.yours-wrap { width: 100%; max-width: 51rem; margin: auto; color: var(--doc-ink); }
+.doc-mast {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap;
+  padding-bottom: 10px; border-bottom: 1px solid var(--doc-rule); position: relative;
+  font-size: 0.8rem; color: var(--doc-muted); font-weight: 500;
+}
+.doc-mast strong { color: var(--doc-ink); font-size: 1rem; letter-spacing: -0.02em; }
+.doc-mast::after { content: ""; width: 50px; height: 3px; position: absolute; bottom: -2px; left: 0; background: var(--doc-accent); box-shadow: 50px 0 #d4a14c, 100px 0 var(--doc-plum); }
+main.doc { max-width: none; padding: 0; color: var(--doc-ink); overflow-wrap: anywhere; }
+main.doc h1, main.doc h2, .out-page .out-catalog { font-family: Georgia, "Times New Roman", serif; font-weight: bold; letter-spacing: -0.025em; text-wrap: balance; }
+main.doc h1 { color: var(--doc-ink); font-size: clamp(1.35rem, 2.35vw, 1.88rem); margin: 16px 0 4px; }
+main.doc h2 { border: 0; padding: 0; margin: 20px 0 7px; font-size: 1.28em; line-height: 1.22; }
+main.doc h3 { color: var(--doc-accent); font-size: 1.03em; }
+main.doc .doc-edition { color: var(--doc-accent); font-weight: 620; font-size: 0.88em; margin-bottom: 13px; }
+main.doc .doc-intro { font-size: 0.9em; color: var(--doc-muted); }
+main.doc .doc-status { font-weight: 600; font-size: 0.94em; }
+main.doc .result-label { margin: 7px 0; padding: 8px 12px; color: #5b3a0d; background: var(--doc-yours); border-left: 3px solid #c9872d; font-size: 0.94em; font-weight: 600; }
+main.doc .result-label + .result-label { margin-top: -7px; padding-top: 0; font-size: 0.89em; font-weight: 400; }
+main.doc .doc-local { font-size: 0.93em; color: var(--doc-plum); font-weight: 600; }
+main.doc .doc-answer { margin: 12px 0; padding: 12px 16px; border-left: 3px solid var(--doc-accent); background: #e8f3ef; font-size: 1.08em; line-height: 1.43; }
+main.doc .doc-answer .n:is([data-rule="homes"], [data-rule="lerp"]) { font-weight: bold; color: var(--doc-accent); }
+main.doc .caveat-line, main.doc .doc-counsel { border-left: 2px solid var(--doc-plum); background: #f5eff5; color: #4d3047; margin-block: 8px; padding: 7px 10px; }
+main.doc .doc-counsel { font-weight: 650; }
+main.doc .doc-capacity { color: var(--doc-ink); background: var(--doc-panel); padding: 10px 13px; }
+.doc-capacity div { display: grid; grid-template-columns: minmax(100px, 38%) 1fr minmax(6ch, auto); gap: 12px; align-items: center; padding: 4px 0; font-size: 0.95em; }
+.doc-capacity i { display: block; background: #dde7e8; }
+.doc-capacity b { display: block; height: 8px; background: #328478; }
+.doc-capacity div:nth-of-type(2) b { background: #7597ac; }
+.doc-capacity div:last-of-type b { background: var(--doc-plum); }
+.doc-capacity strong { text-align: right; }
+main.doc .doc-capacity p { color: var(--doc-muted); font-size: 0.86em; }
+main.doc .c-median { stroke-dasharray: 5 3; }
+main.doc .k-median { border-top-style: dashed; }
+main.doc figure { margin: 13px 0; }
+main.doc figcaption { color: var(--doc-ink); font-weight: 600; font-size: 0.94em; margin-bottom: 7px; }
+main.doc th, main.doc td { font-variant-numeric: tabular-nums; font-size: inherit; }
+main.doc th { background: var(--doc-panel); font-weight: 620; }
+main.doc th[scope="row"] { background: transparent; font-weight: 500; }
+main.doc tbody tr:nth-child(even) { background: #f8faf9; }
+main.doc :is([data-table="five-year"], [data-table="key-figures"]) tr:nth-child(3n) { background: #e4f1ee; color: #145e57; font-weight: 600; }
+main.doc .doc-chart-key { font-size: 0.89em; padding: 0; gap: 0 12px; }
+main.doc .doc-chart-note { font-size: 0.87em; }
+main.doc .doc-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; border-top: 1px solid var(--doc-rule); padding-top: 8px; font-size: 0.9em; font-weight: 600; }
+main.doc a { text-underline-offset: 3px; }
+main.doc :focus-visible { outline: 3px solid var(--doc-accent); outline-offset: 2px; }
 @media screen {
-  :root {
-    --doc-ink: var(--hero-ink, #252327);
-    --doc-muted: var(--hero-muted, #615f66);
-    --doc-rule: var(--hero-line, #dfdeda);
-    --doc-accent: var(--hero-cobalt-text, #6b4066);
-    --doc-panel: var(--hero-well, #f7f7f4);
-    --doc-yours: var(--hero-badge-medium-bg, #fcf4e2);
-    --doc-yours-edge: var(--hero-badge-medium-fg, #865617);
-  }
-  body { font-family: var(--hero-font, system-ui, sans-serif); }
-  main.doc {
-    padding-block: clamp(24px, 4vw, 50px);
-    font-size: 0.95rem;
-    line-height: 1.58;
-    color: var(--doc-ink);
-    overflow-wrap: anywhere;
-  }
-  main.doc h1 {
-    margin-bottom: 14px;
-    font: 650 clamp(1.4rem, 1.1rem + 1vw, 1.85rem)/1.22 var(--hero-font-display, system-ui, sans-serif);
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  main.doc h2 { margin: 28px 0 10px; padding: 16px 0 0; border: 0; border-top: 1px solid var(--doc-rule); font-size: 1.14rem; letter-spacing: -0.015em; }
-  main.doc h3 { margin: 18px 0 6px; font-size: 1rem; }
+  body > table.yours-wrap { width: calc(100% - 36px); margin-block: 24px 40px; }
+  main.doc { font-size: 0.96rem; line-height: 1.55; }
+  main.doc h2 { border-top: 1px solid var(--doc-rule); padding-top: 16px; margin-top: 26px; }
+  main.doc h3 { margin: 18px 0 6px; }
   main.doc p, main.doc li { margin-block: 7px; }
-  main.doc a { text-underline-offset: 3px; }
-  main.doc .caveat-line, main.doc .yours-banner { padding: 11px 14px; background: var(--doc-yours); font-size: 0.9rem; }
-  main.doc figure { margin: 20px 0; }
-  main.doc figcaption { margin-bottom: 8px; color: var(--doc-ink); font-weight: 600; font-size: 0.9rem; }
-  main.doc .doc-chart-key { padding: 0; margin-block: 10px; gap: 4px 12px; }
-  main.doc .doc-chart-note, main.doc .doc-chart-key { font-size: 0.81rem; }
-  main.doc .n, main.doc table { font-variant-numeric: tabular-nums; }
-  main.doc table { font-size: 0.85rem; line-height: 1.4; overflow-wrap: normal; }
+  main.doc .tbl-scroll { padding-bottom: 5px; }
+  main.doc .tbl-scroll table { font-size: 0.85rem; line-height: 1.4; overflow-wrap: normal; }
   main.doc th, main.doc td { padding: 8px; }
-  main.doc th { font-weight: 600; background: var(--doc-panel); }
   main.doc tbody tr:hover { background: var(--doc-panel); }
   main.doc details.more summary { padding-block: 10px; font-weight: 550; }
-  main.doc :focus-visible { outline: 3px solid var(--doc-accent); outline-offset: 2px; }
+  main.doc .n:hover { text-decoration: underline dotted var(--doc-accent); text-underline-offset: 3px; }
+  .out-selection { display: flex; gap: 6px 20px; flex-wrap: wrap; background: #e5f2ef; border-left: 3px solid var(--doc-accent); padding: 15px 18px; margin-block: 20px; }
+  .out-selection a { margin-left: auto; text-underline-offset: 3px; }
+  .out-formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+  .out-formats a { text-decoration: none; border-top: 1px solid var(--doc-rule); padding: 17px 4px 19px; display: block; }
+  .out-formats a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  .out-formats b { display: block; color: var(--doc-ink); font-size: 1.07rem; }
+  .out-formats b::after { content: "→"; float: right; color: var(--doc-plum); }
+  .out-formats span { display: block; max-width: 50ch; margin-top: 5px; font-size: 0.9rem; color: var(--doc-muted); }
+  .out-catalog { font-size: 1.45rem; margin-top: 26px; }
+  .out-more { margin-block: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .out-more button { font: inherit; font-size: 0.9rem; padding: 10px 14px; color: var(--doc-accent); background: white; border: 1px solid var(--doc-rule); cursor: pointer; }
+}
+@media screen and (max-width: 640px) {
+  .out-formats { grid-template-columns: 1fr; }
+  .out-selection a { margin-left: 0; }
+  main.doc .doc-chart-label { font-size: 0.64rem; }
+  main.doc .doc-chart-label.x { font-size: 0.6rem; }
+  main.doc .doc-chart-plot { margin-bottom: 12px; }
+  main.doc .doc-capacity div { gap: 5px; grid-template-columns: minmax(85px, 40%) 1fr auto; }
+}
+@page {
+  size: Letter; margin: 0.46in 0.55in 0.56in;
+  @bottom-left { content: "Glassbox Housing     /     Independent policy analysis"; font: 8.5pt Arial, sans-serif; color: #445d68; }
+  @bottom-right { content: "Page  " counter(page, upper-roman) "   /   " counter(pages, upper-roman); font: 8.5pt Arial, sans-serif; color: #445d68; }
+}
+@media print {
+  :root { --doc-bg: #fff; }
+  body { font: 10.4pt/1.35 Arial, sans-serif; }
+  table.yours-wrap { max-width: none; }
+  table.yours-wrap > thead { display: table-header-group; }
+  table.yours-wrap > tbody > tr { break-inside: auto; }
+  table.yours-wrap > thead > tr > td { padding-bottom: 7pt; }
+  .doc-mast { font: 9pt/1.25 Arial, sans-serif; padding-bottom: 5pt; }
+  .doc-mast strong { font-size: 10.5pt; }
+  table.yours-wrap > thead > tr > td.yours-run { display: table-cell; color: var(--doc-yours-edge); font-size: 9pt; font-weight: 600; padding-top: 5pt; }
+  main.doc { max-width: none; padding: 0; }
+  main.doc h1 { margin-top: 5pt; font-size: 18pt; }
+  main.doc h2 { margin: 10pt 0 4pt; }
+  main.doc h3 { margin: 8pt 0 3pt; }
+  main.doc p { orphans: 2; widows: 2; }
+  main.doc li { break-inside: avoid; }
+  main.doc figure { margin: 6pt 0; }
+  main.doc .tbl-scroll { overflow: visible; }
+  main.doc .tbl-scroll table { width: 100%; font-size: 9.15pt; line-height: 1.23; table-layout: fixed; }
+  main.doc :is([data-table="five-year"], [data-table="key-figures"], [data-table="path-by-year"], [data-table="validation"]) table { table-layout: auto; }
+  main.doc td, main.doc th { white-space: normal; overflow-wrap: anywhere; padding: 3pt; }
+  main.doc td.r { text-align: right; white-space: normal; }
+  main.doc td.r .n { overflow-wrap: normal; }
+  main.doc .doc-chart-label { font-size: 8.5pt; }
+  main.doc :is(.result-label, .doc-answer, .doc-counsel, .caveat-line, .doc-local, .doc-capacity, .chart, .doc-links, tr) { break-inside: avoid; }
+  main.doc :is(h1,h2,h3,figcaption,.doc-edition,.doc-status) { break-after: avoid; }
+  main.doc :is(.doc-answer, .doc-counsel, .doc-capacity, .chart, th, .doc-key-sw, .result-label, .caveat-line, .doc-local, tr) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main.doc details.more > *:not(summary) { display: block; }
+  main.doc details.more::details-content { content-visibility: visible; display: block; }
+  main.doc.doc-memo { font-size: 10pt; line-height: 1.29; }
+  main.doc.doc-memo h1 { font-size: 16pt; }
+  main.doc.doc-memo h2 { margin: 7pt 0 2pt; font-size: 12pt; }
+  main.doc.doc-memo :is(p,li,ul) { margin-block: 2.8pt; }
+  main.doc.doc-memo .doc-answer, main.doc.doc-memo .result-label, main.doc.doc-memo .caveat-line { padding: 4pt 7pt; }
+  main.doc.doc-memo .result-label + .result-label { margin-top: -3pt; padding-top: 0; }
+  main.doc.doc-memo .tbl-scroll table { font-size: 9pt; }
+}
+main.doc th.r { text-align: right; }
+main.doc .doc-scenario { font-size: inherit; color: var(--doc-ink); }
+@media screen {
+  .out-csv { flex-basis: 100%; }
+  .out-csv summary { padding: 10px 4px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+  .out-csv button { margin: 0 5px 4px 0; }
+}
+@media screen and (min-width: 940px) {
+  .out-page .out-actions { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+  .out-page .out-actions > * { flex-shrink: 0; }
+  .out-page .out-actions .out-csv { flex-basis: auto; }
+  .out-csv button { width: 100%; margin: 0; }
+}
+@media print {
+  main.doc.doc-summary { font-size: 10pt; line-height: 1.3; }
+  main.doc.doc-summary :is(p, li, ul) { margin-block: 3pt; }
+  main.doc.doc-summary h2 { margin: 7pt 0 2pt; }
+  main.doc :is([data-table="area-today"], [data-table="bill-pair"], [data-table="five-year"], [data-table="key-figures"], [data-table="path-by-year"]) { break-inside: avoid; }
+  main.doc.doc-report [data-table="area-today"] :is(th,td) { padding-block: 2pt; }
+  main.doc.doc-report [data-table="area-today"] th:first-child { width: 32%; }
+  main.doc.doc-report [data-table="area-today"] th:last-child { width: 26%; }
+}
+main.doc .doc-methods { padding: 0 14px 10px; background: var(--doc-panel); border-top: 2px solid var(--doc-accent); margin-top: 15px; }
+main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
+@media print {
+  main.doc .doc-methods { break-inside: avoid; break-after: avoid; print-color-adjust: exact; }
+}
+@media screen and (max-width: 640px) {
+  /* The adjacent note names both sides of the divider. Its tiny labels would cover the series on a phone. */
+  main.doc .doc-chart-label.div { display: none; }
+  main.doc .doc-chart-label.x + .x + .x:has(+ .x) { display: none; }
 }

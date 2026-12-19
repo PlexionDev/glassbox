@@ -41,8 +41,19 @@ export function lowerFirst(s: string): string {
   return s ? s[0]!.toLowerCase() + s.slice(1) : s;
 }
 
+/**
+ * In the current bundle, a non-null panel_basis qualifies the population
+ * used for the sensitivity calculation. It cannot be applied to the whole
+ * headline range without a matching rerun. Unknown bases are withheld too.
+ * Keep the original rows intact for audit and never substitute "no change".
+ */
+export function hasComparablePanel(r: DataValueRow): boolean {
+  return r.panel_basis === null;
+}
+
 /** What cannot be settled by data collected today: inputs about how builders respond once a law is in force. */
 export function afterLawWords(r: DataValueRow): string | null {
+  if (!hasComparablePanel(r)) return null;
   const big = r.after_law.filter((x) => r.best === null || x.share > r.best.share);
   if (!big.length) return null;
   return `A larger part of this range turns on ${big.map((x) => lowerFirst(x.name)).join(" and ")}, which can only be learned once a law is in force.`;

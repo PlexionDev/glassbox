@@ -79,31 +79,56 @@ function Lines({ view }: { view: TownView }) {
   );
 }
 
-function Handout({ view, kind, url, lang, shown }: { view: TownView; kind: "adu" | "middle"; url: string; lang: Lang; shown: boolean }) {
+function Handout({ view, kind, url, lang, shown, data, bill }: {
+  view: TownView; kind: "adu" | "middle"; url: string; lang: Lang; shown: boolean; data: Loaded; bill: TownBill;
+}) {
   const t = UI[lang];
-  const keep = new Set(["review", "bill", "reach", "lots", "homes", "card"]);
+  const en = lang === "en";
+  const years = data.answers.forecast_years;
+  const choice = data.answers.choices.find((c) => c.id === bill);
+  const run = choice && data.answers.runs[choice.run];
+  const date = run?.data_versions.map((d) => d.fetched_at).filter((d): d is string => !!d).sort().at(-1)?.slice(0, 10);
+  const section = (id: string) => {
+    const s = view.sections.find((entry) => entry.id === id);
+    if (!s) return null;
+    return (
+      <section data-section={s.id}>
+        <h2>{s.heading}</h2>
+        {s.lines.map((l, i) => <p key={i} className={`town-line${l.kind ? ` town-line-${l.kind}` : ""}`}>{l.text}</p>)}
+      </section>
+    );
+  };
+  const local = view.sections.some((s) => s.id === "reach");
   return (
     <article className={`town-handout${shown ? " town-handout-shown" : ""}`} lang={lang} aria-label={t.handoutTitle} data-handout="true">
-      <p className="town-handout-kicker">{t.handoutTitle}</p>
+      <p className="town-handout-kicker">{t.handoutTitle} · {en ? "Typical economy" : "Economía típica"}
+        {years.length > 0 && <> · {years[0]} {en ? "to" : "a"} {years.at(-1)}</>}
+      </p>
       <h1 className="town-handout-title">{view.title}</h1>
+      {section("review")}
       <div className="town-handout-grid">
         <div className="town-handout-text">
-          {view.sections.filter((s) => keep.has(s.id)).map((s) => (
-            <section key={s.id} data-section={s.id}>
-              <h2>{s.heading}</h2>
-              {s.lines.filter((l) => l.kind !== "note" || s.id === "card").map((l, i) => <p key={i} className={`town-line${l.kind ? ` town-line-${l.kind}` : ""}`}>{l.text}</p>)}
-            </section>
-          ))}
+          {section("bill")}
+          {section("reach")}
+          {section("homes")}
+          {section("card")}
         </div>
         <div className="town-handout-side">
           <StreetIllustration kind={kind} view={view} />
+          {section("lots")}
           <div className="town-handout-qr">
             <QrCode text={url} label={t.qrLabel} />
-            <p className="text-note">{t.qrCaption}<br /><span className="town-url">{url}</span></p>
+            <p className="text-note">{t.qrCaption}<br /><a className="town-url" href={url}>{url}</a></p>
           </div>
         </div>
       </div>
-      <p className="text-note town-handout-foot">{view.sections.find((s) => s.id === "privacy")?.lines[0]?.text} {t.handoutFoot}</p>
+      <footer className="town-handout-foot">
+        <p>{en ? "Statewide run" : "Cálculo estatal"} {run?.run_id ?? (en ? "unavailable" : "no disponible")}
+          {local && <> · {en ? "Lot data run" : "Cálculo de terrenos"} {data.file.sources.funnel_run.run_id}</>}
+          {date && <> · {en ? "Data as of" : "Datos al"} {date}</>}
+        </p>
+        <p>{view.sections.find((s) => s.id === "privacy")?.lines[0]?.text} {t.handoutFoot}</p>
+      </footer>
     </article>
   );
 }
@@ -146,8 +171,16 @@ function PaTownPage() {
   const t = UI[st.lang];
   useEffect(() => { document.documentElement.lang = st.lang; }, [st.lang]);
   const town = data && st.town ? data.file.towns.find((x) => x.id === st.town) ?? null : null;
+  // During an unresolved search neither the previous town nor a statewide
+  // fallback should be available to the printer, QR view or read-aloud control.
+  const pending = !!(result && !result.town) || (!!query.trim() && !result) || (!!st.town && !!data && !town);
   const view = useMemo(() => (data ? buildView(data, town, st.bill, st.lang) : null), [data, town, st.bill, st.lang]);
-  useEffect(() => { if (view) document.title = `${view.title} | Glassbox Housing`; }, [view]);
+  useEffect(() => { if (view) document.title = `${pending ? t.pageTitle : view.title} | Glassbox Housing`; }, [view, pending, t.pageTitle]);
+  useEffect(() => {
+    const clear = () => { setQuery(""); setResult(null); setHandout(false); };
+    window.addEventListener("hashchange", clear);
+    return () => window.removeEventListener("hashchange", clear);
+  }, []);
   if (error) return <p className="notice" role="alert">{t.error} {error}</p>;
   if (!data || !view) return <p className="notice" aria-live="polite">{t.loading}</p>;
   const file = data.file;
@@ -157,9 +190,19 @@ function PaTownPage() {
     e.preventDefault();
     const r = lookupTown(file, query);
     setResult(r);
-    if (r.town) { set({ town: r.town.id }); showResult(); }
+    setHandout(false);
+    set({ town: r.town?.id ?? null });
+    if (r.town) showResult();
   };
-  const choose = (id: string) => { set({ town: id }); showResult(); };
+  const choose = (id: string) => {
+    const selected = file.towns.find((item) => item.id === id);
+    if (!selected) return;
+    set({ town: id });
+    setHandout(false);
+    setQuery(townTitle(selected.name));
+    setResult({ town: selected, choices: [], zipCounties: [], zip: null, address: false });
+    showResult();
+  };
   const suggestions = query && !/\d/.test(query) && !result ? suggestTowns(file, query) : [];
   const countyName = (c: string) => file.counties[c]?.name ?? c;
   const list = result && !result.town ? (result.choices.length ? result.choices : result.zipCounties.length ? townsIn(file, result.zipCounties) : []) : [];
@@ -174,12 +217,12 @@ function PaTownPage() {
         <form className="town-search" role="search" onSubmit={submit} autoComplete="off">
           <label htmlFor="town-q">{t.searchLabel}</label>
           <div className="town-search-row">
-            <input id="town-q" type="text" inputMode="text" value={query} placeholder={t.placeholder} onChange={(e) => { setQuery(e.target.value); setResult(null); }} />
+            <input id="town-q" type="text" inputMode="text" value={query} placeholder={t.placeholder} onChange={(e) => { setQuery(e.target.value); setResult(null); setHandout(false); if (st.town) set({ town: null }); }} />
             <button type="submit" className="button button-primary">{t.find}</button>
           </div>
           {suggestions.length > 0 && (
             <ul className="town-suggest" aria-label={t.pick}>
-              {suggestions.map((x) => <li key={x.id}><button type="button" className="town-suggest-btn" onClick={() => { choose(x.id); setQuery(townTitle(x.name)); setResult({ town: x, choices: [], zipCounties: [], zip: null, address: false }); }}>{townTitle(x.name)}<span className="text-small">, {countyName(x.county)}</span></button></li>)}
+              {suggestions.map((x) => <li key={x.id}><button type="button" className="town-suggest-btn" onClick={() => choose(x.id)}>{townTitle(x.name)}<span className="text-small">, {countyName(x.county)}</span></button></li>)}
             </ul>
           )}
           {result && !result.town && (
@@ -210,8 +253,8 @@ function PaTownPage() {
             </label>
           ))}
         </fieldset>
-        {town && <p className="town-statewide-link"><button type="button" className="button" onClick={() => { set({ town: null }); setResult(null); setQuery(""); }}>{t.statewide}</button></p>}
-        <article className="town-result" aria-live="polite" data-town={town?.id ?? "state"} data-bill={st.bill}>
+        {(town || pending) && <p className="town-statewide-link"><button type="button" className="button" onClick={() => { set({ town: null }); setResult(null); setQuery(""); }}>{t.statewide}</button></p>}
+        {!pending && <article className="town-result" aria-live="polite" data-town={town?.id ?? "state"} data-bill={st.bill}>
           <h2 className="town-result-title">{view.title}</h2>
           <div className="town-tools">
             <ReadAloud lines={viewText(view)} lang={st.lang} />
@@ -227,9 +270,11 @@ function PaTownPage() {
             <summary>{t.sources}</summary>
             <ul>{view.sources.map((s) => <li key={s} className="text-small" lang="en">{s}</li>)}</ul>
           </details>
-        </article>
+        </article>}
       </div>
-      <Handout view={view} kind={kind} url={url} lang={st.lang} shown={handout} />
+      {pending
+        ? <p className="town-print-pending">{t.pick}</p>
+        : <Handout view={view} kind={kind} url={url} lang={st.lang} shown={handout} data={data} bill={st.bill} />}
     </div>
   );
 }

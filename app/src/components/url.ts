@@ -8,6 +8,22 @@ export function sourcesHash(): string {
   return /^#src-[\w-]+$/.test(window.location.hash) ? window.location.hash : "";
 }
 
+const PARAMS_CHANGED = "glassbox:params-changed";
+
+/** replaceState does not fire popstate. Some pages also write their own share URL
+ * directly, so observe currententrychange where the Navigation API is available. */
+export function subscribeToParams(notify: () => void): () => void {
+  const navigation = (window as Window & { navigation?: EventTarget }).navigation;
+  navigation?.addEventListener("currententrychange", notify);
+  window.addEventListener("popstate", notify);
+  window.addEventListener(PARAMS_CHANGED, notify);
+  return () => {
+    navigation?.removeEventListener("currententrychange", notify);
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener(PARAMS_CHANGED, notify);
+  };
+}
+
 export function writeParams(values: Record<string, string | null>): void {
   const p = new URLSearchParams(window.location.search);
   for (const [k, v] of Object.entries(values)) {
@@ -16,6 +32,7 @@ export function writeParams(values: Record<string, string | null>): void {
   }
   const q = p.toString();
   window.history.replaceState(null, "", `${window.location.pathname}${q ? `?${q}` : ""}${sourcesHash()}`);
+  window.dispatchEvent(new Event(PARAMS_CHANGED));
 }
 
 /** D-271: the bundle folder for a state named in the address (?state=NH -> "nh"); Pennsylvania when none or not a

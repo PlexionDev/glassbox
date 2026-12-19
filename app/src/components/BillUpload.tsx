@@ -21,13 +21,14 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LEVER_GROUPS, settingText, type LeversFile } from "../../lib/levers.ts";
-import { AUTO_NOTE, CONTRADICTION_LINE, COUNTED_HEAD, EVERY_RUN_HEAD, NOT_COUNTED_HEAD, NO_SETTING_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, TIMING_BASE, UNREAD_HEAD, UNREAD_SENTENCES_HEAD, UNREAD_SENTENCES_NOTE, figureAllowed, figureGate, mapBill, mappedLabel, partsOf, differsLine, readCountLine, reviewedDiff, sameNote, sameStored, sameStoredBill, valueOf, type Edits, type Mapping, type NotModelled } from "../../lib/billMapper.ts";
+import { AUTO_NOTE, CONTRADICTION_LINE, COUNTED_HEAD, EVERY_RUN_HEAD, NOT_COUNTED_HEAD, NO_SETTING_HEAD, OUT_OF_RANGE_LINE, PARTIAL_LABEL, TIMING_BASE, UNREAD_HEAD, UNREAD_SENTENCES_HEAD, UNREAD_SENTENCES_NOTE, clausesOf, figureAllowed, mappedLabel, partsOf, differsLine, readCountLine, reviewedDiff, sameNote, sameStored, sameStoredBill, valueOf, type Edits, type Mapping, type NotModelled } from "../../lib/billMapper.ts";
 import { baseOf, ownResult, publishedResult, type OwnResult, type OwnState } from "../../lib/ownScenario.ts";
 import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh, type Demoted } from "../../lib/resultLabels.ts";
 import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
 import { matchStoredBill, namedBillLine, namedStoredBill, nearBillLine, nearStoredBill, outcomeLine, sameBillLine, wordingDiffLine, type BillTextsFile, type NearBill, type StoredBillText } from "../../lib/billText.ts";
+import { reviewDraft, draftFigureGate, type DraftReading } from "../../lib/draftReview.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
 
@@ -47,7 +48,7 @@ export const leverLabel = (lever: string, label: string, stateName: string | nul
 export const paOnlyNote = (stateName: string): string => `The model runs this setting for Pennsylvania only; in ${stateName} it is read and listed, not run.`;
 /** The clause-only reading's count line: what was read, and how much is flagged. */
 export function readingSummary(m: Mapping): string {
-  const g = figureGate(m, {});
+  const g = draftFigureGate(m, {});
   const set = m.proposals.filter((p) => p.lever).length;
   const flagged = m.notModelledTotal + g.outOfRange.length + g.contradictions.length;
   const n = (k: number, one: string, many: string) => (k === 1 ? one : `${k} ${many}`);
@@ -77,7 +78,7 @@ const hasFigure = (r: OwnResult): boolean => (r.kind === "lines" ? r.lines.some(
 
 /** The mapped bill's parts only when a figure may show (Combine bills uses this, so a blocked bill adds no figure there). */
 export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnState[] {
-  return m && figureGate(m.mapping, m.edits, f).show ? m.parts : [];
+  return m && draftFigureGate(m.mapping, m.edits, f).show ? m.parts : [];
 }
 
 /**
@@ -87,8 +88,11 @@ export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnS
 /** A figure and its range in short: "7,100 (3,700 to 12,900)". */
 const qShort = (q: readonly number[]): string => `${formatCount(q[1]!)} (${formatCount(q[0]!)} to ${formatCount(q[2]!)})`;
 
-export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = null, reviewNote = null, chosen = null, near = null }: {
-  f: LeversFile | null; mapping: Mapping; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
+/** Keep a local preview's exact source with its reading, separate from stored watch mappings. */
+type Reading = DraftReading & { previewText?: string };
+
+export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOpen, idPrefix, clausesOnly = false, sameBill = null, stateName = null, published = null, pastedText = mapping.previewText ?? null, reviewNote = null, chosen = null, near = null }: {
+  f: LeversFile | null; mapping: Reading; edits: Edits; onEdits: (e: Edits) => void; geo: Geo; areaName: string; onOpen?: (s: OwnState) => void; idPrefix: string; clausesOnly?: boolean;
   /** the stored bill this text is (hash and number match): its reviewed answer shows above, so the "see that bill" note is not repeated */
   sameBill?: string | null;
   /** bill reader lane: the state of a clause-only reading, for the Pennsylvania-only lever notes */
@@ -105,8 +109,10 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   near?: { policy: string; name: string; differing: string[] } | null;
 }) {
   const label = mappedLabel(edits);
-  const gate = figureGate(mapping, edits, f);
+  const gate = draftFigureGate(mapping, edits, f);
   const parts = partsOf(mapping, edits);
+  const reachQuestions = mapping.notModelled.filter((n) => n.reachQuestion);
+  const source = pastedText && reachQuestions.length ? clausesOf(pastedText) : [];
   const adu = useLockedAdu();
   // a stored bill's own text: its reviewed answer shows above, so the written rules' reading adds no figure of its own
   const results = f && figureAllowed(f, gate, clausesOnly || sameBill !== null) ? partOrder(parts).map((p) => {
@@ -127,8 +133,26 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   return (
     <div className="upl-view" data-mapped-label={Object.keys(edits).length ? "adjusted" : "auto"} data-figure={results.length ? "shown" : "none"}>
       <p className="ws-badge ws-badge-yours" data-auto-label="1">{label}</p>
-      <p className="ws-note" data-review-note={reviewNote ? "reviewed" : "not-reviewed"}>{reviewNote ?? AUTO_NOTE} {mapping.sentenceCount === undefined ? <>Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}</> : <>Written keyword and clause rules: <strong data-read-count="1">{readCountLine(mapping)}</strong>{(mapping.unreadTotal ?? 0) > 0 ? " The sentences they did not read are quoted below" : ""}</>}; each setting below shows the words it came from{clausesOnly ? "" : ", and you can change or drop it"}.</p>
-      {clausesOnly && <p className="ws-caveat" data-clauses-only="1">{CLAUSES_ONLY_NOTE} No figure is shown.</p>}
+      {reachQuestions.length > 0 && <div className="ws-caveat" role="status" data-no-figure-why="reach">
+        <strong>Where the bill applies needs review</strong>
+        <p>The highlighted rule can match part of a sentence. No estimate is shown for this draft because local adoption or an exception could change which places count.</p>
+        <ul>{reachQuestions.map((n) => {
+          const sentence = source[n.clause] ?? n.quote;
+          const match = mapping.proposals.find((p) => p.clause === n.clause && p.lever)?.quote;
+          const i = match ? sentence.indexOf(match) : -1;
+          return <li key={n.clause}>
+            <strong>{n.reachQuestion === "local-option" ? "Which local governments would adopt the change?" : "Which places are excluded?"}</strong>
+            <q className="upl-quote">{match && i >= 0
+              ? <>{sentence.slice(0, i)}<mark>{match}</mark>{sentence.slice(i + match.length)}</> : sentence}</q>
+          </li>;
+        })}</ul>
+      </div>}
+      <p className="ws-note" data-review-note={reviewNote ? "reviewed" : "not-reviewed"}>{reviewNote ?? AUTO_NOTE} {mapping.sentenceCount === undefined ? <>Written keyword and clause rules read {mapping.clauseCount === 1 ? "one clause" : `${mapping.clauseCount} clauses`}</> : <><strong data-read-count="1">{readCountLine(mapping)}</strong> Reading a sentence can identify an exclusion without applying it.{(mapping.unreadTotal ?? 0) > 0 ? " Unread sentences are quoted below." : ""}</>} Each setting shows the matched words{clausesOnly ? "" : ", and you can change or drop it"}.</p>
+      {pastedText && mapping.sentenceCount !== undefined && <p className="ws-note" data-draft-coverage="1">
+        Sentences scanned {mapping.sentenceCount} · Unread {mapping.unreadTotal ?? 0} · Scope questions {reachQuestions.length}<br />
+        Settings matched {mapping.proposals.filter((p) => p.lever).length} · Applied to an estimate {results.some(({ r }) => hasFigure(r)) ? counted.length : 0}
+      </p>}
+      {clausesOnly && <p className="ws-caveat" data-clauses-only="1">{stateName === "Pennsylvania" ? "This preview checks clauses only. Open the Pennsylvania workspace to test settings." : CLAUSES_ONLY_NOTE} No figure is shown.</p>}
       {clausesOnly && <p className="ws-note" data-reading-summary="1">{readingSummary(mapping)}</p>}
       {mapping.proposals.every((p) => !p.lever) && <p className="ws-caveat" data-no-lever="1">The written rules found no lever the model supports in this text, so no figure is shown.</p>}
       {levers.length > 0 && (
@@ -364,10 +388,10 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
     if (t.trim()) void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
     if (t.trim()) void nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null));
     if (!t.trim()) { onChange(null); return; }
-    const mapping = mapBill(t);
+    const mapping = reviewDraft(t);
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
   };
-  const open = value && figureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
+  const open = value && draftFigureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
   // reader lane 2: a text that names a reviewed bill without being its printing word for word is never called "not reviewed"
   const named = value && !same ? namedStoredBill(value.text ?? "", texts) : null;
   // r7fix (judging panel round 7): a near copy of a reviewed printing that names no bill number is weighed against that bill
@@ -421,14 +445,14 @@ export function UploadAvailability({ base = import.meta.env.BASE_URL, stateName 
   );
 }
 
-/** Other states: the same written rules on pasted text, showing the clauses and levers found and never a figure. */
+/** The clause preview in every state shows only clauses and settings, never a figure. */
 export function ClauseReading({ stateName }: { stateName: string }) {
-  const [m, setM] = useState<Mapping | null>(null);
+  const [m, setM] = useState<Reading | null>(null);
   const noGeo: Geo = { kind: "state", id: null };
   return (
     <div className="upl" data-clause-reading="1">
-      <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>
-      <BillInput onText={(t) => setM(t.trim() ? mapBill(t) : null)} hasValue={!!m} onClear={() => setM(null)} />
+      {stateName !== "Pennsylvania" && <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>}
+      <BillInput onText={(t) => setM(t.trim() ? { ...reviewDraft(t), previewText: t } : null)} hasValue={!!m} onClear={() => setM(null)} />
       {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" stateName={stateName} clausesOnly />}
     </div>
   );

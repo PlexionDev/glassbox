@@ -11,7 +11,7 @@ export function ReporterQuestions({ input, className }: { input: Omit<ShareInput
   if (!qs.length) return null;
   return (
     <details className={`reporter-qs${className ? ` ${className}` : ""}`} data-reporter-questions={qs.length}>
-      <summary className="reporter-qs-title">What a reporter will ask ({qs.length} questions)</summary>
+      <summary className="reporter-qs-title">What a reporter will ask ({qs.length} {qs.length === 1 ? "question" : "questions"})</summary>
       <dl>
         {qs.map((x) => <div key={x.q} className="reporter-qa"><dt>{x.q}</dt><dd>{x.a}</dd></div>)}
       </dl>

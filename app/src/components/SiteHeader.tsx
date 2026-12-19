@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 import { SITE_LINKS } from "./siteLinks.ts";
 import { TAGLINE } from "./tagline.ts";
 
@@ -18,7 +18,9 @@ names.set("outputs/", "Reports and downloads");
 const shortNames = new Map([["", "Map explorer"], ["compare/", "Compare"], ["methods/", "Evidence"]]);
 
 /** Keep links as ordinary anchors, including in the compact layout and when opened in a new tab. */
+export const PageLinks = createContext<Record<string, string>>({});
 export function SiteHeader({ query, onOpen }: { query: string; onOpen?: () => void }) {
+  const destinations = useContext(PageLinks);
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (event: Event) => {
@@ -40,7 +42,7 @@ export function SiteHeader({ query, onOpen }: { query: string; onOpen?: () => vo
     };
   }, []);
   const link = (path: string, compact = false) => (
-    <a key={path} href={BASE + path + query} aria-current={window.location.pathname === BASE + path ? "page" : undefined}>
+    <a key={path} href={destinations[path] ?? BASE + path + query} aria-current={window.location.pathname === BASE + path ? "page" : undefined}>
       {(compact && shortNames.get(path)) || names.get(path)}
     </a>
   );

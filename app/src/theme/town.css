@@ -70,7 +70,19 @@
 .town-handout .town-line { font-size: 0.92rem; line-height: 1.4; margin: 2px 0; }
 .town-handout-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
 .town-handout-qr { display: flex; gap: var(--space-2); align-items: center; }
-.town-handout-foot { margin-top: var(--space-2); }
+.town-print-pending { display: none; }
+.town-handout-foot { margin-top: var(--space-3); border-top: 1px solid var(--atlas-rule); padding-top: var(--space-2); color: var(--color-muted); font-size: .9rem; }
+.town-handout-foot p { margin: 0 0 2px; }
+.town-handout-foot p:first-child { font-weight: 600; }
+.town-handout-kicker { color: var(--atlas-teal); padding-bottom: 5px; border-bottom: 2px solid currentColor; }
+.town-handout .town-line-label { background: var(--color-notice-bg); border-color: var(--atlas-clay); color: var(--color-notice-fg); border-radius: 0; }
+.town-handout .town-line-figure { color: var(--atlas-plum); }
+.town-handout h2 { color: var(--atlas-teal); }
+.town-handout-side [data-section="lots"] { padding: 6px 10px 9px; background: var(--atlas-sage); border-left: 2px solid var(--atlas-teal); }
+.town-handout-side [data-section="lots"] h2 { margin-top: 0; }
+.town-handout-qr { margin-top: var(--space-2); }
+.town-handout-qr > * { min-width: 0; }
+.town-handout .town-qr { flex: 0 0 auto; }
 
 @media (max-width: 480px) {
   .town-title { font-size: 1.55rem; }
@@ -84,15 +96,18 @@
   html, body, .page-main { background: var(--hero-card) !important; }
   .skip-link, .site-nav, .site-footer, .town-screen { display: none !important; }
   .page-main { padding: 0; margin: 0; max-width: none; }
-  .town-page { max-width: none; }
-  .town-handout, .town-handout-shown { display: block; border: 0; padding: 0; margin: 0; font-size: 10pt; }
-  .town-handout-title { font-size: 16pt; }
-  .town-handout h2 { font-size: 10.5pt; margin: 6pt 0 1pt; }
-  .town-handout .town-line { font-size: 9.5pt; line-height: 1.3; margin: 1pt 0; }
-  .town-handout .town-line-label { padding: 3pt 6pt; }
-  .town-handout-grid { grid-template-columns: 1.45fr 1fr; gap: 14pt; }
-  .town-handout .street-key, .town-handout .street-caption { font-size: 8.5pt; }
-  .town-handout .town-qr { width: 1.3in; height: 1.3in; }
-  .town-handout-qr { flex-direction: column; align-items: flex-start; }
-  .town-handout-foot { font-size: 8pt; }
+  .page-main .town-page { max-width: none; padding: 0; }
+  .town-print-pending { display: block; }
+  .town-handout, .town-handout-shown { display: block; border: 0; padding: 0; margin: 0; font-size: 10pt; print-color-adjust: exact; }
+  .page-main .town-page .town-handout-title { font-size: 17pt; margin: 6pt 0; line-height: 1.1; }
+  .town-handout h2 { font-size: 11pt; margin: 7pt 0 2pt; line-height: 1.15; }
+  .town-handout .town-line { font-size: 10pt; line-height: 1.23; margin: 2pt 0; }
+  .town-handout .town-line-label, .town-handout .town-line-review { padding: 4pt 7pt; font-size: 9.5pt; }
+  .town-handout .town-line-note { font-size: 9.5pt; }
+  .town-handout-grid { grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr); gap: 15pt; }
+  .town-handout .street-key, .town-handout .street-caption, .town-handout-qr p, .town-handout .town-url { font-size: 9pt; line-height: 1.24; }
+  .town-handout .town-qr { width: 1.12in; height: 1.12in; }
+  .town-handout .town-url { font-size: 8.5pt; }
+  .town-handout-foot { font-size: 8.7pt; line-height: 1.22; padding-top: 5pt; margin-top: 8pt; }
+  .town-handout:lang(es) .town-line { font-size: 9.4pt; line-height: 1.18; }
 }

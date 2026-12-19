@@ -1,6 +1,6 @@
 /** The front door's answer card (D-437; docs/HERO-PROTOTYPE.md "The answer panel"). Front lane (Paul, 2026-12-10: thinner
  *  and cleaner): the headline sentence, the range drawn under it, one line on what the figure is, the two buttons
- *  (How was this made? and Find a district, only where the map draws areas), then the simulated futures, the comparison
+ *  (Trace this estimate and Find a district, only where the map draws areas), then the simulated futures, the comparison
  *  and years, the economy, caveats, the biggest driver and More. Every figure as before; text from lib/hero.ts. */
 import { OtherEstimates } from "../OtherEstimates.tsx";
 import type { ReactNode } from "react";
@@ -121,13 +121,13 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             </div>
             <RangeGraphic a={a} />
           </div>
-          <p className="hero-sub">Added homes likely to be permitted, relative to current law</p>
+          <p className="hero-sub">Additional homes permitted · {a.compared}</p>
           <div className="hero-panel-foot">
             <div className="hero-actions">
-              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>How was this made?</button>
+              <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>Trace this estimate</button>
               {onFind && <button type="button" className="hero-btn hero-btn-ghost" onClick={onFind}>{findLabel}</button>}
             </div>
-            <p className="hero-every">Every number opens to its calculation, assumptions and sources.</p>
+            <p className="hero-every">Open the state calculation for assumptions, sources and the published run.</p>
           </div>
           {/* lane f7/handon: a one-page PDF and an image of this card, to send on without editing */}
           {share}

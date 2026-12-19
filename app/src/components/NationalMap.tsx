@@ -20,7 +20,7 @@ import { rangeBetween, RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, runWords, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
-import { coverageText, gradeShort } from "../../lib/coverage.ts";
+import { coverageText, gradeShort, menuName } from "../../lib/coverage.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const W = 960, H = 600;
@@ -116,7 +116,7 @@ export function NationalMap() {
       <div className="controls">
         <label>State{" "}
           <select value={row.abbr} onChange={(e) => choose(e.target.value)}>
-            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()}${r.grade ? `, data grade ${r.grade.grade}` : ""})` : index ? " (not yet)" : ""}</option>)}
+            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{menuName(r)}{!r.coverage && index ? " (not yet)" : ""}</option>)}
           </select>
         </label>
         <a href="#nat-table">Skip to the table of 49 states and DC</a>

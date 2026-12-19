@@ -244,3 +244,76 @@ html:has(.ws) { scroll-padding-top: 3.8rem; }
   .ws-jumps { display: none; }
   .ws .ws-bar { flex-wrap: wrap; }
 }
+
+/* The section index remains readable with or without a mouse. */
+.ws main.ws-grid:has(.ws-chapter) { display: block; }
+.ws .ws-chapter-tools {
+  display: flex; align-items: baseline; gap: .875rem; padding: 1.25rem 0 .875rem;
+  flex-wrap: wrap; border-bottom: 2px solid var(--hero-ink);
+}
+.ws .ws-chapter-tools h2 { margin: 0 auto 0 0; }
+.ws .ws-chapter-tools button { min-height: 2.5rem; }
+.ws .ws-chapter { border-bottom: 1px solid var(--atlas-rule); }
+.ws .ws-chapter > summary {
+  display: grid; align-items: center; padding: 1rem .75rem; min-height: 3.625rem;
+  grid-template-columns: minmax(12rem, 25%) 1fr 1.5rem; gap: 1rem; list-style: none;
+}
+.ws .ws-chapter > summary::-webkit-details-marker { display:none; }
+.ws .ws-chapter > summary > span { font-size: .91rem; color: var(--hero-ink-soft); }
+.ws .ws-chapter > summary::after { content:"+"; text-align: center; font-size: 1.45rem; line-height: 1; color: var(--atlas-plum); }
+.ws .ws-chapter[open] > summary::after { content: "−"; }
+.ws .ws-chapter > summary:hover { background: var(--hero-well); }
+.ws .ws-chapter[open] > summary { background: var(--atlas-sage); color: var(--atlas-teal); }
+.ws .ws-chapter > .ws-card { margin: 0; border: 0; border-radius: 0; }
+.ws main.ws-grid > .ws-own, .ws main.ws-grid > .ws-outputs { margin-block: var(--ws-gutter); }
+.ws .share-card { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: 1rem; }
+.ws .share-card-label { margin-right: .5rem; font-weight: 600; }
+.ws .share-btn {
+  padding: .55rem .75rem; font: inherit; font-size: .9rem; font-weight: 600; color: var(--hero-ink);
+  background: var(--hero-panel-bg); border: 1px solid var(--atlas-rule); border-radius: var(--hero-radius-control); cursor: pointer;
+}
+.ws .share-btn:last-of-type { background: var(--atlas-teal); border-color: var(--atlas-teal); color: var(--atlas-paper); }
+.ws .share-btn:hover { border-color: var(--hero-ink); box-shadow: 0 1px 0 var(--hero-ink); }
+.ws .share-btn:disabled { opacity: .7; cursor: wait; }
+.ws .share-card-note { flex: 1 1 100%; font-size: .81rem; color: var(--hero-muted); }
+@media (max-width: 46em) {
+  .ws .ws-chapter > summary { grid-template-columns: 1fr 1.5rem; gap: .2rem .5rem; padding-inline: .5rem; }
+  .ws .ws-chapter > summary > span { grid-area: 2/1; }
+  .ws .ws-chapter > summary::after { grid-area: 1/2/3; }
+  .ws .ws-chapter-tools h2, .ws .share-card-label { flex-basis: 100%; }
+  .ws .ws-chapter-tools { gap: 0 .875rem; }
+  .ws .share-btn { flex: 1 1 auto; min-height: 2.75rem; }
+}
+@media print {
+  .ws .ws-chapter-tools, .ws .ws-chapter > summary, .ws .share-card { display: none; }
+}
+.ws .ws-brief-status { display: none; }
+.ws .ws-answer .ws-answer-line { font-size: clamp(1.125rem,1.5vw,1.32rem); line-height: 1.4; letter-spacing: -.012em; }
+.ws .ws-interval { margin: .95rem 0; padding: .75rem 1rem; background: var(--atlas-sage); }
+.ws .ws-interval figcaption, .ws .ws-interval div {
+  display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+  font-size: .89rem; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--hero-ink);
+}
+.ws .ws-interval figcaption { flex-wrap: wrap; gap: .25rem; padding-bottom: .25rem; }
+.ws .ws-interval figcaption span { font-weight: 400; }
+.ws .ws-interval strong { color: var(--atlas-plum); }
+.ws .ws-interval svg { flex: 1; width: 0; min-width: 1rem; height: 1.375rem; }
+.ws .ws-range-line { stroke: var(--atlas-teal); stroke-width: 4; }
+.ws .ws-range-cap { stroke: var(--atlas-teal); stroke-width: 3; }
+.ws .ws-range-mark { stroke: var(--atlas-plum); stroke-width: 6; }
+@media (min-width: 76em) {
+  .ws .ws-bar > .ws-share, .ws .ws-bar > .ws-turn-link { padding-inline: .55rem; flex: 0 0 auto; max-width: 10rem; }
+  .ws .ws-bar > .ws-field { flex: 1 1 9rem; }
+  .ws .ws-bar > .ws-field-wide { flex: 1.35 1 11rem; }
+  .ws .ws-field select { padding-inline: .6rem 1.625rem; }
+}
+@media (max-width: 61.249em) {
+  .ws .ws-intro > .ws-answer { grid-row: 1; }
+  .ws .ws-intro .ws-brief-status { display: block; font-size: .875rem; color: var(--hero-muted); margin: 0 0 .5rem; }
+  .ws .ws-intro .ws-scope-block { padding-inline: .75rem; }
+}
+@media (max-width: 36em) {
+  .ws .ws-interval { padding: .65rem; }
+  .ws .ws-intro { margin-top: .5rem; }
+  .ws .ws-intro .ws-answer { padding-block: .75rem; }
+}

@@ -16,10 +16,13 @@ import { namedCodes } from "../../lib/plain.ts";
 const MARK: Record<"yes" | "no" | "held" | "n/a", string> = { yes: "Yes", no: "No", held: "Held for testing", "n/a": "Does not apply" };
 
 export function DataGradeCard({ name, abbr, grade }: { name: string; abbr: string; grade: DataGrade }) {
+  const parcels = grade.layers.find((l) => l.id === "parcel_lots");
   return (
     <section className="panel data-grade" aria-labelledby="grade-title" data-grade={grade.grade}>
       <h2 id="grade-title">Data grade {grade.grade}: {name}</h2>
       <p><strong>{gradeShort(grade)}</strong> ({GRADE_WORDS[grade.grade]}).</p>
+      <p className="step-note">The grade counts the kinds of local data used. It does not measure forecast accuracy or tell you how many counties have each input.</p>
+      {parcels?.status === "yes" && <p><strong>Local parcel records</strong> · {parcels.detail}</p>}
       <p data-grade-basis>Based on: {basisText(grade)}.</p>
       <div className="table-wrap"><table className="data-table">
         <caption>Local data under {name}'s figures</caption>
@@ -46,7 +49,7 @@ export function DataGradeTable({ index, base }: { index: CoverageIndex; base: st
         <tbody>{states.map((s) => <tr key={s.abbr} data-state={s.abbr} data-grade={s.grade.grade}>
           <th scope="row"><a href={s.abbr === "PA" ? `${base}workspace/?state=PA` : `${base}states/?state=${s.abbr}`}>{s.name}</a></th>
           <td><strong>{s.grade.grade}</strong><br /><span className="step-note" data-grade-basis>{gradeShort(s.grade).replace(/^Data grade \w: /, "")}</span></td>
-          {s.grade.layers.map((l) => <td key={l.id} title={l.detail}>{MARK[l.status]}</td>)}
+          {s.grade.layers.map((l) => <td key={l.id} title={l.detail}>{MARK[l.status]}{l.id === "parcel_lots" && l.status === "yes" && <span className="step-note"> · {l.detail}</span>}</td>)}
         </tr>)}</tbody>
       </table></div>
       {index.not_covered && index.not_covered.length > 0 && <p className="step-note">States without bill and reform results on this site yet have no data grade; the national map shows their current-law path.</p>}

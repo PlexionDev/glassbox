@@ -18,6 +18,7 @@ import { baselineFacts, knownFacts, plainLimit, RANGE_CHANCE, RANGE_HIGH, RANGE_
 import { KnownFacts } from "./KnownFacts.tsx";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
+import { PermitScope } from "./PermitScope.tsx";
 import { ShareCard } from "./ShareCard.tsx";
 import { ReporterQuestions } from "./ReporterQuestions.tsx";
 import { FREEZE } from "../../lib/freeze.ts";
@@ -105,6 +106,8 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
         {choice.headline_caution && !repeatsLabel(choice.headline_caution, resultLabel(choice, adu)) && <p className="answer-line answer-caution">{plainCodes(choice.headline_caution)}</p>}
         {choice.reach_note && <p className="answer-line">{plainCodes(choice.reach_note)}</p>}
         {choice.mechanism === "tod" && <p className="answer-line answer-caution" data-caveat="tod-land">{TOD_LAND_PRICE}</p>}
+        <PermitScope answers={answers} choice={choice} />
+        <ShareCard input={{ answers, choice, economy, adu, modelVersion: FREEZE.tag }} />
         {o && <p className="answer-line">{o.any}</p>}
         {o && <p className="answer-line">{o.meaningful}</p>}
         {choice.back_tested === false && <p className="answer-line text-small">No odds are given for this result: its method has not been back-tested on past reforms, so only the range is shown.</p>}
@@ -161,9 +164,7 @@ export function AnswerCard({ answers, choice, economy, onShowMath }: { answers: 
           {choice.limits.map((l) => <li key={l} className="text-note">{plainCodes(l)}</li>)}
         </ul>
       </details>
-      {/* lane f7/handon: a one-page PDF and an image of this answer, to send on without editing */}
       <ReporterQuestions input={{ answers, choice, economy, adu }} />
-      <ShareCard input={{ answers, choice, economy, adu, modelVersion: FREEZE.tag }} />
       <div className="answer-actions">
         <button type="button" className="button button-primary" onClick={() => onShowMath(choice, "median (P50)", formatCount(r.five_year.p50))}>Show the math</button>
         <a className="button" href="#assumptions-title">Change an assumption</a>

@@ -7,6 +7,7 @@
  * and Pennsylvania's lever file for the figures.
  */
 import { useEffect, useState } from "react";
+import { readingStatus } from "../../lib/readingStatus.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { actionText, billTitle, longDate, mappingOf } from "../../lib/billWatch.ts";
 import { loadLevers, type LeversFile } from "../../lib/levers.ts";
@@ -47,7 +48,11 @@ function MyDistricts({ f, list, setList }: { f: FirstReadingFile; list: Sub[]; s
   const [rows, setRows] = useState<DistrictRow[]>([]);
   const [d, setD] = useState("");
   useEffect(() => {
-    reader.json(`${st.toLowerCase()}/districts/districts.json`).then((x) => setRows(x as DistrictRow[])).catch(() => setRows([]));
+    let active = true;
+    reader.json(`${st.toLowerCase()}/districts/districts.json`)
+      .then((x) => { if (active) setRows(x as DistrictRow[]); })
+      .catch(() => { if (active) setRows([]); });
+    return () => { active = false; };
   }, [st]);
   const options = rows.filter((r) => r.chamber === ch);
   const nameOf = (s: Sub) => `${f.states[s.state]?.name ?? s.state}: ${s.label ?? `${s.chamber === "house" ? "House" : "Senate"} district ${Number(s.district)}`}`;
@@ -63,7 +68,7 @@ function MyDistricts({ f, list, setList }: { f: FirstReadingFile; list: Sub[]; s
       <h2 id="fr-mine">My districts</h2>
       <p className="text-small">Add the districts you follow. New bills that reach them are listed here first. The list stays in this browser only. Glassbox sends nothing: no email, text or message. To follow new bills from a feed reader, use the <a href={`${BASE}${f.feed}`}>feed file</a>; each entry names the districts it reaches.</p>
       <div className="fr-pick">
-        <label>State <select value={st} onChange={(e) => { setSt(e.target.value); setD(""); }}>{states.map((s) => <option key={s} value={s}>{f.states[s]!.name}</option>)}</select></label>{" "}
+        <label>State <select value={st} onChange={(e) => { if (st !== e.target.value) { setRows([]); setSt(e.target.value); setD(""); } }}>{states.map((s) => <option key={s} value={s}>{f.states[s]!.name}</option>)}</select></label>{" "}
         <label>Chamber <select value={ch} onChange={(e) => { setCh(e.target.value as Chamber); setD(""); }}><option value="house">House</option><option value="senate">Senate</option></select></label>{" "}
         <label>District <select value={d || options[0]?.district || ""} onChange={(e) => setD(e.target.value)}>{options.map((r) => <option key={r.district} value={r.district}>{r.name}</option>)}</select></label>{" "}
         <button type="button" className="button" onClick={add} disabled={!options.length}>Add to my list</button>
@@ -74,7 +79,7 @@ function MyDistricts({ f, list, setList }: { f: FirstReadingFile; list: Sub[]; s
         </ul>
       )}
       {list.length > 0 && (hits.length === 0
-        ? <p data-my-bills="0">No newly introduced housing bill reaches the districts on your list yet.</p>
+        ? <p data-my-bills="0">The records below list no new housing bill for your districts. Check the dates and gaps before relying on this list.</p>
         : <ul data-my-bills={hits.length}>{hits.map(({ bill, subs }) => <li key={bill.id}><a href={`#bill-${bill.id}`}>{bill.number}: {billTitle(bill)}</a> reaches {subs.map(nameOf).join(", ")}.</li>)}</ul>)}
     </section>
   );
@@ -97,22 +102,34 @@ export function FirstReadingPage() {
   return (
     <>
       <h1>New housing bills: first reading</h1>
-      <p>Each newly introduced housing bill in Pennsylvania, New Hampshire, Kansas, Indiana and Oklahoma, read the day the daily check first finds it: the clauses the written rules find in its printed text, the levers they would set, and the districts it reaches. Figures are shown for Pennsylvania bills only; for the other states the clauses and levers are listed without a figure. Glassbox has not reviewed these bills' reach and clauses.</p>
+      <p>Review the clauses found in new housing bills and the districts they could reach. Check the dates below for each state. Figures are shown for Pennsylvania bills only; for the other states the clauses and levers are listed without a figure. Glassbox has not reviewed these bills' reach and clauses.</p>
       <MyDistricts f={f} list={list} setList={setList} />
       <section className="panel" aria-labelledby="fr-states">
         <h2 id="fr-states">What was checked</h2>
-        <ul>
-          {Object.entries(f.states).map(([k, s]) => (
-            <li key={k} data-state-check={k}>
-              <strong>{s.name}</strong>, {s.session ?? "current session"}: {s.verdict === "read"
-                ? `${f.bills.filter((b) => b.state === k).length === 0 ? "no newly introduced housing bill" : `${f.bills.filter((b) => b.state === k).length} newly introduced housing bills`}. Checked ${longDate(s.checked)}. Source: ${s.source === "official" ? `${s.name}'s official legislative record` : `${s.source}, not ${s.name}'s own site`}.`
-                : `not read on ${longDate(s.checked)}: ${s.reason ?? "refused under the project's access rules"}. No bill is listed or guessed.`}
-            </li>
-          ))}
-        </ul>
+        <p className="step-note">Session checks are separate from the housing data date. When a record could not be read, the number of new bills is unknown.</p>
+        <div className="table-wrap"><table className="data-table">
+          <thead><tr><th scope="col">Legislature</th><th scope="col">Latest check</th><th scope="col">Findings and limits</th></tr></thead>
+          <tbody>{Object.entries(f.states).map(([k, s]) => {
+            const status = readingStatus(s.verdict, s.checked);
+            const count = f.bills.filter((b) => b.state === k).length;
+            return <tr key={k} data-state-check={k} data-watch-status={status.kind}>
+              <th scope="row">{s.name}<br /><span className="step-note">{s.session ?? "Current session"}</span></th>
+              <td>{s.verdict === "read" ? "Read" : "Attempted"}<br /><time dateTime={s.checked ?? undefined}>{longDate(s.checked)}</time></td>
+              <td>
+                {s.verdict === "read" ? <>
+                  <strong>{count === 0 ? "No newly introduced housing bill found" : `${count} newly introduced housing ${count === 1 ? "bill" : "bills"}`}.</strong>{" "}
+                  {s.source === "official" ? `${s.name}'s official legislative record` : s.source}.
+                </> : <>
+                  <strong>Record unavailable.</strong> {s.reason ? s.reason[0]!.toUpperCase() + s.reason.slice(1) : "The legislative record could not be read."}
+                </>}
+                {status.note && <div className="step-note">{status.note}</div>}
+              </td>
+            </tr>;
+          })}</tbody>
+        </table></div>
       </section>
       {f.bills.length === 0
-        ? <p data-first-reading="none">No newly introduced housing bill is in the record for these states yet. Bills appear here the day the daily check first finds them.</p>
+        ? <p data-first-reading="none">This release lists no new housing bills. Unavailable sessions and more recent filings are outside these records.</p>
         : f.bills.map((b, i) => <div id={`bill-${b.id}`} key={b.id}><BillRow b={b} f={lv} i={i} /></div>)}
     </>
   );

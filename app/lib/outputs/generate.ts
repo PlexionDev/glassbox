@@ -19,7 +19,7 @@ import type { AnswersFile, Choice, Economy } from "../answers.ts";
 import { ECONOMY_LABEL } from "../answers.ts";
 import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
-import { effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
+import { leversQuery, effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet } from "../results.ts";
 import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_WORDS, YOURS_NOTE, dataFact, dataFacts, templateParts, trackFact, trackFacts } from "../knownFacts.ts";
 import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
@@ -31,7 +31,7 @@ import { REFORM_TEST_LINE, resultLabel as cardLabel } from "../resultLabels.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
 import { chartImage, chartPlace, chartSvg, Hh, MB, ML, MR, MT, W, type ChartSpec, type Palette, type Q } from "./chart.ts";
-import { bills, esc, LITERALS, lit, prefix, Reader, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
+import { bills, esc, LITERALS, lit, prefix, Reader, segsText, year, type Block, type ChartKeyItem, type ChartLabel, type Doc, type N, type Seg } from "./doc.ts";
 import { FISCAL_TEXT, LEVELS, SENSITIVITIES, closureRows, districtFile, fiscalView, scenarioFor, isMiddle, marketValueSchool, signRows, signSentence, type Cell, type FCite, type FiscalBundle, type FiscalView, type Reading } from "../fiscal.ts";
 
 // ---------------------------------------------------------------- inputs
@@ -240,7 +240,7 @@ export function answerSegs(c: Ctx): Seg[] {
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
   const q = c.fig(f?.addedFive ?? null);
   if (!q) return [...who, " added homes in ", ...c.name, `: ${NA} for this area and economy${c.resolved.kind === "none" ? " (no stored run for this combination of settings)" : ""}.`];
-  return [...who, ` would likely add ${c.resolved.kind === "approximate" ? "approximately" : "about"} `, q[1], " homes in ", ...c.name, " over five years (", ...c.period, "), ", ...between(q[0], q[2]), `, relative to current law${econ}.`];
+  return [...who, ` would likely add ${c.resolved.kind === "approximate" ? "approximately" : "about"} `, q[1], " permitted homes in ", ...c.name, " over five years (", ...c.period, "), ", ...between(q[0], q[2]), `, relative to current law${econ}.`];
 }
 
 function bannerSegs(c: Ctx): Seg[] | null {
@@ -440,7 +440,15 @@ function chartBlock(c: Ctx, name: string, table: string): Block {
 export function chartImageFor(c: Ctx, p: Palette): { name: string; svg: string } {
   const spec = chartSpec(c);
   const area = c.name.map((s) => (typeof s === "string" ? s : s.text)).join("");
-  return { name: "chart-permits-and-path.svg", svg: chartImage(spec, `${area}: homes permitted each year, and the path ahead${spec.policy ? ` with ${c.policyText}` : ""}`, "Glassbox. Census Building Permits Survey; published Glassbox runs (see the report's sources).", p) };
+  const run = segsText(editionRun(c));
+  const warnings = resultNotes(c).map((b) => b.b === "p" ? segsText(b.segs) : "").join(" ");
+  const series = spec.policy ? " with " + c.policyText : c.choice ? " (current law only)" : "";
+  const source = [
+    "Glassbox Housing  /  " + ECONOMY_LABEL[c.v.economy] + " economy  /  " + run,
+    (c.b.ans.created ? "Bundle dated " + c.b.ans.created + ". " : "") + segsText(c.period) + ". Census Building Permits Survey and Glassbox runs. " + measurement(c),
+    c.yours ? "Your assumptions are on. See the changed settings in the accompanying report." : "",
+  ].filter(Boolean).join(" ");
+  return { name: "chart-permits-and-path.svg", svg: chartImage(spec, area + ": homes permitted each year, and the path ahead" + series, source, p, warnings) };
 }
 
 /** The area today, from the place data, with the state beside it. */
@@ -531,7 +539,15 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
   const built = none ? null : c.fig(forecast(c)?.addedFive ?? null);
   const BB = `${STAGE_TEXT.built.label} (basis: the model's full run)`;
   const builtSegs: Seg[] = none ? [`${STAGE_TEXT.built.label}: none.`] : built ? [`${BB}: `, ...range(built), c.yours ? ", under your assumptions." : "."] : [`${BB}: `, ...tri(`${base}/likely_built/homes`), " homes."];
-  return [h3("From homes allowed to homes likely permitted"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), { b: "list", ordered: true, items: [
+  // These marks share a zero baseline. Only draw comparable official, typical medians in the same area.
+  const capacity: Block[] = [];
+  if (built && !c.yours && c.v.economy === "typical" && c.choice?.mechanism === "adu" && b.reach === "reached") {
+    const figures = [c.r.n("fa", base + "/unlocked/homes/p50"), c.r.n("fa", base + "/fits/homes/p50"), built[1]];
+    if (figures.every((v) => v.full !== undefined && v.full >= 0)) {
+      capacity.push({ b: "capacity", figures });
+    }
+  }
+  return [h3("From homes allowed to homes likely permitted"), ...(f.fi.fixture || f.pi.fixture || !!f.li?.fixture ? [p("Test fixture: these funnel and lens figures are synthetic and stand in for the funnel bundle.")] : []), ...capacity, { b: "list", ordered: true, items: [
     stage(`${STAGE_TEXT.unlocked.label} (basis: the bill's text applied to counted single-family lots)`, `${base}/unlocked`, b.unlocked),
     stage(`${STAGE_TEXT.fits.label} (basis: a lot-area check only, not a site plan; the steps below name the basis of each other barrier)`, `${base}/fits`, b.fits),
     pencils,
@@ -622,15 +638,69 @@ function ledgerBlocks(c: Ctx): Block[] {
   return [h3("Assumption ledger"), { b: "table", name: "assumption-ledger", caption: ["Every changed setting, from official to yours."], head: ["Setting", "Official", "Yours"], rows: rows.map((x) => [bills(x.label), [val(x.from)], [val(x.to)]]) }];
 }
 
-function header(c: Ctx, kind: DocKind): { title: Seg[]; banner: Seg[] | null; lead: Block[] } {
-  const label = DOC_KINDS.find((d) => d.id === kind)!.label;
-  const lead: Block[] = [p("Glassbox, an open model of housing legislation. Estimates relative to current law, ", ECONOMY_LABEL[c.v.economy].toLowerCase(), " economy. ", c.yours ? "Your assumptions (an untested combination), not the official figures." : "Official figures from the published runs.", " Informational: it describes likely effects and does not recommend a vote.")];
-  return { title: [`${label}: `, ...c.name, ", ", ...c.policy], banner: bannerSegs(c), lead };
+/** The outcome must travel with the graphic and the printed copy. */
+function measurement(c: Ctx): string {
+  if (c.choice?.mechanism === "adu" && /conversions/i.test(String(c.r.has("ans", "/outcome") ? c.r.get("ans", "/outcome") : ""))) {
+    return "A permit authorizes construction. It does not establish completion. The Census series tracks new homes. The all-types ADU estimate also counts conversions and junior units outside that series.";
+  }
+  return "The unit is a home authorized by permit. A permit does not establish completion, occupancy or affordability.";
+}
+
+/** Keep labels in the document model itself, so HTML, print and the independent number check agree. */
+export function resultNotes(c: Ctx): Block[] {
+  // Each edition shows its own run above these lines. Keep the same evidence as the card in every format.
+  const out = cardBlocks(c, false);
+  if (c.district) out.push(districtWarning());
+  return out;
+}
+
+/** Never label a changed assumption with the underlying official run. */
+export function editionRun(c: Ctx): Seg[] {
+  const r = c.resolved;
+  if (r.kind === "none") return ["No stored run for this combination"];
+  if (r.kind === "exact") return ["Stored run ", c.r.q("lv", "/runs/" + esc(r.run) + "/run_id")];
+  if (r.kind === "approximate") return ["Between runs ", ...r.estimate.between.flatMap((id, i): Seg[] => [i ? " and " : "", c.r.q("lv", "/runs/" + esc(id) + "/run_id")])];
+  const key = c.choice?.run ?? "current";
+  const path = "/runs/" + esc(key) + "/run_id";
+  return c.r.has("ans", path) ? ["Published run ", c.r.q("ans", path)] : ["Published run ", c.r.q("ws", path)];
+}
+
+/** Reconstruct only a known public result. A pasted draft or unrelated search params never enter a file. */
+function publication(c: Ctx, kind: DocKind): NonNullable<Doc["edition"]> {
+  const { geo, policy, economy, user } = c.v;
+  // The release PDF check counts every printed digit against the HTML. A repeating header uses the reform
+  // name and place type. The exact district and bill are anchored once in the document title.
+  const place = geo.kind === "house" || geo.kind === "senate" ? (geo.kind === "house" ? "House district" : "Senate district") : segsText(c.name);
+  const reform = c.choice?.label.replace(/^(?:HB|SB) \d+ \((.+)\)$/, "$1") ?? "Current law";
+  const bill = TRACKED_NAMES[policy];
+  const billDate = bill ? "/bill_status/" + esc(bill) + "/as_of" : "";
+  const params = new URLSearchParams(leversQuery(policy, user));
+  params.set("state", "PA");
+  params.set("geo", geo.id ? geo.kind + ":" + geo.id : "state");
+  params.set("policy", policy);
+  params.set("economy", economy);
+  const origin = "https://glassbox.org";
+  const workspace = origin + "/workspace/?" + params.toString();
+  params.set("doc", kind);
+  return {
+    area: c.name, policy: c.policy, economy: ECONOMY_LABEL[economy], period: c.period, run: editionRun(c),
+    billAsOf: billDate && c.r.has("bills", billDate) ? [c.r.q("bills", billDate)] : [],
+    runningHead: place + " · " + reform, workspace, url: origin + "/outputs/?" + params.toString(),
+  };
 }
 
 function docOf(c: Ctx, kind: DocKind, blocks: Block[]): Doc {
-  const hd = header(c, kind);
-  return { kind, title: hd.title, sources: c.paths, banner: hd.banner, blocks: [...hd.lead, ...blocks] };
+  const label = DOC_KINDS.find((d) => d.id === kind)!.label;
+  const title = [label + ": ", ...c.name, ", ", ...c.policy];
+  const lead: Block[] = [
+    ...resultNotes(c),
+    { b: "p", cls: "doc-intro", segs: [measurement(c), " ", c.yours ? "Your assumptions are an untested combination." : "Official figures from the published runs.", " Glassbox does not recommend a vote."] },
+  ];
+  // A scenario-only number should never acquire the visual emphasis of a headline estimate.
+  const body = c.choice && cardLabel(c.choice)?.kind === "demoted"
+    ? blocks.map((b) => b.b === "p" && b.cls === "doc-answer" ? { ...b, cls: "doc-scenario" } : b)
+    : blocks;
+  return { kind, title, sources: c.paths, edition: publication(c, kind), banner: bannerSegs(c), blocks: [...lead, ...body] };
 }
 
 // ---------------------------------------------------------------- the other chamber's bill, and what a district has
@@ -654,14 +724,15 @@ export function pairBlocks(c: Ctx): Block[] {
   };
   const geos: { geo: Geo; label: Seg[] }[] = [{ geo: c.v.geo, label: c.name }, ...(c.v.geo.kind === "state" ? [] : [{ geo: { kind: "state", id: null } as Geo, label: ["Pennsylvania"] as Seg[] }])];
   const out: Block[] = [h2("Compared with the other chamber's bill"),
-    p("The House and Senate ADU bills side by side, official runs, typical economy, homes added over five years relative to current law. They differ mainly in reach in Philadelphia and Pittsburgh: this bill's reading is stated above, and the other bill's is:"),
+    p("The House and Senate ADU bills are compared under a typical economy using official runs. The figures measure the additional homes permitted over five years relative to current law."),
+    { b: "p", cls: "doc-counsel", segs: ["Question for counsel: Would both bills cover Philadelphia and Pittsburgh? The model uses different readings."] },
     ...reachNoteBlocks({ ...c, v: { ...c.v, policy: other } }),
     { b: "table", name: "bill-pair", caption: ["Added homes under each bill: median, then the range."], head: ["Area", ...order.map((x): Seg[] => bills(x === "hb2186" ? "HB 2186" : "SB 1346"))],
       rows: geos.map((g): Seg[][] => [g.label, ...order.map((x) => cell(g.geo, x))]) }];
   const ch = c.v.geo.kind;
   const dp = `/differences/${PAIR_ID}/${ch}/${c.v.geo.id}`;
   if ((ch === "house" || ch === "senate") && c.r.has("pair", `${dp}/p50`)) {
-    out.push(p("Paired difference in this district, ", ...bills("HB 2186 minus SB 1346"), " on the same simulated futures: ", c.r.n("pair", `${dp}/p50`), " homes (range ", c.r.n("pair", `${dp}/p10`), " to ", c.r.n("pair", `${dp}/p90`), "). This is the difference itself; subtracting the two medians above need not give it."));
+    out.push(p("Paired difference in this district, ", ...bills("HB 2186 minus SB 1346"), " on the same simulated futures: ", c.r.n("pair", `${dp}/p50`), " homes (range ", c.r.n("pair", `${dp}/p10`), " to ", c.r.n("pair", `${dp}/p90`), "). Each comparison uses the same conditions for both bills. Subtracting their separate medians can give a different answer."));
   } else {
     out.push(p("The paired difference between the two bills is stored by district only (in the district bundle); for this area the two bills' figures are shown side by side, and their medians do not subtract to the difference."));
   }
@@ -793,6 +864,10 @@ function paramSegs(c: Ctx, j: number): Seg[] {
 
 // ---------------------------------------------------------------- what the card carries (f7/audit item 4)
 
+function districtWarning(): Block {
+  return { b: "p", cls: "doc-local", segs: [`${DISTRICT_CAVEAT}: each county's added homes are shared out to its districts by where homes were built before, so the district range is likely too narrow.`] };
+}
+
 /** The held-out track-record sentence the card shows beside an ADU "likely high" label (evidence.ts heldOutLine), anchored. */
 function heldOutSegs(c: Ctx): Seg[] | null {
   if (!c.choice || c.choice.not_available || cardLabel(c.choice)?.kind !== "likely_high" || !c.b.ev) return null;
@@ -807,11 +882,10 @@ function heldOutSegs(c: Ctx): Seg[] | null {
  * The lines the card on screen carries, at the top of every shareable document: the bill's status where it has one,
  * the plain label before any number (the ADU "likely high" label with the held-back ratio read from evidence.json; its
  * registered band is named, its figures are on the test record), the card's track-record sentence, the published run
- * ID, and for a district the district caveat. The two-page memo (R16) gives its runs under Sources and leaves the
- * district caveat to the district report it names.
+ * ID, and for a district the district caveat. Each document edition adds the exact run ID in its byline and the district caveat where applicable.
  */
 export function cardBlocks(c: Ctx, full = true): Block[] {
-  const out: Block[] = [...billStatusBlocks(c)];
+  const out: Block[] = billStatusBlocks(c).map((b) => b.b === "p" ? { ...b, cls: "doc-status" } : b);
   const ch = c.choice;
   const label = ch ? cardLabel(ch) : null;
   if (ch && label) {
@@ -823,28 +897,31 @@ export function cardBlocks(c: Ctx, full = true): Block[] {
   }
   const ho = heldOutSegs(c);
   if (ho) out.push({ b: "p", cls: "result-label", segs: ho });
+  if (!full) return out;
   const k = ch && ch.run in c.b.ans.runs ? ch.run : "current";
-  if (full && c.b.ans.runs[k]) out.push(p("Published run ", c.r.q("ans", `/runs/${k}/run_id`), c.yours ? " (the official run; your assumptions are marked below)." : "."));
-  if (full && c.district) out.push({ b: "p", cls: "caveat-line", segs: [`${DISTRICT_CAVEAT}: each county's added homes are shared out to its districts by where homes were built before, so the district range is likely too narrow.`] });
+  if (c.b.ans.runs[k]) out.push(p("Published run ", c.r.q("ans", `/runs/${k}/run_id`), c.yours ? " (the official run; your assumptions are marked below)." : "."));
+  if (c.district) out.push(districtWarning());
   return out;
 }
 
 // ---------------------------------------------------------------- 1. district report
 
 export function districtReport(c: Ctx): Doc {
-  return docOf(c, "report", [
-    ...cardBlocks(c),
-    p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c), ...knownBlock(c),
+  const report = docOf(c, "report", [
+    { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, ...caveatShort(c), ...reachNoteBlocks(c), ...knownBlock(c),
     h2(...c.name, " today"), todayTable(c, "area-today"),
     h2("Permits over time, by type, against the state"), chartBlock(c, "chart-permits", "permits-by-year"), ...historyBlocks(c, "permits-by-year"),
     h2("If nothing changes"), p("The current-law path: ", ...range(c.fig(forecast(c)?.currentFive ?? null)), " over five years (", ...c.period, ")."), byYearTable(c, "path-by-year"),
-    h2("With ", ...c.policy), ...(c.choice ? [p(...answerSegs(c)), fiveYearTable(c, "five-year"), ...funnelBlocks(c)] : [p("No bill selected: choose one in the workspace.")]),
+    h2("With ", ...c.policy), ...(c.choice ? [{ b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, fiveYearTable(c, "five-year"), ...funnelBlocks(c)] : [p("No bill selected: choose one in the workspace.")]),
     ...pairBlocks(c),
     h2("Main drivers"), ...driversBlocks(c),
     ...fiscalBlocks(c, "report"),
     ...districtScopeBlocks(c),
-    ...limitsBlocks(c), ...caveatsFull(c), ...howMadeBlocks(c, false), ...ledgerBlocks(c),
+    ...limitsBlocks(c), ...caveatsFull(c),
   ]);
+  report.appendixStart = report.blocks.length;
+  report.blocks.push(...howMadeBlocks(c, false), ...ledgerBlocks(c));
+  return report;
 }
 
 // ---------------------------------------------------------------- 2. briefing memo
@@ -855,10 +932,10 @@ function policyDesc(c: Ctx): Block[] {
 
 function staffQuestions(): Block[] {
   return [h2("Questions staff may hear"), { b: "list", items: [
-    ["Is this the number of homes the law allows? No. It is homes likely to be permitted over five years, relative to current law. The law allows far more than are likely permitted; the gap is costs, owners' choices, demand and time."],
-    ["Does it count homes that would have been built anyway? No. Those are in the current-law path and are subtracted, on the same simulated futures."],
-    ["How sure is it? The range is the answer; the label, data and track-record lines above and the limits say how far to trust it."],
-    ["Who benefits? The figures count homes, not who can afford them. Glassbox does not measure rents or prices."],
+    ["Why fewer permits than legal capacity? Costs, demand and timing limit take-up."],
+    ["What counts as added? Each simulation subtracts permits under current law."],
+    ["How certain is it? Read the range alongside the test record and limits."],
+    ["Who benefits? The model does not measure rents, prices or affordability."],
   ] }];
 }
 
@@ -884,10 +961,7 @@ export function briefingMemo(c: Ctx): Doc {
   moved.push(c.choice?.limits.length ? "the other limits" : "the limits", "main drivers", "how the numbers were made");
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   return docOf(c, "memo", [
-    p("To: members and staff. From: Glassbox (generated from the published runs). Subject: ", ...c.policy, " in ", ...c.name, "."),
-    // two-page budget (R16): the runs are under Sources; the district caveat is in the district report
-    ...cardBlocks(c, false),
-    h2("Bottom line"), p(...answerSegs(c)), ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
+    h2("Bottom line"), { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...senateAduLine(c)] : []),
@@ -895,7 +969,7 @@ export function briefingMemo(c: Ctx): Doc {
     ...staffQuestions(),
     ...(mm ? caveatsFull(c, true) : []),
     p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
-    h2("Sources"), p("Homes are Census building permits (units authorized), as in every Glassbox figure."), ...runs,
+    h2("Sources"), p("Homes are Census building permits (units authorized) in the historical series."), ...runs,
   ]);
 }
 
@@ -925,8 +999,7 @@ export function plainSummary(c: Ctx): Doc {
   const f = forecast(c);
   const cur = c.fig(f?.currentFive ?? null);
   return docOf(c, "summary", [
-    ...cardBlocks(c),
-    h2("In one sentence"), p(...answerSegs(c)), ...caveatShort(c), ...reachNoteBlocks(c),
+    h2("In one sentence"), { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, ...caveatShort(c), ...reachNoteBlocks(c),
     h2("What this means"), p("If nothing changes, about ", ...(cur ? [cur[1], " homes are likely to be permitted in ", ...c.name, " over the next five years, ", ...between(cur[0], cur[2]), "."] : [`the path for this area is ${NA}.`])),
     ...(c.choice ? [p(...bills(c.policyText), " changes what may be built. Not every lot it opens will get a new home: builders and owners decide based on costs, rents, financing and demand, so the likely number is far smaller than what the law allows.")] : []),
     ...pairBlocks(c),
@@ -945,7 +1018,7 @@ export function researchPaper(c: Ctx): Doc {
   const blocks: Block[] = [];
   blocks.push(h2("Abstract"), p("We estimate the homes likely to be permitted under ", ...c.policy, " in ", ...c.name, " over five years, relative to current law, with a seeded simulation over every uncertain input. ", ...answerSegs(c), " The estimate is tested against reforms that already happened, including two blind tests that both ran high, and its limits are stated beside it."));
   blocks.push(h2("Introduction"), p("The question is how many additional homes a state housing law is likely to produce, where, and how sure that estimate is. Legal capacity is not construction: only a small share of lots a reform opens is built on within five years, and estimates that skip that step overstate effects. This paper reports the full range and the reasons for it."), ...caveatShort(c));
-  blocks.push(h2("Data"), p("Outcome: units authorized by building permits (Census Building Permits Survey), county by county, aggregated to districts by where homes were built and to the state by summing. Inputs: construction costs, rents and values, rates, jobs and household formation, and eligible lots, each recorded with its source, version and checksum (the table in the reproducibility appendix)."), todayTable(c, "area-today"), ...historyBlocks(c, "permits-by-year"));
+  blocks.push(h2("Data"), p("Outcome: homes authorized by permit, assigned to districts using past permitting and summed to the state. ", measurement(c), " Inputs: construction costs, rents and values, rates, jobs and household formation, and eligible lots, each recorded with its source, version and checksum (the table in the reproducibility appendix)."), todayTable(c, "area-today"), ...historyBlocks(c, "permits-by-year"));
   if (ch) {
     blocks.push(h2("Method"), p("The added homes are computed as:"), { b: "pre", segs: [c.r.q("ans", `${base}/math/equation`)] },
       { b: "table", name: "calculation-chain", caption: ["The calculation chain of the statewide run: each step, its value and its source."], head: ["Step", "Value", "Source"],
@@ -958,6 +1031,9 @@ export function researchPaper(c: Ctx): Doc {
   }
   blocks.push(h2("Robustness and sensitivity"));
   if (ch) {
+    if (ch.sensitivity_measure && !ch.sensitivity_measure.same_as_headline) {
+      blocks.push({ b: "p", cls: "caveat-line", segs: ["Sensitivity covers ", c.r.q("ans", base + "/sensitivity_measure/label"), " only. Its reference is ", c.r.n("ans", base + "/sensitivity_measure/p50"), " homes. The table cannot quantify uncertainty in the whole bill."] });
+    }
     blocks.push({ b: "table", name: "sensitivity", caption: ["Sensitivity (statewide): the median with one assumption pinned at its low and high values, the others varying."], head: ["Assumption", "Evidence", "Low value", "High value", "Median at low", "Median at high", "Swing"],
       rows: ch.assumptions.map((a, j): Seg[][] => [[c.r.q("ans", `${base}/assumptions/${j}/label`)], [a.evidence], [c.r.n("ans", `${base}/assumptions/${j}/low_value`, "sig3")], [c.r.n("ans", `${base}/assumptions/${j}/high_value`, "sig3")],
         [c.r.n("ans", `${base}/assumptions/${j}/result_at_low`)], [c.r.n("ans", `${base}/assumptions/${j}/result_at_high`)], [c.r.n("ans", `${base}/assumptions/${j}/swing`)]]) });
@@ -1020,7 +1096,7 @@ export function billFor(policy: PolicyId, user: Settings): BillPick {
   }
   if (fam === "mm") {
     const u = s.homes_per_lot ?? 6;
-    if (u < 2 || u > 4) return { ok: false, why: "The law package's missing-middle starter bill writes two to four homes per building (from the text of the House bill on duplexes to quadplexes), so no starter text is written for five or six homes per lot. Set homes per lot to 2, 3 or 4 to get the starter bill." };
+    if (u < 2 || u > 4) return { ok: false, why: "The law package's missing-middle starter bill writes two to four homes per building (from the text of the House bill on duplexes to quadplexes), so no starter text is written for five or six homes per lot. Set homes per lot to two, three or four to get the starter bill." };
     const none = s.mm_parking === "none";
     // D-428: the draft is shown with a stored run whose reach matches its text (the law package's threshold check reads it)
     const reach = s.reach_population ?? "statewide";
@@ -1105,7 +1181,7 @@ export function draftLegislation(c: Ctx): Doc {
 
 export function dataDownloads(c: Ctx): Doc {
   return docOf(c, "data", [
-    p(...answerSegs(c)),
+    { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) },
     p("Every chart and table of the other outputs is a CSV on the outputs page (and in the bulk files), with each figure's file and JSON Pointer in a sources column. The tables here are the main ones."),
     fiveYearTable(c, "five-year"), byYearTable(c, "path-by-year"), ...historyBlocks(c, "permits-by-year-all", true), todayTable(c, "area-today"),
   ]);
