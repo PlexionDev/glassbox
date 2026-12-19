@@ -7,7 +7,7 @@ import { DISTRICT_CAVEAT, showDistrictCaveat, chambersPresent, detailFor, differ
 import { formatCount, summarize } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { RangeBar } from "./RangeBar.tsx";
-import { DistrictLabel, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
+import { DistrictLabel, NotAssessedLines, RangeText, useScenarioMechanisms } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS } from "../../lib/scope.ts";
 import { plainCodes } from "../../lib/plain.ts";
@@ -19,6 +19,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
   const [chamber, setChamber] = useState<Chamber>(chambers[0] ?? "house");
   const [sortBy, setSortBy] = useState<string>("district");
   const scenarios = bundle.manifest.scenarios;
+  const mechanisms = useScenarioMechanisms(bundle.manifest.fixture ? null : bundle.manifest.state);
   const diffs = differencesOf(bundle);
   // without a paired difference, two bills still get the plain difference of their medians (labelled as such)
   const medianDiff = diffs.length === 0 && scenarios.length === 2;
@@ -56,7 +57,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
             <h2>{s.bill}</h2>
             <p className="text-small">{s.label}</p>
             {s.stand_in && <p><span className="badge badge-stand-in">{s.stand_in}</span></p>}
-            {sum && !bundle.manifest.fixture && <DistrictLabel id={s.id} />}
+            {sum && !bundle.manifest.fixture && <DistrictLabel id={s.id} mechanisms={mechanisms} />}
             {sum ? <p>State total in {s.unit}: <RangeText s={sum} />.</p> : <p>State total not supplied.</p>}
             <p className="text-small">{s.measure}.{s.run_id ? ` Run ${s.run_id}.` : ""}</p>
             {/* D-4xx (docs lane, judging panel): the command line sits behind a closed toggle, not on the card */}
@@ -118,7 +119,7 @@ export function ChamberView({ bundle }: { bundle: Bundle }) {
                   return (
                     <Fragment key={s.id}>
                       <td className="num">between <span data-path={p && `${p}/p10`} data-run={s.run_id}>{formatCount(st.p10)}</span> and <span data-path={p && `${p}/p90`} data-run={s.run_id}>{formatCount(st.p90)}</span></td>
-                      <td className="num">between <span data-path={p && `${p}/p50`} data-run={s.run_id}>{formatCount(st.p50)}</span></td>
+                      <td className="num"><span data-path={p && `${p}/p50`} data-run={s.run_id}>{formatCount(st.p50)}</span></td>
                       <td><RangeBar lo={st.p10} mid={st.p50} hi={st.p90} max={max} /></td>
                     </Fragment>
                   );

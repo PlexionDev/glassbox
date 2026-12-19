@@ -23,6 +23,7 @@ import { repeatsLabel, resultLabel, splitLabel } from "../../lib/resultLabels.ts
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
 import { KnownFacts } from "./KnownFacts.tsx";
+import { currentLawHeading } from "./labelText.ts";
 
 const MAX = 4;
 
@@ -92,6 +93,7 @@ export function Compare() {
   });
   const toggle = (id: string) => setPicks((ps) => (ps.includes(id) ? ps.filter((p) => p !== id) : ps.length >= MAX ? ps : [...ps, id]));
   const openMath = (c: Choice, label: string, value: string, extra?: MathFocus["extra"]) => setMath({ choice: c, label, value, economy: econ, ...(extra ? { extra } : {}) });
+  const openBaseline: OpenMath = (c, label, value, extra) => setMath({ choice: c, label, value, economy: econ, heading: currentLawHeading(answers?.state ?? stateAbbr), ...(extra ? { extra } : {}) });
   const unknownState = index !== null && !index.states.some((s) => s.abbr === stateAbbr);
 
   return (
@@ -103,7 +105,7 @@ export function Compare() {
         </div>
         <div className="controls">
           <label>State{" "}
-            <select value={stateAbbr} onChange={(e) => setStateAbbr(e.target.value)}>
+            <select value={stateAbbr} onChange={(e) => { setStateAbbr(e.target.value); setPicks([]); }}>
               {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
               {unknownState && <option value={stateAbbr} disabled>Pick a state</option>}
             </select>
@@ -124,7 +126,7 @@ export function Compare() {
         return (
           <section className="panel compare-summary" aria-labelledby="cmp-summary" data-compare-summary="1">
             <h2 id="cmp-summary" className="compare-summary-title">At a glance: added homes over five years, relative to current law, {ECONOMY_LABEL[econ].toLowerCase()} economy</h2>
-            {sameBaseline && reference && <CurrentLaw answers={answers} choice={reference} economy={econ} onShowMath={openMath} />}
+            {sameBaseline && reference && <CurrentLaw answers={answers} choice={reference} economy={econ} onShowMath={openBaseline} />}
             <div className="table-wrap"><table className="data-table compare-summary-table">
               <thead><tr><th scope="col">Bill or reform</th><th scope="col">Read first</th><th scope="col" className="num">Median</th><th scope="col">Range</th></tr></thead>
               <tbody>
@@ -194,7 +196,7 @@ export function Compare() {
                     <ResultLabel label={resultLabel(c, adu)} className="text-small" law={c.already_law} />
                     {c.stand_in && <p><span className="badge badge-stand-in">{c.stand_in}</span></p>}
                     {c.cost_only && <p className="text-small">Cost saving only</p>}
-                    {!sameBaseline && <CurrentLaw answers={answers} choice={c} economy={econ} onShowMath={openMath} />}
+                    {!sameBaseline && <CurrentLaw answers={answers} choice={c} economy={econ} onShowMath={openBaseline} />}
                   </div>
                   <p className="cmp-quantity"><RangeText q={r.five_year} choice={c} what={`${c.label}, additional homes permitted ${periodLabel(answers.forecast_years)}`} onShowMath={showEstimate} />.</p>
                   <RangeBar lo={r.five_year.p10} mid={r.five_year.p50} hi={r.five_year.p90} max={max} wide />

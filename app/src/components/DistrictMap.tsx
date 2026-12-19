@@ -11,7 +11,7 @@ import { formatCount } from "../../lib/stats.ts";
 import { mapColors } from "../theme/map-colors.ts";
 import { MarketContext, MarketContextError, hasMarketContext, usePulse } from "./MarketContext.tsx";
 import { Tabs } from "./Tabs.tsx";
-import { districtMechanism, DistrictLabel, DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
+import { districtMechanism, DistrictLabel, useScenarioMechanisms, DistrictDetailLines, NotAssessedLines, RangeText } from "./DistrictFigure.tsx";
 import { RangesNote } from "./RangesNote.tsx";
 import { REACH_READINGS, uncertainReachText } from "../../lib/scope.ts";
 import { UNIFORM_NOTE } from "../../lib/results.ts";
@@ -50,6 +50,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
   const map = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
+  const mechanisms = useScenarioMechanisms(bundle.manifest.fixture ? null : bundle.manifest.state);
   const membersRec = useMembersRecord(stateAbbr && !bundle.manifest.fixture ? stateAbbr : null);
 
   // D-271: the shading is one bill or a paired difference ("diff:<id>", one bill minus another, draw by draw).
@@ -159,7 +160,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
 
   const sc = scenarios.find((s) => s.id === scenario);
   // The two bills in a paired view can have the same label. Keep it visible once, above the map.
-  const labelled = new Set((diff ? [diff.a, diff.b] : [scenario]).map(districtMechanism));
+  const labelled = new Set((diff ? [diff.a, diff.b] : [scenario]).map((id) => districtMechanism(id, mechanisms)));
   const viewLabel = diff ? diff.label : sc?.bill ?? "";
   const unit = sc?.unit ?? scenarios[0]?.unit ?? "homes";
   const measureLabel = MAP_MEASURES.find((m) => m.id === measure)?.label ?? "";
@@ -187,7 +188,7 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
         </label>
       </div>
 
-      {!bundle.manifest.fixture && [...labelled].map((id) => <DistrictLabel id={id} key={id} />)}
+      {!bundle.manifest.fixture && [...labelled].map((id) => <DistrictLabel id={id} mechanisms={mechanisms} key={id} />)}
       <div className="map-grid">
         {bundle.geometry ? (
           <div>
@@ -221,7 +222,8 @@ export function DistrictMap({ bundle, stateAbbr }: { bundle: Bundle; stateAbbr?:
                     if (dt && !dt.reached) return isUncertain(s.id) ? <p data-reach="uncertain">{head}: {uncertainReachText(s.id)}.</p> : <p>{head}: 0 homes (not reached by the bill).</p>;
                     return (
                       <>
-                        {!bundle.manifest.fixture && !labelled.has(districtMechanism(s.id)) && <DistrictLabel id={s.id} />}
+                        {/* the label again in the district's own panel, before its figure */}
+                        {!bundle.manifest.fixture && <DistrictLabel id={s.id} mechanisms={mechanisms} />}
                         <p>{head}: additional {s.unit} likely to be permitted over five years relative to current law, <RangeText s={st} path={dt ? `${dt.source}/homes_added_five_year` : undefined} run={dt ? s.run_id : undefined} />.{s.run_id && <span className="text-small"> Run {s.run_id}: {s.command}</span>}</p>
                         {dt && <DistrictDetailLines d={dt} runId={s.run_id} caveat={showDistrictCaveat(bundle.manifest)} />}
                       </>

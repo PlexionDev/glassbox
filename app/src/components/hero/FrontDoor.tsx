@@ -60,11 +60,12 @@ import { UploadAvailability, paUploadHref } from "../BillUpload.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
-import { SiteHeader } from "../SiteHeader.tsx";
+import { SITE_LINKS } from "../siteLinks.ts";
 import { fieldMax, heatField, heatGrid, heatSurface, nearZeroOff, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
 
 const BASE = import.meta.env.BASE_URL;
 export { TAGLINE } from "../tagline.ts";
+import { TAGLINE } from "../tagline.ts";
 import { NO_DISTRICTS, UNICAMERAL, levelTabLabel, loadStateMap, type StateLayers } from "./stateMap.ts";
 const US_BOUNDS: [[number, number], [number, number]] = [[-124.8, 21.0], [-66.9, 49.4]];
 /** Front lane (Paul, 2026-12-10: zooming far out showed tiny repeated copies of the country): the map cannot be
@@ -149,6 +150,35 @@ function StateReading({ row, years }: { row: NationalRow; years: string }) {
       <p className="hero-reading">Under current law, about <strong>{formatCount(row.p50)} homes</strong> are likely to be permitted in {row.abbr === "DC" ? "the District of Columbia" : row.name} over five years ({years}), between {formatCount(row.p10)} and {formatCount(row.p90)} {RANGE_CHANCE}.</p>
       <p className="hero-source">From {row.path}, {runWords(row)}.</p>
     </>
+  );
+}
+
+/** Every page of the site, folded under "More" in the control card (the site header is gone from the home page). */
+function MoreLinks({ onOpen }: { onOpen: () => void }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      const d = ref.current;
+      if (!d?.open) return;
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !d.contains(e.target as Node)) {
+        d.open = false;
+        if (e instanceof KeyboardEvent) d.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, []);
+  const q = stateQuery(readParam("state"));
+  return (
+    <details className="hero-links" ref={ref} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) onOpen(); }}>
+      <summary className="hero-btn hero-btn-ghost">More</summary>
+      <nav aria-label="Main" className="hero-links-menu hero-card">
+        <ul>
+          {SITE_LINKS.map(([path, label]) => <li key={path}><a href={`${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </details>
   );
 }
 
@@ -812,7 +842,8 @@ export function FrontDoor() {
     <div className="hero" data-mode={flat ? "flat" : "3d"}>
       <h1 className="visually-hidden">Glassbox Housing: what a housing bill would likely add, by state and district</h1>
       <div ref={topbar} className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
-        <SiteHeader query={stateQuery(sel === "US" ? null : sel)} onOpen={endHold} />
+        {/* Paul (D-453, front lane 2026-12-10): no site top bar on the home map; the logo, and every page under More */}
+        <a className="hero-brand" href={BASE}><span className="hero-logo-icon" aria-hidden="true" /><span className="hero-logo-word" role="img" aria-label="Glassbox, home" /><span className="hero-tagline">{TAGLINE}</span></a>
         <label className="hero-field hero-field-state">
           {/* search lane: the data grade is a small badge beside the label, so the state's name is never clipped */}
           <span className="hero-field-label">State{row?.grade && sel !== "US" && <span className="hero-grade-badge" data-grade={row.grade.grade}>Data grade {row.grade.grade}</span>}</span>
@@ -857,6 +888,7 @@ export function FrontDoor() {
           {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
           {/* bill reader lane: every other state reads a bill's clauses and levers, with no figure (Paul's ruling) */}
           {sel !== "US" && sel !== "PA" && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}bill/?state=${sel}`} data-clause-link={sel}>Read your bill's clauses</a>}
+          <MoreLinks onOpen={endHold} />
         </div>
       </div>
 

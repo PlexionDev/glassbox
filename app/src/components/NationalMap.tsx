@@ -35,8 +35,8 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
   return (
     <>
       <h2 id="nat-reading-title">{row.name}</h2>
-      <p className="nat-outcome">Homes likely to be permitted over five years under current law ({years})
-        <strong><span>Median</span> <Num v={row.p50} row={row} q="p50" /></strong>
+      <p className="nat-outcome">Homes likely to be permitted over five years under current law ({years}):
+        <strong><span>Median</span> <Num v={row.p50} row={row} q="p50" />.</strong>
         Between <Num v={row.p10} row={row} q="p10" /> and <Num v={row.p90} row={row} q="p90" /> {RANGE_CHANCE}.
       </p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>

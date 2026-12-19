@@ -4,19 +4,31 @@
  * them. A district the bill does not reach shows 0 homes (not reached; D-241). Measures the bundle marks not assessed
  * (D-246: the shortage balance) are named with the reason, never shown as a figure.
  */
+import { useMemo } from "react";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
-import { resultLabel } from "../../lib/resultLabels.ts";
+import { districtLabel, mechanismsOf, type Mechanisms } from "./labelText.ts";
+import { useAnswers, useStateIndex } from "./useAnswers.ts";
+import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import { DISTRICT_CAVEAT } from "../../lib/select.ts";
 import type { DistrictDetail, Summary } from "../../lib/contract.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { plainCodes } from "../../lib/plain.ts";
 
-/** District bundles use choice IDs. Display the existing caution for the corresponding reform. */
-export const districtMechanism = (id: string) =>
-  id === "hb2186" || id === "sb1346" ? "adu" : id === "middle" ? "missing_middle" : id;
+export { districtMechanism } from "./labelText.ts";
 
-export function DistrictLabel({ id }: { id: string }) {
-  const label = resultLabel({ mechanism: districtMechanism(id) });
+/** The reform of each district scenario, read from the state's answers.json (named as in the district manifest), so
+ *  any bill gets its reform's label; empty while it loads or for a fixture. */
+export function useScenarioMechanisms(stateName: string | null): Mechanisms {
+  const { index } = useStateIndex();
+  const folder = (stateName && index?.states.find((s) => s.name === stateName)?.folder) || null;
+  const { answers } = useAnswers(folder);
+  return useMemo(() => mechanismsOf(answers?.choices ?? []), [answers]);
+}
+
+/** District bundles use choice IDs: the label is the reform's, with the locked ADU figures, as on the card. */
+export function DistrictLabel({ id, mechanisms }: { id: string; mechanisms: Mechanisms }) {
+  const adu = useLockedAdu();
+  const label = districtLabel(id, mechanisms, adu);
   return label && <p className={`text-small result-label result-label-${label.kind}`} data-result-label={label.kind} data-mechanism={label.mechanism}>{label.text}</p>;
 }
 

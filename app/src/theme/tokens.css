@@ -117,7 +117,7 @@
   /* Home map tokens (front lane, D-4xx; Paul, 2026-12-10: white, not dark blue; light only): a quiet white base, the
    * heat-topo surface's ramp (read at runtime by map-colors.ts) and the hover outline */
   --hero-map-bg: #e3eff0;
-  --hero-map-land: #fffefb;
+  --hero-map-land: #ffffff;
   --hero-map-veil: #f5f6f3;
   --hero-map-state-line: #98a7aa;
   --hero-map-county-line: #c4cdcb;

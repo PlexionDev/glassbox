@@ -11,6 +11,11 @@
   align-items: end; padding: 0 var(--atlas-gutter) 12px; border-radius: 0;
   border-bottom: 1px solid var(--atlas-rule);
 }
+/* D-453: the home map has no site top bar; the logo takes the first column, More sits with the actions */
+@media (min-width: 901px) {
+  .hero .hero-topbar.hero-card { grid-template-columns: auto minmax(150px, .92fr) minmax(190px, 1.9fr) minmax(120px, .72fr) auto; padding-top: 12px; }
+}
+.hero .hero-links > summary { border-radius: 5px; min-height: 37px; padding: 7px 12px; font-size: .87rem; font-weight: 600; display: inline-flex; align-items: center; }
 .hero-topbar .atlas-nav.site-nav {
   grid-column: 1/-1; margin-inline: calc(-1 * var(--atlas-gutter)); width: auto;
 }
@@ -105,7 +110,8 @@
 .hero .hero-flat-cards > .hero-card { border: 1px solid var(--hero-line); border-radius: 6px; }
 .hero .hero-flat-note { font-size: .85rem; line-height: 1.38; }
 @media (max-width: 900px) {
-  .hero .hero-topbar.hero-card { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 6px 10px; padding-bottom: 8px; }
+  .hero .hero-topbar.hero-card { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 6px 10px; padding-bottom: 8px; padding-top: 10px; }
+  .hero .hero-brand { grid-column: 1 / -1; }
   .hero .hero-field-state { grid-column: 1; }
   .hero .hero-field-economy { grid-column: 2; order: 1; }
   .hero .hero-topbar-actions .hero-btn { flex: 1 1 auto; justify-content: center; }

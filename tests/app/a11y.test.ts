@@ -177,14 +177,17 @@ test("from the home page (the 3D map), the guided answer and the workspace every
   // disclosure the keyboard opens (Escape closes it and returns focus); other pages keep the light header (Shell)
   assert.match(src("src", "entries", "home.tsx"), /<Shell siteNav=\{false\}>/);
   assert.match(src("src", "entries", "guided.tsx"), /<Shell>/);
-  // D-561 (UI redesign): one shared header (SiteHeader) on the map page, the workspace and every Shell page; its More
-  // disclosure lists every SITE_LINKS page (Escape closes it and returns focus to its summary)
+  const fd = src("src", "components", "hero", "FrontDoor.tsx");
+  assert.match(fd, /<details className="hero-links"[^\n]*\n\s*<summary className="hero-btn hero-btn-ghost">More<\/summary>\s*<nav aria-label="Main" className="hero-links-menu hero-card">\s*<ul>\s*\{SITE_LINKS\.map/);
+  assert.match(fd, /e\.key === "Escape"/);
+  // D-561 (UI redesign): one shared header (SiteHeader) on the workspace and every Shell page (not the home map, D-453);
+  // its More disclosure lists every SITE_LINKS page (Escape closes it and returns focus to its summary)
   const sh = src("src", "components", "SiteHeader.tsx");
   assert.match(sh, /<details ref=\{menu\} className="atlas-more"[^\n]*\n\s*<summary>More<\/summary>/);
   assert.match(sh, /event\.key !== "Escape"/);
   const grouped = new Set([...sh.matchAll(/\["(?:Explore|Policy|Evidence)", \[([^\]]*)\]\]/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]*)"/g)].map((x) => x[1]!)));
   for (const [path, label] of SITE_LINKS) assert.ok(grouped.has(path), `${label} is under More`);
-  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /<SiteHeader query=/);
+  assert.doesNotMatch(fd, /SiteHeader/, "no site top bar on the home map (D-453)");
   assert.match(src("src", "components", "Shell.tsx"), /\{siteNav && <SiteHeader query=\{q\} \/>\}/);
   assert.match(src("src", "components", "workspace", "Workspace.tsx"), /<SiteHeader query=/);
   assert.match(src("src", "components", "Shell.tsx"), /className="skip-link" href="#main"/);

@@ -23,6 +23,17 @@
 /* Control card (the white nav card across the top) */
 .hero-topbar { position: absolute; z-index: 10; top: 14px; left: 16px; right: 16px;
   display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; padding: 10px 16px; }
+/* The logo lockup (front lane; Paul, 2026-12-10: the tagline sat off axis). The bar logo is one picture, icon and
+ * wordmark side by side (430 x 112 at 2x: icon at x 0 to 161, wordmark at x 176 to 428, its letters at y 24 to 70), so
+ * it is drawn as two crops of the same file: the icon on the left, centred on two lines, and the wordmark with the
+ * tagline under it, their left edges on one line. --lk is the scale (one 2x pixel), so the wordmark's letters are 20px tall. */
+.hero-brand { --lk: 0.4348px; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 9px; row-gap: 4px;
+  align-items: center; justify-items: start; justify-content: start; margin-right: auto; text-decoration: none; color: var(--hero-ink); align-self: center; }
+.hero-logo-icon, .hero-logo-word { display: block;
+  background: image-set(url("./assets/glassbox-logo-bar-1x.png") 1x, url("./assets/glassbox-logo-bar-2x.png") 2x) no-repeat;
+  background-size: calc(430 * var(--lk)) calc(112 * var(--lk)); }
+.hero-logo-icon { grid-row: 1 / span 2; width: calc(162 * var(--lk)); height: calc(108 * var(--lk)); background-position: 0 0; }
+.hero-logo-word { grid-column: 2; align-self: end; width: calc(254 * var(--lk)); height: calc(50 * var(--lk)); background-position: calc(-175 * var(--lk)) calc(-22 * var(--lk)); }
 .hero-field { display: flex; flex-direction: column; gap: 4px; }
 .hero-field-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-muted); }
 .hero-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 15px; color: var(--hero-ink); height: 42px;
@@ -42,6 +53,17 @@
 .hero-btn-ghost { background: #ffffff; color: var(--hero-ink); border-color: var(--hero-line); }
 .hero-btn:hover { filter: brightness(1.08); }
 .hero-topbar-actions { display: flex; gap: 8px; align-items: flex-end; margin-left: auto; }
+/* More: every page of the site (the site header's links), a small menu under the control card */
+.hero-links { position: relative; }
+.hero-links > summary { list-style: none; }
+.hero-links > summary::-webkit-details-marker { display: none; }
+.hero-links > summary::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.hero-links[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.hero-links-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 210px; padding: 8px; border-radius: 14px; background: #ffffff; border: 1px solid var(--hero-line); }
+.hero-links-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hero .hero-links-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--hero-ink); text-decoration: none; font-size: 15px; }
+.hero .hero-links-menu a:hover, .hero .hero-links-menu a:focus-visible { background: var(--hero-cobalt-soft); }
+.hero-links-menu a[aria-current="page"] { font-weight: 600; }
 /* Prompt (national view) and status */
 /* front lane (Paul, 2026-12-10: the cards covered too much of the state): the prompt and the reading card are narrow */
 .hero-prompt { position: absolute; z-index: 6; top: var(--hero-top, 106px); right: 16px; width: min(372px, 28vw); padding: 18px 20px 20px;
@@ -163,6 +185,7 @@
   .hero-topbar { position: relative; top: 0; left: 0; right: 0; border-radius: 0; min-height: 0; padding: 10px 14px 12px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; box-shadow: none; }
   .hero[data-mode="flat"] .hero-topbar { margin: 0; }
+  .hero-brand { grid-column: 1 / -1; order: 0; margin: 2px 0 4px; }
   .hero-field { gap: 3px; min-width: 0; }
   .hero-field-label { font-size: 11.5px; }
   .hero-select { height: 44px; font-size: 16px; padding: 0 34px 0 12px; }
@@ -174,6 +197,7 @@
   .hero-topbar-actions .hero-btn-primary { flex: 1; height: 44px; justify-content: center; }
   /* bill reader lane: other states carry a second button; the row wraps and the Pennsylvania-only line takes a row of its own */
   .hero-topbar-actions { flex-wrap: wrap; }
+  .hero-links > summary { height: 44px; }
   .hero-field-economy { grid-column: 1 / -1; }
   .hero-stage { position: relative; background: #ffffff; }
   .hero-map { position: relative; height: 52svh; min-height: 300px; }
@@ -235,6 +259,7 @@
 .page-main:has(> .hero) { max-width: none; padding: 0; }
 .page-main:has(> .hero) + .site-footer { margin-top: var(--space-4); }
 .hero-dock .hero-toggle button { padding: 7px 6px; letter-spacing: 0.01em; }
+.hero-tagline { grid-column: 2; align-self: start; font-size: 12px; line-height: 1.1; font-weight: 500; letter-spacing: 0; color: var(--hero-muted); margin: 0; white-space: nowrap; }
 .hero-legend-why { font-size: 12px; color: var(--hero-ink-soft); line-height: 1.4; margin: 6px 0 0; }
 .hero-combine-picks { border: 0; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .hero-combine-picks legend { font-weight: 600; color: var(--hero-ink); padding: 0; margin-bottom: 4px; }

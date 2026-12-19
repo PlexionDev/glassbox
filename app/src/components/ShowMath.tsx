@@ -17,6 +17,8 @@ export interface MathFocus {
   economy?: Economy;
   /** The clicked figure's own chain, when it is not the choice's headline (separate lines, pinned assumptions). */
   extra?: { title: string; steps: MathStep[] };
+  /** The dialog's own title when the figure is not the choice's (the current-law comparison on Compare). */
+  heading?: string;
 }
 
 function Steps({ steps }: { steps: MathStep[] }) {
@@ -50,7 +52,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
       {c && run && focus && (
         <>
           <div className="math-header">
-            <h2 id="math-title">Show the math: {c.label}</h2>
+            <h2 id="math-title">Show the math: {focus.heading ?? c.label}</h2>
             <button type="button" className="button" onClick={onClose} autoFocus>Close</button>
           </div>
           <p className="math-focus">You opened <strong>{focus.value}</strong>, the {focus.label}, {answers.state}, run {run.run_id}{focus.economy && focus.economy !== "typical" ? `, ${focus.economy} economy` : ""}.</p>
@@ -67,7 +69,7 @@ export function ShowMath({ answers, focus, onClose }: { answers: AnswersFile; fo
             <>
               <h3>{focus.extra.title}</h3>
               <Steps steps={focus.extra.steps} />
-              <p className="text-note">The headline's calculation follows for context.</p>
+              <p className="text-note">The headline's chain follows for context; this figure is not added to it.</p>
             </>
           )}
           <h3>Equation{focus.extra ? " (headline)" : ""}</h3>

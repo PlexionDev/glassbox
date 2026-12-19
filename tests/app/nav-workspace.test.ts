@@ -21,9 +21,11 @@ test("the site links: the home page (the 3D map, front lane) first, then the pag
   assert.ok(SITE_LINKS.some(([p, l]) => p === "workspace/" && l === "Workspace"));
   const vite = src("vite.config.ts");
   for (const [path] of SITE_LINKS) if (path) assert.ok(vite.includes(`"${path}index.html"`), `${path} is in the build`);
-  // D-561 (UI redesign): the three headers are one shared component that reads SITE_LINKS
+  // D-561 (UI redesign): the Shell pages and the workspace share one header that reads SITE_LINKS; the home map keeps
+  // its own More menu over SITE_LINKS and no top bar (D-453)
   assert.match(src("src", "components", "SiteHeader.tsx"), /new Map<string, string>\(SITE_LINKS\)/);
-  for (const f of [["Shell.tsx"], ["workspace", "Workspace.tsx"], ["hero", "FrontDoor.tsx"]]) assert.match(src("src", "components", ...f), /<SiteHeader query=/, f.join("/"));
+  for (const f of [["Shell.tsx"], ["workspace", "Workspace.tsx"]]) assert.match(src("src", "components", ...f), /<SiteHeader query=/, f.join("/"));
+  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /SITE_LINKS\.map/);
 });
 
 test("the guided answer's link carries the state, the bill or reform and the economy, and the workspace reads them back", () => {
