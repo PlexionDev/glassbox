@@ -8,7 +8,7 @@ dependencies = [
     "polars>=1.30",
     "pyyaml>=6.0",
     "openpyxl>=3.1",
-    "pyshp>=2.3",
+    "pyshp>=3.1.9",
     "pypdf>=6.21.4,<7",  # floor: GHSA advisories fixed in 6.21.0-6.21.4 (D-331)
 ]
 
