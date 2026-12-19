@@ -825,7 +825,7 @@ export function FrontDoor() {
       {sel === "US" && <>
         <p className="hero-prompt-text">Choose a state and a bill to see how many homes it would likely add, and where.</p>
         <p className="hero-prompt-note">Height and color show each state's current-law path per square mile, smoothed between states: the median number of homes likely to be permitted over five years ({years}) with no reform, from its published run at model version {FREEZE.tag}. Each state's range is in its reading.</p>
-        <p className="hero-prompt-note">Tap or click a state on the map, or use the State list. <a href={`${BASE}national/`}>Every state's figures in a table</a>.</p>
+        <p className="hero-prompt-note">Tap or click a state on the map, or use the State list. <a href={`${BASE}national/`}>The figures for 49 states and DC in a table</a>.</p>
       </>}
       {row && sel !== "US" && <StateReading row={row} years={years} />}
       {row && sel !== "US" && pages && !choice && <p className="hero-prompt-text hero-prompt-next">Choose a bill or reform to see what it would add{answers ? ` (${answers.choices.filter((c) => c.kind === "bill").length ? "bills and the contest's benchmark reforms" : "the contest's benchmark reforms"})` : ""}.</p>}

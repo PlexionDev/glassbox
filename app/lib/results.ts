@@ -132,8 +132,8 @@ export function storyLines(o: { policy: string | null; lotsText: string | null; 
     ? `${o.policy} applies to ${o.lotsText} in ${o.area}. How many homes the law allows on them is not a separate output of the model.`
     : `${o.policy}: the run counts added homes only, not the lots it unlocks in ${o.area} as a separate figure.`;
   const two = o.built
-    ? `Factoring in adoption, costs and past reforms, about ${formatCount(o.built[1])} are likely to be built (${formatCount(o.built[0])} to ${formatCount(o.built[2])})${o.kind === "official" ? "" : ", under your assumptions"}.`
-    : "The run reports no likely number built for this area and setting.";
+    ? `Factoring in adoption, costs and past reforms, about ${formatCount(o.built[1])} additional homes are likely to be permitted (${formatCount(o.built[0])} to ${formatCount(o.built[2])})${o.kind === "official" ? "" : ", under your assumptions"}.`
+    : "The run reports no likely number of additional homes permitted for this area and setting.";
   const three = "Options to increase this (grants, tax abatements, the residential code, pre-approved plans) are listed without a figure: none has a response estimate from published evidence and a program cost in the model.";
   return [one, two, three];
 }

@@ -23,6 +23,7 @@ import { parseArgs } from "node:util";
 import type { Economy } from "../lib/answers.ts";
 import { parseLevers } from "../lib/levers.ts";
 import { readLeversSync } from "./levers-read.ts";
+import { parseEvidence } from "../lib/evidence.ts";
 import type { Geo, PolicyId } from "../lib/workspace.ts";
 import { checkDoc, docCsvs, docHtml } from "../lib/outputs/doc.ts";
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, placePath, TRACKED_BILLS, type Bundles, type DocKind, type OutView } from "../lib/outputs/generate.ts";
@@ -42,7 +43,7 @@ export function bundles(geo: Geo): Bundles {
     ws: J("app/public/bundles/pa/workspace.json"), hist: J("app/public/bundles/pa/history.json"), ans: J("app/public/bundles/pa/answers.json"),
     acc: J("app/public/bundles/accuracy.json"), lv: readLeversSync(join(ROOT, "app/public/bundles/pa/levers.json")) as never, bills: J("app/public/bundles/pa/bills.json"),
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
-    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"), figs: J("app/public/bundles/display_figures.json"),
+    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"), figs: J("app/public/bundles/display_figures.json"), ev: parseEvidence(J("app/public/bundles/evidence.json")),
   };
   return { ...base, place: J(placePath(geo)), ...f5For(geo), ...(geo.kind === "house" || geo.kind === "senate" ? { fiscalDistricts: fiscalDistricts() } : {}) };
 }

@@ -399,3 +399,5 @@ html { scroll-padding-top: 150px; }
 .offline-status { margin: 6px 0 0; }
 .offline-status p { font-size: 13px; color: var(--hero-muted); margin: 0; line-height: 1.45; }
 .offline-status-off .offline-line { background: var(--hero-badge-medium-bg); color: var(--hero-ink-soft); border-radius: 10px; padding: 8px 12px; margin: 0 0 4px; font-weight: 600; }
+/* f7/audit item 6: the sensitivity chart's measure, above the chart */
+.ws-chart-heading { font-weight: 600; font-size: 13.5px; margin: 4px 0 6px; }

@@ -134,7 +134,7 @@ test("data grade: the rule in plain words, its thresholds, and each listed state
   assert.equal(thin.layers.find((l) => l.id === "districts")!.status, "yes");
   assert.equal(thin.missing, 3, "no parcels, history and towns held: three of five local inputs not used");
   assert.equal(thin.grade, "C", "district maps and benchmark figures do not lift a thin state's grade");
-  assert.equal(gradeShort(thin), "Data grade C: 2 of 5 kinds of local data");
+  assert.equal(gradeShort(thin), "Data grade C: 2 of 5 kinds of local data used");
   assert.match(basisText(thin), /^uses each county's own permit history and the state's housing laws already in force; does not use eligible lots from county parcel records/);
   // outside Pennsylvania, history and town figures are held for testing, with the plain reason, not called missing
   for (const id of ["history", "towns"]) {

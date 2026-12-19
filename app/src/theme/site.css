@@ -110,6 +110,12 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--hero-cobalt); 
 .compare-grid { gap: var(--space-4); }
 .compare-card { padding: var(--space-4) var(--space-5); }
 .compare-card h2, .compare-card h3 { margin-top: 0; }
+/* f7/audit item 9: the medians in the first screen */
+.compare-summary { padding: var(--space-3) var(--space-4); margin-block: var(--space-3); }
+.compare-summary-title { font-size: 1.05rem; margin: 0 0 var(--space-2); }
+.compare-summary-table { font-size: 0.875rem; }
+.compare-summary-table th, .compare-summary-table td { padding-block: 4px; vertical-align: top; }
+.compare-summary > p { margin: var(--space-2) 0 0; }
 .range-bar-wide, .range-bar { color: var(--hero-cobalt); }
 
 /* Tables */

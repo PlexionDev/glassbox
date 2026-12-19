@@ -216,7 +216,7 @@ export function headingSlug(heading: string): string {
 }
 
 /** The repository the stable links point into, at the frozen model's tag. */
-export const REPO = "https://github.com/PlexionDev/permit";
+export const REPO = "https://github.com/PlexionDev/glassbox";
 export function repoLink(tag: string, path: string, anchor?: string): string {
   return `${REPO}/blob/${tag}/${path}${anchor ? `#${anchor}` : ""}`;
 }

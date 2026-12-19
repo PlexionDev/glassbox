@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { Economy } from "../../../lib/answers.ts";
 import { fetchReader } from "../../../lib/loader.ts";
 import { scenarioFor } from "../../../lib/fiscal.ts";
+import { parseEvidence } from "../../../lib/evidence.ts";
 import { loadLevers, parseLevers } from "../../../lib/levers.ts";
 import { checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
 import { chartImageFor, DOC_KINDS, f5Paths, generate, makeCtx, TRACKED_BILLS, type Bundles, type DocKind, type F5Docs, type OutView } from "../../../lib/outputs/generate.ts";
@@ -51,7 +52,7 @@ function savePng(name: string, svg: string) {
 const SRC_FILES: Record<string, (g: Geo) => string> = {
   ws: () => "bundles/pa/workspace.json", hist: () => "bundles/pa/history.json", ans: () => "bundles/pa/answers.json", acc: () => "bundles/accuracy.json",
   lv: () => "bundles/pa/levers.json", bills: () => "bundles/pa/bills.json", place: (g) => `bundles/pa/${placeFile(g)}`, stplace: () => "bundles/pa/places/state/42.json",
-  fiscal: () => "bundles/pa/fiscal.json", pair: () => "bundles/pa/districts/draws.json",
+  fiscal: () => "bundles/pa/fiscal.json", pair: () => "bundles/pa/districts/draws.json", ev: () => "bundles/evidence.json",
 };
 /** One line per bundle the document reads, at the first figure it reads there (the run behind it follows from the bundle's keys). */
 function docSourceLines(figs: { src: string; ptr: string }[], g: Geo): string[] {
@@ -77,9 +78,9 @@ export function OutputsPage() {
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
-    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json"), r.json("display_figures.json").catch(() => null)])
-      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs]) => {
-        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs } as Base);
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json"), r.json("display_figures.json").catch(() => null), r.json("evidence.json").then(parseEvidence).catch(() => null)])
+      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev]) => {
+        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev } as Base);
         const key = view.geo.kind === "house" || view.geo.kind === "senate" ? scenarioFor(fiscal as never, view.policy)?.key : null;
         if (key) pa(`fiscal_districts/${key}.json`).then((x) => setFd({ [key]: x })).catch(() => setFd(null)); else setFd(null);
       }).catch((e: unknown) => setErr(String(e)));

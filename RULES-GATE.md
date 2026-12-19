@@ -5,7 +5,7 @@
 ---
 
 ## 1. Current state (as of Oct 14, 2026)
-- Repo **PlexionDev/permit** exists and is **PRIVATE** (verified: anonymous access returns 404).
+- Repo **PlexionDev/glassbox** exists and is **PRIVATE** (verified: anonymous access returns 404).
 - Created with GitHub's **importer** from the official starter `theturnout/housing-challenge-starter-template` (Apache-2.0). It is **not a fork** (forks of public repos can't be private). Organizers' commit history is preserved — keep it; it shows where our original work begins.
 - Contents from the starter: `.github/` workflows, `data/`, `docs/` templates (Model & Assumptions Overview, Policy Scenario Comparison, Data Provenance, Disclosures), `examples/command-contract`, `.env.example`, `.gitignore`, `LICENSE`, `NOTICE`, `README.md`, `SECURITY.md`, `SUBMISSION_CHECKLIST.md`.
 - **Read the starter's own `README.md`, `SUBMISSION_CHECKLIST.md`, `docs/*`, `data/*` and `examples/command-contract` before writing code. Where they conflict with anything we wrote, the organizers' files and the Official Rules win.**
@@ -13,14 +13,14 @@
 ## 2. Locations
 | What | Where |
 |---|---|
-| Repository | `<projects folder>/permit` (clone of PlexionDev/permit) |
+| Repository | `<projects folder>/permit` (clone of PlexionDev/glassbox) |
 | Private notes + reference docs (never in the repo) | `<projects folder>/permit-private/` |
 | Kickoff zip | `~/Downloads/permit-kickoff/` → move `private/*` to `<projects folder>/permit-private/`; copy `repo/CLAUDE.md` and this file into the repo root |
 
 ## 3. Session-start routine (every session)
 1. `git status` clean; on a feature branch, never commit straight to `main` for non-trivial work.
 2. Re-read §5 (disqualifiers) — 30 seconds.
-3. Confirm repo is still private: `gh repo view PlexionDev/permit --json visibility` → `PRIVATE`.
+3. Confirm repo is still private: `gh repo view PlexionDev/glassbox --json visibility` → `PRIVATE`.
 4. Pull the starter upstream for rule/template updates: `git fetch https://github.com/theturnout/housing-challenge-starter-template main` and review changes to docs/checklists (organizers update them).
 
 ---

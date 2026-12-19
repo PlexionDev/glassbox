@@ -58,10 +58,10 @@ test("Philadelphia and Pittsburgh: a question for counsel, as the rest of the si
     const sb = all(id, "sb1346", "en");
     assert.match(sb, /is a question for counsel/);
     assert.match(sb, /reads the bill as not covering .*so it counts no homes here\. That is a reading, not a settled zero\./);
-    assert.doesNotMatch(sb, /New homes likely built in (Philadelphia|Pittsburgh)/, "no settled town figure under SB 1346");
+    assert.doesNotMatch(sb, /Additional homes likely permitted in (Philadelphia|Pittsburgh)/, "no settled town figure under SB 1346");
     const hb = all(id, "hb2186", "en");
     assert.match(hb, /question for counsel[\s\S]*reads the bill as covering/);
-    assert.match(hb, /New homes likely built in/);
+    assert.match(hb, /Additional homes likely permitted in/);
     assert.match(all(id, "sb1346", "es"), /pregunta para los abogados/);
   }
   // the senator's check: a Philadelphia address under SB 1346
@@ -80,7 +80,7 @@ test("the cards' caution label, the range wording and the died line go with the 
   const en = view(ABINGTON, "hb2186", "en");
   const lines = en.sections.flatMap((s) => s.lines);
   const label = lines.findIndex((l) => l.kind === "label");
-  const fig = lines.findIndex((l) => l.kind === "figure" && /New homes likely built/.test(l.text));
+  const fig = lines.findIndex((l) => l.kind === "figure" && /Additional homes likely permitted/.test(l.text));
   assert.ok(label >= 0 && label < fig, "label before the number");
   assert.equal(lines[label]!.text, resultLabel(answers.choices.find((c) => c.id === "hb2186")!, adu)!.text);
   assert.ok(lines.some((l) => l.text.includes(RANGE_CHANCE)));

@@ -30,7 +30,7 @@ function uncertainReason(o: Official, bill: string, left: string[]): string {
   if (lots && lots.p50 > 0) {
     line += ` If counsel reads it the other way, about ${formatCount(lots.p50)} lots here would be eligible (between ${formatCount(lots.p10)} and ${formatCount(lots.p90)})`;
     line += fits ? `, and about ${formatCount(fits.p50)} of them have room for an added home (between ${formatCount(fits.p10)} and ${formatCount(fits.p90)}).` : ".";
-    line += " The published run does not estimate how many homes would be built within five years under that reading.";
+    line += " The published run does not estimate how many additional homes would be permitted within five years under that reading.";
   }
   return line;
 }

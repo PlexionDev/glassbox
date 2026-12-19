@@ -9,6 +9,8 @@ import { fetchReader } from "../../lib/loader.ts";
 import { diedLine } from "./hero/rulings.ts";
 import { hearingBrief, publicLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
 import { paint, pdfBytes, pngSize } from "../../lib/onePage.ts";
+import { heldOutLine } from "../../lib/evidence.ts";
+import { useEvidenceFile } from "./workspace/RangeContext.tsx";
 
 function save(name: string, blob: Blob) {
   const url = URL.createObjectURL(blob);
@@ -41,7 +43,9 @@ const here = () => publicLink(import.meta.env.VITE_PUBLIC_URL as string | undefi
 export function ShareCard({ input, className }: { input: Omit<ShareInput, "made" | "link"> & { link?: string }; className?: string }) {
   const [note, setNote] = useState<string | null>(null);
   const billStatus = useBillStatus(input);
-  const build = () => shareCard({ ...input, billStatus, link: input.link ?? here(), made: new Date() });
+  const evFile = useEvidenceFile();
+  const evidence = input.evidence ?? heldOutLine(evFile);
+  const build = () => shareCard({ ...input, billStatus, evidence, link: input.link ?? here(), made: new Date() });
   const page = build();
   if (!page) return null;
   const name = shareFileName(input);
@@ -52,7 +56,7 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
     setNote("Saved a one-page PDF of this card.");
   };
   const brief = () => {
-    const p = hearingBrief({ ...input, billStatus, link: input.link ?? here(), made: new Date() });
+    const p = hearingBrief({ ...input, billStatus, evidence, link: input.link ?? here(), made: new Date() });
     if (!p) return;
     save(`${name}-hearing-brief.pdf`, new Blob([pdfBytes(p) as BlobPart], { type: "application/pdf" }));
     setNote("Saved a one-page hearing brief with three likely questions.");

@@ -260,7 +260,7 @@ test("every area kind shows the four stages with plain labels, ranges, step rows
           assert.deepEqual(st.map((x) => x.id), ["unlocked", "fits", "pencils", "built"]);
           assert.equal(st[0]!.label, "Homes the bill allows");
           assert.equal(st[1]!.label, "Homes that fit on the land");
-          assert.equal(st[3]!.label, "Homes likely to be built in five years");
+          assert.equal(st[3]!.label, "Additional homes likely permitted in five years");
           assert.equal(st[1]!.rows.length, 6);
           assert.deepEqual(st[1]!.rows.map((r) => r.name), ["deed rules", "room on the lot", "flood zone", "historic district review", "sewer", "protected land"]);
           for (const r of st[1]!.rows.filter((x) => x.applies)) assert.ok(r.basis.length > 0 && /\brange [\d,]+ to [\d,]+/.test(r.text), `${areaPath(a)} ${r.id}`);

@@ -40,7 +40,7 @@ export function NotCovered({ abbr, page, covered, hrefFor, children, stateData =
   return (
     <section className="panel panel-availability" aria-labelledby="availability-title" data-availability={abbr}>
       <H id="availability-title">{name ? `${title}: ${page.charAt(0).toLowerCase()}${page.slice(1)} is not built for it` : `${title} is not a state on this site`}</H>
-      <p>{page} is available for {andList(covered.map((c) => c.name))}.{name ? <> For {name}, see its statewide answer on the <a href={`${BASE}?state=${abbr}`}>3D map</a> and its row on the <a href={`${BASE}national/?show=${abbr}`}>national map</a>{stateData ? <>; <a href={`${BASE}states/`}>state data</a> has the states with a full data page</> : null}.</> : <> Every state's current-law path is on the <a href={`${BASE}national/`}>national map</a>.</>}</p>
+      <p>{page} is available for {andList(covered.map((c) => c.name))}.{name ? <> For {name}, see its statewide answer on the <a href={`${BASE}?state=${abbr}`}>3D map</a> and its row on the <a href={`${BASE}national/?show=${abbr}`}>national map</a>{stateData ? <>; <a href={`${BASE}states/`}>state data</a> has the states with a full data page</> : null}.</> : <> The current-law path for 49 states and DC is on the <a href={`${BASE}national/`}>national map</a>.</>}</p>
       <p>Open {page.charAt(0).toLowerCase()}{page.slice(1)} for{" "}
         {covered.map((c, i) => <span key={c.abbr}>{i > 0 ? (i === covered.length - 1 ? " or " : ", ") : ""}<a href={hrefFor(c.abbr)}>{c.name}</a></span>)}.
       </p>

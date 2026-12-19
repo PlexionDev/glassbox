@@ -2,7 +2,7 @@
 import { OtherEstimates } from "./OtherEstimates.tsx";
 import { otherEstimates } from "../../lib/otherEstimates.ts";
 import { useEffect, useMemo, useState } from "react";
-import { CYCLE_BIAS, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
+import { CYCLE_BIAS, economyCompareNote, ECONOMIES, ECONOMY_FRAMING, ECONOMY_LABEL, formatChance, odds, periodLabel, showsOdds, reproduceLine, whyLine, zoningLine, TOD_LAND_PRICE, type Choice, type Economy } from "../../lib/answers.ts";
 import { plainCodes } from "../../lib/plain.ts";
 import { formatCount } from "../../lib/stats.ts";
 import { AboutLabels } from "./AboutLabels.tsx";
@@ -19,7 +19,8 @@ import { menuName } from "../../lib/coverage.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit } from "../../lib/knownFacts.ts";
-import { repeatsLabel, resultLabel } from "../../lib/resultLabels.ts";
+import { repeatsLabel, resultLabel, splitLabel } from "../../lib/resultLabels.ts";
+import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { ResultLabel, carriesHeldOut, lawFolds } from "./ResultLabel.tsx";
 import { KnownFacts } from "./KnownFacts.tsx";
 
@@ -70,7 +71,38 @@ export function Compare() {
           </select>
         </label>
       </div>
-      <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${plainCodes(answers.economy_note)}` : ""}{econ !== "typical" ? " Under expansion and downturn the current-law comparison moves for every card; ranges that do not depend on it (ADU, missing middle and transit-oriented today) stay as under typical, and the others move with it (statewide ranges under these economies were not checked against the back-test and are likely too narrow). Separate lines and the sensitivity panel are from the typical economy." : ""}</p>
+      {answers && chosen.length >= 2 && (() => {
+        // f7/audit item 9: the medians in the first screen. Current law, then each pick in one row: ADU first, the rest
+        // in the order picked (never ranked by size, so transit is never shown as the largest).
+        const rows = [...chosen.filter((c) => c.mechanism === "adu"), ...chosen.filter((c) => c.mechanism !== "adu")];
+        const base = chosen.map((c) => c.conditions[econ]?.baseline_five_year).find((q) => !!q);
+        const between = (q: { p10: number; p90: number }) => `between ${formatCount(q.p10)} and ${formatCount(q.p90)} ${RANGE_CHANCE}`;
+        return (
+          <section className="panel compare-summary" aria-labelledby="cmp-summary" data-compare-summary="1">
+            <h2 id="cmp-summary" className="compare-summary-title">At a glance: added homes over five years, relative to current law, {ECONOMY_LABEL[econ].toLowerCase()} economy</h2>
+            <div className="table-wrap"><table className="data-table compare-summary-table">
+              <thead><tr><th scope="col">Bill or reform</th><th scope="col">Read first</th><th scope="col" className="num">Median</th><th scope="col">Range</th></tr></thead>
+              <tbody>
+                {base && <tr data-row="current-law"><th scope="row">Current law (the baseline): homes permitted</th><td>Not a reform: the path every row is measured against.</td><td className="num">{formatCount(base.p50)}</td><td>{between(base)}</td></tr>}
+                {rows.map((c) => {
+                  const l = resultLabel(c, adu);
+                  const q = c.conditions[econ]?.five_year;
+                  return (
+                    <tr key={c.id} data-row={c.id} data-mechanism={c.mechanism}>
+                      <th scope="row">{c.label}</th>
+                      <td data-summary-label={l?.kind ?? "none"}>{l ? (l.kind === "likely_high" ? splitLabel(l.text)[0] : l.text) : ""}</td>
+                      {c.not_available || !q ? <td colSpan={2}>{c.not_available ?? "No result under this economy."}</td>
+                        : <><td className="num">{formatCount(q.p50)}</td><td>{between(q)}</td></>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table></div>
+            <p className="text-small">Rows are not ranked. Each card below gives the full label, the odds, the drivers and the limits.</p>
+          </section>
+        );
+      })()}
+      <p className="text-note">{ECONOMY_FRAMING} {CYCLE_BIAS}{answers ? ` ${plainCodes(answers.economy_note)}` : ""}{econ !== "typical" && answers ? <span data-economy-note={econ}> {economyCompareNote(chosen.length ? chosen : answers.choices, econ)}</span> : null}</p>
       {error && <p role="alert" className="panel panel-error">{error}</p>}
       {unknownState && index && <NotCovered abbr={stateAbbr.toUpperCase()} page="The comparison of bills and reforms" covered={index.states} hrefFor={(a) => `${import.meta.env.BASE_URL}compare/?state=${a}`} />}
       {answers && (

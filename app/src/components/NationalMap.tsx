@@ -38,7 +38,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       <p>Homes likely to be permitted over five years under current law ({years}): range <Num v={row.p10} row={row} q="p10" /> to <Num v={row.p90} row={row} q="p90" /> (median <Num v={row.p50} row={row} q="p50" />) homes.</p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
-      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the grade is set</a>.</p>}
+      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
         : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
@@ -116,7 +116,7 @@ export function NationalMap() {
             {rows.map((r) => <option key={r.abbr} value={r.abbr}>{r.name}{r.coverage ? ` (${r.coverage.label.toLowerCase()}${r.grade ? `, data grade ${r.grade.grade}` : ""})` : index ? " (not yet)" : ""}</option>)}
           </select>
         </label>
-        <a href="#nat-table">Skip to the table of every state</a>
+        <a href="#nat-table">Skip to the table of 49 states and DC</a>
       </div>
 
       <div className="nat-grid">
@@ -156,7 +156,7 @@ export function NationalMap() {
               <figcaption className="text-small">Alaska and Hawaii are drawn in the lower left, not to scale or position. Tap or click a state, pick one from the State list, or move with the arrow keys.</figcaption>
             </figure>
           ) : geoError
-            ? <p className="notice">The state shapes could not be loaded, so the map is not drawn. Every state's figures are in the table below.</p>
+            ? <p className="notice">The state shapes could not be loaded, so the map is not drawn. The figures for 49 states and DC are in the table below.</p>
             : <p aria-live="polite">Loading the map.</p>}
         </div>
         <aside className="panel nat-reading" aria-live="polite" aria-labelledby="nat-reading-title">
@@ -175,7 +175,7 @@ export function NationalMap() {
 
       <div className="table-wrap" id="nat-table" tabIndex={-1}>
         <table className="data-table nat-table">
-          <caption>Every state, in homes: homes likely to be permitted over five years under current law, {years}, with the run file each figure is read from</caption>
+          <caption>49 states and DC, in homes: homes likely to be permitted over five years under current law, {years}, with the run file each figure is read from</caption>
           <thead>
             <tr><th scope="col">State</th><th scope="col" className="num">Median</th><th scope="col">Range</th><th scope="col" className="nat-shade-col">Map shade</th></tr>
           </thead>

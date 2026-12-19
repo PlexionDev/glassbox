@@ -5,7 +5,7 @@
  * What: for every municipality in the funnel index (app/public/bundles/pa/funnel_geo/index.json areas.municipality) and
  *       each Pennsylvania bill with a funnel (HB 2186, SB 1346, HB 2185), copies from that municipality's own funnel file
  *       (bundles/pa/funnel_geo/municipality/<id>.json, bills.<bill>.settings.official) its reach, the lots where the
- *       bill allows homes (unlocked.lots), the lots with room for them (fits.lots) and the homes likely to be built over
+ *       bill allows homes (unlocked.lots), the lots with room for them (fits.lots) and the homes likely permitted over
  *       five years (likely_built.homes), each as stored (P10, P50, P90). The county's own figure comes from the county
  *       funnel file the same way. Nothing is computed or rounded here; the page rounds for display and says so.
  *       ZIP codes: the Census 2020 ZCTA to county relationship rows for Pennsylvania (data/sample/
@@ -27,7 +27,7 @@ export interface TownFigures {
   lots: Trio | null;
   /** Of those, lots with room for the homes at the bill's setbacks and with no other barrier (fits.lots). */
   room: Trio | null;
-  /** Homes likely to be built over five years, relative to current law (likely_built.homes). */
+  /** Additional homes likely permitted over five years, relative to current law (likely_built.homes). */
   homes: Trio | null;
   /** Under the "uncertain" reach: whether the run counts the town's homes (covered) or leaves them out (excluded). */
   reading?: "covered" | "excluded";

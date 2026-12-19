@@ -24,6 +24,32 @@ export const ECONOMY_FRAMING = "Compares policies under a chosen economy; it doe
 /** The plain cycle-bias disclosure shown next to the economy choice (CLAUDE.md §7 item 2, D-168). */
 export const CYCLE_BIAS = "The baseline ran high in the 2005 to 2009 bust and low in the 2010s expansion.";
 
+const ECON_KIND: Record<string, string> = { adu: "ADU", missing_middle: "missing middle", tod: "transit-oriented", parking: "parking", fees: "fee" };
+/**
+ * f7/audit item 1 (outside reviewer): what the comparison's ranges do under expansion or downturn, said from the cards'
+ * own numbers. A card whose condition block is marked same_as_typical stays as under typical; one with a stress label
+ * takes the economy's stress path; the rest move with the current-law comparison. Each group says which way its medians
+ * went against typical, read from the figures, so the words never say "as under typical" where the numbers moved.
+ */
+export function economyCompareNote(choices: Choice[], e: Economy): string {
+  if (e === "typical") return "";
+  const cards = choices.filter((c) => !c.not_available && c.conditions[e] && c.conditions.typical);
+  const same = cards.filter((c) => c.conditions[e]!.same_as_typical);
+  const stress = cards.filter((c) => !c.conditions[e]!.same_as_typical && c.conditions[e]!.stress_label);
+  const follow = cards.filter((c) => !same.includes(c) && !stress.includes(c));
+  const kinds = (cs: Choice[]) => { const k = [...new Set(cs.map((c) => ECON_KIND[c.mechanism] ?? lowerFirst(c.label)))]; return k.length < 2 ? k.join("") : `${k.slice(0, -1).join(", ")} and ${k[k.length - 1]}`; };
+  const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+  const way = (cs: Choice[]) => cs.every((c) => c.conditions[e]!.five_year.p50 < c.conditions.typical!.five_year.p50) ? "lower than"
+    : cs.every((c) => c.conditions[e]!.five_year.p50 > c.conditions.typical!.five_year.p50) ? "higher than" : "different from";
+  const econ = ECONOMY_LABEL[e].toLowerCase();
+  const out = [`Under ${econ} the current-law comparison moves for every card.`];
+  if (same.length) out.push(`${cap(kinds(same))} ranges stay as under typical: they do not read the current-law comparison, and nothing in this economy changes their inputs.`);
+  if (stress.length) out.push(`${cap(kinds(stress))} ranges do not read the current-law comparison either, but they take a separate ${econ} stress path (a stress assumption, not a fitted relationship), so they are ${way(stress)} under typical.`);
+  if (follow.length) out.push(`${cap(kinds(follow))} ranges move with the current-law comparison, so they are ${way(follow)} under typical.`);
+  out.push("Statewide ranges under this economy were not checked against the back-test and are likely too narrow. Separate lines and the sensitivity panel are from the typical economy.");
+  return out.join(" ");
+}
+
 export interface Quant {
   p10: number;
   p50: number;
@@ -480,6 +506,27 @@ export function derivedSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] 
     ...oddsSteps,
     { label: "What the data line rests on", value: plainReason(c.confidence_inputs.data.reason), source: `${rules.confidence.data.ledger_file}; run JSON eligible_lots.counties[].confidence` },
     { label: "What the track record line rests on", value: plainReason(c.confidence_inputs.validation.reason), source: rules.confidence.validation.file },
+  ];
+}
+
+/**
+ * f7/audit item 2 (outside reviewer): under expansion or downturn, the trace leads with the selected economy's own
+ * figures: its quantiles as the run file holds them, the field they are read from, and how each is rounded for the
+ * screen, so a reader gets from the raw value to the shown figure without the typical economy's chain.
+ */
+export function economyTraceSteps(a: AnswersFile, c: Choice, e: Economy): MathStep[] {
+  const r = c.conditions[e];
+  if (e === "typical" || !r) return [];
+  const i = a.choices.indexOf(c);
+  const econ = ECONOMY_LABEL[e].toLowerCase();
+  const base = `bundles/${a.state_abbr.toLowerCase()}/answers.json#/choices/${i}/conditions/${e}`;
+  const runField = r.same_as_typical ? "increment_vs_baseline.five_year_total (the typical result, reused: this reform does not move with the economy)" : `economy_conditions.conditions.${e}.increments_five_year.${c.scenario}`;
+  const shown = (q: Quant) => [["10th percentile", q.p10], ["median", q.p50], ["90th percentile", q.p90]].map(([w, v]) => `${w} ${formatWhole(v as number)}, shown as ${formatCount(v as number)}`).join("; ");
+  return [
+    { label: `Result under the ${econ} economy: added homes over five years, relative to current law (raw, as the run file holds it)`, value: shown(r.five_year), source: `${base}/five_year, from the run JSON ${runField}` },
+    { label: `Current law under the ${econ} economy (raw)`, value: shown(r.baseline_five_year), source: `${base}/baseline_five_year, from the run JSON economy_conditions.conditions.${e}.baseline_five_year` },
+    { label: "Rounding from raw to shown", value: "home counts under 1,000 to the nearest 10, under 100,000 to the nearest 100, above that to three significant figures (the rounding rule under About these labels)", source: "app/lib/stats.ts roundHomes" },
+    ...(r.stress_label ? [{ label: `What the ${econ} economy changes for this reform`, value: r.stress_label, source: `${base}/stress_label` }] : []),
   ];
 }
 

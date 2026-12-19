@@ -2,7 +2,7 @@
  * The funnel card (docs/GLASSBOX-DASHBOARD-SPEC.md Section 8.2; F5-FUNNEL-PLAN.md sections 1 to 3; D-392), read-only:
  * for the area in scope, or a municipality picked inside it, the four stages Homes the bill allows (Unlocked), Homes
  * that fit on the land (Fits, with its step rows and basis labels), Homes that pay to build (Pencils, or the observed
- * stand-in under coordinator ruling 4) and Homes likely to be built in five years, each with its median and 80% range
+ * stand-in under coordinator ruling 4) and Additional homes likely permitted in five years, each with its median and range
  * and its exact source on hover and in the sources view, then the area's Five Lenses strip.
  * Every string shown comes from lib/funnel.ts funnelView and lensView; every number is read from the per-area bundles
  * (bundles/pa/funnel_geo, pencils, lenses) or the workspace extract. The legacy card is removed (D-395); an area whose

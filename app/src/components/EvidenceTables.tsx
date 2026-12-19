@@ -26,7 +26,7 @@ export function LeverCard({ lv }: { lv: Lever }) {
       <div className="table-wrap">
         <table className="data-table">
           <caption>Studies behind this lever</caption>
-          <thead><tr><th scope="col">Study</th><th scope="col">Place and years</th><th scope="col">Design</th><th scope="col">Comparison group</th><th scope="col">Measured effect</th><th scope="col">Range</th><th scope="col">How it carries to a new place</th><th scope="col">Grade</th></tr></thead>
+          <thead><tr><th scope="col">Study</th><th scope="col">Place and years</th><th scope="col">Design</th><th scope="col">Comparison group</th><th scope="col">Measured effect</th><th scope="col">Range</th><th scope="col">How it carries to a new place</th><th scope="col">Evidence grade</th></tr></thead>
           <tbody>
             {lv.studies.map((s) => (
               <tr key={s.study_id} data-src={`${s.source_file}#${s.study_id}`}>
