@@ -1,6 +1,8 @@
 /** Publication, dated forecast record and retrospective replay share a release snapshot. */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
+import type { Exhibit } from "../../lib/economicEvidence.ts";
+import { formatCount } from "../../lib/stats.ts";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { TrendReview, type TrendData } from "./TrendReview.tsx";
 
@@ -120,8 +122,14 @@ function LocalComparison({ region }: { region: Region }) {
   </details>;
 }
 
-function NationalResults({ data }: { data: National }) {
-  const [state, pick] = useState("PA");
+function NationalResults({ data, borrowed }: { data: National; borrowed: Exhibit["borrowed"] }) {
+  const [state, pick] = useState(() => {
+    const requested = new URLSearchParams(location.search).get("state")?.toUpperCase();
+    return data.states.find(s => s.abbr === requested)?.abbr ?? "PA";
+  });
+  const ks = data.states.find(s => s.abbr === "KS");
+  const wa = data.states.find(s => s.abbr === "WA");
+  const site = import.meta.env.BASE_URL;
   const r = data.states.find(s => s.abbr === state)!;
   const total = r.q.baseline;
   const m = data.matches;
@@ -134,10 +142,28 @@ function NationalResults({ data }: { data: National }) {
       <h2>What could change in each state?</h2>
       <label className="ee-choose">State or DC
         <select value={state} onChange={e => pick(e.target.value)}>
-          {data.states.map(s => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          {data.states.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).map(s => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
         </select>
       </label>
     </div>
+    {ks?.q.adu && wa && <details className="ee-input-case" open={state === "KS" || state === "WA"}>
+      <summary>How does Glassbox work without local parcel counts?</summary>
+      <p>Consider the same question in two states. What if each single-family lot could have one detached accessory home with no extra parking? We chose these states because their records differ.</p>
+      <div className="ee-input-pair" data-src="bundles/index.json#/states">
+        <div>
+          <h3>Kansas</h3>
+          <p>Glassbox uses permit histories from {n(ks.counties)} of 105 counties. This run uses no direct parcel counts. Glassbox estimates eligible lots from Census housing counts and ratios from places with parcel records.</p>
+          <a href={site + "states/?state=KS"}>Inspect Kansas inputs</a>
+        </div>
+        <div>
+          <h3>Washington</h3>
+          <p>Parcel records supply eligible lot counts in 25 of {n(wa.counties)} counties. Glassbox estimates the rest. Parts of Washington already allow two accessory homes. This scenario misses that overlap and likely overstates the change.</p>
+          <a href={site + "states/?state=WA"}>Inspect Washington inputs</a>
+        </div>
+      </div>
+      <p data-src={ks.run_id}><strong>Kansas · Likely high.</strong> The median is {formatCount(ks.q.adu[1])} additional homes permitted over five years, between {formatCount(ks.q.adu[0])} and {formatCount(ks.q.adu[2])} {RANGE_CHANCE}. <a href={site + "workspace/?state=KS&policy=adu#ws-map-title"}>See all {n(ks.districts)} Kansas districts</a>.</p>
+      <p data-src={borrowed.source}><strong>Which input is worth checking?</strong> Glassbox uses California permit data to estimate how much project returns vary in Kansas. Holding it fixed at five different values narrowed the simulated range by about {Math.round(100 * borrowed.measured_reduction)}% in the reruns. This tells staff where better data might help. It cannot establish the effect of passing the law. <a href={site + "data-value/"}>Review the sensitivity test</a>.</p>
+    </details>}
     <p className="ee-deck" aria-live="polite">Under current law, Glassbox estimates <strong>{band(total)} homes permitted</strong> in {r.name} from 2027 to 2031 {RANGE_CHANCE}. The median is {n(total[1])}. Permits are authorizations. Some homes may never be built.</p>
     <div className="ee-split">
       <div>
@@ -181,7 +207,7 @@ function NationalResults({ data }: { data: National }) {
   </>;
 }
 
-export function CurrentChecks({ national, model }: { national: boolean; model: string }) {
+export function CurrentChecks({ national, model, borrowed }: { national: boolean; model: string; borrowed: Exhibit["borrowed"] }) {
   const [state, set] = useState<Checks | "error">();
   useEffect(() => {
     let active = true;
@@ -192,5 +218,5 @@ export function CurrentChecks({ national, model }: { national: boolean; model: s
   }, [model]);
   if (!state) return <p role="status">Loading model checks.</p>;
   if (state === "error") return <p role="alert">These records are missing or out of date. The original tables follow below.</p>;
-  return <div data-src="current_checks.json">{national ? <NationalResults data={state.national} /> : <TrendReview f={state} />}</div>;
+  return <div data-src="current_checks.json">{national ? <NationalResults data={state.national} borrowed={borrowed} /> : <TrendReview f={state} />}</div>;
 }

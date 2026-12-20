@@ -22,15 +22,16 @@ import { namedCodes } from "../../../lib/plain.ts";
 import { revealRank } from "./rankScroll.ts";
 const CHORO = ["ws-choro-0", "ws-choro-1", "ws-choro-2", "ws-choro-3", "ws-choro-4"];
 
-export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeasure, focus, rows, selId, onPickArea, places, placeKey, onPickPlace, context, caveats, source, levelNote, focusName }: {
+export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeasure, focus, rows, selId, onPickArea, places, placeKey, onPickPlace, context, caveats, source, levelNote, focusName, currentOnly, localDistrict, unranked, actions }: {
   geo: WsGeo; areas: GFC; levels: MapLevel[]; level: MapLevel; onLevel: (l: MapLevel) => void;
   measure: Measure; onMeasure: (m: Measure) => void; focus: StateAbbr; focusName?: string; rows: AreaRow[]; selId: string | null;
   onPickArea: (id: string) => void; places: Place[]; placeKey: string; onPickPlace: (p: Place) => void;
   /** What the figures are: policy, economy, period. */
+  currentOnly: boolean; localDistrict: boolean; unranked: boolean; actions: React.ReactNode;
   context: string; caveats: CaveatSet | null; source: string; levelNote: string | null;
 }) {
   const cls = useMemo(() => classify(rows, fixedBreaks(focus, level, measure)), [rows, focus, level, measure]);
-  const ranked = useMemo(() => rankRows(rows), [rows]);
+  const ranked = useMemo(() => unranked ? rows.slice().sort((a,b) => a.name.localeCompare(b.name, "en", {numeric: true})) : rankRows(rows), [rows, unranked]);
   const rankList = useRef<HTMLDivElement>(null);
   const selectedRow = useRef<HTMLTableRowElement>(null);
   const selectedIndex = ranked.findIndex(r => r.id === selId);
@@ -55,7 +56,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
       observer.disconnect();
       chapter?.removeEventListener("toggle", sync);
     };
-  }, [focus, level, measure, selId, selectedIndex]);
+  }, [focus, level, measure, selId, selectedIndex, unranked]);
   const pickArea = (id: string) => {
     if (id === selId) revealSelection();
     onPickArea(id);
@@ -132,7 +133,7 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
     else if (e.key === "Home") { e.preventDefault(); focusOption(0); }
     else if (e.key === "End") { e.preventDefault(); focusOption(Infinity); }
   };
-  const mapLabel = `Map of ${level === "states" ? "the 50 states and DC" : `${focus === "PA" ? "Pennsylvania" : focusName ?? focus} ${levelLabel.toLowerCase()}`}, shaded by ${m.short.toLowerCase()}${sel ? `; ${sel.name} outlined` : ""}. The same figures are in the ranked list, and every area can be chosen from the place list.`;
+  const mapLabel = `Map of ${level === "states" ? "the 50 states and DC" : `${focus === "PA" ? "Pennsylvania" : focusName ?? focus} ${levelLabel.toLowerCase()}`}, shaded by ${m.short.toLowerCase()}${sel ? `; ${sel.name} outlined` : ""}. The same figures are in the area list, and every area can be chosen from the place list.`;
 
   return (
     <div className="ws-scope">
@@ -143,15 +144,16 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
             <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => onLevel(l.id)}>{l.label}</button>
           ))}
         </fieldset>
-        <label className="ws-field ws-field-wide"><span>Shade and rank by</span>
+        <label className="ws-field ws-field-wide"><span>{unranked ? "Shade by" : "Shade and rank by"}</span>
           <select value={measure} onChange={(e) => onMeasure(e.target.value as Measure)}>
-            {MEASURES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+            {MEASURES.map((x) => <option key={x.id} value={x.id} disabled={(currentOnly && x.id !== "current") || (localDistrict && x.id === "share")}>{x.label}</option>)}
           </select>
         </label>
       </div>
       <p className="ws-sub">{context}</p>
       {levelNote && <p className="ws-note">{levelNote}</p>}
 
+      <div className="ws-map-actions">{actions}</div>
       <div className="ws-scope-cols">
         <div className="ws-scope-mapcol">
           <WorkspaceMap geo={geo} areas={areas} level={level} focus={focus} selId={selId} classes={cls.classOf} onPick={pickArea} label={mapLabel} />
@@ -197,16 +199,16 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
             <h3 className="ws-h3" id="ws-rank-title">{levelLabel} by {m.short.toLowerCase()}</h3>
             <span className="ws-rank-count" role="status" aria-atomic="true">
               {sel && <span className="visually-hidden">{sel.name}. </span>}
-              {sel && sel.value !== null ? `Rank ${selectedIndex + 1} of ${ranked.length}` : `${ranked.length} areas`}
+              {!unranked && sel && sel.value !== null ? `Rank ${selectedIndex + 1} of ${ranked.length}` : `${ranked.length} areas`}
             </span>
           </div>
           <div className="ws-rank-wrap" ref={rankList}>
             <table className="ws-rank-table" aria-labelledby="ws-rank-title">
-              <thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">{share ? "Share" : "Median"}</th><th scope="col">Range (P10 to P90)</th></tr></thead>
+              <thead><tr>{!unranked && <th scope="col">#</th>}<th scope="col">Area</th><th scope="col">{share ? "Share" : "Median"}</th><th scope="col">Range (P10 to P90)</th></tr></thead>
               <tbody>
                 {ranked.map((r, i) => (
                   <tr key={r.id} ref={r.id === selId ? selectedRow : null} className={r.id === selId ? "ws-rank-sel" : undefined} aria-current={r.id === selId ? "true" : undefined}>
-                    <td>{r.value === null ? "" : i + 1}</td>
+                    {!unranked && <td>{r.value === null ? "" : i + 1}</td>}
                     <th scope="row"><button type="button" className="ws-linkish"
                       tabIndex={i === Math.max(0, selectedIndex) ? 0 : -1}
                       onKeyDown={e => moveRank(e, i)} onClick={() => pickArea(r.id)}>{r.name}</button></th>
@@ -217,7 +219,8 @@ export function ScopePanel({ geo, areas, levels, level, onLevel, measure, onMeas
               </tbody>
             </table>
           </div>
-          {measure !== "current" && <p className="ws-note" data-uniform="rank">Ranks follow the medians; where two areas' ranges overlap, their order is not settled. The note under the map says why places differ.</p>}
+          {unranked && <p className="ws-note">Areas are listed by name. These scenarios are not ranked.</p>}
+          {!unranked && measure !== "current" && <p className="ws-note" data-uniform="rank">Ranks follow the medians; where two areas' ranges overlap, their order is not settled. The note under the map says why places differ.</p>}
           {share && <p className="ws-note">Share change: the added-homes median over the current-path median (display arithmetic on two published medians). The runs carry no range for the share, so none is shown.</p>}
           <p className="ws-note">Use the arrow keys to browse and Enter to select. Hover over a figure for its source.</p>
           <PanelSources panel="ranked" lines={[`Source: ${source}`]} />

@@ -10,6 +10,7 @@ import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
 import { freezeFrom } from "./lib/freeze.ts";
+import { districtBaselines } from "./scripts/district-baselines.ts";
 import { dataDate, offline } from "./scripts/offline-plugin.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -98,6 +99,7 @@ export default defineConfig({
   // and the current model version from the regeneration record (validation/regeneration_record.json), for lib/freeze.ts
   define: {
     __GLASSBOX_PAGES__: JSON.stringify(pages),
+    __GLASSBOX_DISTRICT_BASELINES__: JSON.stringify(districtBaselines(join(root, "public", "bundles"))),
     __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),
     __GLASSBOX_FREEZE__: JSON.stringify(freezeFrom(JSON.parse(readFileSync(join(root, "..", "validation", "regeneration_record.json"), "utf8")))),
     // the offline copy's data date on screen: the newest data read date of Pennsylvania's published runs

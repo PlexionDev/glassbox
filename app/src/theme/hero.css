@@ -291,3 +291,6 @@
 .hero-panel .hero-known .known-fact { display: block; }
 .hero-panel .hero-known .known-fact dt { display: inline; color: var(--hero-ink); }
 .hero-panel .hero-known .known-fact dd { display: inline; margin: 0 0 0 4px; }
+.hero-example { margin: 18px 0; padding: 16px 0; border-block: 1px solid var(--hero-line); }
+.hero-example .hero-prompt-next { margin: 0; }
+.hero-example .hero-btn { width: 100%; height: auto; min-height: 42px; padding: 9px 12px; margin-top: 12px; justify-content: center; white-space: normal; }

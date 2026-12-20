@@ -168,6 +168,7 @@ export function FrontDoor() {
   const [holding, setHolding] = useState(() => !readParam("state") && !readParam("bill"));
   const holdTimer = useRef(0);
   const [choiceId, setChoiceId] = useState<string | null>(() => readParam("bill"));
+  const [switchNote, setSwitchNote] = useState<string | null>(null);
   // judging panel ("put the answer first"): a first visit with nothing in the address lands in Pennsylvania with its
   // first bill chosen, so the card opens on one plain sentence for that bill with its range; any choice ends this
   const autoBill = useRef(!readParam("state") && !readParam("bill"));
@@ -235,10 +236,12 @@ export function FrontDoor() {
   const years = hero ? yearsWords(hero.forecast_years) : "";
   // the states with their own pages come from the site index (bundles/index.json); the fixed list only until it is read
   const pages = sel !== "US" && (stateIndex ? statesWithPages(stateIndex).includes(sel) : hasPages(sel));
-  const { answers: answersRaw } = useAnswers(pages ? sel.toLowerCase() : null);
+  const { answers: answersRaw, error: answersError } = useAnswers(pages ? sel.toLowerCase() : null);
   const answers: AnswersFile | null = answersRaw && answersRaw.state_abbr === sel ? answersRaw : null;
   const choices: Choice[] = answers?.choices ?? [];
   const choice = choices.find((c) => c.id === choiceId) ?? null;
+  const example = choices.find(c => c.id === (sel === "PA" ? "hb2186" : "adu") &&
+    c.kind === (sel === "PA" ? "bill" : "reform") && !c.not_available && c.conditions[economy]?.five_year);
   const menu = leadFirst(choices);
   useEffect(() => {
     if (!pages || sel !== "PA" || billsFile?.abbr === sel) return;
@@ -261,7 +264,8 @@ export function FrontDoor() {
     let live = true;
     // Commit the two files together so a shared district never flashes a county result.
     const pa = sel === "PA" ? fetchReader(`${BASE}bundles/pa`).json("workspace.json").catch(() => null) : null;
-    Promise.all([loadDistricts(sel).catch(() => null), pa]).then(([bundle, workspace]) => {
+    const local = NO_DISTRICTS.has(sel) ? null : loadDistricts(sel).catch(() => null);
+    Promise.all([local, pa]).then(([bundle, workspace]) => {
       if (live) setDistricts({ abbr: sel, bundle, workspace: workspace as WorkspaceFile | null });
     });
     return () => { live = false; };
@@ -271,7 +275,7 @@ export function FrontDoor() {
   // front lane: any other state's county and district shapes, from its own map file, loaded only when it is chosen
   const [stateMap, setStateMap] = useState<{ abbr: string; layers: StateLayers | null } | null>(null);
   useEffect(() => {
-    if (sel === "US" || sel === "PA" || !geo) return;
+    if (sel === "US" || sel === "PA" || NO_DISTRICTS.has(sel) || !geo) return;
     let live = true;
     // Alaska and Hawaii are moved into the national map's insets, as their outlines in hero/geo.json are
     void loadStateMap(sel, BASE, geo.insets).then((layers) => live && setStateMap({ abbr: sel, layers }));
@@ -369,7 +373,8 @@ export function FrontDoor() {
   const answer = choice && answers ? heroAnswer(answers, choice, econ, backtests(figs), lockedAdu) : null;
   const levelLabel = LEVELS.find((l) => l.id === level)!;
   const anyAbove = drawable && [...areas!.figures.values()].some((f) => f.q && f.q.p50 > 0);
-  const areaNote = !choice ? null
+  const areaNote = !choice || NO_DISTRICTS.has(sel) ? null
+    : choice.not_available ? "No estimate for this reform. Choose another reform to see local results."
     : !levels.length ? `${answers?.state ?? ""} has no district shapes in the committed outputs, so the map shows the state and the card gives the statewide answer.`
     : areas?.gap ?? (drawable && !anyAbove
       ? `No ${levelLabel.one}'s median is above 0 homes for ${choiceName(choice)}, so the map stays flat; the statewide answer is in the card and Find a ${levelLabel.one} lists every range.`
@@ -382,7 +387,7 @@ export function FrontDoor() {
   } : null;
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked && level === levelWanted ? areas?.figures.get(picked) ?? null : null;
-  const localView = !!(picked && pickedName && choice && level === levelWanted);
+  const localView = !!(picked && pickedName && choice && !choice.not_available && level === levelWanted);
   const detailHref = localView && picked && (pickedFig || sel === "PA") && (sel === "PA" || level !== "counties") && full.kind === "workspace"
     ? full.href.replace("geo=state", "geo=" + encodeURIComponent((level === "counties" ? "county" : level) + ":" + picked))
     : null;
@@ -775,7 +780,16 @@ export function FrontDoor() {
     return () => { m.off("mousemove", move); m.off("click", click); m.off("mouseout", leave); };
   });
 
-  const choose = (abbr: string) => { endHold(); autoBill.current = false; setSel(abbr); setChoiceId(null); setTip(null); setPicked(null); };
+  const choose = (abbr: string) => { endHold(); autoBill.current = false;
+    const scenarios = stateIndex?.states.find(s => s.abbr === abbr)?.coverage?.scenarios;
+    // PA publishes its ADU and parking scenarios as individual bills. Never exchange a bill for a benchmark.
+    const benchmark = choice?.kind === "reform" && !choice.not_available ? choice : null;
+    const carry = benchmark && scenarios?.with_figures.includes(benchmark.id)
+      && !(abbr === "PA" && (benchmark.id === "adu" || benchmark.id === "parking"));
+    const missing = scenarios?.missing.find(m => m.id === benchmark?.id);
+    setSwitchNote(benchmark && missing ? `${choiceName(benchmark)}. ${missing.reason}.` : null);
+    setSel(abbr); setChoiceId(carry && benchmark ? benchmark.id : null); setTip(null); setPicked(null);
+  };
   const pickArea = (id: string) => {
     const m = map.current;
     const p = points[level].get(id);
@@ -917,6 +931,9 @@ export function FrontDoor() {
   const card = (
     <section className="hero-prompt hero-card" data-shown={flat ? true : !(panelShown && answer) && !status} aria-labelledby="hero-card-title">
       <h2 className="hero-kicker" id="hero-card-title">{sel === "US" ? "Start with a state" : stateName}</h2>
+      {choice?.not_available && <p className="hero-prompt-text hero-prompt-next" role="status" data-not-available="figure">{choiceName(choice)}. {choice.not_available}.</p>}
+      {switchNote && !choice && <p className="hero-prompt-text hero-prompt-next" role="status">{switchNote}</p>}
+      {answersError && <p className="hero-prompt-text hero-prompt-next" role="alert">The reform estimates could not load. Reload the page to try again.</p>}
       {heldBack && <p className="hero-prompt-text" role="status" data-held-back={heldBack.abbr}>{heldBack.reason} Every other state and DC is in the State list.</p>}
       {sel === "US" && <>
         <p className="hero-prompt-text">Choose a state and a bill to see how many homes it would likely add, and where.</p>
@@ -924,7 +941,19 @@ export function FrontDoor() {
         <p className="hero-prompt-note">Tap or click a state on the map, or use the State list. <a href={`${BASE}national/`}>The figures for 49 states and DC in a table</a>.</p>
       </>}
       {row && sel !== "US" && <StateReading row={row} years={years} />}
-      {row && sel !== "US" && pages && !choice && <p className="hero-prompt-text hero-prompt-next">Choose a bill or reform to see what it would add{answers ? ` (${answers.choices.filter((c) => c.kind === "bill").length ? "bills and the contest's benchmark reforms" : "the contest's benchmark reforms"})` : ""}.</p>}
+      {row && pages && (!choice || choice.not_available) && example && (
+        <div className="hero-example">
+          <p className="hero-prompt-text hero-prompt-next">What if more homeowners could add an accessory dwelling unit?</p>
+          <p className="hero-prompt-note">{example.kind === "bill"
+            ? diedLine(billsFile?.abbr === sel ? billsFile.data : null, watch, sel, example.id) ?? "HB 2186 is modeled as a proposal."
+            : "The ADU benchmark is a hypothetical reform."} <strong>Likely high.</strong> The model may overstate the increase.</p>
+          <button type="button" className="hero-btn hero-btn-primary" onClick={() => {
+            endHold(); autoBill.current = false; billPicked.current = true; setSwitchNote(null); setChoiceId(example.id);
+          }}>{example.kind === "bill" ? "Explore HB 2186" : "Explore the ADU benchmark"}</button>
+          <p className="hero-prompt-note">{pickedName ? `See the estimate for ${pickedName}, or ` : "Or "}choose another option under Bill or reform.</p>
+        </div>
+      )}
+      {row && pages && !choice && !example && !answersError && <p className="hero-prompt-text hero-prompt-next">{answers ? "Choose a bill or reform to see what it would add." : "Loading reform estimates…"}</p>}
       {row && sel !== "US" && !pages && <p className="hero-prompt-note">Bill and reform results are on this site for {withPages.map(nameOf).join(", ").replace(/, ([^,]*)$/, " and $1")}. For {stateName}, this is its current-law path; Full result opens it on the national map.</p>}
       {!answer && uploadNote}
       {loadError && <p className="hero-prompt-note" role="alert">Some of the map's files could not be read ({loadError}).</p>}
@@ -951,7 +980,7 @@ export function FrontDoor() {
         <label className="hero-field hero-field-bill">
           <span className="hero-field-label">Bill or reform</span>
           <select className={`hero-select${choice ? " hero-select-active" : ""}`} value={choice?.id ?? ""} disabled={!answers}
-            onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); billPicked.current = !!e.target.value; }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
+            onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); billPicked.current = !!e.target.value; setSwitchNote(null); }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
             <option value="">{answers ? "Choose a bill or reform" : pickerNote ?? "Loading"}</option>
             {menu.lead.length > 0 && <optgroup label="Accessory dwelling unit bills">
               {menu.lead.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
@@ -960,7 +989,7 @@ export function FrontDoor() {
               {menu.scenarios.filter((c) => c.kind === "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
             </optgroup>}
             <optgroup label="Benchmark reforms, shown as scenarios">
-              {menu.scenarios.filter((c) => c.kind !== "bill").map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+              {menu.scenarios.filter((c) => c.kind !== "bill").map((b) => <option key={b.id} value={b.id}>{b.label}{b.not_available ? " (unavailable)" : ""}</option>)}
             </optgroup>
           </select>
           {pickerNote && <span className="visually-hidden" id="hero-bill-note">{pickerNote}.</span>}
@@ -987,7 +1016,6 @@ export function FrontDoor() {
           <p className="hero-flat-note" role="status">{flat}</p>
           <div className="hero-flat-cards">
             {card}
-            {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
             {localPanel ?? (<HeroPanel answer={answer} shown={!!answer} onHow={() => setHow(true)} onFind={null} findLabel="" ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={<>{shareState && answer ? <><ShareCard input={shareState} /><PermitScope answers={shareState.answers} choice={shareState.choice} /><ReporterQuestions input={shareState} /></> : null}{uploadNote}</>} />)}
           </div>
           <div className="hero-flat-map">
@@ -1011,7 +1039,6 @@ export function FrontDoor() {
           )}
           {card}
           <div className="hero-status" data-shown={!!status} aria-live="polite">{status ?? ""}</div>
-          {choice?.not_available && <p className="hero-flat-note" role="status" data-not-available="figure">{choiceName(choice)}: {choice.not_available}</p>}
           {localPanel ?? (<HeroPanel answer={answer} shown={panelShown} onHow={() => setHow(true)} onFind={drawable ? () => setFind(true) : null} findLabel={`Find a ${levelLabel.one}`} ctx={ctx} coverage={coverageLine(scorecard)} billStatus={died} share={<>{shareState && answer ? <><ShareCard input={shareState} /><PermitScope answers={shareState.answers} choice={shareState.choice} /><ReporterQuestions input={shareState} /></> : null}{uploadNote}</>} />)}
           {sel !== "US" && levels.length > 0 && <div className="hero-map-tools">
             <button type="button" className="hero-place-search" aria-haspopup="dialog" onClick={() => { endHold(); setFind(true); }}>
@@ -1037,7 +1064,7 @@ export function FrontDoor() {
                   <p>{legendLine}</p>
                   {levelWhy && level === levelAsked && <p>{levelWhy}</p>}
                 </details></>
-                : !choice && pages ? <p className="hero-legend-line">Choose a bill or reform to raise the map by its added homes.</p>
+                : !choice && pages && !NO_DISTRICTS.has(sel) ? <p className="hero-legend-line">Choose a bill or reform to see additional homes by {levelLabel.one}.</p>
                 : !choice && levels.length ? <p className="hero-legend-line">Point at an area for its name; the card gives the statewide answer.</p> : null}
               {notYet && <p className="hero-legend-note" data-not-yet={sel}>{notYet}</p>}
               {NO_DISTRICTS.has(sel) && membersRec && membersRec !== "failed" && <StateMembers f={membersRec} noDistrictMap heading={`Represented on the Council of the ${stateName.replace(/^the /i, "")} by`} />}

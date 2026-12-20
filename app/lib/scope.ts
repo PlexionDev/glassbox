@@ -176,14 +176,20 @@ const andWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0,
  * A state's districts from its district bundle (added homes, typical economy, the benchmarks the bundle carries).
  * New Hampshire first; D-535: any state but Pennsylvania (st names its folder and its name on screen).
  */
-export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, economy: Economy, measure: Measure, st: { abbr: string; name: string } = { abbr: "NH", name: "New Hampshire" }): AreaRow[] {
+export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, economy: Economy, measure: Measure, st: { abbr: string; name: string } = { abbr: "NH", name: "New Hampshire" },
+  currentFor?: (id: string) => { q: Q; src: string } | null): AreaRow[] {
   const ids = Object.keys(b.draws.districts[chamber] ?? {}).sort((x, y) => x.localeCompare(y, "en", { numeric: true }));
   const scen = b.manifest.scenarios.map((s) => s.id);
   const carried = `the ${andWords(b.manifest.scenarios.map((s) => s.label.replace(/ benchmark$/, "")))} benchmarks`;
   return ids.map((id) => {
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber} district ${id}`;
     const src = `bundles/${st.abbr.toLowerCase()}/districts/draws.json#/districts/${chamber}/${id}`;
-    if (measure !== "added") return na(id, name, `no figure: the ${st.name} district bundle carries added homes only, no current path by district`, src);
+    if (measure === "current") {
+      const current = economy === "typical" ? currentFor?.(id) : null;
+      return current ? fromQ(id, name, current.q, current.src)
+        : na(id, name, economy === "typical" ? "No published district estimate" : "District estimates use the typical economy only");
+    }
+    if (measure === "share") return na(id, name, "Choose added homes or homes under current law for district estimates", src);
     if (policy === "current") return { ...na(id, name, "choose a benchmark to see added homes", src), label: "no benchmark chosen" };
     if (!scen.includes(policy)) return na(id, name, `no figure: the ${st.name} district bundle covers ${carried} only`, src);
     if (economy !== "typical") return na(id, name, `no figure: ${st.name} district figures are for the typical economy only`, src);
@@ -309,7 +315,7 @@ export function searchPlaces(all: Place[], query: string): Place[] {
  * scopes every panel). Shown on screen under each panel and tested (tests/app/scope.test.ts).
  */
 export interface PanelSources { timeline: string; results: string; funnel: string; levers: string; outputs: string; map: string }
-export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { nhChoiceIndex?: number; name?: string } = {}): PanelSources {
+export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { nhChoiceIndex?: number; name?: string; districtSource?: string } = {}): PanelSources {
   if (state !== "PA") {
     // New Hampshire first; D-535: every other state from its answer and district bundles the same way
     const ci = opts.nhChoiceIndex ?? -1;
@@ -317,15 +323,15 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
     const name = opts.name ?? (state === "NH" ? "New Hampshire" : state);
     const district = geo.kind === "house" || geo.kind === "senate";
     const base = district ? `bundles/${f}/districts/draws.json#/districts/${geo.kind}/${geo.id}` : `bundles/${f}/answers.json#`;
-    const results = district ? `${base}/${policy}` : policy === "current" ? `${base}/context/baseline_five_year` : `${base}/choices/${ci}/conditions/${economy}/five_year`;
+    const results = district ? (policy === "current" ? opts.districtSource ?? NOT_AVAILABLE : `${base}/${policy}`) : policy === "current" ? `${base}/context/baseline_five_year` : `${base}/choices/${ci}/conditions/${economy}/five_year`;
     return {
       timeline: `${NOT_AVAILABLE}: permit history by year is shown for Pennsylvania only; ${name}'s permit records include outcomes held back for future tests of the model (${district ? `${geo.kind} district ${geo.id}` : "state"})`,
       results,
       funnel: state === "NH" ? `bundles/nh/pencils/${district && geo.id ? `${geo.kind}/${geo.id}` : "state/33"}.json (the observed Pencils measure; the other funnel stages are built for Pennsylvania)`
         : `${NOT_AVAILABLE}: the funnel is built for Pennsylvania (${name}: ${district ? `${geo.kind} district ${geo.id}` : "state"})`,
-      levers: policy === "current" ? `${base} (current law)` : results,
+      levers: policy === "current" ? `${results} (current law)` : results,
       outputs: `${results} (figures for download)`,
-      map: district ? `bundles/${f}/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : `bundles/hero.json#/baselines (${name} in scope)`,
+      map: district ? policy === "current" ? results : `bundles/${f}/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : `bundles/hero.json#/baselines (${name} in scope)`,
     };
   }
   const base = geo.kind === "state" || !geo.id ? "/state" : geo.kind === "county" ? `/counties/${geo.id}` : `/districts/${geo.kind}/${geo.id}`;

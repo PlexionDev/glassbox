@@ -174,7 +174,7 @@ export function StatePanels() {
               <td>{l.in_trend}</td>
             </tr>)}</tbody>
           </table></div>}
-          <BaselineLawsPanel abbr={abbr} />
+          {entry?.grade?.layers.some(l => l.id === "law_ledger" && l.status === "yes") ? <BaselineLawsPanel key={abbr} abbr={abbr} /> : entry?.grade && <p className="step-note">Glassbox has no separate inventory of state housing laws here. Check existing requirements before interpreting a reform estimate.</p>}
           <h3>Counties</h3>
           <div className="table-wrap"><table className="data-table">
             <caption>{allCounties ? `All ${counties.length} counties` : `The ${shown.length} counties with the most homes`}, five years, current law</caption>

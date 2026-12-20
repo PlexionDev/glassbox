@@ -130,6 +130,8 @@ html { scroll-padding-top: 150px; }
 .ws-seg legend { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hero-muted); margin-bottom: 5px; padding: 0; }
 .ws-seg button { font: inherit; font-size: 13.5px; border: 1px solid var(--hero-line); background: var(--hero-card); color: var(--hero-ink-soft); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
 .ws-seg button[aria-pressed="true"] { background: var(--hero-primary); color: var(--hero-primary-fg); border-color: var(--hero-primary); }
+.ws-map-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.ws-map-actions:not(:empty) { margin-bottom: 12px; }
 .ws-scope-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
 .ws-scope-mapcol { min-width: 0; }
 .ws-choro-legend { margin-top: 8px; font-size: 12.5px; color: var(--hero-ink-soft); }
@@ -158,7 +160,7 @@ html { scroll-padding-top: 150px; }
 .ws-rank-table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .ws-rank-table th, .ws-rank-table td { border-bottom: 1px solid var(--hero-line); padding: 5px 8px; text-align: right; vertical-align: top; }
 .ws-rank-table thead th { position: sticky; z-index: 1; top: 0; background: var(--hero-card); font-weight: 600; color: var(--hero-ink-soft); }
-.ws-rank-table th[scope="row"], .ws-rank-table thead th:nth-child(2) { text-align: left; font-weight: 400; }
+.ws-rank-table th[scope="row"], .ws-rank-table thead th:nth-last-child(3) { text-align: left; font-weight: 400; }
 .ws-rank-table td:last-child { color: var(--hero-muted); }
 .ws-rank-sel { background: var(--ws-row-sel); }
 .ws-rank-sel td:first-child { box-shadow: inset 3px 0 var(--atlas-plum); color: var(--atlas-plum); font-weight: 700; }

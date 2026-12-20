@@ -275,6 +275,6 @@ export function EconomicEvidence({ evidence }: { evidence: EvidenceFile }) {
       !f ? <p role="status">Loading comparison records.</p> :
       active === 0 ? <Scores f={f} evidence={evidence} /> : active === 1 ? <CityCoverage r={f.reach} /> :
       active === 2 ? <Sensitivity bills={f.bills} ks={f.borrowed} /> :
-      active === 3 || active === 4 ? <CurrentChecks national={active === 4} model={f.model_code_sha256} /> : <Replication f={f} />}
+      active === 3 || active === 4 ? <CurrentChecks borrowed={f.borrowed} national={active === 4} model={f.model_code_sha256} /> : <Replication f={f} />}
   </section>;
 }
