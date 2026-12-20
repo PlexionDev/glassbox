@@ -15,9 +15,11 @@ import re
 import subprocess
 from pathlib import Path
 
+import polars as pl
 import pytest
 import yaml
 
+from pipeline.run import built_from_fixtures
 from tools import replication_archive as R
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -135,9 +137,41 @@ def test_wording_rules(name):
         assert not re.search(r"\b[DER]-\d", text), f"{name}: no decision or experiment codes in documents"
 
 
+def _fixture_holdout_state(coverage, window):
+    if coverage.get("56", 0) >= window:
+        return "56"
+    assert coverage.get("42", 0) >= window, "the offline hold-out check needs a complete permit history"
+    return "42"
+
+
+def test_fixture_holdout_state_prefers_a_full_wyoming_history():
+    assert _fixture_holdout_state({"56": 15, "42": 26}, 15) == "56"
+    assert _fixture_holdout_state({"42": 26}, 15) == "42"
+    with pytest.raises(AssertionError, match="complete permit history"):
+        _fixture_holdout_state({"56": 5, "42": 5}, 15)
+
+
 def test_a_run_without_the_hold_out_list_stops_and_names_the_input(tmp_path):
+    # The test-only CI job runs before make data. Build the normal offline
+    # inputs privately in that case, without depending on a previous test.
+    data, data_args = R.DATA, []
+    if not (data / "permits_county_annual.parquet").is_file():
+        data = tmp_path / "fixture-data" / "processed"
+        subprocess.run(["uv", "run", "--frozen", "python", "-m", "pipeline.run", "--fixtures", "--data-dir", str(data.parent)],
+                       cwd=ROOT, check=True, timeout=600)
+        data_args = ["--data-dir", str(data)]
+    state = "56"
+    if built_from_fixtures("permits_county_annual", data.parent):
+        # The committed sample covers PA but omits WY. With a verified
+        # fixture, select a state that reaches the same missing-input guard.
+        rows = pl.read_parquet(data / "permits_county_annual.parquet", columns=["state_fips", "year"])
+        coverage = dict(rows.group_by("state_fips").agg(pl.col("year").n_unique()).iter_rows())
+        params = yaml.safe_load((ROOT / "assumptions/baseline.yaml").read_text())["parameters"]
+        window = next(p["value"] for p in params if p["id"] == "fit_window_years")
+        state = _fixture_holdout_state(coverage, window)
     env = {**os.environ, R.HOLDOUT_ENV: str(tmp_path / "absent.json")}
-    r = subprocess.run(["node", "cli/run.ts", "--state", "56", "--sensitivity", "skip", "--out-dir", str(tmp_path)], cwd=ROOT, env=env,
+    r = subprocess.run(["node", "cli/run.ts", "--state", state, *data_args, "--sensitivity", "skip",
+                        "--out-dir", str(tmp_path)], cwd=ROOT, env=env,
                        capture_output=True, text=True, timeout=600)
     assert r.returncode != 0
     assert "ADU uptake hold-out list is missing" in r.stderr and R.HOLDOUT_ENV in r.stderr

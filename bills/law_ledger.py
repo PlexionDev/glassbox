@@ -372,9 +372,14 @@ def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: lis
     withheld = SOURCES / f"{stem}_excerpt_{law_id}_w.txt"
     has_words = not pages and raw.exists() and bool(_strategy_words(raw.read_text()))
     drop = withheld.exists() or bool(has_words and quotes and _strategy_words(lines_excerpt(raw.read_text(), quote_windows(raw.read_text(), quotes))))
-    if not pages and (long_text or has_words or drop) and quotes and law_id:
+    # A short act can contain an excluded word *outside* the quoted lines. Then the
+    # repository holds a plain excerpt, and a clean checkout cannot scan the original.
+    excerpt = SOURCES / f"{stem}_excerpt_{law_id}.txt"
+    saved_excerpt = (not pages and not long_text and not drop and not raw.exists()
+                     and not (SOURCES / f"{stem}.txt").exists() and excerpt.is_file())
+    if not pages and (long_text or has_words or drop or saved_excerpt) and quotes and law_id:
         # The lines around the quotes, numbered as in the full text; rebuilt from the fetched copy wherever present.
-        dest = withheld if drop else SOURCES / f"{stem}_excerpt_{law_id}.txt"
+        dest = withheld if drop else excerpt
         if raw.exists():
             full = raw.read_text()
             if sha256_text(full) != t["text_sha256"]:
@@ -387,6 +392,14 @@ def _state_text_record(abbr: str, ref: str, pages: list[int] | None, quotes: lis
             if not dest.exists():
                 dest.write_text(ex)
         body = dest.read_text()
+        if saved_excerpt:
+            # Require the reviewed source's path and both fingerprints. A file name
+            # alone must never authorize substituting an excerpt for a missing act.
+            laws = json.loads((LEDGER / f"{abbr}.json").read_text())["laws"]
+            source = next((law["source"] for law in laws if law["id"] == law_id), {})
+            if (source.get("text_path") != str(dest.relative_to(ROOT)) or source.get("text_sha256") != sha256_text(body)
+                    or source.get("full_text_sha256") != t["text_sha256"] or source.get("sha256") != t["body_sha256"]):
+                raise ValueError(f"{dest.relative_to(ROOT)}: excerpt or full text differs from the reviewed ledger")
         wins = sorted({(int(r.split()[0][1:]), int(r.split()[1][1:-1])) for r in body.splitlines()})
         return base | {"text_path": str(dest.relative_to(ROOT)), "text_sha256": sha256_text(body), "excerpt_label": f"lines around the quotes, {len(wins)} of {t['lines']} lines" + (" (any line holding a word the repository rules keep out is left out)" if drop else ""),
                        "full_text_sha256": t["text_sha256"]}
