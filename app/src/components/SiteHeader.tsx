@@ -46,7 +46,9 @@ export function SiteHeader({ query, onOpen }: { query: string; onOpen?: () => vo
     };
   }, []);
   const link = (path: string, compact = false) => (
-    <a key={path} href={destinations[path] ?? BASE + path + query} aria-current={window.location.pathname === BASE + path ? "page" : undefined}>
+    <a key={path} href={path === "methods/" ? (compact ? destinations[path] ??
+      BASE + path + query + (!query || query === "?state=PA" ? "#lab" : "#national-results") : BASE + path + query)
+      : destinations[path] ?? BASE + path + query} aria-current={window.location.pathname === BASE + path ? "page" : undefined}>
       {(compact && shortNames.get(path)) || names.get(path)}
     </a>
   );

@@ -252,6 +252,7 @@ export function EconomicEvidence({ evidence }: { evidence: EvidenceFile }) {
   }, [evidence]);
   return <section className="ee" aria-label="Policy evidence" data-src={source}>
     <nav aria-label="Evidence views">
+      <a href="#lab">Evidence Lab</a>
       {pages.map(([key,label],i) => <a href={"#" + key} key={key} aria-current={active === i ? "location" : undefined}>{label}</a>)}
       <a className="ee-download" href={base + "bundles/" + (active === 3 || active === 4 ? "current_checks.json" : source)} download>Download data (JSON)</a>
     </nav>

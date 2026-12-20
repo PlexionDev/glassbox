@@ -30,7 +30,7 @@ function OneBill({ a, c, f }: { a: AnswersFile; c: Choice; f: EvidenceFile }) {
       <section aria-labelledby="bc-figure">
         <h2 id="bc-figure">The figure</h2>
         {sentence ? <p className="sc-tally" data-src={`bundles/pa/answers.json#${c.id}`}>{sentence}</p> : <p>No figure is stored for this bill under a typical economy.</p>}
-        <p>{c.measure}.</p>
+        <p>{c.measure}. <a href={BASE + "methods/?state=PA&policy=" + encodeURIComponent(c.id) + "#lab"}>Stress test this proposal in Evidence Lab</a>.</p>
         {(c.id === "hb2186" || c.id === "sb1346") && <p>
           <a href={BASE + "methods/#city-coverage"}>See what changes if Philadelphia and Pittsburgh are included</a>. Both estimates count ADUs on lots with a detached house, including conversions. The city comparison leaves the approval deadline and the house-size cap off.
         </p>}

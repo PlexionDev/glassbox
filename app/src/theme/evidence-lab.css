@@ -1,0 +1,115 @@
+/* Local controls, comparison bands and the evidence margin on the methods page. */
+.el [hidden], .el .el-print { display:none!important }
+.page-main .el .el-top h1 { margin:0; font-size:clamp(1.6rem,2.2vw,2rem); letter-spacing:-.036em }
+.el-actions { display:flex; align-items:baseline; font-size:.9rem; flex-wrap:wrap; gap:5px 20px }
+.el-top { padding-top:18px; margin-bottom:9px }
+.el .el-field select { appearance:auto; -webkit-appearance:auto }
+.el .el-setting-name { display:none }
+.el-actions :is(button,a) { color:var(--atlas-teal) }
+.el-controls { display:grid; grid-template-columns:minmax(300px, .9fr) minmax(310px,1.75fr); gap:30px; align-items:center;
+  padding:18px 0; border-bottom:1px solid var(--atlas-rule) }
+.el-warning { border-left:3px solid #ba823d; padding-left:15px; color:var(--hero-ink-soft); font-size:.9rem; line-height:1.45 }
+.el-warning b { color:#85480c }
+.el .el-field, .el .ee-choose, .el-project-fields label { display:flex; min-width:0; flex-direction:column; gap:5px; justify-content:flex-end;
+  font-size:.87rem; color:var(--hero-ink-soft); font-weight:560; line-height:1.35 }
+.el :is(.el-field select, .ee-choose select, input[type=text], input[type=number]) { display:block; width:100%; min-width:0; max-width:100%; margin:0;
+  color:var(--hero-ink); background:var(--atlas-paper); border:1px solid #8d9c9d; font:500 1rem/1.25 var(--hero-font-body,inherit);
+  font-family:inherit; font-size:1rem; border-radius:3px; min-height:40px; padding:8px 9px; font-variant-numeric:tabular-nums; text-overflow:ellipsis; box-sizing:border-box }
+.el input[type=checkbox] { width:17px; height:17px; vertical-align:middle; margin:0 5px 2px 0; accent-color:var(--atlas-plum) }
+.el :is(button,select,input,a,summary):focus-visible { outline:3px solid var(--atlas-plum); outline-offset:3px; z-index:1; position:relative }
+.el :is(button,select) { cursor:pointer }
+.el-policy { margin-top:23px }
+.el-range { display:flex; margin:4px 0 0; gap:2px 22px; align-items:baseline; flex-wrap:wrap }
+.el-range b { font:600 clamp(1.7rem,2.65vw,2.27rem)/1.24 var(--hero-font-display); letter-spacing:-.036em }
+.el-range small { font-size:.65em; font-weight:450; color:var(--hero-muted) }
+.el-range span { color:var(--atlas-plum); font-size:1.02rem }
+.el-range strong { font-size:1.13em }
+.el-readout p, .el-context, .el-context p { font-size:.9rem; line-height:1.45; margin:6px 0 0; color:var(--hero-ink-soft) }
+.el .el-hint { margin:18px 0 3px; font-size:.81rem; color:var(--hero-muted) }
+.el-chart { margin:0 0 13px }
+.el-row { display:grid; width:100%; grid-template-columns:6.6rem minmax(0,1fr) 8.2rem 4.2rem; gap:8px;
+  align-items:center; padding:0 10px; min-height:46px; text-align:right; font:inherit; font-size:.9rem; color:var(--hero-ink);
+  background:transparent; border:0; border-bottom:1px solid var(--atlas-hairline); border-radius:0; font-variant-numeric:tabular-nums }
+.el-row :first-child { text-align:left }
+.el-head { font-size:.79rem; font-weight:550; color:var(--hero-muted); min-height:30px; border-color:var(--atlas-rule) }
+.el-head span:nth-child(2) { text-align:center }
+.el-row[aria-pressed=true] { background:#f3eff4; box-shadow:inset 3px 0 var(--atlas-plum) }
+.el-row[aria-pressed=true] span:first-child { color:var(--atlas-plum); font-weight:670 }
+.el-row:hover:not(.el-head) { background:#eef5f4 }
+.el .el-track { height:24px }
+.el-track line { stroke:#c4cbcb }
+.el-track rect { fill:#95b5d3; stroke:#63809d }
+[data-economy=expansion] .el-track rect { fill:#7fc2b4; stroke:#4f928b }
+[data-economy=downturn] .el-track rect { fill:#d8a295; stroke:#b17163 }
+.el-track path { stroke:var(--hero-ink); stroke-width:3px }
+.el-policy .el-rail { background:#f5f6f4; padding:19px 22px; border-top:2px solid #428176 }
+.el-rail .ee-kicker { font-size:1.02rem; letter-spacing:-.01em }
+.el-rail section { padding:15px 0 14px; border-bottom:1px solid var(--atlas-rule) }
+.el-rail section:last-child { border:0; padding-bottom:0 }
+.el-rail h3 { margin:0 0 6px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px; font-size:.97rem; align-items:baseline }
+.el-rail h3 span { color:var(--atlas-plum); text-transform:capitalize; font-size:.91rem }
+.el-rail section p { font-size:.88rem; line-height:1.48; margin:6px 0; color:var(--hero-ink-soft) }
+.el-rail section details { border:0; padding:0; margin:12px 0 0 }
+.el .el-settings { border-top:1px solid var(--atlas-rule); margin-top:19px }
+.page-main .el .el-settings h2 { margin:16px 0 5px; font-size:1.19rem }
+.el-settings .ee-note { margin:5px 0 12px }
+.el-stress { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:16px 0 8px; font-size:.85rem; color:var(--hero-ink-soft) }
+.el-stress strong { display:block; font-size:1.15rem; margin-top:3px; color:var(--hero-ink) }
+.el-stress :last-child strong { color:var(--atlas-plum) }
+.el-sources { margin:18px 0; border-bottom:1px solid var(--atlas-rule) }
+.el-sources details { padding:11px 0; margin:0 }
+.el-sources section { margin-top:18px }
+.el-history-filters { display:flex; flex-wrap:wrap; gap:0 18px; min-width:0 }
+.el-history-bar { width:30% }
+.el .ee-choose { margin:14px 0 6px; max-width:100% }
+.el-project-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 15px; margin:17px 0 }
+.el-project-shocks { display:flex; gap:8px 22px; flex-wrap:wrap; align-items:center; padding:13px 0; border-block:1px solid var(--atlas-rule); font-size:.94rem }
+.el-project-shocks + .el-project-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.el-project-result { color:var(--atlas-teal) }
+.el-project-budget > div { border-bottom:1px solid var(--atlas-hairline) }
+.el-project-budget dd { text-align:right }
+.el-project-error { font-size:.84rem; color:var(--color-error) }
+.el .el-did-inputs input { max-width:8em; margin-left:auto; text-align:right }
+.el .el-did-inputs { table-layout:fixed }
+.el :is(.el-project-fields,.el-did-inputs) input[aria-invalid=true] { border-color:var(--color-error); background:#fff5f1 }
+@media(max-width:940px) {
+  .el-row { grid-template-columns:5.45rem minmax(0,1fr) 7.7rem 3.9rem; padding:0 7px; font-size:.87rem }
+  .el-head { font-size:.75rem }
+}
+@media(max-width:760px) {
+  .el-controls { grid-template-columns:1fr; gap:13px }
+  .el-project-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .el .ee-flex { gap:4px 14px }
+  .el-actions { font-size:.85rem }
+  .el .el-row { padding:0 7px }
+}
+@media(max-width:550px) {
+  .el-history-bar { display:none }
+  .el .el-row { grid-template-columns:1fr auto 3.2rem; font-size:.81rem; gap:4px; min-height:57px; padding:6px 7px 10px }
+  .el .el-head { min-height:27px; font-size:.76rem; padding:0 7px 5px }
+  .el-head span:nth-child(2) { display:none }
+  .el .el-track { grid-row:2; grid-column:1/-1; height:18px }
+  .el .el-setting-name { display:block }
+  .el .el-stress { gap:6px; font-size:.8rem }
+  .el .el-stress strong { font-size:1rem }
+  .el .el-did-inputs input { padding:7px 3px; font-size:.94rem }
+  .el .el-history-filters { gap:0 9px; display:grid; grid-template-columns:1fr 1fr; width:100% }
+  .el .el-history-filters select { font-size:.92rem; padding-inline:5px }
+}
+@media(max-width:359px) {
+  .el .el-project-fields { grid-template-columns:1fr }
+  .el .el-row { font-size:.76rem }
+}
+@media print {
+  .el :is(.el-actions,.ee-save,.el-top nav), .el nav { display:none!important }
+  .el .el-setting-name { display:block }
+  .el .el-settings label, .el .el-hint { display:none }
+  .el .el-print { display:block!important; margin-block:6px }
+  .el .el-controls { grid-template-columns:1fr 1.5fr; gap:14px }
+  .el .el-project-fields { grid-template-columns:repeat(3,1fr); gap:7px; margin:7px 0 }
+  .el .el-row, .el .el-track, .el aside { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .el .el-row { grid-template-columns:6rem 1fr 8rem 4rem; min-height:32px }
+  .el :is(.el-stress,.el-chart,.el-project-fields,.el-did-inputs,.el-settings,.el-rail section,.el-sources details) { break-inside:avoid }
+  .el .el-rail { break-inside:auto }
+  .el .ee-choose select, .el .el-field select { appearance:none; border:0; padding:0; min-height:20px }
+}
