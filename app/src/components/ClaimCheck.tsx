@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * Verify a claim (D-537): type or paste any number of homes someone said, optionally with a bill or kind of reform and a
  * state, and see where it falls against a result Glassbox has already published: below, inside or above the range, in
@@ -78,7 +79,7 @@ export function ClaimCheck() {
   useEffect(() => {
     fetchReader(`${BASE}bundles`).json("index.json").then((x) => {
       const f = x as IndexFile;
-      setIndex(f.states.map((s) => ({ abbr: s.abbr, name: s.name })).sort((a, b) => a.name.localeCompare(b.name, "en")));
+      setIndex(f.states.slice().sort((a, b) => a.name.localeCompare(b.name, "en")));
       setFolders(Object.fromEntries(f.states.map((s) => [s.abbr, s.folder])));
     }).catch(() => setError("The list of states could not be read."));
     fetchReader(`${BASE}bundles`).json("bill_watch.json").then(setWatch).catch(() => undefined);
@@ -141,7 +142,7 @@ export function ClaimCheck() {
         <div className="claim-controls">
           <label>State
             <select value={stateSel} onChange={(e) => { setStateSel(e.target.value); setPick("auto"); setRepeatAnnual(false); }}>
-              {(index ?? [{ abbr: "PA", name: "Pennsylvania" }]).map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+              <StateOptions rows={index ?? [{ abbr: "PA", name: "Pennsylvania" }]} />
             </select>
           </label>
           <label>Bill, reform or current law

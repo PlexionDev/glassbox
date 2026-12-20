@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /** Publication, dated forecast record and retrospective replay share a release snapshot. */
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
@@ -142,7 +143,7 @@ function NationalResults({ data, borrowed }: { data: National; borrowed: Exhibit
       <h2>What could change in each state?</h2>
       <label className="ee-choose">State or DC
         <select value={state} onChange={e => pick(e.target.value)}>
-          {data.states.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).map(s => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+          <StateOptions rows={data.states} />
         </select>
       </label>
     </div>

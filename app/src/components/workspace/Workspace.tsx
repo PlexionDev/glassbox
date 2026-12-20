@@ -1,3 +1,9 @@
+import { rangeBetween } from "../../../lib/knownFacts.ts";
+import { StateOptions, CompactState } from "../StateOptions.tsx";
+import { PaHousing } from "../PaHousing.tsx";
+import { PaPolicyContext } from "../PaPolicyContext.tsx";
+import { PennsylvaniaNotices } from "../PennsylvaniaNotices.tsx";
+import "./Pennsylvania.css";
 /**
  * The workspace (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 to 8), /workspace/: one live view with linked areas: the
  * question bar (State, Geography, Policy, Economy), the answer sentence, the timeline (Section 3), the policy levers
@@ -141,7 +147,7 @@ function download(name: string, text: string) {
   a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
+const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes, {rangeBetween(formatCount(q[0]), formatCount(q[2]))}</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
 
 /**
  * Front lane (Paul, 2026-12-10): an address naming a state the workspace does not have (/workspace/?state=NJ) used to
@@ -165,7 +171,7 @@ export function Workspace() {
         <label className="ws-field"><span>State</span>
           <select value={away} onChange={(e) => open(e.target.value)}>
             <option value={away} disabled>Choose a state</option>
-            {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+            <StateOptions rows={index?.states ?? list} />
           </select>
         </label>
       </header>
@@ -429,7 +435,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
     if (!q) return <span className="ws-na">{na && what !== "current law, five years" ? <span data-not-available="figure">{na}</span> : NOT_AVAILABLE}</span>;
-    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</span>;
+    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes, {rangeBetween(formatCount(q[0]), formatCount(q[2]))}</span>;
   };
   const areaOptions = view.geo.kind === "state" ? [] : places.filter((p) => p.kind === view.geo.kind);
   const read = (s: string) => `Read for ${name}: ${s}`;
@@ -535,11 +541,11 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const ownSection = st === "PA" ? (
           <section className={`ws-card ws-own${uploadMode ? " ws-own-lead" : ""}`} id="ws-own" tabIndex={-1} aria-labelledby="ws-own-title">
             <h2 id="ws-own-title" className="ws-h2">{uploadMode ? "Test your bill text" : "Build your own, map a bill's text, combine bills"}</h2>
-            {uploadMode && <p className="ws-sub" data-upload-intro="1">Paste your bill's text in the box below; the figure comes from its own clauses.{choice ? ` ${policyLabel}, the bill you chose, stays selected: its own answer is in the card below.` : ""}</p>}
-            <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
+            {uploadMode && <p className="ws-sub" data-upload-intro="1">Try the example or load a draft to see which rules Glassbox can read.{choice ? ` The separate result card still refers to ${policyLabel} as reviewed.` : ""}</p>}
+            {view.geo.kind !== "state" && <p className="ws-sub">Estimates refer to {name} where available. Statewide figures are labeled separately.</p>}
             {!uploadMode && buildOwn}
             <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
-              <summary className="ws-h3">Map a bill's text</summary>
+              <summary className="ws-h3">{uploadMode ? "Read the bill" : "Map a bill's text"}</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE} published={ws} chosen={choice ? view.policy : null}
                 reviewed={(p) => <>
                   <p className="own-figure" data-reviewed-figure={p}>Added homes over five years in {name}, {ECONOMY_LABEL[view.economy].toLowerCase()} economy, relative to current law: {ws ? qText(triple(forecastFor(ws, view.geo, p as PolicyId, view.economy)?.addedFive ?? null)) : <span className="ws-na">{NOT_AVAILABLE}</span>}.</p>
@@ -565,11 +571,11 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       <div className="ws-tools">
       <header className="ws-bar" aria-label="Question">
         <label className="ws-field"><span>State</span>
-          <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
-            {[...list.map(s => ({ ...s, covered: true })), ...(grades?.not_covered ?? []).map(s => ({ ...s, covered: false }))]
-              .sort((a, b) => a.name.localeCompare(b.name, "en"))
-              .map(s => <option key={s.abbr} value={s.abbr} disabled={!s.covered}>{s.covered ? s.name : s.name + ": not covered"}</option>)}
-          </select>
+          <CompactState name={stName}>
+            <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
+              <StateOptions rows={grades?.states ?? list} unavailable={grades?.not_covered ?? []} />
+            </select>
+          </CompactState>
         </label>
         <label className="ws-field"><span>Geography</span>
           <select value={view.geo.kind} onChange={(e) => {
@@ -620,8 +626,13 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       <section className="ws-scope-block" aria-label="Scope, bill status and members">
       <div className="ws-watch-line" data-watch-line="1">
         {st === "PA" && view.policy !== "current" && <EncodedBillStatus watch={watch} state={st} bill={view.policy} />}
-        {st === "PA" && <a className="ws-linkish" href={`${BASE}new-bills/#pa-proposals`}>See proposals for the next Pennsylvania session</a>}
-        <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} published={st === "PA" ? ws : null} geo={view.geo} areaName={name} />
+        {st === "PA" && <div className="ws-pa-links">
+          <a href="#ws-pa-housing">{view.geo.kind === "county" ? "Compare local and statewide housing costs" : "Housing costs and state policy"}</a>
+          <a href="#ws-pa-notices">6 proposals for the next session</a>
+        </div>}
+        {st === "PA" ? <details className="ws-pa-session"><summary>Previous session and last bill check</summary>
+          <BillWatchList watch={watch} state={st} f={lv} published={ws} geo={view.geo} areaName={name} />
+        </details> : <BillWatchList watch={watch} state={st} f={null} published={null} geo={view.geo} areaName={name} />}
       </div>
       {(view.geo.kind === "house" || view.geo.kind === "senate") && (
         <div className="ws-scope-line" data-members-line="1">
@@ -631,7 +642,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       <OfflineStatus />
       {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/?state=${st}#grade-title`}>How the data grade is set</a>.</p>}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : stName}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
-      <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
+      <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. The permit estimate uses this area. Statewide figures are labeled separately.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
       </section>
 
@@ -673,6 +684,19 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
       <main className="ws-grid">
         <ChapterControls allSources={allSources} />
+        {st === "PA" && <>
+          <Chapter title="Housing costs and state policy" detail="Compare rents, home values and income. See recent laws and housing funds.">
+            <section className="ws-card ws-pa-context" id="ws-pa-housing" tabIndex={-1} aria-labelledby="ws-pa-title">
+              <h2 id="ws-pa-title" className="ws-h2">{view.geo.kind === "county" ? name + " and Pennsylvania" : "Pennsylvania housing context"}</h2>
+              <p className="ws-sub">{view.geo.kind === "county" ? "The county and state figures come from the same survey." : "These are statewide figures. Choose County under Geography for a local comparison."} The survey and policy notes do not change the permit estimate.</p>
+              <PaHousing county={view.geo.kind === "county" ? view.geo.id ?? undefined : undefined} countyName={name} />
+              <PaPolicyContext />
+            </section>
+          </Chapter>
+          <Chapter title="Pennsylvania proposals to watch" detail="Six plans for the 2027 to 2028 session. No bill text or estimates yet.">
+            <div className="ws-card ws-pa-context" id="ws-pa-notices" tabIndex={-1}><PennsylvaniaNotices /></div>
+          </Chapter>
+        </>}
         <Chapter title="If the market turns" detail="Check the economy assumptions and recent market indicators.">
           <section className="ws-card ws-market" id="ws-market" tabIndex={-1} aria-labelledby="ws-market-title">
             <h2 id="ws-market-title" className="ws-h2">If the market turns: {name}{policyLabel ? `, ${policyLabel}` : ", current law"}</h2>

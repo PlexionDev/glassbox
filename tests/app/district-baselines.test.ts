@@ -93,8 +93,8 @@ test("The two state examples match the source counts, ADU definition and Kansas 
 });
 
 test("Early notices stay separate from legislative estimates", () => {
-  const src = readFileSync(new URL("../../app/src/components/FirstReading.tsx", import.meta.url), "utf8");
-  const panel = src.slice(src.indexOf("const paNotices"), src.indexOf("export function FirstReadingPage"));
+  const panel = readFileSync(new URL("../../app/src/components/PennsylvaniaNotices.tsx", import.meta.url), "utf8");
+  for (const page of ["FirstReading", "workspace/Workspace"]) assert.match(readFileSync(new URL("../../app/src/components/" + page + ".tsx", import.meta.url), "utf8"), /<PennsylvaniaNotices/);
   for (const memo of [49710, 49748, 50530, 50571, 50961, 51075]) assert.ok(panel.includes('"' + memo + '"'));
   assert.match(panel, /www\.palegis\.us/);
   assert.doesNotMatch(panel, /MappedBillView|setPolicy|\.conditions|\.json\(|fetch\(/);

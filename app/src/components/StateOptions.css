@@ -1,0 +1,20 @@
+.gb-state-picker { display: block; position: relative; min-width: 0; }
+.gb-state-name { display: none; }
+@media (forced-colors: none) {
+  .gb-state-picker:has(.gb-state-name) select { color: transparent !important; }
+  .gb-state-picker select :is(option,optgroup) { color: var(--hero-ink, #1f272e); background: white; }
+  .gb-state-picker select option:disabled { color: #656971; }
+  .gb-state-picker .gb-state-name {
+    display: block; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none;
+    inset-inline: .7rem 1.55rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+    font-size: .935rem; font-weight: 450; color: var(--hero-ink, #1f272e);
+  }
+}
+@media (forced-colors: none) {
+  .ws .gb-state-picker select { appearance: none; }
+  .ws .gb-state-picker::after {
+    content: ""; pointer-events: none; position: absolute; right: .82rem; top: 44%;
+    width: .4rem; height: .4rem; border: solid var(--hero-ink, #232932); border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+}

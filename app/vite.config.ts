@@ -10,6 +10,7 @@ import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
 import { freezeFrom } from "./lib/freeze.ts";
+import { stateOption, type MenuState } from "./lib/stateMenu.ts";
 import { districtBaselines } from "./scripts/district-baselines.ts";
 import { dataDate, offline } from "./scripts/offline-plugin.ts";
 
@@ -91,6 +92,12 @@ const pages = Object.fromEntries(Object.values(input).flatMap(file => {
   return [[path, { module, title, description, noindex: html.includes('name="robots" content="noindex"') }]];
 }));
 
+// Pages with a smaller state index can show the same coverage without an extra request.
+// Some states ship their district boundaries separately and have no supplemental map file.
+const indexPath = join(root, "public", "bundles", "index.json");
+const menuRows: MenuState[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")).states : [];
+const mapFiles = menuRows.filter(s => existsSync(join(root, "public", "bundles", s.abbr.toLowerCase(), "map.json")));
+
 export default defineConfig({
   root,
   base: process.env.VITE_BASE ?? "/",
@@ -98,6 +105,8 @@ export default defineConfig({
   // D-429: the banned copy words, from the Rules Gate's one list (tools/rules/config.yaml), for lib/outputs/banned.ts
   // and the current model version from the regeneration record (validation/regeneration_record.json), for lib/freeze.ts
   define: {
+    __GLASSBOX_MAP_FILES__: JSON.stringify(mapFiles.map(s => s.abbr)),
+    __GLASSBOX_STATE_MENU__: JSON.stringify(Object.fromEntries(menuRows.map(s => [s.abbr, stateOption(s)]))),
     __GLASSBOX_PAGES__: JSON.stringify(pages),
     __GLASSBOX_DISTRICT_BASELINES__: JSON.stringify(districtBaselines(join(root, "public", "bundles"))),
     __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),

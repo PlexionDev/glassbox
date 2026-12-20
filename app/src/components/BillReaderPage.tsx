@@ -10,6 +10,7 @@ import { useState } from "react";
 import { readParam } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { ClauseReading, PA_ONLY_LINE, paUploadHref } from "./BillUpload.tsx";
+import { StateOptions } from "./StateOptions.tsx";
 import { NotCovered } from "./NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
@@ -25,13 +26,13 @@ export function BillReaderPage() {
   return (
     <div className="bill-reader" data-bill-reader={abbr}>
       <h1>Read a bill's clauses</h1>
-      <p>Paste a bill's text to see, clause by clause, which of the model's levers it would set and what the written rules could not read. The text stays in this browser and is never sent anywhere.</p>
+      <p>Paste a bill or load a text file to see which rules Glassbox recognizes and which need review. The text stays in this browser and is never sent anywhere.</p>
       {error && <p role="alert" className="panel panel-error">{error}</p>}
       <div className="controls">
         <label>State{" "}
           <select value={st ? abbr : ""} onChange={(e) => pick(e.target.value)} data-bill-state="1">
             {!st && <option value="" disabled>Pick a state</option>}
-            {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+            <StateOptions rows={index?.states ?? []} />
           </select>
         </label>
       </div>
@@ -39,7 +40,7 @@ export function BillReaderPage() {
       {st && st.abbr === "PA" && (
         <section className="ws-card" aria-labelledby="bill-reader-title">
           <h2 id="bill-reader-title" className="ws-h2">Pennsylvania clause preview</h2>
-          <p className="ws-note" data-pa-upload="1">For an estimate, <a href={paUploadHref(BASE)}>Test your bill text in Pennsylvania</a>. Text pasted here stays on this page.</p>
+          <p className="ws-note" data-pa-upload="1">This preview shows clauses only. To see an estimate, <a href={paUploadHref(BASE)}>open the Pennsylvania workspace</a> and try the example or paste your text there.</p>
           <ClauseReading key={st.abbr} stateName={st.name} />
         </section>
       )}

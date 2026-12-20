@@ -29,6 +29,12 @@ import { matchStoredBill, namedBillLine, namedStoredBill, nearBillLine, nearStor
 import { reviewDraft, draftFigureGate, uploadFigureGate, type DraftReading } from "../../lib/draftReview.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { billExample } from "../../lib/billExample.ts";
+import reviewedPrinting from "../../../bills/sources/HB2186_PN3373.txt?raw";
+import exampleStyles from "../theme/bill-example.css?inline";
+
+const example = billExample(reviewedPrinting);
+const exampleDownload = "data:text/plain;charset=utf-8," + encodeURIComponent(example.text);
 
 export type { Edits };
 export interface MappedBill { name: string; mapping: Mapping; edits: Edits; parts: OwnState[]; /** the pasted text (stays in this browser) */ text?: string }
@@ -111,7 +117,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   const parts = partsOf(mapping, edits);
   const reachQuestions = mapping.notModelled.filter((n) => n.reachQuestion);
   const parking = mapping.notModelled.find(n => n.conflicts === "adu_parking" || n.conflicts === "parking");
-  const source = pastedText && reachQuestions.length ? clausesOf(pastedText) : [];
+  const source = pastedText && (parking || reachQuestions.length) ? clausesOf(pastedText) : [];
   const adu = useLockedAdu();
   // a stored bill's own text: its reviewed answer shows above, so the written rules' reading adds no figure of its own
   const results = f && figureAllowed(f, gate, clausesOnly || sameBill !== null) ? partOrder(parts).map((p) => {
@@ -135,7 +141,7 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
       {!clausesOnly && sameBill === null && mapping.fullDraft && !gate.show && (
         parking ? <div className="ws-caveat" role="status" data-no-figure-why="parking">
           <strong>No estimate for this parking requirement</strong>
-          <q className="upl-quote">{parking.quote}</q>
+          <q className="upl-quote">{source[parking.clause] ?? parking.quote}</q>
           <p>{parts.some(p => p.base === "adu")
             ? "Every accessory home estimate assumes no extra parking is required. This draft requires parking, so those estimates do not apply."
             : "The available scenarios can lower or remove parking minimums. They do not cover a new parking requirement."}</p>
@@ -347,25 +353,86 @@ export function UnreadSentences({ mapping }: { mapping: Mapping }) {
 }
 
 /** The paste box and file loader, shared by Pennsylvania's upload and the clause-only reading elsewhere. */
-function BillInput({ onText, hasValue, onClear }: { onText: (t: string, name: string) => void; hasValue: boolean; onClear: () => void }) {
+function BillInput({ onText, hasValue, onClear, showExample = false, preview = false }: {
+  onText: (t: string, name: string) => void; hasValue: boolean; onClear: () => void; showExample?: boolean; preview?: boolean;
+}) {
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
+  const fileRead = useRef(0);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const original = text === example.text;
+  const amended = text === example.revised;
+  const update = (t: string, name: string) => {
+    ++fileRead.current;
+    setMsg(null);
+    setText(t);
+    onText(t, name);
+  };
   const onFile = (file: File | undefined) => {
     if (!file) return;
+    const id = ++fileRead.current;
     if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") {
       setMsg("PDF files cannot be read here, so this file was not loaded. Open the bill's PDF, select all of its text, copy it, and paste it into the Bill text box above. The text stays in this browser.");
       return;
     }
     setMsg(null);
-    void file.text().then((t) => { setText(t); onText(t, file.name.replace(/\.[^.]+$/, "")); });
+    void file.text().then(t => {
+      if (id === fileRead.current) update(t, file.name.replace(/\.[^.]+$/, ""));
+    }).catch(() => { if (id === fileRead.current) setMsg("This file could not be read. Paste the text in the box instead."); });
+  };
+  const loadExample = (revise: boolean) => {
+    const next = revise ? example.revised : example.text;
+    update(next, revise ? "Example with a parking requirement" : "HB 2186");
+    const id = fileRead.current;
+    requestAnimationFrame(() => {
+      const field = input.current;
+      if (!field || id !== fileRead.current) return;
+      const start = next.indexOf("(13) ");
+      if (start < 0) return;
+      // Measure the text at the actual wrap width, including on a phone.
+      const measure = field.cloneNode(false) as HTMLTextAreaElement;
+      measure.removeAttribute("data-upload-text");
+      measure.setAttribute("aria-hidden", "true");
+      Object.assign(measure.style, { position: "absolute", visibility: "hidden", width: field.offsetWidth + "px",
+        minHeight: "0", height: "0", overflowY: "scroll" });
+      measure.value = next.slice(0, start);
+      field.after(measure);
+      const top = measure.scrollHeight;
+      measure.remove();
+      field.setSelectionRange(start, next.indexOf(".", start) + 1);
+      field.scrollTop = Math.max(0, top - field.clientHeight / 3);
+      field.closest(".upl")?.querySelector(".upl-example")?.scrollIntoView({ block: "start" });
+    });
   };
   return <>
+    {showExample && <>
+      <style>{exampleStyles}</style>
+      <div className="upl-example" data-bill-example="hb2186" data-edited={amended}>
+        <div aria-live="polite">
+          <strong>{amended ? "Edited example" : "Pennsylvania HB 2186"} · {amended ? "Clause (13)" : "Accessory dwelling units"}</strong>
+          <p>{amended
+            ? "Clause (13) now requires one extra parking space. The original estimate no longer applies."
+            : original
+              ? "Clause (13) bars an extra parking requirement. Try reversing it."
+              : hasValue ? "Clear your text to try the example." : preview
+                ? "Read the proposal and see which clauses Glassbox recognizes."
+                : "Start with the reviewed proposal, then change its parking rule to see why the estimate no longer applies."}</p>
+        </div>
+        <div className="upl-example-actions">
+          {original || amended
+            ? <button type="button" data-example-parking={amended ? "restore" : "require"} onClick={() => loadExample(!amended)}>{amended ? "Restore original" : "Require one parking space"}</button>
+            : !hasValue && <button type="button" data-try-bill="hb2186" onClick={() => loadExample(false)}>Try HB 2186</button>}
+          <a href="https://www.palegis.us/legislation/bills/2025/hb2186" target="_blank" rel="noopener noreferrer">Official bill</a>
+          <a href={exampleDownload} download="PA-HB-2186-PN-3373.txt" data-download-bill="hb2186">Download example (.txt)</a>
+        </div>
+      </div>
+    </>}
     <label className="upl-field"><span>Bill text</span>
-      <textarea rows={6} value={text} onChange={(e) => { setText(e.target.value); onText(e.target.value, "Your bill"); }} data-upload-text="1" />
+      <textarea ref={input} rows={6} value={text} onChange={(e) => update(e.target.value, "Your bill")} data-upload-text="1" />
     </label>
     <div className="own-actions">
-      <label className="ws-more upl-file">Load a text file<input type="file" accept=".txt,text/plain,.pdf,application/pdf" onChange={(e) => onFile(e.target.files?.[0])} /></label>
-      {hasValue && <button type="button" className="ws-more ws-reset" onClick={() => { onClear(); setText(""); }}>Clear</button>}
+      <label className="ws-more upl-file">Choose a .txt file<input type="file" accept=".txt,text/plain,.pdf,application/pdf" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+      {hasValue && <button type="button" className="ws-more ws-reset" onClick={() => { ++fileRead.current; onClear(); setText(""); setMsg(null); }}>Clear</button>}
     </div>
     {msg && <p role="status" className="ws-caveat">{msg}</p>}
   </>;
@@ -414,8 +481,8 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
   const adu = useLockedAdu();
   return (
     <div className="upl" data-bill-upload="1">
-      <p className="ws-note">Paste a bill's text or load a plain text file (PDF files cannot be read here: copy the text out of the PDF and paste it). It stays in this browser and is never sent anywhere. The same written rules used for every bill Glassbox has not reviewed map it to levers at once.</p>
-      <BillInput onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); setNear(null); onChange(null); }} />
+      <p className="ws-note">Paste the text or upload a .txt file. For a PDF, copy and paste the text. Your draft stays in this browser.</p>
+      <BillInput showExample onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); setNear(null); onChange(null); }} />
       {value && same && (
         <div className="upl-same" data-same-bill={same.policy}>
           <p className="own-figure" data-matches-reviewed={same.policy}>{sameBillLine(same)}</p>
@@ -469,7 +536,7 @@ export function ClauseReading({ stateName }: { stateName: string }) {
   return (
     <div className="upl" data-clause-reading="1">
       {stateName !== "Pennsylvania" && <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>}
-      <BillInput onText={(t) => setM(t.trim() ? { ...reviewDraft(t), previewText: t } : null)} hasValue={!!m} onClear={() => setM(null)} />
+      <BillInput preview showExample={stateName === "Pennsylvania"} onText={(t) => setM(t.trim() ? { ...reviewDraft(t), previewText: t } : null)} hasValue={!!m} onClear={() => setM(null)} />
       {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" stateName={stateName} clausesOnly />}
     </div>
   );

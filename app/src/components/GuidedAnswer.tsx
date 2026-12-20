@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * Landing and guided answer: what Glassbox is, then three clicks (state → bill or reform → economic conditions)
  * to one sentence with range, odds and confidence, a "why" line, Show the math and editable assumptions.
@@ -15,7 +16,7 @@ import { Tabs } from "./Tabs.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { NotCovered } from "./NotCovered.tsx";
-import { coverageText, menuName, statesCount } from "../../lib/coverage.ts";
+import { coverageText, statesCount } from "../../lib/coverage.ts";
 import { workspaceLink } from "../../lib/workspace.ts";
 import { WORKSPACE_STATES } from "../../lib/scope.ts";
 
@@ -116,7 +117,7 @@ export function GuidedAnswer() {
             <label className="field">State{" "}
               <select value={stateAbbr ?? ""} onChange={(e) => { setStateAbbr(e.target.value || null); setChoiceId(null); }} aria-label="State">
                 {!stateAbbr && <option value="">Pick a state</option>}
-                {index.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+                <StateOptions rows={index.states} />
               </select>
             </label>
           ) : <div className="option-list">

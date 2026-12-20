@@ -8,6 +8,7 @@
 @import "./provenance.css";
 @import "./known-facts.css";
 @import "./reading.css";
+@import "./sticky-navigation.css";
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body); font-size: var(--font-size-base); line-height: var(--line-height); color: var(--color-fg); background: var(--color-bg); }

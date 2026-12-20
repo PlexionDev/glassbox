@@ -33,6 +33,21 @@ export function SiteHeader({ query, onOpen, destinations: overrides }: PageNavig
   const search = useSyncExternalStore(subscribeToParams, currentSearch, () => "");
   const destinations = { ...returnLinks(BASE, window.location.pathname.slice(BASE.length), search), ...overrides };
   const menu = useRef<HTMLDetailsElement>(null);
+  const header = useRef<HTMLElement>(null);
+  // The compact header and larger browser text can both change the space needed by sticky controls.
+  useLayoutEffect(() => {
+    const bar = header.current;
+    if (!bar) return;
+    const style = document.documentElement.style;
+    const measure = () => style.setProperty("--site-nav-height", `${bar.offsetHeight}px`);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(bar);
+    return () => {
+      observer?.disconnect();
+      style.removeProperty("--site-nav-height");
+    };
+  }, []);
   useEffect(() => {
     const close = (event: Event) => {
       const el = menu.current;
@@ -60,7 +75,7 @@ export function SiteHeader({ query, onOpen, destinations: overrides }: PageNavig
     </a>
   );
   return (
-    <header className="site-nav atlas-nav">
+    <header className="site-nav atlas-nav" ref={header}>
       <a href={BASE + query} className="site-brand atlas-brand" aria-label="Glassbox, home">
         <span>Glassbox</span>
         <span className="atlas-tagline">{TAGLINE}</span>

@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { OtherEstimates } from "./OtherEstimates.tsx";
 import { otherEstimates } from "../../lib/otherEstimates.ts";
@@ -15,7 +16,6 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { NotCovered } from "./NotCovered.tsx";
-import { menuName } from "../../lib/coverage.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit, RANGE_LOW, RANGE_HIGH, RANGE_CHANCE } from "../../lib/knownFacts.ts";
@@ -195,7 +195,7 @@ export function Compare() {
         <div className="controls">
           <label>State{" "}
             <select value={stateAbbr} onChange={(e) => { setStateAbbr(e.target.value); setPicks([]); }}>
-              {states?.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+              <StateOptions rows={states ?? []} />
               {unknownState && <option value={stateAbbr} disabled>Pick a state</option>}
             </select>
           </label>
@@ -208,9 +208,9 @@ export function Compare() {
       </div>
       {entry?.grade && <details className="cmp-grade">
         <summary>What does data grade {entry.grade.grade} mean?</summary>
-        <p>The letter measures local data coverage. A means 4 or 5 kinds of data, B means 3, and C means 2 or fewer.
+        <p>Local data counts the kinds of records used. A means 4 or 5 kinds of data, B means 3, and C means 2 or fewer.
           It does not tell you how accurate a forecast is.</p>
-        <p>Benchmarks count the reform scenarios with results. A state can have all five and still rely on limited local data.</p>
+        <p>The reform count shows how many of the five benchmarks have results. A state can have all five and still rely on limited local data.</p>
         <ul>{entry.grade.layers.filter(layer => layer.counted).map(layer =>
           <li key={layer.id}><strong>{layer.label}</strong> · {layer.status === "yes" ? "Used" : layer.status === "held" ? "Held for testing" : layer.status === "n/a" ? "Does not apply" : "Unavailable"}.
           {" "}{layer.detail}</li>)}</ul>

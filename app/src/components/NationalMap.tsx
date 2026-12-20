@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * National map (/national/): every state's current-law five-year baseline on a plain 2D SVG map (no WebGL), shaded by
  * five fixed classes with a legend, with a reading for the chosen state beside the map and a table of every figure
@@ -21,7 +22,7 @@ import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, runWords, statePaths, years
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
 import { NotCovered } from "./NotCovered.tsx";
-import { coverageText, gradeShort, menuName } from "../../lib/coverage.ts";
+import { coverageText, gradeShort } from "../../lib/coverage.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const W = 960, H = 600;
@@ -110,7 +111,7 @@ export function NationalMap() {
   const stateMenu = <label>State{" "}
     <select value={sel === "MT" ? "" : row.abbr} onChange={(e) => choose(e.target.value)}>
       {sel === "MT" && <option value="" disabled>Choose a state</option>}
-      {rows.map((r) => <option key={r.abbr} value={r.abbr}>{menuName(r)}{!r.coverage && index ? " (not yet)" : ""}</option>)}
+      <StateOptions rows={rows} markPending={!!index} />
     </select>
   </label>;
   if (sel === "MT") return <NotCovered abbr={sel} page="The national map" covered={rows}

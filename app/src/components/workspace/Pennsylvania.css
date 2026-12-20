@@ -1,0 +1,22 @@
+.ws-pa-links { display: grid; gap: .4rem; margin-block: .8rem; }
+.ws-pa-links a, .ws-pa-context a { color: var(--atlas-teal, #205d56); text-underline-offset: .16em; }
+.ws-pa-session summary, .ws-pa-context summary { cursor: pointer; font-weight: 600; }
+.ws-pa-context { grid-column: 1 / -1; min-width: 0; }
+.ws-pa-context [data-pa-policy-context] { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--hero-line); }
+.ws-pa-context [data-pa-policy-context] h3 { font-size: 1.08rem; margin: 0; }
+.ws-pa-context [data-pa-policy-context] p, .ws-pa-context dd, .ws-pa-context .panel p {
+  margin-block: .55rem; max-width: 85ch; line-height: 1.55;
+}
+.ws-pa-context [data-pa-policy-context] details { margin-top: 1rem; }
+.ws-pa-context .panel { padding: 0; margin: 0; border: none; box-shadow: none; }
+.ws-pa-context .panel h2 { font-size: 1.18rem; margin: 0; }
+.ws-pa-context table caption { text-align: left; }
+.ws-pa-context .table-wrap { overflow-x: auto; }
+.ws-pa-context .data-table tr > * { text-align: left; white-space: normal; min-width: 7rem; vertical-align: top; }
+.ws-pa-context .panel { background: transparent; }
+.ws-pa-context .data-table thead { background: #f2f6f5; }
+.ws-pa-context .data-table caption { padding-bottom: .6rem; font-size: .91rem; font-weight: 500; }
+.ws-pa-context .data-table tr > * { padding: .6rem .7rem; }
+@media (max-width: 38rem) {
+  .ws-pa-context .data-table tr > * { padding: .6rem .3rem; min-width: 4.2rem; font-size: .86rem; }
+}

@@ -1,3 +1,5 @@
+import { StateOptions, CompactState } from "../StateOptions.tsx";
+import { localTypes } from "../../../lib/stateMenu.ts";
 /**
  * The home page (/; the 3D map intro of D-437, home again by the front lane's D-4xx): a light MapLibre map with a smooth
  * heat-topo surface.
@@ -104,6 +106,7 @@ const placeTip = (t: { x: number; y: number }) => (node: HTMLDivElement | null) 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const wide = () => window.innerWidth > 900;
+declare const __GLASSBOX_MAP_FILES__: string[];
 const hasPages = (abbr: string) => (STATES_WITH_PAGES as readonly string[]).includes(abbr);
 
 /** MapLibre's code (about 300 KB compressed), requested once, as soon as the page knows it will draw the 3D map. */
@@ -275,7 +278,7 @@ export function FrontDoor() {
   // front lane: any other state's county and district shapes, from its own map file, loaded only when it is chosen
   const [stateMap, setStateMap] = useState<{ abbr: string; layers: StateLayers | null } | null>(null);
   useEffect(() => {
-    if (sel === "US" || sel === "PA" || NO_DISTRICTS.has(sel) || !geo) return;
+    if (!__GLASSBOX_MAP_FILES__.includes(sel) || NO_DISTRICTS.has(sel) || !geo) return;
     let live = true;
     // Alaska and Hawaii are moved into the national map's insets, as their outlines in hero/geo.json are
     void loadStateMap(sel, BASE, geo.insets).then((layers) => live && setStateMap({ abbr: sel, layers }));
@@ -333,11 +336,14 @@ export function FrontDoor() {
   // the tabs a state should have and does not yet (its map file is not on the site, or lacks a level)
   const expected: Level[] = sel === "US" ? [] : NO_DISTRICTS.has(sel) ? [] : UNICAMERAL.has(sel) ? ["counties", "senate"] : ["counties", "house", "senate"];
   const notYetLabels = expected.filter((l) => !levels.includes(l)).map((l) => levelTabLabel(sel, l, LEVELS.find((x) => x.id === l)!.label));
-  const loadingMap = sel !== "US" && sel !== "PA" && stateMap?.abbr !== sel;
+  const loadingMap = sel !== "US" && sel !== "PA" && (
+    __GLASSBOX_MAP_FILES__.includes(sel) ? stateMap?.abbr !== sel : pages && districts?.abbr !== sel);
   // the map file's own reason for each layer it does not have (docs/MAP-FILE.md "missing")
   const missingReasons = [...new Set(expected.filter((l) => !levels.includes(l)).map((l) => extra?.missing?.[l]).filter((x): x is string => !!x))];
   const notYet = NO_DISTRICTS.has(sel) ? "The District of Columbia has no state legislative districts or counties to map; the card gives its answer."
     : loadingMap || !notYetLabels.length ? null
+    : notYetLabels.length === 1 && !levels.includes("counties") && levels.length
+      ? "County boundaries are unavailable here. Choose a legislative district to see its result."
     : missingReasons.length ? missingReasons.join(" ")
     : `${notYetLabels.length === expected.length ? "County and district maps" : notYetLabels.join(" and ")}: not yet for this state.`;
   const levelAsked: Level = levels.includes(levelWanted) ? levelWanted : levels.includes("house") ? "house" : levels[0] ?? "house";
@@ -966,20 +972,21 @@ export function FrontDoor() {
       <div ref={topbar} className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
         <label className="hero-field hero-field-state">
           {/* search lane: the data grade is a small badge beside the label, so the state's name is never clipped */}
-          <span className="hero-field-label">State{row?.grade && sel !== "US" && <span className="hero-grade-badge" data-grade={row.grade.grade}>Data grade {row.grade.grade}</span>}</span>
-          <select className="hero-select" value={menuState} onChange={(e) => choose(e.target.value)} disabled={!hero}>
-            <option value="US">United States</option>
-            <optgroup label="With bill and reform results">
-              {withPages.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
-            </optgroup>
-            <optgroup label="Current-law path only">
-              {pathOnly.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
-            </optgroup>
-          </select>
+          <span className="hero-field-label">State{row?.grade && sel !== "US" && <span className="hero-grade-badge" data-grade={row.grade.grade}>Local data {localTypes(row.grade)}</span>}</span>
+          <CompactState name={menuState === "US" ? "United States" : rows.find(s => s.abbr === menuState)?.name ?? ""}>
+            <select className="hero-select" value={menuState} onChange={(e) => choose(e.target.value)} disabled={!hero}>
+              <StateOptions rows={withPages} national />
+              {pathOnly.length > 0 && <optgroup label="Current-law path only">
+                {pathOnly.map((r) => <option key={r.abbr} value={r.abbr}>{nameOf(r)}</option>)}
+              </optgroup>}
+            </select>
+          </CompactState>
         </label>
-        <label className="hero-field hero-field-bill">
-          <span className="hero-field-label">Bill or reform</span>
-          <select className={`hero-select${choice ? " hero-select-active" : ""}`} value={choice?.id ?? ""} disabled={!answers}
+        <div className="hero-field hero-field-bill">
+          <span className="hero-field-label hero-bill-label"><label htmlFor="hero-policy">Bill or reform</label>
+            {menuState === "PA" && <a href={`${BASE}new-bills/#pa-proposals`}>6 proposals to watch</a>}
+          </span>
+          <select id="hero-policy" className={`hero-select${choice ? " hero-select-active" : ""}`} value={choice?.id ?? ""} disabled={!answers}
             onChange={(e) => { endHold(); autoBill.current = false; setChoiceId(e.target.value || null); billPicked.current = !!e.target.value; setSwitchNote(null); }} aria-describedby={pickerNote ? "hero-bill-note" : undefined}>
             <option value="">{answers ? "Choose a bill or reform" : pickerNote ?? "Loading"}</option>
             {menu.lead.length > 0 && <optgroup label="Accessory dwelling unit bills">
@@ -993,7 +1000,7 @@ export function FrontDoor() {
             </optgroup>
           </select>
           {pickerNote && <span className="visually-hidden" id="hero-bill-note">{pickerNote}.</span>}
-        </label>
+        </div>
         <label className="hero-field hero-field-economy">
           <span className="hero-field-label">Economy</span>
           <select className="hero-select" value={econ} onChange={(e) => { endHold(); setEconomy(e.target.value as Economy); }}>

@@ -310,3 +310,6 @@
   font-size: 1.15rem; line-height: 1.15; color: var(--hero-ink);
 }
 .hero .hero-panel .hero-sentence:not(.hero-sentence-scenario) .hero-area-figure .hero-median { font-size: 1.94rem; }
+
+.hero .hero-bill-label { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem; flex-wrap: wrap; }
+.hero .hero-bill-label a { color: var(--atlas-teal); text-underline-offset: .15em; }

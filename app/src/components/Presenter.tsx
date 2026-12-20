@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * Committee-room presenter mode (D-537): a setup form (state, chamber, the member's district, the results to show), then
  * one result per screen in big type with the member's district highlighted on its chamber's map. Keyboard and clicker:
@@ -212,7 +213,7 @@ export function Presenter() {
   const stateMenu = <label>State
     <select value={abbr === "MT" ? "" : abbr} onChange={(e) => { setAbbr(e.target.value); setEconomy("typical"); setDistrict(null); setPicks(null); }}>
       {abbr === "MT" && <option value="" disabled>Choose a state</option>}
-      {(index.length ? index : [{ abbr: "PA", name: "Pennsylvania", folder: "pa" }]).map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+      <StateOptions rows={index.length ? index : [{ abbr: "PA", name: "Pennsylvania" }]} />
     </select>
   </label>;
   if (abbr === "MT") return <NotCovered abbr={abbr} page="Presenter mode" covered={index}

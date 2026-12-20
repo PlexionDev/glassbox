@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * The state page (/states/, D-353): for each state with a state panel, the current-law baseline panel (what is likely
  * to be permitted if nothing changes, with the laws already in the baseline) and the data panel (what data the state
@@ -8,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { coverageText, fiscalFolderOf, hasStatePanel, menuName } from "../../lib/coverage.ts";
+import { coverageText, fiscalFolderOf, hasStatePanel } from "../../lib/coverage.ts";
 import { NOT_AVAILABLE, citeText, filledClass, panelPlain, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
 import { BundleGate } from "./BundleGate.tsx";
 import { NotCovered } from "./NotCovered.tsx";
@@ -126,13 +127,13 @@ export function StatePanels() {
       <label className="field">State{" "}
         <select value={abbr} onChange={(e) => setAbbr(e.target.value)} aria-label="State">
           {away && <option value={away} disabled>Choose a state</option>}
-          {states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+          <StateOptions rows={states} />
         </select>
       </label>
       {entry?.coverage && <p className="step-note" data-coverage={entry.coverage.level}>Coverage: {coverageText(entry.coverage)}</p>}
       {!away && entry?.grade && <DataGradeCard name={entry.name} abbr={entry.abbr} grade={entry.grade} />}
       {away && <NotCovered abbr={away} page="The state data page" covered={states} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false} />}
-      {abbr === "PA" && <p><a href={`${BASE}workspace/?state=PA&policy=current`}>Open Pennsylvania’s current-law estimate in the workspace</a>.</p>}
+      {abbr === "PA" && <p><a href={`${BASE}workspace/?state=PA&policy=current`}>Open Pennsylvania’s current-law estimate in the workspace</a> · <a href={`${BASE}workspace/?state=PA&policy=hb2186#ws-pa-housing`}>Housing costs, funding and recent laws</a></p>}
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
       {hasPanel && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
       {!away && p && <>
