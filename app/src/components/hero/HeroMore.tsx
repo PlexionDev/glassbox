@@ -83,8 +83,8 @@ export function Budgets({ state, stateName, scope, choice, economy, fiscalFolder
   const mine = b?.state === state ? b : null;
   return (
     <details className="hero-more hero-budgets" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
-      <summary>Public budgets for {scope.name}</summary>
-      {open && !mine && <p>Reading the public budgets.</p>}
+      <summary>Taxes and public budgets for {scope.name}</summary>
+      {open && !mine && <p role="status">Loading tax revenue and service costs.</p>}
       {open && mine && <FiscalPanel b={mine.bundle} file={`app/public/bundles/${folder}/fiscal.json`} stateName={stateName} policy={choice.id}
         geo={{ kind: scope.kind, id: scope.kind === "state" ? null : scope.id }} yours={false} economy={economy} loadError={mine.error} areaName={scope.name} />}
     </details>

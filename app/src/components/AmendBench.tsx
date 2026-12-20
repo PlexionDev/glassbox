@@ -10,7 +10,8 @@ import {
   AMEND_BILLS, AMEND_TERMS, NOT_MODELLED_TERMS, TERM_KINDS, amendBill, amendedParts, benchDiff, changeHead, changeRange, longDate, newUnmodelled, pairParts,
   splitLine, loadAmend, type AmendFile, type AmendPolicy, type BenchDiff, type TermKind,
 } from "../../lib/amend.ts";
-import { figureGate, mapBill, partsOf, type Mapping } from "../../lib/billMapper.ts";
+import { partsOf } from "../../lib/billMapper.ts";
+import { draftFigureGate, reviewDraft, uploadFigureGate } from "../../lib/draftReview.ts";
 import type { LeversFile } from "../../lib/levers.ts";
 import { RESULT_LABELS, SCENARIO_NOTE, aduLikelyHigh } from "../../lib/resultLabels.ts";
 import { fetchReader } from "../../lib/loader.ts";
@@ -122,10 +123,13 @@ function Paste({ lv, a, geo, areaLabel }: { lv: LeversFile; a: AmendFile; geo: G
   const [billText, setBillText] = useState("");
   const [amendText, setAmendText] = useState("");
   const [mode, setMode] = useState<"replace" | "full">("replace");
-  const bill = useMemo<Mapping | null>(() => (billText.trim() ? mapBill(billText) : null), [billText]);
-  const amend = useMemo<Mapping | null>(() => (amendText.trim() ? mapBill(amendText) : null), [amendText]);
+  const bill = useMemo(() => (billText.trim() ? reviewDraft(billText) : null), [billText]);
+  const amend = useMemo(() => (amendText.trim() ? reviewDraft(amendText) : null), [amendText]);
   const ready = bill && amend;
-  const blocked = ready ? [figureGate(bill, {}, lv), ...(mode === "full" ? [figureGate(amend, {}, lv)] : [])].some((g) => g.outOfRange.length > 0 || g.contradictions.length > 0) : false;
+  // A replacement supplies a term, not a whole bill. Unread or unsupported
+  // wording on either side still prevents the comparison.
+  const blocked = ready && (!uploadFigureGate(bill, {}, lv).show ||
+    !(mode === "full" ? uploadFigureGate : draftFigureGate)(amend, {}, lv).show);
   const fromParts = bill ? partsOf(bill, {}) : [];
   const toParts = ready ? amendedParts(bill, amend, mode) : [];
   const rows = ready && !blocked ? pairParts(fromParts, toParts) : [];
@@ -139,7 +143,7 @@ function Paste({ lv, a, geo, areaLabel }: { lv: LeversFile; a: AmendFile; geo: G
         <label className="amend-term"><input type="radio" name="amend-mode" checked={mode === "full"} onChange={() => setMode("full")} data-amend-paste-mode="full" /> The whole bill as amended</label>
       </fieldset>
       <label className="upl-field"><span>{mode === "replace" ? "Amendment text" : "Amended bill text"}</span><textarea rows={5} value={amendText} onChange={(e) => setAmendText(e.target.value)} data-amend-text="1" /></label>
-      {ready && blocked && <p className="ws-caveat" role="status" data-amend-blocked="1">No figure: a setting in one of the texts lies outside what the model holds, or two clauses set one term differently. Open each text in "Map a bill's text" to see which clause and pick one.</p>}
+      {ready && blocked && <p className="ws-caveat" role="status" data-amend-blocked="1">No comparison is shown. Open each text in "Map a bill's text" to check for unread, unsupported or conflicting terms. For a reviewed bill, select "Change one term".</p>}
       {ready && !blocked && rows.length === 0 && <p className="ws-caveat" role="status" data-amend-no-lever="1">No figure: the written rules found no term the model supports in either text.</p>}
       {rows.map((r) => {
         if (!r.policy) return <p key={r.base} className="ws-note" data-amend-part-none={r.base}>The {r.base} part has no Pennsylvania bill on the bench to pair against, so no difference is shown for it.</p>;

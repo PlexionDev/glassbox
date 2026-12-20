@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { diedLine } from "./hero/rulings.ts";
-import { hearingBrief, resultLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
+import { hearingBrief, reportQuery, resultLink, shareCard, shareFileName, type ShareInput } from "../../lib/handOn.ts";
 import { paint, pdfBytes, pngSize } from "../../lib/onePage.ts";
 import { heldOutLine } from "../../lib/evidence.ts";
 import { useEvidenceFile } from "./workspace/RangeContext.tsx";
@@ -49,6 +49,8 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
   if (!page) return null;
   const run = input.area?.runId ?? input.answers.runs[input.choice.run]?.run_id;
   const name = [shareFileName(input), input.economy, run?.replace(/[^A-Za-z0-9_-]/g, "")].filter(Boolean).join("-");
+  const query = reportQuery(input);
+  const documents = query && `${import.meta.env.BASE_URL}outputs/${query}`;
   const pending = billStatus === undefined;
   const pdf = () => {
     const p = build();
@@ -80,7 +82,11 @@ export function ShareCard({ input, className }: { input: Omit<ShareInput, "made"
       <button type="button" className="share-btn" disabled={pending} onClick={pdf}>One-page PDF</button>
       <button type="button" className="share-btn" disabled={pending} onClick={png}>Image (PNG)</button>
       <button type="button" className="share-btn" disabled={pending} onClick={brief}>Hearing brief (PDF)</button>
-      <span className="share-card-note" aria-live="polite">{note ?? "Includes the result, range, warning and published run."}</span>
+      {documents && <div className="share-reports">
+        <div><a href={documents + "&doc=report"}>Full policy report</a><a href={documents + "&doc=memo"}>Staff memo</a></div>
+        <span>{input.area?.name ?? input.answers.state} · {input.economy === "typical" ? "Permit history, taxes, costs and sources" : "Permit history, assumptions and sources"}</span>
+      </div>}
+      <span className="share-card-note" aria-live="polite">{note ?? "The hearing brief fits on one page."}</span>
     </div>
   );
 }

@@ -1,0 +1,22 @@
+/* Reserve space for the shared header and whichever section controls stay in view.
+   Nested scrollers (tables, dialogs and the map panel) retain their own offsets. */
+@media screen {
+  :root:has(.site-nav.atlas-nav) {
+    --nav-offset: var(--site-nav-height, var(--atlas-header));
+    scroll-padding-top: calc(var(--nav-offset) + var(--section-offset, 12px));
+  }
+  #root > .site-nav.atlas-nav { position: sticky; top: 0; }
+  #root > .skip-link:focus { position: fixed; z-index: 60; }
+  .atlas-nav .atlas-more .atlas-directory { max-height: calc(100dvh - var(--nav-offset) - 12px); }
+  .ws .ws-tools, .ws .ws-jumps, .page-main .cmp-page .cmp-editbar { top: var(--nav-offset); }
+
+  :root:has(.ws-tools) { --section-offset: 3.8rem; }
+  @media (min-width: 76em) and (min-height: 43em) {
+    :root:has(.ws-tools) { --section-offset: 9.75rem; }
+  }
+  @media (max-width: 47rem) {
+    :root:has(.cmp-editbar) { --section-offset: 4.7rem; }
+    #root .cmp-page :is(#cmp-edit,.compare-card h2,.figure-link,.option,.button) { scroll-margin-top: 0; }
+  }
+  #root .claim-output, #root .cmp-summary { scroll-margin-top: 0; }
+}

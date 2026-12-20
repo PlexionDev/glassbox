@@ -1,0 +1,112 @@
+/* Methods article. Keep exact scores, a selectable case and a printable explanation together. */
+.ev-page .ee { margin-bottom: 36px; border-bottom: 1px solid var(--hero-ink-soft); padding-bottom: 19px; font-variant-numeric: tabular-nums; }
+.ee nav { display: flex; flex-wrap: wrap; gap: 0 25px; border-bottom: 1px solid var(--atlas-rule); }
+.ee nav a { text-decoration: none; color: var(--hero-ink-soft); font-size: .94rem; padding: 13px 0 11px; font-weight: 550; border-bottom: 3px solid transparent; }
+.ee nav a[aria-current] { color: var(--atlas-plum); border-color: currentColor; font-weight: 680; }
+.ee nav a:hover { text-decoration: underline; }
+.ee nav .ee-download { margin-left: auto; color: var(--atlas-teal); font-size: .87rem; }
+.page-main .ee h2 { margin: 24px 0 6px; font-size: clamp(1.24rem, 1.16rem + .38vw, 1.5rem); text-wrap: balance; }
+.ee .ee-deck { font-size: 1.01rem; margin: 7px 0 22px; line-height: 1.52; max-width: 85ch; color: var(--hero-ink-soft); }
+.ee .ee-deck strong { color: var(--atlas-plum); }
+.ee-split { display: grid; grid-template-columns: minmax(0,1.72fr) minmax(305px,1fr); gap: clamp(20px,3.3vw,48px); align-items: start; }
+.ee-split > * { min-width: 0; }
+.ee aside { padding: 18px 22px 20px; background: var(--atlas-sage); border-top: 2px solid var(--atlas-teal); }
+.ee .ee-kicker { font-size: .83rem; font-weight: 640; color: var(--atlas-teal); line-height: 1.4; }
+.ee h3 { margin: 7px 0 6px; font: 650 1.09rem/1.3 var(--hero-font-display); }
+.ee aside p, .ee .ee-note, .ee details, .ee .ee-commands { font-size: .915rem; line-height: 1.48; }
+.ee aside p { margin: 5px 0 13px; }
+.ee aside p:last-child { margin: 0; }
+.ee .ee-note { color: var(--color-muted); margin: 12px 0 8px; }
+.ee dl { margin: 3px 0 13px; }
+.ee dl > div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: .92rem; padding: 3px 0; }
+.ee dd { margin: 0; font-weight: 650; }
+.ee .ee-actual { color: var(--atlas-plum); }
+.ee .ee-math { margin: 6px 0 13px; padding-top: 12px; border-top: 1px solid var(--atlas-rule); }
+.ee .ee-math b { font-size: 1.1rem; }
+.ee .ee-math span { display: block; color: var(--hero-muted); font-size: .84rem; }
+.ee table { font-size: .91rem; line-height: 1.33; border-collapse: collapse; width: 100%; }
+.ee caption { caption-side: top; color: var(--hero-muted); padding: 0 0 12px; text-align: left; font-size: .86rem; }
+.ee :is(th,td) { padding: 10px 9px; text-align: right; vertical-align: middle; border-bottom: 1px solid var(--atlas-hairline); }
+.ee tr > th:first-child { text-align: left; font-weight: 520; }
+.ee thead th { font-size: .84rem; color: var(--hero-muted); border-block: 1px solid var(--atlas-rule); font-weight: 600; }
+.ee tbody tr[data-picked="true"] { background: var(--color-surface-strong); box-shadow: inset 3px 0 var(--atlas-plum); }
+.ee .ee-win { color: var(--atlas-teal); }
+.ee .ee-loss { color: var(--color-error); }
+.ee .ee-tie { color: var(--hero-muted); }
+.ee table button { display: block; width: 100%; color: var(--hero-ink); margin: 0; font: inherit; background: transparent; text-align: left; border: 0; padding: 8px 5px; border-radius: 0; min-height: 38px; }
+.ee table button[aria-pressed="true"] { color: var(--atlas-plum); font-weight: 680; }
+.ee table button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ee .ee-cases tbody th { padding: 1px 5px; }
+.ee svg { display: block; width: 100%; overflow: visible; }
+.ee .ee-axis { stroke: var(--atlas-rule); stroke-width: 1.4; }
+.ee .ee-run { stroke: var(--atlas-teal); stroke-width: 6; stroke-linecap: round; }
+.ee .ee-median { stroke: var(--hero-ink); stroke-width: 2; }
+.ee .ee-observed { fill: var(--atlas-plum); stroke: var(--atlas-paper); stroke-width: 1.8; }
+.ee .ee-plus { stroke: var(--atlas-teal); stroke-width: 4; }
+.ee .ee-minus { stroke: var(--atlas-clay); stroke-width: 4; }
+.ee .ee-mark { fill: var(--hero-ink); }
+.ee .ee-ranges { margin: 18px auto; }
+.ee .ee-ranges td:nth-child(2) { width: 39%; }
+.ee .ee-ranges td:nth-child(3) { font-weight: 680; color: var(--atlas-teal); }
+.ee .ee-assumptions td:nth-child(2):not([colspan]) { width: 27%; text-align: center; }
+.ee .ee-assumptions td:nth-child(3) { font-weight: 650; }
+.ee .ee-assumptions td:last-child { min-width: 9em; }
+.ee .ee-assumptions tbody tr:first-child { background: var(--atlas-sage); }
+.ee .ee-assumptions td[colspan] { text-align: left; }
+.ee .ee-flex { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.ee-toggle { display: flex; gap: 3px; }
+.ee-toggle button { padding: 7px 12px; font-size: .875rem; font-weight: 600; line-height: 1.45; background: var(--atlas-paper); color: var(--hero-ink-soft); border: 1px solid var(--atlas-rule); border-radius: 3px; }
+.ee-toggle button[aria-pressed="true"] { color: var(--atlas-plum); background: var(--color-surface-strong); border-color: var(--atlas-plum); }
+.ee .ee-commands h3:first-of-type { margin-top: 0; }
+.ee .ee-commands > code { display: block; padding: 9px 12px; background: var(--color-surface); border-left: 2px solid var(--atlas-plum); margin-top: 10px; }
+.ee code { overflow-wrap: anywhere; white-space: pre-wrap; font-size: .88em; }
+.ee details { margin: 16px 0 0; padding: 13px 0 0; border-top: 1px solid var(--atlas-rule); overflow-wrap: anywhere; }
+.ee details summary { font-weight: 620; color: var(--atlas-plum); cursor: pointer; }
+@media (max-width: 860px) {
+  .ee-split { grid-template-columns: 1fr; gap: 13px; }
+  .ee nav { gap: 0 16px; }
+  .ee .ee-plot { max-width: 390px; }
+  .ee nav .ee-download { margin: 0; }
+  .ee .ee-assumptions td:nth-child(2):not([colspan]) { width: 22%; }
+}
+@media (max-width: 570px) {
+  .ee nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  .ee nav a, .ee nav .ee-download { font-size: .87rem; padding-block: 9px; }
+  .ee nav .ee-download { grid-column: 1 / -1; }
+  .ee .ee-deck { font-size: .95rem; margin-bottom: 14px; }
+  .ee aside { padding: 14px 16px; }
+  .ee table, .ee thead th { font-size: .82rem; }
+  .ee :is(th,td) { padding: 7px 3px; }
+  .ee .ee-cases tbody th { padding-inline: 1px; }
+  .ee .ee-ranges :is(th,td):nth-child(2) { display: none; }
+  .ee .ee-assumptions td:last-child { min-width: 0; }
+  .ee .ee-assumptions td:nth-child(2):not([colspan]) { width: 19%; }
+}
+@media print {
+  .ee nav, .ee-toggle { display: none; }
+  .ee-split { display: block; }
+  .ee aside, .ee tr, .ee h2 { break-inside: avoid; }
+  .ee aside { margin-top: 12px; }
+}
+
+.ee .ee-baseline { margin: 12px 0; padding: 14px 0 0; font-size: .94rem; line-height: 1.52; border-top: 1px solid var(--atlas-hairline); }
+.ee .ee-baseline strong { color: var(--atlas-teal); }
+
+.ee-choose { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: .9rem; margin: 12px 0; }
+.ee-choose select { appearance: auto; cursor: pointer; font: inherit; color: var(--hero-ink); background: var(--atlas-paper); border: 1px solid var(--atlas-rule); padding: 9px; border-radius: 3px; }
+.ee .ee-ranges .ee-gap { display: table-cell; text-align: left; font-size: .87rem; width: auto; }
+@media (max-width: 570px) {
+  .ee-line-key { display: none; }
+  .ee .ee-ranges td.ee-gap:nth-child(2) { display: table-cell; width: auto; }
+  .ee .ee-ranges td:last-child { min-width: 5.4em; }
+}
+.ee .ee-save { cursor: pointer; background: none; border: none; font: inherit; padding: 4px 0; color: var(--atlas-teal); text-decoration: underline; text-underline-offset: 3px; }
+.ee .ee-choose select { max-width: 100%; min-width: 0; }
+.ee [data-src="tools/baseline_replay/national-summary.json"] { border-bottom: 1px solid var(--atlas-rule); padding-bottom: 10px; margin-bottom: 12px; }
+
+.ee .ee-input-case { margin: 6px 0 18px; border-block: 1px solid var(--atlas-rule); }
+.ee .ee-input-case > summary { padding-block: 5px; }
+.ee-input-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 20px; margin: 16px 0; }
+.ee-input-pair > div { border-top: 2px solid var(--atlas-teal); padding-top: 4px; }
+.ee-input-pair > div + div { border-color: var(--atlas-plum); }
+.ee-input-pair p { margin: 4px 0 8px; }

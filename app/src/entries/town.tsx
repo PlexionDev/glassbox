@@ -1,12 +1,12 @@
-import { createRoot } from "react-dom/client";
+import { startSite } from "../components/SiteFrame.tsx";
 import { Shell } from "../components/Shell.tsx";
 import { TownPage } from "../components/town/TownPage.tsx";
 import "../theme/theme.css";
-import "../theme/site.css";
+import siteStyles from "../theme/site.css?inline";
 import "../theme/town.css";
 
-createRoot(document.getElementById("root")!).render(
-  <Shell>
+export const page = <Shell>
     <TownPage />
-  </Shell>,
-);
+  </Shell>;
+export const styles = siteStyles;
+startSite(page, styles);

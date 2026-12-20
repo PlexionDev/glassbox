@@ -14,14 +14,14 @@
  */
 import type { AnswersFile, Choice, Economy, Quant } from "./answers.ts";
 import { periodLabel, quantFor } from "./answers.ts";
-import { RANGE_CHANCE } from "./knownFacts.ts";
+import { ADU_TOTAL_METHOD, ADU_TOTAL_SCOPE, RANGE_CHANCE } from "./knownFacts.ts";
 import { formatCount } from "./stats.ts";
 import { resultLabel, type LockedAdu } from "./resultLabels.ts";
 import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LIMIT } from "./select.ts";
 import type { Outline, Marker } from "./briefLocator.ts";
 import type { OnePage, PageBlock } from "./onePage.ts";
 import { REACH_READINGS } from "./scope.ts";
-import type { PolicyId } from "./workspace.ts";
+import { workspaceLink, type PolicyId } from "./workspace.ts";
 
 export interface ShareArea {
   /** Unmodified district or county key from the selected map feature, never guessed from its label. */
@@ -119,6 +119,16 @@ export function resultLink(x: Pick<ShareInput, "answers" | "choice" | "area" | "
   } catch { return null; }
 }
 
+/** Rebuild only supported document selections. Never fall back to a different bill or area. */
+export function reportQuery({ answers, choice, area, economy }: Pick<ShareInput, "answers" | "choice" | "area" | "economy">): string | null {
+  if (answers.state_abbr !== "PA" || (area && (!area.id || !area.q || area.uncertainReach))) return null;
+  const link = workspaceLink("PA", choice.id, economy);
+  if (!link?.carried) return null;
+  const params = new URLSearchParams(link.query);
+  if (area) params.set("geo", (area.level === "counties" ? "county" : area.level) + ":" + area.id);
+  return "?" + params.toString();
+}
+
 /** The share card's page, or null when the choice has no figure under this economy. */
 export function shareCard(x: ShareInput): OnePage | null {
   const { answers: a, choice: c, economy: e } = x;
@@ -128,7 +138,7 @@ export function shareCard(x: ShareInput): OnePage | null {
   const upper = c.mechanism === "missing_middle";
   const econ = e === "typical" ? "" : `, under ${e === "expansion" ? "an" : "a"} ${e} economy`;
   const blocks: PageBlock[] = [];
-  blocks.push({ kind: "kicker", text: `Glassbox Housing · ${a.state}${x.area ? ` · ${x.area.name}` : ""}` });
+  blocks.push({ kind: "kicker", text: `Glassbox Housing | ${a.state}${x.area ? ` | ${x.area.name}` : ""}` });
   blocks.push({ kind: "title", text: c.label });
   if (x.billStatus) blocks.push({ kind: "status", text: x.billStatus });
   if (c.already_law) blocks.push({ kind: "status", text: c.already_law });
@@ -172,7 +182,7 @@ export function shareCard(x: ShareInput): OnePage | null {
     }
   }
   const scope = c.scenario === "adu_all_types"
-    ? "The change includes conversions and junior ADUs outside the Census new construction series. Do not add it to the current-law total."
+    ? ADU_TOTAL_SCOPE + " " + ADU_TOTAL_METHOD
     : "The baseline uses the Census Bureau's survey of building permits.";
   blocks.push({ kind: "small", text: `The estimates count homes authorized by permits. ${scope} Completions, rents and affordability are outside the estimate. Glassbox makes no voting recommendation.` });
   const run = a.runs[c.run];
@@ -290,6 +300,6 @@ export function hearingBrief(x: ShareInput): OnePage | null {
   const at = card.blocks.findIndex((b) => b.kind === "small" && b.text.startsWith("The estimates count"));
   const add: PageBlock[] = qs.length ? [{ kind: "heading", text: qs.length === 3 ? "Three likely questions" : "Questions for the hearing" }, ...qs.flatMap((q): PageBlock[] => [{ kind: "q", text: q.q }, { kind: "a", text: q.a }])] : [];
   const blocks = [...card.blocks.slice(0, at), ...add, ...card.blocks.slice(at)];
-  blocks[0] = { kind: "kicker", text: `Hearing brief · ${blocks[0]!.text}` };
+  blocks[0] = { kind: "kicker", text: `Hearing brief | ${blocks[0]!.text}` };
   return { title: `Hearing brief: ${card.title.replace(/^Glassbox: /, "")}`, blocks, brief: { ...card.brief!, type: "hearing" } };
 }

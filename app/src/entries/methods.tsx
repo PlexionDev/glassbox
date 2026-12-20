@@ -1,11 +1,13 @@
-import { createRoot } from "react-dom/client";
+import { startSite } from "../components/SiteFrame.tsx";
 import { Shell } from "../components/Shell.tsx";
 import { Methods } from "../components/Methods.tsx";
 import "../theme/theme.css";
-import "../theme/site.css";
+import siteStyles from "../theme/site.css?inline";
+import "../theme/economic-evidence.css";
+import "../theme/evidence-lab.css";
 
-createRoot(document.getElementById("root")!).render(
-  <Shell>
+export const page = <Shell>
     <Methods />
-  </Shell>,
-);
+  </Shell>;
+export const styles = siteStyles;
+startSite(page, styles);

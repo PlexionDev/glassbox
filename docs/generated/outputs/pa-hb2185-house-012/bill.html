@@ -205,8 +205,6 @@ main.doc .doc-scenario { font-size: inherit; color: var(--doc-ink); }
   main.doc.doc-summary h2 { margin: 7pt 0 2pt; }
   main.doc :is([data-table="area-today"], [data-table="bill-pair"], [data-table="five-year"], [data-table="key-figures"], [data-table="path-by-year"]) { break-inside: avoid; }
   main.doc.doc-report [data-table="area-today"] :is(th,td) { padding-block: 2pt; }
-  main.doc.doc-report [data-table="area-today"] th:first-child { width: 32%; }
-  main.doc.doc-report [data-table="area-today"] th:last-child { width: 26%; }
 }
 main.doc .doc-methods { padding: 0 14px 10px; background: var(--doc-panel); border-top: 2px solid var(--doc-accent); margin-top: 15px; }
 main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
@@ -217,6 +215,67 @@ main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
   /* The adjacent note names both sides of the divider. Its tiny labels would cover the series on a phone. */
   main.doc .doc-chart-label.div { display: none; }
   main.doc .doc-chart-label.x + .x + .x:has(+ .x) { display: none; }
+}
+
+/* The full report separates the forecast from validation and legal notes.
+ * Keep the memo, paper and other short forms on their own print budgets. */
+main.doc-report { --report-serif: Georgia, "Iowan Old Style", "Liberation Serif", "DejaVu Serif", serif; }
+main.doc-report h1, main.doc-report h2 { font-family: var(--report-serif); }
+main.doc-report h1 { line-height: 1.16; letter-spacing: -0.028em; }
+main.doc-report h2 { color: var(--doc-ink); letter-spacing: -0.018em; }
+main.doc-report h3 { line-height: 1.3; color: var(--doc-plum); }
+main.doc-report .doc-edition { letter-spacing: 0.012em; font-size: 0.84em; font-weight: 500; margin-bottom: 0.6em; }
+main.doc-report .doc-edition .n { font-weight: 650; }
+main.doc-report .doc-status { font-weight: 500; }
+main.doc-report > h2 { padding-top: 0.45em; border-top: 1px solid var(--doc-rule); }
+main.doc-report .doc-intro { line-height: 1.37; }
+main.doc-report .result-label { background: #fcf6ea; color: #593706; border-color: #c18737; font-weight: 500; }
+main.doc-report > :not(.result-label) + .result-label::first-line { font-weight: bold; }
+main.doc-report .doc-local { font-weight: 500; }
+main.doc-report .doc-answer {
+  background: none; border: 0; border-top: 2px solid var(--doc-accent);
+  border-bottom: 1px solid #a0c6bb; margin-block: 0.8em; padding: 0.48em 0;
+  font: normal 1.14em/1.34 var(--report-serif); letter-spacing: -0.012em; text-wrap: pretty;
+}
+main.doc-report .doc-answer :is(.k[data-lit="bill"], .n[data-rule="homes"], .n[data-rule="lerp"]) { font-weight: bold; }
+main.doc-report .doc-answer :is(.n[data-rule="homes"], .n[data-rule="lerp"]) { color: #055e53; font-size: 1.1em; line-height: 1; }
+main.doc-report .caveat-line, main.doc-report .doc-counsel { font-size: 0.94em; background: transparent; padding: 0 0 0 0.8em; }
+main.doc-report .doc-counsel + .caveat-line { margin-top: -8px; padding-top: 0.4em; }
+main.doc-report figure.tbl figcaption { font-size: 0.91em; color: var(--doc-muted); font-weight: 500; }
+main.doc-report figure.tbl thead th { background: #e1ebee; border-top: 1px solid #89a6ae; border-bottom-color: #a0b7bd; }
+main.doc-report figure.tbl tbody tr:last-child > * { border-bottom-color: #8ca7ad; }
+main.doc-report [data-table="area-today"] tr > :nth-child(2) { background: #e6f2ed; color: #155c53; font-weight: 650; }
+main.doc-report [data-table="area-today"] tr > :nth-child(4) { color: var(--doc-muted); padding-left: 1.25em; }
+/* The annual table groups the lower bound, median and upper bound for
+ * current law, then the same three columns for the policy if selected. */
+main.doc-report [data-table="path-by-year"] tr > :nth-child(3) { color: #24476b; background: #e6edf5; font-weight: 650; }
+main.doc-report [data-table="path-by-year"] tr > :nth-child(6) { color: #84401c; background: #faeee5; font-weight: 650; }
+main.doc-report [data-table="path-by-year"] tr > :nth-child(5) { border-left: 1px solid var(--doc-rule); }
+main.doc-report :is(ol, ul) li::marker { color: var(--doc-accent); font-weight: bold; }
+main.doc-report .doc-methods { background: #f0f5f5; border-color: var(--doc-ink); }
+@media print {
+  main.doc-report h2 { font-size: 12.8pt; }
+  main.doc-report [data-table^="public-budgets-"] { break-inside: avoid; }
+  main.doc-report .doc-status { margin-top: 2pt; }
+  main.doc-report .result-label { padding: 5pt 8pt; }
+  main.doc-report .doc-answer { margin: 8pt 0; }
+  main.doc-report :is([data-table="area-today"], [data-table="path-by-year"]) td { print-color-adjust: exact; }
+  main.doc-report [data-table="area-today"] th:first-child:nth-last-child(4) { width: 33%; }
+  main.doc-report [data-table="area-today"] th:nth-child(4) { width: 31%; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(4) { padding-left: 0.8em; }
+}
+
+@media screen {
+  main.doc-report .result-label { line-height: 1.42; }
+  main.doc-report > h2 { margin-top: 1.1em; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(2) { min-width: 7em; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(4) { min-width: 13em; }
+  main.doc-report .doc-edition { font-size: 0.88em; }
+}
+@media screen and (max-width: 640px) {
+  main.doc-report .doc-answer { font-size: 1.03em; line-height: 1.46; }
+  main.doc-report .doc-local { line-height: 1.42; }
+  main.doc-report .doc-status { line-height: 1.4; }
 }
 
 </style>

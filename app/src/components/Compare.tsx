@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /** Scenario comparison: two to four bills or reforms side by side, each a range relative to current law. */
 import { OtherEstimates } from "./OtherEstimates.tsx";
 import { otherEstimates } from "../../lib/otherEstimates.ts";
@@ -15,7 +16,6 @@ import { ShowMath, type MathFocus } from "./ShowMath.tsx";
 import { readParam, writeParams } from "./url.ts";
 import { useAnswers, useStateIndex } from "./useAnswers.ts";
 import { NotCovered } from "./NotCovered.tsx";
-import { menuName } from "../../lib/coverage.ts";
 import { backtests, censusBasis } from "../../lib/displayFigures.ts";
 import { MiddleRange, useDisplayFigures, useLockedAdu } from "./workspace/RangeContext.tsx";
 import { knownFacts, plainLimit, RANGE_LOW, RANGE_HIGH, RANGE_CHANCE } from "../../lib/knownFacts.ts";
@@ -120,7 +120,12 @@ export function Compare() {
   const [economy, setEconomy] = useState<Economy>((readParam("economy") as Economy | null) ?? "typical");
   const [editing, setEditing] = useState(false);
   const [math, setMath] = useState<MathFocus | null>(null);
-  const folder = index?.states.find((s) => s.abbr === stateAbbr)?.folder ?? null;
+  const entry = index?.states.find((s) => s.abbr === stateAbbr);
+  const folder = entry?.folder ?? null;
+  const states = index?.states;
+  const local = readParam("returnArea")?.split(":");
+  const district = local?.[0] === stateAbbr && /^(house|senate)$/.test(local[1] ?? "") && /^\d{1,3}$/.test(local[2] ?? "")
+    ? (local[1] === "house" ? "House" : "Senate") + " District " + Number(local[2]) : null;
   const { answers, error } = useAnswers(folder);
   const combos = useCombos(folder);
   const figs = useDisplayFigures();
@@ -184,12 +189,13 @@ export function Compare() {
       <div className="cmp-header" id="cmp-settings" tabIndex={-1}>
         <div>
           <h1>Compare bills and reforms</h1>
-          <p>See how each proposal changes the number of homes permitted over five years.</p>
+          {entry && <p className="cmp-scope"><strong>Statewide comparison.</strong> See how each proposal changes permits over five years in {entry.name}.
+            {district ? ` Return to the map or workspace for ${district}.` : local?.[0] === stateAbbr ? " Return to the map or workspace for the local result." : ""}</p>}
         </div>
         <div className="controls">
           <label>State{" "}
             <select value={stateAbbr} onChange={(e) => { setStateAbbr(e.target.value); setPicks([]); }}>
-              {index?.states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+              <StateOptions rows={states ?? []} />
               {unknownState && <option value={stateAbbr} disabled>Pick a state</option>}
             </select>
           </label>
@@ -200,6 +206,15 @@ export function Compare() {
           </label>
         </div>
       </div>
+      {entry?.grade && <details className="cmp-grade">
+        <summary>What does data grade {entry.grade.grade} mean?</summary>
+        <p>Local data counts the kinds of records used. A means 4 or 5 kinds of data, B means 3, and C means 2 or fewer.
+          It does not tell you how accurate a forecast is.</p>
+        <p>The reform count shows how many of the five benchmarks have results. A state can have all five and still rely on limited local data.</p>
+        <ul>{entry.grade.layers.filter(layer => layer.counted).map(layer =>
+          <li key={layer.id}><strong>{layer.label}</strong> · {layer.status === "yes" ? "Used" : layer.status === "held" ? "Held for testing" : layer.status === "n/a" ? "Does not apply" : "Unavailable"}.
+          {" "}{layer.detail}</li>)}</ul>
+      </details>}
       {indexError && <p role="alert" className="panel panel-error">{indexError}</p>}
       {error && <p role="alert" className="panel panel-error">{error}</p>}
       {unknownState && index && <NotCovered abbr={stateAbbr.toUpperCase()} page="The comparison of bills and reforms" covered={index.states} hrefFor={(a) => `${import.meta.env.BASE_URL}compare/?state=${a}`} />}

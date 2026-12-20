@@ -46,3 +46,22 @@ test("Presenter preselects the active bill and chamber and never interprets a co
   assert.equal(url(county[""]!).searchParams.get("level"), "counties");
   assert.equal(url(county["outputs/"]!).searchParams.get("geo"), "county:42003");
 });
+
+test("Evidence Lab carries only the Pennsylvania policy and economy, with a route back", () => {
+  const dest = url(selectionLinks("/demo/", input)["methods/"]!);
+  assert.equal(dest.pathname, "/demo/methods/");
+  assert.equal(dest.hash, "#lab");
+  assert.deepEqual(Object.fromEntries(dest.searchParams), {state:"PA", policy:"hb2185", economy:"expansion", returnArea:"PA:house:029"});
+  const back = returnLinks("/demo/", "methods/", dest.search + "&draft=private");
+  const view = parseView(url(back["workspace/"]!).search, 2031);
+  assert.equal(view.policy, input.policy);
+  assert.equal(view.economy, input.economy);
+  assert.deepEqual(view.geo, area);
+  for (const link of Object.values(back)) assert.doesNotMatch(link, /private/);
+  for (const value of ["NH:house:029", "PA:house:draft", "PA:county:06001", "PA:senate:001#note"]) {
+    const other = returnLinks("/", "methods/", "?state=PA&policy=hb2185&returnArea=" + encodeURIComponent(value));
+    assert.equal(url(other[""]!).searchParams.has("area"), false);
+  }
+  assert.equal(selectionLinks("/", {...input, state:"OR"})["methods/"], undefined);
+  assert.equal(selectionLinks("/", {...input, policy:"custom"})["methods/"], undefined);
+});

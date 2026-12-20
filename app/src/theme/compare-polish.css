@@ -485,3 +485,9 @@
   .cmp-page .cmp-table tr { break-inside: avoid; }
   .cmp-page .cmp-table .figure-link { color: inherit; text-decoration: none; min-height: 0; }
 }
+
+.cmp-grade { font-size: .91rem; margin: .25rem 0 1rem; }
+.cmp-grade summary { cursor: pointer; color: var(--atlas-teal); font-weight: 600; }
+.cmp-grade p, .cmp-grade li { max-width: 80ch; margin-block: .45rem; }
+.cmp-grade ul { padding-inline-start: 1.2rem; }
+.cmp-scope { max-width: 65ch; }

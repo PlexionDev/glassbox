@@ -15,7 +15,7 @@ import { carriesHeldOut, lawFolds } from "../ResultLabel.tsx";
 import { KnownFacts } from "../KnownFacts.tsx";
 
 /** fiscalFolder: the bundle folder of the state's public budgets, from the site index (null: none). */
-export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy; fiscalFolder?: string | null };
+export type PanelContext = { state: string; stateName: string; choice: Choice; economy: Economy; fiscalFolder?: string | null; workspaceHref?: string };
 
 /** Lenses, separate lines and the rents and values benchmark, folded under the answer so the card stays short. */
 function More({ m, ctx }: { m: HeroAnswer["more"]; ctx: PanelContext | null }) {
@@ -122,6 +122,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             <RangeGraphic a={a} />
           </div>
           <p className="hero-sub">Additional homes permitted · {a.compared}</p>
+          {ctx?.fiscalFolder && ctx.workspaceHref && <p className="hero-sub"><a href={ctx.workspaceHref + "#ws-fiscal"}>Taxes and public budgets</a></p>}
           {share}
           <div className="hero-panel-foot">
             <div className="hero-actions">

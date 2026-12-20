@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { Economy } from "../../../lib/answers.ts";
 import { fetchReader } from "../../../lib/loader.ts";
 import { scenarioFor } from "../../../lib/fiscal.ts";
+import { parseExhibit } from "../../../lib/economicEvidence.ts";
 import { parseEvidence } from "../../../lib/evidence.ts";
 import { loadLevers, parseLevers } from "../../../lib/levers.ts";
 import { segsText, checkDoc, bodyHtml, docCsvs, docHtml, figuresOf } from "../../../lib/outputs/doc.ts";
@@ -52,7 +53,7 @@ function savePng(name: string, svg: string) {
 const SRC_FILES: Record<string, (g: Geo) => string> = {
   ws: () => "bundles/pa/workspace.json", hist: () => "bundles/pa/history.json", ans: () => "bundles/pa/answers.json", acc: () => "bundles/accuracy.json",
   lv: () => "bundles/pa/levers.json", bills: () => "bundles/pa/bills.json", place: (g) => `bundles/pa/${placeFile(g)}`, stplace: () => "bundles/pa/places/state/42.json",
-  fiscal: () => "bundles/pa/fiscal.json", pair: () => "bundles/pa/districts/draws.json", ev: () => "bundles/evidence.json",
+  fiscal: () => "bundles/pa/fiscal.json", pair: () => "bundles/pa/districts/draws.json", ev: () => "bundles/evidence.json", economic: () => "bundles/economic_evidence.json",
 };
 /** One line per bundle the document reads, at the first figure it reads there (the run behind it follows from the bundle's keys). */
 function docSourceLines(figs: { src: string; ptr: string }[], g: Geo): string[] {
@@ -78,9 +79,12 @@ export function OutputsPage() {
   useEffect(() => {
     const r = fetchReader(`${BASE}bundles`);
     const pa = (f: string) => r.json(`pa/${f}`);
-    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json"), r.json("display_figures.json").catch(() => null), r.json("evidence.json").then(parseEvidence).catch(() => null)])
-      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev]) => {
-        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev } as Base);
+    const aduMemo = docKind === "memo" && (view.policy === "hb2186" || view.policy === "sb1346");
+    Promise.all([pa("workspace.json"), pa("history.json"), pa("answers.json"), r.json("accuracy.json"), loadLevers(pa), pa("bills.json"), pa("places/state/42.json"), pa("fiscal.json"), pa("districts/draws.json"), r.json("display_figures.json").catch(() => null), r.json("evidence.json").then(parseEvidence).catch(() => null),
+      aduMemo ? r.json("economic_evidence.json").catch(() => null) : null])
+      .then(([ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev, exhibit]) => {
+        const economic = ev && exhibit ? parseExhibit(exhibit, ev) : null;
+        setBase({ ws, hist, ans, acc, lv, bills, stplace, fiscal, pair, figs, ev, economic } as Base);
         const key = view.geo.kind === "house" || view.geo.kind === "senate" ? scenarioFor(fiscal as never, view.policy)?.key : null;
         if (key) pa(`fiscal_districts/${key}.json`).then((x) => setFd({ [key]: x })).catch(() => setFd(null)); else setFd(null);
       }).catch((e: unknown) => setErr(String(e)));
@@ -126,6 +130,15 @@ export function OutputsPage() {
   if (!built) return <main className="out-page">{toolbar}<p aria-live="polite" className="out-note">Building the document.</p></main>;
   if ("error" in built) return <main className="out-page">{toolbar}<p role="alert" className="out-note">This document could not be built: {built.error}</p></main>;
   const { d, c, problems, figures } = built;
+  const sections = docKind === "report" || docKind === "paper"
+    ? d.blocks.flatMap(block => block.b === "h" && block.level === 2 ? [segsText(block.segs)] : []) : [];
+  const goToSection = (position: number) => {
+    const heading = document.querySelectorAll<HTMLElement>(".out-doc main > h2, .out-doc .doc-methods > h2")[position];
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  };
   if (problems.length) return <main className="out-page">{toolbar}<div role="alert" className="out-note"><p>The number check failed, so the document is not shown:</p><ul>{problems.slice(0, 10).map((p) => <li key={p}>{p}</li>)}</ul></div></main>;
   const run = segsText(editionRun(c)).replace(/^(?:Published run|Stored run|Between runs) /, "");
   const file = ["glassbox", "pa", view.policy, slug(view.geo), view.economy, docKind, c.b.ans.created, run, ...(c.yours ? ["yours"] : [])]
@@ -137,13 +150,21 @@ export function OutputsPage() {
       {toolbar}
       <div className="out-actions" role="group" aria-label="Save and print">
         <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
+        {!!sections.length && <details className="out-contents" open={window.matchMedia("(min-width: 940px)").matches}>
+          <summary>In this {docKind === "paper" ? "paper" : "report"}</summary>
+          <nav aria-label="Document sections">
+            {sections.map((title, i) => <button type="button" key={i} onClick={() => goToSection(i)}>
+              {title === "Public budgets" ? "Taxes and public costs" : title}
+            </button>)}
+          </nav>
+        </details>}
         <button type="button" onClick={() => save(`${file}.html`, new Blob([docHtml(d, docCss)], { type: "text/html" }))}>Download HTML</button>
 
         {(docKind === "summary" || docKind === "report") && <>
           <button type="button" onClick={() => save(`${file}-chart.svg`, new Blob([image().svg], { type: "image/svg+xml" }))}>Chart image (SVG)</button>
           <button type="button" onClick={() => savePng(`${file}-chart.png`, image().svg)}>Chart image (PNG)</button>
         </>}
-        {csvs.length > 0 && <details className="out-csv" open={window.matchMedia("(min-width: 940px)").matches}>
+        {csvs.length > 0 && <details className="out-csv" open={!sections.length && window.matchMedia("(min-width: 940px)").matches}>
           <summary>Data tables ({csvs.length} CSV files)</summary>
           {csvs.map((f) => <button key={f.name} type="button" onClick={() => save(`${file}-${f.name}`, new Blob([f.csv], { type: "text/csv" }))}>CSV: {f.name.replace(/\.csv$/, "").replace(/-/g, " ")}</button>)}
         </details>}

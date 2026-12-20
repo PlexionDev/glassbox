@@ -4,9 +4,25 @@
 
 Glassbox estimates how many homes a housing reform is likely to add over five years (as a range with odds, never a single number), shows the calculation behind every number, lets you see and change every assumption, and is tested against places where the answer is known. Pennsylvania is the showcase state; the method runs for any state on national data.
 
-> **Status:** Production is model version 6 (`freeze-6`), the version the web app names on every page; the submitted commit is the one the git tag `freeze-6` names. Every published run carries model code hash `f8f9e6babeabb1b4` ([validation/regeneration_record.json](validation/regeneration_record.json)). The previous build, freeze-5 (tagged `freeze-5.1`) is kept in git history. The legislative layer (Pennsylvania bills, district results), the briefs, the generated documents and the web app (`app/`) publish the model version 6 figures. No reform case scored once has passed: the two blind tests (Raleigh, Grand Rapids) failed, and so did the Spokane tuning case, scored once against freeze-5 ([docs/WEAKNESSES.md](docs/WEAKNESSES.md), W20). Phased plan: [CLAUDE.md](CLAUDE.md) §8. Known limits and disclosures are in [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md) and [docs/DISCLOSURES.md](docs/DISCLOSURES.md).
+> **Status:** Production is model version 6 (`freeze-6`), the version the web app names on every page; the model tag identifies the frozen forecasts. Use the submitted Commit SHA to reproduce the full application. Every published run carries model code hash `f8f9e6babeabb1b4` ([validation/regeneration_record.json](validation/regeneration_record.json)). The previous build, freeze-5 (tagged `freeze-5.1`) is kept in git history. The legislative layer (Pennsylvania bills, district results), the briefs, the generated documents and the web app (`app/`) publish the model version 6 figures. No reform case scored once has passed: the two blind tests (Raleigh, Grand Rapids) failed, and so did the Spokane tuning case, scored once against freeze-5 ([docs/WEAKNESSES.md](docs/WEAKNESSES.md), W20). Phased plan: [CLAUDE.md](CLAUDE.md) §8. Known limits and disclosures are in [docs/MODEL_AND_ASSUMPTIONS.md](docs/MODEL_AND_ASSUMPTIONS.md) and [docs/DISCLOSURES.md](docs/DISCLOSURES.md).
 
 This README follows the structure of the [Social Science Data Editors' template README](https://social-science-data-editors.github.io/template_README/) for replication packages (decision record "conventions economists trust"). Decisions and experiments are cited by the name of their record: decision records are rows of [docs/DECISIONS.md](docs/DECISIONS.md), experiment records rows of [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), and Rules Gate checks rows of [RULES-GATE.md](RULES-GATE.md).
+
+## Check the release
+
+**Start here with Python 3.11 or later.** Run from the repository root. No downloads, keys or original input archive are needed for these checks.
+
+| To check | Run |
+| --- | --- |
+| Pennsylvania figures against saved results | `python3 -B -m tools.verify_published --state PA` |
+| Published tables for 49 states and DC, dated forecasts and the saved comparison | `make national-tables check-current` |
+| A portable copy on a second computer | `make review-kit`, then [follow the offline instructions](docs/REPLICATION.md#quick-checks) |
+
+[Check the figures](docs/VERIFY_PUBLISHED.md) or [repeat the simulations](docs/REPLAY_NATIONAL.md). The checks above use saved results. A full replay needs a separate, unpublished original input archive. The prepared rerun matched all [204,661 five-year values](tools/evidence/national_replay.json) across 53 commands.
+
+**How did the trend perform?** Across [282 historical comparisons](tools/baseline_replay/NATIONAL.md), repeating the last year's pace gave 19.72% error against 21.82% for the trend before calibration and law adjustments. Both figures weight by permit volume. The periods overlap, the history includes revisions and 23 jurisdictions have only partial coverage. These totals cannot tell us what a bill caused. In Evidence Lab, choose Methods and sources to reach Current model or National results. See [reproduction limits and commands](docs/REPLICATION.md).
+
+**[Evidence Lab](docs/EVIDENCE_LAB.md)** opens at `/methods/#lab`. Choose a Pennsylvania proposal and compare three economic scenarios. Change one assumption, inspect the underlying studies, then check historical performance against simple alternatives. The separate worksheets estimate the rent a project would need to cover expenses and debt, or compare permit changes across two areas. They leave the published forecasts unchanged.
 
 ## Overview
 
@@ -15,7 +31,14 @@ The code in this repository builds every input table from public sources (`pipel
 - **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years (2027 to 2031).
 - **Baseline:** what is likely to be permitted under current law, with a range (P10 to P90).
 - **Scenarios:** the five challenge benchmarks (ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction), plus a fee companion on documented local fees (Pennsylvania and Texas today, experiment record "fees per new home"), four Pennsylvania bills run from their printed text (HB 2186, SB 1346, HB 2185, HB 2155; each died at the end of the 2025 to 2026 session; analyzed as a proposal), and optional policy levers.
-- **How results are presented:** the ADU bills lead, labelled "likely high" (on the locked ADU test set, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring, 0.5 to 2; `validation/final_accuracy.json`). This check was scored once on an earlier model version; the current figures were not rescored. Missing middle, the development fee, parking and transit-oriented density are shown in full as scenarios, not in the headline and not ranked, each with a plain label before its number: missing middle "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower."; the fee result fails its check against published studies; parking and transit have no past reform to test against, and for transit the one direct US study found no effect.
+- **How results are presented** The ADU bills lead, labelled "likely high". Actual permits in the locked ADU test came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2, `validation/final_accuracy.json`). This check was scored once on an earlier model version. The current figures were not rescored.
+- **Other reforms** Glassbox shows these four scenarios in full, keeps them out of the headline and does not rank them. Each result carries a warning before its number.
+  - **Missing middle** "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower."
+  - **Development fees** "Shown as a scenario only: the model's response to a fee cut fails its check against published studies."
+  - **Parking** "Shown as a scenario only: no past reform to test against."
+  - **Transit-oriented density** "Shown as a scenario only: no past reform to test against; the one direct US study found no effect."
+
+The Saint Paul parking and Florida fee tests measured total permits under an earlier model. Neither test isolated the effect of the reform itself.
 
 ## Data availability and provenance statements
 
@@ -27,7 +50,7 @@ The code in this repository builds every input table from public sources (`pipel
 ### Summary of availability
 
 - [x] All data **are** publicly available (no keys, accounts or fees).
-- [x] Some data **cannot be fetched again by script**: three sources whose terms clear are now refused by the source guard (FEMA NRI, OpenFEMA NFIP, California HCD APR; decision record "terms-hunt rulings"; the BTS rail stops they once included were replaced by the NTD Facility Inventory on 2026-12-01), so a replicator gets their committed tables, not fresh copies; and the published runs record data mode "mixed" (their input tables were built over more than one pipeline pass, in more than one mode), so each table's checksum in a run's Reproduce block, not one mode, says what was used. Details in [data/README.md](data/README.md).
+- [x] Some data **cannot be fetched again by script**. See [three sources marked limited](#three-sources-marked-limited) and [data provenance](docs/DATA_PROVENANCE.md). The published runs use tables from multiple pipeline passes, so check each table's checksum in the Reproduce block.
 - [ ] Some data **cannot be made** publicly available.
 - [ ] **No data can be made** publicly available.
 
@@ -38,7 +61,7 @@ Every source (publisher, URL, version, access date, license or terms, and cleani
 | Source | Terms | How Glassbox complies |
 | ------ | ----- | --------------------- |
 | FTA National Transit Database Facility Inventory (rail stations) | Public Domain U.S. Government | Attribution in [NOTICE](NOTICE); stations with map coordinates only |
-| FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reverse engineering of underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
+| FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reconstructing the underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
 | USDA Forest Service Research Data Archive (wildfire) | CC-BY | Citation in NOTICE |
 | California HCD Annual Progress Reports (data.ca.gov) | "No restrictions on public use"; written confirmation requested | County × year sums only |
 | State parcel services (validation counts) | Disclaimer-only or attribution requested | Count queries only; no records, geometry, owner or address fields |
@@ -74,7 +97,7 @@ All dependencies are permissively licensed (checked by `make rules-check`, the R
 | `make fiscal-bundles` (fiscal calculation from committed inputs, seeded, then the three Public budgets bundles) | about 7 min (about 2 min a state) | none |
 | `make state-bundles` (Indiana, Kansas, Oklahoma runs, the Kansas law run (SB 418 and HB 2088) and their bundles and panels) | about 1 min per missing run | < 200 MB |
 | `make app` (Pennsylvania and New Hampshire, 5,000 draws, full sensitivity panel) | about 4 min | < 50 MB |
-| `make offline-record` (every published Pennsylvania and New Hampshire run remade offline, 13 runs) | about 4 min a run | < 300 MB in `outputs/offline/` |
+| `make offline-record` (12 Pennsylvania and New Hampshire entries, 10 with full offline comparisons) | about 4 min a run | < 300 MB in `outputs/offline/` |
 | `make data-live` (all national sources; FEMA flood zones and USGS seismic values dominate) | 2 to 3 h | ~3 GB |
 | `make data-flood-national` (optional) | ~70 min | ~1 GB |
 | Wildfire county figures from Forest Service rasters (optional, national) | 3 to 4 h | ~4 GB peak |
@@ -102,9 +125,27 @@ Peak memory is under 4 GB except the optional wildfire raster step (~4 GB).
 
 Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTICE](NOTICE). Every dependency must also be permissively licensed; `make rules-check` enforces this.
 
+## Three sources marked limited
+
+`make data-live` respects publisher restrictions. It skips scripted downloads from these sources, keeps existing saved tables where available and records `limited` in `data/processed/provenance.json`.
+
+| Source | Data |
+| --- | --- |
+| FEMA NRI | National Risk Index |
+| OpenFEMA NFIP | National Flood Insurance Program policies |
+| California HCD APR | Annual Progress Reports on housing |
+
+A fresh download cannot recreate missing copies of these tables. Other publishers may revise their files. Use the [replication guide](docs/REPLICATION.md#quick-checks) to choose the right check.
+
 ## Instructions to replicators
 
-Clone the full history (`git clone`, not `--depth 1`): some tests read recorded commits (dry-run records, earlier bundles) and a shallow clone lacks them. The submitted version is the git tag `freeze-6` (`git checkout freeze-6`).
+Clone the full history (`git clone`, not `--depth 1`): some tests read recorded commits (dry-run records, earlier bundles) and a shallow clone lacks them. Use `git checkout --detach <commit-sha>` with the revision under review. The tag `freeze-6` identifies the frozen release. Later app and audit changes require their own commit.
+
+### Start with a check you can inspect
+
+1. Run `make verify-evidence` with Python 3.11+ and Make. It checks saved results in 50 jurisdictions and reproduces the economic exhibit. No packages or downloads are needed. See [what this checks](docs/VERIFY_PUBLISHED.md).
+2. Run `make setup && make replay` for fresh Pennsylvania and New Hampshire model runs and a limited Rhode Island comparison. Use `make replay-all` after setup for all ten recorded comparisons, Rhode Island and both state and county Senate checks. [Read the differences and limits](docs/REPLICATION.md#offline-evidence-and-model-checks).
+3. On the site's Methods and evidence page, choose **Past reforms** to inspect one range score, **City coverage** to compare matched simulations, or **Assumptions** to see how the two Pennsylvania ADU estimates change.
 
 ### Quick replication (offline, about an hour, no network after setup)
 
@@ -121,7 +162,7 @@ Every step reads only committed files; `make data` refuses every network request
    The committed SBOM, [`docs/sbom/glassbox.cdx.json`](docs/sbom/glassbox.cdx.json) (CycloneDX 1.6), lists every package pinned in `uv.lock`, `package-lock.json` and `app/package-lock.json` with its license, archive hash and dependency graph. `make sbom-lock` remakes it offline from the lock files, and `make test` fails when it no longer matches them.
 8. `make briefs`: the one-page and full briefs and the Policy Scenario Comparison from the committed run files, every number checked against its run (the Rules Gate's number check).
 
-`make all` runs steps 1 to 4. Production is model version 6 (`freeze-6`; the tag is cut at submission); every published run carries model code hash `f8f9e6babeabb1b4` (validation/regeneration_record.json). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
+`make all` runs steps 1 to 4. Production is model version 6 (`freeze-6`); every published run carries model code hash `f8f9e6babeabb1b4` (validation/regeneration_record.json). `scripts/setup.sh`, `scripts/run.sh` and `scripts/test.sh` are thin wrappers around the same targets.
 
 ### What reproduces from the repository
 
@@ -142,9 +183,9 @@ The published runs were made on the live tables (`make data-live`). Their full r
 | Pennsylvania, current law and benchmarks (documents, `pa`) | `node cli/run.ts --state 42` | identical: state, every county, every district, every quantile | 2.40% (5,165 published, 5,041 offline) |
 | HB 2185 (documents, `pa_hb2185`) | `node cli/run.ts --state 42 --set middle_max_units=4 --middle-parking market --reach-population hb2185` | identical: state, every county, every district, every quantile | 2.26% (4,381 published, 4,282 offline) |
 | HB 2186 (documents, `pa_hb2186`; headline 7,501 published, 7,461 offline) | `node cli/run.ts --state 42 --adu-headline all_types` | identical: state, every county, every district, every quantile | 2.40% (5,165 published, 5,041 offline) |
-| SB 1346 (site, `app-pa-sb1346`) | no offline route | needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
+| SB 1346 (site, `app-pa-sb1346`) | `make replay-senate` for state and county only | district allocation needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
 | Policy levers (documents, `pa_levers`) | `node cli/run.ts --state 42 --commercial-by-right fl --lot-size-cap ks_sb418 --approval-clock wy_hb2 --single-stair mt_sb213 --manufactured road301 --office-conversion cap_pdcp` | identical: state, every county, every district, every quantile | 2.40% (5,165 published, 5,041 offline) |
-| SB 1346 (documents, `pa_sb1346`) | no offline route | needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
+| SB 1346 (documents, `pa_sb1346`) | `make replay-senate` for state and county only | district allocation needs the 2020 block-to-district assignment (data/processed/districts/, 48 MB, over the file limit): SB 1346 leaves out Philadelphia and Pittsburgh, which is applied block by block | n/a |
 
 **Tolerance for each reproduced benchmark** (statewide median, five-year total; `tolerances` in the record). The stated tolerance is the measured offline difference rounded up to the next half percent. Current law has none in either state: it must be identical at every quantile. Beyond the tolerance, `make repro-check` also requires every figure of your offline run to equal the measured offline result exactly, so any difference it reports is real, not noise:
 
@@ -172,7 +213,7 @@ The House and Senate district reform figures have no percentage tolerance: witho
 - **Other states.** The committed extracts cover Pennsylvania and New Hampshire only (each extract file is kept under 1 MB), so a public clone has no offline route to the other states' published runs: they need the replication archive (above), which is built from the processed tables and is not published.
 - **The live command.** Each run's Reproduce block names `make setup && make data-live && node cli/run.ts ...`. That command refreshes the data rather than remaking the published figures: three sources now refuse scripted access (FEMA's National Risk Index and flood-insurance files, California's housing progress reports), the rail stops moved from the retired BTS file to the transit database facility inventory on 2026-12-01, and publishers revise their files, so the rebuilt tables do not match the published runs' table checksums. Run on the published tables with the published model code, the Pennsylvania command gives every published figure exactly (all 6,859 quantiles, measured).
 - **Run IDs.** A run ID hashes the input tables and every flag, so the same figures can carry different IDs. Every surface (the site, the documents, the briefs and the tables) names one ID per figure: for the Pennsylvania current-law figures that is `d424139f12b9`, the app's run (`node cli/run.ts --state 42 --economy typical`). The committed extract in `docs/generated/runs/pa.json` holds the same figures made without `--economy typical`, so its file carries another ID; [`validation/run_ids.json`](validation/run_ids.json) lists each such committed copy beside the run every surface names, with the figures compared, and no surface shows a copy's ID. A rerun on other tables (the offline route) gets another ID. The replication test is the figures (`repro-check`), not the run ID.
-- **Run files and model version 6.** Every published run file was remade at model version 6 (model code `f8f9e6babeabb1b4`): [`validation/version_change/v6_comparison.json`](validation/version_change/v6_comparison.json) lists each headline figure before and after (30 of 225 moved) and [`validation/version_change/v6_reasons.json`](validation/version_change/v6_reasons.json) gives the reason for each move. `validation/regeneration_record.json` ties the 60 published run files to that model code; the `freeze-6` tag is pending until the freeze, and the record is rebuilt when it is cut. The quantile files and the offline record were remade from the version 6 runs. The correction that followed, the spread of project returns drawn around its fitted value rather than above it, moved 224 of the 225 headline figures: [`validation/version_change/sigma_comparison.json`](validation/version_change/sigma_comparison.json) lists each before and after with its reason, and the quantile files and the offline record were remade from those runs.
+- **Run files and model version 6.** Every published run file was remade at model version 6 (model code `f8f9e6babeabb1b4`): [`validation/version_change/v6_comparison.json`](validation/version_change/v6_comparison.json) lists each headline figure before and after (30 of 225 moved) and [`validation/version_change/v6_reasons.json`](validation/version_change/v6_reasons.json) gives the reason for each move. `validation/regeneration_record.json` ties the 60 published run files to that model code. The `freeze-6` tag identifies the frozen model. Use the submitted Commit SHA for subsequent application and replication changes. The quantile files and the offline record were remade from the version 6 runs. The correction that followed, the spread of project returns drawn around its fitted value rather than above it, moved 224 of the 225 headline figures: [`validation/version_change/sigma_comparison.json`](validation/version_change/sigma_comparison.json) lists each before and after with its reason, and the quantile files and the offline record were remade from those runs.
 
 ### Records that cannot be recomputed from the repository
 
@@ -182,7 +223,7 @@ The House and Senate district reform figures have no percentage tolerance: witho
 
 ### Optional full rebuild (live tables, many hours)
 
-9. `make data-live`: download every dataset from its publisher (2 to 3 h, about 3 GB; optionally `make data-flood-national`). Known limit (checked 2026-11-07, decision record "terms-hunt rulings"): three sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; California HCD APR: data.ca.gov robots disallow its query path). Rail stops, once a fourth (BTS: robots answer HTTP 403), now come from the NTD Facility Inventory on data.transportation.gov. `make data-live` marks each "limited (decision record "BLS documented data products only")" in `data/processed/provenance.json` and keeps its stored table; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
+9. `make data-live` requests data from publishers (2 to 3 h, about 3 GB). See [three sources marked limited](#three-sources-marked-limited). The optional flood command is `make data-flood-national`.
 10. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number). It needs the live tables of step 9 and about 6 h (mostly the lever grid). Run it from an `outputs/` folder with no `outputs/cache/sensitivity_*` files and before `make sensitivity` or `make briefs-runs`: the lever-grid, combined-bills and funnel runs are live-path runs that read the sensitivity panel from that cache only, and they were made without it, so a panel left there by a later step changes their files (their `sensitivity` block only; no figure moves; validation/freeze5/repro_diagnosis.md). The scripts set `GLASSBOX_GRID_KEY` for each run themselves.
    - `make lever-grid`: the stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
    - `make bill-combos`: combined bills (decision record "combined pending bills"): the four Pennsylvania bill runs on the lever grid's path, each with and without the ledger dump (`app/scripts/combo-runs.ts`), then every combination of two or more bills on one lot ledger (`cli/bill-package.ts`) into `app/public/bundles/pa/combos.json` and the check record `validation/combos/checks.json` (`app/scripts/build-combos.ts`; it refuses unless each run is byte-identical with and without the dump, the runs are paired, each lever alone reproduces its run and each bill alone equals its published figures);
@@ -190,7 +231,7 @@ The House and Senate district reform figures have no percentage tolerance: witho
    - `make state-bundles`: the Indiana, Kansas and Oklahoma runs, the Kansas law run (SB 418 and HB 2088), their answer and district bundles and their baseline and data panels (`app/scripts/build-bundles.ts --run --only IN,KS,OK`, `app/scripts/build-state-panels.ts`);
    - `make accuracy-bundle`: `app/public/bundles/accuracy.json` from the calibration card;
    - `make outputs-samples`: the samples checked by the Rules Gate's number check in `docs/generated/outputs` (`app/scripts/build-outputs.ts --sample`), then a check that they are current;
-   - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-6` tag (cut at submission; checked by `make test`).
+   - `make regeneration-record`: `validation/regeneration_record.json`, which ties every published run file's SHA-256 to the model code hash and the `freeze-6` tag (checked by `make test`).
    - `make repro-quantiles`: `validation/repro/quantiles/` from the published full runs under `outputs/` (found by SHA-256).
 11. `make bill-watch OFFLINE=1` rebuilds the bill pickers' file from the saved watch files (`bills/watch/*.json`), with no network and no key; each state shows the date of its saved check. `make bill-watch` checks the states' official legislative records again (network, no key needed). **Optional key (judges):** Ohio, Arizona, Indiana and Oklahoma refuse the project's access rules on their own sites, so with a free Open States API key the watch reads those four states (and Florida, when its own list cannot be read) from Open States, a third party, and labels them so on screen. To get a key, sign up at open.pluralpolicy.com and request an API key on your account page. Store it once in the macOS Keychain with `security add-generic-password -s glassbox-openstates -a "$USER" -w` (it asks for the key, so the key never lands in your shell history); the environment variable `OPENSTATES_API_KEY` also works. Glassbox reads it at run time, sends it only as a request header, and never prints, logs or saves it. A LegiScan key is optional too: stored the same way as `glassbox-legiscan` (or `LEGISCAN_API_KEY`), it is used only as a backup where Open States has a gap and to cross-check the states read from Open States, with any disagreement shown as a note and credited to LegiScan (CC BY 4.0); LegiScan takes its key only in the web address, so Glassbox never logs or stores a full request address and stops at 9,000 queries a month. Everything, `make test` and the app included, works without a key, from the saved data.
 

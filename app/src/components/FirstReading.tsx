@@ -1,3 +1,4 @@
+import { PennsylvaniaNotices } from "./PennsylvaniaNotices.tsx";
 /**
  * New housing bills, first reading (f7/record): every newly introduced housing bill the watch found in the working
  * states, with the day it was introduced and the day its reading was posted, the bill reader's found clauses (figures
@@ -103,6 +104,7 @@ export function FirstReadingPage() {
     <>
       <h1>New housing bills: first reading</h1>
       <p>Review the clauses found in new housing bills and the districts they could reach. Check the dates below for each state. Figures are shown for Pennsylvania bills only; for the other states the clauses and levers are listed without a figure. Glassbox has not reviewed these bills' reach and clauses.</p>
+      <PennsylvaniaNotices />
       <MyDistricts f={f} list={list} setList={setList} />
       <section className="panel" aria-labelledby="fr-states">
         <h2 id="fr-states">What was checked</h2>

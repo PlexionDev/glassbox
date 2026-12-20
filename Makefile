@@ -741,3 +741,54 @@ data-value-check:
 # D-540: the town page's data (every municipality's reach, lots and likely homes, as stored in its funnel file).
 town-bundle:
 	node app/scripts/build-town.ts
+
+# Verification from saved results uses only Python's standard library. Running
+# a model uses the existing pinned environment, initialized by make setup.
+.PHONY: verify-evidence replay replay-senate replay-all
+verify-evidence:
+	python3 -m tools.economic_evidence --check
+	python3 -m tools.verify_published
+
+replay:
+	uv run --frozen python -m tools.rehearse_offline --jobs 1
+
+replay-senate:
+	uv run --frozen python -m tools.sb1346_audit
+
+replay-all: verify-evidence
+	uv run --frozen python -m tools.rehearse_offline --jobs 1 --all
+	$(MAKE) replay-senate
+
+# Read-only publication checks use Python 3.11+ and the standard library.
+.PHONY: national-tables check-current validate-current replay-national
+national-tables:
+	@if [ -e outputs/national_tables ]; then \
+	  python3 -B -m tools.rebuild_publication --check outputs/national_tables; \
+	else \
+	  python3 -B -m tools.rebuild_publication --out outputs/national_tables; \
+	fi
+
+check-current:
+	python3 -B -m tools.current_checks
+
+validate-current: check-current
+	uv run --frozen python -m tools.validate_current
+
+NATIONAL_ARCHIVE ?= outputs/replication/glassbox-replication-v1.0.0.tar.gz
+NATIONAL_OUT ?= outputs/national-replay
+replay-national:
+	uv run --frozen python -m tools.replay_national --archive "$(NATIONAL_ARCHIVE)" --out "$(NATIONAL_OUT)"
+
+.PHONY: verify-release check-history
+VERIFY_OUT ?= outputs/verification
+verify-release:
+	uv run --frozen python -m tools.verify_release --archive "$(NATIONAL_ARCHIVE)" --out "$(VERIFY_OUT)"
+
+check-history:
+	uv run --frozen node --import ./tests/model/no-network.ts --test tools/baseline_replay/national.test.mjs
+	uv run --frozen python -m unittest discover -s tools/baseline_replay -p national_inputs_test.py
+
+.PHONY: review-kit
+REVIEW_ZIP ?= outputs/Glassbox_Verification.zip
+review-kit:
+	python3 -BS -m tools.review_kit --out "$(REVIEW_ZIP)"

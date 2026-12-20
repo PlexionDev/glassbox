@@ -13,7 +13,7 @@ const APP = join(import.meta.dirname, "..", "..", "app");
 const src = (...p: string[]) => readFileSync(join(APP, ...p), "utf8");
 
 test("the site links: the home page (the 3D map, front lane) first, then the pages from before D-436 in their order and the workspace, each built into the app", () => {
-  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["3D map", "Guided answer", "Your town", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Promise and delivery", "New bills", "Methods and evidence", "Check a number", "Presenter mode", "Workspace"]);
+  assert.deepEqual(SITE_LINKS.map(([, l]) => l), ["3D map", "Guided answer", "Your town", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record", "Promise and delivery", "New bills", "Methods and evidence", "Verify a claim", "Presenter mode", "Workspace"]);
   assert.deepEqual(SITE_LINKS[0], ["", "3D map"], "the home page is the 3D map again (front lane, Paul 2026-12-10)");
   assert.ok(SITE_LINKS.some(([p, l]) => p === "guided/" && l === "Guided answer"));
   // D-540 (coordinator, 2026-12-12): the constituent town page is a deliberate addition to the menu
@@ -21,11 +21,22 @@ test("the site links: the home page (the 3D map, front lane) first, then the pag
   assert.ok(SITE_LINKS.some(([p, l]) => p === "workspace/" && l === "Workspace"));
   const vite = src("vite.config.ts");
   for (const [path] of SITE_LINKS) if (path) assert.ok(vite.includes(`"${path}index.html"`), `${path} is in the build`);
-  // D-561 (UI redesign): the Shell pages and the workspace share one header that reads SITE_LINKS; the home map keeps
-  // its own More menu over SITE_LINKS and no top bar (D-453)
+  // Pages supply the active selection to the persistent header.
   assert.match(src("src", "components", "SiteHeader.tsx"), /new Map<string, string>\(SITE_LINKS\)/);
-  for (const f of [["Shell.tsx"], ["workspace", "Workspace.tsx"]]) assert.match(src("src", "components", ...f), /<SiteHeader query=/, f.join("/"));
-  assert.match(src("src", "components", "hero", "FrontDoor.tsx"), /SITE_LINKS\.map/);
+  const frame = src("src", "components", "SiteFrame.tsx");
+  assert.match(frame, /<SiteHeader\b[^>]*query=\{/);
+  assert.doesNotMatch(frame, /<SiteHeader\b[^>]*\bkey=/, "changing route must not remount the header");
+  for (const page of ["home", "workspace", "compare", "methods", "check", "guided"]) {
+    const entry = src("src", "entries", page + ".tsx");
+    assert.match(entry, /import \{ startSite \} from "\.\.\/components\/SiteFrame\.tsx"/, page);
+    assert.match(entry, /startSite\(page(?:, styles)?\)/, page);
+    assert.doesNotMatch(entry, /createRoot\(/, page + " must use the shared root");
+  }
+  for (const file of ["hero/FrontDoor.tsx", "workspace/Workspace.tsx"]) {
+    const page = src("src", "components", file);
+    assert.match(page, /selectionLinks\(BASE,/, file);
+    assert.match(page, /<HeaderLinks\b[^>]*destinations=\{destinations\}/, file);
+  }
 });
 
 test("the guided answer's link carries the state, the bill or reform and the economy, and the workspace reads them back", () => {
@@ -56,8 +67,9 @@ test("the workspace header: the shared site header (D-561), whose logo goes home
   const w = src("src", "components", "workspace", "Workspace.tsx");
   assert.ok(!existsSync(join(APP, "src", "components", "workspace", "SiteMenu.tsx")), "the D-436 site menu is gone");
   assert.doesNotMatch(w, /SiteMenu|<details className="ws-menu/);
-  assert.match(w, /<SiteHeader query=\{stateQuery\(st\)\} \/>/);
-  assert.match(src("src", "components", "SiteHeader.tsx"), /<a href=\{BASE \+ query\} className="site-brand atlas-brand" aria-label="Glassbox Housing, home">/);
+  assert.match(w, /<HeaderLinks\b[^>]*query=\{stateQuery\(st\)\}/, "the workspace keeps the current state in the shared header");
+  assert.match(w, /<HeaderLinks\b[^>]*query=\{stateQuery\(away\)\}/, "the fallback state chooser also keeps the requested state");
+  assert.match(src("src", "components", "SiteHeader.tsx"), /<a\b(?=[^>]*href=\{BASE \+ query\})(?=[^>]*className="site-brand atlas-brand")(?=[^>]*aria-label="Glassbox, home")/);
   assert.doesNotMatch(src("src", "theme", "workspace.css"), /\.ws-menu/);
 });
 

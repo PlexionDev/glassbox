@@ -77,7 +77,9 @@ test("the pages are built, linked and styled in the theme layer", () => {
   assert.match(vite, /check: resolve\(root, "check\/index.html"\)/);
   assert.match(vite, /present: resolve\(root, "present\/index.html"\)/);
   const links = readFileSync(join(APP, "src", "components", "siteLinks.ts"), "utf8");
-  assert.match(links, /\["check\/", "Check a number"\]/);
+  assert.match(links, /\["check\/", "Verify a claim"\]/);
+  const header = readFileSync(join(APP, "src", "components", "SiteHeader.tsx"), "utf8");
+  assert.match(header, /<a\b[^>]*href=\{BASE \+ "check\/" \+ query\}[^>]*>[\s\S]*?Verify a claim\s*<\/a>/);
   assert.match(links, /\["present\/", "Presenter mode"\]/);
   const css = readFileSync(join(APP, "src", "theme", "check-present.css"), "utf8");
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|prefers-color-scheme: dark/i, "tokens only, light theme");

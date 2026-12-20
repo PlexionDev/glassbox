@@ -23,6 +23,7 @@ import { parseArgs } from "node:util";
 import type { Economy } from "../lib/answers.ts";
 import { parseLevers } from "../lib/levers.ts";
 import { readLeversSync } from "./levers-read.ts";
+import { parseExhibit } from "../lib/economicEvidence.ts";
 import { parseEvidence } from "../lib/evidence.ts";
 import type { Geo, PolicyId } from "../lib/workspace.ts";
 import { checkDoc, docCsvs, docHtml } from "../lib/outputs/doc.ts";
@@ -39,11 +40,13 @@ const PALETTE = J("app/src/theme/chart-palette.json") as Palette;
 
 let base: Omit<Bundles, "place"> | null = null;
 export function bundles(geo: Geo): Bundles {
+  const ev = base?.ev ?? parseEvidence(J("app/public/bundles/evidence.json"));
   base ??= {
     ws: J("app/public/bundles/pa/workspace.json"), hist: J("app/public/bundles/pa/history.json"), ans: J("app/public/bundles/pa/answers.json"),
     acc: J("app/public/bundles/accuracy.json"), lv: readLeversSync(join(ROOT, "app/public/bundles/pa/levers.json")) as never, bills: J("app/public/bundles/pa/bills.json"),
     stplace: J("app/public/bundles/pa/places/state/42.json"), lit: J("knowledge/econ-style/sources.json"), traps: J("knowledge/traps/catalog.json"),
-    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"), figs: J("app/public/bundles/display_figures.json"), ev: parseEvidence(J("app/public/bundles/evidence.json")),
+    fiscal: J("app/public/bundles/pa/fiscal.json"), pair: J("app/public/bundles/pa/districts/draws.json"), figs: J("app/public/bundles/display_figures.json"), ev,
+    economic: parseExhibit(J("app/public/bundles/economic_evidence.json"), ev),
   };
   return { ...base, place: J(placePath(geo)), ...f5For(geo), ...(geo.kind === "house" || geo.kind === "senate" ? { fiscalDistricts: fiscalDistricts() } : {}) };
 }

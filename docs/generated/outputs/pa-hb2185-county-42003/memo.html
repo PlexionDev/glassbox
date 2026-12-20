@@ -205,8 +205,6 @@ main.doc .doc-scenario { font-size: inherit; color: var(--doc-ink); }
   main.doc.doc-summary h2 { margin: 7pt 0 2pt; }
   main.doc :is([data-table="area-today"], [data-table="bill-pair"], [data-table="five-year"], [data-table="key-figures"], [data-table="path-by-year"]) { break-inside: avoid; }
   main.doc.doc-report [data-table="area-today"] :is(th,td) { padding-block: 2pt; }
-  main.doc.doc-report [data-table="area-today"] th:first-child { width: 32%; }
-  main.doc.doc-report [data-table="area-today"] th:last-child { width: 26%; }
 }
 main.doc .doc-methods { padding: 0 14px 10px; background: var(--doc-panel); border-top: 2px solid var(--doc-accent); margin-top: 15px; }
 main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
@@ -217,6 +215,67 @@ main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
   /* The adjacent note names both sides of the divider. Its tiny labels would cover the series on a phone. */
   main.doc .doc-chart-label.div { display: none; }
   main.doc .doc-chart-label.x + .x + .x:has(+ .x) { display: none; }
+}
+
+/* The full report separates the forecast from validation and legal notes.
+ * Keep the memo, paper and other short forms on their own print budgets. */
+main.doc-report { --report-serif: Georgia, "Iowan Old Style", "Liberation Serif", "DejaVu Serif", serif; }
+main.doc-report h1, main.doc-report h2 { font-family: var(--report-serif); }
+main.doc-report h1 { line-height: 1.16; letter-spacing: -0.028em; }
+main.doc-report h2 { color: var(--doc-ink); letter-spacing: -0.018em; }
+main.doc-report h3 { line-height: 1.3; color: var(--doc-plum); }
+main.doc-report .doc-edition { letter-spacing: 0.012em; font-size: 0.84em; font-weight: 500; margin-bottom: 0.6em; }
+main.doc-report .doc-edition .n { font-weight: 650; }
+main.doc-report .doc-status { font-weight: 500; }
+main.doc-report > h2 { padding-top: 0.45em; border-top: 1px solid var(--doc-rule); }
+main.doc-report .doc-intro { line-height: 1.37; }
+main.doc-report .result-label { background: #fcf6ea; color: #593706; border-color: #c18737; font-weight: 500; }
+main.doc-report > :not(.result-label) + .result-label::first-line { font-weight: bold; }
+main.doc-report .doc-local { font-weight: 500; }
+main.doc-report .doc-answer {
+  background: none; border: 0; border-top: 2px solid var(--doc-accent);
+  border-bottom: 1px solid #a0c6bb; margin-block: 0.8em; padding: 0.48em 0;
+  font: normal 1.14em/1.34 var(--report-serif); letter-spacing: -0.012em; text-wrap: pretty;
+}
+main.doc-report .doc-answer :is(.k[data-lit="bill"], .n[data-rule="homes"], .n[data-rule="lerp"]) { font-weight: bold; }
+main.doc-report .doc-answer :is(.n[data-rule="homes"], .n[data-rule="lerp"]) { color: #055e53; font-size: 1.1em; line-height: 1; }
+main.doc-report .caveat-line, main.doc-report .doc-counsel { font-size: 0.94em; background: transparent; padding: 0 0 0 0.8em; }
+main.doc-report .doc-counsel + .caveat-line { margin-top: -8px; padding-top: 0.4em; }
+main.doc-report figure.tbl figcaption { font-size: 0.91em; color: var(--doc-muted); font-weight: 500; }
+main.doc-report figure.tbl thead th { background: #e1ebee; border-top: 1px solid #89a6ae; border-bottom-color: #a0b7bd; }
+main.doc-report figure.tbl tbody tr:last-child > * { border-bottom-color: #8ca7ad; }
+main.doc-report [data-table="area-today"] tr > :nth-child(2) { background: #e6f2ed; color: #155c53; font-weight: 650; }
+main.doc-report [data-table="area-today"] tr > :nth-child(4) { color: var(--doc-muted); padding-left: 1.25em; }
+/* The annual table groups the lower bound, median and upper bound for
+ * current law, then the same three columns for the policy if selected. */
+main.doc-report [data-table="path-by-year"] tr > :nth-child(3) { color: #24476b; background: #e6edf5; font-weight: 650; }
+main.doc-report [data-table="path-by-year"] tr > :nth-child(6) { color: #84401c; background: #faeee5; font-weight: 650; }
+main.doc-report [data-table="path-by-year"] tr > :nth-child(5) { border-left: 1px solid var(--doc-rule); }
+main.doc-report :is(ol, ul) li::marker { color: var(--doc-accent); font-weight: bold; }
+main.doc-report .doc-methods { background: #f0f5f5; border-color: var(--doc-ink); }
+@media print {
+  main.doc-report h2 { font-size: 12.8pt; }
+  main.doc-report [data-table^="public-budgets-"] { break-inside: avoid; }
+  main.doc-report .doc-status { margin-top: 2pt; }
+  main.doc-report .result-label { padding: 5pt 8pt; }
+  main.doc-report .doc-answer { margin: 8pt 0; }
+  main.doc-report :is([data-table="area-today"], [data-table="path-by-year"]) td { print-color-adjust: exact; }
+  main.doc-report [data-table="area-today"] th:first-child:nth-last-child(4) { width: 33%; }
+  main.doc-report [data-table="area-today"] th:nth-child(4) { width: 31%; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(4) { padding-left: 0.8em; }
+}
+
+@media screen {
+  main.doc-report .result-label { line-height: 1.42; }
+  main.doc-report > h2 { margin-top: 1.1em; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(2) { min-width: 7em; }
+  main.doc-report [data-table="area-today"] tr > :nth-child(4) { min-width: 13em; }
+  main.doc-report .doc-edition { font-size: 0.88em; }
+}
+@media screen and (max-width: 640px) {
+  main.doc-report .doc-answer { font-size: 1.03em; line-height: 1.46; }
+  main.doc-report .doc-local { line-height: 1.42; }
+  main.doc-report .doc-status { line-height: 1.4; }
 }
 
 </style>
@@ -234,14 +293,13 @@ main.doc .doc-methods h2 { padding-top: 0; border: 0; margin-top: 12px; }
 <h2>Key figures</h2>
 <figure class="tbl" data-table="key-figures"><figcaption>Homes likely to be permitted over five years (<span class="n" data-src="ws" data-path="/forecast_years/0" data-rule="exact" title="ws#/forecast_years/0">2027</span> to <span class="n" data-src="ws" data-path="/forecast_years/4" data-rule="exact" title="ws#/forecast_years/4">2031</span>), typical economy. We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer.</figcaption><div class="tbl-scroll" role="region" tabindex="0" aria-label="Homes likely to be permitted over five years (2027 to 2031), typical economy. We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer."><table><thead><tr><th scope="col">Area</th><th scope="col">Figure</th><th scope="col" class="r">Low end (<span class="k" data-lit="quantile">P10</span>)</th><th scope="col" class="r">Median (<span class="k" data-lit="quantile">P50</span>)</th><th scope="col" class="r">High end (<span class="k" data-lit="quantile">P90</span>)</th></tr></thead><tbody><tr><th scope="row">Allegheny County</th><td>If nothing changes</td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/current/five_year/q/0" data-rule="homes" title="ws#/counties/42003/current/five_year/q/0">8,700</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/current/five_year/q/1" data-rule="homes" title="ws#/counties/42003/current/five_year/q/1">16,700</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/current/five_year/q/2" data-rule="homes" title="ws#/counties/42003/current/five_year/q/2">29,500</span></td></tr><tr><th scope="row">Allegheny County</th><td>With <span class="k" data-lit="bill">HB 2185</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/with_policy_five_year/q/0" data-rule="homes" title="ws#/counties/42003/policy/hb2185/with_policy_five_year/q/0">9,200</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/with_policy_five_year/q/1" data-rule="homes" title="ws#/counties/42003/policy/hb2185/with_policy_five_year/q/1">17,200</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/with_policy_five_year/q/2" data-rule="homes" title="ws#/counties/42003/policy/hb2185/with_policy_five_year/q/2">30,000</span></td></tr><tr><th scope="row">Allegheny County</th><td>Added homes, relative to current law</td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/added_five_year/typical/q/0" data-rule="homes" title="ws#/counties/42003/policy/hb2185/added_five_year/typical/q/0">53</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/added_five_year/typical/q/1" data-rule="homes" title="ws#/counties/42003/policy/hb2185/added_five_year/typical/q/1">320</span></td><td class="r"><span class="n" data-src="ws" data-path="/counties/42003/policy/hb2185/added_five_year/typical/q/2" data-rule="homes" title="ws#/counties/42003/policy/hb2185/added_five_year/typical/q/2">1,100</span></td></tr><tr><th scope="row">Pennsylvania</th><td>If nothing changes</td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/0" data-rule="homes" title="ws#/state/current/five_year/typical/q/0">120,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/1" data-rule="homes" title="ws#/state/current/five_year/typical/q/1">138,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/current/five_year/typical/q/2" data-rule="homes" title="ws#/state/current/five_year/typical/q/2">169,000</span></td></tr><tr><th scope="row">Pennsylvania</th><td>With <span class="k" data-lit="bill">HB 2185</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/with_policy_five_year/typical/q/0" data-rule="homes" title="ws#/state/policy/hb2185/with_policy_five_year/typical/q/0">125,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/with_policy_five_year/typical/q/1" data-rule="homes" title="ws#/state/policy/hb2185/with_policy_five_year/typical/q/1">143,000</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/with_policy_five_year/typical/q/2" data-rule="homes" title="ws#/state/policy/hb2185/with_policy_five_year/typical/q/2">174,000</span></td></tr><tr><th scope="row">Pennsylvania</th><td>Added homes, relative to current law</td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/0" data-rule="homes" title="ws#/state/policy/hb2185/added_five_year/typical/q/0">2,100</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/1" data-rule="homes" title="ws#/state/policy/hb2185/added_five_year/typical/q/1">4,400</span></td><td class="r"><span class="n" data-src="ws" data-path="/state/policy/hb2185/added_five_year/typical/q/2" data-rule="homes" title="ws#/state/policy/hb2185/added_five_year/typical/q/2">7,600</span></td></tr></tbody></table></div></figure>
 <h2>The policy</h2>
-<p>What it does: <span class="n" data-src="ans" data-path="/choices/2/description" data-rule="str_plain" title="ans#/choices/2/description">Duplexes to quadplexes where single-family homes are allowed, with no parking minimums for them (Inglis; died at the end of the 2025 to 2026 session; analyzed as a proposal).</span></p>
-<h2>Questions staff may hear</h2>
-<ul><li>Why fewer permits than legal capacity? Costs, demand and timing limit take-up.</li><li>What counts as added? Each simulation subtracts permits under current law.</li><li>How certain is it? Read the range alongside the test record and limits.</li><li>Who benefits? The model does not measure rents, prices or affordability.</li></ul>
+<p>What it does: <span class="n" data-src="ans" data-path="/choices/2/description" data-rule="str_plain" title="ans#/choices/2/description">Duplexes to quadplexes where single-family homes are allowed, with no parking minimums for them (Inglis; died at the end of the 2025 to 2026 session; analyzed as a proposal).</span></p><section class="doc-methods"><h2>Questions staff may hear</h2>
+<ul><li>Is this the number of homes the law allows? No. It estimates how many homes would get permits.</li><li>Does it count homes that would have been built anyway? The total does. Added homes exclude those expected under current law in each simulation.</li><li>How certain is it? Read the range alongside the test record and limits.</li><li>Who benefits? The model does not measure rents, prices or affordability.</li></ul>
 <h2>Caveats in full</h2>
 <ul><li>Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower.</li><li><span class="n" data-src="ans" data-path="/choices/2/reach_note" data-rule="str_plain" title="ans#/choices/2/reach_note">From municipalities where reach is uncertain: about 4.4% of the statewide estimate (central 190 homes; 4.4% to 5.3% when the two runs are compared at matching percentiles, not draw by draw), from Philadelphia and Pittsburgh, by a paired run without them on the same draws. Home rule, optional plan and optional charter municipalities that are not cities or boroughs are not separated in this figure.</span></li><li>Other readings of the missing-middle rate, and what they would give, are in the district report; the figure above is the current run's.</li><li>Refit (stopped): <span class="k" data-lit="e191">freeze-3</span>'s missing-middle uptake rate stays; held out, a refit did not beat it. Minneapolis and Austin point to a lower rate; Portland's starting forecast alone runs above its actual.</li></ul>
 <p>More in the district report for the same place and policy (District report: Allegheny County, <span class="k" data-lit="bill">HB 2185</span>): the steps from unlocked to likely permitted, public budgets, the other readings of the missing-middle rate, the limits, main drivers and how the numbers were made. The research paper adds the method and the tests.</p>
 <h2>Sources</h2>
 <p>Homes are Census building permits (units authorized) in the historical series.</p>
-<ul><li>Model code <span class="n" data-src="ws" data-path="/model_code_sha256" data-rule="prefix" title="ws#/model_code_sha256">f8f9e6babeab</span> (the current frozen model with the approved shared-lot accounting).</li><li>Current law run <span class="n" data-src="ws" data-path="/runs/current/run_id" data-rule="str_plain" title="ws#/runs/current/run_id">d424139f12b9</span> (run file checksum <span class="n" data-src="ws" data-path="/runs/current/sha256" data-rule="prefix" title="ws#/runs/current/sha256">b6b6f817c43f</span>); command: <span class="n" data-src="ws" data-path="/runs/current/command" data-rule="str_plain" title="ws#/runs/current/command">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --economy typical</span></li><li><span class="k" data-lit="bill">HB 2185</span> run <span class="n" data-src="ws" data-path="/runs/hb2185/run_id" data-rule="str_plain" title="ws#/runs/hb2185/run_id">24e73bebca91</span> (run file checksum <span class="n" data-src="ws" data-path="/runs/hb2185/sha256" data-rule="prefix" title="ws#/runs/hb2185/sha256">cf7b23f7277f</span>); command: <span class="n" data-src="ws" data-path="/runs/hb2185/command" data-rule="str_plain" title="ws#/runs/hb2185/command">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185</span></li></ul><div class="doc-links"><a href="https://glassbox.org/workspace/?state=PA&amp;geo=county%3A42003&amp;policy=hb2185&amp;economy=typical">Inspect this calculation</a><a href="https://glassbox.org/outputs/?state=PA&amp;geo=county%3A42003&amp;policy=hb2185&amp;economy=typical&amp;doc=memo">Open this document online</a></div></main></td></tr></tbody></table>
+<ul><li>Model code <span class="n" data-src="ws" data-path="/model_code_sha256" data-rule="prefix" title="ws#/model_code_sha256">f8f9e6babeab</span> (the current frozen model with the approved shared-lot accounting).</li><li>Current law run <span class="n" data-src="ws" data-path="/runs/current/run_id" data-rule="str_plain" title="ws#/runs/current/run_id">d424139f12b9</span> (run file checksum <span class="n" data-src="ws" data-path="/runs/current/sha256" data-rule="prefix" title="ws#/runs/current/sha256">b6b6f817c43f</span>); command: <span class="n" data-src="ws" data-path="/runs/current/command" data-rule="str_plain" title="ws#/runs/current/command">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --economy typical</span></li><li><span class="k" data-lit="bill">HB 2185</span> run <span class="n" data-src="ws" data-path="/runs/hb2185/run_id" data-rule="str_plain" title="ws#/runs/hb2185/run_id">24e73bebca91</span> (run file checksum <span class="n" data-src="ws" data-path="/runs/hb2185/sha256" data-rule="prefix" title="ws#/runs/hb2185/sha256">cf7b23f7277f</span>); command: <span class="n" data-src="ws" data-path="/runs/hb2185/command" data-rule="str_plain" title="ws#/runs/hb2185/command">make setup &amp;&amp; make data-live &amp;&amp; node cli/run.ts --state 42 --economy typical --set middle_max_units=4 --middle-parking market --reach-population hb2185</span></li></ul></section><div class="doc-links"><a href="https://glassbox.org/workspace/?state=PA&amp;geo=county%3A42003&amp;policy=hb2185&amp;economy=typical">Inspect this calculation</a><a href="https://glassbox.org/outputs/?state=PA&amp;geo=county%3A42003&amp;policy=hb2185&amp;economy=typical&amp;doc=memo">Open this document online</a></div></main></td></tr></tbody></table>
 </body>
 </html>

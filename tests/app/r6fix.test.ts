@@ -38,6 +38,13 @@ test("the track-record line is plain words, read live from the record, linked to
   const line = heldOutLine(ev)!;
   assert.ok(line.includes(`in ${g.cases} past reforms kept out of the model's tuning`));
   assert.ok(line.includes(`in ${g.beat_no_reform_range} of `));
+  assert.ok(line.includes(`the permit range had a lower error score than assuming no effect in ${g.beat_no_reform_range} of `));
+  assert.match(line, /Each improvement was below one percent and counts as a tie/);
+  const stronger = structuredClone(ev);
+  const row = stronger.calibration.rows.find(r => r.held_out && r.reform_range_beat_no_reform_range)!;
+  row.range_score = row.no_reform_range_score! * 0.95;
+  assert.doesNotMatch(heldOutLine(stronger)!, /Each improvement was below/);
+  assert.equal(heldOutLine(null), null);
   assert.doesNotMatch(line, /no-reform range|pooled calibration|forecast blind|reform part of the range/);
   const rc = SRC("app/src/components/workspace/RangeContext.tsx");
   assert.match(rc, /scorecard\/#calibration/);

@@ -10,6 +10,8 @@ import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { assertNoMaskedBundles } from "./scripts/no-inspection-check.ts";
 import { bannedPatterns, insideWords } from "./lib/outputs/banned.ts";
 import { freezeFrom } from "./lib/freeze.ts";
+import { stateOption, type MenuState } from "./lib/stateMenu.ts";
+import { districtBaselines } from "./scripts/district-baselines.ts";
 import { dataDate, offline } from "./scripts/offline-plugin.ts";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -55,6 +57,47 @@ function noInspection(): Plugin {
   };
 }
 
+// Keep deep links and in-app navigation on the same document titles and descriptions.
+const input = {
+  index: resolve(root, "index.html"),
+  guided: resolve(root, "guided/index.html"),
+  map3d: resolve(root, "3d-map/index.html"),
+  compare: resolve(root, "compare/index.html"),
+  chamber: resolve(root, "chamber/index.html"),
+  map: resolve(root, "map/index.html"),
+  national: resolve(root, "national/index.html"),
+  workspace: resolve(root, "workspace/index.html"),
+  outputs: resolve(root, "outputs/index.html"),
+  states: resolve(root, "states/index.html"),
+  scorecard: resolve(root, "scorecard/index.html"),
+  record: resolve(root, "record/index.html"),
+  newbills: resolve(root, "new-bills/index.html"),
+  bill: resolve(root, "bill/index.html"),
+  // D-537: check a number against a published result; presenter mode for a committee room
+  check: resolve(root, "check/index.html"),
+  present: resolve(root, "present/index.html"),
+  methods: resolve(root, "methods/index.html"),
+  billcheck: resolve(root, "bill-check/index.html"),
+  forecasts: resolve(root, "forecasts/index.html"),
+  dataValue: resolve(root, "data-value/index.html"),
+  town: resolve(root, "town/index.html"),
+};
+const pages = Object.fromEntries(Object.values(input).flatMap(file => {
+  const html = readFileSync(file, "utf8");
+  const module = html.match(/src="\/src\/entries\/(\w+)\.tsx"/)?.[1];
+  if (!module || module === "map3d" || module === "outputs") return [];
+  const path = file.slice(root.length + 1).replace(/\\/g, "/").replace(/index\.html$/, "");
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  return [[path, { module, title, description, noindex: html.includes('name="robots" content="noindex"') }]];
+}));
+
+// Pages with a smaller state index can show the same coverage without an extra request.
+// Some states ship their district boundaries separately and have no supplemental map file.
+const indexPath = join(root, "public", "bundles", "index.json");
+const menuRows: MenuState[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")).states : [];
+const mapFiles = menuRows.filter(s => existsSync(join(root, "public", "bundles", s.abbr.toLowerCase(), "map.json")));
+
 export default defineConfig({
   root,
   base: process.env.VITE_BASE ?? "/",
@@ -62,6 +105,10 @@ export default defineConfig({
   // D-429: the banned copy words, from the Rules Gate's one list (tools/rules/config.yaml), for lib/outputs/banned.ts
   // and the current model version from the regeneration record (validation/regeneration_record.json), for lib/freeze.ts
   define: {
+    __GLASSBOX_MAP_FILES__: JSON.stringify(mapFiles.map(s => s.abbr)),
+    __GLASSBOX_STATE_MENU__: JSON.stringify(Object.fromEntries(menuRows.map(s => [s.abbr, stateOption(s)]))),
+    __GLASSBOX_PAGES__: JSON.stringify(pages),
+    __GLASSBOX_DISTRICT_BASELINES__: JSON.stringify(districtBaselines(join(root, "public", "bundles"))),
     __GLASSBOX_BANNED__: JSON.stringify(insideWords(bannedPatterns(readFileSync(join(root, "..", "tools", "rules", "config.yaml"), "utf8")))),
     __GLASSBOX_FREEZE__: JSON.stringify(freezeFrom(JSON.parse(readFileSync(join(root, "..", "validation", "regeneration_record.json"), "utf8")))),
     // the offline copy's data date on screen: the newest data read date of Pennsylvania's published runs
@@ -76,30 +123,7 @@ export default defineConfig({
     emptyOutDir: true,
     chunkSizeWarningLimit: 1300,
     rollupOptions: {
-      input: {
-        index: resolve(root, "index.html"),
-        guided: resolve(root, "guided/index.html"),
-        map3d: resolve(root, "3d-map/index.html"),
-        compare: resolve(root, "compare/index.html"),
-        chamber: resolve(root, "chamber/index.html"),
-        map: resolve(root, "map/index.html"),
-        national: resolve(root, "national/index.html"),
-        workspace: resolve(root, "workspace/index.html"),
-        outputs: resolve(root, "outputs/index.html"),
-        states: resolve(root, "states/index.html"),
-        scorecard: resolve(root, "scorecard/index.html"),
-        record: resolve(root, "record/index.html"),
-        newbills: resolve(root, "new-bills/index.html"),
-        bill: resolve(root, "bill/index.html"),
-        // D-537: check a number against a published result; presenter mode for a committee room
-        check: resolve(root, "check/index.html"),
-        present: resolve(root, "present/index.html"),
-        methods: resolve(root, "methods/index.html"),
-        billcheck: resolve(root, "bill-check/index.html"),
-        forecasts: resolve(root, "forecasts/index.html"),
-        dataValue: resolve(root, "data-value/index.html"),
-        town: resolve(root, "town/index.html"),
-      },
+      input,
     },
   },
 });

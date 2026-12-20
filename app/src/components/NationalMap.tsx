@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * National map (/national/): every state's current-law five-year baseline on a plain 2D SVG map (no WebGL), shaded by
  * five fixed classes with a legend, with a reading for the chosen state beside the map and a table of every figure
@@ -20,7 +21,8 @@ import { rangeBetween, RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { NATIONAL_CLASSES, SMALL_AREA, nationalRows, runWords, statePaths, yearsWords, type NationalRow, type StateShape } from "../../lib/national.ts";
 import { readParam, writeParams } from "./url.ts";
 import { useStateIndex } from "./useAnswers.ts";
-import { coverageText, gradeShort, menuName } from "../../lib/coverage.ts";
+import { NotCovered } from "./NotCovered.tsx";
+import { coverageText, gradeShort } from "../../lib/coverage.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const W = 960, H = 600;
@@ -41,7 +43,7 @@ function Reading({ row, years }: { row: NationalRow; years: string }) {
       </p>
       <p className="text-small">Map shade: <span className={`nat-swatch nat-c${row.cls}`} aria-hidden="true" /> {cls.label} homes (median).</p>
       {row.coverage && <p className="text-small" data-coverage={row.coverage.level}>Coverage on this site: {coverageText(row.coverage)}</p>}
-      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
+      {row.grade && <p className="text-small" data-grade={row.grade.grade}>{gradeShort(row.grade)}. <a href={`${BASE}states/?state=${row.abbr}#grade-title`}>How the data grade is set</a>.</p>}
       {row.hasPages
         ? <p><a href={`${BASE}?state=${row.abbr}`}>Bills and reforms for {row.name}</a>{row.abbr !== "PA" && <>{" | "}<a href={`${BASE}states/?state=${row.abbr}`}>State data for {row.name}</a></>}</p>
         : <p className="text-small" data-coverage="not yet">{row.notCovered ?? `Bill and reform results are not on this site for ${row.abbr === "DC" ? "the District of Columbia" : row.name}; this map shows its current-law baseline.`}</p>}
@@ -62,7 +64,7 @@ export function NationalMap() {
   const [heroError, setHeroError] = useState<string | null>(null);
   const [shapes, setShapes] = useState<StateShape[] | null>(null);
   const [geoError, setGeoError] = useState(false);
-  const [sel, setSel] = useState<string>(() => (readParam("show") ?? "PA").toUpperCase());
+  const [sel, setSel] = useState<string>(() => (readParam("show") ?? readParam("state") ?? "PA").toUpperCase());
   const [focusIn, setFocusIn] = useState(false);
   const pathRefs = useRef(new Map<string, SVGPathElement>());
 
@@ -86,7 +88,7 @@ export function NationalMap() {
 
   const choose = (abbr: string, focus = false) => {
     setSel(abbr);
-    writeParams({ show: abbr === "PA" ? null : abbr });
+    writeParams({ show: abbr === "PA" ? null : abbr, state: null });
     if (focus) pathRefs.current.get(abbr)?.focus();
   };
 
@@ -106,6 +108,15 @@ export function NationalMap() {
   if (heroError) return <p className="notice" role="alert">The state figures could not be loaded ({heroError}). Reload the page to try again.</p>;
   if (!hero || !row) return <p aria-live="polite">Loading the state figures.</p>;
 
+  const stateMenu = <label>State{" "}
+    <select value={sel === "MT" ? "" : row.abbr} onChange={(e) => choose(e.target.value)}>
+      {sel === "MT" && <option value="" disabled>Choose a state</option>}
+      <StateOptions rows={rows} markPending={!!index} />
+    </select>
+  </label>;
+  if (sel === "MT") return <NotCovered abbr={sel} page="The national map" covered={rows}
+    hrefFor={a => `${BASE}national/?show=${a}`}>{stateMenu}</NotCovered>;
+
   const selShape = shapeOf(row.abbr);
   // the runs' simulated futures, named only when every state's run has the same number (hero.json runs[].draws)
   const drawSet = new Set(rows.map((r) => r.draws));
@@ -114,11 +125,7 @@ export function NationalMap() {
     <>
       {hero.freeze_tag && hero.freeze_tag !== FREEZE.tag && <p className="notice">These figures come from model version {hero.freeze_tag}; the rest of the site shows {FREEZE.tag}.</p>}
       <div className="controls">
-        <label>State{" "}
-          <select value={row.abbr} onChange={(e) => choose(e.target.value)}>
-            {rows.map((r) => <option key={r.abbr} value={r.abbr}>{menuName(r)}{!r.coverage && index ? " (not yet)" : ""}</option>)}
-          </select>
-        </label>
+        {stateMenu}
         <a href="#nat-table">Skip to the table of 49 states and DC</a>
       </div>
 

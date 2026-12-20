@@ -1,0 +1,430 @@
+{
+ "dc_zr16_adu_2016": {
+  "family": "ADU",
+  "area": [
+   "11001"
+  ],
+  "years": [
+   2017,
+   2021
+  ],
+  "scenario": "adu_benchmark",
+  "settings": {
+   "frozen": "override settings, not production",
+   "revised": "override settings, not production"
+  },
+  "actual": 28707,
+  "frozen": {
+   "with_reform": {
+    "p10": 10281,
+    "p50": 18673,
+    "p90": 39179,
+    "log_error": 0.43,
+    "interval_score_80": 28898.0,
+    "inside_80": true,
+    "pit": 0.771,
+    "wis_log": 0.2277
+   },
+   "no_reform_baseline": {
+    "p10": 10159,
+    "p50": 18460,
+    "p90": 39065,
+    "log_error": 0.442,
+    "interval_score_80": 28906.0,
+    "inside_80": true,
+    "pit": 0.775,
+    "wis_log": 0.2329
+   },
+   "increment_net_p50": 120
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 10281,
+    "p50": 18673,
+    "p90": 39179,
+    "log_error": 0.43,
+    "interval_score_80": 28898.0,
+    "inside_80": true,
+    "pit": 0.771,
+    "wis_log": 0.2277
+   },
+   "no_reform_baseline": {
+    "p10": 10159,
+    "p50": 18460,
+    "p90": 39065,
+    "log_error": 0.442,
+    "interval_score_80": 28906.0,
+    "inside_80": true,
+    "pit": 0.775,
+    "wis_log": 0.2329
+   },
+   "increment_net_p50": 120
+  },
+  "revision_changes_forecast": false
+ },
+ "vt_act179_2020": {
+  "family": "ADU",
+  "area": [
+   "state 50"
+  ],
+  "years": [
+   2021,
+   2025
+  ],
+  "scenario": "adu_benchmark",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "actual": 12126,
+  "frozen": {
+   "with_reform": {
+    "p10": 8461,
+    "p50": 11912,
+    "p90": 20026,
+    "log_error": 0.018,
+    "interval_score_80": 11565.0,
+    "inside_80": true,
+    "pit": 0.518,
+    "wis_log": 0.0787
+   },
+   "no_reform_baseline": {
+    "p10": 8292,
+    "p50": 11734,
+    "p90": 19853,
+    "log_error": 0.033,
+    "interval_score_80": 11561.0,
+    "inside_80": true,
+    "pit": 0.532,
+    "wis_log": 0.0828
+   },
+   "increment_net_p50": 173
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 8461,
+    "p50": 11912,
+    "p90": 20026,
+    "log_error": 0.018,
+    "interval_score_80": 11565.0,
+    "inside_80": true,
+    "pit": 0.518,
+    "wis_log": 0.0787
+   },
+   "no_reform_baseline": {
+    "p10": 8292,
+    "p50": 11734,
+    "p90": 19853,
+    "log_error": 0.033,
+    "interval_score_80": 11561.0,
+    "inside_80": true,
+    "pit": 0.532,
+    "wis_log": 0.0828
+   },
+   "increment_net_p50": 173
+  },
+  "revision_changes_forecast": false
+ },
+ "ut_hb82_2021": {
+  "family": "ADU",
+  "area": [
+   "state 49"
+  ],
+  "years": [
+   2022,
+   2025
+  ],
+  "scenario": "adu_benchmark",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "actual": 107787,
+  "frozen": {
+   "with_reform": {
+    "p10": 112729,
+    "p50": 147551,
+    "p90": 206567,
+    "log_error": -0.314,
+    "interval_score_80": 143258.0,
+    "inside_80": false,
+    "pit": 0.067,
+    "wis_log": 0.2039
+   },
+   "no_reform_baseline": {
+    "p10": 110240,
+    "p50": 145085,
+    "p90": 204218,
+    "log_error": -0.297,
+    "interval_score_80": 118508.0,
+    "inside_80": false,
+    "pit": 0.083,
+    "wis_log": 0.1847
+   },
+   "increment_net_p50": 2170
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 112729,
+    "p50": 147551,
+    "p90": 206567,
+    "log_error": -0.314,
+    "interval_score_80": 143258.0,
+    "inside_80": false,
+    "pit": 0.067,
+    "wis_log": 0.2039
+   },
+   "no_reform_baseline": {
+    "p10": 110240,
+    "p50": 145085,
+    "p90": 204218,
+    "log_error": -0.297,
+    "interval_score_80": 118508.0,
+    "inside_80": false,
+    "pit": 0.083,
+    "wis_log": 0.1847
+   },
+   "increment_net_p50": 2170
+  },
+  "revision_changes_forecast": false
+ },
+ "tucson_casitas_2022": {
+  "family": "ADU",
+  "area": [
+   "04019"
+  ],
+  "years": [
+   2023,
+   2025
+  ],
+  "scenario": "adu_benchmark",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "actual": 15163,
+  "frozen": {
+   "with_reform": {
+    "p10": 6508,
+    "p50": 15609,
+    "p90": 34586,
+    "log_error": -0.029,
+    "interval_score_80": 28078.0,
+    "inside_80": true,
+    "pit": 0.483,
+    "wis_log": 0.1481
+   },
+   "no_reform_baseline": {
+    "p10": 6068,
+    "p50": 15150,
+    "p90": 34195,
+    "log_error": 0.001,
+    "interval_score_80": 28127.0,
+    "inside_80": true,
+    "pit": 0.501,
+    "wis_log": 0.1478
+   },
+   "increment_net_p50": 342
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 6508,
+    "p50": 15609,
+    "p90": 34586,
+    "log_error": -0.029,
+    "interval_score_80": 28078.0,
+    "inside_80": true,
+    "pit": 0.483,
+    "wis_log": 0.1481
+   },
+   "no_reform_baseline": {
+    "p10": 6068,
+    "p50": 15150,
+    "p90": 34195,
+    "log_error": 0.001,
+    "interval_score_80": 28127.0,
+    "inside_80": true,
+    "pit": 0.501,
+    "wis_log": 0.1478
+   },
+   "increment_net_p50": 342
+  },
+  "revision_changes_forecast": false
+ },
+ "saint_paul_parking_2021": {
+  "family": "parking",
+  "area": [
+   "27123"
+  ],
+  "years": [
+   2022,
+   2025
+  ],
+  "scenario": "parking_benchmark",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "actual": 5454,
+  "frozen": {
+   "with_reform": {
+    "p10": 5172,
+    "p50": 10325,
+    "p90": 19497,
+    "log_error": -0.638,
+    "interval_score_80": 14325.0,
+    "inside_80": true,
+    "pit": 0.118,
+    "wis_log": 0.3638
+   },
+   "no_reform_baseline": {
+    "p10": 4949,
+    "p50": 9802,
+    "p90": 18427,
+    "log_error": -0.586,
+    "interval_score_80": 13478.0,
+    "inside_80": true,
+    "pit": 0.136,
+    "wis_log": 0.3336
+   },
+   "increment_net_p50": 410
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 5172,
+    "p50": 10325,
+    "p90": 19497,
+    "log_error": -0.638,
+    "interval_score_80": 14325.0,
+    "inside_80": true,
+    "pit": 0.118,
+    "wis_log": 0.3638
+   },
+   "no_reform_baseline": {
+    "p10": 4949,
+    "p50": 9802,
+    "p90": 18427,
+    "log_error": -0.586,
+    "interval_score_80": 13478.0,
+    "inside_80": true,
+    "pit": 0.136,
+    "wis_log": 0.3336
+   },
+   "increment_net_p50": 410
+  },
+  "revision_changes_forecast": false
+ },
+ "fl_impact_fee_caps_2021": {
+  "family": "fees",
+  "area": [
+   "state 12"
+  ],
+  "years": [
+   2022,
+   2025
+  ],
+  "scenario": "none (no model lever for capped fee increases): current-law baseline",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "actual": 755372,
+  "frozen": {
+   "with_reform": {
+    "p10": 658393,
+    "p50": 771660,
+    "p90": 931630,
+    "log_error": -0.021,
+    "interval_score_80": 273237.0,
+    "inside_80": true,
+    "pit": 0.432,
+    "wis_log": 0.0361
+   },
+   "no_reform_baseline": {
+    "p10": 658393,
+    "p50": 771660,
+    "p90": 931630,
+    "log_error": -0.021,
+    "interval_score_80": 273237.0,
+    "inside_80": true,
+    "pit": 0.432,
+    "wis_log": 0.0361
+   },
+   "increment_net_p50": 0
+  },
+  "revised": {
+   "with_reform": {
+    "p10": 658393,
+    "p50": 771660,
+    "p90": 931630,
+    "log_error": -0.021,
+    "interval_score_80": 273237.0,
+    "inside_80": true,
+    "pit": 0.432,
+    "wis_log": 0.0361
+   },
+   "no_reform_baseline": {
+    "p10": 658393,
+    "p50": 771660,
+    "p90": 931630,
+    "log_error": -0.021,
+    "interval_score_80": 273237.0,
+    "inside_80": true,
+    "pit": 0.432,
+    "wis_log": 0.0361
+   },
+   "increment_net_p50": 0
+  },
+  "revision_changes_forecast": false
+ },
+ "bloomington_plexes_2021": {
+  "family": "missing middle",
+  "area": [
+   "18105"
+  ],
+  "years": [
+   2022,
+   2025
+  ],
+  "scenario": "missing_middle_benchmark",
+  "settings": {
+   "frozen": "production",
+   "revised": "production"
+  },
+  "label": "not scored (Paul): bounded at relief odds 0 and 1; outcome not compared",
+  "frozen": {
+   "relief_odds_0 (= no-reform baseline)": {
+    "p10": 1262,
+    "p50": 2539,
+    "p90": 4712
+   },
+   "relief_odds_1": {
+    "p10": 1343,
+    "p50": 2619,
+    "p90": 4800
+   },
+   "increment_net": {
+    "p10": 44,
+    "p50": 76,
+    "p90": 120
+   }
+  },
+  "revised": {
+   "relief_odds_0 (= no-reform baseline)": {
+    "p10": 1262,
+    "p50": 2539,
+    "p90": 4712
+   },
+   "relief_odds_1": {
+    "p10": 1269,
+    "p50": 2550,
+    "p90": 4715
+   },
+   "increment_net": {
+    "p10": 1,
+    "p50": 9,
+    "p90": 19
+   }
+  }
+ }
+}

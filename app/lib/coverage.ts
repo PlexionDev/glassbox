@@ -1,3 +1,4 @@
+import { DISTRICT_SPLIT_LINE, showDistrictCaveat } from "./select.ts";
 /**
  * Coverage labels (D-460 (states lane); Paul, 2026-12-10: "i need these 46 working"): one label per state, worked out
  * from facts in its committed bundle folder, never set by hand.
@@ -193,6 +194,7 @@ export interface FolderFacts {
   statePanel: boolean;
   /** D-461 (states lane): the district manifest's share_check (absent in bundles published before it). */
   shareCheck?: ShareCheckFacts | null;
+  allocationExperiment?: string;
 }
 
 /** The district manifest's record of how counties were split to districts and the two cross-checks (build-bundles.ts). */
@@ -244,7 +246,10 @@ export function coverageOf(f: FolderFacts): Coverage {
   // A missing benchmark alone (three or more present) keeps a state complete only when every other piece is there.
   const blocking = missing.filter((m) => !/ benchmark: no figure /.test(m));
   const level: CoverageLevel = blocking.length ? "partial" : "complete";
-  const method = districtMethodNote(have.length > 0, f.shareCheck);
+  // The adopted district allocation predates the block-share comparison.
+  // Missing share checks alone do not establish use of the older ACS split.
+  const adopted = have.length > 0 && !f.shareCheck && !showDistrictCaveat({ allocation_experiment: f.allocationExperiment });
+  const method = adopted ? DISTRICT_SPLIT_LINE : districtMethodNote(have.length > 0, f.shareCheck);
   const districtsNote = [note, method].filter(Boolean).join(" ") || null;
   const shareNote = f.shareCheck && method ? method : null;
   return { level, label: LEVEL_LABEL[level], scenarios: { with_figures: withFigures, missing: absent }, chambers: need.filter((c) => have.includes(c)), districts_note: districtsNote, ...(shareNote ? { share_note: shareNote } : {}), missing };

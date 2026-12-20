@@ -1,11 +1,11 @@
-import { createRoot } from "react-dom/client";
+import { startSite } from "../components/SiteFrame.tsx";
 import { Shell } from "../components/Shell.tsx";
 import { FirstReadingPage } from "../components/FirstReading.tsx";
 import "../theme/theme.css";
-import "../theme/site.css";
+import siteStyles from "../theme/site.css?inline";
 
-createRoot(document.getElementById("root")!).render(
-  <Shell>
+export const page = <Shell>
     <FirstReadingPage />
-  </Shell>,
-);
+  </Shell>;
+export const styles = siteStyles;
+startSite(page, styles);

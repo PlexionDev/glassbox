@@ -1,3 +1,4 @@
+import { StateOptions } from "./StateOptions.tsx";
 /**
  * The state page (/states/, D-353): for each state with a state panel, the current-law baseline panel (what is likely
  * to be permitted if nothing changes, with the laws already in the baseline) and the data panel (what data the state
@@ -8,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { coverageText, fiscalFolderOf, hasStatePanel, menuName } from "../../lib/coverage.ts";
+import { coverageText, fiscalFolderOf, hasStatePanel } from "../../lib/coverage.ts";
 import { NOT_AVAILABLE, citeText, filledClass, panelPlain, parseStatePanel, rangeText, rankedCounties, type StatePanelFile } from "../../lib/statePanel.ts";
 import { BundleGate } from "./BundleGate.tsx";
 import { NotCovered } from "./NotCovered.tsx";
@@ -55,11 +56,13 @@ function Fig({ p, c }: { p: StatePanelFile; c: StatePanelFile["baseline"]["state
 export function StatePanels() {
   const { index, error: indexError } = useStateIndex();
   // D-460 (states lane): every listed state with a state data panel, from the index (not a fixed list)
-  const states = (index?.states ?? []).filter(hasStatePanel);
+  const states = (index?.states ?? []).filter(s => s.abbr === "PA" || hasStatePanel(s));
   const asked = readParam("state")?.toUpperCase() ?? null;
-  const [abbr, setAbbr] = useState<string>(asked && /^[A-Z]{2}$/.test(asked) && asked !== "PA" ? asked : "KS");
-  const entry = index?.states.find((s) => s.abbr === abbr) ?? null;
-  const fiscalFolder = fiscalFolderOf(abbr, index, FISCAL_STATES);
+  const gradeHash = /^#(data-grades|grade-title)$/.test(window.location.hash) ? window.location.hash : "";
+  const [abbr, setAbbr] = useState<string>(asked && /^[A-Z]{2}$/.test(asked) ? asked : gradeHash ? "PA" : "KS");
+  const entry = states.find((s) => s.abbr === abbr) ?? null;
+  const hasPanel = !!entry && hasStatePanel(entry);
+  const fiscalFolder = hasPanel ? fiscalFolderOf(abbr, index, FISCAL_STATES) : null;
   // front lane: a state this page does not have (Pennsylvania's figures are in the workspace) gets the availability
   // panel until another state is chosen, instead of a failed load
   const away = index && !entry ? abbr : null;
@@ -75,7 +78,15 @@ export function StatePanels() {
   const [fiscalPolicy, setFiscalPolicy] = useState<string>(() => readParam("budget") ?? "current");
   const [figs, setFigs] = useState<DisplayFiguresFile | null>(null);
   useEffect(() => { reader.json("display_figures.json").then((x) => setFigs(parseDisplayFigures(x))).catch(() => setFigs(null)); }, []);
-  useEffect(() => writeParams({ state: away ?? abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy }), [abbr, away, fiscalPolicy]);
+  // Keep an incoming grade link intact until its asynchronous content exists.
+  useEffect(() => {
+    if (gradeHash && abbr === (asked ?? "PA") && fiscalPolicy === (readParam("budget") ?? "current")) return;
+    writeParams({ state: abbr, budget: fiscalPolicy === "current" ? null : fiscalPolicy });
+  }, [abbr, fiscalPolicy, gradeHash, asked]);
+  useEffect(() => {
+    if (!gradeHash || !entry || (gradeHash === "#data-grades" && hasPanel && !panel && !err)) return;
+    document.getElementById(gradeHash.slice(1))?.scrollIntoView();
+  }, [gradeHash, entry, hasPanel, panel, err]);
   useEffect(() => {
     let live = true;
     setFiscal(null); setFiscalErr(null);
@@ -86,20 +97,22 @@ export function StatePanels() {
   useEffect(() => {
     let live = true;
     setPanel(null); setErr(null);
+    if (!hasPanel) return;
     reader.json(`${abbr.toLowerCase()}/state_panel.json`).then((x) => live && setPanel(parseStatePanel(x))).catch((e: unknown) => live && setErr(String(e)));
     return () => { live = false; };
-  }, [abbr]);
+  }, [abbr, hasPanel]);
   // D-550 follow-up: a district row reads by its name (Vermont's "Rutland-10"), not its census short code
   const [distNames, setDistNames] = useState<Record<string, string>>({});
   useEffect(() => {
     let live = true;
     setDistNames({});
+    if (!hasPanel || !entry?.districts) return;
     reader.json(`${abbr.toLowerCase()}/districts/districts.json`).then((x) => live && setDistNames(Object.fromEntries((x as { district: string; chamber: string; name: string }[])
       .map((r) => [`${r.chamber}:${r.district}`, r.name.replace(/ (State House|State Senate|Senatorial|Assembly|House|Senate) District$/i, "").replace(/^(State House|State Senate) District /i, "")])))).catch(() => undefined);
     return () => { live = false; };
-  }, [abbr]);
+  }, [abbr, hasPanel, entry?.districts]);
 
-  const p = panel;
+  const p = panel?.abbr === abbr ? panel : null;
   const counties = p ? rankedCounties(p) : [];
   const shown = allCounties ? counties : counties.slice(0, 10);
   const only = entry?.coverage?.chambers.length === 1 ? entry.coverage.chambers[0] as "house" | "senate" : null; // Nebraska: one chamber
@@ -109,19 +122,20 @@ export function StatePanels() {
   return (
     <div className="state-page">
       <h1>State baseline and data</h1>
-      <p className="landing-lede">For each state beyond Pennsylvania: how many homes are likely to be permitted over the next five years under current law, which state laws are already in that path, and which data the estimate rests on: measured in the state, borrowed from other places, or assumed.</p>
+      <p className="landing-lede">See how many homes may be permitted under current law over the next five years and which local records support that estimate.</p>
       {indexError && <p role="alert" className="panel panel-error">The state list could not be loaded: {indexError}</p>}
       <label className="field">State{" "}
         <select value={abbr} onChange={(e) => setAbbr(e.target.value)} aria-label="State">
           {away && <option value={away} disabled>Choose a state</option>}
-          {states.map((s) => <option key={s.abbr} value={s.abbr}>{menuName(s)}</option>)}
+          <StateOptions rows={states} />
         </select>
       </label>
       {entry?.coverage && <p className="step-note" data-coverage={entry.coverage.level}>Coverage: {coverageText(entry.coverage)}</p>}
       {!away && entry?.grade && <DataGradeCard name={entry.name} abbr={entry.abbr} grade={entry.grade} />}
-      {away && <NotCovered abbr={away} page="The state data page" covered={states.map((s) => ({ abbr: s.abbr, name: s.name }))} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false}>{index?.not_covered?.find((x) => x.abbr === away) && <p data-coverage="not yet">{index.not_covered.find((x) => x.abbr === away)!.reason}</p>}</NotCovered>}
+      {away && <NotCovered abbr={away} page="The state data page" covered={states} hrefFor={(a) => `${BASE}states/?state=${a}`} stateData={false} />}
+      {abbr === "PA" && <p><a href={`${BASE}workspace/?state=PA&policy=current`}>Open Pennsylvania’s current-law estimate in the workspace</a> · <a href={`${BASE}workspace/?state=PA&policy=hb2186#ws-pa-housing`}>Housing costs, funding and recent laws</a></p>}
       {!away && err && <p role="alert" className="panel panel-error">This state's panel could not be loaded: {err}</p>}
-      {!away && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
+      {hasPanel && !p && !err && <p aria-live="polite">Loading the state panel.</p>}
       {!away && p && <>
         <p className={`mode-badge mode-${p.data_mode.mode}`} data-mode={p.data_mode.mode}><strong>{p.data_mode.label}</strong>: {p.data_mode.counted} {panelPlain(p.data_mode.confidence)}</p>
         <p className="step-note">{p.data_mode.rule}</p>
@@ -161,7 +175,7 @@ export function StatePanels() {
               <td>{l.in_trend}</td>
             </tr>)}</tbody>
           </table></div>}
-          <BaselineLawsPanel abbr={abbr} />
+          {entry?.grade?.layers.some(l => l.id === "law_ledger" && l.status === "yes") ? <BaselineLawsPanel key={abbr} abbr={abbr} /> : entry?.grade && <p className="step-note">Glassbox has no separate inventory of state housing laws here. Check existing requirements before interpreting a reform estimate.</p>}
           <h3>Counties</h3>
           <div className="table-wrap"><table className="data-table">
             <caption>{allCounties ? `All ${counties.length} counties` : `The ${shown.length} counties with the most homes`}, five years, current law</caption>
@@ -228,8 +242,8 @@ export function StatePanels() {
           }} />
         </section>
       </>}
-      <RangeHoldTable figs={figs} />
-      {index && <DataGradeTable index={index} base={BASE} />}
+      {!away && <RangeHoldTable figs={figs} />}
+      {index && !away && <DataGradeTable index={index} base={BASE} />}
     </div>
   );
 }

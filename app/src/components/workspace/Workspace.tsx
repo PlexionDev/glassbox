@@ -1,3 +1,9 @@
+import { rangeBetween } from "../../../lib/knownFacts.ts";
+import { StateOptions, CompactState } from "../StateOptions.tsx";
+import { PaHousing } from "../PaHousing.tsx";
+import { PaPolicyContext } from "../PaPolicyContext.tsx";
+import { PennsylvaniaNotices } from "../PennsylvaniaNotices.tsx";
+import "./Pennsylvania.css";
 /**
  * The workspace (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 to 8), /workspace/: one live view with linked areas: the
  * question bar (State, Geography, Policy, Economy), the answer sentence, the timeline (Section 3), the policy levers
@@ -23,7 +29,7 @@ import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE, showDistrictCaveat, statFor } from "../../../lib/select.ts";
 import {
-  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, reachOf, stateRows, workspaceStates,
+  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, forecastReach, levelsFor, nhAreaRows, paAreaRows, panelSources, policyCsvRows, uncertainReachText, stateRows, workspaceStates,
   type AreaRow, type HeroFile, type MapLevel, type Measure, type Place, type StateAbbr,
 } from "../../../lib/scope.ts";
 import {
@@ -53,6 +59,7 @@ import { FREEZE, freezeLabel, tagFor } from "../../../lib/freeze.ts";
 import { Funnel, f5Setting, f5Views, useF5 } from "./Funnel.tsx";
 import { NhPencils } from "./NhPencils.tsx";
 import { Timeline } from "./Timeline.tsx";
+import { districtBaseline } from "../../../lib/districtBaselines.ts";
 import { ScopePanel } from "./ScopePanel.tsx";
 import { LeverPanel } from "./LeverPanel.tsx";
 import { Results, type CompareSide } from "./Results.tsx";
@@ -77,7 +84,7 @@ import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
-import { PageLinks, SiteHeader } from "../SiteHeader.tsx";
+import { HeaderLinks } from "../SiteHeader.tsx";
 import { selectionLinks } from "../selectionLinks.ts";
 import { NotCovered, askedState } from "../NotCovered.tsx";
 
@@ -130,9 +137,9 @@ function readLevel(s: StateAbbr, kind: GeoKind): MapLevel {
   if (kind !== "state") return kind;
   return p && levelsFor(s).includes(p) ? p : defaultLevel(s);
 }
-function readMeasure(): Measure {
+function readMeasure(): Measure | null {
   const p = new URLSearchParams(window.location.search).get("measure");
-  return MEASURES.some((m) => m.id === p) ? (p as Measure) : "added";
+  return MEASURES.some((m) => m.id === p) ? (p as Measure) : null;
 }
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
@@ -140,7 +147,7 @@ function download(name: string, text: string) {
   a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
+const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes, {rangeBetween(formatCount(q[0]), formatCount(q[2]))}</> : <span className="ws-na">{NOT_AVAILABLE}</span>;
 
 /**
  * Front lane (Paul, 2026-12-10): an address naming a state the workspace does not have (/workspace/?state=NJ) used to
@@ -150,21 +157,21 @@ const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes 
 export function Workspace() {
   // D-535: every state in the site index opens here (bundles/index.json), not only Pennsylvania and New Hampshire
   const { index } = useStateIndex();
-  const list = workspaceStates(index);
+  const list = index ? workspaceStates(index) : workspaceStates(null).slice().sort((a, b) => a.name.localeCompare(b.name, "en"));
   const [asked, setAsked] = useState<string | null>(() => askedState(new URLSearchParams(window.location.search).get("state")));
   const away = asked && !list.some((s) => s.abbr === asked) ? asked : null;
-  if (away && !index) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (away && !index) return <main className="ws" id="main"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
   if (!away) return <WorkspaceView list={list} grades={index} />;
   const open = (abbr: string) => { window.history.replaceState(null, "", `${window.location.pathname}?state=${abbr}`); setAsked(abbr); };
   return (
     <>
-    <SiteHeader query={stateQuery(away)} />
-    <div className="ws">
+    <HeaderLinks destinations={{}} query={stateQuery(away)} />
+    <div className="ws" id="main">
       <header className="ws-bar" aria-label="Question">
         <label className="ws-field"><span>State</span>
           <select value={away} onChange={(e) => open(e.target.value)}>
             <option value={away} disabled>Choose a state</option>
-            {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+            <StateOptions rows={index?.states ?? list} />
           </select>
         </label>
       </header>
@@ -268,20 +275,27 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   // the address may name a level this state does not have (read before the index): fall back to its default
   const level: MapLevel = levelRaw === "states" || levelsFor(st, list).includes(levelRaw) ? levelRaw : defaultLevel(st, list);
   const grade = grades?.states.find((s) => s.abbr === st)?.grade ?? null;
-  const [measure, setMeasure] = useState<Measure>(readMeasure);
+  // Start with the published baseline when no policy is selected. A single state's
+  // bill cannot describe the effect of a reform in the rest of the country.
+  const [requestedMeasure, setMeasure] = useState<Measure | null>(readMeasure);
+  const localDistrict = st !== "PA" && level !== "states";
+  const measure: Measure = rawView.policy === "current" ? "current"
+    : localDistrict && requestedMeasure === "share" ? "added"
+    : requestedMeasure ?? (level === "states" ? "current" : "added");
+  const changeLevel = (l: MapLevel) => { setLevel(l); setNationalPick(null); if (l !== level) setMeasure(null); };
   const [nationalPick, setNationalPick] = useState<string | null>(null);
   useEffect(() => {
     const lq = st === "PA" ? leversQuery(rawView.policy, user) : "";
-    const extra = `${level !== (rawView.geo.kind === "state" ? defaultLevel(st) : rawView.geo.kind) ? `&map=${level}` : ""}${measure !== "added" ? `&measure=${measure}` : ""}${lq ? `&${lq}` : ""}${cmp ? `&cmp=${cmp}` : ""}${st === "PA" && own ? `&${ownQuery(own)}` : ""}`;
+    const extra = `${level !== (rawView.geo.kind === "state" ? defaultLevel(st) : rawView.geo.kind) ? `&map=${level}` : ""}${measure !== "added" || level === "states" ? `&measure=${measure}` : ""}${lq ? `&${lq}` : ""}${cmp ? `&cmp=${cmp}` : ""}${st === "PA" && own ? `&${ownQuery(own)}` : ""}`;
     window.history.replaceState(null, "", `${window.location.pathname}${viewQuery(rawView, lastYear)}${extra}${/^#(?:src|ws)-[\w-]+$/.test(window.location.hash) ? window.location.hash : ""}`);
   }, [rawView, lastYear, level, measure, st, user, cmp, own]);
   const set = (p: Partial<View>) => setView((v) => ({ ...v, ...p }));
-  const setPolicy = (p: PolicyId) => { setUser({}); set({ policy: p }); };
-  const scopeTo = (g: Geo) => { set({ geo: g }); setNationalPick(null); if (g.kind !== "state") setLevel(g.kind); };
+  const setPolicy = (p: PolicyId) => { setUser({}); set({ policy: p }); setMeasure(null); };
+  const scopeTo = (g: Geo) => { set({ geo: g }); setNationalPick(null); if (g.kind !== "state") changeLevel(g.kind); };
   const switchState = (s: StateAbbr) => {
     setUser({});
     setView((v) => ({ ...v, state: s, geo: { kind: "state", id: null }, policy: POLICIES_BY_STATE[s]!.includes(v.policy) ? v.policy : "current" }));
-    setLevel(defaultLevel(s, list)); setNationalPick(null);
+    setLevel(defaultLevel(s, list)); setNationalPick(null); setMeasure(null);
   };
 
   const answers: AnswersFile | null = st === "PA" ? pa.answers : nhA.answers;
@@ -311,8 +325,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     }, 50);
     return () => window.clearTimeout(t);
   }, [testBill, uploadOpen, ready]);
-  if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
-  if (!pa.answers || !otherReady || !answers || !hist || !ws || !geo || !hero || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (err || pa.error || nhA.error) return <main className="ws" id="main"><p role="alert" className="ws-note">The workspace could not load its files. Try reloading the page.</p></main>;
+  if (!pa.answers || !otherReady || !answers || !hist || !ws || !geo || !hero || !lv || !acc) return <main className="ws" id="main"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
   const nh = nhA.answers;
   const places: Place[] = [{ kind: "state", id: null, name: st === "PA" ? "Pennsylvania" : stName, kindLabel: "State" }];
@@ -335,7 +349,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     : view.geo.kind === "state" ? stName : districtNames[`nh-${view.geo.kind}:${view.geo.id}`] ?? `District ${view.geo.id}`;
   const kindLabel = GEO_KINDS.find((g) => g.id === view.geo.kind)!;
   const nhChoiceIndex = choice && nh ? nh.choices.findIndex((c) => c.id === choice.id) : -1;
-  const src = panelSources(st, view.geo, view.policy, view.economy, { nhChoiceIndex, name: stName });
+  const localBaseline = districtBaseline(st, view.geo.kind, view.geo.id, view.economy);
+  const src = panelSources(st, view.geo, view.policy, view.economy, { nhChoiceIndex, name: stName, districtSource: localBaseline?.src });
 
   // ------------------------------------------------ levers (Phase F): official, or your assumptions
   const resolved: Resolved = st === "PA" ? resolveLevers(lv, view.policy, user) : { kind: "official" };
@@ -358,20 +373,25 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const levels = levelsFor(st, list);
   const rows: AreaRow[] = level === "states" ? stateRows(hero, wsE, nh, st, view.policy, view.economy, measure)
     : st === "PA" ? paAreaRows(wsE, districtNames, level, view.policy, view.economy, measure)
-    : (level === "house" || level === "senate") && nhB ? nhAreaRows(nhB, level, view.policy, view.economy, measure, { abbr: st, name: stName }) : [];
+    : (level === "house" || level === "senate") && nhB ? nhAreaRows(nhB, level, view.policy, view.economy, measure, { abbr: st, name: stName }, id => districtBaseline(st, level, id, view.economy)) : [];
   const areas: GFC = level === "states" ? statesOf(geo) : st === "PA" ? areasFor(geo, level) : level === "house" || level === "senate" ? nhAreas[level] : { type: "FeatureCollection", features: [] };
   const selId = level === "states" ? nationalPick ?? st : view.geo.kind === level ? view.geo.id : null;
   const onPickArea = (id: string) => {
     if (level !== "states") { scopeTo({ kind: level, id }); return; }
     const s = list.find((x) => x.abbr === id);
-    if (s) { if (s.abbr !== st) switchState(s.abbr); else { set({ geo: { kind: "state", id: null } }); setLevel(defaultLevel(s.abbr, list)); setNationalPick(null); } }
+    if (s) { if (s.abbr !== st) switchState(s.abbr); else { set({ geo: { kind: "state", id: null } }); changeLevel(defaultLevel(s.abbr, list)); } }
     else setNationalPick(id);
   };
   const picked = nationalPick ? rows.find((r) => r.id === nationalPick) ?? null : null;
-  const pickedCurrent = nationalPick ? stateRows(hero, ws, nh, st, view.policy, "typical", "current").find((r) => r.id === nationalPick) ?? null : null;
   const levelNote = level === "states"
-    ? `National view: each state's current path comes from its published run (typical economy). Added homes are shown only for ${st === "PA" ? "Pennsylvania's bills in Pennsylvania" : `${stName}'s benchmarks in ${stName}`}; other states read "${NOT_AVAILABLE}". Click a state with bill and reform results (${list.map((s) => s.name).join(", ")}) to open its workspace.${picked ? ` ${picked.name}: current path over five years (typical economy) ${pickedCurrent?.q ? `${formatCount(pickedCurrent.q[1])} homes (range ${formatCount(pickedCurrent.q[0])} to ${formatCount(pickedCurrent.q[2])})` : NOT_AVAILABLE}; its counties, districts and bills are not in the workspace (${NOT_AVAILABLE}).` : ""}`
-    : st !== "PA" ? `${stName} counties: ${NOT_AVAILABLE} in the workspace (its county paths are on its state data page). ${nhB ? `Districts carry added homes under ${nhB.manifest.scenarios.length === 5 ? "all five benchmarks" : nhB.manifest.scenarios.map((s) => s.label).join(", ")}, typical economy.` : "It has no legislative districts."}` : null;
+    ? (picked?.id === "MT" ? "Montana is not covered." : measure === "current"
+      ? view.economy === "typical" ? "Select a state to explore its results. Montana is not covered." : "The full national comparison uses the typical economy."
+      : `Only ${stName} has this selection. Choose current law to compare states.`)
+    : st !== "PA" ? "District estimates use the typical economy. County estimates under current law are in the state tables." : null;
+  const mappedSource = level === "states" ? "bundles/hero.json (current law) and the selected state's figures"
+    : st === "PA" ? `bundles/pa/workspace.json${yours ? " and bundles/pa/levers.json" : ""}, ${level}`
+    : measure === "current" ? `bundles/${folder}/state_panel.json#/baseline/districts/${level}`
+    : `bundles/${folder}/districts/draws.json#/districts/${level}`;
   const context = `${MEASURES.find((m) => m.id === measure)!.short}, ${period}${measure === "current" ? "" : `, ${policyLabel ?? "no bill chosen"}`}, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy. ${yours && measure !== "current" ? `Your assumptions (${resolved.kind === "approximate" ? "approximate; " : ""}untested combination).` : "Official figures (published runs; no assumption changed)."}`;
 
   // ------------------------------------------------ scoped figures and outputs
@@ -379,7 +399,12 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   // Paul (2026-11-30): no figure here (rail stop data missing): the reason in place of every number, never 0
   const na = choice ? forecast?.notAvailable ?? choice.not_available ?? null : null;
   // a place the bill does not reach: settled (0 homes) or a reading that is a question for counsel ("uncertain reach")
-  const reach = st === "PA" && choice && !na ? reachOf(view.policy, { reached: forecast?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(forecast?.addedFive ?? null) }) : null;
+  const reach = st === "PA" && choice && !na ? forecastReach(view.policy, view.geo, forecast) : null;
+  // The fiscal tables and the eligibility calculation always use the official, typical run.
+  const officialUncertain = st === "PA" && forecastReach(view.policy, view.geo, forecastFor(ws, view.geo, view.policy, "typical")) === "uncertain";
+  const chartForecast = reach === "uncertain" && forecast
+    ? { ...forecast, addedByYear: null, addedFive: null, notAvailable: uncertainReachText(view.policy) }
+    : forecast;
   const unreached = (what: string) => reach === "uncertain"
     ? <span data-reach="uncertain">{UNCERTAIN_REACH}: Glassbox reads {what} as not reaching {reachReading?.cities ?? "this place"}, so it counts no added homes here; a question for counsel</span>
     : <span>0 homes: {what} does not reach this {view.geo.kind === "county" ? "county" : "district"}</span>;
@@ -387,24 +412,22 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     if (st === "PA" || !nh) return null;
     if (district) {
       const s = choice && nhB && nhB.draws.districts[view.geo.kind as Chamber]?.[view.geo.id!]?.[choice.id] !== undefined && view.economy === "typical" ? statFor(nhB, view.geo.kind as Chamber, view.geo.id!, choice.id) : null;
-      return { current: null as Q | null, added: s ? [s.p10, s.p50, s.p90] as Q : null, addedWhy: !choice ? "choose a benchmark" : view.economy !== "typical" ? "typical economy only for districts" : "the district bundle has no figure for this choice" };
+      return { current: localBaseline?.q ?? null, added: s ? [s.p10, s.p50, s.p90] as Q : null, addedWhy: !choice ? "choose a benchmark" : view.economy !== "typical" ? "typical economy only for districts" : "the district bundle has no figure for this choice" };
     }
     const cond = choice?.conditions[view.economy];
     const base = view.economy === "typical" ? nh.context.baseline_five_year : nh.choices.find((c) => c.conditions[view.economy]?.baseline_five_year)?.conditions[view.economy]?.baseline_five_year ?? null;
     return { current: base ? [base.p10, base.p50, base.p90] as Q : null, added: cond ? [cond.five_year.p10, cond.five_year.p50, cond.five_year.p90] as Q : null, addedWhy: "not in the run for this economy" };
   })();
   const yoursTag = yours ? " (your assumptions)" : "";
+  const allTypes = (resolved.kind === "official" ? choice?.scenario : "scenario" in resolved ? resolved.scenario : null) === "adu_all_types";
   const csvRows = st === "PA"
     ? [
-      { what: "Current path, five years", q: triple(forecast?.currentFive ?? null), src: citeSource(wsE, forecast?.currentFive ?? null) },
-      ...(choice ? [
-        { what: `With ${policyLabel}, five years${yoursTag}`, q: triple(forecast?.withPolicyFive ?? null), src: citeSource(wsE, forecast?.withPolicyFive ?? null) },
-        { what: `Added homes under ${policyLabel}, five years${yoursTag}`, q: triple(forecast?.addedFive ?? null), src: citeSource(wsE, forecast?.addedFive ?? null) },
-      ] : []),
+      { what: "Current path, five years", q: triple(forecast?.currentFive ?? null), src: citeSource(wsE, forecast?.currentFive ?? null), note: forecast?.currentFive ? "Current law. Census new construction permits, excluding conversions and junior ADUs." : null },
+      ...(choice && policyLabel ? policyCsvRows(wsE, forecast, view.geo, view.policy, policyLabel, yoursTag, allTypes) : []),
     ]
     : [
-      { what: "Current path, five years", q: nhFig?.current ?? null, src: district ? "" : `bundles/${folder}/answers.json#/context/baseline_five_year`, note: district ? `no current path by district in the ${stName} bundle` : null },
-      ...(choice ? [{ what: `Added homes under ${policyLabel}, five years`, q: nhFig?.added ?? null, src: src.results, note: nhFig?.addedWhy ?? null }] : []),
+      { what: "Current path, five years", q: nhFig?.current ?? null, src: district ? localBaseline?.src ?? "" : `bundles/${folder}/answers.json#/context/baseline_five_year`, note: district && !localBaseline ? "District estimates use the typical economy only" : null },
+      ...(choice ? [{ what: `Added homes under ${policyLabel}, five years`, q: nhFig?.added ?? null, src: src.results, note: nhFig?.added ? null : nhFig?.addedWhy ?? null }] : []),
     ];
   const placeFile = st === "PA" ? `${BASE}bundles/pa/places/${view.geo.kind === "state" || !view.geo.id ? "state/42" : `${view.geo.kind}/${view.geo.id}`}.json` : null;
   const fileName = `glassbox-${st.toLowerCase()}-${view.geo.kind}${view.geo.id ? `-${view.geo.id}` : ""}-${view.policy}${yours ? "-yours" : ""}-${view.economy}.csv`;
@@ -412,7 +435,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const fig = (c: Cite | null, what: string) => {
     const q = triple(c);
     if (!q) return <span className="ws-na">{na && what !== "current law, five years" ? <span data-not-available="figure">{na}</span> : NOT_AVAILABLE}</span>;
-    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes (range {formatCount(q[0])} to {formatCount(q[2])})</span>;
+    return <span className="ws-fig" title={namedCodes(`${what}: ${citeSource(wsE, c)}`)} data-src={citeSource(wsE, c)}><strong>{formatCount(q[1])}</strong> homes, {rangeBetween(formatCount(q[0]), formatCount(q[2]))}</span>;
   };
   const areaOptions = view.geo.kind === "state" ? [] : places.filter((p) => p.kind === view.geo.kind);
   const read = (s: string) => `Read for ${name}: ${s}`;
@@ -480,6 +503,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const byEconomy = ECONOMIES.map((e) => {
     if (st !== "PA") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
+    if (forecastReach(view.policy, view.geo, f) === "uncertain")
+      return { economy: e, q: null, src: citeSource(wsE, f?.addedFive ?? null), note: uncertainReachText(view.policy) };
     return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: f?.notAvailable ?? choice?.not_available ?? (yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "no figure in the runs for this setting") };
   });
   const compareOptions = (POLICIES_BY_STATE[st] ?? []).filter((p) => p !== "current" && p !== view.policy).map((p) => ({ id: p, label: plainText(billShort(answers.choices.find((c) => c.id === p)?.label ?? p)) }));
@@ -493,7 +518,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     }
     const f = forecastFor(w, view.geo, p, view.economy);
     if (f?.notAvailable || c?.not_available) return { label, q: null, src: "", kind: k, note: f?.notAvailable ?? c!.not_available! };
-    const r = reachOf(p, { reached: f?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(f?.addedFive ?? null) });
+    const r = forecastReach(p, view.geo, f);
     if (r === "uncertain") return { label, q: null, src: citeSource(w, f?.addedFive ?? null), kind: k, note: `${UNCERTAIN_REACH} (a question for counsel)` };
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
   };
@@ -516,11 +541,11 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const ownSection = st === "PA" ? (
           <section className={`ws-card ws-own${uploadMode ? " ws-own-lead" : ""}`} id="ws-own" tabIndex={-1} aria-labelledby="ws-own-title">
             <h2 id="ws-own-title" className="ws-h2">{uploadMode ? "Test your bill text" : "Build your own, map a bill's text, combine bills"}</h2>
-            {uploadMode && <p className="ws-sub" data-upload-intro="1">Paste your bill's text in the box below; the figure comes from its own clauses.{choice ? ` ${policyLabel}, the bill you chose, stays selected: its own answer is in the card below.` : ""}</p>}
-            <p className="ws-sub">Figures here are for {name} where the stored runs hold them; otherwise the whole state, labelled.</p>
+            {uploadMode && <p className="ws-sub" data-upload-intro="1">Try the example or load a draft to see which rules Glassbox can read.{choice ? ` The separate result card still refers to ${policyLabel} as reviewed.` : ""}</p>}
+            {view.geo.kind !== "state" && <p className="ws-sub">Estimates refer to {name} where available. Statewide figures are labeled separately.</p>}
             {!uploadMode && buildOwn}
             <details className="ws-own-part" id="ws-upload" open={uploadShown || !!mapped} onToggle={(e) => setUploadShown(e.currentTarget.open)}>
-              <summary className="ws-h3">Map a bill's text</summary>
+              <summary className="ws-h3">{uploadMode ? "Read the bill" : "Map a bill's text"}</summary>
               <BillUpload f={lv} geo={view.geo} areaName={name} value={mapped} onChange={setMapped} base={BASE} published={ws} chosen={choice ? view.policy : null}
                 reviewed={(p) => <>
                   <p className="own-figure" data-reviewed-figure={p}>Added homes over five years in {name}, {ECONOMY_LABEL[view.economy].toLowerCase()} economy, relative to current law: {ws ? qText(triple(forecastFor(ws, view.geo, p as PolicyId, view.economy)?.addedFive ?? null)) : <span className="ws-na">{NOT_AVAILABLE}</span>}.</p>
@@ -541,16 +566,16 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     <SourcesContext.Provider value={{ all: allSources, setAll: setAllSources }}>
     <a className="skip-link" href="#ws-answer">Skip to the answer</a>
     <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
-    <PageLinks.Provider value={destinations}><SiteHeader query={stateQuery(st)} /></PageLinks.Provider>
-    <div className="ws">
+    <HeaderLinks destinations={destinations} query={stateQuery(st)} />
+    <div className="ws" id="main">
       <div className="ws-tools">
       <header className="ws-bar" aria-label="Question">
         <label className="ws-field"><span>State</span>
-          <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
-            {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
-            {/* r6fix (D-557): every state and DC has a workspace; a state still held back is named with its reason */}
-            {(grades?.not_covered ?? []).map((n) => <option key={n.abbr} disabled>{`${n.name}: not shown yet (kept back for a later test of the model)`}</option>)}
-          </select>
+          <CompactState name={stName}>
+            <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
+              <StateOptions rows={grades?.states ?? list} unavailable={grades?.not_covered ?? []} />
+            </select>
+          </CompactState>
         </label>
         <label className="ws-field"><span>Geography</span>
           <select value={view.geo.kind} onChange={(e) => {
@@ -591,7 +616,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <a href="#ws-pol-title">Assumptions</a>
         <a className="ws-jump-extra" href={st === "PA" ? "#ws-own" : "#ws-upload"}>Bill text</a>
         <a className="ws-jump-extra" href="#ws-rc">Charts</a>
-        <a className="ws-jump-extra" href="#ws-fiscal">Public budgets</a>
+        <a href="#ws-fiscal" aria-label="Taxes and public budgets">Taxes</a>
         <a href="#ws-map-title">Map</a>
         <a href="#ws-out-title">Outputs</a>
       </nav>
@@ -601,7 +626,13 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
       <section className="ws-scope-block" aria-label="Scope, bill status and members">
       <div className="ws-watch-line" data-watch-line="1">
         {st === "PA" && view.policy !== "current" && <EncodedBillStatus watch={watch} state={st} bill={view.policy} />}
-        <BillWatchList watch={watch} state={st} f={st === "PA" ? lv : null} published={st === "PA" ? ws : null} geo={view.geo} areaName={name} />
+        {st === "PA" && <div className="ws-pa-links">
+          <a href="#ws-pa-housing">{view.geo.kind === "county" ? "Compare local and statewide housing costs" : "Housing costs and state policy"}</a>
+          <a href="#ws-pa-notices">6 proposals for the next session</a>
+        </div>}
+        {st === "PA" ? <details className="ws-pa-session"><summary>Previous session and last bill check</summary>
+          <BillWatchList watch={watch} state={st} f={lv} published={ws} geo={view.geo} areaName={name} />
+        </details> : <BillWatchList watch={watch} state={st} f={null} published={null} geo={view.geo} areaName={name} />}
       </div>
       {(view.geo.kind === "house" || view.geo.kind === "senate") && (
         <div className="ws-scope-line" data-members-line="1">
@@ -609,9 +640,9 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         </div>
       )}
       <OfflineStatus />
-      {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
+      {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/?state=${st}#grade-title`}>How the data grade is set</a>.</p>}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : stName}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
-      <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
+      <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. The permit estimate uses this area. Statewide figures are labeled separately.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
       </section>
 
@@ -644,6 +675,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           {knownLines && <KnownFacts facts={knownLines.facts} note={knownLines.note} className="ws-conf" heldOut={!demoted && !!choice && carriesHeldOut(plainLabel(choice, adu))} />}
           {knownLines?.facts && choice && view.geo.kind === "state" && !yours && zoningLine(choice) && <p className="ws-conf" data-zoning="borrowed">{zoningLine(choice)}</p>}
         </div>
+        {st === "KS" && view.policy === "adu" && view.geo.kind === "state" && <p className="ws-note"><a href={`${BASE}methods/?state=KS#national-results`}>How Glassbox estimates eligible lots without Kansas parcel counts</a></p>}
         {districtNote && <p className="ws-note">{districtNote}</p>}
         <PanelSources panel="answer" steps={choice && view.geo.kind === "state" && !yours ? choice.math.steps : undefined} assumptions={choice && view.geo.kind === "state" && !yours ? choice.assumptions : undefined} figure={typeof answer === "string" ? answer : undefined} title={`${name}: ${policyLabel ?? "current law"}`} topic={choice ? "reform" : "baseline"} what={choice ? `median and range of added homes likely permitted over five years (${period}), relative to current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy` : `median and range of homes likely permitted over five years (${period}) under current law, ${ECONOMY_LABEL[view.economy].toLowerCase()} economy`} lines={[answerSrc ? `Figure: ${answerSrc}` : null, choice ? `What is known: wording rules in app/display_rules.json (known_facts); grades in bundles/${st.toLowerCase()}/answers.json#/choices` : null]} codes={[...(choice?.sensitivity_note ? ["D-287"] : []), ...(isMiddle(view.policy) ? ["E-191", "D-347"] : []), ...(district && st === "PA" ? ["E-181"] : [])]} />
       </section>
@@ -652,6 +684,19 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
       <main className="ws-grid">
         <ChapterControls allSources={allSources} />
+        {st === "PA" && <>
+          <Chapter title="Housing costs and state policy" detail="Compare rents, home values and income. See recent laws and housing funds.">
+            <section className="ws-card ws-pa-context" id="ws-pa-housing" tabIndex={-1} aria-labelledby="ws-pa-title">
+              <h2 id="ws-pa-title" className="ws-h2">{view.geo.kind === "county" ? name + " and Pennsylvania" : "Pennsylvania housing context"}</h2>
+              <p className="ws-sub">{view.geo.kind === "county" ? "The county and state figures come from the same survey." : "These are statewide figures. Choose County under Geography for a local comparison."} The survey and policy notes do not change the permit estimate.</p>
+              <PaHousing county={view.geo.kind === "county" ? view.geo.id ?? undefined : undefined} countyName={name} />
+              <PaPolicyContext />
+            </section>
+          </Chapter>
+          <Chapter title="Pennsylvania proposals to watch" detail="Six plans for the 2027 to 2028 session. No bill text or estimates yet.">
+            <div className="ws-card ws-pa-context" id="ws-pa-notices" tabIndex={-1}><PennsylvaniaNotices /></div>
+          </Chapter>
+        </>}
         <Chapter title="If the market turns" detail="Check the economy assumptions and recent market indicators.">
           <section className="ws-card ws-market" id="ws-market" tabIndex={-1} aria-labelledby="ws-market-title">
             <h2 id="ws-market-title" className="ws-h2">If the market turns: {name}{policyLabel ? `, ${policyLabel}` : ", current law"}</h2>
@@ -696,7 +741,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
               </dl>
             ) : (
               <dl className="ws-dl">
-                <dt>If nothing changes</dt><dd title={namedCodes(district ? "" : `bundles/${folder}/answers.json`)}>{nhFig?.current ? qText(nhFig.current) : <span className="ws-na">{NOT_AVAILABLE}{district ? ` (no current path by district in the ${stName} bundle)` : ""}</span>}</dd>
+                <dt>If nothing changes</dt><dd title={namedCodes(district ? localBaseline?.src ?? "" : `bundles/${folder}/answers.json`)}>{nhFig?.current ? qText(nhFig.current) : <span className="ws-na">{NOT_AVAILABLE}{district ? " (district estimates use the typical economy)" : ""}</span>}</dd>
                 {choice && <>
                   <dt>Added homes under {policyLabel}</dt>
                   <dd title={namedCodes(src.results)}>{nhFig?.added ? qText(nhFig.added) : <span className="ws-na">{NOT_AVAILABLE} ({nhFig?.addedWhy})</span>}</dd>
@@ -708,7 +753,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             <RangesNote ranges={answers.ranges} />
             <BustCoverage line={bust} />
             <BustCoverage line={stateCov} />
-            <BaselineLawsPanel abbr={st} />
+            {grade?.layers.some(l => l.id === "law_ledger" && l.status === "yes") ? <BaselineLawsPanel key={st} abbr={st} /> : grade && <p className="step-note">Glassbox has no separate inventory of state housing laws here. Check existing requirements before interpreting a reform estimate.</p>}
             <p className="ws-note">Hover a figure for its exact source.</p>
             <PanelSources panel="five" figure={`${name}: next five years, ${period}`} topic={choice ? "reform" : "baseline"} lines={[
               st === "PA" ? `Published runs ${Object.values(ws.runs).map((r) => r.run_id).join(", ")} (model ${ws.model_code_sha256}${tagFor(ws.model_code_sha256) ? `: model version ${tagFor(ws.model_code_sha256)}` : ""}), their yearly figures (D-318); Census Building Permits Survey.` : `${stName} answer bundle (runs ${Object.values(nh?.runs ?? {}).map((r) => r.run_id).join(", ")})${nhB ? ` and district bundle (run ${nhB.manifest.run_id})` : ""}.`,
@@ -749,15 +794,17 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             <h2 id="ws-res-title" className="ws-h2">Results for {name}{policyLabel ? `: ${policyLabel}${yoursTag}` : ""}</h2>
             {yours && badge}
             {yours && evidenceLabels(view.policy, user).length > 0 && <p className="ws-caveat" data-evidence-label="1">Evidence for your changes: {evidenceLabels(view.policy, user).join("; ")}.</p>}
-            <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={forecast} w={st === "PA" ? wsE : null}
+            {reach === "uncertain" && <p className="ws-caveat">{unreached(policyLabel ?? "the bill")}.</p>}
+            <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={chartForecast} w={st === "PA" ? wsE : null}
               economy={view.economy} area={name} years={fy} lots={lots} byEconomy={byEconomy} compare={compare} compareOptions={compareOptions} compareId={cmpId} onCompare={setCmp}
               accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} f5={f5r} />
           </section>
         </Chapter>
 
-        <Chapter title="Public budgets" detail="Review fiscal effects and the limits of the available estimates.">
+        <Chapter title="Taxes and public budgets" detail="Compare annual revenue and service costs with one-time receipts from construction.">
           <section className="ws-card ws-fiscal" id="ws-fiscal" tabIndex={-1} aria-labelledby="ws-fiscal-title">
-            <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
+            <h2 id="ws-fiscal-title" className="ws-h2">Taxes and public budgets for {name} · {policyLabel ?? "Current law"}</h2>
+            {officialUncertain && <p className="ws-caveat">The budget calculation assumes the bill excludes this area. Its legal reach is uncertain and needs review by counsel.</p>}
             <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
               geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} textNote={pastedFiscalNote} />
             {st === "PA" && <FiscalNoteDownload policy={view.policy} answers={pa.answers} fiscal={fiscal} base={BASE} />}
@@ -766,15 +813,23 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
         <Chapter title="Map and place search" detail="Find a district or county and compare local results.">
           <section className="ws-card ws-map-card" aria-labelledby="ws-map-title">
-            <h2 id="ws-map-title" tabIndex={-1} className="ws-h2">Map, places and ranking{yours && measure !== "current" ? " (your assumptions)" : ""}</h2>
+            <h2 id="ws-map-title" tabIndex={-1} className="ws-h2">{demoted && measure !== "current" ? "Map, places and estimates" : "Map, places and ranking"}{yours && measure !== "current" ? " (your assumptions)" : ""}</h2>
             <ScopePanel geo={geo} areas={areas} levels={levels} level={level} measure={measure} focus={st} focusName={stName} rows={rows} selId={selId}
-              onLevel={(l) => { setLevel(l); setNationalPick(null); }} onMeasure={setMeasure} onPickArea={onPickArea}
+              onLevel={changeLevel} onMeasure={setMeasure} currentOnly={!choice} localDistrict={localDistrict} unranked={demoted && measure !== "current"} onPickArea={onPickArea}
               places={places} placeKey={`${view.geo.kind}:${view.geo.id ?? ""}`}
-              onPickPlace={(p) => { if (p.kind === "state") { set({ geo: { kind: "state", id: null } }); setLevel(defaultLevel(st)); setNationalPick(null); } else scopeTo({ kind: p.kind, id: p.id }); }}
+              onPickPlace={(p) => { if (p.kind === "state") { set({ geo: { kind: "state", id: null } }); changeLevel(defaultLevel(st, list)); } else scopeTo({ kind: p.kind, id: p.id }); }}
               context={context} caveats={measure !== "current" && isMiddle(view.policy) ? caveatsHere : null}
-              source={`${level === "states" ? "bundles/hero.json (current path) and the state's own bundles (added homes)" : st === "PA" ? `bundles/pa/workspace.json${yours ? " and bundles/pa/levers.json (your assumptions)" : ""}, ${MAP_LEVELS.find((l) => l.id === level)!.label.toLowerCase()}` : `bundles/${folder}/districts/draws.json`}; boundaries: Census cartographic files 1:500,000 (2024) and TIGER/Line 2026 districts, public domain`}
-              levelNote={levelNote} />
-            <PanelSources panel="map" figure={`Map, places and ranking: ${name}`} lines={[read(src.map)]} />
+              source={`${mappedSource}. Boundaries from the Census Bureau.`}
+              levelNote={levelNote}
+              actions={<>
+                {view.economy !== "typical" && (level === "states" || localDistrict || measure !== "added") &&
+                  <button type="button" className="ws-more" onClick={() => set({ economy: "typical" })}>Use the typical economy</button>}
+                {level !== "states" && !choice && view.economy === "typical" &&
+                  <button type="button" className="ws-more" onClick={() => setPolicy(st === "PA" ? "hb2186" : "adu")}>{st === "PA" ? "Explore HB 2186" : "Explore the ADU benchmark"} (likely high)</button>}
+                {choice?.not_available && measure !== "current" && <><span>{choice.not_available}. </span><button type="button" className="ws-more" onClick={() => setMeasure("current")}>Show current law</button></>}
+                {st !== "PA" && st !== "DC" && <a className="ws-linkish" href={`${BASE}states/?state=${st}`}>View county estimates</a>}
+              </>} />
+            <PanelSources panel="map" figure={`Map and places in ${name}`} lines={[read(mappedSource)]} />
           </section>
         </Chapter>
 
@@ -782,6 +837,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
             <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely permitted</h2>
             {st === "PA" && na ? <p className="ws-na" data-not-available="figure">{na}</p> : st === "PA" ? <>
+              {officialUncertain && <p className="ws-caveat">The official figures below assume the bill excludes this area. Its legal reach is uncertain and needs review by counsel.</p>}
               <Funnel f5={f5} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} areaName={name}
                 addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
                 addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />

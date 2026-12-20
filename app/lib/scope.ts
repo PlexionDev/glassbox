@@ -21,8 +21,8 @@ import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
 import { formatCount, formatWhole } from "./stats.ts";
-import type { Cite, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
-import { triple } from "./workspace.ts";
+import type { Cite, ForecastSeries, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
+import { citeSource, triple } from "./workspace.ts";
 import type { Reach } from "./results.ts";
 
 export type Measure = "added" | "current" | "share";
@@ -95,6 +95,12 @@ export function reachOf(policy: PolicyId | string, o: { reached?: boolean | null
 export function uncertainReachText(policy: PolicyId | string): string {
   const r = REACH_READINGS[policy as PolicyId];
   return `${UNCERTAIN_REACH}: Glassbox reads the bill as not reaching ${r?.cities ?? "this place"}, so it counts no added homes here; a question for counsel`;
+}
+
+/** A district carries a reach flag. A county needs its identifier and the stored increment together. */
+export function forecastReach(policy: PolicyId, geo: Geo, f: ForecastSeries | null): Reach {
+  if (!f || f.notAvailable) return null;
+  return reachOf(policy, { reached: f.reached, county: geo.kind === "county" ? geo.id : null, q: triple(f.addedFive) });
 }
 
 /** One area's figure under the chosen measure: q is P10, P50, P90 as stored (null for the share, which has no range). */
@@ -170,14 +176,20 @@ const andWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0,
  * A state's districts from its district bundle (added homes, typical economy, the benchmarks the bundle carries).
  * New Hampshire first; D-535: any state but Pennsylvania (st names its folder and its name on screen).
  */
-export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, economy: Economy, measure: Measure, st: { abbr: string; name: string } = { abbr: "NH", name: "New Hampshire" }): AreaRow[] {
+export function nhAreaRows(b: Bundle, chamber: Chamber, policy: PolicyId, economy: Economy, measure: Measure, st: { abbr: string; name: string } = { abbr: "NH", name: "New Hampshire" },
+  currentFor?: (id: string) => { q: Q; src: string } | null): AreaRow[] {
   const ids = Object.keys(b.draws.districts[chamber] ?? {}).sort((x, y) => x.localeCompare(y, "en", { numeric: true }));
   const scen = b.manifest.scenarios.map((s) => s.id);
   const carried = `the ${andWords(b.manifest.scenarios.map((s) => s.label.replace(/ benchmark$/, "")))} benchmarks`;
   return ids.map((id) => {
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber} district ${id}`;
     const src = `bundles/${st.abbr.toLowerCase()}/districts/draws.json#/districts/${chamber}/${id}`;
-    if (measure !== "added") return na(id, name, `no figure: the ${st.name} district bundle carries added homes only, no current path by district`, src);
+    if (measure === "current") {
+      const current = economy === "typical" ? currentFor?.(id) : null;
+      return current ? fromQ(id, name, current.q, current.src)
+        : na(id, name, economy === "typical" ? "No published district estimate" : "District estimates use the typical economy only");
+    }
+    if (measure === "share") return na(id, name, "Choose added homes or homes under current law for district estimates", src);
     if (policy === "current") return { ...na(id, name, "choose a benchmark to see added homes", src), label: "no benchmark chosen" };
     if (!scen.includes(policy)) return na(id, name, `no figure: the ${st.name} district bundle covers ${carried} only`, src);
     if (economy !== "typical") return na(id, name, `no figure: ${st.name} district figures are for the typical economy only`, src);
@@ -303,7 +315,7 @@ export function searchPlaces(all: Place[], query: string): Place[] {
  * scopes every panel). Shown on screen under each panel and tested (tests/app/scope.test.ts).
  */
 export interface PanelSources { timeline: string; results: string; funnel: string; levers: string; outputs: string; map: string }
-export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { nhChoiceIndex?: number; name?: string } = {}): PanelSources {
+export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, economy: Economy, opts: { nhChoiceIndex?: number; name?: string; districtSource?: string } = {}): PanelSources {
   if (state !== "PA") {
     // New Hampshire first; D-535: every other state from its answer and district bundles the same way
     const ci = opts.nhChoiceIndex ?? -1;
@@ -311,15 +323,15 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
     const name = opts.name ?? (state === "NH" ? "New Hampshire" : state);
     const district = geo.kind === "house" || geo.kind === "senate";
     const base = district ? `bundles/${f}/districts/draws.json#/districts/${geo.kind}/${geo.id}` : `bundles/${f}/answers.json#`;
-    const results = district ? `${base}/${policy}` : policy === "current" ? `${base}/context/baseline_five_year` : `${base}/choices/${ci}/conditions/${economy}/five_year`;
+    const results = district ? (policy === "current" ? opts.districtSource ?? NOT_AVAILABLE : `${base}/${policy}`) : policy === "current" ? `${base}/context/baseline_five_year` : `${base}/choices/${ci}/conditions/${economy}/five_year`;
     return {
       timeline: `${NOT_AVAILABLE}: permit history by year is shown for Pennsylvania only; ${name}'s permit records include outcomes held back for future tests of the model (${district ? `${geo.kind} district ${geo.id}` : "state"})`,
       results,
       funnel: state === "NH" ? `bundles/nh/pencils/${district && geo.id ? `${geo.kind}/${geo.id}` : "state/33"}.json (the observed Pencils measure; the other funnel stages are built for Pennsylvania)`
         : `${NOT_AVAILABLE}: the funnel is built for Pennsylvania (${name}: ${district ? `${geo.kind} district ${geo.id}` : "state"})`,
-      levers: policy === "current" ? `${base} (current law)` : results,
+      levers: policy === "current" ? `${results} (current law)` : results,
       outputs: `${results} (figures for download)`,
-      map: district ? `bundles/${f}/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : `bundles/hero.json#/baselines (${name} in scope)`,
+      map: district ? policy === "current" ? results : `bundles/${f}/districts/draws.json#/districts/${geo.kind}, ${base} outlined` : `bundles/hero.json#/baselines (${name} in scope)`,
     };
   }
   const base = geo.kind === "state" || !geo.id ? "/state" : geo.kind === "county" ? `/counties/${geo.id}` : `/districts/${geo.kind}/${geo.id}`;
@@ -338,11 +350,25 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
   };
 }
 
+/** Do not export a legal assumption as a measured zero. Preserve the source pointer even when withholding a range. */
+export function policyCsvRows(w: WorkspaceFile, f: ForecastSeries | null, geo: Geo, policy: PolicyId, label: string, tag = "", allTypes = false) {
+  const uncertain = forecastReach(policy, geo, f) === "uncertain";
+  const scope = allTypes
+    ? "The bill counts conversions and junior ADUs outside the Census baseline. The policy total is a broader measure. Do not add the change to the baseline."
+    : "Homes authorized by permits. Completion and affordability are outside the estimate.";
+  const note = [uncertain ? uncertainReachText(policy) + "." : f?.notAvailable, scope,
+    "The change is calculated within each simulation. The reported medians need not add up."].filter(Boolean).join(" ");
+  return [
+    { what: `With ${label}, five years${tag}`, q: triple(f?.withPolicyFive ?? null), src: citeSource(w, f?.withPolicyFive ?? null), note },
+    { what: `Added homes under ${label}, five years${tag}`, q: uncertain ? null : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), note },
+  ];
+}
+
 /** A CSV of the area's figures for the outputs panel: every number is a stored P10, P50 or P90 with its source. */
 export function areaCsv(area: string, rows: { what: string; q: Q | null; src: string; note?: string | null }[]): string {
   const esc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
   const out = ["area,figure,p10,p50,p90,source,note"];
-  for (const r of rows) out.push([area, r.what, r.q ? String(r.q[0]) : "", r.q ? String(r.q[1]) : "", r.q ? String(r.q[2]) : "", r.src, r.q ? "" : r.note ?? NOT_AVAILABLE].map(esc).join(","));
+  for (const r of rows) out.push([area, r.what, r.q ? String(r.q[0]) : "", r.q ? String(r.q[1]) : "", r.q ? String(r.q[2]) : "", r.src, r.note ?? (r.q ? "" : NOT_AVAILABLE)].map(esc).join(","));
   return `${out.join("\n")}\n`;
 }
 

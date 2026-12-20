@@ -227,3 +227,19 @@ test("no printable output contains a local address: the share card, its image an
   const ui = readFileSync(join(ROOT, "app/src/components/ShareCard.tsx"), "utf8");
   assert.doesNotMatch(ui, /window\.location\.href/, "the card never prints the browser's own address");
 });
+
+test("Full reports retain the actual policy, economy and area, with no fallback report for unsupported selections", async () => {
+  const { reportQuery } = await import("../../app/lib/handOn.ts");
+  const a = parseAnswers(J(B + "/pa/answers.json")) as AnswersFile;
+  const selected = input(a, "hb2186");
+  for (const [level, id, expected] of [["house", "029", "house:029"], ["senate", "037", "senate:037"], ["counties", "42003", "county:42003"]] as const) {
+    const area = { level, name: "Selected", id, q: { p10: 5, p50: 10, p90: 15 }, members: [] };
+    const url = new URLSearchParams(reportQuery({ ...selected, area, economy: "downturn" })!);
+    assert.deepEqual(Object.fromEntries(url), { state: "PA", policy: "hb2186", geo: expected, economy: "downturn" });
+    assert.equal(reportQuery({ ...selected, area: { ...area, id: undefined } }), null);
+    assert.equal(reportQuery({ ...selected, area: { ...area, uncertainReach: true } }), null);
+  }
+  assert.equal(new URLSearchParams(reportQuery(selected)!).get("geo"), "state");
+  assert.equal(reportQuery({ ...selected, answers: { ...a, state_abbr: "OH" } }), null);
+  assert.equal(reportQuery({ ...selected, choice: { ...selected.choice, id: "unknown" } }), null);
+});

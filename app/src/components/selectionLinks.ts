@@ -6,6 +6,10 @@
 import type { Economy } from "../../lib/answers.ts";
 import { workspaceLink, type Geo } from "../../lib/workspace.ts";
 
+export function validReturnArea(value: string) {
+  return /^PA:(?:(?:house|senate):[0-9]{1,3}|county:42[0-9]{3})$/.test(value);
+}
+
 type Selection = {
   state: string;
   policy: string;
@@ -38,6 +42,12 @@ export function selectionLinks(base: string, { state, policy, economy, geo, comp
     }
     if (state === "PA" || geo.kind !== "county") workspace?.set("geo", area);
   }
+  if (state === "PA" && /^(hb2186|sb1346|hb2185|hb2155|middle|tod|fees|fees_documented)$/.test(policy)) {
+    const lab = new URLSearchParams({ state, policy, economy });
+    const area = compare.get("returnArea");
+    if (area && validReturnArea(area)) lab.set("returnArea", area);
+    links["methods/"] = base + "methods/?" + lab + "#lab";
+  }
   links[""] = base + "?" + map;
   links["compare/"] = base + "compare/?" + compare;
   links["guided/"] = base + "guided/?" + guided;
@@ -52,6 +62,18 @@ export function selectionLinks(base: string, { state, policy, economy, geo, comp
 /** Use the first remaining comparison pick if the original was deselected.
  * The current page keeps its own full selection, including all comparison rows. */
 export function returnLinks(base: string, path: string, search: string): Record<string, string> {
+  if (path === "methods/") {
+    const params = new URLSearchParams(search);
+    const policy = params.get("policy");
+    const e = params.get("economy");
+    if (params.get("state") !== "PA" || !policy || !/^[a-z0-9_]+$/.test(policy)) return {};
+    const area = params.get("returnArea") ?? "";
+    const [,kind,id] = area.split(":");
+    const geo = validReturnArea(area) && id && (kind === "county" || kind === "house" || kind === "senate")
+      ? { kind, id } as Geo : undefined;
+    const links = selectionLinks(base, { state: "PA", policy, geo, economy: e === "expansion" || e === "downturn" ? e : "typical" });
+    return links["methods/"] ? links : {};
+  }
   if (path !== "compare/" && path !== "guided/") return {};
   const params = new URLSearchParams(search);
   const state = params.get("state")?.toUpperCase();

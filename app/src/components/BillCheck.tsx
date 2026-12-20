@@ -30,7 +30,10 @@ function OneBill({ a, c, f }: { a: AnswersFile; c: Choice; f: EvidenceFile }) {
       <section aria-labelledby="bc-figure">
         <h2 id="bc-figure">The figure</h2>
         {sentence ? <p className="sc-tally" data-src={`bundles/pa/answers.json#${c.id}`}>{sentence}</p> : <p>No figure is stored for this bill under a typical economy.</p>}
-        <p>{c.measure}.</p>
+        <p>{c.measure}. <a href={BASE + "methods/?state=PA&policy=" + encodeURIComponent(c.id) + "#lab"}>Stress test this proposal in Evidence Lab</a>.</p>
+        {(c.id === "hb2186" || c.id === "sb1346") && <p>
+          <a href={BASE + "methods/#city-coverage"}>See what changes if Philadelphia and Pittsburgh are included</a>. Both estimates count ADUs on lots with a detached house, including conversions. The city comparison leaves the approval deadline and the house-size cap off.
+        </p>}
       </section>
       <section aria-labelledby="bc-track">
         <h2 id="bc-track">Track record for this kind of reform</h2>
@@ -44,6 +47,8 @@ function OneBill({ a, c, f }: { a: AnswersFile; c: Choice; f: EvidenceFile }) {
       </section>}
       <section aria-labelledby="bc-rebuild">
         <h2 id="bc-rebuild">Rebuild it yourself</h2>
+        <p><a href={BASE + "methods/#verify"}>Check the recorded figures offline</a>. Refreshing live sources can change the results.
+          {c.id === "sb1346" && <> The sample replay covers the state and counties. District results need a separate block assignment file.</>}</p>
         {run ? <p><code>{reproduceLine(run, a.state_fips)}</code></p> : <p>The run for this figure is not in the bundle.</p>}
         <p>The track record and evidence tables: <code>{REBUILD}</code>.</p>
         <ul className="sc-files">

@@ -287,7 +287,24 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     assert.match(m, /Homes are Census building permits/, tag);
     const set = caveatSet(memo.c.choice, "typical", mm ? [E191_NOTE] : []);
     if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);
-    for (const lim of memo.c.choice?.limits ?? []) assert.ok(m.includes(noCodes(lim).replace(/\s+/g, " ")), `${tag}: limit kept`);  // D-428: quoted without codes
+    assert.match(docHtml(memo.d, CSS), /<section class="doc-methods"><h2>Questions staff may hear<\/h2>[\s\S]*?<h2>Sources<\/h2>[\s\S]*?<\/section>/, tag);
+    // The Senate memo explains the Pennsylvania provision. The district report
+    // must retain every original limit, including the full multi-state study.
+    for (const lim of memo.c.choice?.limits ?? []) {
+      const quote = noCodes(lim).replace(/\s+/g, " ");
+      assert.ok(r.includes(quote), `${tag}: full limit in report`);
+      if (policy === "sb1346" && /^(Bill overlay not applied to |Not modeled: entitlement)/.test(lim)) continue;
+      assert.ok(m.includes(quote), `${tag}: limit kept`);
+    }
+    if (policy === "sb1346") {
+      assert.match(m, /Only detached ADUs receive the modeled timing effect/);
+      assert.match(m, /zoning and subdivision delays/);
+      assert.match(m, /estimates for transit areas, development costs or office conversions/);
+      assert.doesNotMatch(m, /tod_benchmark|value_gap|office_conversion_scenario|vg_approval_months_sf|KS SB|GA SB|WY's/);
+    }
+    if (policy === "hb2186" || policy === "sb1346") {
+      for (const text of [m,r]) assert.match(text, /Its total is a broader measure/);
+    }
     const runs = Object.keys(memo.c.b.ws.runs).filter((k) => k === "current" || k === memo.c.choice?.run);
     assert.ok(runs.length >= (memo.c.choice && memo.c.choice.run !== "current" ? 2 : 1), `${tag}: runs to check`);
     for (const k of runs) assert.ok(m.includes(memo.c.b.ws.runs[k]!.run_id), `${tag}: run ${k}`);

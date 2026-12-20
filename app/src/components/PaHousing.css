@@ -1,0 +1,25 @@
+.pa-housing { margin-block: 1.5rem; color: var(--hero-ink, #242b32); }
+.pa-housing table { width: 100%; border-collapse: collapse; font-size: .94rem; line-height: 1.4; }
+.pa-housing caption { text-align: left; padding-block-end: .85rem; }
+.pa-housing caption strong { display: block; font-size: 1.15rem; margin-block-end: .35rem; }
+.pa-housing caption span, .pa-housing p { display: block; color: var(--hero-muted, #4a575d); font-size: .9rem; }
+.pa-housing p { margin-block: .6rem 0; }
+.pa-housing th, .pa-housing td {
+  padding: .5rem .7rem; border-bottom: 1px solid var(--atlas-rule, #d9dedb);
+  text-align: right; vertical-align: middle; font-variant-numeric: tabular-nums;
+}
+.pa-housing th:first-child { text-align: left; }
+.pa-housing th { overflow-wrap: anywhere; }
+.pa-housing thead th { background: #f2f6f5; font-weight: 600; }
+.pa-housing tbody th { font-weight: 400; }
+.pa-housing tbody a { font-size: .82rem; white-space: nowrap; }
+.pa-housing td { width: 22%; font-weight: 600; }
+.pa-housing td small { display: block; font-size: .85rem; font-weight: 400; color: var(--hero-muted, #4a575d); }
+.pa-housing td:nth-child(2):not(:last-child) { color: #155f55; background: #f7fbfa; }
+@media (max-width: 560px) {
+  .pa-housing table { font-size: .86rem; }
+  .pa-housing th, .pa-housing td { padding-inline: .22rem; }
+  .pa-housing td { width: 29%; }
+  .pa-housing td small { font-size: .8rem; }
+}
+@media print { .pa-housing tr { break-inside: avoid; } }

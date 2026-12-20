@@ -1,12 +1,12 @@
-import { createRoot } from "react-dom/client";
+import { startSite } from "../components/SiteFrame.tsx";
 import { BundleGate, districtIntro } from "../components/BundleGate.tsx";
 import { ChamberView } from "../components/ChamberView.tsx";
 import { Shell } from "../components/Shell.tsx";
 import "../theme/theme.css";
-import "../theme/site.css";
+import siteStyles from "../theme/site.css?inline";
 
-createRoot(document.getElementById("root")!).render(
-  <Shell>
+export const page = <Shell>
     <BundleGate page="The chamber view">{(b) => <><h1>Chamber view: {b.manifest.state} House and Senate</h1><p>{districtIntro(b)}</p><ChamberView bundle={b} /></>}</BundleGate>
-  </Shell>,
-);
+  </Shell>;
+export const styles = siteStyles;
+startSite(page, styles);

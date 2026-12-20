@@ -76,8 +76,10 @@ export function buildIndex(root = ROOT): CoverageIndex {
     if (!answers) continue;
     const draws = read("districts/draws.json");
     const chambers = draws ? (["house", "senate"] as const).filter((c) => Object.keys(draws.districts?.[c] ?? {}).length > 0) : null;
+    const manifest = read("districts/manifest.json");
     const coverage = coverageOf({ abbr: s.abbr, answers: answers as never, districtChambers: chambers ? [...chambers] : null,
-      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")), shareCheck: (read("districts/manifest.json")?.share_check ?? null) as never });
+      shapes: existsSync(join(dir, "districts", "shapes.json")), fiscal: existsSync(join(dir, "fiscal.json")), statePanel: existsSync(join(dir, "state_panel.json")), shareCheck: (manifest?.share_check ?? null) as never,
+      allocationExperiment: typeof manifest?.allocation_experiment === "string" ? manifest.allocation_experiment : undefined });
     const grade = dataGradeOf({ abbr: s.abbr, coverage, ...gradeFacts(dir, answers) });
     index.states.push({ abbr: s.abbr, name: s.name, fips: s.fips, folder, districts: !!draws, coverage, grade });
     listed.add(s.abbr);

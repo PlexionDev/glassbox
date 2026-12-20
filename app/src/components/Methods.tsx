@@ -7,6 +7,9 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { BILLS, METHODS_LEAD, METHODS_TITLE, NEXT_STEPS, NEXT_STEPS_CHECK, NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, REBUILD, parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
 import { BaselineSection, CalibrationSection, EffectsSection, OutsideSection } from "./EvidenceTables.tsx";
+import { EvidenceLab } from "./EvidenceLab.tsx";
+import { labTabs, type LabTab } from "../../lib/evidenceLab.ts";
+import { EconomicEvidence } from "./EconomicEvidence.tsx";
 import { SpreadSection } from "./SpreadSection.tsx";
 import { SPREAD_TITLE } from "../../lib/spread.ts";
 
@@ -21,13 +24,35 @@ export function useEvidence(): [EvidenceFile | null, string | null] {
   return [f, err];
 }
 
+function currentLab() {
+  const name = window.location.hash.slice(1);
+  return Object.hasOwn(labTabs, name) ? name as LabTab : null;
+}
 export function Methods() {
+  const [tab, setTab] = useState(currentLab);
+  useEffect(() => {
+    const change = () => {
+      if (location.hash === "#main") return;
+      const next = currentLab();
+      setTab(next);
+      if (next || tab) requestAnimationFrame(() => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+        else window.scrollTo(0, 0);
+      });
+    };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, [tab]);
   const [f, err] = useEvidence();
   if (err) return <div role="alert" className="panel panel-error"><h1>{METHODS_TITLE}</h1><p>The evidence tables could not be loaded, so nothing is shown.</p></div>;
   if (!f) return <p aria-live="polite">Loading the evidence tables.</p>;
+  if (tab) return <EvidenceLab evidence={f} tab={tab} />;
   return (
     <div className="sc-page ev-page">
       <h1>{METHODS_TITLE}</h1>
+      <EconomicEvidence evidence={f} />
+      <h2>Sources and full tables</h2>
       <p className="sc-lead">{METHODS_LEAD}</p>
       <nav aria-label="On this page" className="sc-how">
         <ul>
