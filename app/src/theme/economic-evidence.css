@@ -91,3 +91,13 @@
 
 .ee .ee-baseline { margin: 12px 0; padding: 14px 0 0; font-size: .94rem; line-height: 1.52; border-top: 1px solid var(--atlas-hairline); }
 .ee .ee-baseline strong { color: var(--atlas-teal); }
+
+.ee-choose { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: .9rem; margin: 12px 0; }
+.ee-choose select { appearance: auto; cursor: pointer; font: inherit; color: var(--hero-ink); background: var(--atlas-paper); border: 1px solid var(--atlas-rule); padding: 9px; border-radius: 3px; }
+.ee .ee-ranges .ee-gap { display: table-cell; text-align: left; font-size: .87rem; width: auto; }
+@media (max-width: 570px) {
+  .ee-line-key { display: none; }
+  .ee .ee-ranges td.ee-gap:nth-child(2) { display: table-cell; width: auto; }
+  .ee .ee-ranges td:last-child { min-width: 5.4em; }
+}
+.ee .ee-save { cursor: pointer; background: none; border: none; font: inherit; padding: 4px 0; color: var(--atlas-teal); text-decoration: underline; text-underline-offset: 3px; }

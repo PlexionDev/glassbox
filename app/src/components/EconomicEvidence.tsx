@@ -1,5 +1,6 @@
 /** Read-only views over the recorded policy tests and the paired Pennsylvania runs. */
 import { useEffect, useState } from "react";
+import { CurrentChecks } from "./CurrentChecks.tsx";
 import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { parseExhibit, triplet, type Exhibit, type Episode, type BillChoice } from "../../lib/economicEvidence.ts";
@@ -14,7 +15,8 @@ const pct = (v: number) => (v > 0 ? "+" : "") + v.toFixed(3) + "%";
 const range = (v: number[]) => n(v[0]!) + " to " + n(v[2]!);
 const pages = [
   ["past-reforms", "Past reforms"], ["city-coverage", "City coverage"],
-  ["assumptions", "Assumptions"], ["verify", "Reproduce results"],
+  ["assumptions", "Assumptions"], ["current-model", "Current model"],
+  ["national-results", "National results"], ["verify", "Reproduce results"],
 ] as const;
 function selection() {
   const idx = pages.findIndex(([id]) => "#" + id === location.hash);
@@ -97,7 +99,7 @@ function RangeRows({ rows }: { rows: { label: string; q: number[]; src: string }
       <td><svg viewBox="0 0 252 25" aria-hidden="true">
         <line x1="6" x2="246" y1="12" y2="12" className="ee-axis" />
         <line x1={6 + q[0]! / max * 240} x2={6 + q[2]! / max * 240} y1="12" y2="12" className="ee-run" />
-        <circle cx={6 + q[1]! / max * 240} cy="12" r="5" className="ee-observed" />
+        <line x1={6 + q[1]! / max * 240} x2={6 + q[1]! / max * 240} y1="4" y2="20" className="ee-median" />
       </svg></td><td>{signed(q[1]!)}</td><td>{range(q)}</td></tr>)}</tbody>
   </table>;
 }
@@ -202,6 +204,12 @@ function Replication({ f }: { f: Exhibit }) {
       <h3>Check SB 1346 statewide and by county</h3>
       <code>make replay-senate</code>
       <p>After setup, rerun both Senate versions with the original city exclusions. Inspect each difference from the published estimates. No districts are estimated.</p>
+      <h3>Check the current model</h3>
+      <code>make validate-current</code>
+      <p>After setup, rebuild the sample data in a separate folder. Check 18 historical periods, the trend calculation and the fee response. <a href="#current-model">See the limits</a>.</p>
+      <h3>Rebuild every published table</h3>
+      <code>make national-tables</code>
+      <p>Recover state, county and district estimates from saved results. For the original simulations, see <code>docs/REPLAY_NATIONAL.md</code>.</p>
       <h3>Audit one state</h3>
       <code>python3 -m tools.verify_published --state WY</code>
       <p>Wyoming is an example. This checks the reported values against saved results. Rerunning all states requires the full input archive, which is not published.</p>
@@ -239,11 +247,12 @@ export function EconomicEvidence({ evidence }: { evidence: EvidenceFile }) {
   return <section className="ee" aria-label="Policy evidence" data-src={source}>
     <nav aria-label="Evidence views">
       {pages.map(([key,label],i) => <a href={"#" + key} key={key} aria-current={active === i ? "location" : undefined}>{label}</a>)}
-      <a className="ee-download" href={base + "bundles/" + source} download>Download data (JSON)</a>
+      <a className="ee-download" href={base + "bundles/" + (active === 3 || active === 4 ? "current_checks.json" : source)} download>Download data (JSON)</a>
     </nav>
     {err ? <p role="alert">The supporting records are missing or out of sync. The original tables follow below.</p> :
       !f ? <p role="status">Loading comparison records.</p> :
       active === 0 ? <Scores f={f} evidence={evidence} /> : active === 1 ? <CityCoverage r={f.reach} /> :
-      active === 2 ? <Sensitivity bills={f.bills} ks={f.borrowed} /> : <Replication f={f} />}
+      active === 2 ? <Sensitivity bills={f.bills} ks={f.borrowed} /> :
+      active === 3 || active === 4 ? <CurrentChecks national={active === 4} model={f.model_code_sha256} /> : <Replication f={f} />}
   </section>;
 }

@@ -758,3 +758,23 @@ replay-senate:
 replay-all: verify-evidence
 	uv run --frozen python -m tools.rehearse_offline --jobs 1 --all
 	$(MAKE) replay-senate
+
+# Read-only publication checks use Python 3.11+ and the standard library.
+.PHONY: national-tables check-current validate-current replay-national
+national-tables:
+	@if [ -e outputs/national_tables ]; then \
+	  python3 -B -m tools.rebuild_publication --check outputs/national_tables; \
+	else \
+	  python3 -B -m tools.rebuild_publication --out outputs/national_tables; \
+	fi
+
+check-current:
+	python3 -B -m tools.current_checks
+
+validate-current: check-current
+	uv run --frozen python -m tools.validate_current
+
+NATIONAL_ARCHIVE ?= outputs/replication/glassbox-replication-v1.0.0.tar.gz
+NATIONAL_OUT ?= outputs/national-replay
+replay-national:
+	uv run --frozen python -m tools.replay_national --archive "$(NATIONAL_ARCHIVE)" --out "$(NATIONAL_OUT)"

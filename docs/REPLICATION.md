@@ -1,5 +1,22 @@
 # Replicating Glassbox results
 
+## National estimates and current model checks
+
+| Question | Command | Scope |
+| --- | --- | --- |
+| What did the app publish? | `make national-tables` | [49 states and DC](REBUILD_PUBLICATION.md), including the 3 extra Pennsylvania proposals. A second invocation checks the existing export byte for byte. |
+| Does each current-law range match the dated record? | `make check-current` | Rebuild national results and verify the [app evidence](../app/public/bundles/current_checks.json) with standard Python. |
+| Can I test today's trend on earlier data? | `make setup && make validate-current` | New sample inputs, three offline runs, 18 [historical trend checks](../tools/baseline_replay/README.md), two current trend comparisons and three independent fee-response calculations. Allow several minutes. |
+| Can I reproduce the original simulations? | `make replay-national` after setup | Requires the [original 29 inputs](REPLAY_NATIONAL.md). If they differ or are missing, the check stops before running a state. |
+
+**What matches.** All 50 original state commands and website commands have matching sets of five-year figures in their stored summaries. The commands and run identifiers can differ. The comparison checks all figures before joining the state baseline P10, P50 and P90 to a single entry in the December 12 and 13 forecast record. The release pins the first 364 lines of that append-only file, so a subsequent score cannot silently replace this snapshot. The five-year results for 2027 to 2031 are due for review in June 2032. This record is distinct from a registered policy test.
+
+**What the historical comparison found.** The trend median ran low in each of the 12 Pennsylvania and New Hampshire windows. Seven observed totals fell inside the raw ranges. The advantage over the last year's pace reversed on the two nonoverlapping periods per state. The historical check omits later-informed range calibration and today's law additions. Revised inputs and model settings informed by later history make this retrospective. Rhode Island is separate because of reporting gaps. Protocol 2.4 identifies no unused qualifying reform episodes. None of the checks changes a registered verdict.
+
+**Fee response.** The Python check reconstructs responses per 1% cost reduction from the sample valuations and the recorded assumptions. It compares them to the three new sample runs and, where available, to published response rates. The medians fall below all four long-run price response estimates from three papers in [the research record](../validation/evidence/k01_output_response.json). A price change differs from a cost cut. These studies informed the assumptions and cannot independently identify an effect. The check does not recalculate additional units. Inspect `outputs/current-*/policy.json` for the response rates, input fingerprints, imputation shares and sample differences, including Rhode Island. See `history.json` for every observation and `rehearsal/summary.json` for comparisons with published output.
+
+**Updating the website.** Run `python3 -m tools.current_checks --write` only when rebuilding the derived app files. This does not edit the forecast log or the trend record. The browser CSV includes three percentiles and a state abbreviation. The offline CSV includes all 19, numeric geography identifiers and pointers. The offline tables cover 53 website commands with 181,995 published percentiles. The original simulation check covers 50 state commands with 180,977 percentiles. The extra commands are Pennsylvania proposals.
+
 ## Offline evidence and model checks
 
 Record `git rev-parse HEAD` before you begin. Keep the reference files unchanged. The model identifier for the published estimates is `f8f9e6babeabb1b4`. The app, data inputs and report code have separate identities.
@@ -20,11 +37,11 @@ Record `git rev-parse HEAD` before you begin. Keep the reference files unchanged
 
 **Read the live run receipts.** Look in the new `outputs/rehearsal-*/summary.json` for the comparison with each published run. The offline check requires exact agreement with the measured *sample* figures for the ten recorded runs. It compares neither run IDs nor entire report files. Below are counts from the default runs on Linux, using 5,000 draws per run.
 
-| Sample run | Equal to publication | Different | Absent | Interpretation |
+| Sample run | Equal quantiles | Different quantiles | Absent figures | Interpretation |
 | --- | ---: | ---: | ---: | --- |
 | Pennsylvania | 5,459 | 1,400 | 0 | All 321 current-law figures agree |
 | New Hampshire | 3,602 | 205 | 0 | All 199 current-law figures agree |
-| Rhode Island | 132 | 78 | 678 | All 19 statewide current-law figures agree. No district comparison or prior sample reference |
+| Rhode Island | 132 | 78 | 678 figures (2,034 quantiles) | All 19 statewide current-law figures agree. No district comparison or prior sample reference |
 | SB 1346, each version | 1,735 | 345 | Districts omitted | All current-law figures in scope agree |
 
 **Coverage across commands.** The ten individual model runs matched the ten recorded offline figure hashes after one retry. Of 70,642 five-year quantiles compared with publication, 57,223 matched and 13,419 differed. None were missing. These counts include repeated results across commands. They measure reproducibility, not independent observations. A fresh run can have different input fingerprints and a different run ID even when its figure hash matches.
@@ -120,7 +137,7 @@ make archive                  # outputs/replication/glassbox-replication-v<versi
 make rebuild-state STATE=oh   # any working state; prints PASS or FAIL
 ```
 
-- **What the archive holds.** The exact input tables every published state run reads (30 files: the Parquet tables, the district block assignment and the provenance record of every downloaded source file), byte for byte, found by tracing every working state's published run; the committed quantiles of every published state run; the citable table `glassbox_state_scenarios.csv` (every state by current law and every benchmark, P10, P50 and P90, and each scenario's plain label; also `make state-scenarios-csv`; its SHA-256 is pinned in the committed record) with its data dictionary ([`replication/DATA_DICTIONARY.md`](../replication/DATA_DICTIONARY.md)) and citation file; each table's sources and the terms that allow it to be redistributed (`LICENSES.md`); `MANIFEST.json` and `SHA256SUMS`. The register of tables, sources and terms is [`replication/tables.json`](../replication/tables.json); the committed record of every table's SHA-256 is [`replication/archive_manifest.json`](../replication/archive_manifest.json). Every table is public-domain U.S. Government data or carries terms that allow redistribution with credit; a table whose terms did not would be left out and listed with its fetch command, and this version leaves none out.
+- **What the archive holds.** The exact input tables every published state run reads (29 files including the district block assignment among 28 Parquet tables, plus a provenance record), byte for byte, found by tracing every working state's published run; the committed quantiles of every published state run; the citable table `glassbox_state_scenarios.csv` (every state by current law and every benchmark, P10, P50 and P90, and each scenario's plain label; also `make state-scenarios-csv`; its SHA-256 is pinned in the committed record) with its data dictionary ([`replication/DATA_DICTIONARY.md`](../replication/DATA_DICTIONARY.md)) and citation file; each table's sources and the terms that allow it to be redistributed (`LICENSES.md`); `MANIFEST.json` and `SHA256SUMS`. The register of tables, sources and terms is [`replication/tables.json`](../replication/tables.json); the committed record of every table's SHA-256 is [`replication/archive_manifest.json`](../replication/archive_manifest.json). Every table is public-domain U.S. Government data or carries terms that allow redistribution with credit; a table whose terms did not would be left out and listed with its fetch command, and this version leaves none out.
 - **What the rebuild does.** It checks every archive file against its checksums and the committed record, runs `node cli/run.ts` with the state's published command and `--data-dir` set to the archive's tables (no network), and compares every published figure, every quantile, state, county and district, with `validation/repro/quantiles/<state>.json`. **Stated tolerance: none.** Every quantile must be identical. A small state takes under a minute; Pennsylvania and New Hampshire also recompute their sensitivity panels and take longer. `make test` rebuilds Wyoming and Delaware this way whenever the machine holds the published tables.
 - **The archive is not published.** It is built locally under `outputs/` (git-ignored), from tables a public clone does not have, so a stranger with a clone alone cannot rebuild the states other than Pennsylvania and New Hampshire.
 

@@ -8,6 +8,12 @@ Glassbox estimates how many homes a housing reform is likely to add over five ye
 
 This README follows the structure of the [Social Science Data Editors' template README](https://social-science-data-editors.github.io/template_README/) for replication packages (decision record "conventions economists trust"). Decisions and experiments are cited by the name of their record: decision records are rows of [docs/DECISIONS.md](docs/DECISIONS.md), experiment records rows of [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), and Rules Gate checks rows of [RULES-GATE.md](RULES-GATE.md).
 
+## Check the release
+
+From the repository root, run `make national-tables check-current` with Python 3.11 or later. This [rebuilds the published tables](docs/REBUILD_PUBLICATION.md) for 49 states and DC from saved results and ties each current-law range to its dated forecast. The [original simulations](docs/REPLAY_NATIONAL.md) need a separate snapshot that is unavailable in a public clone.
+
+After setup, `make validate-current` creates fresh sample runs, checks the fee calculation and replays the [trend over historical periods](tools/baseline_replay/README.md). The state totals cannot tell us how many homes a reform caused. See [replication limits and commands](docs/REPLICATION.md). Open the Methods page and choose Current model or National results.
+
 ## Overview
 
 The code in this repository builds every input table from public sources (`pipeline/`, `adapters/`), runs the model (`model/`, called by `cli/`) for a state, and writes one result file per run (`outputs/run_<state FIPS>.json`) with ranges, the math behind them, a sensitivity panel and a Reproduce block (run ID, model version, data checksums, command). A fully offline run on the committed extracts takes minutes; a full live rebuild takes hours (mostly federal hazard services).

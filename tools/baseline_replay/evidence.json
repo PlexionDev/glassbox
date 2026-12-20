@@ -1,0 +1,662 @@
+{
+  "scope": "Retrospective trend core only. Frozen later-informed settings. No E-036 or law adjustments in historical runs.",
+  "modelSha256": "f8f9e6babeabb1b482ff9d2624a10f22b05f779e3a8699b07f3cba05cef4a553",
+  "draws": 5000,
+  "seed": 20261014,
+  "countyCounts": {
+    "PA": 67,
+    "NH": 10,
+    "RI": 5
+  },
+  "summary": {
+    "PA_NH": {
+      "n": 12,
+      "inside": 7,
+      "below": 0,
+      "above": 5,
+      "meanWidth": 28004.684107,
+      "p50": {
+        "mae": 15242.990569,
+        "bias": -15242.990569,
+        "wapePct": 18.26133
+      },
+      "lastYear": {
+        "mae": 16094.833333,
+        "bias": -14955.166667,
+        "wapePct": 19.28185
+      },
+      "mean3": {
+        "mae": 16950.444444,
+        "bias": -16950.444444,
+        "wapePct": 20.306885
+      },
+      "mean5": {
+        "mae": 19779.416667,
+        "bias": -19779.416667,
+        "wapePct": 23.696036
+      }
+    },
+    "PA_NH_endpoints": {
+      "n": 4,
+      "inside": 2,
+      "below": 0,
+      "above": 2,
+      "meanWidth": 27235.765653,
+      "p50": {
+        "mae": 11608.808548,
+        "bias": -11608.808548,
+        "wapePct": 14.718309
+      },
+      "lastYear": {
+        "mae": 11362.25,
+        "bias": -7943.25,
+        "wapePct": 14.405708
+      },
+      "mean3": {
+        "mae": 13767.833333,
+        "bias": -13767.833333,
+        "wapePct": 17.455643
+      },
+      "mean5": {
+        "mae": 16450.25,
+        "bias": -16450.25,
+        "wapePct": 20.856564
+      }
+    },
+    "PA": {
+      "n": 6,
+      "inside": 2,
+      "below": 0,
+      "above": 4,
+      "meanWidth": 42025.097469,
+      "p50": {
+        "mae": 26645.30948,
+        "bias": -26645.30948,
+        "wapePct": 18.493263
+      },
+      "lastYear": {
+        "mae": 29140.5,
+        "bias": -26861.166667,
+        "wapePct": 20.225058
+      },
+      "mean3": {
+        "mae": 29168.666667,
+        "bias": -29168.666667,
+        "wapePct": 20.244607
+      },
+      "mean5": {
+        "mae": 33517.833333,
+        "bias": -33517.833333,
+        "wapePct": 23.263161
+      }
+    },
+    "NH": {
+      "n": 6,
+      "inside": 5,
+      "below": 0,
+      "above": 1,
+      "meanWidth": 13984.270746,
+      "p50": {
+        "mae": 3840.671658,
+        "bias": -3840.671658,
+        "wapePct": 16.799614
+      },
+      "lastYear": {
+        "mae": 3049.166667,
+        "bias": -3049.166667,
+        "wapePct": 13.337464
+      },
+      "mean3": {
+        "mae": 4732.222222,
+        "bias": -4732.222222,
+        "wapePct": 20.699375
+      },
+      "mean5": {
+        "mae": 6041,
+        "bias": -6041,
+        "wapePct": 26.424145
+      }
+    },
+    "RI": {
+      "n": 6,
+      "inside": 4,
+      "below": 0,
+      "above": 2,
+      "meanWidth": 2714.431459,
+      "p50": {
+        "mae": 1315.638313,
+        "bias": -1315.638313,
+        "wapePct": 19.210605
+      },
+      "lastYear": {
+        "mae": 996,
+        "bias": -996,
+        "wapePct": 14.543331
+      },
+      "mean3": {
+        "mae": 1414.611111,
+        "bias": -1414.611111,
+        "wapePct": 20.65578
+      },
+      "mean5": {
+        "mae": 1791.833333,
+        "bias": -1791.833333,
+        "wapePct": 26.16388
+      }
+    }
+  },
+  "rows": [
+    {
+      "state": "PA",
+      "cutoff": 2014,
+      "fitYears": [
+        2000,
+        2014
+      ],
+      "bridge": 2015,
+      "reported": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "rho": 0.610498,
+      "treasury10yPct": 2.53956,
+      "p10": 87591.318499,
+      "p50": 107522.329878,
+      "p90": 129022.05005,
+      "lastYear": 125295,
+      "mean3": 109175,
+      "mean5": 100212,
+      "actual": 118457,
+      "inclusion": "inside"
+    },
+    {
+      "state": "PA",
+      "cutoff": 2015,
+      "fitYears": [
+        2001,
+        2015
+      ],
+      "bridge": 2016,
+      "reported": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "rho": 0.54421,
+      "treasury10yPct": 2.138287,
+      "p10": 101205.745141,
+      "p50": 121711.061962,
+      "p90": 143015.03372,
+      "lastYear": 114270,
+      "mean3": 115938.333333,
+      "mean5": 103326,
+      "actual": 143048,
+      "inclusion": "above"
+    },
+    {
+      "state": "PA",
+      "cutoff": 2016,
+      "fitYears": [
+        2002,
+        2016
+      ],
+      "bridge": 2017,
+      "reported": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "rho": 0.538702,
+      "treasury10yPct": 1.83744,
+      "p10": 103779.077819,
+      "p50": 126807.975541,
+      "p90": 149996.293511,
+      "lastYear": 116515,
+      "mean3": 118693.333333,
+      "mean5": 111662,
+      "actual": 148613,
+      "inclusion": "inside"
+    },
+    {
+      "state": "PA",
+      "cutoff": 2017,
+      "fitYears": [
+        2003,
+        2017
+      ],
+      "bridge": 2018,
+      "reported": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "rho": 0.611361,
+      "treasury10yPct": 2.32948,
+      "p10": 93548.861418,
+      "p50": 113993.176549,
+      "p90": 134951.634872,
+      "lastYear": 112920,
+      "mean3": 114568.333333,
+      "mean5": 115450,
+      "actual": 150608,
+      "inclusion": "above"
+    },
+    {
+      "state": "PA",
+      "cutoff": 2018,
+      "fitYears": [
+        2004,
+        2018
+      ],
+      "bridge": 2019,
+      "reported": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "rho": 0.6268,
+      "treasury10yPct": 2.911245,
+      "p10": 89998.957368,
+      "p50": 110721.785092,
+      "p90": 131236.738382,
+      "lastYear": 116625,
+      "mean3": 115353.333333,
+      "mean5": 117125,
+      "actual": 151879,
+      "inclusion": "above"
+    },
+    {
+      "state": "PA",
+      "cutoff": 2019,
+      "fitYears": [
+        2005,
+        2019
+      ],
+      "bridge": 2020,
+      "reported": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "rho": 0.61429,
+      "treasury10yPct": 2.1414,
+      "p10": 102723.9147,
+      "p50": 123858.814097,
+      "p90": 142776.709223,
+      "lastYear": 117695,
+      "mean3": 115746.666667,
+      "mean5": 115605,
+      "actual": 151882,
+      "inclusion": "above"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2014,
+      "fitYears": [
+        2000,
+        2014
+      ],
+      "bridge": 2015,
+      "reported": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "rho": 1,
+      "treasury10yPct": 2.53956,
+      "p10": 9697.680332,
+      "p50": 14177.796161,
+      "p90": 20561.041048,
+      "lastYear": 17015,
+      "mean3": 14145,
+      "mean5": 13503,
+      "actual": 20929,
+      "inclusion": "above"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2015,
+      "fitYears": [
+        2001,
+        2015
+      ],
+      "bridge": 2016,
+      "reported": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "rho": 1,
+      "treasury10yPct": 2.138287,
+      "p10": 12093.41362,
+      "p50": 17792.273386,
+      "p90": 25972.293823,
+      "lastYear": 18815,
+      "mean3": 16590,
+      "mean5": 14596,
+      "actual": 22025,
+      "inclusion": "inside"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2016,
+      "fitYears": [
+        2002,
+        2016
+      ],
+      "bridge": 2017,
+      "reported": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "rho": 1,
+      "treasury10yPct": 1.83744,
+      "p10": 13764.189421,
+      "p50": 20107.923312,
+      "p90": 28483.895376,
+      "lastYear": 18980,
+      "mean3": 18270,
+      "mean5": 16046,
+      "actual": 23183,
+      "inclusion": "inside"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2017,
+      "fitYears": [
+        2003,
+        2017
+      ],
+      "bridge": 2018,
+      "reported": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "rho": 1,
+      "treasury10yPct": 2.32948,
+      "p10": 13139.059091,
+      "p50": 19086.858766,
+      "p90": 26569.386331,
+      "lastYear": 18125,
+      "mean3": 18640,
+      "mean5": 17375,
+      "actual": 23293,
+      "inclusion": "inside"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2018,
+      "fitYears": [
+        2004,
+        2018
+      ],
+      "bridge": 2019,
+      "reported": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "rho": 1,
+      "treasury10yPct": 2.911245,
+      "p10": 13163.904154,
+      "p50": 19462.292757,
+      "p90": 27581.078695,
+      "lastYear": 22225,
+      "mean3": 19776.666667,
+      "mean5": 19032,
+      "actual": 23515,
+      "inclusion": "inside"
+    },
+    {
+      "state": "NH",
+      "cutoff": 2019,
+      "fitYears": [
+        2005,
+        2019
+      ],
+      "bridge": 2020,
+      "reported": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "rho": 1,
+      "treasury10yPct": 2.1414,
+      "p10": 15995.018038,
+      "p50": 23498.825672,
+      "p90": 32591.193858,
+      "lastYear": 23715,
+      "mean3": 21355,
+      "mean5": 20372,
+      "actual": 24225,
+      "inclusion": "inside"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2014,
+      "fitYears": [
+        2000,
+        2014
+      ],
+      "bridge": 2015,
+      "reported": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "rho": 0.38036,
+      "treasury10yPct": 2.53956,
+      "p10": 3536.245456,
+      "p50": 4190.932959,
+      "p90": 4898.532846,
+      "lastYear": 4760,
+      "mean3": 4351.666667,
+      "mean5": 4245,
+      "actual": 6447,
+      "inclusion": "above"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2015,
+      "fitYears": [
+        2001,
+        2015
+      ],
+      "bridge": 2016,
+      "reported": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "rho": 0.454291,
+      "treasury10yPct": 2.138287,
+      "p10": 4074.826377,
+      "p50": 4947.083375,
+      "p90": 5874.469601,
+      "lastYear": 4990,
+      "mean3": 4796.666667,
+      "mean5": 4309,
+      "actual": 6613,
+      "inclusion": "above"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2016,
+      "fitYears": [
+        2002,
+        2016
+      ],
+      "bridge": 2017,
+      "reported": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "rho": 0.6368,
+      "treasury10yPct": 1.83744,
+      "p10": 4316.751592,
+      "p50": 5622.770829,
+      "p90": 7119.504827,
+      "lastYear": 6130,
+      "mean3": 5293.333333,
+      "mean5": 4835,
+      "actual": 6832,
+      "inclusion": "inside"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2017,
+      "fitYears": [
+        2003,
+        2017
+      ],
+      "bridge": 2018,
+      "reported": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "rho": 0.803472,
+      "treasury10yPct": 2.32948,
+      "p10": 4060.472929,
+      "p50": 5672.856467,
+      "p90": 7470.831565,
+      "lastYear": 5765,
+      "mean3": 5628.333333,
+      "mean5": 5257,
+      "actual": 6707,
+      "inclusion": "inside"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2018,
+      "fitYears": [
+        2004,
+        2018
+      ],
+      "bridge": 2019,
+      "reported": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "rho": 0.894056,
+      "treasury10yPct": 2.911245,
+      "p10": 4245.359548,
+      "p50": 5942.438017,
+      "p90": 8060.919493,
+      "lastYear": 6470,
+      "mean3": 6121.666667,
+      "mean5": 5623,
+      "actual": 7064,
+      "inclusion": "inside"
+    },
+    {
+      "state": "RI",
+      "cutoff": 2019,
+      "fitYears": [
+        2005,
+        2019
+      ],
+      "bridge": 2020,
+      "reported": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "rho": 0.669286,
+      "treasury10yPct": 2.1414,
+      "p10": 5352.881974,
+      "p50": 6821.088472,
+      "p90": 8448.868298,
+      "lastYear": 7000,
+      "mean3": 6411.666667,
+      "mean5": 6071,
+      "actual": 7428,
+      "inclusion": "inside"
+    }
+  ],
+  "currentParityOnly": {
+    "PA": {
+      "offlineRun": "63b4f5ecaa6e",
+      "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "matchingQuantiles": 19,
+      "trendBeforeLaws": [
+        120183,
+        138064,
+        168972
+      ]
+    },
+    "NH": {
+      "offlineRun": "227e5dc06505",
+      "years": [
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "matchingQuantiles": 19,
+      "trendBeforeLaws": [
+        21190,
+        26583,
+        37090
+      ]
+    }
+  },
+  "sha256": {
+    "assumptions/baseline.yaml": "b46d5bdc7f043f3ceace4e0318903e5b644207b3ca0bb6e4de277403ae48275f",
+    "assumptions/scenarios.yaml": "45d79b17cffd4a18cec03d9c0fe5bc471bc1b970520e5cf71eacd0121947a656",
+    "cli/run.ts": "09458a8be4649f7b45b8b0423f0d7802396b831408a980f781180d65957129a4",
+    "data/processed/permits_county_annual.parquet": "e9e8fe61359e9026792cf85ab7d1a8f58eb554b79430aa90c47da986b824b258",
+    "data/processed/treasury_yields_annual.parquet": "ac78b4fa2d66021f00957b9f51fb439dcc94d2f5c8f8d6fb5400073c5098ee53",
+    "data/processed/acs5_housing.parquet": "83f7cc955e410192984ab200f71fdf065c8f4325ac0dbb30b599fdadd35704ee",
+    "data/processed/county_land_area.parquet": "e4d1ed32df7aed17815f9ffe3ea60fe6b10bfef26e241d7610158da8447ed9ae",
+    "validation/baseline_range_errors.json": "d40efede7504bd1f0f730d8d2d930286b8f872003889f826ed6e90262473370d"
+  }
+}

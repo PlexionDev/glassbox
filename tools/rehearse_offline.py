@@ -121,11 +121,14 @@ def execute(args: list[str], env: dict, log: Path) -> None:
         raise ValueError(f"{args[0]} exited {result.returncode}. See {log.relative_to(ROOT)}")
 
 
-def rehearse(all_runs: bool, jobs: int) -> int:
+def rehearse(all_runs: bool, jobs: int, *, work: Path | None = None) -> int:
     plan = references(all_runs)
     output = ROOT / "outputs"
     output.mkdir(exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix="rehearsal-", dir=output))
+    if work is None:
+        work = Path(tempfile.mkdtemp(prefix="rehearsal-", dir=output))
+    else:
+        work.mkdir(exist_ok=False)
     print(f"Fresh run folder {work.relative_to(ROOT)}", flush=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith("GLASSBOX_")}
     env.update(GLASSBOX_OFFLINE="1", UV_OFFLINE="1")
