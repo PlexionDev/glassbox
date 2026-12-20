@@ -1,4 +1,36 @@
-# Replicating one Glassbox result
+# Replicating Glassbox results
+
+## Offline evidence and model checks
+
+Record `git rev-parse HEAD` before you begin. Keep the reference files unchanged. The model identifier for the published estimates is `f8f9e6babeabb1b4`. The app, data inputs and report code have separate identities.
+
+| Question | Command from the project root | What a pass establishes |
+| --- | --- | --- |
+| Do the displays agree with their sources? | `make verify-evidence` | Stored national quantiles and the new economic exhibit agree with their records. Python 3.11+ and Make suffice. [Coverage and omissions](VERIFY_PUBLISHED.md). |
+| Can I rerun the model? | `make setup && make replay` | Runs the pipeline on the committed samples in a fresh folder. Compares five-year figures with recorded offline results and reports differences from publication. Rhode Island has a separate, partial check. |
+| Can I rerun the Senate bill? | `make replay-senate` after setup | Compares both SB 1346 commands at state and county level only. Districts require the missing block assignment. |
+| Can I run the whole set? | `make replay-all` after setup | Checks the display, all ten runs with measured offline figures, the partial Rhode Island comparison and both limited Senate runs. Allow time for serial simulations. |
+
+**Read the first receipt.** Run `python3 -m tools.verify_published --json` for the national file fingerprints. Open `app/public/bundles/economic_evidence.json` to follow the economic calculations back to their sources. Each reform interval score is its width plus ten times the distance of the observation outside it, zero distance for a hit. The historical no-effect scores are transcribed from the original record. It lacks some endpoints needed to reconstruct those scores independently.
+
+**Interpret the evidence.** The reform ranges cover six observations in eight cases, while beating the no-effect score twice, tying once and losing five times. Six tests cover all permitted homes and two blind tests cover homes in buildings with two to four units. The combined summary is descriptive. It does not change the registered verdict, establish a causal effect or validate the latest model. The Pennsylvania city comparison uses the paired differences in `app/public/bundles/pa/amend_pairs/adu_all_types_00.json`. The approval clock is off on both sides. Both commands use only detached host lots and omit the house-size cap. An attached ADU on a detached home is still included. The House rowhouse scenario and the size limits are separate tests. No result is available for applying that clock to both cities.
+
+**Read the live run receipts.** Look in the new `outputs/rehearsal-*/summary.json` for the comparison with each published run. The offline check requires exact agreement with the measured *sample* figures for the ten recorded runs. It compares neither run IDs nor entire report files. Below are counts from the default runs on Linux, using 5,000 draws per run.
+
+| Sample run | Equal to publication | Different | Absent | Interpretation |
+| --- | ---: | ---: | ---: | --- |
+| Pennsylvania | 5,459 | 1,400 | 0 | All 321 current-law figures agree |
+| New Hampshire | 3,602 | 205 | 0 | All 199 current-law figures agree |
+| Rhode Island | 132 | 78 | 678 | All 19 statewide current-law figures agree. No district comparison or prior sample reference |
+| SB 1346, each version | 1,735 | 345 | Districts omitted | All current-law figures in scope agree |
+
+**Coverage across commands.** The ten individual model runs matched the ten recorded offline figure hashes after one retry. Of 70,642 five-year quantiles compared with publication, 57,223 matched and 13,419 differed. None were missing. These counts include repeated results across commands. They measure reproducibility, not independent observations. A fresh run can have different input fingerprints and a different run ID even when its figure hash matches.
+
+**Senate scope.** The full district commands still stop without the Census block assignment. The separate check copies the sample tables into temporary storage and removes only the district rows of the household table. It checks the retained values and the original CLI fingerprint, keeps both city exclusions, and omits long-range reporting. Inspect the subset fingerprints and individual differences in `outputs/state-and-counties-only/`. The five-year ADU median is 7,235 in the sample versus 7,269 published. This comparison cannot substitute for an allocation to districts.
+
+**Open replication limits.** Exact national reruns need the processed archive described in the [README](../README.md). The archive is unpublished. Refreshing sources changes vintages and some downloads are restricted. In a Linux checkout of the relevant inputs, `make golden-ci` matched all three core hashes but differed on the separate report digests. A Kansas approval-clock reference test also differed on the same host with the original code. The cause is unresolved. Keep the reference values fixed and report failures separately from the five-year check.
+
+## Replicating the historical baseline benchmark
 
 One page for an outside economist (weakness "no outside expert has checked our work" in [WEAKNESSES.md](WEAKNESSES.md)). Target: **does the no-reform baseline beat simple benchmarks out of sample, and are its ranges honest?** That is the baseline benchmark table of experiment record "baseline back-test, corrected", `validation/baseline_benchmarks.json`. It uses public Census data only, needs no API key, and runs in about 4 minutes on a laptop (mostly download, so it depends on your connection; about 0.47 GB downloaded).
 

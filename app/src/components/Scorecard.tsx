@@ -110,6 +110,7 @@ export function Scorecard() {
   return (
     <div className="sc-page">
       <h1>Test record</h1>
+      <p><a href={import.meta.env.BASE_URL + "methods/#past-reforms"}>Compare each permit forecast with a no-effect forecast</a></p>
       <p className="sc-lead">Every test of the model that was written down in advance and scored once, whether it passed or failed.</p>
       <p>For each test, the forecast and the rule for passing were committed to the project's code repository, with a fingerprint of the file, before the answer existed. The answer was then read and scored one time. No test was scored again, and a failed test stays on this page. Where a rule was changed before scoring, the change is stated with the test and in its files.</p>
       <p className="sc-tally" aria-live="polite">{n.scored} tests scored: {n.Pass} passed, {n.Fail} failed, {n["Not enough evidence"]} gave not enough evidence. {n.waiting} waiting for data.</p>

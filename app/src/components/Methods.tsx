@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { BILLS, METHODS_LEAD, METHODS_TITLE, NEXT_STEPS, NEXT_STEPS_CHECK, NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, REBUILD, parseEvidence, type EvidenceFile } from "../../lib/evidence.ts";
 import { BaselineSection, CalibrationSection, EffectsSection, OutsideSection } from "./EvidenceTables.tsx";
+import { EconomicEvidence } from "./EconomicEvidence.tsx";
 import { SpreadSection } from "./SpreadSection.tsx";
 import { SPREAD_TITLE } from "../../lib/spread.ts";
 
@@ -28,6 +29,8 @@ export function Methods() {
   return (
     <div className="sc-page ev-page">
       <h1>{METHODS_TITLE}</h1>
+      <EconomicEvidence evidence={f} />
+      <h2>Sources and full tables</h2>
       <p className="sc-lead">{METHODS_LEAD}</p>
       <nav aria-label="On this page" className="sc-how">
         <ul>

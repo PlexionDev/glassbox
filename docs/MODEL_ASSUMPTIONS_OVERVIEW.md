@@ -238,7 +238,7 @@ No published projection of any of these bills' effect on homes was found; the on
 
 ## 4.6 Uncertainty
 
-Each run draws 5,000 futures with a fixed seed (baseline.yaml:draws, seed). Every uncertain parameter is drawn from its stated distribution. The baseline and each scenario share the same draws (paired), so a reform's effect is not mixed up with luck in the baseline. Results are the 10th, 50th and 90th percentiles of the draws. Economic invariants are tested on every build: a fee cut never reduces output, a higher Treasury yield never raises the share that pays, counties sum to the state in every draw, and the same seed gives identical results (CLAUDE.md §4.6; tests/). The check that districts sum to the state is not yet measured (validation/scorecard.md).
+Each run draws 5,000 futures with a fixed seed (baseline.yaml:draws, seed). Every uncertain parameter is drawn from its stated distribution. The baseline and each scenario share the same draws (paired), so a reform's effect is not mixed up with luck in the baseline. Results are the 10th, 50th and 90th percentiles of the draws. Economic invariants are tested on every build: a fee cut never reduces output, a higher Treasury yield never raises the share that pays, counties sum to the state in every draw, and repeated runs are checked against fixed references (CLAUDE.md §4.6, tests/). District totals are checked within draws by chamber. District medians need not add up.
 
 ## 4.7 What each run reports besides permits
 
@@ -336,7 +336,7 @@ New Hampshire shows the observed Pencils measure for the state, its 10 counties,
 
 **Bill provisions not modelled.** For the four Pennsylvania bills, provisions not run as levers, such as review-fee caps and connection-fee bans, are recorded as not modelled, most of which would raise the estimate; effective dates and municipal infrastructure conditions would lower it (docs/MODEL_AND_ASSUMPTIONS.md, bill tables). None of the four bills has a municipal opt-out, exemption or sunset clause; the opt-out lever is a what-if.
 
-**Four known gaps, disclosed with their fixes designed.** Each fix is designed but not built. (1) The no-reform baseline runs low in expansions (limit 23); the fix lets each county respond to projected household growth, which narrowed the gap in back-tests. (2) ADU lots: rowhouse, twin and other attached single-family lots that the bills cover are not counted, so Philadelphia and Pittsburgh are undercounted; house floor area is not in the model, so a limit tied to the house's size (HB 2186: half the house) is not applied (limit 38); fix: both from parcel and assessment data. (3) Missing middle runs high against measured outcomes, about 8 times in Portland (limits 13, 33); fix: a re-tuned rate that must first pass on unseen cases. (4) The share of lots zoned for one home only is borrowed from other places in most Pennsylvania counties; fix: measure it from local zoning maps where open data allows.
+**Four known gaps, disclosed with their fixes designed.** Each fix is designed but not built. (1) The no-reform baseline runs low in expansions (limit 23); the fix lets each county respond to projected household growth, which narrowed the gap in back-tests. (2) ADU lots: rowhouse, twin and other attached single-family lots that the bills cover are not counted, so Philadelphia and Pittsburgh are undercounted; separate runs test attached lots and house-size limits. Neither option is in the published headlines (limit 38). (3) Missing middle runs high against measured outcomes, about 8 times in Portland (limits 13, 33); fix: a re-tuned rate that must first pass on unseen cases. (4) The share of lots zoned for one home only is borrowed from other places in most Pennsylvania counties; fix: measure it from local zoning maps where open data allows.
 
 ---
 
@@ -489,17 +489,17 @@ Ideas only, none in the model, each checked against outside evidence before any 
 
 **How to read the ranges.** A result falls inside its range in four of every five of the model's simulated futures. <!-- gen:overview_read start -->
 Baseline ranges come from the tool's own errors on past years (<span class="n" data-src="hum" data-path="/criteria/0/rows/0/coverage_80" data-rule="pct" data-dp="1">78.0%</span> of county outcomes inside on the origin-safe start years, back-tested on revised historical data).
-<!-- gen:overview_read end --> The track record for reforms is small and in-sample; treat reform ranges as less tested than baseline ranges.
+<!-- gen:overview_read end --> Reform tests include tuning cases and a small number of held-out cases. Reform ranges have less support.
 
 ---
 
 # 9. Reproducibility
 
-**In plain terms.** Anyone can rebuild every number from public data with a few commands, and every result carries the information needed to rerun it exactly.
+**In plain terms.** The sample rebuilds selected results. Full national reruns need an unpublished archive. See docs/REPLICATION.md.
 
 - **Commands** (README, "Instructions to replicators"): `make setup` (pinned dependencies: uv.lock, package-lock.json) → `make data` (offline extracts; `make data-live` for full public downloads, no keys) → `make test` (network disabled) → `make app` (Pennsylvania and New Hampshire) or `node cli/run.ts --state <FIPS>` for any state.
 - **Every result ships with** Show the math (equation, each input's value, source and vintage), editable assumptions (each with its range and evidence label), and a Reproduce block: run ID, model code hash, assumption versions, data versions with SHA-256 checksums, and the exact command (CLAUDE.md §18).
-- **Fixed randomness**: every run uses a recorded seed; the same seed gives identical results, checked by golden tests in two modes (`make golden`, `make golden-ci`).
+- **Fixed randomness**: recorded seeds support repeat runs. Check model and report hashes separately (`make golden`, `make golden-ci`).
 - **Tests**: unit, golden, economic-invariant, sensitivity and retrocast regression tests run in `make test`; the Rules Gate (`make rules-check`) checks secrets, licences, data terms, personal data, provenance and copy.
 - **Records**: every modelling choice is in docs/DECISIONS.md and every tuning change is a pre-registered experiment in validation/experiments.json (hypothesis, expected result and pass/fail rule before the run). AI assistance is disclosed in docs/DISCLOSURES.md and logged per change in docs/AI-USE-LOG.md.
 - **Licence**: code under Apache-2.0; every dependency permissive (checked by the Rules Gate, R2); data keep their own terms (NOTICE).

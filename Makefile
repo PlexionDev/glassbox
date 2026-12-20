@@ -741,3 +741,20 @@ data-value-check:
 # D-540: the town page's data (every municipality's reach, lots and likely homes, as stored in its funnel file).
 town-bundle:
 	node app/scripts/build-town.ts
+
+# Verification from saved results uses only Python's standard library. Running
+# a model uses the existing pinned environment, initialized by make setup.
+.PHONY: verify-evidence replay replay-senate replay-all
+verify-evidence:
+	python3 -m tools.economic_evidence --check
+	python3 -m tools.verify_published
+
+replay:
+	uv run --frozen python -m tools.rehearse_offline --jobs 1
+
+replay-senate:
+	uv run --frozen python -m tools.sb1346_audit
+
+replay-all: verify-evidence
+	uv run --frozen python -m tools.rehearse_offline --jobs 1 --all
+	$(MAKE) replay-senate

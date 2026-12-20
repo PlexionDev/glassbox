@@ -48,6 +48,8 @@ export interface BillsFile {
   bill_status?: Record<string, { bill: string; version: string; last_action: string; outcome?: string; as_of: string }>;
 }
 export interface Bundles {
+  /** Paired Pennsylvania city test and historical ADU comparisons for legislative memos. */
+  economic?: import("../economicEvidence.ts").Exhibit | null;
   ws: WorkspaceFile; hist: HistoryFile; ans: AnswersFile; acc: AccuracyFile; lv: LeversFile; bills: BillsFile;
   /** places/<kind>/<id>.json for the area, and places/state/42.json. */
   place: unknown; stplace: unknown;
@@ -165,7 +167,7 @@ export function makeCtx(b: Bundles, v: OutView): Ctx {
   const dkey = v.geo.kind === "house" || v.geo.kind === "senate" ? scenarioFor(b.fiscal, v.policy)?.key ?? null : null;
   const fiscald = dkey ? b.fiscalDistricts?.[dkey] : undefined;
   const paths: Record<string, string> = { ...sourcePaths(v.geo), ...f5p, ...(fiscald ? { fiscald: districtFile("pa", dkey!) } : {}), ...(b.ev ? { ev: `${B}/evidence.json` } : {}) };
-  const r = new PlainReader({ ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}), ...(b.figs ? { figs: b.figs } : {}), ...(b.ev ? { ev: b.ev } : {}),
+  const r = new PlainReader({ economic: b.economic, ws: b.ws, hist: b.hist, ans: b.ans, acc: b.acc, lv: b.lv, bills: b.bills, place: b.place, stplace: b.stplace, lit: b.lit, traps: b.traps, fiscal: b.fiscal, pair: b.pair, ...(fiscald ? { fiscald } : {}), ...(b.figs ? { figs: b.figs } : {}), ...(b.ev ? { ev: b.ev } : {}),
     ...(b.f5 ? { fi: b.f5.fi, fa: b.f5.fa, pi: b.f5.pi, pa: b.f5.pa, ...(b.f5.la ? { la: b.f5.la } : {}) } : {}) }, paths);
   const ci = b.ans.choices.findIndex((c) => c.id === v.policy);
   const choice = v.policy === "current" ? null : b.ans.choices[ci] ?? null;
@@ -1002,7 +1004,26 @@ function policyDesc(c: Ctx): Block[] {
   return c.choice ? [p("What it does: ", c.r.q("ans", `/choices/${c.ci}/description`))] : [];
 }
 
-function staffQuestions(): Block[] {
+function aduMemo(c: Ctx): boolean {
+  return !c.yours && c.v.economy === "typical" && (c.v.policy === "hb2186" || c.v.policy === "sb1346");
+}
+
+/** The city test holds the approval deadline off. It cannot measure the gap between bills. */
+function staffQuestions(c: Ctx): Block[] {
+  const exhibit = c.b.economic;
+  if (exhibit && aduMemo(c)) {
+    const count = (i: number) => c.r.n("economic", `/reach/all_types/paired/${i}`, "int");
+    const family = exhibit.by_family.findIndex(row => row.label === "ADU");
+    const record = (key: string) => c.r.n("economic", `/by_family/${family}/${key}`, "int");
+    return [h2("Questions staff may hear"), { b: "list", items: [
+      ["What if both cities are covered? With the approval deadline off, including Philadelphia and Pittsburgh adds a median of ", count(1),
+        " ADU permits statewide over five years (", count(0), " to ", count(2), " ", RANGE_CHANCE,
+        "). Subtracting the bills’ medians cannot isolate this effect. The effect with the deadline in both cities is unknown."],
+      ["How reliable is the estimate? In ", record("wins"), " of ", record("n"),
+        " earlier ADU cases, the reform forecast scored better than assuming no effect. These tests predate this model version."],
+      ["Who benefits? Permits alone cannot tell us who will occupy or afford a home."],
+    ] }];
+  }
   return [h2("Questions staff may hear"), { b: "list", items: [
     ["Why fewer permits than legal capacity? Costs, demand and timing limit take-up."],
     ["What counts as added? Each simulation subtracts permits under current law."],
@@ -1033,7 +1054,9 @@ export function briefingMemo(c: Ctx): Doc {
   moved.push(c.choice?.limits.length ? "the other limits" : "the limits", "main drivers", "how the numbers were made");
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
   const memo = docOf(c, "memo", [
-    h2("Bottom line"), { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
+    h2("Bottom line"), { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) },
+    ...(aduMemo(c) ? [p("The statewide estimate is likely high. The model counts all ADU types on lots with a detached single-family house only. It applies no house-size cap.")] : []),
+    ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...senateAduLine(c)] : []),
@@ -1041,9 +1064,10 @@ export function briefingMemo(c: Ctx): Doc {
   ]);
   // Let a second page start with staff questions instead of a stranded citation.
   // Keep the report links and the run identifiers with the questions in print.
+  if (aduMemo(c) && c.b.economic) memo.sources = { ...memo.sources, economic: `${B}/economic_evidence.json` };
   memo.appendixStart = memo.blocks.length;
   memo.blocks.push(
-    ...staffQuestions(),
+    ...staffQuestions(c),
     ...(mm ? caveatsFull(c, true) : []),
     p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
     h2("Sources"), p("Homes are Census building permits (units authorized) in the historical series."), ...runs,
