@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tools import replay_publication
 from tools import policy_diagnostics as policy, rebuild_publication as publication, replay_national as replay
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +119,41 @@ def historical(root, fresh=None):
     return history
 
 
+def area_history(root, coverage, study):
+    """Build each local comparison and check both national weighting conventions."""
+    path = root / "tools/baseline_replay/national-windows.json"
+    require(replay.digest(path) == "a6e16c95c1afbc9694dc72ebe6d4bd58f6167fd179eb6c60fa24a5e252198b84",
+            "Historical window comparison changed")
+    doc = replay.read(path)
+    require(doc["model"] == replay.MODEL[:16] and doc["draws"] == 5000
+            and len(doc["rows"]) == 282 and len(doc["coverage"]) == 47, "Unexpected historical inputs")
+    eligible = {r["abbr"] for r in coverage["states"]} - {"NC", "MI", "WA"}
+    require(set(doc["coverage"]) == eligible, "Unexpected study geography")
+    for state in coverage["states"]:
+        code = state["abbr"]
+        if code not in eligible:
+            continue
+        area = doc["coverage"][code]
+        rows = [r for r in doc["rows"] if r["state"] == code]
+        require([r["cutoff"] for r in rows] == list(range(2014, 2020)), "Missing historical period")
+        observed = sum(r["actual"] for r in rows)
+        def error(key):
+            return 100 * sum(abs(r[key] - r["actual"]) for r in rows) / observed
+        state["history"] = dict(retained=area["retained"], reference=area["reference"],
+                                trend=error("p50"), lastYear=error("lastYear"),
+                                inside=sum(r["p10"] <= r["actual"] <= r["p90"] for r in rows),
+                                low=sum(r["p50"] < r["actual"] for r in rows), rows=rows)
+    local = [s["history"] for s in coverage["states"] if s["abbr"] in eligible]
+    all_areas = study["summary"]["all"]
+    require(sum(r["inside"] for r in local) == all_areas["inside"]
+            and sum(r["low"] for r in local) == all_areas["p50"]["low"], "Historical counts differ")
+    for measure, field in (("trend", "p50"), ("lastYear", "lastYear")):
+        pooled = 100 * sum(abs(r[field] - r["actual"]) for r in doc["rows"]) / sum(r["actual"] for r in doc["rows"])
+        equal = sum(r[measure] for r in local) / len(local)
+        require(abs(all_areas[field]["wapePct"] - pooled) < 0.000001 and
+                abs(all_areas[field]["equalStateWapePct"] - equal) < 0.000001, "Historical rates differ")
+
+
 def check(*, write=False, fresh=None):
     history = historical(ROOT, fresh)
     history["scope"] = history["scope"].replace("E-036", "range calibration")
@@ -128,7 +164,22 @@ def check(*, write=False, fresh=None):
     with TemporaryDirectory() as tmp:
         tables = Path(tmp) / "tables"
         coverage = national(ROOT, tables)
-        bundle = dict(version=1, national=coverage, trend=history, fees=fees)
+        study = replay.read(ROOT / "tools/baseline_replay/national-summary.json")
+        require(study["counts"]["discrepancies"] == [] and study["summary"]["all"]["n"] == 282
+                and study["summary"]["all"]["jurisdictions"] == 47, "National trend evidence changed")
+        area_history(ROOT, coverage, study)
+        proof = replay_publication.recorded()
+        require(proof["table_sha256"] == coverage["hashes"] and proof["table_quantiles"] == coverage["matches"]
+                and proof["full_quantiles"] == 204661 and proof["draws_per_command"] == 5000,
+                "National comparison differs from app export")
+        for r in coverage["states"]:
+            result = proof["runs"][r["abbr"].lower()]
+            require(result["app_id"] == r["run_id"] and result["command_id"] == r["official"],
+                    "Simulation identities differ from publication")
+            r["replayed"] = result["matched_quantiles"]
+        coverage["full_quantiles"] = proof["full_quantiles"]
+        coverage["consistency"] = proof["consistency"]
+        bundle = dict(version=2, national=coverage, trend=history, fees=fees, study=study)
         files = {"current_checks.json": (json.dumps(bundle, separators=(",", ":"), allow_nan=False)
                                           + "\n").encode()}
         for name, data in files.items():

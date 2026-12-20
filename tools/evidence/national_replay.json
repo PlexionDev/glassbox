@@ -1,0 +1,943 @@
+{
+  "comparison": {
+    "additional_proposals": 3,
+    "consistency": {
+      "counties_changed": [
+        "42003",
+        "42101"
+      ],
+      "counties_unchanged": 65,
+      "local_values_bounded": 176238,
+      "ordered_rows": 59049,
+      "unchanged_current_law": 2937,
+      "unchanged_other_benchmarks": 10769
+    },
+    "draws_per_command": 5000,
+    "full_quantiles": 204661,
+    "jurisdictions": 50,
+    "manifest_sha256": "a3851580c99007d16f45803007907ac40398259843110c4b87096499a9c9f58a",
+    "model_sha256": "f8f9e6babeabb1b482ff9d2624a10f22b05f779e3a8699b07f3cba05cef4a553",
+    "runs": {
+      "ak": {
+        "app_id": "c8b50fa84cea",
+        "command_id": "73b2d8211658",
+        "exported_quantiles": {
+          "county": 342,
+          "district": 1080,
+          "state": 114
+        },
+        "exported_rows": 480,
+        "figures": 482,
+        "figures_sha256": "81e0831b366900d04c8a0dad2380e2131d49a25ee58c5b8e39c0aba2ad467686",
+        "matched_quantiles": 1542
+      },
+      "al": {
+        "app_id": "a852e456c4cb",
+        "command_id": "b648f28954af",
+        "exported_quantiles": {
+          "county": 1206,
+          "district": 2520,
+          "state": 114
+        },
+        "exported_rows": 1248,
+        "figures": 1250,
+        "figures_sha256": "7c90cc9d6c3b1832462e7c41f861fd7f60f54b055a6469c015f18f59a362ee0f",
+        "matched_quantiles": 3846
+      },
+      "ar": {
+        "app_id": "83dcbbaa0c06",
+        "command_id": "d2a558087d3a",
+        "exported_quantiles": {
+          "county": 1314,
+          "district": 2430,
+          "state": 114
+        },
+        "exported_rows": 1254,
+        "figures": 1256,
+        "figures_sha256": "afdc435607628041693b94f1cad8a11f84f6cee240d1d61cdafdd9e01e60ea08",
+        "matched_quantiles": 3864
+      },
+      "az": {
+        "app_id": "8dfb3aa7f37c",
+        "command_id": "0581c2f981da",
+        "exported_quantiles": {
+          "county": 270,
+          "district": 1080,
+          "state": 114
+        },
+        "exported_rows": 456,
+        "figures": 458,
+        "figures_sha256": "d8d94ecd2a7dbacfdf0e6e2b796c72bf1d8484491f0652b9430ae0d128427da2",
+        "matched_quantiles": 1470
+      },
+      "ca": {
+        "app_id": "56d59d48c0d7",
+        "command_id": "9445f0cf24d1",
+        "exported_quantiles": {
+          "county": 1044,
+          "district": 2160,
+          "state": 114
+        },
+        "exported_rows": 1074,
+        "figures": 1076,
+        "figures_sha256": "29a7bd55fa1528a863308024433cd02e02f2387d38e6846035708eccee8d309f",
+        "matched_quantiles": 3324
+      },
+      "co": {
+        "app_id": "0e8edbc85a88",
+        "command_id": "03c54509952a",
+        "exported_quantiles": {
+          "county": 960,
+          "district": 1500,
+          "state": 95
+        },
+        "exported_rows": 825,
+        "figures": 894,
+        "figures_sha256": "5c66ebfbf39bfad599ff6aa2342cc71e7d9042feddad7b62dd703f05b4b82444",
+        "matched_quantiles": 2794
+      },
+      "ct": {
+        "app_id": "00915b6dadb5",
+        "command_id": "aab049008f75",
+        "exported_quantiles": {
+          "county": 162,
+          "district": 3366,
+          "state": 114
+        },
+        "exported_rows": 1182,
+        "figures": 1184,
+        "figures_sha256": "a7cbb5d726cf5914c523bb9e0e0f25a761941703cbe6f8b9e3e1b34f715b07fc",
+        "matched_quantiles": 3648
+      },
+      "dc": {
+        "app_id": "58078bab7018",
+        "command_id": "cadd3d97ab49",
+        "exported_quantiles": {
+          "county": 18,
+          "state": 114
+        },
+        "exported_rows": 12,
+        "figures": 62,
+        "figures_sha256": "9f9c954d544eaa9c234e38db9cbafdd38d224fcbcff8be24eafb3045ca624be1",
+        "matched_quantiles": 282
+      },
+      "de": {
+        "app_id": "6bca3ff8c91d",
+        "command_id": "e58bd867c70c",
+        "exported_quantiles": {
+          "county": 54,
+          "district": 1116,
+          "state": 114
+        },
+        "exported_rows": 396,
+        "figures": 398,
+        "figures_sha256": "44efd60d969301f6b4b7585b31a2a2c82deaa5248094f2de6b06fef44975c652",
+        "matched_quantiles": 1290
+      },
+      "fl": {
+        "app_id": "b2bf83a4ab10",
+        "command_id": "2adc4f46e33e",
+        "exported_quantiles": {
+          "county": 1206,
+          "district": 2880,
+          "state": 114
+        },
+        "exported_rows": 1368,
+        "figures": 1440,
+        "figures_sha256": "51867d10550944288bc50d14dd6376bb090b76e640f97afe2f848cc26d4b3704",
+        "matched_quantiles": 4448
+      },
+      "ga": {
+        "app_id": "8962b619c668",
+        "command_id": "36591351b3ea",
+        "exported_quantiles": {
+          "county": 2772,
+          "district": 4248,
+          "state": 114
+        },
+        "exported_rows": 2346,
+        "figures": 2348,
+        "figures_sha256": "b1af22ec0154e76f177af6636a445bea791baefa766be46fd0a9fbd44d537b4c",
+        "matched_quantiles": 7140
+      },
+      "hb2185": {
+        "app_id": "24e73bebca91",
+        "command_id": "24e73bebca91",
+        "exported_quantiles": {
+          "county": 201,
+          "district": 759,
+          "state": 19
+        },
+        "exported_rows": 321,
+        "figures": 2249,
+        "figures_sha256": "5f557b0d357bd0db9da047284541a120fa495e78e5c38d7f79f4e7671316ae28",
+        "matched_quantiles": 6859
+      },
+      "hb2186": {
+        "app_id": "71dffcf468e1",
+        "command_id": "71dffcf468e1",
+        "exported_quantiles": {
+          "county": 201,
+          "district": 759,
+          "state": 19
+        },
+        "exported_rows": 321,
+        "figures": 2574,
+        "figures_sha256": "b4f4554861b622964713d7346faa3f027aed0292b6ff3f633e22e7f5e4709285",
+        "matched_quantiles": 7914
+      },
+      "hi": {
+        "app_id": "9c9f8e1aa01f",
+        "command_id": "e4b7ce50e482",
+        "exported_quantiles": {
+          "county": 72,
+          "district": 1368,
+          "state": 114
+        },
+        "exported_rows": 486,
+        "figures": 488,
+        "figures_sha256": "a402a3997042011f47030222824ec7a54a3853941996c2cec96926e28fa01a00",
+        "matched_quantiles": 1560
+      },
+      "ia": {
+        "app_id": "224f61833f8a",
+        "command_id": "0a5dab7c41e4",
+        "exported_quantiles": {
+          "county": 1782,
+          "district": 2700,
+          "state": 114
+        },
+        "exported_rows": 1500,
+        "figures": 1502,
+        "figures_sha256": "c40fa02f2dbb595b4e3eb2c06aa8ba0611b6df3d64e8df677374561bdcfd5bb1",
+        "matched_quantiles": 4602
+      },
+      "id": {
+        "app_id": "9218d1be34e8",
+        "command_id": "e0fdc5a851b5",
+        "exported_quantiles": {
+          "county": 792,
+          "district": 1260,
+          "state": 114
+        },
+        "exported_rows": 690,
+        "figures": 692,
+        "figures_sha256": "d074494118bb3a906f5660d04d5500ef87ea3f32e554fe26bddcc3e0588f937a",
+        "matched_quantiles": 2172
+      },
+      "il": {
+        "app_id": "b457e3f8a01e",
+        "command_id": "154fb9ac4228",
+        "exported_quantiles": {
+          "county": 1746,
+          "district": 3186,
+          "state": 114
+        },
+        "exported_rows": 1650,
+        "figures": 1652,
+        "figures_sha256": "16dc5503676f80efbab935cb77d35bc013c064af75c6fb07f32a01d75bffa4fd",
+        "matched_quantiles": 5052
+      },
+      "in": {
+        "app_id": "ee236148aef1",
+        "command_id": "065b156a5688",
+        "exported_quantiles": {
+          "county": 1638,
+          "district": 2700,
+          "state": 114
+        },
+        "exported_rows": 1452,
+        "figures": 1454,
+        "figures_sha256": "4904cae90d75ba8f76e15416f9422670e848f4555bd5990727a4cebad6d819fd",
+        "matched_quantiles": 4458
+      },
+      "ks": {
+        "app_id": "bb92665c1440",
+        "command_id": "3665ee971a26",
+        "exported_quantiles": {
+          "county": 1836,
+          "district": 2970,
+          "state": 114
+        },
+        "exported_rows": 1608,
+        "figures": 1819,
+        "figures_sha256": "69f8f8f53adf013f82259da1e709b37f9cf8baa2a0167584da26176527bd58eb",
+        "matched_quantiles": 5601
+      },
+      "ky": {
+        "app_id": "dbd69a09c9f5",
+        "command_id": "512a422c8a94",
+        "exported_quantiles": {
+          "county": 1674,
+          "district": 2484,
+          "state": 114
+        },
+        "exported_rows": 1392,
+        "figures": 1394,
+        "figures_sha256": "0a4c20509a11932a77510635ad82c29459f1cb6e56f1b6d2d787a11746d75519",
+        "matched_quantiles": 4278
+      },
+      "la": {
+        "app_id": "333947105fc7",
+        "command_id": "5fcd1b1b81cd",
+        "exported_quantiles": {
+          "county": 1152,
+          "district": 2592,
+          "state": 114
+        },
+        "exported_rows": 1254,
+        "figures": 1256,
+        "figures_sha256": "aba1f280ece8428f8e4ae7dfe69cd39416877ec56707b1246ca782606c020843",
+        "matched_quantiles": 3864
+      },
+      "ma": {
+        "app_id": "780b48711bf7",
+        "command_id": "52d3dec4f165",
+        "exported_quantiles": {
+          "county": 252,
+          "district": 3600,
+          "state": 114
+        },
+        "exported_rows": 1290,
+        "figures": 1292,
+        "figures_sha256": "0d3dbc87850a8c706e81dc25856dcee0d6c4b6962726552aeb122c1d2a716458",
+        "matched_quantiles": 3972
+      },
+      "md": {
+        "app_id": "93d390cb4534",
+        "command_id": "a1aa8e2460c4",
+        "exported_quantiles": {
+          "county": 432,
+          "district": 2124,
+          "state": 114
+        },
+        "exported_rows": 858,
+        "figures": 860,
+        "figures_sha256": "ba40920fba29e72f6c2f108cc98c4e61af57c3f3e04f9b14ee041ec468cc0c56",
+        "matched_quantiles": 2676
+      },
+      "me": {
+        "app_id": "f7ee1e32a5ed",
+        "command_id": "0c67367fe078",
+        "exported_quantiles": {
+          "county": 306,
+          "district": 3348,
+          "state": 114
+        },
+        "exported_rows": 1224,
+        "figures": 1246,
+        "figures_sha256": "1f2953328f56bb2ca0584234ece694460b976c28a630fd965d5cead43da7af4d",
+        "matched_quantiles": 3866
+      },
+      "mi": {
+        "app_id": "d35fb13380f3",
+        "command_id": "7ac65ffb74e9",
+        "exported_quantiles": {
+          "county": 1512,
+          "district": 2664,
+          "state": 114
+        },
+        "exported_rows": 1398,
+        "figures": 1400,
+        "figures_sha256": "d90d9f608687b4e2b07a03ca9c23c376ba13497ea33c3462acf409c6a3be68ca",
+        "matched_quantiles": 4296
+      },
+      "mn": {
+        "app_id": "3a5d74952bee",
+        "command_id": "b440b11aa117",
+        "exported_quantiles": {
+          "county": 1566,
+          "district": 3618,
+          "state": 114
+        },
+        "exported_rows": 1734,
+        "figures": 1736,
+        "figures_sha256": "368a8987492a8c28b4e10fff72fd62656db3d8ea74b01e119efde35ea1fad99e",
+        "matched_quantiles": 5304
+      },
+      "mo": {
+        "app_id": "96bf46126384",
+        "command_id": "16b7154112d0",
+        "exported_quantiles": {
+          "county": 2034,
+          "district": 3546,
+          "state": 114
+        },
+        "exported_rows": 1866,
+        "figures": 1868,
+        "figures_sha256": "da8a56b2434865e4f7cf9faf5c6cb4b086c6101b478ffe6f3f657ffcfb2e9569",
+        "matched_quantiles": 5700
+      },
+      "ms": {
+        "app_id": "22e82d5667f6",
+        "command_id": "365e90ed4941",
+        "exported_quantiles": {
+          "county": 1404,
+          "district": 3132,
+          "state": 114
+        },
+        "exported_rows": 1518,
+        "figures": 1520,
+        "figures_sha256": "4128f9eecac99c17750da287242b3d2f64bfd3676ccd4dad6cf17636a7017f66",
+        "matched_quantiles": 4656
+      },
+      "nc": {
+        "app_id": "cca19af6803a",
+        "command_id": "a97f696f6d80",
+        "exported_quantiles": {
+          "county": 1800,
+          "district": 3060,
+          "state": 114
+        },
+        "exported_rows": 1626,
+        "figures": 1628,
+        "figures_sha256": "bf8f7770029a43a0f6eab09610292b86f75517d166dd8805625e5ac2f6ced5d3",
+        "matched_quantiles": 4980
+      },
+      "nd": {
+        "app_id": "9ccb41cc7bb7",
+        "command_id": "bdb297ff2047",
+        "exported_quantiles": {
+          "county": 954,
+          "district": 1710,
+          "state": 114
+        },
+        "exported_rows": 894,
+        "figures": 896,
+        "figures_sha256": "564c4c311c46fdc72b03370ee01159e0c9895f8538f54bfa11f3e746dc027db5",
+        "matched_quantiles": 2784
+      },
+      "ne": {
+        "app_id": "4d91d166bd09",
+        "command_id": "0ca43cbddf2b",
+        "exported_quantiles": {
+          "county": 1548,
+          "district": 882,
+          "state": 114
+        },
+        "exported_rows": 816,
+        "figures": 818,
+        "figures_sha256": "c20f6861198eb5e72af62cdbb1070a1f863ef240dbd41bc1953aaf832b50a8b7",
+        "matched_quantiles": 2550
+      },
+      "nh": {
+        "app_id": "7481ca6041d8",
+        "command_id": "d3142160b6ad",
+        "exported_quantiles": {
+          "county": 180,
+          "district": 3384,
+          "state": 114
+        },
+        "exported_rows": 1194,
+        "figures": 1221,
+        "figures_sha256": "2a8d2f00b2b2214affd400b829f6adff619ed199405375aeaf76b09384f3e5f1",
+        "matched_quantiles": 3807
+      },
+      "nj": {
+        "app_id": "672d08ae3522",
+        "command_id": "e501f18ec047",
+        "exported_quantiles": {
+          "county": 378,
+          "district": 1440,
+          "state": 114
+        },
+        "exported_rows": 612,
+        "figures": 614,
+        "figures_sha256": "ad429725e8f866a607ef2a08d1bb7cb220c344c57d932c9321642a8702c7cafc",
+        "matched_quantiles": 1938
+      },
+      "nm": {
+        "app_id": "7accfd50564c",
+        "command_id": "32538ebcb5a5",
+        "exported_quantiles": {
+          "county": 324,
+          "district": 2016,
+          "state": 114
+        },
+        "exported_rows": 786,
+        "figures": 788,
+        "figures_sha256": "df944b1e9633328919c93d667daeb7005e438a8b885268e62605fa2492aa1a55",
+        "matched_quantiles": 2460
+      },
+      "nv": {
+        "app_id": "a5f093d822c4",
+        "command_id": "bdf054eefced",
+        "exported_quantiles": {
+          "county": 252,
+          "district": 1134,
+          "state": 114
+        },
+        "exported_rows": 468,
+        "figures": 470,
+        "figures_sha256": "4be97041a94087a8c4d5382c424609afe518d3963acdf8fbff98615faeb6c6f8",
+        "matched_quantiles": 1506
+      },
+      "ny": {
+        "app_id": "430100dbd7b8",
+        "command_id": "6be667c56ce1",
+        "exported_quantiles": {
+          "county": 1116,
+          "district": 3834,
+          "state": 114
+        },
+        "exported_rows": 1656,
+        "figures": 1658,
+        "figures_sha256": "d721573311059f726635ebb429ed74c4a01daa903a2c9086e3d4283653612839",
+        "matched_quantiles": 5070
+      },
+      "oh": {
+        "app_id": "6ba8ffa02258",
+        "command_id": "4b96944ebbce",
+        "exported_quantiles": {
+          "county": 1320,
+          "district": 1980,
+          "state": 95
+        },
+        "exported_rows": 1105,
+        "figures": 1107,
+        "figures_sha256": "3d4040f9342a986d7b050eca90f7e322cc7d19a254178f9252e06cb96ab80122",
+        "matched_quantiles": 3401
+      },
+      "ok": {
+        "app_id": "6f78c7216a95",
+        "command_id": "3d6fa8fbfc9f",
+        "exported_quantiles": {
+          "county": 1332,
+          "district": 2682,
+          "state": 114
+        },
+        "exported_rows": 1344,
+        "figures": 1346,
+        "figures_sha256": "c73fabaf3b511ad3c510960522d6b345bdac6f0ae4a0afa82a1da047fc25f614",
+        "matched_quantiles": 4134
+      },
+      "or": {
+        "app_id": "e2467732533a",
+        "command_id": "ceaed9880783",
+        "exported_quantiles": {
+          "county": 558,
+          "district": 1620,
+          "state": 114
+        },
+        "exported_rows": 732,
+        "figures": 734,
+        "figures_sha256": "dd64ae7d46bc0604dd0392de740b1a4f22ce0b309e5cdf186921790454db60a3",
+        "matched_quantiles": 2298
+      },
+      "pa": {
+        "app_id": "d424139f12b9",
+        "command_id": "a1c908a4dc5d",
+        "exported_quantiles": {
+          "county": 1407,
+          "district": 5313,
+          "state": 133
+        },
+        "exported_rows": 2247,
+        "figures": 2249,
+        "figures_sha256": "438e7405ddde909ab532b370ac90db0f6d179a40489a6978a9a909dfe7ba4356",
+        "matched_quantiles": 6859
+      },
+      "ri": {
+        "app_id": "dafd695d7d68",
+        "command_id": "ca0134523208",
+        "exported_quantiles": {
+          "county": 90,
+          "district": 2034,
+          "state": 114
+        },
+        "exported_rows": 714,
+        "figures": 716,
+        "figures_sha256": "f4d3292fb9d1e4c8f8df7a2fa09ffd65f8645deba6897cd428d40f43dafc21e8",
+        "matched_quantiles": 2244
+      },
+      "sb1346": {
+        "app_id": "7b56d58fc3e1",
+        "command_id": "7b56d58fc3e1",
+        "exported_quantiles": {
+          "county": 201,
+          "district": 759,
+          "state": 19
+        },
+        "exported_rows": 321,
+        "figures": 2901,
+        "figures_sha256": "20cb8db9ddf06cb0bfdb1f0bf42de3e53493ab438ec5737ce86db8d550d3e2a6",
+        "matched_quantiles": 8911
+      },
+      "sc": {
+        "app_id": "3bae4f99fb53",
+        "command_id": "ee71de7d2106",
+        "exported_quantiles": {
+          "county": 828,
+          "district": 3060,
+          "state": 114
+        },
+        "exported_rows": 1302,
+        "figures": 1304,
+        "figures_sha256": "bffe7b6d9ea19b6529f526068f976eebc81b9bb4a17b1c0de68148bff3c28afa",
+        "matched_quantiles": 4008
+      },
+      "sd": {
+        "app_id": "6da673a7d6c9",
+        "command_id": "24f45efedb21",
+        "exported_quantiles": {
+          "county": 1134,
+          "district": 1296,
+          "state": 114
+        },
+        "exported_rows": 816,
+        "figures": 818,
+        "figures_sha256": "f09ac07064e829b9e898f2f39e5be8aac22042985091735ae9baf2626591d02f",
+        "matched_quantiles": 2550
+      },
+      "tn": {
+        "app_id": "97b41f1dcbaa",
+        "command_id": "c3f9cbb846e8",
+        "exported_quantiles": {
+          "county": 1620,
+          "district": 2376,
+          "state": 114
+        },
+        "exported_rows": 1338,
+        "figures": 1340,
+        "figures_sha256": "0bd10581685080716043a5a2340a665c857bf349f7d160355c9fe861f6d6634e",
+        "matched_quantiles": 4116
+      },
+      "tx": {
+        "app_id": "721017e3dc1b",
+        "command_id": "0cc254a3d03e",
+        "exported_quantiles": {
+          "county": 4599,
+          "district": 3801,
+          "state": 133
+        },
+        "exported_rows": 2807,
+        "figures": 2809,
+        "figures_sha256": "836560921f3366bff5a34f1faa87761f30b58910952b683263dc72ef343962b8",
+        "matched_quantiles": 8539
+      },
+      "ut": {
+        "app_id": "95a62b1618b1",
+        "command_id": "90218a9287ff",
+        "exported_quantiles": {
+          "county": 522,
+          "district": 1872,
+          "state": 114
+        },
+        "exported_rows": 804,
+        "figures": 806,
+        "figures_sha256": "b2699bafdb4d47bccf9f264500a39961a02a53442da9c80332a3ef1ae9ebfba0",
+        "matched_quantiles": 2514
+      },
+      "va": {
+        "app_id": "ee2bdfea86e9",
+        "command_id": "f92e76ecb576",
+        "exported_quantiles": {
+          "county": 2376,
+          "district": 2520,
+          "state": 114
+        },
+        "exported_rows": 1638,
+        "figures": 1640,
+        "figures_sha256": "14eed65f73440708aed5f591b17903c4061b437cbe83cbebe65c36ff6d7bd2a1",
+        "matched_quantiles": 5016
+      },
+      "vt": {
+        "app_id": "b3f65508f448",
+        "command_id": "bc258627bdc3",
+        "exported_quantiles": {
+          "county": 252,
+          "district": 2250,
+          "state": 114
+        },
+        "exported_rows": 840,
+        "figures": 842,
+        "figures_sha256": "b320f8ebc3659417d57e919d6e4b81686e71d4fd7e902a4892baa5da09c1b4f3",
+        "matched_quantiles": 2622
+      },
+      "wa": {
+        "app_id": "5543f4803600",
+        "command_id": "b947329015be",
+        "exported_quantiles": {
+          "county": 702,
+          "district": 1764,
+          "state": 114
+        },
+        "exported_rows": 828,
+        "figures": 830,
+        "figures_sha256": "a1a6d99a9e0fc94eccc56201a92faf89a92ae175a6d8d632806ac1381f7dfbbe",
+        "matched_quantiles": 2586
+      },
+      "wi": {
+        "app_id": "d79459f6dd79",
+        "command_id": "aca1c4cabfb0",
+        "exported_quantiles": {
+          "county": 1296,
+          "district": 2376,
+          "state": 114
+        },
+        "exported_rows": 1230,
+        "figures": 1232,
+        "figures_sha256": "0ae7beebe7be89f0a25dbe816275c76abf6f9f3076f057566d0e113ebe752c56",
+        "matched_quantiles": 3792
+      },
+      "wv": {
+        "app_id": "8bf59c2465d5",
+        "command_id": "0d12c5d06cb9",
+        "exported_quantiles": {
+          "county": 954,
+          "district": 2106,
+          "state": 114
+        },
+        "exported_rows": 1026,
+        "figures": 1028,
+        "figures_sha256": "e4ec835c41133b99da085eeb3a575bc40824de629002e3b4e3ef2a71a8243ff1",
+        "matched_quantiles": 3180
+      },
+      "wy": {
+        "app_id": "577d714aa6ea",
+        "command_id": "33e0860836b3",
+        "exported_quantiles": {
+          "county": 414,
+          "district": 1674,
+          "state": 114
+        },
+        "exported_rows": 702,
+        "figures": 730,
+        "figures_sha256": "391a7273b024bfdf1af8eb933a8910fc32be6d55a1804923a69bf40616228e10",
+        "matched_quantiles": 2318
+      }
+    },
+    "table_quantiles": {
+      "county": 54105,
+      "district": 122133,
+      "state": 5757
+    },
+    "table_sha256": {
+      "county.csv": "1838059685c683027e38a2da1c9eb1bc66b6d63d0401201bb50fd51117fca320",
+      "coverage.csv": "06589d72ea0d8b9c75a6181c6ac95d77053b21569b4a32653aa7078a23ac4117",
+      "district.csv": "b0645c230ec731ea7f364012245418ba8820c67b53dbd54631b8aa3845d8909c",
+      "runs.json": "69cd1fb16ab4fa0b5cf3b5732abbaf94be5b470b5efbf7cb057d1882f7234aa1",
+      "state.csv": "89ba521a1c83c48d1538076a0a4ec80bc396393d7f9b428139a3a2ca1d08c835"
+    }
+  },
+  "district_inputs": {
+    "files": 52,
+    "inputs_sha256": "50596918bb1c18ef53f399adacd084cb68fe02a9729a53349cd694097da61406",
+    "pa_block_sha256": "41987b3e07ba74d886d1e640accbc6a76fbaf9115ff4ba42cbb6cec4749e2977"
+  },
+  "measured_files": {
+    "ak": {
+      "profile_sha256": "e8760698f24cb89cf95366b133a0943abdc695790235d5ac5a439a3680833046",
+      "replay_file_sha256": "3e0f00dd1d792d32dd94a00207fa48fbabf3e7298e1ea256e97077e9421bda3d"
+    },
+    "al": {
+      "profile_sha256": "f78938d7768cf33a94297a681b591b430e36c4f6fe0c46d0664608e3d27f3649",
+      "replay_file_sha256": "05950833c0fa2fe57a4fdadda17bc3d2fa6713a3dfac0c03634b0741ac5e3cd4"
+    },
+    "ar": {
+      "profile_sha256": "b5e852d83974b3130fba746e50330378e9398729291992741c88509013f24585",
+      "replay_file_sha256": "ab3dff9ab911ffd3d533b72911d7af4af7a6563957f06bda4fa5fdb0ca102dce"
+    },
+    "az": {
+      "profile_sha256": "f44693a374228552911a18d022dd80444671954d9a48f58c42c25eaf02c3a844",
+      "replay_file_sha256": "c0fc8066133ee2f533b85762cd74d2b81a6ccfa642244dd1581d209e76ed70bf"
+    },
+    "ca": {
+      "profile_sha256": "1db7375253b22b834edf8395b25a043be9b658934681d3a36f7ff96fc162d5ff",
+      "replay_file_sha256": "62418c0aabceffad829cc01795f05906ccb5664e32bc077b07c7b82a10fcc982"
+    },
+    "co": {
+      "profile_sha256": "ca8bb43e1d960c00cf8f667f463b0c89e403732a8b3568bdfaee28d8472da149",
+      "replay_file_sha256": "c9daaa06308a4be562f68f321b902e4f83adbb8979a0ca988f842535df64af35"
+    },
+    "ct": {
+      "profile_sha256": "0837e841b54e6f5e807ddaaf1d84b48e94f2bab865a967a6715c746f03afb122",
+      "replay_file_sha256": "708183004e23c0027ade12fd9435a7365621fbec151922693a666281c8205ca7"
+    },
+    "dc": {
+      "profile_sha256": "f4da1016fc96a37b35605b821dd311e049790c1460a1577b7328c0ccfd493a33",
+      "replay_file_sha256": "33cef4816c6b4c6e362e902856ee1e5c37de068d2b9abae517bb56f3fccf8fb9"
+    },
+    "de": {
+      "profile_sha256": "5b8d3ac737e9911671d921268c6d7268571a6f849c1710b87fa55a297f0f3c01",
+      "replay_file_sha256": "102392c51dccc0597d60a22abc40d976136ebe56912e79ce1d32cd8437e82878"
+    },
+    "fl": {
+      "profile_sha256": "473efc07a45c53747611808f6e504c18fc5ec4da983d0096bcbef33a9a1ed724",
+      "replay_file_sha256": "62ae82aa4a4b7a23dff3239770c0e1c2fc1fea0de9405de278f15a4249486ddc"
+    },
+    "ga": {
+      "profile_sha256": "235e953fb4a2519abcb5b647369cc3ccc004145a990ae3614df84803b0d87d64",
+      "replay_file_sha256": "6bce3a724a8995f6e6f64489f59e4ce7df750ea9b398ae3bbb5f3ec765c910f6"
+    },
+    "hb2185": {
+      "profile_sha256": "2f6d3c8a48b1a045ebdb9e62861e7c59094741215f438fbfa41c05114db526ee",
+      "replay_file_sha256": "4673d2ebf0471fead4ee0dd44e389298eab89d66985a784fff55ebae287cabb1"
+    },
+    "hb2186": {
+      "profile_sha256": "5647cefa617bf6f18857e266f7966cee57b43a08b24376fc98865e6158888f6a",
+      "replay_file_sha256": "6b573e4f21363f7e578f0a86dc4760d6fc2018a284a484de02632a8c64d0c040"
+    },
+    "hi": {
+      "profile_sha256": "62c20462691ad8ee83b71d08dd6c8ddf79abf3817f9d9c2e464e244c8d3b4366",
+      "replay_file_sha256": "9c2347a078054dc335914257318cf510163e8c0f9f5ee04cc45b7aae487b824c"
+    },
+    "ia": {
+      "profile_sha256": "6281911fa9d7f81c5deb828f27305ad1cb76fb102d13e58d120386e72e938665",
+      "replay_file_sha256": "2c2f42d2e6ffedbc228c7800a498c21da61b9127994cfecdc93943c38035abc0"
+    },
+    "id": {
+      "profile_sha256": "00ae8c7074f7f5b14d84de8211063b5edcf37262ef79b9a32fdc2654239e733d",
+      "replay_file_sha256": "0f2dd76fadc61bfaa5a36bb05c3683e6e8c6ac9620cf7a1f275317d23d1a1a35"
+    },
+    "il": {
+      "profile_sha256": "effa4ed7937a2dcee83930d67c49e921665ec035cf1acd906083de488b9ec5b2",
+      "replay_file_sha256": "785fc9bcc0b2619f101a3af6f5349b87fca25049df1d909bb191ca855bdb1b88"
+    },
+    "in": {
+      "profile_sha256": "0eacff865995b3b8c3b3e790aa7dfb529ce5ec133d9d6a22893f0f7b0b03a49f",
+      "replay_file_sha256": "ed5652653b06219917d1f5fc5695310be36cf7638fa067f7ca0aa2bbd27266bc"
+    },
+    "ks": {
+      "profile_sha256": "2dcb001aa5516cd77626875c1b2947ffe59d2aa2cedcf0ae78e2d0427cd85275",
+      "replay_file_sha256": "10bc4dc6e5b0e8ae0ddebe00c2c4ac038da63f0931c8dbe0bfac2b0f21f565fc"
+    },
+    "ky": {
+      "profile_sha256": "7acbd7b8fbd78fa93154a22aca960b2f6a3a5fcb469616a71beb143cb934a878",
+      "replay_file_sha256": "c8850eca244e6bfa1ddf8dd7f7d4694422448f909c43cb6eb92387b83e844900"
+    },
+    "la": {
+      "profile_sha256": "377175a2c98a91956d7a5f560e4c834bc77faf01afbfa7eb615b4fee58b11676",
+      "replay_file_sha256": "bffdf628fa27722bfa4941b05045c2d7c60c63c0ee106b74253881bf4a0c968b"
+    },
+    "ma": {
+      "profile_sha256": "a249a5336cba64bf673038a16f8b7cff7aca6fbdeef437f41c1d7bb694013faa",
+      "replay_file_sha256": "e184e8cfda06dbeecab635cea063abdc550e09e395707aa43c1b91d32a6e401e"
+    },
+    "md": {
+      "profile_sha256": "b55966d1ce36bdb20f4786487cbf20d51777e7f8a25675b538a770a9cc3dadc8",
+      "replay_file_sha256": "69cfa1616a2dc35b896ed9394e094a6442de96b0ec078eb8f56d40f7e736c38d"
+    },
+    "me": {
+      "profile_sha256": "dd3d07e1e44267dc138ab0875b9db30c6eb86eefd96fa6c05636741c36605a8d",
+      "replay_file_sha256": "c1a32f5ef19bfc3ee91cf9d9d8d9a607bed99f303f940d21ab6d3beae51ca78c"
+    },
+    "mi": {
+      "profile_sha256": "5583335e700c566695b0a0018cd509d48f6d1030e70edd9ecd4c60e25038be8d",
+      "replay_file_sha256": "b563ff3e297c9d987a3b3439aed1ae4f57747461d328ed1a6291d34c7b60a8b5"
+    },
+    "mn": {
+      "profile_sha256": "c4c901c148f858354cc7db716ef7fd693c802f1e81cf5159c38f977eb6eb1850",
+      "replay_file_sha256": "3c8ed1b501ed03bda89408f791b2b8117dc883982ffce20243dc51ee3182a136"
+    },
+    "mo": {
+      "profile_sha256": "26e4d08d8107b850c029368c25733a40e67ced6f4ced5e6b3b0ed20512aa5a63",
+      "replay_file_sha256": "8456c34587bf37b796c378ba411265f87531c0a576fd174bc3d5ceb12335f7b7"
+    },
+    "ms": {
+      "profile_sha256": "8e0dc977f8312283ae86d1234d033ac892d4983931377b38d29c594b53ee989e",
+      "replay_file_sha256": "52f40f10f7ac7efd1d5566b4008f2a3ea9524eed0cb9156b67bd723d501340ec"
+    },
+    "nc": {
+      "profile_sha256": "0a825c16fc20c76892efbfe7ab9f092af0c3bda74ef313aead38e725010e8f7b",
+      "replay_file_sha256": "c8646394c41638ceeeb430a7779225dce9fdee30a81f506ca49160acb91800e9"
+    },
+    "nd": {
+      "profile_sha256": "3eed3f60f71172156be6c847598c3931aedb8a7e2ef9aa51c798e89c66a7936c",
+      "replay_file_sha256": "4c0518f29a99dd8963b826073f9b93a641528ef83bdc564a05dab6ec77427648"
+    },
+    "ne": {
+      "profile_sha256": "e0e11ba7ef988137c54ee332af12548715daf3f9f05e73dc2abc062d6e3708ce",
+      "replay_file_sha256": "773f06f2670a6554b52b955709929e2f729aa8b122c9f1c2b3fadabe87c9420e"
+    },
+    "nh": {
+      "profile_sha256": "275d74d65e50af2205a1c5eaba7849d8651905894b1f22756d7da19f444eb866",
+      "replay_file_sha256": "696bf84a52067dcb37b2b2dc049570ba03eabdb56c4c4d825da96b998fa8c496"
+    },
+    "nj": {
+      "profile_sha256": "d72c9cda969ebec576f1ccc6a7563b2e9ebb07ce7c1d99b2fc45da9c3b853226",
+      "replay_file_sha256": "66f036bf5fc0a676e04131c35bdc82b91064a8ff179a1662eb53b644d3200e62"
+    },
+    "nm": {
+      "profile_sha256": "eec61924d7a7ef4c8af362adb77cd854018eb9880183aa6f52164e066e91179b",
+      "replay_file_sha256": "cf98d20f14547d591acae193e937d6b40abd99ace3a6cbb93a0db0a78cbad8f8"
+    },
+    "nv": {
+      "profile_sha256": "b5dddc780bf77606be617d2678e9da2559cb97486ee142751879669e4853869b",
+      "replay_file_sha256": "f0754c9416ffdf234182a013213e592b30fb444324bb9b2ffc9db64351da278e"
+    },
+    "ny": {
+      "profile_sha256": "935c0f8d371591804e396ddfe9878774bbdb9c801588b0f4675277247a7dddf6",
+      "replay_file_sha256": "935762d99e308dd5cdba5345cce02980eb4f16b03246f9fa9352dfc349148b30"
+    },
+    "oh": {
+      "profile_sha256": "67af94c7e435dd40dfadf5cd5bfa30d566194cf743a16227a9203bc23d2fd328",
+      "replay_file_sha256": "8cf6672660ab108455b268fc430f9ad8998a2110f638b80373245f20e2a127f1"
+    },
+    "ok": {
+      "profile_sha256": "0390974262d841254d120c070ceef83b3d25cd2780e66d1cf63038531e23b3f6",
+      "replay_file_sha256": "de3e441d19bc493b9cac17766f9d14af05385bec26639710bdd613b0514c77f2"
+    },
+    "or": {
+      "profile_sha256": "7aa0193a22d8b754ccb68b6ad22e63e7cf1140440de34d29de7971d20615519d",
+      "replay_file_sha256": "74b0079374c0ae7a3911d013c5de2523bb5113cc8a4a2b1ce184bfee080eb75b"
+    },
+    "pa": {
+      "profile_sha256": "cab70601ca858c83d8f676f902f1454e38651f8d1b1e3d080876ad0a72ddbea8",
+      "replay_file_sha256": "bdad822c2f236160203a711b73aec9faf3bbd57645aa24cca5d3e02e4cedceb2"
+    },
+    "ri": {
+      "profile_sha256": "aea5a887da6ca4be1bbc728c1e30fe5addcdad848d2c10a535ef20c7b671c6fd",
+      "replay_file_sha256": "3e4c9b3ec642f4113aa5b21907294d0b1ada278c6d356a114df1b1d596346ff0"
+    },
+    "sb1346": {
+      "profile_sha256": "15625ce9aef973e7ce47d2bdf761c81bf6faa50cabeb5d2655c04f6e580c86f5",
+      "replay_file_sha256": "48a5f97d537864cc3fb254353a04818ba90d51d57e1f3a1554f384cf55d0e2bc"
+    },
+    "sc": {
+      "profile_sha256": "e4ba07dcc2d6cc6b8f764a127427aeee9fd24457ce1469ed4190f67759fc21c0",
+      "replay_file_sha256": "c65211baf0f4bdef933ef3c77e5a563cc791a7ec7fa23b1b48b9873b88a4f4ff"
+    },
+    "sd": {
+      "profile_sha256": "de8e3ca43bb6e86cf05b94228d697fa545b152526d5a8546db7ca80ca2ef3477",
+      "replay_file_sha256": "9c6cc1fa505bf98b648f890274f56e88d9db8434771eed4d0039157815e7f40c"
+    },
+    "tn": {
+      "profile_sha256": "4ff26db2261261d752aa8832f37935641727d2e68a6e7e805040661ea52226ab",
+      "replay_file_sha256": "33f093a10dcc3c0b3279184e23b3ab0a2463c1e0f4d81804bd8af52f941baec9"
+    },
+    "tx": {
+      "profile_sha256": "d11ede6b578e53386d8e06b6a4f9cbb1c917e88bdcbfba75c9a429ccb831c199",
+      "replay_file_sha256": "aa8d11cb78f4b4edf0e0c634796db966cd9540894d59887778f88044c5de323d"
+    },
+    "ut": {
+      "profile_sha256": "aa43e047a45aa049454689be613449a9725df5f0ae693ac9633d66dda4a3a1ff",
+      "replay_file_sha256": "fb0a9de20a28513b3e6e5131ef8f6ef4bc68f7ff5d46d3058c8474746b8cebbe"
+    },
+    "va": {
+      "profile_sha256": "5f86acbcab0153fee7f739e10b49e7c6e6cccf5876f3f9fd50283b7c82f1f939",
+      "replay_file_sha256": "d0ea6e5abc591c2a67b4645cc5040bec7062adfaf704b8be8fd7fbaaba3194e3"
+    },
+    "vt": {
+      "profile_sha256": "6f24fa43b2b171672d7378f30f38e622cfc26c66ca029b12789f0e7414c816df",
+      "replay_file_sha256": "ee1cedb1aa6427fe2f9a269e4a46b96673480da61aa52ee1468429916b7e73da"
+    },
+    "wa": {
+      "profile_sha256": "fa9c8f0f2b261eba1631633348aa60e06d3e6c98aee35a5da1600b21784a31e3",
+      "replay_file_sha256": "6fe25a10108501dde704700e0d5c0ddc269f36d89202f94a7c14b0d7db63563a"
+    },
+    "wi": {
+      "profile_sha256": "64f1ffac216e49fed87fe56bf5044affa9d1d675eba377825e4dc044f1009ac6",
+      "replay_file_sha256": "f92bcd63894c63ef2ca555f576807193d2f8d096e25a11ad357149075824e953"
+    },
+    "wv": {
+      "profile_sha256": "057d298b669bec1a6bd27e00d7a77a7679764d410efaf95c81c15d1289b2976c",
+      "replay_file_sha256": "f2d9133b00a615032eba68210f1d8503abcc9d25fbea0e2382554a920c0aed6f"
+    },
+    "wy": {
+      "profile_sha256": "9f28988b1ca2cab96f974f9dcbc0b4e1e6270c332cc25e65fce88320c96e4270",
+      "replay_file_sha256": "90ef7e63ceff9faddcf722ca5e0a349f94aa8f959a2e490c6bc994f240959e97"
+    }
+  },
+  "verified_tables": 29
+}

@@ -14,12 +14,18 @@ const levels = { T1: "Statewide parcel and zoning maps", T2: "Statewide parcel o
   T3: "Some counties publish parcel data. There is no statewide map", T4: "National inputs and statewide averages" };
 const keys = Object.keys(label) as (keyof typeof label)[];
 type Triplet = [number, number, number];
+type LocalHistory = {
+  retained: number; reference: number; trend: number; lastYear: number; inside: number; low: number;
+  rows: { state: string; cutoff: number; p50: number; actual: number; lastYear: number }[];
+};
 type Region = {
+  history?: LocalHistory;
   abbr: string; name: string; tier: keyof typeof levels; counties: number; districts: number;
-  official: string; run_id: string; fixed: string;
+  replayed: number; official: string; run_id: string; fixed: string;
   q: Partial<Record<keyof typeof label, Triplet>> & {baseline: Triplet};
 };
-type National = { proposals: {bill: string; run: string; q: Triplet}[]; states: Region[]; benchmarks: number; county_ids: number; districts: number;
+type National = { full_quantiles: number;
+  consistency: {unchanged_current_law: number; counties_unchanged: number; local_values_bounded: number}; proposals: {bill: string; run: string; q: Triplet}[]; states: Region[]; benchmarks: number; county_ids: number; districts: number;
   matches: { state: number; county: number; district: number }; years: number[] };
 type Checks = TrendData & { version: number; national: National; fees: { model_code_sha256: string } };
 
@@ -27,10 +33,24 @@ function read(value: unknown, model: string) {
   const f = value as Checks;
   const states = f.national.states;
   const ids = new Set(states.map(r => r.abbr));
-  if (f.version !== 1 || f.fees.model_code_sha256 !== model || f.national.years.join() !== "2027,2028,2029,2030,2031"
+  if (f.version !== 2 || f.fees.model_code_sha256 !== model || f.national.years.join() !== "2027,2028,2029,2030,2031"
     || states.length !== 50 || ids.size !== 50 || ids.has("MT") || !ids.has("PA") || !ids.has("DC")
     || f.fees.evidence_limit.eligible_episodes !== 0 || f.trend.rows.length !== 18) throw Error("Different release");
+  if (f.national.full_quantiles !== 204661 || states.some(r => !Number.isSafeInteger(r.replayed) || r.replayed <= 0)
+    || states.reduce((v,r) => v + r.replayed, 0) !== 180977) throw Error("Incomplete comparison");
+  if (f.study.summary.all.jurisdictions !== 47 || f.study.summary.all.n !== 282) throw Error("Different history");
+  for (const key of ["all","endpoints","intact","beyondPrior"] as const) {
+    const g = f.study.summary[key];
+    if (g.n !== g.above + g.below + g.inside || g.n !== g.p50.low + g.p50.high + g.p50.tied ||
+      [g.p50,g.lastYear,g.mean3,g.mean5].some(m => !Number.isFinite(m.wapePct) ||
+      !Number.isFinite(m.equalStateWapePct))) throw Error("Invalid historical comparison");
+  }
   for (const r of states) {
+    const h = r.history;
+    if (["NC", "MI", "WA"].includes(r.abbr) ? !!h : (!h || ![h.trend, h.lastYear].every(Number.isFinite)
+      || h.retained <= 0 || h.retained > h.reference || h.rows.length !== 6
+      || h.rows.some((w, i) => w.cutoff !== 2014+i || w.state !== r.abbr ||
+        ![w.p50, w.actual, w.lastYear].every(Number.isFinite)))) throw Error("Wrong historical panel");
     if (!r.q.baseline || !levels[r.tier]) throw Error("Missing reference");
     for (const k of keys) {
       const needed = k === "fees_documented" ? ["PA","TX"].includes(r.abbr) :
@@ -81,6 +101,25 @@ function exportStates(data: National) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
+function LocalComparison({ region }: { region: Region }) {
+  const h = region.history;
+  if (!h) return <p className="ee-note">{region.name} was outside the historical trend study. The forecasts above have no local comparison here.</p>;
+  return <details data-src="tools/baseline_replay/national-windows.json">
+    <summary>How did the trend perform in {region.name}?</summary>
+    {h.retained < h.reference && <p><strong>Partial coverage.</strong> This comparison covers {h.retained} of {h.reference} county identifiers in {region.name}. Counties with incomplete records are left out.</p>}
+    <p>Across six overlapping periods, the trend’s total absolute error was <strong>{h.trend.toFixed(2)}%</strong> of actual permits. Repeating the previous year’s pace gave <strong>{h.lastYear.toFixed(2)}%</strong>. Lower is better. The median ran low in {h.low} periods. The raw range contained {h.inside} of the six totals.</p>
+    <table>
+      <caption>{region.name} · {h.retained} of {h.reference} county identifiers · Five-year permits</caption>
+      <thead><tr><th scope="col">Years</th><th scope="col">Trend median</th><th scope="col">Repeat last year</th><th scope="col">Observed</th></tr></thead>
+      <tbody>{h.rows.map(row => <tr key={row.cutoff}>
+        <th scope="row">{row.cutoff + 2} to {row.cutoff + 6}</th><td>{n(Math.round(row.p50))}</td>
+        <td>{n(row.lastYear)}</td><td>{n(row.actual)}</td>
+      </tr>)}</tbody>
+    </table>
+    <p className="ee-note">Each forecast uses data through two years before the first year shown. The trend uses revised history and omits calibration and law changes. These errors measure how well the trend tracked total permits. They cannot tell us how many permits a reform caused. <a href="#current-model">Compare areas and methods</a>.</p>
+  </details>;
+}
+
 function NationalResults({ data }: { data: National }) {
   const [state, pick] = useState("PA");
   const r = data.states.find(s => s.abbr === state)!;
@@ -128,14 +167,16 @@ function NationalResults({ data }: { data: National }) {
         <p>{levels[r.tier]}. Coverage can vary within a state.</p>
         <p>Accessory home and missing middle estimates may run high. Parking and transit effects lack direct tests. Fee estimates fell short of a research benchmark.</p>
         <h3>Can the result be traced?</h3>
-        <p>The saved figures from the website and the original state command match. The current-law range matches the forecast recorded on {fixed}. Its five-year outcome is due for review in June 2032.</p>
+        <p>A rerun with the original inputs matched all <strong>{n(r.replayed)} five-year values</strong> in the original command for {r.name}. The current-law range matches the forecast recorded on {fixed}. Its five-year outcome is due for review in June 2032.</p>
         <dl><div><dt>Website run</dt><dd>{r.run_id}</dd></div><div><dt>State run</dt><dd>{r.official}</dd></div></dl>
       </aside>
     </div>
     <p className="ee-baseline"><strong>49 states and DC.</strong> {data.benchmarks} of 250 benchmark estimates are available. Montana is outside coverage. Colorado and Ohio lack transit results. <button type="button" className="ee-save" onClick={() => exportStates(data)}>Download state estimates (CSV)</button></p>
+    <LocalComparison region={r} />
     <details><summary>What did the national check verify?</summary>
-      <p>Rebuilding the published tables matched {n(m.state + m.county + m.district)} saved values across state results, {n(data.county_ids)} county IDs and {n(data.districts)} state legislative districts. Some counties are missing. Four IDs ending in 000 need a geographic crosswalk.</p>
-      <p>Use <code>make national-tables</code> to rebuild all three levels. Repeating the original simulations requires the release inputs. Matching the saved numbers cannot establish forecast accuracy. <a href="#verify">See the replication steps</a>.</p>
+      <p>Rerunning 50 state and DC commands plus three Pennsylvania bills matched {n(data.full_quantiles)} five-year values. Some recur across commands. We checked {n(m.state + m.county + m.district)} published values across state results, {n(data.county_ids)} county IDs and {n(data.districts)} state legislative districts. Some counties are missing. Four IDs ending in 000 need a geographic crosswalk.</p>
+      <p>The same current-law forecast underlies all three Pennsylvania proposals. All {n(data.consistency.unchanged_current_law)} checks agreed. The two accessory home proposals give the same reported values in {data.consistency.counties_unchanged} counties. Only Allegheny and Philadelphia differ. <a href="#city-coverage">Check the city comparison</a>.</p>
+      <p>Use <code>make national-tables</code> to rebuild all three levels. To repeat the simulations, <code>make verify-release</code> needs the original archive. The match establishes reproducibility under those inputs. Forecast accuracy needs a separate test. <a href="#verify">See the replication steps</a>.</p>
     </details>
   </>;
 }

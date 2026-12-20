@@ -38,8 +38,6 @@ const offset = v("horizon_start_year") - last;
 const draws = v("draws"), seed = v("seed");
 const scratch = process.env.GLASSBOX_REHEARSAL;
 const processed = scratch ? resolve(scratch,"data/processed") : "data/processed";
-const book = json(processed + "/provenance.json");
-assert.equal(book.mode, "fixtures", "Run only on the offline fixture build");
 assert.deepEqual([fit,start,offset,horizon,draws,seed],[15,3,2,5,5000,20261014]);
 assert.equal(v("range_model_d336"),0);
 assert.equal(v("range_model_e200"),0);
@@ -52,6 +50,8 @@ for (const name of ["assumptions/baseline.yaml","assumptions/scenarios.yaml","cl
   hashes[name] = sha(bytes(name));
 }
 async function read(table, columns) {
+  const book = json(processed + "/provenance.json");
+  assert.equal(book.mode, "fixtures", "Run only on the offline fixture build");
   const file = processed + "/" + table + ".parquet";
   const source = book.sources.find(r => r.table === table);
   assert.ok(source?.files?.length && source.files.every(f => f.fixture), "Expected fixture table " + table);
@@ -83,8 +83,10 @@ export async function histories() {
 }
 
 // Refuse to shrink a comparison panel on account of missing reporting.
-function panel(rows, state, from, through) {
-  const [id,n] = states[state];
+function panel(rows, state, from, through, geography) {
+  // The national diagnostic passes one reviewed state and its stable county count.
+  const [id,n] = geography ?? states[state];
+  assert.ok(/^\d{2}$/.test(id) && !["26","30","37","53"].includes(id), "Unapproved geography");
   const subset = rows.filter(r => r.geoid.startsWith(id) && r.year >= from && r.year <= through);
   const ids = [...new Set(subset.map(r => r.geoid))].sort();
   assert.equal(ids.length, n, "Unexpected county count");
@@ -107,7 +109,7 @@ const p = drawParameters([scenarios], ["share_penciling_now","yield_dispersion",
 export function simulate(data, state, cutoff, rangeErrors) {
   assert.ok(Number.isInteger(cutoff) && cutoff >= first+fit-1 && cutoff <= last);
   assert.ok(!rangeErrors || cutoff === last, "Contemporary pool refused in historical run");
-  const {ids,subset} = panel(data.permits,state,cutoff-fit+1,cutoff);
+  const {ids,subset} = panel(data.permits,state,cutoff-fit+1,cutoff,data.geography);
   const {input,excluded} = alignCounties(subset.map(r => ({...r,name:r.geoid})),fit);
   assert.deepEqual(excluded,[]);
   assert.deepEqual(input.years,years(cutoff-fit+1,cutoff));
@@ -146,9 +148,9 @@ export function simulate(data, state, cutoff, rangeErrors) {
     mean5:trailing(5), quantiles:quantiles(result.stateTotalDraws)};
 }
 
-export function score(forecast,permits) {
+export function score(forecast,permits,geography) {
   const {ids,quantiles:unused,...row} = forecast;
-  const {subset,ids:actualIds} = panel(permits,row.state,row.reported[0],row.reported.at(-1));
+  const {subset,ids:actualIds} = panel(permits,row.state,row.reported[0],row.reported.at(-1),geography);
   assert.deepEqual(actualIds,ids,"Target counties differ from training counties");
   const actual = total(subset.map(r => r.units));
   return {...row, actual, inclusion:actual < row.p10 ? "below" : actual > row.p90 ? "above" : "inside"};

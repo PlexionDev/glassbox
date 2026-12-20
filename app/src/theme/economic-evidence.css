@@ -101,3 +101,5 @@
   .ee .ee-ranges td:last-child { min-width: 5.4em; }
 }
 .ee .ee-save { cursor: pointer; background: none; border: none; font: inherit; padding: 4px 0; color: var(--atlas-teal); text-decoration: underline; text-underline-offset: 3px; }
+.ee .ee-choose select { max-width: 100%; min-width: 0; }
+.ee [data-src="tools/baseline_replay/national-summary.json"] { border-bottom: 1px solid var(--atlas-rule); padding-bottom: 10px; margin-bottom: 12px; }

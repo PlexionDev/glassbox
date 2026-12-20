@@ -10,9 +10,9 @@ This README follows the structure of the [Social Science Data Editors' template 
 
 ## Check the release
 
-From the repository root, run `make national-tables check-current` with Python 3.11 or later. This [rebuilds the published tables](docs/REBUILD_PUBLICATION.md) for 49 states and DC from saved results and ties each current-law range to its dated forecast. The [original simulations](docs/REPLAY_NATIONAL.md) need a separate snapshot that is unavailable in a public clone.
+Run `make review-kit` to build and test a portable ZIP with the published tables, historical comparison data and a standalone verifier. Run `make national-tables check-current` with Python 3.11 or later to [rebuild the published tables](docs/REBUILD_PUBLICATION.md) for 49 states and DC. It checks the saved distributions, the dated forecasts and the recorded comparison. After setup, `make validate-current` creates fresh sample runs and checks the fee response. The [original simulation check](docs/REPLAY_NATIONAL.md) uses `make verify-release` and requires a separate original input archive. The prepared original-input rerun matched all [204,661 five-year values](tools/evidence/national_replay.json) across 53 commands. A fresh checkout does not contain that archive.
 
-After setup, `make validate-current` creates fresh sample runs, checks the fee calculation and replays the [trend over historical periods](tools/baseline_replay/README.md). The state totals cannot tell us how many homes a reform caused. See [replication limits and commands](docs/REPLICATION.md). Open the Methods page and choose Current model or National results.
+**How did the trend perform?** Across [282 historical comparisons](tools/baseline_replay/NATIONAL.md), repeating the last year's pace gave 19.72% error against 21.82% for the trend before calibration and law adjustments. Both figures weight by permit volume. The periods overlap, the history includes revisions and 23 jurisdictions have only partial coverage. These totals cannot tell us what a bill caused. Open Evidence and choose Current model for comparisons or National results to inspect one state. See [reproduction limits and commands](docs/REPLICATION.md).
 
 ## Overview
 

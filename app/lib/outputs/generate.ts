@@ -1012,13 +1012,26 @@ function aduMemo(c: Ctx): boolean {
 function staffQuestions(c: Ctx): Block[] {
   const exhibit = c.b.economic;
   if (exhibit && aduMemo(c)) {
+    const cityIndex = c.v.geo.kind === "county"
+      ? exhibit.reach.cities.findIndex(row => row.geoid === c.v.geo.id) : -1;
+    const city = exhibit.reach.cities[cityIndex];
+    const local = (i: number) => c.r.n("economic", `/reach/cities/${cityIndex}/paired/${i}`, "int");
+    const localQuestion: Seg[][] = city ? [[
+      `What would covering ${city.city} change here? With the approval deadline off, we compare the same simulated futures with and without both cities. The median increase in ${city.county} is `,
+      local(1), " ADU permits over five years (", local(0), " to ", local(2), " ", RANGE_CHANCE, "). ",
+      `The House estimate already includes ${city.city}. The Senate estimate excludes it. Ask counsel whether home rule changes that reading.`,
+    ]] : [];
+    const statewide = city ? "What changes statewide? Covering both cities in those same simulations adds a median of "
+      : "What if both cities are covered? With the approval deadline off, including Philadelphia and Pittsburgh adds a median of ";
     const count = (i: number) => c.r.n("economic", `/reach/all_types/paired/${i}`, "int");
     const family = exhibit.by_family.findIndex(row => row.label === "ADU");
     const record = (key: string) => c.r.n("economic", `/by_family/${family}/${key}`, "int");
     return [h2("Questions staff may hear"), { b: "list", items: [
-      ["What if both cities are covered? With the approval deadline off, including Philadelphia and Pittsburgh adds a median of ", count(1),
+      ...localQuestion,
+      [statewide, count(1),
         " ADU permits statewide over five years (", count(0), " to ", count(2), " ", RANGE_CHANCE,
-        "). Subtracting the bills’ medians cannot isolate this effect. The effect with the deadline in both cities is unknown."],
+        city ? "). The model excludes both cities when the Senate deadline applies. Its effect there is unknown."
+          : "). Subtracting the bills’ medians cannot isolate this effect. The effect with the deadline in both cities is unknown."],
       ["How reliable is the estimate? In ", record("wins"), " of ", record("n"),
         " earlier ADU cases, the reform forecast scored better than assuming no effect. These tests predate this model version."],
       ["Who benefits? Permits alone cannot tell us who will occupy or afford a home."],

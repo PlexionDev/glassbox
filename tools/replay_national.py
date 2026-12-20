@@ -24,6 +24,7 @@ import tarfile
 import tempfile
 import time
 import zlib
+from typing import NamedTuple
 
 # Independent of the supplied snapshot and of 'make archive', which rewrites the record.
 PINNED = {
@@ -42,6 +43,19 @@ CLI = "686355afbe404550a99f675a110d51ca2d85375ebf87455db7a7612429abeb34"
 ASSUMPTIONS = "87ac16392bacbf1fd6e74c3d34cb5973eb733e4f8846f14e46cc1e7c5d60d986"
 EXTRACTS = "d225a352d4932daa556f4b93c80ca75fd5f783eb274f8ea60e5c4d9fb20bec2e"
 GAPS = {"CO", "OH"}
+PA_BLOCK_FILE = "data/frozen/census_cousub_reach/block_cousub_pa.parquet"
+PA_BLOCK_HASH = "41987b3e07ba74d886d1e640accbc6a76fbaf9115ff4ba42cbb6cec4749e2977"
+DISTRICT_HASH = "50596918bb1c18ef53f399adacd084cb68fe02a9729a53349cd694097da61406"
+
+# Only this pre-publication package has different explanatory text. Pin both
+# files before accepting either difference, and compare every other field.
+ORIGINAL_COMMIT = "349526e09146eec437a442db769473eb27bd4cb3"
+ORIGINAL_MANIFEST = "c0a3114c080f7701ae3f516e1a41db722aa81512163c2e7569a6f88570955a8d"
+ORIGINAL_SUMS = "7b7e129b14d23612dab9cd645a97cb0f96d2eefe0da216480d6dcb9f38ac0ce5"
+ORIGINAL_TEXT = {
+    "why_sealed": "It is part of the locked test set, which is sealed until its one scoring and is not published (Paul's ruling). Publishing the names would let anyone, the team included, see which counties the held-back test uses.",
+    "effect": "Every published state run reads it to leave those counties out of the ADU calibration. Without it a run stops with a message naming this input; with it, every other input comes from the archive and the run is fully offline.",
+}
 ERRORS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError,
           ImportError, tarfile.TarError, EOFError, zlib.error, subprocess.SubprocessError)
 
@@ -202,6 +216,24 @@ def unpack(source, dest, rec):
     require(seen == set(allowed), "Incomplete archive")
 
 
+def check_archive_manifest(dest, rec):
+    meta = read(dest / "MANIFEST.json")
+    commit = meta.pop("source_commit")
+    require(commit is None or re.fullmatch("[a-f0-9]{40}", commit), "Invalid source_commit")
+    require(meta.pop("rebuild"), "Archive rebuild instructions missing")
+    manifest_hash = digest(dest / "MANIFEST.json")
+    sums_hash = digest(dest / "SHA256SUMS")
+    differences = []
+    if commit == ORIGINAL_COMMIT or meta != rec:
+        expected = rec | {"sealed_input": rec["sealed_input"] | ORIGINAL_TEXT}
+        require(commit == ORIGINAL_COMMIT and manifest_hash == ORIGINAL_MANIFEST
+                and sums_hash == ORIGINAL_SUMS and meta == expected,
+                "Archive manifest differs from release or original package")
+        differences = ["sealed_input." + key for key in ORIGINAL_TEXT]
+    return dict(archive_source_commit=commit, archive_manifest_sha256=manifest_hash,
+                sha256sums_sha256=sums_hash, archive_text_differences=differences)
+
+
 def stage_archive(source, dest, rec, archive, summary):
     allowed = members(rec)
     if source.is_file():
@@ -211,8 +243,10 @@ def stage_archive(source, dest, rec, archive, summary):
         # Check inventory before reading contents. Never follow archive links.
         for p in source.rglob("*"):
             require(not p.is_symlink(), "Links are forbidden in the archive")
-            if not p.is_dir():
-                name = p.relative_to(source).as_posix()
+            name = p.relative_to(source).as_posix()
+            if p.is_dir():
+                require(any(f.startswith(name + "/") for f in allowed), "Unexpected archive directory")
+            else:
                 check_size(name, regular(p).stat().st_size, allowed)
         for name in allowed:
             target = dest / name
@@ -226,17 +260,13 @@ def stage_archive(source, dest, rec, archive, summary):
         coverage.add(name)
         require(digest(dest / name) == sha, f"SHA256SUMS mismatch for {name}")
     require(coverage == allowed.keys() - {"SHA256SUMS"}, "Incomplete checksum coverage")
-    meta = read(dest / "MANIFEST.json")
-    commit = meta.pop("source_commit")
-    require(commit is None or re.fullmatch("[a-f0-9]{40}", commit), "Invalid source_commit")
-    require(meta.pop("rebuild") and meta == rec, "Archive manifest differs from release")
+    identity = check_archive_manifest(dest, rec)
     for s in rec["states"]:
         file = dest / "published/quantiles" / f"{s['abbr'].lower()}.json"
         require(digest(file) == s["quantile_file_sha256"], "Archive quantiles differ from release")
     require(digest(dest / rec["csv"]["file"]) == rec["csv"]["sha256"], "Archive scenario CSV differs")
     require(not archive.verify(dest, quiet=True), "Repository archive verification failed")
-    summary.update(archive_source_commit=commit, checked_archive_files=len(coverage),
-                   sha256sums_sha256=digest(dest / "SHA256SUMS"))
+    summary.update(identity, checked_archive_files=len(coverage))
 
 
 def check_tables(source, dest, rec, summary):
@@ -264,6 +294,24 @@ def check_tables(source, dest, rec, summary):
     require(stats["verified"] == len(details), f"Original processed snapshot incomplete or changed ({dict(stats)})")
     prov = read(dest / "provenance.json")
     require(prov["mode"] == "mixed" and prov["sources"], "Expected published mixed-mode provenance")
+
+
+def district_inputs(root, rec):
+    """Check the independent checkout inputs after the 29 processed files.
+
+    stationAreaShares silently falls back to tracts without the PA block map.
+    The run ID alone cannot distinguish that change in allocation.
+    """
+    states = rec["states"]
+    require(len({s["fips"] for s in states}) == len(states) == 50
+            and all(re.fullmatch(r"[0-9]{2}", s["fips"]) and s["fips"] != "30"
+                    and s["abbr"] != "MT" for s in states), "Invalid publication roster")
+    block = regular(root / PA_BLOCK_FILE)
+    require(digest(block) == PA_BLOCK_HASH, "PA block-to-municipality crosswalk differs")
+    paths = [block, root / "validation/district_allocation_e181.json"]
+    paths.extend(root / "validation/district_allocation_e181" / (s["fips"] + ".json") for s in states)
+    require(fingerprint(root, sorted(paths), names=True) == DISTRICT_HASH, "District allocation inputs differ")
+    return dict(files=len(paths), inputs_sha256=DISTRICT_HASH, pa_block_sha256=PA_BLOCK_HASH)
 
 
 def check_gaps(doc, abbr):
@@ -340,7 +388,100 @@ def runtime(root, work):
     return version
 
 
-def run_state(plan, work, out, quant):
+class RetrySource(NamedTuple):
+    directory: Path
+    rows: dict
+    status: str
+    legacy: bool
+    summary_hash: str
+
+
+def retry_source(previous, summary):
+    """Validate prior evidence against the fresh preflight. Never trust a saved verdict alone."""
+    info = {}
+    summary.setdefault("retry_sources", []).append(info)
+    try:
+        raw = regular(previous / "summary.json").read_bytes()
+        old = json.loads(raw, object_pairs_hook=unique)
+        info["summary_sha256"] = hashlib.sha256(raw).hexdigest()
+        rows = unique((r["state"], r) for r in old["states"])
+        if old["mode"] == "single-state confirmation":
+            require(old["status"] == "passed" and set(rows) == {"PA"}
+                    and old["block_file_sha256"] == PA_BLOCK_HASH
+                    and old["archive_manifest_sha256"] == ORIGINAL_MANIFEST
+                    and old["sha256sums_sha256"] == ORIGINAL_SUMS
+                    and old["archive_source_commit"] == ORIGINAL_COMMIT,
+                    "Incompatible Pennsylvania confirmation")
+        else:
+            require(old["mode"] == "replay" and old["status"] in ("running", "failed", "passed"),
+                    "Not a prior model replay")
+        require(old["release"] == summary["release"] and old["tables"] == summary["tables"]
+                and old["table_counts"] == summary["table_counts"] == {"verified": 29},
+                "Previous release or verified tables differ")
+        legacy = "district_inputs" not in old
+        require(legacy or old["district_inputs"] == summary["district_inputs"],
+                "Previous district input fingerprints differ")
+        info.update(mode=old["mode"], legacy_receipts=legacy)
+        return RetrySource(previous, rows, old["status"], legacy, info["summary_sha256"])
+    except ERRORS as exc:
+        info["rejected"] = str(exc)
+        return None
+
+
+def verify_output(target, plan, quant):
+    """Read the completed files, including the profile generated by the production CLI."""
+    fips = plan[0]["fips"]
+    file = regular(target / f"run_{fips}.json")
+    stats = regular(target / f"profile_{fips}.json")
+    profile = read(stats)
+    def nonnegative(x):
+        return type(x) is int and x >= 0
+
+    phases, timings = profile["phases"], profile["scenario_ms"]
+    require(profile["sensitivity_draws"] == 1000 and phases and phases[0]["phase"] == "load data"
+            and phases[-1]["phase"] == "assemble and write output"
+            and all(p["phase"] and nonnegative(p["ms"]) and nonnegative(p["heap_mb"]) for p in phases)
+            and timings and all(nonnegative(ms) for ms in timings.values())
+            and all(nonnegative(profile[k]) and profile[k] > 0 for k in ("total_ms", "peak_rss_mb"))
+            and "live_cache" not in profile, "Incomplete production profile")
+    return compare(read(file), profile, plan, quant) | {
+        "replay_file_sha256": digest(file), "profile_sha256": digest(stats)}
+
+
+def reuse_state(retry, target, row, plan, quant):
+    """Copy and recheck in private storage. Invalid candidates leave no files for a new run."""
+    source = retry.directory / target.name
+    receipt = regular(source / "receipt.json").read_bytes()
+    old = json.loads(receipt, object_pairs_hook=unique)
+    require(old["status"] == "passed" and not old.get("error")
+            and all(old[k] == value for k, value in row.items()), "Missing or incompatible prior pass")
+    # A stopped parallel run may have written a state receipt before the summary was updated.
+    listed = retry.rows.get(row["state"])
+    require((listed is None and retry.status == "running")
+            or listed == {k: v for k, v in old.items() if k != "differences"},
+            "Previous state receipt disagrees with summary")
+    # Only the first receipt format omitted the profile digest and the reuse marker.
+    early = retry.legacy and "profile_sha256" not in old and "reused" not in old
+    with tempfile.TemporaryDirectory(dir=target) as temp:
+        staged = Path(temp)
+        for key, prefix in (("replay_file_sha256", "run"), ("profile_sha256", "profile")):
+            name = f"{prefix}_{plan[0]['fips']}.json"
+            shutil.copyfile(regular(source / name), staged / name)
+            if early and key == "profile_sha256":
+                continue  # Earlier receipts recorded only the full run hash. Validate the profile below.
+            require(digest(staged / name) == old[key], f"Previous {prefix} SHA-256 mismatch")
+        fresh = verify_output(staged, plan, quant)
+        require(fresh["status"] == "passed" and all(old[key] == value for key, value in fresh.items()
+                if not (early and key == "profile_sha256")),
+                "Previous result failed fresh comparison")
+        for item in staged.iterdir():
+            item.replace(target / item.name)
+    (target / "run.log").write_text("Reused after fresh input, file, profile and quantile checks.\n")
+    return fresh | {"previous_receipt_sha256": hashlib.sha256(receipt).hexdigest(),
+                    "previous_summary_sha256": retry.summary_hash, "reused": True}
+
+
+def run_state(plan, work, out, quant, retries=()):
     s, q, _ = plan
     code = s["abbr"].lower()
     target = out / code
@@ -349,15 +490,26 @@ def run_state(plan, work, out, quant):
     row = dict(state=s["abbr"], published_run_id=s["run_id"], published_command=s["model_command"],
                reference_sha256=s["quantile_file_sha256"], published_file_sha256=q["run"]["full_run_sha256"])
     started = time.monotonic()
-    try:
-        with (target / "run.log").open("wb") as log:
-            result = subprocess.run(argv, cwd=work, env=environment(), stdout=log, stderr=subprocess.STDOUT)
-        require(result.returncode == 0, f"Model exit {result.returncode}. See {code}/run.log")
-        file = regular(target / f"run_{s['fips']}.json")
-        profile = read(regular(target / f"profile_{s['fips']}.json"))
-        row.update(compare(read(file), profile, plan, quant), replay_file_sha256=digest(file))
-    except ERRORS as exc:
-        row.update(status="failed", error=str(exc))
+    rejected = []
+    for retry in retries:
+        if row["state"] not in retry.rows and retry.status != "running":
+            continue
+        try:
+            row.update(reuse_state(retry, target, row, plan, quant))
+            break
+        except ERRORS as exc:
+            rejected.append(str(exc))
+    if not row.get("reused"):
+        row["reused"] = False
+        if rejected:
+            row["retry_rejected"] = rejected
+        try:
+            with (target / "run.log").open("wb") as log:
+                result = subprocess.run(argv, cwd=work, env=environment(), stdout=log, stderr=subprocess.STDOUT)
+            require(result.returncode == 0, f"Model exit {result.returncode}. See {code}/run.log")
+            row.update(verify_output(target, plan, quant))
+        except ERRORS as exc:
+            row.update(status="failed", error=str(exc))
     row["seconds"] = round(time.monotonic() - started, 2)
     write(target / "receipt.json", row)
     print(f"{code.upper()} {row['status']}", flush=True)
@@ -372,9 +524,14 @@ def main(argv=None):
     choice.add_argument("--processed", type=Path, help="Original data/processed directory")
     parser.add_argument("--preflight-only", action="store_true", help="Verify inputs without running any state")
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    parser.add_argument("--retry-from", type=Path, action="append", default=[],
+                        help="Earlier replay directory. Repeat in preference order. Only verified states qualify")
     parser.add_argument("--out", required=True, type=Path, help="New, unused receipt directory")
     args = parser.parse_args(argv)
     root, out = args.repo.resolve(), args.out.resolve()
+    previous = [p.resolve() for p in args.retry_from]
+    if any(out.is_relative_to(p) or p.is_relative_to(out) or args.preflight_only for p in previous):
+        parser.error("--retry-from needs a full replay and a separate new output directory")
     source = (args.archive or args.processed).resolve()
     if out.is_relative_to(source) or source.is_relative_to(out):
         parser.error("Keep the receipt directory separate from the inputs")
@@ -396,17 +553,22 @@ def main(argv=None):
             if args.archive:
                 stage_archive(source, work, rec, archive, summary)
             check_tables(tables if args.archive else source, tables, rec, summary)
+            summary["district_inputs"] = district_inputs(root, rec)
             summary["node"] = runtime(root, work)
+            retries = [r for p in previous if (r := retry_source(p, summary)) is not None]
             summary["status"] = "inputs_verified" if args.preflight_only else "running"
             write(out / "summary.json", summary)
             if not args.preflight_only:
                 with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                    for row in pool.map(lambda p: run_state(p, work, out, quant), plan):
+                    for row in pool.map(lambda p: run_state(p, work, out, quant, retries), plan):
                         summary["states"].append(row)
                         write(out / "summary.json", summary)
                 summary["status"] = "failed"
                 check_source(root)
                 check_tables(tables, tables, rec, summary)
+                require(district_inputs(root, rec) == summary["district_inputs"], "District inputs changed")
+                summary["reused_states"] = sum(r["reused"] for r in summary["states"])
+                summary["new_state_attempts"] = len(summary["states"]) - summary["reused_states"]
                 stats = Counter()
                 for row in summary["states"]:
                     stats.update(row.get("quantiles", {}))

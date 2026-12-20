@@ -1,4 +1,5 @@
 /** Display the stored permit replay and fee response check. Neither reestimates policy effects. */
+import { TrendComparison, type History } from "./TrendComparison.tsx";
 import { useState } from "react";
 
 const places = { PA: "Pennsylvania", NH: "New Hampshire", RI: "Rhode Island" } as const;
@@ -18,6 +19,7 @@ type FeeState = {
   published_statewide: { baseline: Band; fee_benchmark: Band; fee_companion_documented_fees?: Band };
 };
 export type TrendData = {
+  study: History;
   trend: {
     rows: Window[];
     summary: Record<State | "PA_NH" | "PA_NH_endpoints", Scores>;
@@ -95,8 +97,9 @@ export function TrendReview({ f }: { f: TrendData }) {
   const ends = summary.PA_NH_endpoints;
   const limit = f.fees.evidence_limit;
   return <>
+    <TrendComparison study={f.study} />
     <div className="ee-flex">
-      <h2>How close was the permit trend?</h2>
+      <h2>Inspect the three sample states</h2>
       <div role="group" aria-label="State for permit and fee comparisons" className="ee-toggle">
         {(Object.keys(places) as State[]).map(k =>
           <button type="button" key={k} aria-pressed={k === state} aria-label={k + " · " + places[k]} onClick={() => choose(k)}>{k}</button>)}
@@ -118,7 +121,7 @@ export function TrendReview({ f }: { f: TrendData }) {
       </div>
       <WindowDetail name={places[state]} r={selected} />
     </div>
-    <p className="ee-baseline"><strong>The comparison reverses when periods do not overlap.</strong> Across Pennsylvania and New Hampshire, the trend had less error than repeating the last year ({error(pooled.p50)} versus {error(pooled.lastYear)}). Adjacent periods share four years. Using only the first and last periods, repeating the last year had less error ({error(ends.lastYear)} versus {error(ends.p50)}).</p>
+    <p className="ee-baseline"><strong>The smaller sample tells a different story.</strong> Across Pennsylvania and New Hampshire, the trend had less error than repeating the last year ({error(pooled.p50)} versus {error(pooled.lastYear)}). Adjacent periods share four years. Using only the first and last periods, repeating the last year had less error ({error(ends.lastYear)} versus {error(ends.p50)}).</p>
     <p className="ee-note"><strong>{limit.eligible_episodes} new policy cases qualified.</strong> Testing the current model requires at least {limit.minimum.held_out_episodes} unused cases. These historical totals cannot isolate the effect of a reform.</p>
     <details>
       <summary>Why the published ranges can differ</summary>

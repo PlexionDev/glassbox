@@ -120,7 +120,7 @@ function CityCoverage({ r }: { r: Exhibit["reach"] }) {
       <div className="ee-kicker">The legal question</div>
       <h3>Does home rule change the bill’s reach?</h3>
       <p>Both proposals expired. Glassbox reads HB 2186 as covering both cities and SB 1346 as excluding them. Ask counsel to check that reading.</p>
-      <p>All {r.spread.included_failed} attempts to include the cities with the Senate clock failed. The effect of extending that deadline to the cities remains unknown.</p>
+      <p>The model requires both cities to be excluded when the Senate deadline is on. It rejected all {r.spread.included_failed} attempts to include them before simulation. The effect inside the cities remains unknown.</p>
       <p>Outside the cities, the separate {r.clock.days}-day deadline for detached ADUs gives {n(r.clock.excluded[1]!)} additional permits, with a range of {range(r.clock.excluded)}. Do not add it to the city comparison.</p>
     </aside></div>
     <details><summary>Why subtract matched simulations?</summary>
@@ -200,16 +200,22 @@ function Replication({ f }: { f: Exhibit }) {
       <p>Recalculate the historical scores, check the paired city comparison and match published statewide and district ranges to their recorded sources. A mismatch stops the check.</p>
       <h3>Rebuild from the small sample inputs</h3>
       <code>make setup &amp;&amp; make replay</code>
-      <p>Rerun Pennsylvania and New Hampshire with the sample data. Compare Rhode Island separately. The sample lacks its district assignments, and some reform estimates differ.</p>
+      <p>Rerun Pennsylvania and New Hampshire with the sample data. Compare Rhode Island separately. The Rhode Island sample lacks district assignments. Some reform estimates differ in all three states.</p>
       <h3>Check SB 1346 statewide and by county</h3>
       <code>make replay-senate</code>
       <p>After setup, rerun both Senate versions with the original city exclusions. Inspect each difference from the published estimates. No districts are estimated.</p>
       <h3>Check the current model</h3>
       <code>make validate-current</code>
-      <p>After setup, rebuild the sample data in a separate folder. Check 18 historical periods, the trend calculation and the fee response. <a href="#current-model">See the limits</a>.</p>
-      <h3>Rebuild every published table</h3>
+      <p>After setup, rebuild the sample data in a separate folder. Check the 18 sample windows, the current trend calculation and the fee response. The national historical study covers 282 windows. <a href="#current-model">See the limits</a>.</p>
+      <h3>Rebuild the national tables</h3>
       <code>make national-tables</code>
       <p>Recover state, county and district estimates from saved results. For the original simulations, see <code>docs/REPLAY_NATIONAL.md</code>.</p>
+      <h3>Share an offline copy</h3>
+      <code>make review-kit</code>
+      <p>Get all three tables and the 282 historical comparisons in a ZIP. Unzip it and run <code>python3 -BS verify.py</code> to check the figures with Python alone. The kit excludes the original data archive.</p>
+      <h3>Repeat all 53 simulations</h3>
+      <code>make verify-release</code>
+      <p>With the original input archive, check 49 states, DC and three Pennsylvania proposals against every published table. Then repeat the historical study. The archive is separate from the repository.</p>
       <h3>Audit one state</h3>
       <code>python3 -m tools.verify_published --state WY</code>
       <p>Wyoming is an example. This checks the reported values against saved results. Rerunning all states requires the full input archive, which is not published.</p>

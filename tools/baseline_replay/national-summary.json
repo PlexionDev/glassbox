@@ -1,0 +1,1065 @@
+{
+  "scope": "Revised-history diagnostic. Retained counties only. No range calibration or law adjustments.",
+  "counts": {
+    "eligibility": "Current Gazetteer code present once each year in 2000 to 2025",
+    "reference": 2866,
+    "retained": 2691,
+    "absent": 72,
+    "incomplete": 103,
+    "residual": 4,
+    "obsolete": 7,
+    "intact": [
+      "AL",
+      "AZ",
+      "CA",
+      "CT",
+      "DC",
+      "DE",
+      "FL",
+      "IA",
+      "ID",
+      "LA",
+      "MA",
+      "MN",
+      "ND",
+      "NH",
+      "NJ",
+      "NY",
+      "OH",
+      "PA",
+      "RI",
+      "SC",
+      "UT",
+      "VT",
+      "WI",
+      "WY"
+    ],
+    "partial": [
+      "AK",
+      "AR",
+      "CO",
+      "GA",
+      "HI",
+      "IL",
+      "IN",
+      "KS",
+      "KY",
+      "MD",
+      "ME",
+      "MO",
+      "MS",
+      "NE",
+      "NM",
+      "NV",
+      "OK",
+      "OR",
+      "SD",
+      "TN",
+      "TX",
+      "VA",
+      "WV"
+    ],
+    "prior": [
+      "PA",
+      "NH",
+      "RI"
+    ],
+    "priorWindows": 18,
+    "discrepancies": []
+  },
+  "summary": {
+    "all": {
+      "jurisdictions": 47,
+      "n": 282,
+      "inside": 181,
+      "below": 5,
+      "above": 96,
+      "inclusionPct": 64.184397,
+      "meanWidth": 78095.082282,
+      "p50": {
+        "mae": 31059.968334,
+        "bias": -27389.41481,
+        "wapePct": 21.823803,
+        "equalStateWapePct": 20.012216,
+        "signedPct": -19.244746,
+        "low": 235,
+        "high": 47,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 28066.72695,
+        "bias": -24792.741135,
+        "wapePct": 19.720649,
+        "equalStateWapePct": 18.110119,
+        "signedPct": -17.420234,
+        "low": 239,
+        "high": 43,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 33985.204492,
+        "bias": -31618.485816,
+        "wapePct": 23.879175,
+        "equalStateWapePct": 21.390579,
+        "signedPct": -22.216237,
+        "low": 244,
+        "high": 38,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 41986.475177,
+        "bias": -40585.553191,
+        "wapePct": 29.501144,
+        "equalStateWapePct": 26.041006,
+        "signedPct": -28.516807,
+        "low": 261,
+        "high": 21,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 18,
+        "more": 29,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.824512
+    },
+    "endpoints": {
+      "jurisdictions": 47,
+      "n": 94,
+      "inside": 52,
+      "below": 2,
+      "above": 40,
+      "inclusionPct": 55.319149,
+      "meanWidth": 74287.78796,
+      "p50": {
+        "mae": 28892.313355,
+        "bias": -23802.746691,
+        "wapePct": 20.996632,
+        "equalStateWapePct": 20.673521,
+        "signedPct": -17.297941,
+        "low": 76,
+        "high": 18,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 24770.021277,
+        "bias": -21815.042553,
+        "wapePct": 18.000879,
+        "equalStateWapePct": 19.396852,
+        "signedPct": -15.853436,
+        "low": 78,
+        "high": 16,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 31505.078014,
+        "bias": -29250.007092,
+        "wapePct": 22.895382,
+        "equalStateWapePct": 22.208849,
+        "signedPct": -21.256576,
+        "low": 83,
+        "high": 11,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 39933.659574,
+        "bias": -38257.234043,
+        "wapePct": 29.020604,
+        "equalStateWapePct": 26.370036,
+        "signedPct": -27.802311,
+        "low": 85,
+        "high": 9,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 22,
+        "more": 25,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.444505
+    },
+    "states": {
+      "jurisdictions": 46,
+      "n": 276,
+      "inside": 177,
+      "below": 4,
+      "above": 95,
+      "inclusionPct": 64.130435,
+      "meanWidth": 79331.70569,
+      "p50": {
+        "mae": 31595.484324,
+        "bias": -27917.114903,
+        "wapePct": 21.814636,
+        "equalStateWapePct": 19.923006,
+        "signedPct": -19.27496,
+        "low": 230,
+        "high": 46,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 28559.48913,
+        "bias": -25303.728261,
+        "wapePct": 19.718478,
+        "equalStateWapePct": 18.063307,
+        "signedPct": -17.470586,
+        "low": 235,
+        "high": 41,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 34587.259662,
+        "bias": -32240.588164,
+        "wapePct": 23.880263,
+        "equalStateWapePct": 21.342394,
+        "signedPct": -22.260039,
+        "low": 240,
+        "high": 36,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 42745.018116,
+        "bias": -41367.626812,
+        "wapePct": 29.512667,
+        "equalStateWapePct": 26.028421,
+        "signedPct": -28.561668,
+        "low": 256,
+        "high": 20,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 18,
+        "more": 28,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.804374
+    },
+    "statesEndpoints": {
+      "jurisdictions": 46,
+      "n": 92,
+      "inside": 52,
+      "below": 1,
+      "above": 39,
+      "inclusionPct": 56.521739,
+      "meanWidth": 75505.504913,
+      "p50": {
+        "mae": 29297.429969,
+        "bias": -24313.156786,
+        "wapePct": 20.914762,
+        "equalStateWapePct": 20.183105,
+        "signedPct": -17.356604,
+        "low": 75,
+        "high": 17,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 25105.847826,
+        "bias": -22324.282609,
+        "wapePct": 17.922488,
+        "equalStateWapePct": 18.964351,
+        "signedPct": -15.936792,
+        "low": 77,
+        "high": 15,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 31986.195652,
+        "bias": -29874.898551,
+        "wapePct": 22.83421,
+        "equalStateWapePct": 21.832745,
+        "signedPct": -21.327003,
+        "low": 82,
+        "high": 10,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 40589.945652,
+        "bias": -39039.032609,
+        "wapePct": 28.976229,
+        "equalStateWapePct": 26.050413,
+        "signedPct": -27.869068,
+        "low": 84,
+        "high": 8,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 22,
+        "more": 24,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.419812
+    },
+    "intact": {
+      "jurisdictions": 24,
+      "n": 144,
+      "inside": 95,
+      "below": 5,
+      "above": 44,
+      "inclusionPct": 65.972222,
+      "meanWidth": 96859.530602,
+      "p50": {
+        "mae": 34366.40241,
+        "bias": -29219.364391,
+        "wapePct": 23.199327,
+        "equalStateWapePct": 23.328448,
+        "signedPct": -19.724776,
+        "low": 119,
+        "high": 25,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 31814.701389,
+        "bias": -27120.409722,
+        "wapePct": 21.47678,
+        "equalStateWapePct": 20.375596,
+        "signedPct": -18.307859,
+        "low": 121,
+        "high": 23,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 38168.914352,
+        "bias": -34886.497685,
+        "wapePct": 25.766245,
+        "equalStateWapePct": 24.938055,
+        "signedPct": -23.550422,
+        "low": 123,
+        "high": 21,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 46720.229167,
+        "bias": -44702.756944,
+        "wapePct": 31.538881,
+        "equalStateWapePct": 29.98004,
+        "signedPct": -30.17697,
+        "low": 131,
+        "high": 13,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 8,
+        "more": 16,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.416917
+    },
+    "intactStates": {
+      "jurisdictions": 23,
+      "n": 138,
+      "inside": 91,
+      "below": 4,
+      "above": 43,
+      "inclusionPct": 65.942029,
+      "meanWidth": 100148.622996,
+      "p50": {
+        "mae": 35581.192394,
+        "bias": -30354.327602,
+        "wapePct": 23.192406,
+        "equalStateWapePct": 23.294213,
+        "signedPct": -19.785449,
+        "low": 114,
+        "high": 24,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 32963.181159,
+        "bias": -28243.586957,
+        "wapePct": 21.485943,
+        "equalStateWapePct": 20.380472,
+        "signedPct": -18.409634,
+        "low": 117,
+        "high": 21,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 39554.925121,
+        "bias": -36272.789855,
+        "wapePct": 25.78255,
+        "equalStateWapePct": 24.995922,
+        "signedPct": -23.6432,
+        "low": 119,
+        "high": 19,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 48443.130435,
+        "bias": -46445.913043,
+        "wapePct": 31.576028,
+        "equalStateWapePct": 30.126132,
+        "signedPct": -30.274209,
+        "low": 126,
+        "high": 12,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 8,
+        "more": 15,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.375815
+    },
+    "intactEndpoints": {
+      "jurisdictions": 24,
+      "n": 48,
+      "inside": 26,
+      "below": 2,
+      "above": 20,
+      "inclusionPct": 54.166667,
+      "meanWidth": 92317.784959,
+      "p50": {
+        "mae": 32316.496602,
+        "bias": -25633.981646,
+        "wapePct": 22.603934,
+        "equalStateWapePct": 24.078884,
+        "signedPct": -17.929816,
+        "low": 38,
+        "high": 10,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 28424.75,
+        "bias": -24338.458333,
+        "wapePct": 19.881833,
+        "equalStateWapePct": 22.598558,
+        "signedPct": -17.023656,
+        "low": 39,
+        "high": 9,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 35385.875,
+        "bias": -32597.138889,
+        "wapePct": 24.750826,
+        "equalStateWapePct": 25.889686,
+        "signedPct": -22.800231,
+        "low": 41,
+        "high": 7,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 44153.4375,
+        "bias": -41962.1875,
+        "wapePct": 30.883342,
+        "equalStateWapePct": 29.566997,
+        "signedPct": -29.350661,
+        "low": 42,
+        "high": 6,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 10,
+        "more": 14,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -0.90616
+    },
+    "partial": {
+      "jurisdictions": 23,
+      "n": 138,
+      "inside": 86,
+      "below": 0,
+      "above": 52,
+      "inclusionPct": 62.318841,
+      "meanWidth": 58514.788383,
+      "p50": {
+        "mae": 27609.776254,
+        "bias": -25479.902204,
+        "wapePct": 20.263324,
+        "equalStateWapePct": 16.5518,
+        "signedPct": -18.70017,
+        "low": 116,
+        "high": 22,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 24155.797101,
+        "bias": -22363.869565,
+        "wapePct": 17.728385,
+        "equalStateWapePct": 15.746143,
+        "signedPct": -16.413257,
+        "low": 118,
+        "high": 20,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 29619.594203,
+        "bias": -28208.386473,
+        "wapePct": 21.738367,
+        "equalStateWapePct": 17.688865,
+        "signedPct": -20.702655,
+        "low": 121,
+        "high": 17,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 37046.905797,
+        "bias": -36289.34058,
+        "wapePct": 27.189408,
+        "equalStateWapePct": 21.930709,
+        "signedPct": -26.633417,
+        "low": 130,
+        "high": 8,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 10,
+        "more": 13,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -2.286914
+    },
+    "prior": {
+      "jurisdictions": 3,
+      "n": 18,
+      "inside": 11,
+      "below": 0,
+      "above": 7,
+      "inclusionPct": 61.111111,
+      "meanWidth": 19574.599891,
+      "p50": {
+        "mae": 10600.539817,
+        "bias": -10600.539817,
+        "wapePct": 18.298737,
+        "equalStateWapePct": 18.167827,
+        "signedPct": -18.298737,
+        "low": 18,
+        "high": 0,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 11061.888889,
+        "bias": -10302.111111,
+        "wapePct": 19.095122,
+        "equalStateWapePct": 16.035284,
+        "signedPct": -17.783587,
+        "low": 17,
+        "high": 1,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 11771.833333,
+        "bias": -11771.833333,
+        "wapePct": 20.320634,
+        "equalStateWapePct": 20.533254,
+        "signedPct": -20.320634,
+        "low": 18,
+        "high": 0,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 13783.555556,
+        "bias": -13783.555556,
+        "wapePct": 23.793285,
+        "equalStateWapePct": 25.283729,
+        "signedPct": -23.793285,
+        "low": 18,
+        "high": 0,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 1,
+        "more": 2,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -0.51515
+    },
+    "beyondPrior": {
+      "jurisdictions": 44,
+      "n": 264,
+      "inside": 170,
+      "below": 5,
+      "above": 89,
+      "inclusionPct": 64.393939,
+      "meanWidth": 82085.115172,
+      "p50": {
+        "mae": 32454.929369,
+        "bias": -28534.110832,
+        "wapePct": 21.917832,
+        "equalStateWapePct": 20.13797,
+        "signedPct": -19.26998,
+        "low": 217,
+        "high": 47,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 29226.147727,
+        "bias": -25780.738636,
+        "wapePct": 19.737334,
+        "equalStateWapePct": 18.251585,
+        "signedPct": -17.410542,
+        "low": 222,
+        "high": 42,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 35499.752525,
+        "bias": -32971.666667,
+        "wapePct": 23.974097,
+        "equalStateWapePct": 21.449033,
+        "signedPct": -22.266801,
+        "low": 226,
+        "high": 38,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 43909.401515,
+        "bias": -42412.962121,
+        "wapePct": 29.653396,
+        "equalStateWapePct": 26.092638,
+        "signedPct": -28.642804,
+        "low": 243,
+        "high": 21,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 17,
+        "more": 27,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.859439
+    },
+    "abovePersistence": {
+      "jurisdictions": 47,
+      "n": 239,
+      "inside": 143,
+      "below": 0,
+      "above": 96,
+      "inclusionPct": 59.832636,
+      "meanWidth": 80570.201411,
+      "p50": {
+        "mae": 35015.564513,
+        "bias": -33540.590231,
+        "wapePct": 22.866133,
+        "equalStateWapePct": 18.196509,
+        "signedPct": -21.902934,
+        "low": 225,
+        "high": 14,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 31184.874477,
+        "bias": -31184.874477,
+        "wapePct": 20.364586,
+        "equalStateWapePct": 16.859365,
+        "signedPct": -20.364586,
+        "low": 239,
+        "high": 0,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 38554.520223,
+        "bias": -38019.769874,
+        "wapePct": 25.177169,
+        "equalStateWapePct": 19.97366,
+        "signedPct": -24.827962,
+        "low": 230,
+        "high": 9,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 47635.192469,
+        "bias": -47567.108787,
+        "wapePct": 31.107099,
+        "equalStateWapePct": 25.37037,
+        "signedPct": -31.062639,
+        "low": 236,
+        "high": 3,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 17,
+        "more": 30,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -1.538348
+    },
+    "belowPersistence": {
+      "jurisdictions": 20,
+      "n": 43,
+      "inside": 38,
+      "below": 5,
+      "above": 0,
+      "inclusionPct": 88.372093,
+      "meanWidth": 64338.024797,
+      "p50": {
+        "mae": 9074.212828,
+        "bias": 6799.676484,
+        "wapePct": 11.035089,
+        "equalStateWapePct": 15.73851,
+        "signedPct": 8.269041,
+        "low": 10,
+        "high": 33,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 10735.627907,
+        "bias": 10735.627907,
+        "wapePct": 13.055525,
+        "equalStateWapePct": 16.513864,
+        "signedPct": 13.055525,
+        "low": 0,
+        "high": 43,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 8588.310078,
+        "bias": 3960.744186,
+        "wapePct": 10.444186,
+        "equalStateWapePct": 14.35382,
+        "signedPct": 4.816634,
+        "low": 14,
+        "high": 29,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 10590.116279,
+        "bias": -1781.093023,
+        "wapePct": 12.878569,
+        "equalStateWapePct": 16.231534,
+        "signedPct": -2.165975,
+        "low": 25,
+        "high": 18,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 8,
+        "more": 12,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -4.786484
+    },
+    "equalPersistence": null
+  },
+  "byCutoff": {
+    "2014": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 16,
+      "below": 1,
+      "above": 30,
+      "inclusionPct": 34.042553,
+      "meanWidth": 55142.720507,
+      "p50": {
+        "mae": 38213.05615,
+        "bias": -36363.743221,
+        "wapePct": 30.209611,
+        "equalStateWapePct": 29.018321,
+        "signedPct": -28.747623,
+        "low": 44,
+        "high": 3,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 29227.914894,
+        "bias": -26536.978723,
+        "wapePct": 23.106342,
+        "equalStateWapePct": 24.148527,
+        "signedPct": -20.979003,
+        "low": 41,
+        "high": 6,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 37796.35461,
+        "bias": -35828.113475,
+        "wapePct": 29.880185,
+        "equalStateWapePct": 28.551999,
+        "signedPct": -28.324177,
+        "low": 44,
+        "high": 3,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 50029.680851,
+        "bias": -48841.808511,
+        "wapePct": 39.55133,
+        "equalStateWapePct": 34.757607,
+        "signedPct": -38.612249,
+        "low": 45,
+        "high": 2,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 6,
+        "more": 41,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -7.768621
+    },
+    "2015": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 30,
+      "below": 1,
+      "above": 16,
+      "inclusionPct": 63.829787,
+      "meanWidth": 70952.09854,
+      "p50": {
+        "mae": 32433.693662,
+        "bias": -28102.906182,
+        "wapePct": 23.729564,
+        "equalStateWapePct": 23.082664,
+        "signedPct": -20.561016,
+        "low": 40,
+        "high": 7,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 32337.553191,
+        "bias": -23781.808511,
+        "wapePct": 23.659224,
+        "equalStateWapePct": 21.712306,
+        "signedPct": -17.399558,
+        "low": 43,
+        "high": 4,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 37762.893617,
+        "bias": -34419.29078,
+        "wapePct": 27.628583,
+        "equalStateWapePct": 25.69298,
+        "signedPct": -25.182292,
+        "low": 42,
+        "high": 5,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 49112.489362,
+        "bias": -47863.765957,
+        "wapePct": 35.932322,
+        "equalStateWapePct": 31.789732,
+        "signedPct": -35.018715,
+        "low": 45,
+        "high": 2,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 17,
+        "more": 30,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -3.161458
+    },
+    "2016": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 35,
+      "below": 1,
+      "above": 11,
+      "inclusionPct": 74.468085,
+      "meanWidth": 81000.125641,
+      "p50": {
+        "mae": 30236.904331,
+        "bias": -26325.228457,
+        "wapePct": 20.927141,
+        "equalStateWapePct": 18.840069,
+        "signedPct": -18.219847,
+        "low": 37,
+        "high": 10,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 31600.659574,
+        "bias": -30300.914894,
+        "wapePct": 21.871004,
+        "equalStateWapePct": 17.16991,
+        "signedPct": -20.971443,
+        "low": 42,
+        "high": 5,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 37775.489362,
+        "bias": -35473.078014,
+        "wapePct": 26.14464,
+        "equalStateWapePct": 22.515667,
+        "signedPct": -24.551128,
+        "low": 41,
+        "high": 6,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 45833.87234,
+        "bias": -44670.723404,
+        "wapePct": 31.721895,
+        "equalStateWapePct": 27.654744,
+        "signedPct": -30.916872,
+        "low": 45,
+        "high": 2,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 25,
+        "more": 22,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": 2.751596
+    },
+    "2017": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 30,
+      "below": 1,
+      "above": 16,
+      "inclusionPct": 63.829787,
+      "meanWidth": 83429.461599,
+      "p50": {
+        "mae": 32725.937042,
+        "bias": -30304.889018,
+        "wapePct": 22.116469,
+        "equalStateWapePct": 18.127891,
+        "signedPct": -20.480304,
+        "low": 40,
+        "high": 7,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 29268.978723,
+        "bias": -27046.851064,
+        "wapePct": 19.780227,
+        "equalStateWapePct": 15.507016,
+        "signedPct": -18.278494,
+        "low": 37,
+        "high": 10,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 34295.822695,
+        "bias": -31968.092199,
+        "wapePct": 23.177411,
+        "equalStateWapePct": 18.650771,
+        "signedPct": -21.604311,
+        "low": 40,
+        "high": 7,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 40836.212766,
+        "bias": -39592.212766,
+        "wapePct": 27.597463,
+        "equalStateWapePct": 23.339538,
+        "signedPct": -26.756757,
+        "low": 44,
+        "high": 3,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 13,
+        "more": 34,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -2.20181
+    },
+    "2018": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 34,
+      "below": 0,
+      "above": 13,
+      "inclusionPct": 72.340426,
+      "meanWidth": 84613.231992,
+      "p50": {
+        "mae": 33178.648259,
+        "bias": -31997.971821,
+        "wapePct": 22.180894,
+        "equalStateWapePct": 18.328594,
+        "signedPct": -21.391577,
+        "low": 42,
+        "high": 5,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 25653.12766,
+        "bias": -23996.787234,
+        "wapePct": 17.149864,
+        "equalStateWapePct": 15.522146,
+        "signedPct": -16.042552,
+        "low": 39,
+        "high": 8,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 31066.865248,
+        "bias": -29350.439716,
+        "wapePct": 20.769105,
+        "equalStateWapePct": 16.874073,
+        "signedPct": -19.621625,
+        "low": 38,
+        "high": 9,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 36268.957447,
+        "bias": -34872.148936,
+        "wapePct": 24.246856,
+        "equalStateWapePct": 20.603524,
+        "signedPct": -23.313048,
+        "low": 42,
+        "high": 5,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 13,
+        "more": 34,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": -5.349025
+    },
+    "2019": {
+      "jurisdictions": 47,
+      "n": 47,
+      "inside": 36,
+      "below": 1,
+      "above": 10,
+      "inclusionPct": 76.595745,
+      "meanWidth": 93432.855413,
+      "p50": {
+        "mae": 19571.570559,
+        "bias": -11241.750162,
+        "wapePct": 13.160368,
+        "equalStateWapePct": 12.873771,
+        "signedPct": -7.559208,
+        "low": 32,
+        "high": 15,
+        "tied": 0
+      },
+      "lastYear": {
+        "mae": 20312.12766,
+        "bias": -17093.106383,
+        "wapePct": 13.658336,
+        "equalStateWapePct": 14.561614,
+        "signedPct": -11.493793,
+        "low": 37,
+        "high": 10,
+        "tied": 0
+      },
+      "mean3": {
+        "mae": 25213.801418,
+        "bias": -22671.900709,
+        "wapePct": 16.954332,
+        "equalStateWapePct": 15.844902,
+        "signedPct": -15.245101,
+        "low": 39,
+        "high": 8,
+        "tied": 0
+      },
+      "mean5": {
+        "mae": 29837.638298,
+        "bias": -27672.659574,
+        "wapePct": 20.063505,
+        "equalStateWapePct": 18.317098,
+        "signedPct": -18.607724,
+        "low": 40,
+        "high": 7,
+        "tied": 0
+      },
+      "stateWapeVsLast": {
+        "less": 27,
+        "more": 20,
+        "tied": 0
+      },
+      "trendMinusPersistencePctOfObserved": 3.934585
+    }
+  }
+}

@@ -778,3 +778,17 @@ NATIONAL_ARCHIVE ?= outputs/replication/glassbox-replication-v1.0.0.tar.gz
 NATIONAL_OUT ?= outputs/national-replay
 replay-national:
 	uv run --frozen python -m tools.replay_national --archive "$(NATIONAL_ARCHIVE)" --out "$(NATIONAL_OUT)"
+
+.PHONY: verify-release check-history
+VERIFY_OUT ?= outputs/verification
+verify-release:
+	uv run --frozen python -m tools.verify_release --archive "$(NATIONAL_ARCHIVE)" --out "$(VERIFY_OUT)"
+
+check-history:
+	uv run --frozen node --import ./tests/model/no-network.ts --test tools/baseline_replay/national.test.mjs
+	uv run --frozen python -m unittest discover -s tools/baseline_replay -p national_inputs_test.py
+
+.PHONY: review-kit
+REVIEW_ZIP ?= outputs/Glassbox_Verification.zip
+review-kit:
+	python3 -BS -m tools.review_kit --out "$(REVIEW_ZIP)"
