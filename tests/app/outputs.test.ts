@@ -287,6 +287,7 @@ test("the briefing memo keeps the answer, baseline, leans, limits and runs, and 
     assert.match(m, /Homes are Census building permits/, tag);
     const set = caveatSet(memo.c.choice, "typical", mm ? [E191_NOTE] : []);
     if (set) assert.ok(m.includes(set.short.replace(/\s+/g, " ")), `${tag}: short caveat`);
+    assert.match(docHtml(memo.d, CSS), /<section class="doc-methods"><h2>Questions staff may hear<\/h2>[\s\S]*?<h2>Sources<\/h2>[\s\S]*?<\/section>/, tag);
     // The Senate memo explains the Pennsylvania provision. The district report
     // must retain every original limit, including the full multi-state study.
     for (const lim of memo.c.choice?.limits ?? []) {

@@ -1032,17 +1032,23 @@ export function briefingMemo(c: Ctx): Doc {
   if (mm && (c.choice?.sensitivity_note || c.choice?.alternative_estimate)) moved.push("the other readings of the missing-middle rate");
   moved.push(c.choice?.limits.length ? "the other limits" : "the limits", "main drivers", "how the numbers were made");
   const runs = howMadeBlocks(c, false).filter((b) => b.b === "list");
-  return docOf(c, "memo", [
+  const memo = docOf(c, "memo", [
     h2("Bottom line"), { b: "p" as const, cls: "doc-answer", segs: answerSegs(c) }, ...caveatShort(c, mm ? " More: see Caveats in full." : " More: the caveats in full are in the district report."), ...reachNoteBlocks(c), ...knownBlock(c),
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...senateAduLine(c)] : []),
     ...memoLimits(c),
+  ]);
+  // Let a second page start with staff questions instead of a stranded citation.
+  // Keep the report links and the run identifiers with the questions in print.
+  memo.appendixStart = memo.blocks.length;
+  memo.blocks.push(
     ...staffQuestions(),
     ...(mm ? caveatsFull(c, true) : []),
     p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
     h2("Sources"), p("Homes are Census building permits (units authorized) in the historical series."), ...runs,
-  ]);
+  );
+  return memo;
 }
 
 /** D-428: the bill's printer's number and last recorded action, from the law package's snapshot (bills.json bill_status). */
