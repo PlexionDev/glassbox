@@ -10,7 +10,15 @@ This README follows the structure of the [Social Science Data Editors' template 
 
 ## Check the release
 
-Run `make review-kit` to build and test a portable ZIP with the published tables, historical comparison data and a standalone verifier. Run `make national-tables check-current` with Python 3.11 or later to [rebuild the published tables](docs/REBUILD_PUBLICATION.md) for 49 states and DC. It checks the saved distributions, the dated forecasts and the recorded comparison. After setup, `make validate-current` creates fresh sample runs and checks the fee response. The [original simulation check](docs/REPLAY_NATIONAL.md) uses `make verify-release` and requires a separate original input archive. The prepared original-input rerun matched all [204,661 five-year values](tools/evidence/national_replay.json) across 53 commands. A fresh checkout does not contain that archive.
+**Start here with Python 3.11 or later.** Run from the repository root. No downloads, keys or original input archive are needed for these checks.
+
+| To check | Run |
+| --- | --- |
+| Pennsylvania figures against saved results | `python3 -B -m tools.verify_published --state PA` |
+| Published tables for 49 states and DC, dated forecasts and the saved comparison | `make national-tables check-current` |
+| A portable copy on a second computer | `make review-kit`, then [follow the offline instructions](docs/REPLICATION.md#quick-checks) |
+
+[Check the figures](docs/VERIFY_PUBLISHED.md) or [repeat the simulations](docs/REPLAY_NATIONAL.md). The checks above use saved results. A full replay needs a separate, unpublished original input archive. The prepared rerun matched all [204,661 five-year values](tools/evidence/national_replay.json) across 53 commands.
 
 **How did the trend perform?** Across [282 historical comparisons](tools/baseline_replay/NATIONAL.md), repeating the last year's pace gave 19.72% error against 21.82% for the trend before calibration and law adjustments. Both figures weight by permit volume. The periods overlap, the history includes revisions and 23 jurisdictions have only partial coverage. These totals cannot tell us what a bill caused. In Evidence Lab, choose Methods and sources to reach Current model or National results. See [reproduction limits and commands](docs/REPLICATION.md).
 
@@ -42,7 +50,7 @@ The Saint Paul parking and Florida fee tests measured total permits under an ear
 ### Summary of availability
 
 - [x] All data **are** publicly available (no keys, accounts or fees).
-- [x] Some data **cannot be fetched again by script**: three sources whose terms clear are now refused by the source guard (FEMA NRI, OpenFEMA NFIP, California HCD APR; decision record "terms-hunt rulings"; the BTS rail stops they once included were replaced by the NTD Facility Inventory on 2026-12-01), so a replicator gets their committed tables, not fresh copies; and the published runs record data mode "mixed" (their input tables were built over more than one pipeline pass, in more than one mode), so each table's checksum in a run's Reproduce block, not one mode, says what was used. Details in [data/README.md](data/README.md).
+- [x] Some data **cannot be fetched again by script**. See [three sources marked limited](#three-sources-marked-limited) and [data provenance](docs/DATA_PROVENANCE.md). The published runs use tables from multiple pipeline passes, so check each table's checksum in the Reproduce block.
 - [ ] Some data **cannot be made** publicly available.
 - [ ] **No data can be made** publicly available.
 
@@ -116,6 +124,18 @@ Peak memory is under 4 GB except the optional wildfire raster step (~4 GB).
 ### License for code
 
 Apache License 2.0 ([LICENSE](LICENSE)); third-party data attributions in [NOTICE](NOTICE). Every dependency must also be permissively licensed; `make rules-check` enforces this.
+
+## Three sources marked limited
+
+`make data-live` respects publisher restrictions. It skips scripted downloads from these sources, keeps existing saved tables where available and records `limited` in `data/processed/provenance.json`.
+
+| Source | Data |
+| --- | --- |
+| FEMA NRI | National Risk Index |
+| OpenFEMA NFIP | National Flood Insurance Program policies |
+| California HCD APR | Annual Progress Reports on housing |
+
+A fresh download cannot recreate missing copies of these tables. Other publishers may revise their files. Use the [replication guide](docs/REPLICATION.md#quick-checks) to choose the right check.
 
 ## Instructions to replicators
 
@@ -203,7 +223,7 @@ The House and Senate district reform figures have no percentage tolerance: witho
 
 ### Optional full rebuild (live tables, many hours)
 
-9. `make data-live`: download every dataset from its publisher (2 to 3 h, about 3 GB; optionally `make data-flood-national`). Known limit (checked 2026-11-07, decision record "terms-hunt rulings"): three sources whose terms clear can no longer be fetched afresh by script, because the source guard now refuses them (FEMA NRI and OpenFEMA NFIP: fema.gov robots disallow an AI agent on those paths; California HCD APR: data.ca.gov robots disallow its query path). Rail stops, once a fourth (BTS: robots answer HTTP 403), now come from the NTD Facility Inventory on data.transportation.gov. `make data-live` marks each "limited (decision record "BLS documented data products only")" in `data/processed/provenance.json` and keeps its stored table; it does not work around the refusal. Details: [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md), Known Limitations.
+9. `make data-live` requests data from publishers (2 to 3 h, about 3 GB). See [three sources marked limited](#three-sources-marked-limited). The optional flood command is `make data-flood-national`.
 10. `make dashboard-data`: every extract the web app and its generated outputs read, each remade from stored runs and committed records (none changes a model number). It needs the live tables of step 9 and about 6 h (mostly the lever grid). Run it from an `outputs/` folder with no `outputs/cache/sensitivity_*` files and before `make sensitivity` or `make briefs-runs`: the lever-grid, combined-bills and funnel runs are live-path runs that read the sensitivity panel from that cache only, and they were made without it, so a panel left there by a later step changes their files (their `sensitivity` block only; no figure moves; validation/freeze5/repro_diagnosis.md). The scripts set `GLASSBOX_GRID_KEY` for each run themselves.
    - `make lever-grid`: the stored lever runs (`app/scripts/lever-grid.ts`, needs the live tables of `make data-live`), then `app/public/bundles/pa/levers.json` (`app/scripts/build-levers.ts`; official settings must reproduce the published figures);
    - `make bill-combos`: combined bills (decision record "combined pending bills"): the four Pennsylvania bill runs on the lever grid's path, each with and without the ledger dump (`app/scripts/combo-runs.ts`), then every combination of two or more bills on one lot ledger (`cli/bill-package.ts`) into `app/public/bundles/pa/combos.json` and the check record `validation/combos/checks.json` (`app/scripts/build-combos.ts`; it refuses unless each run is byte-identical with and without the dump, the runs are paired, each lever alone reproduces its run and each bill alone equals its published figures);

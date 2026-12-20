@@ -1,5 +1,15 @@
 # Replicating Glassbox results
 
+## Quick checks
+
+From the repository root with Python 3.11 or later, run `python3 -B -m tools.verify_published --state PA`. Omit `--state PA` to check all published jurisdictions. A pass confirms that the displayed figures agree with the saved results. See [what the verifier checks](VERIFY_PUBLISHED.md).
+
+Run `make check-current` to compare the release with the dated record offline. It checks the tracked source files, including the command line tools. If it reports `CLI differs`, use a clean checkout of the release and check for extra or modified TypeScript files in `cli/`. Keep the recorded checksum intact.
+
+To repeat the original simulations, see [exact replay](REPLAY_NATIONAL.md). The original input archive is separate and unpublished. For a refresh, `make data-live` requests publisher data subject to [three documented download limits](../README.md#three-sources-marked-limited). A refresh can give different figures.
+
+**After the contest**, test historical inputs as they were available at the time and independently evaluate the current model against reform outcomes. Neither question is answered by matching saved figures.
+
 ## National estimates and current model checks
 
 **To send a compact, checkable copy to another reviewer**, run `make review-kit` with Python 3.11 or later. No model setup or external packages are required. This creates `outputs/Glassbox_Verification.zip` with published tables, selected source records, historical comparison data, the run comparison and a verifier. The builder extracts the package in a fresh folder and checks it before saving. Set `REVIEW_ZIP` to choose another destination. It refuses to replace a different file.
