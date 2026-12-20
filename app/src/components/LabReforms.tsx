@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import type { Exhibit } from "../../lib/economicEvidence.ts";
-import { compareChanges, example, permitCount, type AreaCounts } from "../../lib/labReforms.ts";
+import { compareChanges, example, permitCount, reformOutcome, reformRecord, TIE_RULE, type AreaCounts } from "../../lib/labReforms.ts";
+import { rangeBetween } from "../../lib/knownFacts.ts";
 
 const n = (v: number) => v.toLocaleString("en-US");
 const signed = (v: number) => (v > 0 ? "+" : "") + n(v);
@@ -11,7 +12,8 @@ const blank: AreaCounts = { reform: "", comparison: "" };
 function RecordedCase({ exhibit }: { exhibit: Exhibit }) {
   const [id, choose] = useState(exhibit.cases[0]!.case);
   const c = exhibit.cases.find(row => row.case === id) ?? exhibit.cases[0]!;
-  const tie = c.result === "tie";
+  const outcome = reformOutcome(c);
+  const gap = Math.abs(c.difference);
   return <>
     <div className="ee-flex">
       <h2>Did modeling the reform help?</h2>
@@ -21,32 +23,32 @@ function RecordedCase({ exhibit }: { exhibit: Exhibit }) {
         </select>
       </label>
     </div>
-    <p className="ee-note">Across all {exhibit.summary.n} earlier tests, modeling the reform scored better in <strong>{exhibit.summary.wins}</strong>,
-      tied in <strong>{exhibit.summary.ties}</strong> and scored worse in <strong>{exhibit.summary.losses}</strong> than assuming no effect.
-      Each range covers the middle four of every five simulated outcomes.</p>
+    <p className="ee-note">Across {exhibit.cases.length} earlier tests, modeling the reform had <strong>{reformRecord(exhibit.cases)}</strong> against assuming no effect. {TIE_RULE}</p>
     <div className="ee-split" data-src={c.source}>
       <div>
         <table>
-          <caption>{c.outcome} · {c.years} · Earlier model {exhibit.historical_version}</caption>
+          <caption>{c.outcome} · {c.years} · Earlier model</caption>
           <thead><tr><th scope="col">Forecast</th><th scope="col">Range</th><th scope="col">Median</th><th scope="col">Score</th></tr></thead>
           <tbody>{([["With reform", c], ["No effect", c.no_effect]] as const).map(([label, arm]) =>
-            <tr key={label} data-src={arm.source}>
+            <tr key={label} data-src={arm?.source}>
               <th scope="row">{label}</th>
-              <td>{n(arm.forecast.p10)} to {n(arm.forecast.p90)}</td>
-              <td>{n(arm.forecast.p50)}</td>
-              <td>{n(arm.score)}</td>
+              {arm ? <><td>{n(arm.forecast.p10)} to {n(arm.forecast.p90)}</td>
+                <td>{n(arm.forecast.p50)}</td></> : <td colSpan={2}>Not published</td>}
+              <td>{n(arm?.score ?? c.baseline_score)}</td>
             </tr>)}</tbody>
         </table>
+        <p className="ee-note">With reform, the count fell {rangeBetween(n(c.forecast.p10), n(c.forecast.p90))}.</p>
         <p className="ee-note">Lower scores are better. Each score starts with the range width and adds ten points per home outside the range.
           {c.settings.includes("override") && " This case used special settings."} <a href="#past-reforms">See all {exhibit.cases.length} cases</a>.</p>
       </div>
       <aside aria-live="polite" aria-atomic="true">
         <div className="ee-kicker">{n(c.actual)} observed · {c.years}</div>
-        <h3>{tie ? "Both forecasts tied" : c.result === "win" ? "The reform range scored better" : "The no-effect range scored better"}</h3>
-        <p>{c.inside && c.no_effect.inside ? "Both ranges covered the observed count." :
+        <h3>{outcome === "tie" ? "The forecasts tied" : outcome === "win" ? "The reform range scored better" : "The no-effect range scored better"}</h3>
+        <p>{!c.no_effect ? <>The reform range {c.inside ? "covered" : "missed"} the observed count. The no-effect score was published without its range or coverage.</> :
+          c.inside && c.no_effect.inside ? "Both ranges covered the observed count." :
           !c.inside && !c.no_effect.inside ? "Both ranges missed the observed count." :
           c.inside ? "Only the reform range covered the observed count." : "Only the no-effect range covered the observed count."}
-          {!tie && <> The scores differ by {n(Math.abs(c.difference))} points.</>}</p>
+          {gap > 0 && <> The scores differ by {n(gap)} {gap === 1 ? "point" : "points"}{outcome === "tie" && ", less than 1% of the no-effect score"}.</>}</p>
         <p>This comparison tests an earlier forecast. It cannot isolate the effect of the law.</p>
       </aside>
     </div>

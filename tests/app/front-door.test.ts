@@ -147,7 +147,7 @@ test("the home page is the 3D map again (front lane, Paul 2026-12-10); /guided/ 
   const home = read("app/src/entries/home.tsx");
   assert.match(home, /<FrontDoor \/>/);
   assert.match(home, /import "\.\.\/theme\/hero\.css";/);
-  assert.match(home, /<Shell siteNav=\{false\}>/, "no site header on the map page");
+  assert.match(home, /<Shell>\s*<FrontDoor \/>\s*<\/Shell>/, "the map uses the regular page shell");
   assert.match(read("app/index.html"), /src\/entries\/home\.tsx/);
   // a guided-answer link shared while it was the home page (/?state=..&choice=..) opens the guided answer
   assert.match(home, /\.has\("choice"\)/);
@@ -164,10 +164,10 @@ test("the home page is the 3D map again (front lane, Paul 2026-12-10); /guided/ 
   const menu = read("app/src/components/siteLinks.ts");
   assert.match(menu, /\["", "3D map"\]/);
   assert.match(menu, /\["guided\/", "Guided answer"\]/);
-  // the site's links are under More in the map's white control card
+  // Opening the shared More menu ends the initial map hold without creating a second menu.
   const fd = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(fd, /<nav aria-label="Main" className="hero-links-menu hero-card">/);
-  assert.match(fd, /SITE_LINKS\.map/);
+  assert.match(fd, /<HeaderLinks\b[^>]*onOpen=\{endHold\}/);
+  assert.doesNotMatch(fd, /<MoreLinks\b|className="hero-(?:links|quick|brand)\b/);
 });
 
 test("light only: no page has a dark version, the map page included (front lane; D-454)", () => {
@@ -204,8 +204,8 @@ test("tagline, level reason, scoped lenses and budgets, combined bills: present 
   const src = read("app/src/components/hero/FrontDoor.tsx");
   const tag = /export const TAGLINE = "([^"]+)"/.exec(read("app/src/components/tagline.ts"))?.[1] ?? "";
   assert.equal(tag, "Policy in plain sight"); // Paul's choice
-  assert.match(src, /\{TAGLINE\}/);
-  assert.doesNotMatch(read("app/src/components/Shell.tsx"), /TAGLINE|site-tagline/, "the light site header shows the name alone, as before D-437 (D-453)");
+  assert.match(read("app/src/components/SiteHeader.tsx"), /\{TAGLINE\}/);
+  for (const page of [src, read("app/src/components/Shell.tsx")]) assert.doesNotMatch(page, /\{TAGLINE\}/, "the shared header owns the tagline");
   clean(tag, "tagline");
   assert.match(src, /Showing House districts, the areas legislators represent/);
   assert.match(src, /has no \$\{LEVELS\.find\(\(l\) => l\.id === levelAsked\)!\.one\} figures in the committed outputs/);

@@ -2,7 +2,7 @@
  * The home page (/; the 3D map intro of D-437, home again by the front lane's D-4xx): a light MapLibre map with a smooth
  * heat-topo surface.
  *
- * What: a white control card (State, Bill or reform, Economy, Full result, and More with every page of the site) over a
+ * What: a white control card (State, Bill or reform, Economy, Full result, and bill text) over a
  *       gently pitched map (no basemap, no tile server: Census boundaries from app/public/hero). With no state in the
  *       address the map opens on the United States with Pennsylvania already in the State menu, holds for two seconds
  *       and flies into Pennsylvania; touching any control first stops that. A state or bill in the address opens
@@ -64,13 +64,12 @@ import { UploadAvailability, paUploadHref } from "../BillUpload.tsx";
 import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
-import { SITE_LINKS } from "../siteLinks.ts";
+import { HeaderLinks } from "../SiteHeader.tsx";
 import { selectionLinks } from "../selectionLinks.ts";
 import { fieldMax, heatField, heatGrid, heatSurface, nearZeroOff, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
 
 const BASE = import.meta.env.BASE_URL;
 export { TAGLINE } from "../tagline.ts";
-import { TAGLINE } from "../tagline.ts";
 import { NO_DISTRICTS, UNICAMERAL, levelTabLabel, loadStateMap, type StateLayers } from "./stateMap.ts";
 const US_BOUNDS: [[number, number], [number, number]] = [[-124.8, 21.0], [-66.9, 49.4]];
 /** Front lane (Paul, 2026-12-10: zooming far out showed tiny repeated copies of the country): the map cannot be
@@ -158,36 +157,6 @@ function StateReading({ row, years }: { row: NationalRow; years: string }) {
   );
 }
 
-/** Every page of the site, folded under "More" in the control card (the site header is gone from the home page). */
-function MoreLinks({ onOpen, destinations }: { onOpen: () => void; destinations: Record<string, string> }) {
-  const ref = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const close = (e: Event) => {
-      const d = ref.current;
-      if (!d?.open) return;
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !d.contains(e.target as Node)) {
-        d.open = false;
-        if (e instanceof KeyboardEvent) d.querySelector("summary")?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
-  }, []);
-  const q = stateQuery(readParam("state"));
-  return (
-    <details className="hero-links" ref={ref} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) onOpen(); }}>
-      <summary className="hero-btn hero-btn-ghost">More</summary>
-      <nav aria-label="Main" className="hero-links-menu hero-card">
-        <ul>
-          {SITE_LINKS.map(([path, label]) => <li key={path}><a href={destinations[path] ?? `${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a></li>)}
-          {destinations["outputs/"] && <li><a href={destinations["outputs/"]}>Reports and downloads</a></li>}
-        </ul>
-      </nav>
-    </details>
-  );
-}
-
 export function FrontDoor() {
   const [flat, setFlat] = useState<string | null>(flatAtStart);
   const [geo, setGeo] = useState<Geo | null>(null);
@@ -272,7 +241,7 @@ export function FrontDoor() {
   const choice = choices.find((c) => c.id === choiceId) ?? null;
   const menu = leadFirst(choices);
   useEffect(() => {
-    if (!pages || billsFile?.abbr === sel) return;
+    if (!pages || sel !== "PA" || billsFile?.abbr === sel) return;
     let live = true;
     fetchReader(`${BASE}bundles/${sel.toLowerCase()}`).json("bills.json").then((x) => live && setBillsFile({ abbr: sel, data: x })).catch(() => live && setBillsFile({ abbr: sel, data: null }));
     return () => { live = false; };
@@ -406,7 +375,11 @@ export function FrontDoor() {
       ? `No ${levelLabel.one}'s median is above 0 homes for ${choiceName(choice)}, so the map stays flat; the statewide answer is in the card and Find a ${levelLabel.one} lists every range.`
       : null);
   const full = fullResult(BASE, sel, choice, econ, pages);
-  const ctx: PanelContext | null = choice && answers ? { state: sel, stateName: answers.state, choice, economy: econ, fiscalFolder: stateIndex ? fiscalFolderOf(sel, stateIndex, FISCAL_STATES) : undefined } : null;
+  const ctx: PanelContext | null = choice && answers ? {
+    state: sel, stateName: answers.state, choice, economy: econ,
+    fiscalFolder: stateIndex ? fiscalFolderOf(sel, stateIndex, FISCAL_STATES) : undefined,
+    workspaceHref: full.kind === "workspace" ? full.href : undefined,
+  } : null;
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked && level === levelWanted ? areas?.figures.get(picked) ?? null : null;
   const localView = !!(picked && pickedName && choice && level === levelWanted);
@@ -915,6 +888,7 @@ export function FrontDoor() {
         </div>
         {level !== "counties" && sel === "PA" && <p className="local-reading-note">District medians need not add to the state median.{bundle && showDistrictCaveat(bundle.manifest) ? " " + DISTRICT_CAVEAT + "." : ""}</p>}
       </>}
+      {ctx?.fiscalFolder && detailHref && <p className="hero-sub"><a href={detailHref + "#ws-fiscal"}>Taxes and public budgets for {pickedName}</a></p>}
       {shareArea && shareState && <ShareCard input={{ ...shareState, area: shareArea }} className="share-card-area" />}
       <div className="hero-actions">
         {detailHref && <a className="hero-btn hero-btn-cobalt" href={detailHref}>Explore local result</a>}
@@ -958,17 +932,9 @@ export function FrontDoor() {
   );
   return (
     <div className="hero" data-mode={flat ? "flat" : "3d"}>
+      <HeaderLinks destinations={destinations} onOpen={endHold} query={stateQuery(sel === "US" ? null : sel)} />
       <h1 className="visually-hidden">Glassbox Housing: what a housing bill would likely add, by state and district</h1>
       <div ref={topbar} className="hero-topbar hero-card" id="hero-controls" role="group" aria-label="Choose a state, a bill or reform, and an economy">
-        {/* Paul (D-453, front lane 2026-12-10): no site top bar on the home map; the logo, and every page under More */}
-        <a className="hero-brand" href={BASE}><span className="hero-logo-icon" aria-hidden="true" /><span className="hero-logo-word" role="img" aria-label="Glassbox, home" /><span className="hero-tagline">{TAGLINE}</span></a>
-        <nav aria-label="Primary tools" className="hero-quick">
-          <a aria-current="page" href={destinations[""] ?? BASE + stateQuery(sel === "US" ? null : sel)}>Map explorer</a>
-          <a href={destinations["workspace/"] ?? BASE + "workspace/" + stateQuery(sel)}>Workspace</a>
-          <a href={destinations["compare/"] ?? BASE + "compare/" + stateQuery(sel)}>Compare</a>
-          <a href={BASE + "methods/" + stateQuery(sel)}>Evidence</a>
-          <a href={BASE + "check/" + stateQuery(sel)}>Check a number</a>
-        </nav>
         <label className="hero-field hero-field-state">
           {/* search lane: the data grade is a small badge beside the label, so the state's name is never clipped */}
           <span className="hero-field-label">State{row?.grade && sel !== "US" && <span className="hero-grade-badge" data-grade={row.grade.grade}>Data grade {row.grade.grade}</span>}</span>
@@ -1013,7 +979,6 @@ export function FrontDoor() {
           {(sel === "US" || sel === "PA") && <a className="hero-btn hero-btn-ghost hero-test-bill" href={paUploadHref(BASE, sel === "PA" ? choice?.id : null)}>Test your bill text</a>}
           {/* bill reader lane: every other state reads a bill's clauses and levers, with no figure (Paul's ruling) */}
           {sel !== "US" && sel !== "PA" && <a className="hero-btn hero-btn-ghost hero-test-bill" href={`${BASE}bill/?state=${sel}`} data-clause-link={sel}>Read your bill's clauses</a>}
-          <MoreLinks onOpen={endHold} destinations={destinations} />
         </div>
       </div>
 

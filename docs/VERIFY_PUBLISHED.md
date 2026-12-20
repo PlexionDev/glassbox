@@ -9,7 +9,7 @@ python3 -m tools.verify_published --json
 python3 -m unittest discover -s tests/python -p test_verify_published.py
 ```
 
-A pass means the checked app figures agree exactly with the published quantiles for 2027–2031 under a typical economy. **This check reads saved estimates.** It cannot assess their accuracy, reconstruct the draws, or establish that the underlying data and model reproduce them. The [replication guide](REPLICATION.md) describes the separate work of rerunning estimates.
+A pass means the checked app figures agree exactly with the published quantiles for 2027 to 2031 under a typical economy. **This check reads saved estimates.** It cannot assess their accuracy, reconstruct the draws, or establish that the underlying data and model reproduce them. The [replication guide](REPLICATION.md) describes the separate work of rerunning estimates.
 
 ## What gets checked
 

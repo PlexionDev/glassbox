@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
 import { PER_AREA, dataDate, offlineFiles, offlineVersion } from "../../app/scripts/offline-plugin.ts";
 import { OFFLINE_LINE, dataDateLine } from "../../app/lib/offline.ts";
 
@@ -33,6 +34,42 @@ test("the worker reads and stores only this site's own files and sends nothing",
   assert.match(sw, /req\.method !== "GET"/);
   assert.doesNotMatch(sw, /https?:\/\//, "no outside address");
   assert.doesNotMatch(sw, /sendBeacon|postMessage|method:\s*"POST"/);
+});
+
+test("offline navigation uses the directory pages saved on install, without a redirect", async () => {
+  const origin = "https://example.invalid";
+  const files = ["index.html", "methods/index.html", "assets/a.js", "bundles/index.json"];
+  const src = readFileSync(join(APP, "public", "sw.js"), "utf8")
+    .replace("__GLASSBOX_OFFLINE_BASE__", "/demo/")
+    .replace("__GLASSBOX_OFFLINE_FILES__", JSON.stringify(files));
+  const saved = new Map<string, string>();
+  const cache = {
+    addAll(paths: string[]) { for (const path of paths) saved.set(origin + path, path); },
+    match(key: string) { return saved.get(key); },
+  };
+  type WorkerEvent = {
+    waitUntil?: (result: Promise<void>) => void;
+    request?: { method: string; mode: string; url: string };
+    respondWith?: (result: Promise<string>) => void;
+  };
+  const listeners: Record<string, (event: WorkerEvent) => void> = {};
+  runInNewContext(src, {
+    URL, caches: { open: () => cache },
+    self: {
+      location: { origin }, skipWaiting() {},
+      addEventListener(name: string, listener: (event: WorkerEvent) => void) { listeners[name] = listener; },
+    },
+    fetch() { throw new Error("Offline"); },
+  });
+  await new Promise<void>((waitUntil) => listeners.install!({ waitUntil }));
+  assert.deepEqual([...saved.values()], ["/demo/", "/demo/methods/", "/demo/assets/a.js", "/demo/bundles/index.json"]);
+  const navigate = (path: string) => new Promise<string>((respondWith) => listeners.fetch!({
+    request: { method: "GET", mode: "navigate", url: origin + "/demo/" + path }, respondWith,
+  }));
+  assert.equal(await navigate("?state=PA&bill=hb2186"), "/demo/");
+  for (const route of ["methods/", "methods", "methods/index.html"]) {
+    assert.equal(await navigate(route + "?state=PA&policy=hb2186#lab"), "/demo/methods/");
+  }
 });
 
 test("the app installs: a manifest with a start page, a light theme and icons that exist", () => {

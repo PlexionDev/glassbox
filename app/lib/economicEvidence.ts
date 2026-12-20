@@ -17,13 +17,18 @@ export function parseExhibit(data: unknown, evidence: EvidenceFile): Exhibit {
     && d.cases.length > 0 && new Set(d.cases.map(c => c.case)).size === rows.length);
   for (const c of d.cases) {
     const other = c.no_effect;
-    const q = other.forecast;
-    requireValid(valid(triplet(q)) && other.width === q.p90 - q.p10 &&
-      other.miss === Math.max(q.p10 - c.actual, c.actual - q.p90, 0) && other.penalty === 10 * other.miss &&
-      other.inside === (other.miss === 0) && other.inside === c.baseline_inside &&
-      other.width + other.penalty === other.score && other.score === c.baseline_score);
+    if (c.role === "blind") {
+      requireValid(other === null && c.baseline_inside === null);
+    } else {
+      if (!other) throw Error("The economic evidence does not match the test record.");
+      const q = other.forecast;
+      requireValid(valid(triplet(q)) && other.width === q.p90 - q.p10 &&
+        other.miss === Math.max(q.p10 - c.actual, c.actual - q.p90, 0) && other.penalty === 10 * other.miss &&
+        other.inside === (other.miss === 0) && other.inside === c.baseline_inside &&
+        other.width + other.penalty === other.score && other.score === c.baseline_score);
+    }
     const row = rows.find(r => r.case === c.case);
-    requireValid(!!row && row.actual === c.actual && c.score === row.range_score &&
+    requireValid(!!row && row.role === c.role && row.actual === c.actual && c.score === row.range_score &&
       c.baseline_score === row.no_reform_range_score && c.inside === row.inside_80 &&
       valid(triplet(c.forecast)) && triplet(c.forecast).every((v,i) => v === triplet(row.forecast)[i]) &&
       c.width === c.forecast.p90 - c.forecast.p10 &&
@@ -37,7 +42,9 @@ export function parseExhibit(data: unknown, evidence: EvidenceFile): Exhibit {
   requireValid(d.cases.filter(r => r.result === "win").length === s.wins &&
     d.cases.filter(r => r.result === "loss").length === s.losses && s.wins + s.losses + s.ties === s.n &&
     d.cases.filter(r => r.inside).length === s.inside &&
-    d.cases.filter(r => r.baseline_inside).length === s.baseline_inside && d.by_outcome.length === 2);
+    (d.cases.some(r => r.baseline_inside === null)
+      ? s.baseline_inside === null : d.cases.filter(r => r.baseline_inside).length === s.baseline_inside) &&
+    d.by_outcome.length === 2);
   const ks = d.borrowed;
   requireValid(d.historical_version === "freeze-3" && ks.state === "Kansas" && ks.choice === "adu" &&
     valid(triplet(ks.before)) && valid(triplet(ks.approximation)) && ks.within_ten_points <= ks.tested &&

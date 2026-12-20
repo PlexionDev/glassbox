@@ -10,12 +10,10 @@
  * Upload lane (Paul's ruling): no figure shows while any setting in use lies outside what the lever or the stored grid
  * holds (flagged beside the lever with the quote and the supported range, never clamped), or while two clauses set one
  * lever differently (both quotes side by side until the user picks one, which turns the label to adjusted), or a ban or
- * a requirement runs against what another clause allows. Lead's design (judging panel, round 2): when some clauses are
- * not modelled, the figure shows for the clauses read, labelled "Covers only the parts listed below", with each clause
- * not counted and why directly under the number. Only an ADU part may lead; missing middle, fees, parking and transit
- * keep their plain labels first and are shown as scenarios. A text whose settings equal a stored bill's exactly shows
- * that bill's own published figure with its run ID and says the settings are the same (D-550 follow-up: one figure for
- * one set of settings); a text that names a reviewed bill but differs from it says where, and shows its own figure. Testing your own bill is for Pennsylvania: UploadAvailability says so in
+ * a requirement runs against what another clause allows. Full uploads also withhold figures for unread and
+ * unsupported wording. Only the separate reviewed printing check can supply a reviewed bill's figure from an upload.
+ * Historical watch entries still show partial readings. Only an ADU part may lead. Missing middle, fees, parking
+ * and transit keep their plain labels first and are shown as scenarios. Testing your own bill is for Pennsylvania: UploadAvailability says so in
  * other states, with a link to Pennsylvania's upload, and ClauseReading runs the same written rules there with no
  * figure. No benchmark figure ever stands in for an uploaded bill.
  */
@@ -28,7 +26,7 @@ import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import type { Geo, WorkspaceFile } from "../../lib/workspace.ts";
 import { ResultBox } from "./OwnScenario.tsx";
 import { matchStoredBill, namedBillLine, namedStoredBill, nearBillLine, nearStoredBill, outcomeLine, sameBillLine, wordingDiffLine, type BillTextsFile, type NearBill, type StoredBillText } from "../../lib/billText.ts";
-import { reviewDraft, draftFigureGate, type DraftReading } from "../../lib/draftReview.ts";
+import { reviewDraft, draftFigureGate, uploadFigureGate, type DraftReading } from "../../lib/draftReview.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
 
@@ -78,7 +76,7 @@ const hasFigure = (r: OwnResult): boolean => (r.kind === "lines" ? r.lines.some(
 
 /** The mapped bill's parts only when a figure may show (Combine bills uses this, so a blocked bill adds no figure there). */
 export function partsForFigure(m: MappedBill | null, f: LeversFile | null): OwnState[] {
-  return m && draftFigureGate(m.mapping, m.edits, f).show ? m.parts : [];
+  return m && uploadFigureGate(m.mapping, m.edits, f).show ? m.parts : [];
 }
 
 /**
@@ -109,9 +107,10 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   near?: { policy: string; name: string; differing: string[] } | null;
 }) {
   const label = mappedLabel(edits);
-  const gate = draftFigureGate(mapping, edits, f);
+  const gate = uploadFigureGate(mapping, edits, f);
   const parts = partsOf(mapping, edits);
   const reachQuestions = mapping.notModelled.filter((n) => n.reachQuestion);
+  const parking = mapping.notModelled.find(n => n.conflicts === "adu_parking" || n.conflicts === "parking");
   const source = pastedText && reachQuestions.length ? clausesOf(pastedText) : [];
   const adu = useLockedAdu();
   // a stored bill's own text: its reviewed answer shows above, so the written rules' reading adds no figure of its own
@@ -133,6 +132,20 @@ export function MappedBillView({ f, mapping, edits, onEdits, geo, areaName, onOp
   return (
     <div className="upl-view" data-mapped-label={Object.keys(edits).length ? "adjusted" : "auto"} data-figure={results.length ? "shown" : "none"}>
       <p className="ws-badge ws-badge-yours" data-auto-label="1">{label}</p>
+      {!clausesOnly && sameBill === null && mapping.fullDraft && !gate.show && (
+        parking ? <div className="ws-caveat" role="status" data-no-figure-why="parking">
+          <strong>No estimate for this parking requirement</strong>
+          <q className="upl-quote">{parking.quote}</q>
+          <p>{parts.some(p => p.base === "adu")
+            ? "Every accessory home estimate assumes no extra parking is required. This draft requires parking, so those estimates do not apply."
+            : "The available scenarios can lower or remove parking minimums. They do not cover a new parking requirement."}</p>
+        </div> : gate.needsPrinting ? <p className="ws-caveat" role="status" data-no-figure-why="printing">
+          No estimate is shown. The settings found here are insufficient to confirm that the full terms match a reviewed bill. Paste the complete reviewed text to see its estimate.
+        </p> : !reachQuestions.length && (mapping.notModelledTotal > 0 || (mapping.unreadTotal ?? 0) > 0) ?
+          <p className="ws-caveat" role="status" data-no-figure-why="incomplete">
+            No estimate is shown because some wording could not be read or included. Check the clauses and unread sentences below.
+          </p> : null
+      )}
       {reachQuestions.length > 0 && <div className="ws-caveat" role="status" data-no-figure-why="reach">
         <strong>Where the bill applies needs review</strong>
         <p>The highlighted rule can match part of a sentence. No estimate is shown for this draft because local adoption or an exception could change which places count.</p>
@@ -391,7 +404,8 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
     const mapping = reviewDraft(t);
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
   };
-  const open = value && draftFigureGate(value.mapping, value.edits, f).show ? onOpen : undefined;
+  const canShow = value && uploadFigureGate(value.mapping, value.edits, f).show;
+  const open = canShow ? onOpen : undefined;
   // reader lane 2: a text that names a reviewed bill without being its printing word for word is never called "not reviewed"
   const named = value && !same ? namedStoredBill(value.text ?? "", texts) : null;
   // r7fix (judging panel round 7): a near copy of a reviewed printing that names no bill number is weighed against that bill
@@ -411,7 +425,7 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
           {reviewed?.(same.policy)}
           {outcomeLine(same) && <p className="ws-note" data-bill-outcome={same.policy}><span className="ws-badge ws-badge-official" data-reviewed="1">Reviewed by Glassbox</span> {outcomeLine(same)}</p>}
           {/* r6fix (D-557): the figure above is the bill as reviewed; what the written rules did not read in this text is still listed */}
-          <p className="ws-note" data-same-read-count="1">On this text the written rules read {readCountLine(value.mapping).replace(/^Read /, "").replace(/\.$/, "")}; the figure above is {same.number} as reviewed, not their reading.</p>
+          <p className="ws-note" data-same-read-count="1">{readCountLine(value.mapping)} A sentence counts when the rules identify a setting, a note or a specific exclusion. The estimate above comes from the full reviewed text of {same.number}.</p>
           <UnreadSentences mapping={value.mapping} />
         </div>
       )}
@@ -422,8 +436,11 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
           onEdits={(edits) => onChange({ ...value, edits, parts: partsOf(value.mapping, edits) })} />
         </details>
         : <>
-        {named && <p className="ws-caveat" data-names-reviewed={named.bill.policy}>{namedBillLine(named.bill, named.printing)}</p>}
-        {nearBy && <p className="ws-caveat" data-near-reviewed={nearBy.bill.policy}>{nearBillLine(nearBy)}</p>}
+        {canShow && named && <p className="ws-caveat" data-names-reviewed={named.bill.policy}>{namedBillLine(named.bill, named.printing)}</p>}
+        {canShow && nearBy && <p className="ws-caveat" data-near-reviewed={nearBy.bill.policy}>{nearBillLine(nearBy)}</p>}
+        {!canShow && notWord && <p className="ws-caveat" data-unverified-bill={notWord}>
+          This draft differs from the reviewed text of {notWord}. Any results for the reviewed bill elsewhere on this page apply only to that bill.
+        </p>}
         <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={null} published={published} pastedText={value.text ?? null}
           chosen={chosen} near={nearBy ? { policy: nearBy.bill.policy, name: nearBy.bill.number, differing: nearBy.differing } : null}
           reviewNote={notWord ? `This text is not ${notWord}'s reviewed printing word for word, so this reading is the written rules' own.` : null}

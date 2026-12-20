@@ -16,6 +16,7 @@ import { useLockedAdu } from "./workspace/RangeContext.tsx";
 import { ResultLabel } from "./ResultLabel.tsx";
 import { diedLine } from "./hero/rulings.ts";
 import { readParam } from "./url.ts";
+import { NotCovered } from "./NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
 interface IndexFile { states: { abbr: string; name: string; folder: string; districts?: boolean }[] }
@@ -32,7 +33,7 @@ function useStateData(abbr: string, folder: string | undefined): { data: StateDa
     const opt = (p: Promise<unknown>) => p.catch(() => null);
     setError(null);
     Promise.all([r.json("answers.json"), opt(r.json("districts/draws.json")), opt(r.json("districts/shapes.json")), opt(r.json("districts/districts.json")),
-      opt(fetchReader(`${BASE}bundles/members`).json(`${abbr.toLowerCase()}.json`)), opt(r.json("bills.json")), abbr === "PA" ? opt(r.json("workspace.json")) : null])
+      opt(fetchReader(`${BASE}bundles/members`).json(`${abbr.toLowerCase()}.json`)), abbr === "PA" ? opt(r.json("bills.json")) : null, abbr === "PA" ? opt(r.json("workspace.json")) : null])
       .then(([a, d, s, rows, m, b, workspace]) => {
         if (!live) return;
         setData({ abbr, workspace: workspace as WorkspaceFile | null, answers: parseAnswers(a), draws: d as DistrictDraws | null, shapes: s as Shapes | null, rows: (rows as DistrictRow[] | null) ?? [], members: m as MembersFile | null, bills: b });
@@ -124,7 +125,7 @@ export function Presenter() {
   const start = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    fetchReader(`${BASE}bundles`).json("index.json").then((x) => setIndex((x as IndexFile).states)).catch(() => setIndex([]));
+    fetchReader(`${BASE}bundles`).json("index.json").then((x) => setIndex((x as IndexFile).states.slice().sort((a, b) => a.name.localeCompare(b.name, "en")))).catch(() => setIndex([]));
     fetchReader(`${BASE}bundles`).json("bill_watch.json").then(setWatch).catch(() => undefined);
   }, []);
   const folder = index.find((s) => s.abbr === abbr)?.folder;
@@ -208,17 +209,22 @@ export function Presenter() {
     );
   }
 
+  const stateMenu = <label>State
+    <select value={abbr === "MT" ? "" : abbr} onChange={(e) => { setAbbr(e.target.value); setEconomy("typical"); setDistrict(null); setPicks(null); }}>
+      {abbr === "MT" && <option value="" disabled>Choose a state</option>}
+      {(index.length ? index : [{ abbr: "PA", name: "Pennsylvania", folder: "pa" }]).map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
+    </select>
+  </label>;
+  if (abbr === "MT") return <NotCovered abbr={abbr} page="Presenter mode" covered={index}
+    hrefFor={a => `${BASE}present/?state=${a}`} h1>{stateMenu}</NotCovered>;
+
   return (
     <section className="present-setup" aria-labelledby="present-title">
       <h1 id="present-title">Presenter mode</h1>
       <p className="landing-lede">For a committee room or a hearing: one result per screen in big type, with the member's district shown on the map. Use a clicker or the arrow keys to move, F for full screen and Escape to stop. The figures, labels and ranges are the same as on the result cards.</p>
       {error && <p className="notice" role="alert">{error}</p>}
       <form className="present-form" onSubmit={(e) => { e.preventDefault(); setAt(0); setOn(true); }}>
-        <label>State
-          <select value={abbr} onChange={(e) => { setAbbr(e.target.value); setEconomy("typical"); setDistrict(null); setPicks(null); }}>
-            {(index.length ? index : [{ abbr: "PA", name: "Pennsylvania", folder: "pa" }]).map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
-          </select>
-        </label>
+        {stateMenu}
         <label>Chamber
           <select value={chamber} onChange={(e) => { setChamber(e.target.value as Chamber); setDistrict(null); }}>
             <option value="house">House</option>

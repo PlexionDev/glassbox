@@ -6,6 +6,8 @@ reach. Run with make test or python3 -m unittest discover -s tests/python
 """
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from tools import economic_evidence as evidence
 
@@ -85,28 +87,53 @@ class ReportTest(unittest.TestCase):
         self.assertEqual([summary[k] for k in ("n", "inside", "wins", "ties", "losses")], [8, 6, 2, 1, 5])
         self.assertAlmostEqual(summary["median_improvement_pct"], -3.159457)
         self.assertEqual(summary["leave_one_out_median_pct"], [-6.284315, -0.034599])
-        self.assertEqual(summary["baseline_inside"], 7)
+        self.assertIsNone(summary["baseline_inside"])
         register, blind = self.bundle["by_outcome"]
         self.assertEqual((register["n"], register["inside"], register["baseline_inside"]), (6, 5, 5))
         self.assertLess(register["n"], self.bundle["design"]["register_minimum"])
         self.assertEqual((blind["n"], blind["inside"], blind["losses"]), (2, 1, 2))
-        self.assertEqual(blind["baseline_inside"], 2)
+        self.assertIsNone(blind["baseline_inside"])
         adu = next(x for x in self.bundle["by_family"] if x["label"] == "ADU")
         self.assertEqual((adu["n"], adu["wins"], adu["losses"]), (4, 2, 2))
         self.assertTrue(all(r["role"] in {"held_out", "blind"} for r in self.bundle["cases"]))
 
-    def test_every_no_effect_score_reconstructed_with_no_new_cases(self):
+    def test_public_sources_alone_reproduce_the_exhibit(self):
+        inputs = set(self.bundle["sources"]) | set(self.bundle["reach"]["sources"])
+        # Only the published comparison register and score card are required
+        # alongside the public sensitivity and app records.
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in inputs:
+                self.assertTrue(path in {evidence.CARD, evidence.RUNS, evidence.ARCHIVE, evidence.RECORD,
+                                         "bills/definitions/sb1346.json"} or path.startswith(evidence.BUNDLES))
+                self.assertNotIn("..", Path(path).parts)
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((evidence.ROOT / path).read_bytes())
+            self.assertEqual(evidence.build(root), self.bundle)
+
+    def test_no_effect_scores_use_public_ranges_or_published_blind_scores(self):
+        inputs = list(map(read, [evidence.EVIDENCE, evidence.CARD, evidence.SCORECARD]))
+        fresh = {c["case"]: c for c in inputs[1]["fresh_cases"]["cases"]}
         for row in self.bundle["cases"]:
             n = row["no_effect"]
+            if row["case"] in fresh:
+                self.assertIsNone(n)
+                self.assertIsNone(row["baseline_inside"])
+                scores = fresh[row["case"]]["benchmark_interval_scores_80"]
+                self.assertEqual(scores["no_reform_baseline_distribution"], row["baseline_score"])
+                continue
             self.assertEqual(evidence.interval_parts(n["forecast"], row["actual"])["score"], row["baseline_score"])
             self.assertEqual(n["inside"], row["baseline_inside"])
             self.assertIn(n["source"].split("#")[0], self.bundle["sources"])
-        inputs = list(map(read, [evidence.EVIDENCE, evidence.CARD, evidence.SCORECARD]))
-        for case in ("raleigh_missing_middle_2021", "vt_act179_2020"):
-            pairs = evidence.comparisons(evidence.ROOT, {})
-            pairs[case][1]["p90"] += 1
-            with self.assertRaisesRegex(ValueError, "no-effect score mismatch"):
-                evidence.paired_cases(*inputs, pairs)
+        pairs = evidence.comparisons(evidence.ROOT, {})
+        pairs["vt_act179_2020"][1]["p90"] += 1
+        with self.assertRaisesRegex(ValueError, "no-effect score mismatch"):
+            evidence.paired_cases(*inputs, pairs)
+        scores = fresh["raleigh_missing_middle_2021"]["benchmark_interval_scores_80"]
+        scores["no_reform_baseline_distribution"] += 1
+        with self.assertRaisesRegex(ValueError, "no-reform distribution mismatch"):
+            evidence.paired_cases(*inputs)
 
     def test_coverage_can_hide_a_worse_score(self):
         cases = {r["case"]: r for r in self.bundle["cases"]}

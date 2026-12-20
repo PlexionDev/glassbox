@@ -14,7 +14,12 @@ export function useStateIndex(): { index: StateIndex | null; error: string | nul
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    getJson("index.json").then((x) => live && setIndex(x as StateIndex)).catch((e: unknown) => live && setError(String(e)));
+    getJson("index.json").then((x) => {
+      if (!live) return;
+      // Sort the visible choices only. The stored index keeps its original ordering.
+      const data = x as StateIndex;
+      setIndex({ ...data, states: data.states.slice().sort((a, b) => a.name.localeCompare(b.name, "en")) });
+    }).catch((e: unknown) => live && setError(String(e)));
     return () => { live = false; };
   }, []);
   return { index, error };

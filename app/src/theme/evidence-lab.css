@@ -21,9 +21,7 @@
 .el-policy { margin-top:23px }
 .el-range { display:flex; margin:4px 0 0; gap:2px 22px; align-items:baseline; flex-wrap:wrap }
 .el-range b { font:600 clamp(1.7rem,2.65vw,2.27rem)/1.24 var(--hero-font-display); letter-spacing:-.036em }
-.el-range small { font-size:.65em; font-weight:450; color:var(--hero-muted) }
 .el-range span { color:var(--atlas-plum); font-size:1.02rem }
-.el-range strong { font-size:1.13em }
 .el-readout p, .el-context, .el-context p { font-size:.9rem; line-height:1.45; margin:6px 0 0; color:var(--hero-ink-soft) }
 .el .el-hint { margin:18px 0 3px; font-size:.81rem; color:var(--hero-muted) }
 .el-chart { margin:0 0 13px }
@@ -47,7 +45,8 @@
 .el-rail section { padding:15px 0 14px; border-bottom:1px solid var(--atlas-rule) }
 .el-rail section:last-child { border:0; padding-bottom:0 }
 .el-rail h3 { margin:0 0 6px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px; font-size:.97rem; align-items:baseline }
-.el-rail h3 span { color:var(--atlas-plum); text-transform:capitalize; font-size:.91rem }
+.el-rail h3 span { color:var(--atlas-plum); font-size:.91rem }
+.el-rail p + h3 { margin-top:14px }
 .el-rail section p { font-size:.88rem; line-height:1.48; margin:6px 0; color:var(--hero-ink-soft) }
 .el-rail section details { border:0; padding:0; margin:12px 0 0 }
 .el .el-settings { border-top:1px solid var(--atlas-rule); margin-top:19px }

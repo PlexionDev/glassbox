@@ -37,6 +37,13 @@ export function NotCovered({ abbr, page, covered, hrefFor, children, stateData =
   const name = STATE_NAMES[abbr];
   const title = name ? name.replace(/^the /, "The ") : `The state code ${abbr}`;
   const H = h1 ? "h1" : "h2"; // the page's heading where the panel is all the page shows
+  if (abbr === "MT") return (
+    <section className="panel panel-availability" aria-labelledby="availability-title" data-availability={abbr}>
+      <H id="availability-title">Montana is not covered</H>
+      <p>Choose another state to see a published estimate.</p>
+      {children}
+    </section>
+  );
   return (
     <section className="panel panel-availability" aria-labelledby="availability-title" data-availability={abbr}>
       <H id="availability-title">{name ? `${title}: ${page.charAt(0).toLowerCase()}${page.slice(1)} is not built for it` : `${title} is not a state on this site`}</H>

@@ -39,7 +39,8 @@ PINNED = {
     "package-lock.json": "1fd9775ba603bb796c891c98975ae05c82729a9874f150f660402b2f2e79df49",
 }
 MODEL = "f8f9e6babeabb1b482ff9d2624a10f22b05f779e3a8699b07f3cba05cef4a553"
-CLI = "686355afbe404550a99f675a110d51ca2d85375ebf87455db7a7612429abeb34"
+# Sorted relative path and content pairs for all 52 tracked cli/*.ts files.
+CLI = "70506ae79889e4a563908641db7ebcf468371d3907a2d0fcfae906edd7092784"
 ASSUMPTIONS = "87ac16392bacbf1fd6e74c3d34cb5973eb733e4f8846f14e46cc1e7c5d60d986"
 EXTRACTS = "d225a352d4932daa556f4b93c80ca75fd5f783eb274f8ea60e5c4d9fb20bec2e"
 GAPS = {"CO", "OH"}

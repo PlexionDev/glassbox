@@ -52,7 +52,7 @@ export function DataGradeTable({ index, base }: { index: CoverageIndex; base: st
           {s.grade.layers.map((l) => <td key={l.id} title={l.detail}>{MARK[l.status]}{l.id === "parcel_lots" && l.status === "yes" && <span className="step-note"> · {l.detail}</span>}</td>)}
         </tr>)}</tbody>
       </table></div>
-      {index.not_covered && index.not_covered.length > 0 && <p className="step-note">States without bill and reform results on this site yet have no data grade; the national map shows their current-law path.</p>}
+      {index.not_covered && index.not_covered.length > 0 && <p className="step-note">{index.not_covered.map(s => s.name + ": not covered.").join(" ")}</p>}
     </section>
   );
 }

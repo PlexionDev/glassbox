@@ -17,6 +17,10 @@
 import { formatCount } from "./stats.ts";
 import type { AnswersFile, Choice, Economy, Quant } from "./answers.ts";
 
+/** Share the scope and arithmetic of all-types ADU totals across staff materials. */
+export const ADU_TOTAL_SCOPE = "The bill also counts conversions and junior ADUs outside the Census baseline. Its total is a broader measure.";
+export const ADU_TOTAL_METHOD = "The model calculates the total in each simulated future. Adding the two middle estimates can give a different total.";
+
 /** The three line labels, in order. */
 export const FACT_LABELS = { range: "Range", data: "Data", track: "Track record" } as const;
 export type FactKey = keyof typeof FACT_LABELS;

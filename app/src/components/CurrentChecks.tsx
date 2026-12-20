@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL + "bundles/";
 const reader = fetchReader(base);
 const label = {
   adu: "Detached accessory homes", middle: "Missing middle", parking: "Parking reform",
-  tod: "Transit density", fees: "Fee cut from $50,000", fees_documented: "Fee cut using local estimates",
+  tod: "Transit density", fees: "Fee benchmark", fees_documented: "Fee cut using local estimates",
 };
 const levels = { T1: "Statewide parcel and zoning maps", T2: "Statewide parcel or land use maps with no statewide zoning map",
   T3: "Some counties publish parcel data. There is no statewide map", T4: "National inputs and statewide averages" };

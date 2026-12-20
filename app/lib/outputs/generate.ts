@@ -21,12 +21,14 @@ import type { AccuracyFile } from "../accuracy.ts";
 import { accuracyFor, caseName, MECHANISM } from "../accuracy.ts";
 import { leversQuery, effectiveSettings, evidenceLabels, ledger, overlayWorkspace, POLICY_LEVERS, resolveLevers, resultLabel, settingText, type LeversFile, type Resolved, type Settings } from "../levers.ts";
 import { caveatSet } from "../results.ts";
-import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_WORDS, YOURS_NOTE, dataFact, dataFacts, templateParts, trackFact, trackFacts } from "../knownFacts.ts";
+import { reformTally } from "../labReforms.ts";
+import { ADU_TOTAL_METHOD, ADU_TOTAL_SCOPE, countWord, AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_WORDS, YOURS_NOTE, dataFact, dataFacts, templateParts, trackFact, trackFacts } from "../knownFacts.ts";
 import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
 import { E191_NOTE, REACH_READINGS, forecastReach, uncertainReachText } from "../scope.ts";
 import { stripPlanning } from "../plain.ts";
 import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE } from "../select.ts";
-import { HELD_OUT_GROUP, type EvidenceFile } from "../evidence.ts";
+import { stressDisplay } from "../evidenceLab.ts";
+import { HELD_OUT_GROUP, heldOutParts, type EvidenceFile } from "../evidence.ts";
 import { REFORM_TEST_LINE, resultLabel as cardLabel } from "../resultLabels.ts";
 import { forecastFor, type Cite, type Geo, type HistoryFile, type PolicyId, type WorkspaceFile } from "../workspace.ts";
 import { BASIS_WORDS, OBSERVED_LABEL, STAGE_TEXT, STEP_IDS, STEP_WORDS, pencilsPassed, ROOM_CHECK, unlockedNote, LENS_NAMES, OUTCOME_WORDS, type BillId, type FunnelArea, type FunnelIndex, type LotsHomes, type LensArea, type LensIndex, type PencilsArea, type PencilsIndex } from "../funnel.ts";
@@ -335,7 +337,7 @@ function btSegs(c: Ctx, t: string, level: "state" | "county"): Seg[] {
 function allTypesAdu(c: Ctx): boolean {
   return (c.resolved.kind === "official" ? c.choice?.scenario : "scenario" in c.resolved ? c.resolved.scenario : null) === "adu_all_types";
 }
-const broaderCount = " The bill also counts conversions and junior ADUs outside the Census baseline. Its total is a broader measure.";
+const broaderCount = " " + ADU_TOTAL_SCOPE;
 
 function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
   const f = forecast(c, geo);
@@ -356,7 +358,8 @@ function fiveYearTable(c: Ctx, name: string): Block {
   if (c.v.geo.kind !== "state") rows.push(...fiveYearRows(c, { kind: "state", id: null }, ["Pennsylvania"]));
   const caption: Seg[] = ["Homes likely to be permitted over five years (", ...c.period, `), ${ECONOMY_LABEL[c.v.economy].toLowerCase()} economy.`];
   if (allTypesAdu(c)) caption.push(broaderCount);
-  if (c.choice && forecast(c, { kind: "state", id: null })?.withPolicyFive) caption.push(" We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer.");
+  if (name === "key-figures" && allTypesAdu(c)) caption.push(" " + ADU_TOTAL_METHOD);
+  else if (c.choice && forecast(c, { kind: "state", id: null })?.withPolicyFive) caption.push(" We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer.");
   return { b: "table", name, caption, head: ["Area", "Figure", ["Low end (", Pq("P10"), ")"], ["Median (", Pq("P50"), ")"], ["High end (", Pq("P90"), ")"]], rows };
 }
 
@@ -617,13 +620,22 @@ function sensitivityScope(c: Ctx): Block[] {
   return [{ b: "p", cls: "caveat-line", segs }];
 }
 
+/** Use the same plain-language labels as the lab for standardized inputs.
+ * Leave the stored low and high settings and the results anchored to their run. */
+function assumptionLabel(c: Ctx, j: number): Seg {
+  const a = c.choice!.assumptions[j]!;
+  if (/^(yield_dispersion|fees_pool_z_(urban|suburban|rural)|ins_trend_z)$/.test(a.id)) {
+    return stressDisplay({ id: a.id, label: a.label, from: String(a.low_value), to: String(a.high_value) }).label;
+  }
+  return c.r.q("ans", `/choices/${c.ci}/assumptions/${j}/label`);
+}
 function driversBlocks(c: Ctx): Block[] {
   if (!c.choice) return [p("Choose a policy to see what drives its result.")];
   const base = `/choices/${c.ci}`;
   const rows = c.choice.assumptions.map((a, j) => ({ a, j })).sort((x, y) => y.a.swing - x.a.swing).slice(0, 3);
   const out = sensitivityScope(c);
   if (rows.length) out.push(p("These assumptions move the statewide median most in the published test for a typical economy. The model tests each at its low and high settings while the others vary."),
-    { b: "list", items: rows.map(({ j }) => [c.r.q("ans", `${base}/assumptions/${j}/label`), ": from ", c.r.n("ans", `${base}/assumptions/${j}/result_at_low`), " to ", c.r.n("ans", `${base}/assumptions/${j}/result_at_high`), " homes statewide."]) });
+    { b: "list", items: rows.map(({ j }) => [assumptionLabel(c, j), ": from ", c.r.n("ans", `${base}/assumptions/${j}/result_at_low`), " to ", c.r.n("ans", `${base}/assumptions/${j}/result_at_high`), " homes statewide."]) });
   else out.push(p("No sensitivity results are available for this policy."));
   const la = c.b.f5?.la?.results[c.v.policy]?.settings.official;
   if (la) {
@@ -827,11 +839,35 @@ function cellSegs(c: Ctx, x: Cell): Seg[] { return "fig" in x ? moneyRange(c, x.
 const RANGE_WORDS = (): Seg[] => [`${FISCAL_TEXT.range} (`, Pq("P10"), " to ", Pq("P90"), ")"];
 const MONEY_CAPTION: Seg[] = ["Dollars a year once the homes are lived in: median, then the ", ...RANGE_WORDS(), "."];
 
-function readingTable(c: Ctx, r: Reading, name: string): Block[] {
+function readingTable(c: Ctx, r: Reading, name: string, report = false): Block[] {
   const cap: Seg[] = [r.label, r.isDefault ? " (default)" : "", `: ${r.plain}. `, ...MONEY_CAPTION];
   if (r.note !== null) return [p(r.label, ": ", c.r.q("fiscal", `/scenarios/${esc(fiscalKey(c)!)}/state/by_attribution/net_new`), ".")];
-  return [{ b: "table", name, caption: cap, head: ["Level", "Revenue", "Costs", "Net for this level"],
+  const head = report ? ["Government", "Revenue per year ($)", "Service costs per year ($)", "Net per year ($)"] : ["Level", "Revenue", "Costs", "Net for this level"];
+  const caption: Seg[] = report
+    ? [r.label, r.isDefault ? " (default)" : "", ". Median followed by the ", ...RANGE_WORDS(), " in parentheses."]
+    : cap;
+  return [{ b: "table", name, caption, head,
     rows: r.rows.map((x): Seg[][] => [[x.label], cellSegs(c, x.revenue), cellSegs(c, x.costs), cellSegs(c, x.net)]) }];
+}
+/** Only statewide totals have a published breakdown. Keep each source on its own
+ * time basis and show any missing amount as supplied by the fiscal view. */
+function receiptLines(c: Ctx, v: FiscalView, kind: "revenue" | "one_time"): Block[] {
+  if (v.area !== "state") return [];
+  const lines = v.lines.filter(line => line.kind === kind);
+  if (!lines.length) return [];
+  const annual = kind === "revenue";
+  const period = annual ? "per year after occupancy" : "over five years of construction";
+  return [{
+    b: "table", name: annual ? "public-budgets-annual-sources" : "public-budgets-construction-sources",
+    caption: [`Statewide receipts by source, ${period}. The default reading shows each median and `, ...RANGE_WORDS(), ". Medians may not add up to the total."],
+    head: ["Government", annual ? "Annual source" : "One-time source", "Median ($)", "Range ($)"],
+    rows: lines.map(({ level, label, cell }): Seg[][] => {
+      const who = LEVELS.find(l => l.id === level)!.label;
+      if ("text" in cell) return [[who], [label], [cell.text], [cell.text]];
+      const { ptr } = cell.fig;
+      return [[who], [label], [money(c, `${ptr}/p50`)], [money(c, `${ptr}/p10`), " to ", money(c, `${ptr}/p90`)]];
+    }),
+  }];
 }
 function fiscalKey(c: Ctx): string | null {
   const v = fiscalView(c.b.fiscal, c.v.policy, c.v.geo, "Pennsylvania", undefined, fiscalDistrictsOf(c));
@@ -863,7 +899,19 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
     return [...out, p(FISCAL_TEXT.memoLine), ...flags, ...middle, ...v.readings.flatMap((r) => readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)),
       p(signSentence(signRows(v))), p("There is no state net and no net across levels.")];
   }
-  out.push(p(FISCAL_TEXT.headline), ...flags);
+  const report = mode === "report";
+  if (report) {
+    const homes = v.scenario === "current_law" ? "new homes under current law" : "additional homes";
+    out.push(...flags, ...middle,
+      p("Glassbox estimates the receipts governments could collect if the ", homes, " in the ", ...c.period, " forecast for ", ...c.name, " are built. This analysis is separate from an official fiscal note and does not estimate appropriations."),
+      h3("Annual revenue and service costs after occupancy"),
+      p("State revenue covers realty transfer tax on resales. Local revenue includes property taxes and other receipts. State costs are outside the estimate, so there is no state net. The amounts are never added across levels."));
+  } else out.push(p(FISCAL_TEXT.headline), ...flags);
+  const readings = v.readings.flatMap(r => readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`, report));
+  if (report) out.push(...readings,
+    p("A positive net means annual revenue exceeds the costs counted for that government. The estimates exclude the capital cost of new schools, roads and utility capacity."),
+    ...receiptLines(c, v, "revenue"));
+
   const hs = v.homes?.src ?? "fiscal";
   if (v.homes) {
     const area: Seg[] = v.area === "county" ? [c.r.q("fiscal", `${v.base}/name`)] : v.area === "district" ? c.name : ["Pennsylvania"];
@@ -872,14 +920,22 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
     else if (c.r.has(hs, "/parts_source/draws_used")) sample.push("The budget model uses a sample of ", c.r.n(hs, "/parts_source/draws_used", "int"), " district simulations. Its median and range can differ from the full housing forecast.");
     out.push(p("These amounts rest on ", c.r.n(hs, `${v.homes.ptr}/p50`), " homes (range ", c.r.n(hs, `${v.homes.ptr}/p10`), " to ", c.r.n(hs, `${v.homes.ptr}/p90`), ") in ", ...area, " over five years (", c.r.q("fiscal", `${sp}/label`), "). ", ...sample));
   }
-  out.push(...middle, p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.rangeNote), p(FISCAL_TEXT.readings),
+  if (!report) out.push(...middle, p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state));
+  out.push(p(FISCAL_TEXT.rangeNote), p(FISCAL_TEXT.readings),
     p("The model subtracts costs from revenue in each simulation, then takes the median net. Subtracting the displayed medians can give a different answer."));
-  v.readings.forEach((r) => out.push(...readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)));
+  if (!report) out.push(...readings);
   if (v.countyRangesNote) out.push(p(v.countyRangesNote));
   for (const t of v.districtNotes ?? []) out.push(p(t)); // D-402
   out.push(...signBlocks(c, v));
+  if (report) {
+    out.push(h3("One-time taxes and fees during construction"));
+    if (v.scenario === "fee_benchmark" || v.scenario === "fee_companion_documented_fees") {
+      out.push(p("Municipal receipts also reflect fees given up on homes that would have been permitted under current law."));
+    }
+  }
   out.push({ b: "table", name: "public-budgets-one-time", caption: ["One-time revenue while the homes are built, dollars over the five years: median, then the ", ...RANGE_WORDS(), ". Kept apart from the yearly amounts and not added to them."],
-    head: ["Level", "One-time revenue"], rows: v.oneTime.map((o): Seg[][] => [[o.label], cellSegs(c, o.cell)]) });
+    head: report ? ["Government", "One-time revenue over five years ($)"] : ["Level", "One-time revenue"], rows: v.oneTime.map((o): Seg[][] => [[o.label], cellSegs(c, o.cell)]) });
+  if (report) out.push(...receiptLines(c, v, "one_time"));
   out.push(h3("What is counted and what is not"), p(FISCAL_TEXT.counted), p(FISCAL_TEXT.notCounted),
     { b: "list", items: c.b.fiscal.not_available.map((_, j): Seg[] => [c.r.q("fiscal", `/not_available/${j}`)]) });
   out.push(h3("Which way the remaining biases lean"),
@@ -949,8 +1005,7 @@ function heldOutSegs(c: Ctx): Seg[] | null {
   if (gi < 0) return null;
   const g = c.b.ev.calibration.groups[gi]!;
   const at = (k: string) => c.r.n("ev", `/calibration/groups/${gi}/${k}`, "exact");
-  return ["Track record: in ", at("cases"), " past reforms kept out of the model's tuning, the forecast range for permits beat the range assuming no policy effect in ", at("beat_no_reform_range"), " of ",
-    ...(g.compared_with_no_reform_range === g.cases ? ["them"] as Seg[] : ["the ", at("compared_with_no_reform_range"), " that could be compared"] as Seg[]), "."];
+  return heldOutParts(c.b.ev, g, at);
 }
 /**
  * The lines the card on screen carries, at the top of every shareable document: the bill's status where it has one,
@@ -1010,6 +1065,12 @@ function aduMemo(c: Ctx): boolean {
 
 /** The city test holds the approval deadline off. It cannot measure the gap between bills. */
 function staffQuestions(c: Ctx): Block[] {
+  const basics: Seg[][] = [
+    ["Is this the number of homes the law allows? No. It estimates how many homes would get permits."],
+    ["Does it count homes that would have been built anyway? ", c.choice
+      ? "The total does. Added homes exclude those expected under current law in each simulation."
+      : "Yes. This estimate assumes current law stays in place."],
+  ];
   const exhibit = c.b.economic;
   if (exhibit && aduMemo(c)) {
     const cityIndex = c.v.geo.kind === "county"
@@ -1025,21 +1086,22 @@ function staffQuestions(c: Ctx): Block[] {
       : "What if both cities are covered? With the approval deadline off, including Philadelphia and Pittsburgh adds a median of ";
     const count = (i: number) => c.r.n("economic", `/reach/all_types/paired/${i}`, "int");
     const family = exhibit.by_family.findIndex(row => row.label === "ADU");
+    const tally = reformTally(exhibit.cases.filter(row => row.family === "ADU"));
     const record = (key: string) => c.r.n("economic", `/by_family/${family}/${key}`, "int");
     return [h2("Questions staff may hear"), { b: "list", items: [
+      ...basics,
       ...localQuestion,
       [statewide, count(1),
         " ADU permits statewide over five years (", count(0), " to ", count(2), " ", RANGE_CHANCE,
         city ? "). The model excludes both cities when the Senate deadline applies. Its effect there is unknown."
           : "). Subtracting the bills’ medians cannot isolate this effect. The effect with the deadline in both cities is unknown."],
-      ["How reliable is the estimate? In ", record("wins"), " of ", record("n"),
-        " earlier ADU cases, the reform forecast scored better than assuming no effect. These tests predate this model version."],
-      ["Who benefits? Permits alone cannot tell us who will occupy or afford a home."],
+      ["How reliable is the estimate? An earlier model scored lower than assuming no effect in ", record("wins"), " of ", record("n"),
+        ` earlier ADU cases. Counting gaps below one percent as ties gives ${countWord(tally.wins)} ${tally.wins === 1 ? "win" : "wins"}, ${countWord(tally.losses)} ${tally.losses === 1 ? "loss" : "losses"} and ${countWord(tally.ties)} ${tally.ties === 1 ? "tie" : "ties"}.`],
+      ["Who benefits? Permits cannot show who can afford a home."],
     ] }];
   }
   return [h2("Questions staff may hear"), { b: "list", items: [
-    ["Why fewer permits than legal capacity? Costs, demand and timing limit take-up."],
-    ["What counts as added? Each simulation subtracts permits under current law."],
+    ...basics,
     ["How certain is it? Read the range alongside the test record and limits."],
     ["Who benefits? The model does not measure rents, prices or affordability."],
   ] }];
@@ -1148,7 +1210,7 @@ export function researchPaper(c: Ctx): Doc {
   if (ch) {
     blocks.push(...sensitivityScope(c));
     blocks.push({ b: "table", name: "sensitivity", caption: ["Sensitivity (statewide): the median with one assumption pinned at its low and high values, the others varying."], head: ["Assumption", "Evidence", "Low value", "High value", "Median at low", "Median at high", "Swing"],
-      rows: ch.assumptions.map((a, j): Seg[][] => [[c.r.q("ans", `${base}/assumptions/${j}/label`)], [a.evidence], [c.r.n("ans", `${base}/assumptions/${j}/low_value`, "sig3")], [c.r.n("ans", `${base}/assumptions/${j}/high_value`, "sig3")],
+      rows: ch.assumptions.map((a, j): Seg[][] => [[assumptionLabel(c, j)], [a.evidence], [c.r.n("ans", `${base}/assumptions/${j}/low_value`, "sig3")], [c.r.n("ans", `${base}/assumptions/${j}/high_value`, "sig3")],
         [c.r.n("ans", `${base}/assumptions/${j}/result_at_low`)], [c.r.n("ans", `${base}/assumptions/${j}/result_at_high`)], [c.r.n("ans", `${base}/assumptions/${j}/swing`)]]) });
     if (ch.decisive) blocks.push(p("Decisive assumption: ", c.r.q("ans", `${base}/decisive/assumption`), ". Why: ", c.r.q("ans", `${base}/decisive/why_decisive`), ". Medians with it pinned: ",
       ...Object.keys(ch.decisive.pins).flatMap((k, i): Seg[] => [i ? "; " : "", "at ", c.r.key("ans", `${base}/decisive/pins/${esc(k)}`), ", ", c.r.n("ans", `${base}/decisive/pins/${esc(k)}`), " homes"]), "."));

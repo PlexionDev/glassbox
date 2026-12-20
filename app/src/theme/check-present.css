@@ -1,4 +1,4 @@
-/* Check a number and presenter setup share the same reading measure and input sizing. */
+/* Verify a claim and presenter setup share the same reading measure and input sizing. */
 .claim-page, .present-setup {
   max-width: 860px;
   margin: clamp(24px, 3.75vw, 54px) auto 32px;
@@ -37,6 +37,15 @@
   border-radius: var(--hero-radius-control);
   font: 400 1rem/1.4 var(--hero-font);
 }
+.claim-prompt { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; }
+.claim-prompt .link-button { font-size: .9rem; min-height: 34px; font-weight: 600; color: var(--atlas-teal); text-underline-offset: 3px; }
+.claim-form .claim-hint { margin: 0; color: var(--hero-muted); }
+.claim-form select { appearance: auto; padding-right: 8px; }
+.claim-form button:disabled { opacity: .62; cursor: default; }
+.claim-output { scroll-margin-top: calc(var(--atlas-header) + 18px); }
+.claim-output:empty { display: none; }
+.claim-question { padding: 12px 16px; border-left: 3px solid var(--atlas-teal); background: var(--atlas-sage); }
+.claim-question strong { display: block; color: var(--atlas-teal); margin-bottom: 3px; }
 .claim-form textarea { resize: vertical; padding: 13px 15px; }
 .claim-form textarea::placeholder { color: var(--hero-muted); opacity: 1; }
 .claim-form :is(select, textarea):hover, .present-form select:hover { border-color: var(--hero-cobalt-text); }
@@ -50,10 +59,6 @@
 .claim-controls .button, .present-form > .button { min-height: 44px; padding-inline: 28px; }
 .claim-form .claim-examples {
   font-size: 0.875rem;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 20px;
   color: var(--hero-muted);
 }
 .claim-examples ul { margin: 0; padding: 0; list-style: none; }

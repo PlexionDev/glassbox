@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import { FISCAL_TEXT, LEVELS, closureRows, districtFile, exactWords, fiscalAbbr, fiscalView, scenarioFor, isMiddle, marketValueSchool, paramValue, dollars, signRows, signSentence, type Cell, type FiscalBundle, type Reading } from "../../lib/fiscal.ts";
 import { formatCount } from "../../lib/stats.ts";
+import { rangeBetween } from "../../lib/knownFacts.ts";
 import { Fig, PanelSources } from "./workspace/Sources.tsx";
 
 const words = (s: string) => plainCodes(s);
@@ -88,17 +89,32 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
     <div className="fiscal-panel" data-fiscal="ok" data-fiscal-scenario={v.scenario} data-fiscal-area={v.area}>
       <p className="fiscal-lead">{FISCAL_TEXT.headline}</p>
       {flags}
-      {v.homes && <p>These amounts rest on <Fig src={`${v.homes.file ?? file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes (range {formatCount(v.homes.q[0])} to {formatCount(v.homes.q[2])})</Fig> in {v.name} over five years ({words(v.scenarioLabel)}), drawn from the run's stored range, so they can differ slightly from the headline.</p>}
+      {v.homes && <p>{words(v.scenarioLabel)} · {v.name}. The five-year estimate behind the budget is <Fig src={`${v.homes.file ?? file}#${v.homes.ptr} (${exactWords(v.homes).replace(" dollars", " homes")})`}><strong>{formatCount(v.homes.q[1])}</strong> homes, {rangeBetween(formatCount(v.homes.q[0]), formatCount(v.homes.q[2]))}</Fig>. The budget uses samples from the stored range, so its median may differ slightly from the main result.</p>}
       {isMiddle(b, v.scenario) && <p className="fiscal-flag" data-fiscal-middle="true">{FISCAL_TEXT.middle}</p>}
+      <p>Annual revenue includes property taxes and other receipts once the homes are occupied. One-time revenue covers construction taxes and fees, where counted, over all five years.</p>
+      {v.lines.length > 0 ? <details className="fiscal-details" data-fiscal-details="lines">
+        <summary>See taxes, fees and service costs by type for {stateName}</summary>
+        <p className="ws-note">These statewide figures use the default assumptions. Each line shows its own median and range. The medians need not add up to the median total.</p>
+        {([["revenue", "Yearly revenue after occupancy"], ["one_time", "One-time receipts over five years"], ["costs", "Yearly service costs after occupancy"]] as const).map(([kind, title]) =>
+          <div key={kind} className="fiscal-wrap"><table className="fiscal-table">
+            <caption>{title}</caption>
+            <thead><tr><th scope="col">Government</th><th scope="col">Source or use</th><th scope="col" className="num">Dollars</th></tr></thead>
+            <tbody>{v.lines.filter(l => l.kind === kind).map((l) => <tr key={l.level + l.label} data-fiscal-level={l.level}>
+              <td>{LEVELS.find(x => x.id === l.level)!.label}</td>
+              <th scope="row">{l.label}</th>
+              <td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={namedCodes(`${file}#/tax_line_notes`)}>{l.note}</span>}</td>
+            </tr>)}</tbody>
+          </table></div>)}
+      </details> : <p className="ws-note">This area has totals by level of government. Choose the whole state for the breakdown by tax and fee.</p>}
       <p>{FISCAL_TEXT.levels} {FISCAL_TEXT.state}</p>
       <p className="ws-note" data-fiscal-range="assumptions">{FISCAL_TEXT.rangeNote}</p>
-      <h3>Yearly amounts by level of government: two readings</h3>
+      <h3>Yearly revenue and service costs by government</h3>
       <p className="ws-note">{FISCAL_TEXT.readings}</p>
       <div className="fiscal-readings">{v.readings.map((r) => <ReadingTable key={r.id} r={r} file={file} />)}</div>
       {v.countyRangesNote && <p className="ws-note">{v.countyRangesNote}</p>}
       {v.districtNotes?.map((t) => <p key={t} className="ws-note" data-fiscal-district="1">{t}</p>)}
 
-      <h3>The sign of each local net across the assumed share</h3>
+      <h3>Does revenue cover local costs under both assumptions?</h3>
       <p className="ws-note">{FISCAL_TEXT.signLead}{share ? ` Assumed share: ${share}.` : ""}</p>
       {signs.length > 0 && <div className="fiscal-wrap"><table className="fiscal-table" data-fiscal-table="sign">
         <caption>Net a year for each local level in the two stored readings: median, then the {FISCAL_TEXT.range}, and where the range sits against zero</caption>
@@ -112,20 +128,12 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
       </table></div>}
       <p data-fiscal-sign="sentence">{signSentence(signs)}</p>
 
-      <h3>One-time amounts while the homes are built</h3>
+      <h3>One-time taxes and fees during construction</h3>
       <div className="fiscal-wrap"><table className="fiscal-table" data-fiscal-table="one-time">
         <caption>Dollars over the five years: median, then the {FISCAL_TEXT.range} (P10 to P90). Kept apart from the yearly amounts and not added to them.</caption>
         <thead><tr><th scope="col">Level</th><th scope="col" className="num">One-time revenue</th></tr></thead>
         <tbody>{v.oneTime.map((o) => <tr key={o.level} data-fiscal-level={o.level}><th scope="row">{o.label}</th><td className="num"><CellView c={o.cell} file={file} /></td></tr>)}</tbody>
       </table></div>
-
-      {v.lines.length > 0 && <details className="fiscal-details" data-fiscal-details="lines">
-        <summary>Each revenue and cost line, statewide (default reading)</summary>
-        <div className="fiscal-wrap"><table className="fiscal-table">
-          <thead><tr><th scope="col">Level</th><th scope="col">Line</th><th scope="col">Kind</th><th scope="col" className="num">Dollars</th></tr></thead>
-          <tbody>{v.lines.map((l) => <tr key={`${l.level}-${l.kind}-${l.label}`} data-fiscal-level={l.level}><td>{LEVELS.find((x) => x.id === l.level)!.label}</td><td>{l.label}</td><td>{l.kind === "one_time" ? "one time, five years" : l.kind === "revenue" ? "revenue a year" : "costs a year"}</td><td className="num"><CellView c={l.cell} file={file} />{l.note && <span className="fiscal-range" data-fiscal-line-note="true" title={namedCodes(`${file}#/tax_line_notes`)}>{l.note}</span>}</td></tr>)}</tbody>
-        </table></div>
-      </details>}
 
       <details className="fiscal-details" data-fiscal-details="sensitivities">
         <summary>Sensitivities, statewide: other readings of the same homes (median, then the {FISCAL_TEXT.range})</summary>
@@ -190,8 +198,8 @@ export function FiscalPanel({ b, file, stateName, policy, geo, yours, economy, l
         `This area: ${v.homes?.file ?? file}#${v.base}`,
         `Homes: ${hs.file}#${hs.pointer} (run ${hs.run_id}); ${words(hs.note ?? "")}`,
         `Calculation: pipeline/fiscal.py with pipeline/fiscal_assumptions.yaml; rebuild: ${b.built_by}`,
-        `Method record: ${b.decision} (fiscal method and its two reviews), D-357 (this panel)`,
-      ]} codes={["D-354", "D-355", "D-356", "D-357"]} />
+        "The public budget method and both reviews are documented in the fiscal assumptions and source records.",
+      ].map(line => namedCodes(line))} />
     </div>
   );
 }

@@ -4,6 +4,32 @@
 export type AreaCounts = { reform: string; comparison: string };
 export type Periods = { before: AreaCounts; after: AreaCounts };
 
+type ScorePair = { score: number; baseline_score: number };
+export const TIE_RULE = "Score differences below 1% of the no-effect score count as ties.";
+
+// Presentation only. Keep the source scores and their exact ordering intact.
+export function reformOutcome({ score, baseline_score }: ScorePair): "win" | "tie" | "loss" {
+  if (score === baseline_score || Math.abs(score - baseline_score) * 100 < baseline_score) return "tie";
+  return score < baseline_score ? "win" : "loss";
+}
+
+export function reformTally(cases: readonly ScorePair[]) {
+  const tally = { n: cases.length, wins: 0, ties: 0, losses: 0 };
+  for (const row of cases) {
+    const outcome = reformOutcome(row);
+    if (outcome === "win") tally.wins++;
+    else if (outcome === "loss") tally.losses++;
+    else tally.ties++;
+  }
+  return tally;
+}
+
+export function reformRecord(cases: readonly ScorePair[]): string {
+  const { wins, ties, losses } = reformTally(cases);
+  return [wins + (wins === 1 ? " win" : " wins"), losses + (losses === 1 ? " loss" : " losses")].join(", ")
+    + " and " + ties + (ties === 1 ? " tie" : " ties");
+}
+
 export const example: Periods = {
   before: { reform: "1000", comparison: "1000" },
   after: { reform: "1400", comparison: "1250" },

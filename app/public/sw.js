@@ -9,12 +9,18 @@
 const VERSION = "__GLASSBOX_OFFLINE_VERSION__";
 const BASE = "__GLASSBOX_OFFLINE_BASE__";
 const FILES = __GLASSBOX_OFFLINE_FILES__;
-const CACHE = "glassbox-" + VERSION;
+const CACHE = "glassbox-pages-" + VERSION;
+
+// Pages redirects /methods/index.html to /methods/. A browser cannot reuse a
+// redirected response for an offline navigation, so fetch the final URL directly.
+function pagePath(path) {
+  return path.replace(/\/index\.html$/, "/");
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    for (let i = 0; i < FILES.length; i += 25) await cache.addAll(FILES.slice(i, i + 25).map((f) => BASE + f));
+    for (let i = 0; i < FILES.length; i += 25) await cache.addAll(FILES.slice(i, i + 25).map((f) => pagePath(BASE + f)));
     await self.skipWaiting();
   })());
 });
@@ -26,9 +32,11 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
-/** The saved copy of a page: "/workspace/" and "/workspace/?state=PA" are both "/workspace/index.html". */
+/** Share one page across deep links, directory URLs and explicit index files. */
 function pageKey(url) {
-  return url.origin + (url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname);
+  let path = pagePath(url.pathname);
+  if (!path.endsWith("/") && FILES.includes(path.slice(BASE.length) + "/index.html")) path += "/";
+  return url.origin + path;
 }
 
 self.addEventListener("fetch", (event) => {
@@ -44,7 +52,7 @@ self.addEventListener("fetch", (event) => {
         if (res.ok) await cache.put(pageKey(url), res.clone());
         return res;
       } catch (e) {
-        return (await cache.match(pageKey(url))) || (await cache.match(url.origin + BASE + "index.html")) || Response.error();
+        return (await cache.match(pageKey(url))) || (await cache.match(url.origin + BASE)) || Response.error();
       }
     }
     const hit = await cache.match(req, { ignoreSearch: true });

@@ -13,7 +13,14 @@ const fixture = () => load("economic_evidence") as Exhibit;
 test("distinguish interval coverage from beating the no-effect comparison", () => {
   const d = parseExhibit(fixture(), evidence);
   assert.deepEqual([d.summary.inside, d.summary.wins, d.summary.ties, d.summary.losses], [6, 2, 1, 5]);
-  assert.equal(d.summary.baseline_inside, 7);
+  assert.equal(d.summary.baseline_inside, null);
+  const blind = d.cases.filter(c => c.role === "blind");
+  assert.equal(blind.length, 2);
+  assert.deepEqual(blind.map(c => c.baseline_score).sort((a,b) => a-b), [182, 1187]);
+  assert.ok(blind.every(c => c.no_effect === null && c.baseline_inside === null));
+  const paired = d.cases.filter(c => c.no_effect !== null);
+  assert.equal(paired.length, 6);
+  assert.equal(paired.filter(c => c.baseline_inside).length, 5);
   assert.deepEqual(d.by_outcome.map(g => g.n), [6, 2]);
   assert.ok(d.summary.leave_one_out_median_pct.every(n => n < 0));
   for (const c of d.cases) {
@@ -33,7 +40,9 @@ test("reject missing or repeated cases, altered scores, mixed models and incompl
   const changes: ((d: Exhibit) => void)[] = [
     d => { d.cases.pop(); }, d => { d.cases[0] = d.cases[1]!; },
     d => { d.cases[0]!.actual++; }, d => { d.cases[1]!.score++; },
-    d => { d.cases[0]!.no_effect.forecast.p10++; }, d => { d.cases[2]!.miss++; }, d => { d.cases[3]!.baseline_score++; },
+    d => { d.cases.find(c => c.role === "blind")!.baseline_score++; },
+    d => { d.cases.find(c => c.role === "blind")!.no_effect = d.cases[0]!.no_effect; },
+    d => { d.cases[0]!.no_effect!.forecast.p10++; }, d => { d.cases[2]!.miss++; }, d => { d.cases[3]!.baseline_score++; },
     d => { d.reach.model_code_sha256 = "stale"; }, d => { d.summary.wins++; },
     d => { d.reach.all_types.paired.reverse(); }, d => { d.bills[0]!.joint.done--; },
   ];

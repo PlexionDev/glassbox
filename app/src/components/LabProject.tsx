@@ -1,5 +1,6 @@
 /** A hypothetical rental home and a separate arithmetic check on the selected policy. */
 import { useState } from "react";
+import { formatCount } from "../../lib/stats.ts";
 import {
   cashFlow, participation, projectFields, projectInputs, readProject, whole,
   type ProjectEdits, type ProjectKey,
@@ -85,7 +86,7 @@ export function LabProject({ target, label, isAdu, fitLots }: Props) {
       </aside>
     </div>
     <h2>How many sites would need to participate?</h2>
-    <p className="ee-note">The selected {label} median is <strong>{count(target)} additional homes permitted over five years</strong>. Suppose each participating site submits one application for the indicated number of additional homes.</p>
+    <p className="ee-note">The selected {label} median is <strong>{formatCount(target)} additional homes permitted over five years</strong>. Calculations use the unrounded estimate. Suppose each participating site submits one application for the indicated number of additional homes.</p>
     <div className="ee-split">
       <div>
         <div className="el-project-fields">
@@ -106,8 +107,8 @@ export function LabProject({ target, label, isAdu, fitLots }: Props) {
           <h3 className="el-project-result">{!goal.possible ? "Target out of reach" :
             goal.requiredPct === null ? "No applications needed" : shareText(goal.requiredPct) + " of sites needed"}</h3>
           <p>{goal.applications === null ? "A zero permit rate cannot deliver additional homes." :
-            count(goal.applications) + (goal.applications === 1 ? " application" : " applications") + " needed for " +
-            count(goal.permits) + (goal.permits === 1 ? " permitted project" : " permitted projects") + " at the assumed rate."}</p>
+            "About " + formatCount(goal.applications) + (goal.applications === 1 ? " application" : " applications") + " needed for " +
+            formatCount(goal.permits) + (goal.permits === 1 ? " permitted project" : " permitted projects") + " at the assumed rate."}</p>
           {goal.applications !== null && !goal.possible && <p>The required applications exceed the available sites.</p>}
         </> : <p>Check the site inputs and the selected permit estimate.</p>}
       </aside>

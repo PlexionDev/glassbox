@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { compareHistory, cutoffs, studyAreas, type LabChecks } from "../../lib/labHistory.ts";
 import type { Exhibit } from "../../lib/economicEvidence.ts";
+import { reformRecord, TIE_RULE } from "../../lib/labReforms.ts";
+import { rangeBetween } from "../../lib/knownFacts.ts";
 
 const n = (x: number) => Math.round(x).toLocaleString("en-US");
 const dates = (year: number) => (year + 2) + " to " + (year + 6);
@@ -13,7 +15,7 @@ export function LabHistory({ checks, exhibit }: { checks: LabChecks; exhibit: Ex
   if (!areas || !result) return <p role="alert">The historical comparison is incomplete. <a href="#verify">Check the source files</a>.</p>;
   const { single, local, total, scores, leaders } = result;
   const leader = leaders[0]!;
-  const tests = exhibit.summary;
+  const coverage = Math.round(100 * result.inside / total);
   return <section className="el-history" aria-label="Historical benchmarks" data-src="current_checks.json">
     <div className="ee-flex">
       <h2>Which estimate came closest?</h2>
@@ -76,26 +78,29 @@ export function LabHistory({ checks, exhibit }: { checks: LabChecks; exhibit: Ex
           {!single && "Mean miss is the average number of permits each estimate missed by, in either direction. "}
           Error divides total absolute misses by reported permits. Larger markets carry more weight. Calculations use unrounded values.
         </p>
+        {region === "all" && period === "all" && leader.key === "lastYear" && <p className="ee-note">
+          Repeat last year wins here on total missed homes, while the trend beats a three-year average in <a href="#baseline">Methods</a> using relative errors over different years.
+        </p>}
       </div>
       <aside aria-live="polite" aria-atomic="true">
         <div className="ee-kicker">{single ? n(single.actual) + " permits recorded" : "Lowest error"}</div>
         <h3>{leaders.length > 1 ? "Tied at " + leader.error.toFixed(2) + "%" :
           leader.label + " · " + leader.error.toFixed(2) + "%"}</h3>
-        {single ? <p>The trend median was {n(single.p50)} permits. The observed count fell {single.actual < single.p10 ? "below" : single.actual > single.p90 ? "above" : "inside"} its raw range of {n(single.p10)} to {n(single.p90)}.</p> :
-          <p>The trend median ran low in {result.low} of {total} comparisons. Its raw range contained {result.inside} reported totals.</p>}
+        {single ? <p>The trend median was {n(single.p50)} permits. The estimate fell {rangeBetween(n(single.p10), n(single.p90))}. The observed count fell {single.actual < single.p10 ? "below" : single.actual > single.p90 ? "above" : "inside"} that range.</p> :
+          <><p>The trend range covered <strong>{result.inside} of {total} recorded totals ({coverage}%)</strong> against an 80% target.</p>
+            <p>The trend median ran low in {result.low} of {total} comparisons.</p></>}
         <p>These estimates use the version 6 trend before calibration and law changes. Revised data and later model choices can affect this comparison.</p>
         <details>
           <summary>What did each method use?</summary>
           <p>The trend uses 15 years of permits and interest rates through {single ? single.cutoff : "each cutoff"}. Each alternative extends an earlier annual pace across five years. All four leave a year between the cutoff and the period shown.</p>
-          <p>The raw range spans the middle four of every five trend simulations. Published forecasts use additional adjustments based on historical errors.</p>
+          <p>The permit count falls {rangeBetween("the low estimate", "the high estimate")}. Published forecasts use additional adjustments based on historical errors.</p>
         </details>
       </aside>
     </div>
     <p className="ee-baseline" data-src="economic_evidence.json">
-      <strong>Testing the policy itself.</strong> In a separate test of an earlier version ({exhibit.historical_version}),
-      the reform range beat assuming no effect in {tests.wins} of {tests.n} cases, tied in {tests.ties} and did worse in {tests.losses}.
+      <strong>Testing the policy itself.</strong> In a separate test of an earlier model, reform forecasts had {reformRecord(exhibit.cases)} against assuming no effect. {TIE_RULE}
       {" "}{exhibit.design.register_n} cases counted all homes permitted and {exhibit.design.blind_n} counted homes in buildings with two to four units.
-      Neither comparison establishes what a law caused. <a href="#lab-reforms">Inspect both ranges</a>.
+      Neither comparison establishes what a law caused. <a href="#lab-reforms">Review the forecasts</a>.
     </p>
   </section>;
 }

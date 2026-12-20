@@ -23,7 +23,14 @@ The code in this repository builds every input table from public sources (`pipel
 - **Outcome measure:** housing units authorized by building permits (Census Building Permits Survey), by county, summed to the state, annually for five years (2027 to 2031).
 - **Baseline:** what is likely to be permitted under current law, with a range (P10 to P90).
 - **Scenarios:** the five challenge benchmarks (ADUs, missing middle, transit-oriented density, parking-requirement reduction, development-fee reduction), plus a fee companion on documented local fees (Pennsylvania and Texas today, experiment record "fees per new home"), four Pennsylvania bills run from their printed text (HB 2186, SB 1346, HB 2185, HB 2155; each died at the end of the 2025 to 2026 session; analyzed as a proposal), and optional policy levers.
-- **How results are presented:** the ADU bills lead, labelled "likely high" (on the locked ADU test set, actual permits came in at about 0.69 times the estimate, inside the band registered before scoring, 0.5 to 2; `validation/final_accuracy.json`). This check was scored once on an earlier model version; the current figures were not rescored. Missing middle, the development fee, parking and transit-oriented density are shown in full as scenarios, not in the headline and not ranked, each with a plain label before its number: missing middle "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower."; the fee result fails its check against published studies; the Saint Paul parking and Florida fee tests scored total permits under an earlier model. Neither establishes the causal effect of the benchmark. Transit lacks a comparable historical test, and the one direct US study found no effect.
+- **How results are presented** The ADU bills lead, labelled "likely high". Actual permits in the locked ADU test came in at about 0.69 times the estimate, inside the band registered before scoring (0.5 to 2, `validation/final_accuracy.json`). This check was scored once on an earlier model version. The current figures were not rescored.
+- **Other reforms** Glassbox shows these four scenarios in full, keeps them out of the headline and does not rank them. Each result carries a warning before its number.
+  - **Missing middle** "Tests show the model runs high for this kind of reform. Treat the figure as an upper end; the real effect is likely lower."
+  - **Development fees** "Shown as a scenario only: the model's response to a fee cut fails its check against published studies."
+  - **Parking** "Shown as a scenario only: no past reform to test against."
+  - **Transit-oriented density** "Shown as a scenario only: no past reform to test against; the one direct US study found no effect."
+
+The Saint Paul parking and Florida fee tests measured total permits under an earlier model. Neither test isolated the effect of the reform itself.
 
 ## Data availability and provenance statements
 
@@ -46,7 +53,7 @@ Every source (publisher, URL, version, access date, license or terms, and cleani
 | Source | Terms | How Glassbox complies |
 | ------ | ----- | --------------------- |
 | FTA National Transit Database Facility Inventory (rail stations) | Public Domain U.S. Government | Attribution in [NOTICE](NOTICE); stations with map coordinates only |
-| FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reverse engineering of underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
+| FEMA OpenFEMA (NFIP policies), FEMA National Risk Index | U.S. Government works with FEMA terms: "not endorsed by FEMA" notice, no re-identification, no reconstructing the underlying data, deletion on request | County aggregates only; raw records never committed; `make purge-fema` ([docs/DISCLOSURES.md](docs/DISCLOSURES.md)) |
 | USDA Forest Service Research Data Archive (wildfire) | CC-BY | Citation in NOTICE |
 | California HCD Annual Progress Reports (data.ca.gov) | "No restrictions on public use"; written confirmation requested | County × year sums only |
 | State parcel services (validation counts) | Disclaimer-only or attribution requested | Count queries only; no records, geometry, owner or address fields |

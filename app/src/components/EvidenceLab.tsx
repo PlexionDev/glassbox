@@ -1,13 +1,14 @@
 /** One read-only view over existing release files, plus two local worksheets. */
 import { useEffect, useState } from "react";
 import { CYCLE_BIAS, ECONOMIES, ECONOMY_LABEL, type Economy, type Quant } from "../../lib/answers.ts";
-import { plainReason, RANGE_CHANCE } from "../../lib/knownFacts.ts";
-import { isDemoted } from "../../lib/resultLabels.ts";
+import { formatCount } from "../../lib/stats.ts";
+import { isDemoted, resultLabel } from "../../lib/resultLabels.ts";
+import { reformRecord, reformTally, TIE_RULE } from "../../lib/labReforms.ts";
 import type { EvidenceFile } from "../../lib/evidence.ts";
 import { plainCodes } from "../../lib/plain.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import {
-  comparison, labels, labFiles, labSelection, labTabs, loadLab, options, validPolicy,
+  comparison, labels, labFiles, labRange, labSelection, labTabs, loadLab, localInputs, options, stressDisplay, validPolicy,
   type LabData, type LabRecord, type LabTab,
 } from "../../lib/evidenceLab.ts";
 import { validReturnArea } from "./selectionLinks.ts";
@@ -17,9 +18,9 @@ import { LabReforms } from "./LabReforms.tsx";
 
 const reader = fetchReader(import.meta.env.BASE_URL + "bundles");
 const n = (x: number) => x.toLocaleString("en-US");
-const range = (q: Quant) => n(q.p10) + " to " + n(q.p90);
-const signed = (x: number) => (x > 0 ? "+" : "") + n(x);
-const setting = (x: string) => ({ mean_1: "mean of 1", median_1: "median of 1", hb2186: "House cap" } as Record<string, string>)[x] ?? x;
+const range = (q: Quant) => formatCount(q.p10) + " to " + formatCount(q.p90);
+const signed = (x: number) => (x > 0 ? "+" : "") + formatCount(x);
+const earlierCases = (data: LabData, record: LabRecord) => data.exhibit.cases.filter(c => c.family === record.prior?.label);
 
 function download(data: LabData, record: LabRecord, economy: Economy) {
   const { choice, run, lever, prior, trials, sensitivity, rate } = record;
@@ -32,6 +33,7 @@ function download(data: LabData, record: LabRecord, economy: Economy) {
     data_quality: choice.confidence_inputs.data, literature: lever, outside_rate: rate,
     deadline: record.id === "sb1346" ? data.clock : undefined,
     historical_version: data.exhibit.historical_version, earlier_tests: prior ?? null,
+    earlier_tests_display: prior ? { ...reformTally(earlierCases(data, record)), rule: TIE_RULE } : null,
     current_evidence_limit: data.registration, run, files: labFiles,
   };
   const link = document.createElement("a");
@@ -44,25 +46,27 @@ function download(data: LabData, record: LabRecord, economy: Economy) {
 function Assumptions({ record }: { record: LabRecord }) {
   const [index, pick] = useState(0);
   const row = record.sensitivity[index];
+  const settings = record.sensitivity.map(stressDisplay);
+  const selected = settings[index];
   return <section className="el-settings" aria-labelledby="el-settings-title">
     <h2 id="el-settings-title">Change one assumption</h2>
-    {!row ? <p className="ee-note">No comparable one-at-a-time runs were recorded for this policy. Use the three economic scenarios above.</p> : <>
+    {!row || !selected ? <p className="ee-note">No comparable one-at-a-time runs were recorded for this policy. Use the three economic scenarios above.</p> : <>
       <p className="ee-note">Typical economy only. The largest difference appears first. These changes cannot be added together.</p>
       <label className="el-field">Assumption
         <select value={index} onChange={e => pick(Number(e.target.value))}>
-          {record.sensitivity.map((r,i) => <option value={i} key={i}>{plainCodes(r.label)} · {setting(r.from)} to {setting(r.to)}</option>)}
+          {settings.map((r,i) => <option value={i} key={i}>{r.label} · {r.from} to {r.to}</option>)}
         </select>
       </label>
-      <p className="ee-note el-setting-name">{plainCodes(row.label)}.</p>
-      {row.from === "mean_1" && row.to === "median_1" && <p className="ee-note">The published run keeps the average county multiplier at one. If the middle county stays at one instead, a few large increases pull up the average and the statewide estimate.</p>}
+      <p className="ee-note el-setting-name">{selected.label}</p>
+      {row.id === "adu_noise_centre" && <p className="ee-note">The published estimate keeps average demand across counties steady. Holding the middle county steady instead lets a few high-demand counties pull up the statewide estimate.</p>}
       <div className="el-stress" aria-live="polite">
-        <div>{row.run ? "Published" : "Low input"} · {setting(row.from)}<strong>{n(row.low)}</strong></div>
-        <div>{row.run ? "Alternative" : "High input"} · {setting(row.to)}<strong>{n(row.high)}</strong></div>
+        <div>{row.run && "Published · "}{selected.from}<strong>{formatCount(row.low)}</strong></div>
+        <div>{row.run && "Alternative · "}{selected.to}<strong>{formatCount(row.high)}</strong></div>
         <div>Change in median<strong>{signed(row.high - row.low)}</strong></div>
       </div>
       <p className="ee-note">Additional homes permitted over five years. {row.run && row.range ?
-        <>The alternative range is {range(row.range)}. Run <code>{row.run}</code>.</> :
-        "Both results are medians at fixed inputs. They are separate from the simulation range."}</p>
+        <>The alternative puts that count {labRange(row.range)}.</> :
+        "Each figure is the median for one setting. Neither is an end of the simulated range."} Changes use unrounded counts.</p>
       {record.id === "sb1346" && <p className="ee-note">The city expansion with the Senate deadline has no result. <a href="#city-coverage">See the separate test without a deadline</a>.</p>}
     </>}
   </section>;
@@ -83,23 +87,27 @@ function EvidenceRail({ data, record }: { data: LabData; record: LabRecord }) {
   const { lever, choice, prior, sensitivity } = record;
   const { minimum, eligible_episodes } = data.registration;
   const largest = sensitivity[0];
+  const cases = earlierCases(data, record);
   return <aside className="el-rail" aria-label="Evidence behind this policy">
     <div className="ee-kicker">How much can we rely on this?</div>
-    <section><h3>Local data <span>{choice.confidence_inputs.data.grade}</span></h3>
-      <p>{plainCodes(plainReason(choice.confidence_inputs.data.reason)).replace(/^./, x => x.toUpperCase())}.</p>
+    <section><h3>State data coverage</h3>
+      <p>In the workspace, <b>Data grade A</b> means the model uses at least four of five types of local records.</p>
+      <h3>Confidence in policy inputs <span>{choice.confidence_inputs.data.grade.replace(/^./, c => c.toUpperCase())}</span></h3>
+      <p>{localInputs(choice.confidence_inputs.data.reason)}.</p>
     </section>
     <section><h3>Research support <span>Grade {lever.grade}</span></h3>
-      <p>{plainCodes(lever.grade_why)}</p>
+      <p>This grade measures how well studies isolate the effect of the policy. {plainCodes(lever.grade_why)}</p>
       {record.id === "sb1346" && <p>The approval deadline is grade {data.clock.grade}. {plainCodes(data.clock.grade_why)}</p>}
     </section>
     <section><h3>Sensitivity</h3><p>{largest ?
-      <>Changing one setting moved the typical median by as much as <b>{n(Math.abs(largest.high - largest.low))} homes</b> across {sensitivity.length} comparisons.</> :
+      <>Changing one setting moved the typical median by as much as <b>{formatCount(Math.abs(largest.high - largest.low))} homes</b> across {sensitivity.length} comparisons.</> :
       "No matching single-setting test is available."}</p></section>
-    <section><h3>Reform validation <span>Untested in v6</span></h3>
-      <p>{prior ? <>In an earlier version, the reform range beat assuming no effect in <b>{prior.wins} of {prior.n}</b> {prior.n === 1 ? "comparison" : "comparisons"}. </> :
-        "No earlier comparison is available for this policy family. "}The current model has {eligible_episodes} qualifying reform tests.</p>
+    <section><h3>Tests against past reforms</h3>
+      <p>The current model has <b>{eligible_episodes} qualifying reform tests</b>.</p>
+      {prior && cases.length > 0 ? <p>Earlier forecasts for this type of reform had <b>{reformRecord(cases)}</b> against assuming no effect. {TIE_RULE}</p> :
+        <p>No earlier comparison is available for this type of reform.</p>}
       <details><summary>What would count?</summary>
-        <p>Protocol {data.registration.protocol_version} calls for at least {minimum.held_out_episodes} held-out reforms in {minimum.states} states, across {minimum.origin_blocks} forecast periods and {minimum.macro_episodes_covered} economic environments. Forecasts must be fixed before outcomes are known.</p>
+        <p>The test needs at least {minimum.held_out_episodes} reforms set aside in {minimum.states} states, across {minimum.origin_blocks} forecast periods and {minimum.macro_episodes_covered} economic environments. Forecasts must be fixed before outcomes are known.</p>
         <p>Separate evidence is needed to isolate a law’s effect. <a href="#lab-reforms">Compare two areas</a>.</p>
       </details>
     </section>
@@ -144,12 +152,13 @@ function Policy({ data, record, economy, choose }: {
     <div>
       <div className="el-readout" aria-live="polite">
         <div className="ee-kicker">Additional homes permitted · Pennsylvania · 2027 to 2031</div>
-        <div className="el-range"><b>{n(q.p10)} <small>to</small> {n(q.p90)}</b><span>Median <strong>{n(q.p50)}</strong></span></div>
-        <p>Relative to current law {RANGE_CHANCE}. Permits cover homes authorized for construction. Completion is a separate step.</p>
+        {isDemoted(choice) ? <p>Scenario median · {formatCount(q.p50)} additional homes permitted.</p> :
+          <div className="el-range"><b>{formatCount(q.p50)}</b><span>Median estimate</span></div>}
+        <p>The number of extra homes permitted under this proposal falls {labRange(q)}. A permit authorizes construction. It does not mean a home was completed.</p>
       </div>
       <p className="el-hint">Choose a row to change the economy. The vertical mark shows the median.</p>
       <div className="el-chart" role="group" aria-label="Select an economic scenario">
-        <div className="el-row el-head"><span>Economy</span><span>Range from zero to {n(scale)}</span><span>Simulated range</span><span>Median</span></div>
+        <div className="el-row el-head"><span>Economy</span><span>Scale from zero to {formatCount(scale)}</span><span>Simulated range</span><span>Median</span></div>
         {ECONOMIES.map(e => {
           const r = choice.conditions[e]!.five_year;
           return <button type="button" key={e} className="el-row" data-economy={e} aria-pressed={e === economy} onClick={() => choose(e)}>
@@ -159,14 +168,14 @@ function Policy({ data, record, economy, choose }: {
               <rect x={100*r.p10/scale} y="7" width={100*(r.p90-r.p10)/scale} height="10" vectorEffect="non-scaling-stroke" />
               <path d={"M" + 100*r.p50/scale + " 2v20"} vectorEffect="non-scaling-stroke" />
             </svg>
-            <span>{range(r)}</span><strong>{n(r.p50)}</strong>
+            <span>{range(r)}</span><strong>{formatCount(r.p50)}</strong>
           </button>;
         })}
       </div>
       <div className="el-context" aria-live="polite">
         <strong>{ECONOMY_LABEL[economy]} · </strong>
         {economy !== "typical" && <>{change === 0 ? "No median change" : signed(change) + " homes" + (deltaPct === null ? "" : " (" + deltaPct.toFixed(1) + "%)")} versus typical. </>}
-        Under current law the model puts total homes permitted at {range(currentLaw)}, with a median of {n(currentLaw.p50)}.
+        Under current law, the total number of homes permitted falls {labRange(currentLaw)}. The median is {formatCount(currentLaw.p50)}.
         {economy !== "typical" && <p>{selected.same_as_typical ? "This policy reuses typical inputs in an expansion." :
           selected.stress_label ? "The downturn combines assumed stresses. It cannot isolate a single cost." :
           "The change follows the current-law scenario."} This range has no historical check and may be too narrow.</p>}
@@ -223,8 +232,10 @@ export function LabView({ data, tab }: { data: LabData; tab: LabTab }) {
             </optgroup>)}
           </select>
         </label>
-        <div className="el-warning"><b>{isDemoted(choice) ? "Scenario only" : "Likely high"}</b> · {choice.kind === "bill" ? "Session ended. Modeled as a proposal." : "Benchmark scenario."}
-          <div>{choice.mechanism === "parking" ? "No direct test isolates the homes added by removing parking minimums. The earlier Saint Paul comparison counted all permits." : isDemoted(choice) ? choice.read_first : "Actual permits reached about " + data.observedPct + "% of the estimate in an earlier accessory dwelling unit test. The current version has no fresh test."}</div>
+        <div className="el-warning"><b>{isDemoted(choice) ? resultLabel(choice)?.text : "Likely high"}</b>
+          {choice.kind === "bill" && " · This bill died at the end of the 2025 to 2026 session; analyzed as a proposal."}
+          <div>{choice.mechanism === "adu" && "Actual permits reached about " + data.observedPct + "% of the estimate in an earlier accessory dwelling unit test. The current version has no fresh test."}
+            {choice.mechanism === "parking" && " The earlier Saint Paul comparison counted all permits and could not isolate the homes added by removing parking minimums."}</div>
         </div>
       </div>
       {choice.alternative_estimate && <p className="ee-note">{plainCodes(choice.alternative_estimate)}</p>}

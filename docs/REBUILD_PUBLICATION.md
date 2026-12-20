@@ -12,7 +12,7 @@ The export uses 53 saved quantile summaries selected from the publication config
 
 ## Coverage and units
 
-The five-year period is 2027–2031 under a typical economy. The current-law row counts housing units authorized by building permits. Each other row counts additional units relative to current law. P10 to P90 gives the central 80% range of the model draws. The model can miss outcomes more often. Do not sum percentiles across places, policies or chambers. Do not add baseline and incremental percentiles to estimate total percentiles.
+The five-year period is 2027 to 2031 under a typical economy. The current-law row counts housing units authorized by building permits. Each other row counts additional units relative to current law. The estimate falls between P10 and P90 in four of every five of the model's simulated futures. Actual permit counts may fall outside those limits more often. Do not sum percentiles across places, policies or chambers. Do not add baseline and incremental percentiles to estimate total percentiles.
 
 | Output | Contents |
 | --- | --- |

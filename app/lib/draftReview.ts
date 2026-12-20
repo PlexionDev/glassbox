@@ -15,7 +15,11 @@ import { clausesOf, figureGate, isHeading, mapBill, NON_OPERATIVE, quoteAround,
 import type { LeversFile } from "./levers.ts";
 
 type Exclusion = NotModelled & { reachQuestion?: "local-option" | "exception" };
-export interface DraftReading extends Mapping { notModelled: Exclusion[] }
+export interface DraftReading extends Mapping {
+  notModelled: Exclusion[];
+  /** Absent on historical readings, whose underlying full text is unavailable. */
+  fullDraft?: true;
+}
 
 const LOCAL_BODY = /\b(?:municipalit(?:y|ies)|cit(?:y|ies)|towns?|townships?|boroughs?|count(?:y|ies)|local governments?|political subdivisions?|governing bod(?:y|ies)|legislative bod(?:y|ies))\b/i;
 /** A grant to a local government is different from an obligation upon it. Preserve the wording and
@@ -41,6 +45,15 @@ export function reviewDraft(text: string): DraftReading {
   const questions: Exclusion[] = [];
   clauses.forEach((c, clause) => {
     if (NON_OPERATIVE.test(c) || isHeading(c)) return;
+    // A permission and a parking condition can share one sentence. Reading the
+    // permission does not establish what the parking condition requires.
+    const parking = /\bparking\b/i.exec(c);
+    if (parking && !m.notModelled.some(n => n.clause === clause)
+        && !m.proposals.some(p => p.clause === clause &&
+          (p.rule === "adu_parking" || p.rule === "adu_parking_replace" || p.lever === "parking_per_home"))) {
+      questions.push({ clause, quote: quoteAround(c, parking.index, parking[0].length), group: "unread",
+        why: "the parking condition could not be matched to a supported setting" });
+    }
     const reachQuestion = localReach(c);
     if (!reachQuestion) return;
     const local = reachQuestion === "local-option";
@@ -49,18 +62,32 @@ export function reviewDraft(text: string): DraftReading {
       why: local ? "local governments may choose whether to adopt the change. The text does not establish which places will participate"
         : "the wording limits where this applies. Confirm the covered places with legislative counsel before using a statewide result" });
   });
-  const scope = new Set(questions.map(q => q.clause));
+  const scope = new Set(questions.filter(q => q.reachQuestion).map(q => q.clause));
   const notModelled = [...questions, ...m.notModelled.filter(n => n.group !== "unread" || !scope.has(n.clause))];
   const missed = new Set((m.unread ?? []).map(u => u.clause));
   for (const n of notModelled) if (n.group === "unread") missed.add(n.clause);
   for (const i of scope) missed.delete(i);
   const unread = [...missed].sort((a, b) => a - b).map(clause => ({ clause, text: clauses[clause]! }));
-  return { ...m, notModelled, notModelledTotal: notModelled.length, unread, unreadTotal: unread.length };
+  return { ...m, fullDraft: true, notModelled, notModelledTotal: notModelled.length, unread, unreadTotal: unread.length };
 }
 
-/** Retain the existing gate on every reading. Changes to a proposed setting cannot
- * resolve a question about which local governments would adopt it. */
+/** Edits to settings cannot resolve an unsupported condition or unread wording.
+ * This includes requirements that conflict with an implicit default, even when
+ * there is no second, explicit clause for the historical mapper to pair with it. */
 export function draftFigureGate(m: DraftReading, edits: Edits, f?: Pick<LeversFile, "runs"> | null): FigureGate {
   const gate = figureGate(m, edits, f);
-  return m.notModelled.some(n => n.reachQuestion) ? { ...gate, show: false, sameAs: [] } : gate;
+  const unresolved = m.fullDraft && (m.notModelledTotal > 0 || (m.unreadTotal ?? 0) > 0);
+  return unresolved || m.notModelled.some(n => n.reachQuestion) ? { ...gate, show: false, sameAs: [] } : gate;
+}
+
+/** A supported scenario can inherit every setting of a reviewed bill from defaults.
+ * Only the separate full-text match in BillUpload may supply that bill's result.
+ * Keep the same guard on the upload, its scenario link and combined results. */
+export function uploadFigureGate(m: DraftReading, edits: Edits, f?: Pick<LeversFile, "runs"> | null):
+    FigureGate & { needsPrinting?: boolean } {
+  const gate = draftFigureGate(m, edits, f);
+  if (m.fullDraft && gate.show && gate.sameAs.some(name => /^(?:HB|SB) \d+$/.test(name))) {
+    return { ...gate, show: false, sameAs: [], needsPrinting: true };
+  }
+  return gate;
 }

@@ -6,6 +6,7 @@
  */
 import type { Choice } from "./answers.ts";
 import { RANGE_CHANCE } from "./knownFacts.ts";
+import { reformOutcome } from "./labReforms.ts";
 
 export interface Study {
   source_file: string; study_id: string; study: string; title: string | null; link: string | null;
@@ -113,12 +114,21 @@ export function figureSentence(c: Choice): string | null {
 
 /** The held-out group of the pooled calibration, as the methods page's summary table shows it. */
 export const HELD_OUT_GROUP = "Held out or blind only (not used in tuning)";
-/** The reform part's record on the past reforms held out of tuning: the same figures as the methods page's summary row. */
+/** The screen uses plain numbers and documents use references to the same scorecard. */
+export function heldOutParts<T>(f: EvidenceFile, group: CalGroup, at: (key: "cases" | "beat_no_reform_range" | "compared_with_no_reform_range") => T): (string | T)[] {
+  const scored = (f.calibration.rows ?? []).flatMap(row =>
+    row.held_out && row.range_score != null && row.no_reform_range_score != null
+      ? [{ score: row.range_score, baseline_score: row.no_reform_range_score }] : []);
+  const lower = scored.filter(row => row.score < row.baseline_score);
+  const allClose = scored.length === group.compared_with_no_reform_range &&
+    lower.length > 0 && lower.length === group.beat_no_reform_range && lower.every(row => reformOutcome(row) === "tie");
+  return ["Track record: in ", at("cases"), " past reforms kept out of the model's tuning, the permit range had a lower error score than assuming no effect in ", at("beat_no_reform_range"), " of ",
+    ...(group.compared_with_no_reform_range === group.cases ? ["them"] : ["the ", at("compared_with_no_reform_range"), " compared"]),
+    allClose ? ". Each improvement was below one percent and counts as a tie." : ". Differences below one percent count as ties."];
+}
 export function heldOutLine(f: EvidenceFile | null): string | null {
-  const g = f?.calibration.groups.find((x) => x.label === HELD_OUT_GROUP);
-  if (!g) return null;
-  // r6fix (D-557; funder, senator and house member, round 6): plain words, the same figures read live from the record
-  return `Track record: in ${g.cases} past reforms kept out of the model's tuning, the forecast range for permits beat the range assuming no policy effect in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range === g.cases ? "them" : `the ${g.compared_with_no_reform_range} that could be compared`}.`;
+  const g = f?.calibration.groups.find(x => x.label === HELD_OUT_GROUP);
+  return f && g ? heldOutParts(f, g, key => g[key]).join("") : null;
 }
 
 export function trackSentence(f: EvidenceFile, mechanism: string): string {

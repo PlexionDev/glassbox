@@ -1,5 +1,8 @@
-import { createRoot } from "react-dom/client";
+import { startSite } from "../components/SiteFrame.tsx";
 import { Workspace } from "../components/workspace/Workspace.tsx";
-import "../theme/workspace.css";
+import "../theme/theme.css";
+import workspaceStyles from "../theme/workspace.css?inline";
 
-createRoot(document.getElementById("root")!).render(<Workspace />);
+export const page = <Workspace />;
+export const styles = workspaceStyles;
+startSite(page, styles);

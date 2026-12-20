@@ -77,7 +77,7 @@ import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.ts";
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
-import { PageLinks, SiteHeader } from "../SiteHeader.tsx";
+import { HeaderLinks } from "../SiteHeader.tsx";
 import { selectionLinks } from "../selectionLinks.ts";
 import { NotCovered, askedState } from "../NotCovered.tsx";
 
@@ -150,16 +150,16 @@ const qText = (q: Q | null) => q ? <><strong>{formatCount(q[1])}</strong> homes 
 export function Workspace() {
   // D-535: every state in the site index opens here (bundles/index.json), not only Pennsylvania and New Hampshire
   const { index } = useStateIndex();
-  const list = workspaceStates(index);
+  const list = index ? workspaceStates(index) : workspaceStates(null).slice().sort((a, b) => a.name.localeCompare(b.name, "en"));
   const [asked, setAsked] = useState<string | null>(() => askedState(new URLSearchParams(window.location.search).get("state")));
   const away = asked && !list.some((s) => s.abbr === asked) ? asked : null;
-  if (away && !index) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (away && !index) return <main className="ws" id="main"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
   if (!away) return <WorkspaceView list={list} grades={index} />;
   const open = (abbr: string) => { window.history.replaceState(null, "", `${window.location.pathname}?state=${abbr}`); setAsked(abbr); };
   return (
     <>
-    <SiteHeader query={stateQuery(away)} />
-    <div className="ws">
+    <HeaderLinks destinations={{}} query={stateQuery(away)} />
+    <div className="ws" id="main">
       <header className="ws-bar" aria-label="Question">
         <label className="ws-field"><span>State</span>
           <select value={away} onChange={(e) => open(e.target.value)}>
@@ -311,8 +311,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     }, 50);
     return () => window.clearTimeout(t);
   }, [testBill, uploadOpen, ready]);
-  if (err) return <main className="ws"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
-  if (!pa.answers || !otherReady || !answers || !hist || !ws || !geo || !hero || !lv || !acc) return <main className="ws"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
+  if (err) return <main className="ws" id="main"><p role="alert" className="ws-note">The workspace could not load its files: {err}</p></main>;
+  if (!pa.answers || !otherReady || !answers || !hist || !ws || !geo || !hero || !lv || !acc) return <main className="ws" id="main"><p aria-live="polite" className="ws-note">Loading the workspace.</p></main>;
 
   const nh = nhA.answers;
   const places: Place[] = [{ kind: "state", id: null, name: st === "PA" ? "Pennsylvania" : stName, kindLabel: "State" }];
@@ -546,15 +546,15 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     <SourcesContext.Provider value={{ all: allSources, setAll: setAllSources }}>
     <a className="skip-link" href="#ws-answer">Skip to the answer</a>
     <a className="skip-link" href="#ws-place-search">Skip to the place list</a>
-    <PageLinks.Provider value={destinations}><SiteHeader query={stateQuery(st)} /></PageLinks.Provider>
-    <div className="ws">
+    <HeaderLinks destinations={destinations} query={stateQuery(st)} />
+    <div className="ws" id="main">
       <div className="ws-tools">
       <header className="ws-bar" aria-label="Question">
         <label className="ws-field"><span>State</span>
           <select value={st} onChange={(e) => switchState(e.target.value as StateAbbr)}>
-            {list.map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
-            {/* r6fix (D-557): every state and DC has a workspace; a state still held back is named with its reason */}
-            {(grades?.not_covered ?? []).map((n) => <option key={n.abbr} disabled>{`${n.name}: not shown yet (kept back for a later test of the model)`}</option>)}
+            {[...list.map(s => ({ ...s, covered: true })), ...(grades?.not_covered ?? []).map(s => ({ ...s, covered: false }))]
+              .sort((a, b) => a.name.localeCompare(b.name, "en"))
+              .map(s => <option key={s.abbr} value={s.abbr} disabled={!s.covered}>{s.covered ? s.name : s.name + ": not covered"}</option>)}
           </select>
         </label>
         <label className="ws-field"><span>Geography</span>
@@ -596,7 +596,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <a href="#ws-pol-title">Assumptions</a>
         <a className="ws-jump-extra" href={st === "PA" ? "#ws-own" : "#ws-upload"}>Bill text</a>
         <a className="ws-jump-extra" href="#ws-rc">Charts</a>
-        <a className="ws-jump-extra" href="#ws-fiscal">Public budgets</a>
+        <a href="#ws-fiscal" aria-label="Taxes and public budgets">Taxes</a>
         <a href="#ws-map-title">Map</a>
         <a href="#ws-out-title">Outputs</a>
       </nav>
@@ -614,7 +614,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         </div>
       )}
       <OfflineStatus />
-      {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/#data-grades`}>How the data grade is set</a>.</p>}
+      {grade && <p className="ws-scope-line" data-grade={grade.grade}>{gradeShort(grade)}. <a href={`${BASE}states/?state=${st}#grade-title`}>How the data grade is set</a>.</p>}
       {!known && <p className="ws-scope-line" role="status">The address named an area that is not in {st === "PA" ? "Pennsylvania" : stName}'s list ({rawView.geo.kind} {rawView.geo.id}); showing the whole state.</p>}
       <p className="ws-scope-line" aria-live="polite">Scope: <strong>{name}</strong>{view.geo.kind === "state" ? "" : ` (${kindLabel.one})`}. Every panel below reads this area's figures.{view.geo.kind !== "state" && <> <button type="button" className="ws-linkish" onClick={() => scopeTo({ kind: "state", id: null })}>Back to the whole state</button></>}
         {yours && <> <strong className="ws-yours-flag" data-yours="true">Your assumptions are on.</strong> <button type="button" className="ws-linkish" onClick={reset} data-reset="scope">Back to official</button></>}</p>
@@ -761,9 +761,9 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           </section>
         </Chapter>
 
-        <Chapter title="Public budgets" detail="Review fiscal effects and the limits of the available estimates.">
+        <Chapter title="Taxes and public budgets" detail="Compare annual revenue and service costs with one-time receipts from construction.">
           <section className="ws-card ws-fiscal" id="ws-fiscal" tabIndex={-1} aria-labelledby="ws-fiscal-title">
-            <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
+            <h2 id="ws-fiscal-title" className="ws-h2">Taxes and public budgets for {name} · {policyLabel ?? "Current law"}</h2>
             {officialUncertain && <p className="ws-caveat">The budget calculation assumes the bill excludes this area. Its legal reach is uncertain and needs review by counsel.</p>}
             <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
               geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} textNote={pastedFiscalNote} />

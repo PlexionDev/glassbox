@@ -130,6 +130,15 @@ export function OutputsPage() {
   if (!built) return <main className="out-page">{toolbar}<p aria-live="polite" className="out-note">Building the document.</p></main>;
   if ("error" in built) return <main className="out-page">{toolbar}<p role="alert" className="out-note">This document could not be built: {built.error}</p></main>;
   const { d, c, problems, figures } = built;
+  const sections = docKind === "report" || docKind === "paper"
+    ? d.blocks.flatMap(block => block.b === "h" && block.level === 2 ? [segsText(block.segs)] : []) : [];
+  const goToSection = (position: number) => {
+    const heading = document.querySelectorAll<HTMLElement>(".out-doc main > h2, .out-doc .doc-methods > h2")[position];
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  };
   if (problems.length) return <main className="out-page">{toolbar}<div role="alert" className="out-note"><p>The number check failed, so the document is not shown:</p><ul>{problems.slice(0, 10).map((p) => <li key={p}>{p}</li>)}</ul></div></main>;
   const run = segsText(editionRun(c)).replace(/^(?:Published run|Stored run|Between runs) /, "");
   const file = ["glassbox", "pa", view.policy, slug(view.geo), view.economy, docKind, c.b.ans.created, run, ...(c.yours ? ["yours"] : [])]
@@ -141,13 +150,21 @@ export function OutputsPage() {
       {toolbar}
       <div className="out-actions" role="group" aria-label="Save and print">
         <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
+        {!!sections.length && <details className="out-contents" open={window.matchMedia("(min-width: 940px)").matches}>
+          <summary>In this {docKind === "paper" ? "paper" : "report"}</summary>
+          <nav aria-label="Document sections">
+            {sections.map((title, i) => <button type="button" key={i} onClick={() => goToSection(i)}>
+              {title === "Public budgets" ? "Taxes and public costs" : title}
+            </button>)}
+          </nav>
+        </details>}
         <button type="button" onClick={() => save(`${file}.html`, new Blob([docHtml(d, docCss)], { type: "text/html" }))}>Download HTML</button>
 
         {(docKind === "summary" || docKind === "report") && <>
           <button type="button" onClick={() => save(`${file}-chart.svg`, new Blob([image().svg], { type: "image/svg+xml" }))}>Chart image (SVG)</button>
           <button type="button" onClick={() => savePng(`${file}-chart.png`, image().svg)}>Chart image (PNG)</button>
         </>}
-        {csvs.length > 0 && <details className="out-csv" open={window.matchMedia("(min-width: 940px)").matches}>
+        {csvs.length > 0 && <details className="out-csv" open={!sections.length && window.matchMedia("(min-width: 940px)").matches}>
           <summary>Data tables ({csvs.length} CSV files)</summary>
           {csvs.map((f) => <button key={f.name} type="button" onClick={() => save(`${file}-${f.name}`, new Blob([f.csv], { type: "text/csv" }))}>CSV: {f.name.replace(/\.csv$/, "").replace(/-/g, " ")}</button>)}
         </details>}

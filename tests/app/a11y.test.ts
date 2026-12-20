@@ -173,22 +173,20 @@ test("from the home page (the 3D map), the guided answer and the workspace every
   const need = ["3D map", "Guided answer", "Compare reforms", "Chamber view", "District map", "National map", "State data", "Test record"];
   const labels = SITE_LINKS.map(([, l]) => l);
   for (const n of need) assert.ok(labels.includes(n), n);
-  // front lane (Paul, 2026-12-10): the map page has no site header; its control card lists SITE_LINKS under More, a
-  // disclosure the keyboard opens (Escape closes it and returns focus); other pages keep the light header (Shell)
-  assert.match(src("src", "entries", "home.tsx"), /<Shell siteNav=\{false\}>/);
+  // The map and guided answer use the same page shell. The frame keeps the skip link and main menu across pages.
+  assert.match(src("src", "entries", "home.tsx"), /<Shell>/);
   assert.match(src("src", "entries", "guided.tsx"), /<Shell>/);
-  const fd = src("src", "components", "hero", "FrontDoor.tsx");
-  assert.match(fd, /<details className="hero-links"[^\n]*\n\s*<summary className="hero-btn hero-btn-ghost">More<\/summary>\s*<nav aria-label="Main" className="hero-links-menu hero-card">\s*<ul>\s*\{SITE_LINKS\.map/);
-  assert.match(fd, /e\.key === "Escape"/);
-  // D-561 (UI redesign): one shared header (SiteHeader) on the workspace and every Shell page (not the home map, D-453);
-  // its More disclosure lists every SITE_LINKS page (Escape closes it and returns focus to its summary)
+  const frame = src("src", "components", "SiteFrame.tsx");
+  assert.match(frame, /<a\b(?=[^>]*className="skip-link")(?=[^>]*href="#main")/);
+  assert.equal(frame.match(/<SiteHeader\b/g)?.length, 1);
   const sh = src("src", "components", "SiteHeader.tsx");
+  assert.match(sh, /<nav\b[^>]*aria-label="Main"/);
   assert.match(sh, /<details ref=\{menu\} className="atlas-more"[^\n]*\n\s*<summary>More<\/summary>/);
-  assert.match(sh, /event\.key !== "Escape"/);
+  assert.match(sh, /event\.key !== "Escape"[\s\S]*?\.open = false;[\s\S]*?querySelector\("summary"\)\?\.focus\(\)/);
+  assert.match(sh, /<nav\b[^>]*aria-label="All pages"/);
   const grouped = new Set([...sh.matchAll(/\["(?:Explore|Policy|Evidence)", \[([^\]]*)\]\]/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]*)"/g)].map((x) => x[1]!)));
   for (const [path, label] of SITE_LINKS) assert.ok(grouped.has(path), `${label} is under More`);
-  assert.doesNotMatch(fd, /SiteHeader/, "no site top bar on the home map (D-453)");
-  assert.match(src("src", "components", "Shell.tsx"), /\{siteNav && <SiteHeader query=\{q\} \/>\}/);
-  assert.match(src("src", "components", "workspace", "Workspace.tsx"), /<SiteHeader query=/);
-  assert.match(src("src", "components", "Shell.tsx"), /className="skip-link" href="#main"/);
+  for (const file of ["Shell.tsx", "workspace/Workspace.tsx", "hero/FrontDoor.tsx"]) {
+    assert.doesNotMatch(src("src", "components", file), /<SiteHeader\b|<nav\b[^>]*aria-label="Main"|className="skip-link" href="#main"/, file);
+  }
 });

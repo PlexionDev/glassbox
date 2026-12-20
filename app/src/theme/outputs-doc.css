@@ -246,6 +246,7 @@ main.doc-report :is(ol, ul) li::marker { color: var(--doc-accent); font-weight: 
 main.doc-report .doc-methods { background: #f0f5f5; border-color: var(--doc-ink); }
 @media print {
   main.doc-report h2 { font-size: 12.8pt; }
+  main.doc-report [data-table^="public-budgets-"] { break-inside: avoid; }
   main.doc-report .doc-status { margin-top: 2pt; }
   main.doc-report .result-label { padding: 5pt 8pt; }
   main.doc-report .doc-answer { margin: 8pt 0; }
