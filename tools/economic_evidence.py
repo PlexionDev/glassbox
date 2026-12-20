@@ -84,13 +84,56 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
-def paired_cases(evidence: dict, card: dict, scorecard: dict) -> dict:
+# These are scored model outputs, with no new source observations. The archive
+# preserves both branches for verification. Read only the original frozen arm.
+ARCHIVE = "tools/evidence/register_episodes.json"
+RECORD = "validation/revision1/frozen_episode_scores.json"
+BLIND = {
+    "raleigh_missing_middle_2021": "578484b05e543fe76bdf2e157dca787c7c2505576e6255e59b446a77d34a320a",
+    "grand_rapids_housing_now_2018": "1c87e65b68f26768a51dcb7701504058bbeab3fcc0a3cde9c975dab239ee54f5",
+}
+
+
+def comparisons(root: Path, sources: dict) -> dict:
+    def read(path: str) -> bytes:
+        data = (root / path).read_bytes()
+        sources[path] = hashlib.sha256(data).hexdigest()
+        return data
+
+    origin = json.loads(read(RECORD))["source"]
+    raw = read(ARCHIVE)
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + bytes([0]) + raw).hexdigest()
+    check(blob == origin["git_blob"] == "9c7c99af79a2f7f1a1e2d511c9281a09a689d26e"
+          and origin["commit"] == "263808c6c96f65e6f022a25238b7627297c70c37"
+          and sources[ARCHIVE] == "ef3a8b438376a86ef6bef29af2fa6fa7e493061996073452ff21d538582976f5",
+          "Original episode record changed")
+    pairs = {}
+    for case_id, episode in json.loads(raw).items():
+        if case_id == "bloomington_plexes_2021":  # Explicitly bounded, never scored.
+            continue
+        arm = episode["frozen"]
+        pairs[case_id] = (arm["with_reform"], arm["no_reform_baseline"], episode["actual"],
+                      f"{ARCHIVE}#/{case_id}/frozen/no_reform_baseline")
+    for key, digest in BLIND.items():
+        path = f"validation/retrocasts/{key}/prereg.json"
+        original = json.loads(read(path))
+        check(sources[path] == digest and original["case_id"] == key
+              and original["freeze_tag"] == "model-freeze-3", f"{key}: original registration changed")
+        pairs[key] = (original["forecast_80pct"], original["benchmarks"]["no_reform_baseline_distribution"]["quantiles"],
+                      None, path + "#/benchmarks/no_reform_baseline_distribution/quantiles")
+    return pairs
+
+
+def paired_cases(evidence: dict, card: dict, scorecard: dict, pairs: dict | None = None) -> dict:
     """Cross-check released cases by ID, independently of their display order."""
     register = card["register_v2_episodes"]
     blind = {r["case"]: i for i, r in enumerate(card["fresh_cases"]["cases"])}
     tests = {r["key"]: r["result"] for r in scorecard["tests"]}
     check(tests["register_v2_episodes"]["raw"] == register["label"], "Register status mismatch")
     expected = set(register["episodes"]) | set(blind)
+    if pairs is None:
+        pairs = comparisons(ROOT, {})
+    check(set(pairs) == expected, "Comparison cohort changed")
     records = {r["id"]: i for i, r in enumerate(card["accuracy_record"]["rows"])
                if r["role"] in ("held_out", "blind") and "interval_score_80" in r}
     source_rows = evidence["calibration"]["rows"]
@@ -134,10 +177,19 @@ def paired_cases(evidence: dict, card: dict, scorecard: dict) -> dict:
               baseline == entry["no_reform_range_score"] and baseline > 0 and int(baseline) == baseline and
               (score < baseline) == entry["reform_range_beat_no_reform_range"],
               f"{key}: paired score or source mismatch")
+        archived, null, observed, pointer = pairs[key]
+        check(all(archived[k] == forecast[k] for k in ("p10", "p50", "p90"))
+              and (observed is None or observed == actual), f"{key}: historical record mismatch")
+        counter = {k: null[k] for k in ("p10", "p50", "p90")}
+        null_parts = interval_parts(counter, actual)
+        check(null_parts["score"] == baseline and (baseline_inside is None or baseline_inside == null_parts["inside"]),
+              f"{key}: reconstructed no-effect score mismatch")
+        baseline_inside = null_parts["inside"]
         row = {k: entry[k] for k in ("case", "name", "family", "years", "settings", "source")}
         row.update(parts, role=role, outcome=outcome, forecast=forecast, actual=actual,
                    score_source=f"{CARD}#/accuracy_record/rows/{records[key]}",
                    baseline_score=int(baseline), baseline_inside=baseline_inside,
+                   no_effect={"forecast": counter, "source": pointer, **null_parts},
                    difference=score - int(baseline),
                    result="win" if score < baseline else "loss" if score > baseline else "tie")
         row["improvement_pct"] = round(improvement(row), 6)
@@ -295,7 +347,7 @@ def build(root: Path = ROOT) -> dict:
     return {
         "schema_version": "1.0",
         "sources": sources,
-        **paired_cases(evidence, card, scorecard),
+        **paired_cases(evidence, card, scorecard, comparisons(root, sources)),
         "model_code_sha256": runs["model_code_sha256"],
         "bills": [bill_sensitivity(k, runs["headlines"][k], headlines[k]) for k in ("hb2186", "sb1346")],
         "reach": build_reach(root),
@@ -304,7 +356,7 @@ def build(root: Path = ROOT) -> dict:
         "limits": [
             "Earlier frozen forecasts, some using revised histories, cannot validate the current model or isolate the effect of a law.",
             "The register counts all permitted homes. One case used override settings. The two blind city tests used a different outcome and scoring rule. Combining them gives no new registered verdict.",
-            "Only reform scores can be rebuilt from endpoints here. Comparator scores come from the same case and years on the calibration card. Blind comparator coverage is unavailable.",
+            "Each arm uses its original endpoints and the same observed count. The two blind comparisons use the registered no-effect distribution, distinct from a point forecast.",
             "Positive improvement means a lower interval score than current law. The median gives each case equal weight. Omitting one case at a time measures sensitivity, without a confidence level.",
             "Joint results count completed combinations only. Their spread describes sensitivity of medians. The choices have no assigned probabilities. Failed Senate combinations all included the two large cities.",
             "Differences from adding single changes include nonlinearities of medians and simulation noise. They cannot identify causal interactions.",

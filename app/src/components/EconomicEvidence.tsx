@@ -30,7 +30,7 @@ function Scores({ f, evidence }: { f: Exhibit; evidence: EvidenceFile }) {
   return <>
     <h2>Does adding a policy effect improve the forecast?</h2>
     <p className="ee-deck">The reform range scored better in <strong>{s.wins} of {s.n}</strong> cases kept out of tuning.
-      It tied in {s.ties} and did worse in {s.losses}. Its range covered the observed result in {s.inside} cases. Those are different tests.</p>
+      It tied in {s.ties} and did worse in {s.losses}. The observed result fell inside the reform range in {s.inside} cases and the no-effect range in {s.baseline_inside}.</p>
     <p className="ee-note">These tests used {f.historical_version}. Six counted all permitted homes. Two blind tests counted homes in buildings with two to four units. None directly tests the current model.</p>
     <div className="ee-split">
       <div>
@@ -56,7 +56,7 @@ function Scores({ f, evidence }: { f: Exhibit; evidence: EvidenceFile }) {
         The reform range covered {g.inside} observations. {g.baseline_inside === null ? "No-effect coverage is unavailable." : "The no-effect range covered " + g.baseline_inside + "."}</li>)}</ul>
       <p>Across all cases the median improvement was {pct(s.median_improvement_pct)}. Leaving one case out at a time gives medians from {s.leave_one_out_median_pct.map(pct).join(" to ")}.
         This checks whether one case drives the result. These earlier tests do not validate the current model.</p>
-      <p>Improvement equals the no-effect score minus the reform score, divided by the no-effect score. The recorded comparison scores come from the calibration record. Its published summaries lack the endpoints needed to rebuild every no-effect score.</p>
+      <p>Improvement equals the no-effect score minus the reform score, divided by the no-effect score. Both scores are rebuilt from the original ranges and checked against the calibration record. The blind tests compare two ranges for the same outcome.</p>
       <a href="#calibration">See the complete calibration record</a>
     </details>
   </>;
@@ -64,26 +64,28 @@ function Scores({ f, evidence }: { f: Exhibit; evidence: EvidenceFile }) {
 
 function CaseDetail({ c }: { c: Episode }) {
   const f = c.forecast;
-  const left = Math.min(c.actual, f.p10);
-  const x = (v: number) => 9 + 282 * (v - left) / Math.max(1, Math.max(f.p90, c.actual) - left);
+  const other = c.no_effect;
+  const q = other.forecast;
+  const left = Math.min(c.actual, f.p10, q.p10);
+  const x = (v: number) => 9 + 282 * (v - left) / Math.max(1, Math.max(f.p90, q.p90, c.actual) - left);
   return <>
     <div className="ee-kicker">{c.role === "blind" ? "Blind test" : "Held out of tuning"} · {c.years}</div>
     <h3>{c.name}</h3>
     <p>{c.outcome}</p>
-    <svg viewBox="0 0 300 34" aria-hidden="true" className="ee-plot">
-      <line x1="9" x2="291" y1="17" y2="17" className="ee-axis" />
-      <line x1={x(f.p10)} x2={x(f.p90)} y1="17" y2="17" className="ee-run" />
-      <line x1={x(f.p50)} x2={x(f.p50)} y1="9" y2="25" className="ee-median" />
-      <circle r="6.5" cx={x(c.actual)} cy="17" className="ee-observed" />
-    </svg>
-    <dl>
-      <div><dt>Observed</dt><dd className="ee-actual">{n(c.actual)}</dd></div>
-      <div><dt>Forecast range</dt><dd>{range(triplet(f))}</dd></div>
-      <div><dt>Model median</dt><dd>{n(f.p50)}</dd></div>
-    </dl>
-    <p>{c.inside ? "The observation falls inside the range. Only its width counts." :
-      "The observation is " + n(c.miss) + " " + c.miss_side + " the range. Each missed unit adds ten points."}</p>
-    <div className="ee-math"><b>{n(c.width)} + {n(c.penalty)} = {n(c.score)}</b><span>Width + miss penalty = interval score</span></div>
+    <p className="ee-actual"><strong>Observed {n(c.actual)}</strong> · The dot marks this count on both lines.</p>
+    {([["Reform", c, f], ["No effect", other, q]] as const).map(([label, arm, forecast]) =>
+      <div className="ee-math" data-src={arm.source} key={label}>
+        <strong>{label} · {range(triplet(forecast))}</strong>
+        <svg viewBox="0 0 300 30" aria-hidden="true" className="ee-plot">
+          <line x1="9" x2="291" y1="15" y2="15" className="ee-axis" />
+          <line x1={x(forecast.p10)} x2={x(forecast.p90)} y1="15" y2="15" className="ee-run" />
+          <line x1={x(forecast.p50)} x2={x(forecast.p50)} y1="7" y2="23" className="ee-median" />
+          <circle r="6.5" cx={x(c.actual)} cy="15" className="ee-observed" />
+        </svg>
+        <span>Median {n(forecast.p50)} · {arm.inside ? "Inside range" : n(arm.miss) + " " + arm.miss_side + " range"}</span>
+        <b>{n(arm.width)} + {n(arm.penalty)} = {n(arm.score)}</b>
+      </div>)}
+    <p>Score = width + ten points for each unit outside the range. Lower is better.</p>
     <p>{c.difference === 0 ? "Both ranges received the same score." : <>The reform score was <strong>{Math.abs(c.improvement_pct).toFixed(Math.abs(c.improvement_pct) < 1 ? 3 : 1)}% {c.difference < 0 ? "lower" : "higher"}</strong> than the no-effect score.</>} {c.settings.includes("override") && "This case used special settings."}</p>
   </>;
 }
@@ -132,6 +134,7 @@ function Sensitivity({ bills, ks }: { bills: BillChoice[]; ks: Exhibit["borrowed
   const b = bills.find(a => a.id === id)!;
   const j = b.joint;
   const sorted = [...b.one_at_a_time].sort((a,z) => Math.abs(z.delta ?? 0) - Math.abs(a.delta ?? 0));
+  const county = sorted.find(row => row.factor === "adu_noise_centre");
   const peak = Math.max(1, ...sorted.map(r => Math.abs(r.delta ?? 0)));
   return <>
     <div className="ee-flex"><h2>Which assumptions move the estimate?</h2>
@@ -160,6 +163,12 @@ function Sensitivity({ bills, ks }: { bills: BillChoice[]; ks: Exhibit["borrowed
           })}</tbody>
         </table>
         <aside>
+          {county?.forecast && county.delta !== null && <div data-src={county.run_id ?? undefined}>
+            <div className="ee-kicker">What moves the estimate most?</div>
+            <h3>{signed(county.delta)} permits with the earlier county rule</h3>
+            <p>A few counties can see unusually high ADU demand. The earlier rule kept the typical county unchanged, so those high values raised the statewide total. The published rule keeps the average multiplier at one. It scales down the other counties to balance the high values.</p>
+            <p>The team adopted the average after seeing the results. With the earlier rule the median is {n(county.forecast.p50)}, with a range of {range(triplet(county.forecast))}.</p>
+          </div>}
           <div className="ee-kicker">When assumptions change together</div>
           <h3>{n(j.min)} to {n(j.max)} additional permits</h3>
           <p>The medians span this range across {j.done} completed combinations out of {j.planned}. Only {j.within_10pct} sit within 10% of the published median.</p>
@@ -170,7 +179,7 @@ function Sensitivity({ bills, ks }: { bills: BillChoice[]; ks: Exhibit["borrowed
       </div>
     </div>
     <h3>How to read the county assumptions</h3>
-    <p className="ee-note">Pooling uses the state pattern to help estimate eligible lots in a county. Turning it off relies on the county alone. The earlier county rule centered the multiplier on its median. The published version centers it on its mean. A few large values pull up the average, so using the earlier rule raises the forecast. <a href="#choices">See all modeling choices</a>.</p>
+    <p className="ee-note">Pooling uses the state pattern to help estimate eligible lots in a county. Turning it off relies on the county alone. The spread controls how far counties can differ from each other. <a href="#choices">See all modeling choices</a>.</p>
     <div className="ee-baseline" data-src={ks.source}>
       <h3>What if a state has to borrow data?</h3>
       <p>Kansas uses California permit data to estimate how much financial returns vary across projects. Its detached ADU benchmark is likely high. The range is {range(triplet(ks.before))} additional permits over five years.</p>

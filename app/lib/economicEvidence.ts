@@ -16,6 +16,12 @@ export function parseExhibit(data: unknown, evidence: EvidenceFile): Exhibit {
   requireValid(d.schema_version === "1.0" && d.cases.length === rows.length && d.summary.n === rows.length
     && d.cases.length > 0 && new Set(d.cases.map(c => c.case)).size === rows.length);
   for (const c of d.cases) {
+    const other = c.no_effect;
+    const q = other.forecast;
+    requireValid(valid(triplet(q)) && other.width === q.p90 - q.p10 &&
+      other.miss === Math.max(q.p10 - c.actual, c.actual - q.p90, 0) && other.penalty === 10 * other.miss &&
+      other.inside === (other.miss === 0) && other.inside === c.baseline_inside &&
+      other.width + other.penalty === other.score && other.score === c.baseline_score);
     const row = rows.find(r => r.case === c.case);
     requireValid(!!row && row.actual === c.actual && c.score === row.range_score &&
       c.baseline_score === row.no_reform_range_score && c.inside === row.inside_80 &&
@@ -30,7 +36,8 @@ export function parseExhibit(data: unknown, evidence: EvidenceFile): Exhibit {
   const s = d.summary;
   requireValid(d.cases.filter(r => r.result === "win").length === s.wins &&
     d.cases.filter(r => r.result === "loss").length === s.losses && s.wins + s.losses + s.ties === s.n &&
-    d.cases.filter(r => r.inside).length === s.inside && d.by_outcome.length === 2);
+    d.cases.filter(r => r.inside).length === s.inside &&
+    d.cases.filter(r => r.baseline_inside).length === s.baseline_inside && d.by_outcome.length === 2);
   const ks = d.borrowed;
   requireValid(d.historical_version === "freeze-3" && ks.state === "Kansas" && ks.choice === "adu" &&
     valid(triplet(ks.before)) && valid(triplet(ks.approximation)) && ks.within_ten_points <= ks.tested &&

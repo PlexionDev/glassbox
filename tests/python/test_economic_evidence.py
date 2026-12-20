@@ -85,15 +85,28 @@ class ReportTest(unittest.TestCase):
         self.assertEqual([summary[k] for k in ("n", "inside", "wins", "ties", "losses")], [8, 6, 2, 1, 5])
         self.assertAlmostEqual(summary["median_improvement_pct"], -3.159457)
         self.assertEqual(summary["leave_one_out_median_pct"], [-6.284315, -0.034599])
-        self.assertIsNone(summary["baseline_inside"])
+        self.assertEqual(summary["baseline_inside"], 7)
         register, blind = self.bundle["by_outcome"]
         self.assertEqual((register["n"], register["inside"], register["baseline_inside"]), (6, 5, 5))
         self.assertLess(register["n"], self.bundle["design"]["register_minimum"])
         self.assertEqual((blind["n"], blind["inside"], blind["losses"]), (2, 1, 2))
-        self.assertIsNone(blind["baseline_inside"])
+        self.assertEqual(blind["baseline_inside"], 2)
         adu = next(x for x in self.bundle["by_family"] if x["label"] == "ADU")
         self.assertEqual((adu["n"], adu["wins"], adu["losses"]), (4, 2, 2))
         self.assertTrue(all(r["role"] in {"held_out", "blind"} for r in self.bundle["cases"]))
+
+    def test_every_no_effect_score_reconstructed_with_no_new_cases(self):
+        for row in self.bundle["cases"]:
+            n = row["no_effect"]
+            self.assertEqual(evidence.interval_parts(n["forecast"], row["actual"])["score"], row["baseline_score"])
+            self.assertEqual(n["inside"], row["baseline_inside"])
+            self.assertIn(n["source"].split("#")[0], self.bundle["sources"])
+        inputs = list(map(read, [evidence.EVIDENCE, evidence.CARD, evidence.SCORECARD]))
+        for case in ("raleigh_missing_middle_2021", "vt_act179_2020"):
+            pairs = evidence.comparisons(evidence.ROOT, {})
+            pairs[case][1]["p90"] += 1
+            with self.assertRaisesRegex(ValueError, "no-effect score mismatch"):
+                evidence.paired_cases(*inputs, pairs)
 
     def test_coverage_can_hide_a_worse_score(self):
         cases = {r["case"]: r for r in self.bundle["cases"]}
