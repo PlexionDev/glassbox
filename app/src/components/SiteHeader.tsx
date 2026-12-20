@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import { SITE_LINKS } from "./siteLinks.ts";
 import { TAGLINE } from "./tagline.ts";
+import { returnLinks } from "./selectionLinks.ts";
+import { subscribeToParams } from "./url.ts";
 
 const BASE = import.meta.env.BASE_URL;
 const primary = ["", "workspace/", "compare/", "methods/"];
@@ -19,8 +21,10 @@ const shortNames = new Map([["", "Map explorer"], ["compare/", "Compare"], ["met
 
 /** Keep links as ordinary anchors, including in the compact layout and when opened in a new tab. */
 export const PageLinks = createContext<Record<string, string>>({});
+const currentSearch = () => window.location.search;
 export function SiteHeader({ query, onOpen }: { query: string; onOpen?: () => void }) {
-  const destinations = useContext(PageLinks);
+  const search = useSyncExternalStore(subscribeToParams, currentSearch, () => "");
+  const destinations = { ...returnLinks(BASE, window.location.pathname.slice(BASE.length), search), ...useContext(PageLinks) };
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (event: Event) => {

@@ -242,3 +242,7 @@ body:has(.present-stage) .page-main { max-width: none; padding: 0; margin: 0; }
   .present-screen { overflow: visible; }
   .present-nav .button { display: none; }
 }
+
+@media (min-width: 960px) {
+  .present-form:has(> label:nth-of-type(4)) { grid-template-columns: 1fr .8fr 1.4fr .85fr; }
+}

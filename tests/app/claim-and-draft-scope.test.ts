@@ -38,6 +38,40 @@ test("A single year cannot be extrapolated. Repeated rates require explicit cons
   assert.equal(checkClaim({ answers, target, claim: 7500, perYear: true })?.compared, 37500);
 });
 
+test("Annual rate synonyms require the same confirmation as per year, including manual selection", () => {
+  for (const rate of ["per annum", "p.a.", "per yr", "/year"]) {
+    const q = "HB 2186 would authorize 7,500 homes " + rate;
+    assert.equal(parseClaim(q).perYear, true, q);
+    assert.equal(issue(q)?.reason, "annual", q);
+    assert.equal(issue(q, "hb2186")?.reason, "annual", q);
+    assert.equal(issue(q, "hb2186", true), null, q);
+  }
+  assert.equal(parseClaim("7,500 homes in PA.").perYear, false);
+});
+
+test("Explicit housing subtypes cannot be checked against the bill or baseline total", () => {
+  for (const kind of ["detached ADUs", "single-family homes", "multi‑family units", "junior accessory dwelling units",
+    "attached homes", "garage conversions", "JADUs"]) {
+    const q = "HB 2186 would add 7,500 " + kind + " in Pennsylvania";
+    assert.equal(issue(q)?.reason, "measure", q);
+    assert.equal(issue(q, "hb2186", true)?.reason, "measure", q);
+  }
+  assert.equal(issue("Under current law PA will permit 138,000 single family homes", "baseline")?.reason, "measure");
+  assert.equal(issue("Under current law PA will permit 138,000 homes", "baseline"), null);
+  assert.equal(issue("HB 2186 would add 7,500 ADUs in Pennsylvania"), null);
+  assert.equal(issue("Changing single-family zoning would add 7,500 homes under HB 2186"), null);
+});
+
+test("Bounds cannot be compared as exact counts", () => {
+  for (const bound of ["no more than", "at least", "up to", "at most", "more than", "as many as", "over", "under", "≤"]) {
+    const q = "HB 2186 would add " + bound + " 7,500 homes";
+    assert.equal(issue(q)?.reason, "ambiguous", q);
+    assert.equal(issue(q, "hb2186", true)?.reason, "ambiguous", q);
+  }
+  assert.equal(issue("HB 2186 would add about 7,500 more homes over 5 years"), null);
+  assert.equal(issue("HB 2186 would add about 7,500 more homes over 2027 to 2031"), null);
+});
+
 test("Declines, totals, mixed scopes, subsets and multiple counts do not inherit the positive range", () => {
   for (const t of ["Housing will fall by 7,500 homes under HB 2186", "HB 2186 adds -7,500 homes",
       "HB 2186 will add 7,500 affordable apartments", "HB 2186 produced 7,500 new homes in 2026",

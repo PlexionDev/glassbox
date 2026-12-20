@@ -122,6 +122,7 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             <RangeGraphic a={a} />
           </div>
           <p className="hero-sub">Additional homes permitted · {a.compared}</p>
+          {share}
           <div className="hero-panel-foot">
             <div className="hero-actions">
               <button type="button" className="hero-btn hero-btn-cobalt" onClick={onHow}>Trace this estimate</button>
@@ -129,8 +130,6 @@ export function HeroPanel({ answer, shown, onHow, onFind, findLabel, ctx, covera
             </div>
             <p className="hero-every">Open the state calculation for assumptions, sources and the published run.</p>
           </div>
-          {/* lane f7/handon: a one-page PDF and an image of this card, to send on without editing */}
-          {share}
           <div className="hero-details">
             <FutureDots q={a.q} />
             <p className="hero-meta">{a.compared}{a.mid ? " · darker band: middle half of the range" : ""}</p>

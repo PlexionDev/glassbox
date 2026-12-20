@@ -16,8 +16,9 @@ import { headlineEligible, repeatsLabel, resultLabel, type LockedAdu, type Resul
 import type { Bundle, Chamber } from "./contract.ts";
 import { formatCount } from "./stats.ts";
 import { plainCodes } from "./plain.ts";
-import { POLICIES_BY_STATE } from "./workspace.ts";
-import { WORKSPACE_STATES } from "./scope.ts";
+import { publishedDistrict } from "./publishedDistrict.ts";
+import { POLICIES_BY_STATE, type WorkspaceFile } from "./workspace.ts";
+import { WORKSPACE_STATES, reachOf } from "./scope.ts";
 
 export type Level = "counties" | "house" | "senate";
 export const LEVELS: { id: Level; label: string; one: string }[] = [
@@ -72,6 +73,8 @@ export interface AreaFigure {
   byType?: { label: string; q: Quant }[];
   /** JSON Pointer into the run file for this area's row, where the district bundle records one. */
   pointer?: string;
+  /** An unresolved reading of the bill is not a settled zero. */
+  uncertainReach?: boolean;
 }
 export interface AreaSet {
   level: Level;
@@ -102,7 +105,7 @@ function economyGap(c: Choice, e: Economy): string | null {
   return `Area figures under a ${e} economy are not in the committed outputs, so the map stays flat; the statewide answer is shown.`;
 }
 
-export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, hero: HeroBundle | null, countyNames: Map<string, string>): AreaSet {
+export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: Bundle | null, hero: HeroBundle | null, countyNames: Map<string, string>, workspace?: WorkspaceFile | null): AreaSet {
   const figures = new Map<string, AreaFigure>();
   const label = LEVELS.find((l) => l.id === level)!.one;
   const eg = level === "counties" && hero?.counties[a.state_abbr]?.[c.id]?.[e] ? null : economyGap(c, e);
@@ -110,7 +113,10 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
   if (level === "counties") {
     const k = hero?.counties[a.state_abbr]?.[c.id]?.[e];
     if (k) {
-      for (const r of k.rows) figures.set(r.geoid, { id: r.geoid, name: r.name, q: { p10: r.p10, p50: r.p50, p90: r.p90 }, reached: true });
+      for (const r of k.rows) {
+        const uncertainReach = a.state_abbr === "PA" && reachOf(c.id, { county: r.geoid, q: [r.p10, r.p50, r.p90] }) === "uncertain";
+        figures.set(r.geoid, { id: r.geoid, name: r.name, q: uncertainReach ? null : { p10: r.p10, p50: r.p50, p90: r.p90 }, reached: !uncertainReach, uncertainReach });
+      }
       const r = hero!.runs[k.run];
       return { level, figures, source: `${r?.path ?? k.run} (${r?.committed ? "committed copy of run" : "run"} ${r?.run_id ?? ""}, SHA-256 ${r?.sha256.slice(0, 12) ?? ""}), ${k.pointer}; app/public/bundles/hero.json`, gap: null };
     }
@@ -128,6 +134,20 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
   const scen = b?.manifest.scenarios.find((s) => s.id === c.id);
   const per = b?.draws.districts[chamber];
   if (!b || !scen || !per) {
+    if (a.state_abbr === "PA") {
+      // The compact ADU map file omits the other policies in Workspace.
+      for (const id of Object.keys(workspace?.districts?.[chamber] ?? {})) {
+        const row = publishedDistrict(workspace, a, c, e, chamber, id);
+        if (!row) continue;
+        const name = `State ${chamber === "house" ? "House" : "Senate"} District ${Number(id)}`;
+        figures.set(id, { name, id, q: row.reach ? null : row.q, reached: !row.reach, uncertainReach: row.reach === "uncertain", pointer: row.pointer });
+      }
+      if (figures.size) return {
+        level, figures, gap: null,
+        source: `app/public/bundles/pa/workspace.json, districts.${chamber}.<district>.policy.${c.id}.added_five_year.${e} (run ${a.runs[c.run]!.run_id})`,
+      };
+      return { level, figures, source: "", gap: `The map could not load ${label} figures for ${choiceName(c)} under this economy. Check the selected area in Workspace.` };
+    }
     const split = b?.manifest.scenarios.map((x) => x.label.replace(/\s*\(.*\)\s*$/, "")) ?? [];
     const why = split.length ? ` (the district split was run for ${split.join(" and ")} only)` : "";
     return { level, figures, source: "", gap: `${label[0]!.toUpperCase()}${label.slice(1)} figures for ${choiceName(c)} are not in the committed outputs${why}, so the map stays flat; the statewide answer is shown${a.state_abbr === "PA" ? " and Counties shows its county figures" : ""}.` };
@@ -138,7 +158,8 @@ export function areaSet(a: AnswersFile, c: Choice, e: Economy, level: Level, b: 
     const det = b.draws.mode === "summaries" ? b.draws.detail?.[chamber]?.[id]?.[c.id] : undefined;
     const name = b.districts.find((d) => d.chamber === chamber && d.district === id)?.name ?? `${chamber === "house" ? "House" : "Senate"} district ${id}`;
     const byType = det?.detached && det.reached !== false ? [{ label: "Detached ADUs within it", q: det.detached }] : undefined;
-    figures.set(id, { id, name, q: det?.reached === false ? null : s, reached: det?.reached !== false, byType, pointer: det?.source });
+    const uncertainReach = a.state_abbr === "PA" && reachOf(c.id, { reached: det?.reached }) === "uncertain";
+    figures.set(id, { id, name, q: det?.reached === false ? null : s, reached: det?.reached !== false, uncertainReach, byType, pointer: det?.source });
   }
   return { level, figures, source: `app/public/bundles/${a.state_abbr.toLowerCase()}/districts/draws.json, districts.${chamber}.<district>.${c.id} (run ${scen.run_id ?? b.manifest.run_id})`, gap: null };
 }

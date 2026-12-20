@@ -7,7 +7,8 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
-import { parseAnswers, type AnswersFile } from "../../lib/answers.ts";
+import type { WorkspaceFile } from "../../lib/workspace.ts";
+import { parseAnswers, ECONOMIES, ECONOMY_LABEL, type Economy, type AnswersFile } from "../../lib/answers.ts";
 import { keyAction, orderedChoices, outline, slidesFor, slideRunId, step, type Chamber, type DistrictDraws, type Shapes, type Slide } from "../../lib/presenter.ts";
 import { FREEZE } from "../../lib/freeze.ts";
 import { MEMBERS_SOURCE, memberDistrictId, type MembersFile } from "../../lib/members.ts";
@@ -19,7 +20,7 @@ import { readParam } from "./url.ts";
 const BASE = import.meta.env.BASE_URL;
 interface IndexFile { states: { abbr: string; name: string; folder: string; districts?: boolean }[] }
 interface DistrictRow { district: string; chamber: Chamber; name: string }
-interface StateData { abbr: string; answers: AnswersFile; draws: DistrictDraws | null; shapes: Shapes | null; rows: DistrictRow[]; members: MembersFile | null; bills: unknown }
+interface StateData { abbr: string; workspace: WorkspaceFile | null; answers: AnswersFile; draws: DistrictDraws | null; shapes: Shapes | null; rows: DistrictRow[]; members: MembersFile | null; bills: unknown }
 
 function useStateData(abbr: string, folder: string | undefined): { data: StateData | null; error: string | null } {
   const [data, setData] = useState<StateData | null>(null);
@@ -31,10 +32,10 @@ function useStateData(abbr: string, folder: string | undefined): { data: StateDa
     const opt = (p: Promise<unknown>) => p.catch(() => null);
     setError(null);
     Promise.all([r.json("answers.json"), opt(r.json("districts/draws.json")), opt(r.json("districts/shapes.json")), opt(r.json("districts/districts.json")),
-      opt(fetchReader(`${BASE}bundles/members`).json(`${abbr.toLowerCase()}.json`)), opt(r.json("bills.json"))])
-      .then(([a, d, s, rows, m, b]) => {
+      opt(fetchReader(`${BASE}bundles/members`).json(`${abbr.toLowerCase()}.json`)), opt(r.json("bills.json")), abbr === "PA" ? opt(r.json("workspace.json")) : null])
+      .then(([a, d, s, rows, m, b, workspace]) => {
         if (!live) return;
-        setData({ abbr, answers: parseAnswers(a), draws: d as DistrictDraws | null, shapes: s as Shapes | null, rows: (rows as DistrictRow[] | null) ?? [], members: m as MembersFile | null, bills: b });
+        setData({ abbr, workspace: workspace as WorkspaceFile | null, answers: parseAnswers(a), draws: d as DistrictDraws | null, shapes: s as Shapes | null, rows: (rows as DistrictRow[] | null) ?? [], members: m as MembersFile | null, bills: b });
       })
       .catch(() => { if (live) { setData(null); setError(`The published results for ${abbr} could not be read.`); } });
     return () => { live = false; };
@@ -110,6 +111,10 @@ export function Presenter() {
   const [chamber, setChamber] = useState<Chamber>(readParam("chamber") === "senate" ? "senate" : "house");
   const [district, setDistrict] = useState<string | null>(readParam("district"));
   const [picks, setPicks] = useState<string[] | null>(readParam("results")?.split(",").filter(Boolean) ?? null);
+  const [economy, setEconomy] = useState<Economy>(() => {
+    const key = readParam("economy");
+    return abbr === "PA" && (key === "expansion" || key === "downturn") ? key : "typical";
+  });
   const [on, setOn] = useState(false);
   const [at, setAt] = useState(0);
   const [watch, setWatch] = useState<unknown>(null);
@@ -125,16 +130,17 @@ export function Presenter() {
   const folder = index.find((s) => s.abbr === abbr)?.folder;
   const { data, error } = useStateData(abbr, folder);
   const choices = data ? orderedChoices(data.answers) : [];
+  const economies = ECONOMIES.filter(e => choices.every(c => c.conditions[e]?.five_year));
   const picked = picks ?? choices.map((c) => c.id);
   const rows = (data?.rows ?? []).filter((r) => r.chamber === chamber);
   const row = rows.find((r) => r.district === district) ?? null;
   const member = row ? data?.members?.members.find((m) => m.chamber === chamber && memberDistrictId(m) === row.district)?.name ?? null : null;
 
   const slides = useMemo(() => data ? slidesFor({
-    answers: data.answers, picks: picked, draws: data.draws,
+    answers: data.answers, picks: picked, draws: data.draws, workspace: data.workspace, economy,
     district: row ? { chamber, id: row.district, name: row.name, member } : null,
     adu, died: (id) => diedLine(data.bills, watch, abbr, id),
-  }) : [], [data, picked.join(","), row, chamber, member, adu, watch, abbr]);
+  }) : [], [data, economy, picked.join(","), row, chamber, member, adu, watch, abbr]);
 
   const fullscreen = useCallback(() => {
     const el = stage.current;
@@ -178,10 +184,11 @@ export function Presenter() {
   useEffect(() => {
     const u = new URL(window.location.href);
     u.searchParams.set("state", abbr); u.searchParams.set("chamber", chamber);
+    if (economy !== "typical") u.searchParams.set("economy", economy); else u.searchParams.delete("economy");
     if (district) u.searchParams.set("district", district); else u.searchParams.delete("district");
     if (picks) u.searchParams.set("results", picks.join(",")); else u.searchParams.delete("results");
     window.history.replaceState(null, "", u.toString());
-  }, [abbr, chamber, district, picks]);
+  }, [abbr, chamber, district, picks, economy]);
 
   if (on && data && slides.length) {
     const s = slides[Math.min(at, slides.length - 1)]!;
@@ -208,7 +215,7 @@ export function Presenter() {
       {error && <p className="notice" role="alert">{error}</p>}
       <form className="present-form" onSubmit={(e) => { e.preventDefault(); setAt(0); setOn(true); }}>
         <label>State
-          <select value={abbr} onChange={(e) => { setAbbr(e.target.value); setDistrict(null); setPicks(null); }}>
+          <select value={abbr} onChange={(e) => { setAbbr(e.target.value); setEconomy("typical"); setDistrict(null); setPicks(null); }}>
             {(index.length ? index : [{ abbr: "PA", name: "Pennsylvania", folder: "pa" }]).map((s) => <option key={s.abbr} value={s.abbr}>{s.name}</option>)}
           </select>
         </label>
@@ -224,6 +231,11 @@ export function Presenter() {
             {rows.map((r) => <option key={r.district} value={r.district}>{r.name}</option>)}
           </select>
         </label>
+        {abbr === "PA" && <label>Economy
+          <select value={economy} onChange={e => setEconomy(e.target.value as Economy)}>
+            {economies.map(e => <option key={e} value={e}>{ECONOMY_LABEL[e]}</option>)}
+          </select>
+        </label>}
         {member && <p className="text-note">Member for this district: {member} ({MEMBERS_SOURCE}).</p>}
         <fieldset className="present-picks">
           <legend>Results to show, one per screen</legend>
@@ -234,7 +246,7 @@ export function Presenter() {
             </label>
           ))}
         </fieldset>
-        <button ref={start} type="submit" className="button button-primary" disabled={!data || !choices.some((choice) => picked.includes(choice.id))}>Start presenting</button>
+        <button ref={start} type="submit" className="button button-primary" disabled={!data || !economies.includes(economy) || !choices.some((choice) => picked.includes(choice.id))}>Start presenting</button>
       </form>
     </section>
   );

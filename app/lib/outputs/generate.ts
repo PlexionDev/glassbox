@@ -339,7 +339,9 @@ function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
 function fiveYearTable(c: Ctx, name: string): Block {
   const rows = fiveYearRows(c, c.v.geo, c.name);
   if (c.v.geo.kind !== "state") rows.push(...fiveYearRows(c, { kind: "state", id: null }, ["Pennsylvania"]));
-  return { b: "table", name, caption: ["Homes likely to be permitted over five years (", ...c.period, `), ${ECONOMY_LABEL[c.v.economy].toLowerCase()} economy; range from the simulated futures.`], head: ["Area", "Figure", ["Low end (", Pq("P10"), ")"], ["Median (", Pq("P50"), ")"], ["High end (", Pq("P90"), ")"]], rows };
+  const caption: Seg[] = ["Homes likely to be permitted over five years (", ...c.period, `), ${ECONOMY_LABEL[c.v.economy].toLowerCase()} economy.`];
+  if (c.choice && forecast(c, { kind: "state", id: null })?.withPolicyFive) caption.push(" We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer.");
+  return { b: "table", name, caption, head: ["Area", "Figure", ["Low end (", Pq("P10"), ")"], ["Median (", Pq("P50"), ")"], ["High end (", Pq("P90"), ")"]], rows };
 }
 
 function byYearTable(c: Ctx, name: string): Block {
@@ -487,7 +489,18 @@ function todayTable(c: Ctx, name: string): Block {
     const vs = ptr ? (c.r.get("place", ptr) as { vs?: string }).vs : undefined;
     return [[f.label], factCell(c, "place", f), ...(state ? [] : [factCell(c, "stplace", f), [vs && VS[vs] ? VS[vs]! : "not compared"]])];
   });
-  return { b: "table", name, caption: ["The area today: Census American Community Survey five-year estimates and Census building permits (place data; vintages in How the numbers were made). A difference from the state is stated only where it is larger than the margins of error."],
+  // Use the published survey version and the years of this specific permit-rate measure.
+  const run = c.choice?.run ?? "current";
+  const acs = c.b.ans.runs[run]?.data_versions.findIndex((v) => v.source === "census_acs5_households") ?? -1;
+  const caption: Seg[] = [acs >= 0 ? c.r.q("ans", `/runs/${esc(run)}/data_versions/${acs}/version`) : "Census American Community Survey five-year estimates"];
+  const rate = FACTS.find((f) => f.fact.startsWith("units_permitted_"));
+  const span = rate?.fact.match(/^units_permitted_(\d{4})_(\d{4})_/);
+  const from = c.b.hist.years.indexOf(Number(span?.[1])), to = c.b.hist.years.indexOf(Number(span?.[2]));
+  caption.push(". Census building permits");
+  if (from >= 0 && to > from) caption.push(" from ", year(c.r, "hist", `/years/${from}`), " to ", year(c.r, "hist", `/years/${to}`));
+  caption.push(".");
+  if (!state) caption.push(" Comparisons account for margins of error.");
+  return { b: "table", name, caption,
     head: state ? ["Measure", "Pennsylvania"] : ["Measure", "This area", "Pennsylvania", "Compared with the state"], rows };
 }
 
@@ -574,12 +587,24 @@ function funnelBlocks(c: Ctx): Block[] {
   ] }];
 }
 
+/** The sensitivity panel can describe a narrower outcome than the bill's headline. */
+function sensitivityScope(c: Ctx): Block[] {
+  const measure = c.choice?.sensitivity_measure;
+  if (!measure || measure.same_as_headline) return [];
+  const path = `/choices/${c.ci}/sensitivity_measure`;
+  const segs: Seg[] = ["Sensitivity covers ", c.r.q("ans", path + "/label"), " only. Its reference is ", c.r.n("ans", path + "/p50"), " homes. These tests cannot quantify uncertainty in the whole bill."];
+  if (c.choice?.sensitivity_basis?.includes("without") && c.v.policy === "sb1346") segs.push(" The test also omits the bill's municipal exclusions.");
+  return [{ b: "p", cls: "caveat-line", segs }];
+}
+
 function driversBlocks(c: Ctx): Block[] {
   if (!c.choice) return [p("Choose a policy to see what drives its result.")];
   const base = `/choices/${c.ci}`;
   const rows = c.choice.assumptions.map((a, j) => ({ a, j })).sort((x, y) => y.a.swing - x.a.swing).slice(0, 3);
-  const out: Block[] = [p("The assumptions that move the statewide result most (the run's sensitivity panel: each assumption pinned at its low and high values while the others vary):"),
-    { b: "list", items: rows.map(({ j }) => [c.r.q("ans", `${base}/assumptions/${j}/label`), ": from ", c.r.n("ans", `${base}/assumptions/${j}/result_at_low`), " to ", c.r.n("ans", `${base}/assumptions/${j}/result_at_high`), " homes statewide."]) }];
+  const out = sensitivityScope(c);
+  if (rows.length) out.push(p("These assumptions move the statewide median most in the published test for a typical economy. The model tests each at its low and high settings while the others vary."),
+    { b: "list", items: rows.map(({ j }) => [c.r.q("ans", `${base}/assumptions/${j}/label`), ": from ", c.r.n("ans", `${base}/assumptions/${j}/result_at_low`), " to ", c.r.n("ans", `${base}/assumptions/${j}/result_at_high`), " homes statewide."]) });
+  else out.push(p("No sensitivity results are available for this policy."));
   const la = c.b.f5?.la?.results[c.v.policy]?.settings.official;
   if (la) {
     // D-392: the area's own Five Lenses (lane L's per-area bundle), official settings
@@ -797,9 +822,15 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
   }
   out.push(p(FISCAL_TEXT.headline), ...flags);
   const hs = v.homes?.src ?? "fiscal";
-  if (v.homes) out.push(p("These amounts rest on ", c.r.n(hs, `${v.homes.ptr}/p50`), " homes (range ", c.r.n(hs, `${v.homes.ptr}/p10`), " to ", c.r.n(hs, `${v.homes.ptr}/p90`), ") in ", ...(v.area === "county" ? [c.r.q("fiscal", `${v.base}/name`)] : v.area === "district" ? c.name : ["Pennsylvania"]) as Seg[], " over five years (", c.r.q("fiscal", `${sp}/label`), "), ",
-    v.area === "district" ? "each district's homes from each county part in each draw of the run" : "drawn from the run's stored range, so they can differ slightly from the headline", "."));
-  out.push(...middle, p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.rangeNote), p(FISCAL_TEXT.readings));
+  if (v.homes) {
+    const area: Seg[] = v.area === "county" ? [c.r.q("fiscal", `${v.base}/name`)] : v.area === "district" ? c.name : ["Pennsylvania"];
+    const sample: Seg[] = [];
+    if (v.area !== "district") sample.push("The budget model samples the published range, so counts may differ slightly from the headline.");
+    else if (c.r.has(hs, "/parts_source/draws_used")) sample.push("The budget model uses a sample of ", c.r.n(hs, "/parts_source/draws_used", "int"), " district simulations. Its median and range can differ from the full housing forecast.");
+    out.push(p("These amounts rest on ", c.r.n(hs, `${v.homes.ptr}/p50`), " homes (range ", c.r.n(hs, `${v.homes.ptr}/p10`), " to ", c.r.n(hs, `${v.homes.ptr}/p90`), ") in ", ...area, " over five years (", c.r.q("fiscal", `${sp}/label`), "). ", ...sample));
+  }
+  out.push(...middle, p(FISCAL_TEXT.levels, " ", FISCAL_TEXT.state), p(FISCAL_TEXT.rangeNote), p(FISCAL_TEXT.readings),
+    p("The model subtracts costs from revenue in each simulation, then takes the median net. Subtracting the displayed medians can give a different answer."));
   v.readings.forEach((r) => out.push(...readingTable(c, r, `public-budgets-${r.id.replace("_", "-")}`)));
   if (v.countyRangesNote) out.push(p(v.countyRangesNote));
   for (const t of v.districtNotes ?? []) out.push(p(t)); // D-402
@@ -1031,9 +1062,7 @@ export function researchPaper(c: Ctx): Doc {
   }
   blocks.push(h2("Robustness and sensitivity"));
   if (ch) {
-    if (ch.sensitivity_measure && !ch.sensitivity_measure.same_as_headline) {
-      blocks.push({ b: "p", cls: "caveat-line", segs: ["Sensitivity covers ", c.r.q("ans", base + "/sensitivity_measure/label"), " only. Its reference is ", c.r.n("ans", base + "/sensitivity_measure/p50"), " homes. The table cannot quantify uncertainty in the whole bill."] });
-    }
+    blocks.push(...sensitivityScope(c));
     blocks.push({ b: "table", name: "sensitivity", caption: ["Sensitivity (statewide): the median with one assumption pinned at its low and high values, the others varying."], head: ["Assumption", "Evidence", "Low value", "High value", "Median at low", "Median at high", "Swing"],
       rows: ch.assumptions.map((a, j): Seg[][] => [[c.r.q("ans", `${base}/assumptions/${j}/label`)], [a.evidence], [c.r.n("ans", `${base}/assumptions/${j}/low_value`, "sig3")], [c.r.n("ans", `${base}/assumptions/${j}/high_value`, "sig3")],
         [c.r.n("ans", `${base}/assumptions/${j}/result_at_low`)], [c.r.n("ans", `${base}/assumptions/${j}/result_at_high`)], [c.r.n("ans", `${base}/assumptions/${j}/swing`)]]) });

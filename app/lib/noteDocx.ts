@@ -3,7 +3,7 @@
  * stored, with no external templates, macros, remote images or typeface files.
  * Numeric inputs come exclusively from buildNote. No model calculations here.
  */
-import { BUDGET_QUESTION, RESIDENT_ASSUMPTION, type NoteDoc, type NoteTable } from "./fiscalNote.ts";
+import { BUDGET_QUESTION, NET_MEDIAN_NOTE, RESIDENT_ASSUMPTION, type NoteDoc, type NoteTable } from "./fiscalNote.ts";
 import { NOTE_STYLE as color } from "../src/theme/note-docx.ts";
 
 export const NOTE_DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -117,7 +117,7 @@ export function noteDocx(d: NoteDoc): ArrayBuffer {
       paragraph(line, { ink: color.ink, bold: /additional homes/.test(line) }));
   }
   body.push(minor("FISCAL IMPACT    /    Yearly amounts"));
-  if (d.table) body.push(table(d.table));
+  if (d.table) body.push(table(d.table), paragraph(NET_MEDIAN_NOTE, { size: 20, before: 130, ink: color.muted }));
   else for (const line of budget?.paras ?? []) body.push(paragraph(line));
 
   if (d.table) {

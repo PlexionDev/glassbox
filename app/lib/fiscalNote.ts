@@ -58,6 +58,13 @@ const cellWords = (c: Cell): string => ("text" in c ? c.text : `${dollars(c.fig.
 const billWord = (number: string) => (/^SB/.test(number) ? "SENATE BILL NO." : "HOUSE BILL NO.");
 const lastName = (s: string) => (s.replace(/\s*\(.*$/, "").trim().split(/\s+/).pop() ?? s);
 
+// bills/definitions/hb2186.json, attached_or_detached.model.gap. The quoted line is
+// the clause summary, not statutory text. Other bills can have the same summary.
+function counselLine(b: NoteBill, line: string): string {
+  if (b.policy !== "hb2186" || line !== "Attached, within the house, or detached on the same lot.") return line;
+  return `Does a junior ADU that shares a bathroom with the house meet the bill's requirement for complete independent living facilities? The model includes junior ADUs, so the estimate could be high if these units do not qualify. The clause summary reads “${line}”`;
+}
+
 export function buildNote(x: NoteInput): NoteDoc {
   const b = x.bill;
   const f = x.fiscal.ok ? x.fiscal : null;
@@ -105,7 +112,7 @@ export function buildNote(x: NoteInput): NoteDoc {
     heading: NOTE_HEADING, byline: NOTE_BYLINE,
     idLine: [[billWord(b.number), b.number.replace(/^\D+\s*/, "")], ["PRINTER'S NO.", String(b.printers_number)], ["PRIME SPONSOR:", lastName(b.sponsor)]],
     status: b.outcome ? `${b.number} ${b.outcome}.` : null,
-    table, sensitivity, counsel: b.clauses.flagged, policy: b.policy, billPage: b.page, warning: x.homes?.label ?? undefined,
+    table, sensitivity, counsel: b.clauses.flagged.map((line) => counselLine(b, line)), policy: b.policy, billPage: b.page, warning: x.homes?.label ?? undefined,
     period: x.years?.length ? `${x.years[0]} to ${x.years.at(-1)}` : undefined,
     sections: [
       { head: "SUMMARY:", paras: [b.title] },
@@ -119,6 +126,7 @@ export function buildNote(x: NoteInput): NoteDoc {
   };
 }
 
+export const NET_MEDIAN_NOTE = "Glassbox subtracts costs from revenue in each simulation, then takes the median. Subtracting the two medians shown can give a different net.";
 export const RESIDENT_ASSUMPTION = "The default counts costs for the share of residents assumed to be new to the county. Counting every occupant as new puts an upper bound on service costs. The model leaves out major capital costs. The dollar ranges have not been tested against a past reform.";
 export const BUDGET_QUESTION = "How many households would move within the same county, and which towns or schools would need extra capacity?";
 
@@ -134,6 +142,7 @@ export function noteText(d: NoteDoc): string {
         if (!table) continue;
         out.push("", table.caption, table.cols.join(" | "));
         for (const r of table.rows) out.push(r.join(" | "));
+        if (table === d.table) out.push("", NET_MEDIAN_NOTE);
       }
       if (d.sensitivity) out.push("", RESIDENT_ASSUMPTION, BUDGET_QUESTION);
     }
@@ -157,7 +166,7 @@ export function noteHtml(d: NoteDoc): string {
     return `<table><caption>${esc(tab.caption)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
   };
   const secs = d.sections.map((s) => {
-    const budget = s.head === "FISCAL IMPACT:" ? table(d.table) + table(d.sensitivity) +
+    const budget = s.head === "FISCAL IMPACT:" ? table(d.table) + (d.table ? `<p>${esc(NET_MEDIAN_NOTE)}</p>` : "") + table(d.sensitivity) +
       (d.sensitivity ? `<p>${esc(RESIDENT_ASSUMPTION)}</p><p>${esc(BUDGET_QUESTION)}</p>` : "") : "";
     const review = s.head === "ANALYSIS:" ? d.counsel?.map((line) => `<p>For counsel: ${esc(line)}</p>`).join("") ?? "" : "";
     const list = s.list ? `<ul>${s.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "";

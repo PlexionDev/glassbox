@@ -78,6 +78,7 @@ import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.
 import { useCombos } from "../CombinedPanel.tsx";
 import { ownQuery, parseOwn, type OwnState } from "../../../lib/ownScenario.ts";
 import { PageLinks, SiteHeader } from "../SiteHeader.tsx";
+import { selectionLinks } from "../selectionLinks.ts";
 import { NotCovered, askedState } from "../NotCovered.tsx";
 
 const BASE = import.meta.env.BASE_URL;
@@ -437,16 +438,13 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         outline: geo.land.features.find(f => f.properties.abbr === st && !f.properties.inset)?.geometry }} />
     : null;
   const outputQuery = viewQuery(view, lastYear) + (yours && leversQuery(view.policy, user) ? "&" + leversQuery(view.policy, user) : "");
-  const destinations: Record<string, string> = {};
+  const destinations = !yours && choice && known ? selectionLinks(BASE, {
+    state: st, policy: choice.id, economy: view.economy, geo: view.geo,
+    compareWith: cmp !== choice.id && answers.choices.some(c => c.id === cmp) ? cmp : undefined,
+    canPresent: !choice.not_available && !!choice.conditions.typical?.five_year,
+  }) : {};
+  destinations["workspace/"] = BASE + "workspace/" + outputQuery;
   if (st === "PA" && known) destinations["outputs/"] = BASE + "outputs/" + outputQuery + "&doc=report";
-  if (!yours && choice && known) {
-    const map = new URLSearchParams({ state: st, bill: choice.id, economy: view.economy });
-    if (view.geo.kind !== "state" && view.geo.id) {
-      map.set("level", view.geo.kind === "county" ? "counties" : view.geo.kind);
-      map.set("area", view.geo.id);
-    }
-    destinations[""] = BASE + "?" + map.toString();
-  }
   const currentQ = st === "PA" ? triple(forecast?.currentFive ?? null) : nhFig?.current ?? null;
   const answer = answerLine({
     policy: policyLabel, based: policyLabel, q: addedQ, current: currentQ, area: name, period,

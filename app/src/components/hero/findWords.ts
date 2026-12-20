@@ -10,6 +10,7 @@ export const ALREADY_LAW_ROW = "Already state law here; adds under 1 home";
 export function figureWords(areas: AreaSet, id: string, alreadyLaw = false): string {
   const f = areas.figures.get(id);
   if (!f) return "no figure";
+  if (f.uncertainReach) return "uncertain reach (a question for counsel)";
   if (!f.q) return "not reached: 0 homes";
   const fig = `median ${formatCount(f.q.p50)}, range ${formatCount(f.q.p10)} to ${formatCount(f.q.p90)}`;
   return alreadyLaw && f.q.p90 < 1 ? `${ALREADY_LAW_ROW} (${fig})` : fig;

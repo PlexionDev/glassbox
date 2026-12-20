@@ -27,6 +27,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, RasterDEMTileSource } from "maplibre-gl";
 import { ECONOMIES, ECONOMY_LABEL, type AnswersFile, type Choice, type Economy } from "../../../lib/answers.ts";
+import type { WorkspaceFile } from "../../../lib/workspace.ts";
+import { uncertainReachText } from "../../../lib/scope.ts";
 import type { Bundle } from "../../../lib/contract.ts";
 import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
@@ -62,6 +64,7 @@ import { FREEZE } from "../../../lib/freeze.ts";
 import { DistrictMembers, StateMembers, useMembersRecord } from "../DistrictMembers.tsx";
 import { labelCanvas } from "../mapA11y.ts";
 import { SITE_LINKS } from "../siteLinks.ts";
+import { selectionLinks } from "../selectionLinks.ts";
 import { fieldMax, heatField, heatGrid, heatSurface, nearZeroOff, putSurface, registerHeatProtocol, reliefColor, tileUrl, type HeatGrid } from "./heatSurface.ts";
 
 const BASE = import.meta.env.BASE_URL;
@@ -177,6 +180,7 @@ function MoreLinks({ onOpen, destinations }: { onOpen: () => void; destinations:
       <nav aria-label="Main" className="hero-links-menu hero-card">
         <ul>
           {SITE_LINKS.map(([path, label]) => <li key={path}><a href={destinations[path] ?? `${BASE}${path}${q}`} aria-current={window.location.pathname === `${BASE}${path}` ? "page" : undefined}>{label}</a></li>)}
+          {destinations["outputs/"] && <li><a href={destinations["outputs/"]}>Reports and downloads</a></li>}
         </ul>
       </nav>
     </details>
@@ -199,7 +203,7 @@ export function FrontDoor() {
   const autoBill = useRef(!readParam("state") && !readParam("bill"));
   const [economy, setEconomy] = useState<Economy>(() => { const e = readParam("economy"); return e && (ECONOMIES as readonly string[]).includes(e) ? (e as Economy) : "typical"; });
   const [levelWanted, setLevel] = useState<Level>(() => { const l = readParam("level"); return l === "counties" || l === "senate" ? l : "house"; });
-  const [districts, setDistricts] = useState<{ abbr: string; bundle: Bundle | null } | null>(null);
+  const [districts, setDistricts] = useState<{ abbr: string; bundle: Bundle | null; workspace: WorkspaceFile | null } | null>(null);
   const [panelShown, setPanelShown] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [watch, setWatch] = useState<unknown>(null);
@@ -285,9 +289,14 @@ export function FrontDoor() {
   useEffect(() => {
     if (!pages) return;
     let live = true;
-    loadDistricts(sel).then((b) => live && setDistricts({ abbr: sel, bundle: b })).catch(() => live && setDistricts({ abbr: sel, bundle: null }));
+    // Commit the two files together so a shared district never flashes a county result.
+    const pa = sel === "PA" ? fetchReader(`${BASE}bundles/pa`).json("workspace.json").catch(() => null) : null;
+    Promise.all([loadDistricts(sel).catch(() => null), pa]).then(([bundle, workspace]) => {
+      if (live) setDistricts({ abbr: sel, bundle, workspace: workspace as WorkspaceFile | null });
+    });
     return () => { live = false; };
   }, [sel, pages]);
+  const paResults = sel === "PA" && districts?.abbr === sel ? districts.workspace : null;
   const bundle = districts?.abbr === sel ? districts.bundle : null;
   // front lane: any other state's county and district shapes, from its own map file, loaded only when it is chosen
   const [stateMap, setStateMap] = useState<{ abbr: string; layers: StateLayers | null } | null>(null);
@@ -369,11 +378,10 @@ export function FrontDoor() {
   // ---------------------------------------------------------------- figures (all read from the committed outputs)
   const sets = useMemo(() => {
     if (!answers) return null;
-    const mk = (c: Choice, e: Economy, l: Level) => areaSet(answers, c, e, l, bundle, hero, countyNames);
+    const mk = (c: Choice, e: Economy, l: Level) => areaSet(answers, c, e, l, bundle, hero, countyNames, paResults);
     return { mk };
-  }, [answers, bundle, hero, countyNames]);
-  // The levels with figures for this choice and economy; the asked level falls back to one that has them (HB 2185 has
-  // county figures only), and the others' "why not" is said in the legend.
+  }, [answers, bundle, hero, countyNames, paResults]);
+  // Fall back only when this level has no matching published series.
   const perLevel = useMemo(() => new Map(choice && sets ? levels.map((l) => [l, sets.mk(choice, econ, l)] as const) : []), [choice, sets, econ, levels.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const withFigures = levels.filter((l) => (perLevel.get(l)?.figures.size ?? 0) > 0);
   const level: Level = !choice || withFigures.includes(levelAsked) || !withFigures.length ? levelAsked : withFigures[0]!;
@@ -381,6 +389,7 @@ export function FrontDoor() {
   const missingLevels = choice && withFigures.length ? levels.filter((l) => !withFigures.includes(l)).map((l) => perLevel.get(l)?.gap).filter((g): g is string => !!g) : [];
   const drawable = !!areas && areas.figures.size > 0;
   const levelWhy = !choice || !drawable ? null
+    : level !== levelAsked && sel === "PA" && !paResults ? "District detail could not be loaded. Check the selected area in Workspace."
     : level !== levelAsked ? `Showing ${LEVELS.find((l) => l.id === level)!.label.toLowerCase()}: ${choiceName(choice)} has no ${LEVELS.find((l) => l.id === levelAsked)!.one} figures in the committed outputs.`
     : level === "house" ? "Showing House districts, the areas legislators represent; Senate districts and counties are one tap away."
     : level === "senate" ? "Showing Senate districts." : "Showing counties.";
@@ -400,22 +409,16 @@ export function FrontDoor() {
   const pickedName = picked ? (areas?.figures.get(picked)?.name ?? String(areaGeo[level].features.find((f) => String(f.properties.id) === picked)?.properties.name ?? "")) : "";
   const pickedFig = picked && level === levelWanted ? areas?.figures.get(picked) ?? null : null;
   const localView = !!(picked && pickedName && choice && level === levelWanted);
-  const detailHref = localView && picked && pickedFig && (sel === "PA" || level !== "counties") && full.kind === "workspace"
+  const detailHref = localView && picked && (pickedFig || sel === "PA") && (sel === "PA" || level !== "counties") && full.kind === "workspace"
     ? full.href.replace("geo=state", "geo=" + encodeURIComponent((level === "counties" ? "county" : level) + ":" + picked))
     : null;
   const selectedView = detailHref ?? full.href;
-  const destinations: Record<string, string> = {};
+  const destinations = choice ? selectionLinks(BASE, {
+    state: sel, policy: choice.id, economy: econ,
+    geo: localView && picked ? { kind: level === "counties" ? "county" : level, id: picked } : undefined,
+    canPresent: !choice.not_available && !!choice.conditions.typical?.five_year,
+  }) : {};
   if (full.kind === "workspace") destinations["workspace/"] = selectedView;
-  if (choice) {
-    destinations["compare/"] = BASE + "compare/?" + new URLSearchParams({ state: sel, picks: choice.id, economy: econ });
-    if (localView && picked && level !== "counties") {
-      destinations["present/"] = BASE + "present/?" + new URLSearchParams({ state: sel, chamber: level, district: picked });
-    }
-    destinations["guided/"] = BASE + "guided/?" + new URLSearchParams({ state: sel, choice: choice.id, economy: econ });
-    if (sel === "PA" && full.kind === "workspace") {
-      destinations["outputs/"] = selectedView.replace(BASE + "workspace/", BASE + "outputs/") + "&doc=report";
-    }
-  }
   // a11y lane (docs/ACCESSIBILITY-CHECK.md): the member(s) for a picked House or Senate district, from the committed Open States record
   // the District of Columbia has no district map, so its council is listed for the whole District
   const membersRec = useMembersRecord((pages && level !== "counties") || NO_DISTRICTS.has(sel) ? sel : null);
@@ -424,7 +427,7 @@ export function FrontDoor() {
   const pickedMembers = picked && level !== "counties" && membersRec && membersRec !== "failed" ? membersFor(membersRec, level, picked) : [];
   const shareArea = shareState && picked && pickedName && pickedFig ? {
     caution: bundle ? showDistrictCaveat(bundle.manifest) : undefined,
-    name: pickedName, id: picked, marker: points[level].get(picked), level, q: pickedFig.q,
+    uncertainReach: pickedFig.uncertainReach, name: pickedName, id: picked, marker: points[level].get(picked), level, q: pickedFig.q,
     members: pickedMembers.map((m) => m.name).filter((n): n is string => !!n),
     membersAsOf: membersRec && membersRec !== "failed" ? membersRec.as_of : null,
     runId: /\brun ([0-9a-f]{12})\b/.exec(areas?.source ?? "")?.[1] ?? null,
@@ -743,7 +746,8 @@ export function FrontDoor() {
       const names = membersFor(membersRec, level, id).map((mm) => mm.name).filter((n): n is string => !!n);
       if (names.length) lines.push(names.join(", "));
     }
-    if (choice && fig?.q) lines.push(`Middle estimate ${formatCount(fig.q.p50)} added homes`);
+    if (fig?.uncertainReach) lines.push("Uncertain reach. Ask legislative counsel.");
+    else if (choice && fig?.q) lines.push(`Middle estimate ${formatCount(fig.q.p50)} added homes`);
     else if (choice && fig && !fig.q) lines.push(`Not reached by ${choiceName(choice)}`);
     return { x, y, title, lines };
   }
@@ -878,10 +882,10 @@ export function FrontDoor() {
       </div>
       <h2 className="hero-context" tabIndex={-1} id="hero-area-title">{pickedName}</h2>
       {died && <p className="hero-bill-status" data-bill-status="died">{died}</p>}
-      {pickedFig?.q && answer?.label && <ResultLabel label={answer.label} className="hero-ruling-label" law={answer.already} />}
-      {!pickedFig?.q && answer?.label && <ResultLabel label={answer.label} className="hero-ruling-label" law={answer.already} />}
+      {answer?.label && <ResultLabel label={answer.label} className="hero-ruling-label" law={answer.already} />}
       {!pickedFig && <p role="status">No {levelLabel.one} figure for {choiceName(choice)} in the published results.</p>}
-      {pickedFig && !pickedFig.q && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
+      {pickedFig?.uncertainReach && <p className="hero-area-figure" data-reach="uncertain">{pickedName} has {uncertainReachText(choice.id)}.</p>}
+      {pickedFig && !pickedFig.q && !pickedFig.uncertainReach && <p className="hero-area-figure">Not reached by {choiceName(choice)}: <strong>0 homes</strong>.</p>}
       {pickedFig?.q && <>
         <div className={answer?.headline ? "hero-sentence" : "hero-sentence hero-sentence-scenario"}>
           <p className="hero-area-figure">About <span className="hero-median">{formatCount(pickedFig.q.p50)}</span></p>
@@ -893,22 +897,22 @@ export function FrontDoor() {
         </div>
         {level !== "counties" && sel === "PA" && <p className="local-reading-note">District medians need not add to the state median.{bundle && showDistrictCaveat(bundle.manifest) ? " " + DISTRICT_CAVEAT + "." : ""}</p>}
       </>}
-      {answer && <div className="local-reference">
-        <span>{stateName} · {ECONOMY_LABEL[econ]} economy</span>
-        <strong>{answer.median} statewide</strong>
-      </div>}
+      {shareArea && shareState && <ShareCard input={{ ...shareState, area: shareArea }} className="share-card-area" />}
       <div className="hero-actions">
         {detailHref && <a className="hero-btn hero-btn-cobalt" href={detailHref}>Explore local result</a>}
         <button type="button" className="hero-btn hero-btn-ghost" onClick={() => setHow(true)}>State calculation</button>
       </div>
-      {shareArea && shareState && <ShareCard input={{ ...shareState, area: shareArea }} className="share-card-area" />}
+      {answer && <div className="local-reference">
+        <span>{stateName} · {ECONOMY_LABEL[econ]} economy</span>
+        <strong>{answer.median} statewide</strong>
+      </div>}
       {shareArea && shareState && <PermitScope answers={shareState.answers} choice={shareState.choice} />}
       {shareArea && shareState && <ReporterQuestions input={{ ...shareState, area: shareArea }} />}
       <div className="local-detail">
         {pickedFig?.q && pickedFig.q.p50 === 0 && <ZeroReason state={sel} level={level} id={picked} bill={choice.id} billName={choiceName(choice)} />}
         {pickedFig?.byType?.map((t) => <p key={t.label}>{t.label}: median {formatCount(t.q.p50)}, between {formatCount(t.q.p10)} and {formatCount(t.q.p90)} {RANGE_CHANCE}.</p>)}
         {level !== "counties" && <DistrictMembers f={membersRec === "failed" ? null : membersRec} failed={membersRec === "failed"} chamber={level} districtId={picked} districtName={pickedName} heading={UNICAMERAL.has(sel) ? "Represented in the Legislature by" : level === "house" ? "Represented in the House by" : "Represented in the Senate by"} />}
-        {pickedFig && !pickedFig.q && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
+        {pickedFig && !pickedFig.q && !pickedFig.uncertainReach && choice.reach_note && <p className="hero-area-src">{plain(choice.reach_note)}</p>}
         {level !== "counties" && pickedFig?.q && sel === "PA" && choice.mechanism !== "tod" && <p className="hero-area-src">{DISTRICT_SPLIT_LINE}</p>}
         {areas?.source && <p className="hero-area-src">From {areas.source}{pickedFig?.pointer ? `; row ${pickedFig.pointer}` : ""}.</p>}
         {ctx && <details className="hero-more"><summary>Five lenses for {pickedName}</summary><Lenses state={sel} scope={{ kind: level === "counties" ? "county" : level, id: picked, name: pickedName }} choice={choice} /></details>}
@@ -941,7 +945,7 @@ export function FrontDoor() {
         {/* Paul (D-453, front lane 2026-12-10): no site top bar on the home map; the logo, and every page under More */}
         <a className="hero-brand" href={BASE}><span className="hero-logo-icon" aria-hidden="true" /><span className="hero-logo-word" role="img" aria-label="Glassbox, home" /><span className="hero-tagline">{TAGLINE}</span></a>
         <nav aria-label="Primary tools" className="hero-quick">
-          <a aria-current="page" href={BASE + stateQuery(sel === "US" ? null : sel)}>Map explorer</a>
+          <a aria-current="page" href={destinations[""] ?? BASE + stateQuery(sel === "US" ? null : sel)}>Map explorer</a>
           <a href={destinations["workspace/"] ?? BASE + "workspace/" + stateQuery(sel)}>Workspace</a>
           <a href={destinations["compare/"] ?? BASE + "compare/" + stateQuery(sel)}>Compare</a>
           <a href={BASE + "methods/" + stateQuery(sel)}>Evidence</a>
@@ -1037,12 +1041,16 @@ export function FrontDoor() {
           {sel !== "US" && <div className="hero-dock">
             <div className="hero-legend hero-card">
               {choice && drawable && anyAbove
-                ? <><div className="hero-legend-key"><p className="hero-legend-title">Added homes by {levelLabel.one}</p><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span></div><p className="hero-legend-line">{legendLine}</p></>
+                ? <><div className="hero-legend-key"><p className="hero-legend-title">Added homes by {levelLabel.one}</p><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span></div><p className="hero-legend-line">Select a {levelLabel.one} to see its estimate and range. Darker, higher areas show more added homes.</p>
+                <details className="hero-map-key"><summary>How to read the map</summary>
+                  <p>{legendLine}</p>
+                  {levelWhy && level === levelAsked && <p>{levelWhy}</p>}
+                </details></>
                 : !choice && pages ? <p className="hero-legend-line">Choose a bill or reform to raise the map by its added homes.</p>
                 : !choice && levels.length ? <p className="hero-legend-line">Point at an area for its name; the card gives the statewide answer.</p> : null}
               {notYet && <p className="hero-legend-note" data-not-yet={sel}>{notYet}</p>}
               {NO_DISTRICTS.has(sel) && membersRec && membersRec !== "failed" && <StateMembers f={membersRec} noDistrictMap heading={`Represented on the Council of the ${stateName.replace(/^the /i, "")} by`} />}
-              {levelWhy && <p className="hero-legend-why">{levelWhy}</p>}
+              {levelWhy && (level !== levelAsked || !anyAbove) && <p className="hero-legend-why">{levelWhy}</p>}
               {areaNote && <p className="hero-legend-note">{areaNote}</p>}
               {missingLevels.map((g) => <p key={g} className="hero-legend-note">{g.replace(/; the statewide answer is shown.*$/, ".")}</p>)}
             </div>

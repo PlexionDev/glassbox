@@ -27,6 +27,8 @@ export interface ShareArea {
   /** Unmodified district or county key from the selected map feature, never guessed from its label. */
   id?: string;
   marker?: Marker;
+  /** Scope depends on a legal reading. Withhold a numeric verdict and its chart. */
+  uncertainReach?: boolean;
   /** Whether the source manifest calls for the legacy district uncertainty warning. */
   caution?: boolean;
   /** "Senate District 9", "Allegheny County". */
@@ -143,7 +145,10 @@ export function shareCard(x: ShareInput): OnePage | null {
       ? `The model's figure, read as an upper end: about ${formatCount(q.p50)} added homes in ${place} over five years (${period}), relative to current law${econ}.`
       : `About ${formatCount(q.p50)} added homes in ${place} over five years (${period}), relative to current law${econ}.`;
     if (x.area) {
-      if (x.area.q) {
+      if (x.area.uncertainReach) {
+        blocks.push({ kind: "figure", text: `${x.area.name} has uncertain reach under ${subjectName(c)}.` });
+        blocks.push({ kind: "text", text: "The model excludes this area under its reading of the bill. Legislative counsel should confirm whether the bill applies here." });
+      } else if (x.area.q) {
         blocks.push({ kind: "figure", text: lead(x.area.name, x.area.q) });
         blocks.push({ kind: "range", text: between(x.area.q) });
       } else {
@@ -156,7 +161,7 @@ export function shareCard(x: ShareInput): OnePage | null {
           ? `Represented in the ${chamberWord(x.area.level)} by ${x.area.members.join(" and ")}${x.area.membersAsOf ? ` (official record as of ${isoDay(x.area.membersAsOf)})` : ""}.`
           : `Member details for ${x.area.name} are unavailable in this copy.` });
       }
-      if (x.area.q && x.area.level !== "counties") {
+      if (!x.area.uncertainReach && x.area.q && x.area.level !== "counties") {
         const note = x.area.caution === false ? DISTRICT_SPLIT_LIMIT : `${DISTRICT_CAVEAT}.`;
         blocks.push({ kind: "small", text: note });
       }
@@ -188,7 +193,7 @@ export function shareCard(x: ShareInput): OnePage | null {
     blocks.push({ kind: "footer", text: `Made ${dateText(x.made)} with Glassbox. Every figure opens to its calculation, assumptions and sources in the tool.` });
     blocks.push({ kind: "footer", text: `No public link to this selection. Reopen the place, policy and economy shown above${stateIndex ? " at " + stateIndex : "."}` });
   }
-  const values = r && !c.not_available ? (x.area ? x.area.q : r.five_year) : null;
+  const values = r && !c.not_available && !x.area?.uncertainReach ? (x.area ? x.area.q : r.five_year) : null;
   return {
     title: `Glassbox: ${c.label}, ${x.area ? `${x.area.name}, ` : ""}${a.state}`, blocks,
     brief: { link, outline: x.outline, marker: x.area?.marker, economy: e, values, demoted: resultLabel(c, x.adu)?.kind === "demoted", type: "result" },
@@ -223,7 +228,9 @@ function allQuestions(x: Omit<ShareInput, "made" | "link">): QA[] {
   const upper = c.mechanism === "missing_middle";
   const q = r.five_year;
   if (x.area) {
-    out.push(x.area.q
+    out.push(x.area.uncertainReach
+      ? { q: `Does ${who} apply in ${x.area.name}?`, a: "Its reach is uncertain. The model excludes this area under its reading of the bill. Ask legislative counsel to confirm." }
+      : x.area.q
       ? { q: `How would ${who} affect permits in ${x.area.name}?`, a: `About ${formatCount(x.area.q.p50)} more homes over five years (${period}) than under current law${upper ? ", read as an upper end" : ""}. ${between(x.area.q)}` }
       : { q: `How would ${who} affect permits in ${x.area.name}?`, a: `The model assumes ${who} does not reach ${x.area.name}, so it counts no additional homes there.` });
   } else {

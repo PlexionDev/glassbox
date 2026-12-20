@@ -46,7 +46,8 @@ const KIND_WORDS: [RegExp, string][] = [
   [/\b(impact fees?|fees?)\b/i, "fees"],
 ];
 const BASELINE_WORDS = /\b(current law|no reform|without (?:any )?(?:bill|reform|change)|if nothing changes|baseline|in total|all new homes)\b/i;
-const PER_YEAR = /\b(a|per|each|every) year\b|\bannual(?:ly)?\b|\byearly\b|\/\s*yr\b|\ba yr\b/i;
+// Require the first period in p.a. so the Pennsylvania abbreviation stays a place.
+const PER_YEAR = /\b(?:a|per|each|every) (?:year|yr)\b|\b(?:annual(?:ly)?|yearly|per annum|p\.\s*a)\b|\/\s*(?:yr|year)\b/i;
 const BILL = /\b(H\.?\s?B\.?|S\.?\s?B\.?|House Bill|Senate Bill)\s*(\d{1,5})\b/gi;
 
 export interface ParsedClaim {
@@ -140,6 +141,9 @@ export interface ClaimIssue {
 
 const DISTRICT = /\b(house|senate)(?:\s+legislative)?\s+district\s*(?:no\.?\s*|#\s*)?(\d{1,3})\b/i;
 const LOCAL = /\b(?:districts?|city|cities|boroughs?|municipalit(?:y|ies)|towns?|townships?|count(?:y|ies)|neighbou?rhoods?|precincts?|zip codes?|metro area|locally|Pittsburgh|Philadelphia|Doylestown)\b|\b(?:HD|SD)[ #\-]?\d+\b/i;
+// Match the type of home being counted, without rejecting a reform such as single-family zoning.
+const SUBTYPE = /\b(?:(?:(?:single|multi)[ ‐‑-]?family|detached|attached|junior|interior|garage|basement) (?:accessory )?(?:homes?|houses?|housing|units?|dwellings?|apartments?|adus?)|jadus?|conversions?)\b/i;
+const BOUND = /(?:\b(?:more than|less than|fewer than|at least|at most|up to|as many as|as few as|a (?:minimum|maximum) of) |[<>≤≥]=?\s*)\d|\b(?:over|under) (?!\d+[ -]years?\b|\d{4}\s*(?:to|through|[-\u2013\u2014])\s*\d{4}\b)\d/i;
 
 /** Must run even when a user picks a result manually. Confirmation applies only to a repeated annual rate. */
 export function claimIssue(text: string, p: ParsedClaim, a: AnswersFile, pick = "auto", repeat = false): ClaimIssue | null {
@@ -168,6 +172,10 @@ export function claimIssue(text: string, p: ParsedClaim, a: AnswersFile, pick = 
     return { reason: "place", message: "This sounds like a local claim. Only statewide results are checked here. Use the district or town view to verify the place and the permit count.",
       ...(district && a.state_abbr === "PA" ? { district: { chamber: district[1]!.toLowerCase() === "house" ? "house" : "senate", id: district[2]!.padStart(3, "0") } } : {}) };
   }
+  if (BOUND.test(rest))
+    return { reason: "ambiguous", message: "This claim gives a limit. Enter a single estimate to compare with the published range." };
+  if (SUBTYPE.test(rest))
+    return { reason: "measure", message: "This claim names a specific housing type. The checker compares the full count of homes permitted for the selected result." };
   if (/\b(?:fall(?:s|ing)?|fell|drop(?:s|ped|ping)?|decreas\w*|declin\w*|reduces?|reduced|reduction in|los[est]+|lost|loss|fewer|less|minus|negative|down by|remove[sd]?)\b|(?:^|[\s(])[-\u2212]\s*\d/i.test(rest))
     return { reason: "measure", message: "This may describe a decrease. A negative change cannot be checked as a positive count. Verify the direction in the published result." };
   if (/\b(?:affordable|subsidized|low[- ]income|market[- ]rate|rentals?|vacancies|owners?|jobs?|people|residents?|households?|beds?|permits? (?:issued|filed)|permit (?:applications?|documents?)|starts?|complet(?:e[sd]?|ions?)|built|occupied|zoned|capacity|already|produced|built out|percent|dollars?)\b|[$%]/i.test(rest))

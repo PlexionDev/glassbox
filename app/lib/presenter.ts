@@ -9,7 +9,10 @@
  *       or a presentation clicker to a move. The page (src/components/Presenter.tsx) only lays these out.
  * Inputs/outputs: plain values; no I/O. Tests: tests/app/presenter.test.ts.
  */
-import type { AnswersFile, Choice, Quant } from "./answers.ts";
+import { publishedDistrict } from "./publishedDistrict.ts";
+import type { WorkspaceFile } from "./workspace.ts";
+import { reachOf, uncertainReachText } from "./scope.ts";
+import type { AnswersFile, Choice, Quant, Economy } from "./answers.ts";
 import { periodLabel } from "./answers.ts";
 import { formatCount, ROUNDING_RULE } from "./stats.ts";
 import { RANGE_CHANCE, RANGE_LIMIT } from "./knownFacts.ts";
@@ -18,7 +21,9 @@ import { headlineEligible, resultLabel, SCENARIO_NOTE, isDemoted, type LockedAdu
 export type Chamber = "house" | "senate";
 
 /** bundles/<st>/districts/draws.json, as far as presenter mode reads it: per chamber, district and result, the range. */
-export interface DistrictDraws { districts: Partial<Record<Chamber, Record<string, Record<string, Pick<Quant, "p10" | "p50" | "p90">>>>> }
+export interface DistrictDraws {
+  detail?: Partial<Record<Chamber, Record<string, Record<string, { reached?: boolean }>>>>;
+  districts: Partial<Record<Chamber, Record<string, Record<string, Pick<Quant, "p10" | "p50" | "p90">>>>> }
 
 export interface DistrictPick { chamber: Chamber; id: string; name: string; member?: string | null }
 
@@ -66,6 +71,8 @@ export interface SlidesInput {
   answers: AnswersFile;
   picks: string[];
   draws: DistrictDraws | null;
+  workspace?: WorkspaceFile | null;
+  economy?: Economy;
   district: DistrictPick | null;
   adu: LockedAdu | null;
   died: (choiceId: string) => string | null;
@@ -75,7 +82,8 @@ export function slidesFor(i: SlidesInput): Slide[] {
   const a = i.answers;
   const period = periodLabel(a.forecast_years);
   const d = i.district;
-  const chosen = orderedChoices(a).filter((c) => i.picks.includes(c.id));
+  const economy = i.economy ?? "typical";
+  const chosen = orderedChoices(a).filter((c) => i.picks.includes(c.id) && c.conditions[economy]?.five_year);
   const slides: Slide[] = [{
     kind: "title",
     title: `Housing bills and reforms in ${a.state}`,
@@ -84,16 +92,22 @@ export function slidesFor(i: SlidesInput): Slide[] {
     note: `Homes likely to be permitted over ${period}, relative to current law. Every figure is rounded and comes with its range.`,
   }];
   for (const c of chosen) {
-    const q = c.conditions.typical!.five_year;
-    const dq = d && i.draws?.districts[d.chamber]?.[d.id]?.[c.id];
+    const q = c.conditions[economy]!.five_year;
+    const local = d && publishedDistrict(i.workspace, a, c, economy, d.chamber, d.id);
+    const summary = d && economy === "typical" && i.draws?.districts[d.chamber]?.[d.id]?.[c.id];
+    const reach = local ? local.reach : d && summary && a.state_abbr === "PA"
+      ? reachOf(c.id, { reached: i.draws?.detail?.[d.chamber]?.[d.id]?.[c.id]?.reached }) : null;
+    const dq = reach ? null : local?.q ?? summary;
     slides.push({
       kind: "result", id: c.id, title: c.label,
       label: resultLabel(c, i.adu), scenario: isDemoted(c) ? SCENARIO_NOTE : null, died: c.kind === "bill" ? i.died(c.id) : null,
       big: about(q.p50, "more homes"),
-      what: `statewide in ${a.state} over ${period}, relative to current law (typical economy)`,
+      what: `statewide in ${a.state} over ${period}, relative to current law (${economy} economy)`,
       range: between(q),
       district: d && dq ? { name: d.name, big: about(dq.p50, dq.p50 === 1 ? "more home" : "more homes"), range: between(dq) } : null,
-      districtNote: d && !dq ? `No district figure is published for this result; the statewide figure is shown.` : null,
+      districtNote: !d || dq ? null : reach === "uncertain" ? `${d.name} has ${uncertainReachText(c.id)}.`
+        : reach === "not_reached" ? `The model treats ${d.name} as outside the scope of this reform.`
+        : `No district figure is available for this result under the selected economy. The figure shown is statewide.`,
     });
   }
   slides.push({

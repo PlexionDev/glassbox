@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { crc32 } from "node:zlib";
-import { buildNote, noteText, noteHtml, type NoteInput } from "../../app/lib/fiscalNote.ts";
+import { buildNote, noteText, noteHtml, NET_MEDIAN_NOTE, type NoteInput } from "../../app/lib/fiscalNote.ts";
 import { noteDocx, NOTE_DOCX_TYPE } from "../../app/lib/noteDocx.ts";
 
 function parts(file: ArrayBuffer): Map<string, string> {
@@ -56,6 +56,7 @@ test("statewide DOCX is a deterministic Office package with traceable text, sour
   for (const body of [content, noteText(d), noteHtml(d)]) {
     for (const value of ["2027 to 2031", "Likely high", "between 1 and 5", "test-id", "no published fiscal figures"]) assert.ok(body.includes(value), value);
     assert.ok(body.indexOf("Likely high") < body.indexOf("between 1 and 5"));
+    assert.ok(!body.includes(NET_MEDIAN_NOTE));
   }
   assert.ok(!content.includes("<w:tbl>"));
   assert.match(content, /Review reach\./);
@@ -74,7 +75,22 @@ test("annual and alternative fiscal readings remain separate editable tables", (
   assert.doesNotMatch(docs.get("word/_rels/document.xml.rels")!, /file:/);
   for (const format of [body, noteText(d), noteHtml(d)]) {
     assert.ok(format.indexOf("Likely high") < format.indexOf("$10"));
+    assert.ok(format.indexOf("$10") < format.indexOf(NET_MEDIAN_NOTE));
+    assert.ok(format.indexOf(NET_MEDIAN_NOTE) < format.indexOf("Sensitivity"));
+    assert.equal(format.split(NET_MEDIAN_NOTE).length, 2);
     assert.match(format, /minus \$3/);
     assert.match(format, /capital costs/);
   }
+});
+
+test("HB 2186 keeps the flagged reading and asks about the shared bathroom assumption only for that bill", () => {
+  const line = "Attached, within the house, or detached on the same lot.";
+  const bill = { ...input.bill, number: "HB 2186", policy: "hb2186", clauses: { ...input.bill.clauses, flagged: [line] } };
+  const d = buildNote({ ...input, bill });
+  for (const format of [parts(noteDocx(d)).get("word/document.xml")!, noteText(d), noteHtml(d)]) {
+    assert.ok(format.includes(line));
+    assert.match(format, /shares a bathroom.*independent living facilities\?/);
+  }
+  assert.deepEqual(bill.clauses.flagged, [line]);
+  assert.deepEqual(buildNote({ ...input, bill: { ...bill, number: "SB 1346", policy: "sb1346" } }).counsel, [line]);
 });
