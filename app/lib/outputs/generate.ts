@@ -947,7 +947,7 @@ function heldOutSegs(c: Ctx): Seg[] | null {
   if (gi < 0) return null;
   const g = c.b.ev.calibration.groups[gi]!;
   const at = (k: string) => c.r.n("ev", `/calibration/groups/${gi}/${k}`, "exact");
-  return ["Track record: in ", at("cases"), " past reforms kept out of the model's tuning, its estimate of what the reform added did better than simply assuming the reform changed nothing in ", at("beat_no_reform_range"), " of ",
+  return ["Track record: in ", at("cases"), " past reforms kept out of the model's tuning, the forecast range for permits beat the range assuming no policy effect in ", at("beat_no_reform_range"), " of ",
     ...(g.compared_with_no_reform_range === g.cases ? ["them"] as Seg[] : ["the ", at("compared_with_no_reform_range"), " that could be compared"] as Seg[]), "."];
 }
 /**

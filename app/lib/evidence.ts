@@ -118,7 +118,7 @@ export function heldOutLine(f: EvidenceFile | null): string | null {
   const g = f?.calibration.groups.find((x) => x.label === HELD_OUT_GROUP);
   if (!g) return null;
   // r6fix (D-557; funder, senator and house member, round 6): plain words, the same figures read live from the record
-  return `Track record: in ${g.cases} past reforms kept out of the model's tuning, its estimate of what the reform added did better than simply assuming the reform changed nothing in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range === g.cases ? "them" : `the ${g.compared_with_no_reform_range} that could be compared`}.`;
+  return `Track record: in ${g.cases} past reforms kept out of the model's tuning, the forecast range for permits beat the range assuming no policy effect in ${g.beat_no_reform_range} of ${g.compared_with_no_reform_range === g.cases ? "them" : `the ${g.compared_with_no_reform_range} that could be compared`}.`;
 }
 
 export function trackSentence(f: EvidenceFile, mechanism: string): string {

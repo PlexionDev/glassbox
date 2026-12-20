@@ -38,6 +38,8 @@ test("the track-record line is plain words, read live from the record, linked to
   const line = heldOutLine(ev)!;
   assert.ok(line.includes(`in ${g.cases} past reforms kept out of the model's tuning`));
   assert.ok(line.includes(`in ${g.beat_no_reform_range} of `));
+  assert.ok(line.includes(`the forecast range for permits beat the range assuming no policy effect in ${g.beat_no_reform_range} of `));
+  assert.ok(SRC("app/lib/outputs/generate.ts").includes("the forecast range for permits beat the range assuming no policy effect in "));
   assert.doesNotMatch(line, /no-reform range|pooled calibration|forecast blind|reform part of the range/);
   const rc = SRC("app/src/components/workspace/RangeContext.tsx");
   assert.match(rc, /scorecard\/#calibration/);
