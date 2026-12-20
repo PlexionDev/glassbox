@@ -145,6 +145,10 @@ const LOCAL = /\b(?:districts?|city|cities|boroughs?|municipalit(?:y|ies)|towns?
 const SUBTYPE = /\b(?:(?:(?:single|multi)[ ‐‑-]?family|detached|attached|junior|interior|garage|basement) (?:accessory )?(?:homes?|houses?|housing|units?|dwellings?|apartments?|adus?)|jadus?|conversions?)\b/i;
 const BOUND = /(?:\b(?:more than|less than|fewer than|at least|at most|up to|as many as|as few as|a (?:minimum|maximum) of) |[<>≤≥]=?\s*)\d|\b(?:over|under) (?!\d+[ -]years?\b|\d{4}\s*(?:to|through|[-\u2013\u2014])\s*\d{4}\b)\d/i;
 
+// Match the unit attached to the count. A proposal can mention lots while still giving a permit estimate.
+const SITE_COUNT = /\b\d[\d,]*(?:\.\d+)?\s*(?:k|m|thousand|million)?(?:\s+(?:new|vacant|existing|eligible|additional|residential|single-family|zoned)){0,3}[\s-]*(?:lots?|parcels?|propert(?:y|ies)|acres?|building permits?|square[ -](?:feet|foot|meters?)|sq\.?\s*(?:ft|m)|ft²)(?!\w)/i;
+const NEGATED_COUNT = /\b(?:not|never|cannot|(?:wo|would|could|does|do|did|ca|should)n['’]t)\s+(?:(?:actually|likely|necessarily)\s+)?(?:add|create|allow|permit|generate|yield|produce|deliver|result in)\b|\b(?:prevent|block|destroy|demolish)(?:s|ed|es|ing)?\s+(?:(?:the )?(?:construction|creation|development) of )?(?:about |roughly )?\d/i;
+
 /** Must run even when a user picks a result manually. Confirmation applies only to a repeated annual rate. */
 export function claimIssue(text: string, p: ParsedClaim, a: AnswersFile, pick = "auto", repeat = false): ClaimIssue | null {
   const t = text.trim().replace(/\s+/g, " ");
@@ -172,8 +176,12 @@ export function claimIssue(text: string, p: ParsedClaim, a: AnswersFile, pick = 
     return { reason: "place", message: "This sounds like a local claim. Only statewide results are checked here. Use the district or town view to verify the place and the permit count.",
       ...(district && a.state_abbr === "PA" ? { district: { chamber: district[1]!.toLowerCase() === "house" ? "house" : "senate", id: district[2]!.padStart(3, "0") } } : {}) };
   }
-  if (BOUND.test(rest))
+  if (BOUND.test(rest) || /\d(?:\s*(?:k|m|thousand|million))?\s*(?:\+|or (?:more|less|fewer)\b)/i.test(rest))
     return { reason: "ambiguous", message: "This claim gives a limit. Enter a single estimate to compare with the published range." };
+  if (SITE_COUNT.test(rest))
+    return { reason: "measure", message: "This count describes land, floor space or permit documents. Enter the additional homes permitted instead." };
+  if (NEGATED_COUNT.test(rest))
+    return { reason: "measure", message: "This wording disputes an increase or describes homes prevented. Enter a positive estimate of additional homes permitted to check the published range." };
   if (SUBTYPE.test(rest))
     return { reason: "measure", message: "This claim names a specific housing type. The checker compares the full count of homes permitted for the selected result." };
   if (/\b(?:fall(?:s|ing)?|fell|drop(?:s|ped|ping)?|decreas\w*|declin\w*|reduces?|reduced|reduction in|los[est]+|lost|loss|fewer|less|minus|negative|down by|remove[sd]?)\b|(?:^|[\s(])[-\u2212]\s*\d/i.test(rest))

@@ -23,7 +23,7 @@ import { leversQuery, effectiveSettings, evidenceLabels, ledger, overlayWorkspac
 import { caveatSet } from "../results.ts";
 import { AREA_NOTE, BASELINE_DATA, FACT_LABELS, RANGE_CHANCE, plainLimit, TRACK_WORDS, YOURS_NOTE, dataFact, dataFacts, templateParts, trackFact, trackFacts } from "../knownFacts.ts";
 import { BACKTEST_IDS, backtests, type DisplayFiguresFile } from "../displayFigures.ts";
-import { E191_NOTE, REACH_READINGS, reachOf, uncertainReachText } from "../scope.ts";
+import { E191_NOTE, REACH_READINGS, forecastReach, uncertainReachText } from "../scope.ts";
 import { stripPlanning } from "../plain.ts";
 import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE } from "../select.ts";
 import { HELD_OUT_GROUP, type EvidenceFile } from "../evidence.ts";
@@ -222,6 +222,12 @@ function forecast(c: Ctx, geo: Geo = c.v.geo, e: Economy = c.v.economy) {
   return forecastFor(c.wsE, geo, c.v.policy, e);
 }
 
+// The official fiscal and capacity calculations use the typical economy even when the view changes.
+function officialUncertain(c: Ctx, policy: PolicyId = c.v.policy): boolean {
+  if (REACH_READINGS[policy]?.modelled !== "excluded") return false;
+  return forecastReach(policy, c.v.geo, forecastFor(c.b.ws, c.v.geo, policy, "typical")) === "uncertain";
+}
+
 /** Section 8.1's answer sentence, as anchored segments. */
 export function answerSegs(c: Ctx): Seg[] {
   const f = forecast(c);
@@ -235,7 +241,7 @@ export function answerSegs(c: Ctx): Seg[] {
   // Paul (2026-11-30): no figure (rail stop data missing): the reason, never 0 or a range
   const naWhy = f?.notAvailable ?? c.choice.not_available ?? null;
   if (naWhy) return [...who, " added homes in ", ...c.name, `: ${naWhy}.`];
-  const reach = reachOf(c.v.policy, { reached: f?.reached ?? null, county: c.v.geo.kind === "county" ? c.v.geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null });
+  const reach = forecastReach(c.v.policy, c.v.geo, f);
   if (reach === "uncertain") return [...who, " in ", ...c.name, ": ", uncertainReachText(c.v.policy), "."];
   if (f?.reached === false) return [...who, " does not reach ", ...c.name, ": it adds no homes there (the bill's reach)."];
   const q = c.fig(f?.addedFive ?? null);
@@ -324,6 +330,11 @@ function btSegs(c: Ctx, t: string, level: "state" | "county"): Seg[] {
   });
 }
 
+function allTypesAdu(c: Ctx): boolean {
+  return (c.resolved.kind === "official" ? c.choice?.scenario : "scenario" in c.resolved ? c.resolved.scenario : null) === "adu_all_types";
+}
+const broaderCount = " The bill also counts conversions and junior ADUs outside the Census baseline. Its total is a broader measure.";
+
 function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
   const f = forecast(c, geo);
   // Paul (2026-11-30): a policy row with no figure (rail stop data missing) gives the reason in each cell, never 0
@@ -331,8 +342,10 @@ function fiveYearRows(c: Ctx, geo: Geo, label: Seg[]): Seg[][][] {
   const row = (what: string | Seg[], q: Trio | null, why: string = NA): Seg[][] => [[...label], typeof what === "string" ? [what] : what, ...(q ? [[q[0]], [q[1]], [q[2]]] : [[why], [why], [why]])];
   const out = [row("If nothing changes", c.fig(f?.currentFive ?? null))];
   if (c.choice) {
-    out.push(row(["With ", ...bills(c.policyText), c.yours ? " (your assumptions)" : ""], naWhy ? null : c.fig(f?.withPolicyFive ?? null), naWhy ?? NA));
-    out.push(row(`Added homes, relative to current law${c.yours ? " (your assumptions)" : ""}`, naWhy || f?.reached === false ? null : c.fig(f?.addedFive ?? null), naWhy ?? NA));
+    // Keep the statewide row even when the selected area's inclusion depends on a legal reading.
+    const uncertain = forecastReach(c.v.policy, geo, f) === "uncertain";
+    out.push(row(["With ", ...bills(c.policyText), c.yours ? " (your assumptions)" : "", ...(uncertain ? [" (area assumed excluded)"] : [])], naWhy ? null : c.fig(f?.withPolicyFive ?? null), naWhy ?? NA));
+    out.push(row(`Added homes, relative to current law${c.yours ? " (your assumptions)" : ""}`, naWhy || f?.reached === false || uncertain ? null : c.fig(f?.addedFive ?? null), naWhy ?? (uncertain ? "uncertain reach" : NA)));
   }
   return out;
 }
@@ -340,6 +353,7 @@ function fiveYearTable(c: Ctx, name: string): Block {
   const rows = fiveYearRows(c, c.v.geo, c.name);
   if (c.v.geo.kind !== "state") rows.push(...fiveYearRows(c, { kind: "state", id: null }, ["Pennsylvania"]));
   const caption: Seg[] = ["Homes likely to be permitted over five years (", ...c.period, `), ${ECONOMY_LABEL[c.v.economy].toLowerCase()} economy.`];
+  if (allTypesAdu(c)) caption.push(broaderCount);
   if (c.choice && forecast(c, { kind: "state", id: null })?.withPolicyFive) caption.push(" We calculate the change in each simulation, then take the median. Subtracting the two medians can give a different answer.");
   return { b: "table", name, caption, head: ["Area", "Figure", ["Low end (", Pq("P10"), ")"], ["Median (", Pq("P50"), ")"], ["High end (", Pq("P90"), ")"]], rows };
 }
@@ -352,7 +366,7 @@ function byYearTable(c: Ctx, name: string): Block {
     return [[year(c.r, "ws", `/forecast_years/${i}`)], ...(cur ? [[cur[0]], [cur[1]], [cur[2]]] : [[NA], [NA], [NA]]), ...(c.choice ? (wp ? [[wp[0]], [wp[1]], [wp[2]]] : [[why], [why], [why]]) : [])];
   });
   const head: (string | Seg[])[] = ["Year", ["If nothing changes, ", Pq("P10")], [Pq("P50")], [Pq("P90")], ...(c.choice ? [["With ", ...bills(c.policyText), ", ", Pq("P10")], [Pq("P50")], [Pq("P90")]] : [])];
-  return { b: "table", name, caption: ["Homes likely to be permitted each year in ", ...c.name, ` (each year's own range; ${c.v.economy === "typical" || c.v.geo.kind === "state" ? "" : "counties and districts have yearly figures for the typical economy only; "}${c.yours ? "your-assumptions results have yearly figures only for an exact stored run, statewide" : "official runs"}).`], head, rows };
+  return { b: "table", name, caption: ["Homes likely to be permitted each year in ", ...c.name, ` (each year's own range; ${c.v.economy === "typical" || c.v.geo.kind === "state" ? "" : "counties and districts have yearly figures for the typical economy only; "}${c.yours ? "your-assumptions results have yearly figures only for an exact stored run, statewide" : "official runs"}).${allTypesAdu(c) ? broaderCount : ""}`], head, rows };
 }
 
 /** Permit history by building type, the latest ten years in the table (all years in the chart and the download). */
@@ -570,6 +584,10 @@ function funnelBlocksF5(c: Ctx, f: F5Docs): Block[] {
 
 function funnelBlocks(c: Ctx): Block[] {
   if (!c.choice) return [];
+  if (officialUncertain(c)) return [
+    h3("From homes allowed to homes likely permitted"),
+    p("The official calculation excludes this area under its reading of the bill. Counsel should confirm coverage before a local estimate is used."),
+  ];
   if (c.b.f5) return funnelBlocksF5(c, c.b.f5);
   const f = forecast(c);
   const naWhy = f?.notAvailable ?? c.choice.not_available ?? null;
@@ -614,11 +632,31 @@ function driversBlocks(c: Ctx): Block[] {
   } else if (c.choice.lenses) out.push(p("Where the policy is held back (the Five Lenses, statewide): ", c.r.q("ans", `${base}/lenses/strip`), ". ", c.r.q("ans", `${base}/lenses/bottleneck`)));
   const f = forecast(c), s = forecast(c, { kind: "state", id: null });
   const a = c.fig(f?.addedFive ?? null), st = c.fig(s?.addedFive ?? null);
-  if (c.v.geo.kind !== "state" && a && st && a[1].src === st[1].src && a[1].rule !== "lerp" && (c.r.get(st[1].src, st[1].ptr) as number) > 0) {
+  if (c.v.geo.kind !== "state" && forecastReach(c.v.policy, c.v.geo, f) !== "uncertain" && a && st && a[1].src === st[1].src && a[1].rule !== "lerp" && (c.r.get(st[1].src, st[1].ptr) as number) > 0) {
     out.push(p("This area's share of the statewide added homes (medians): ", c.r.pctOf(a[1].src, a[1].ptr, st[1].ptr, 1), "."));
   }
   out.push(p("Local context in the area today table (rents, values, renters and the recent building rate against the state) shapes how many projects make financial sense here; the model reads it at the county level."));
   return out;
+}
+
+/** The statewide approval-clock study also describes laws in other states.
+ * Preserve its complete source quotes in the district report and paper. Only
+ * the Pennsylvania effects belong on the short hearing memo. */
+function memoLimits(c: Ctx): Block[] {
+  if (!c.choice?.limits.length) return [];
+  const items: Seg[][] = [];
+  let clock = false, overlays = false;
+  c.choice.limits.forEach((text, j) => {
+    if (c.v.policy === "sb1346") {
+      if (text.startsWith("Bill overlay not applied to ")) { overlays = true; return; }
+      if (text.startsWith("Not modeled: entitlement") && text.includes("for SB 1346, ADU types other than detached")) { clock = true; return; }
+    }
+    items.push([c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]);
+  });
+  if (clock) items.unshift(["The approval deadline applies more widely than the model tests. Only detached ADUs receive the modeled timing effect. That may understate the effect. The calculation covers permit review, including units possible under current law. It leaves out zoning and subdivision delays. The assumed time savings and risk reduction are judgments."]);
+  if (overlays) items.push(["The local exclusion does not change the separate estimates for transit areas, development costs or office conversions."]);
+  if (clock || overlays) items.push(["The district report and research paper retain the full technical limits and comparisons with other states."]);
+  return [h2("Limits that change how to read it"), { b: "list", items }];
 }
 
 function limitsBlocks(c: Ctx): Block[] {
@@ -675,6 +713,8 @@ function measurement(c: Ctx): string {
 export function resultNotes(c: Ctx): Block[] {
   // Each edition shows its own run above these lines. Keep the same evidence as the card in every format.
   const out = cardBlocks(c, false);
+  // doc-local follows the chart and every downloaded table in status_and_limits.
+  if (officialUncertain(c)) out.push({ b: "p", cls: "doc-local", segs: ["Uncertain reach. Ask counsel."] });
   if (c.district) out.push(districtWarning());
   return out;
 }
@@ -743,7 +783,7 @@ export function pairBlocks(c: Ctx): Block[] {
   const order: PolicyId[] = ["hb2186", "sb1346"];
   const cell = (geo: Geo, pol: PolicyId): Seg[] => {
     const f = forecastFor(c.b.ws, geo, pol, "typical");
-    if (reachOf(pol, { reached: f?.reached ?? null, county: geo.kind === "county" ? geo.id : null, q: f?.addedFive ? (f.addedFive.q as Q) : null }) === "uncertain") return [uncertainReachText(pol)];
+    if (forecastReach(pol, geo, f) === "uncertain") return [uncertainReachText(pol)];
     if (f?.reached === false) return ["none (the bill does not reach this area)"];
     return range(c.fig(f?.addedFive ?? null));
   };
@@ -813,6 +853,7 @@ export function fiscalBlocks(c: Ctx, mode: "memo" | "report" | "paper"): Block[]
   const out: Block[] = [h2("Public budgets")];
   const flags: Block[] = [...(c.yours ? [p(FISCAL_TEXT.yours)] : []), ...(c.v.economy !== "typical" ? [p(FISCAL_TEXT.economy)] : [])];
   if (!v.ok) return [...out, p(mode === "memo" ? FISCAL_TEXT.memoLine : FISCAL_TEXT.headline), p("Public budgets: ", v.why, ".")];
+  if (officialUncertain(c)) flags.push(p("The local budget figures assume the bill excludes this area. If counsel finds it is covered, these figures do not apply."));
   const sp = `/scenarios/${esc(v.scenario)}`;
   const middle: Block[] = isMiddle(c.b.fiscal, v.scenario) ? [{ b: "p", cls: "caveat-line", segs: [FISCAL_TEXT.middle] }] : [];
   if (mode === "memo") {
@@ -996,7 +1037,7 @@ export function briefingMemo(c: Ctx): Doc {
     ...(c.choice ? [p("If nothing changes (current law): ", ...range(c.fig(f?.currentFive ?? null)), " over five years (", ...c.period, ").")] : []),
     h2("Key figures"), fiveYearTable(c, "key-figures"),
     ...(c.choice ? [h2("The policy"), ...policyDesc(c), ...senateAduLine(c)] : []),
-    ...(c.choice?.limits.length ? [h2("Limits that change how to read it"), { b: "list", items: c.choice.limits.map((_, j): Seg[] => [c.r.q("ans", `/choices/${c.ci}/limits/${j}`)]) } as Block] : []),
+    ...memoLimits(c),
     ...staffQuestions(),
     ...(mm ? caveatsFull(c, true) : []),
     p("More in the district report for the same place and policy (", "District report: ", ...c.name, ", ", ...c.policy, "): ", `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}.`, " The research paper adds the method and the tests."),
@@ -1178,7 +1219,9 @@ function reachGapBlocks(c: Ctx, blk: string, q: (ptr: string) => Seg[]): Block[]
 export function draftLegislation(c: Ctx): Doc {
   const pick = billFor(c.v.policy, c.v.user);
   const blocks: Block[] = [p("Effect of the selected policy: ", ...answerSegs(c))];
-  if (c.v.geo.kind === "county") blocks.push(p("Scope is a county: the generator writes state bills, which apply in every county, so the statewide bill for these settings follows."));
+  if (c.v.geo.kind === "county") blocks.push(p(c.v.policy === "sb1346"
+    ? "The text is a state bill. Whether it applies here depends on the bill's coverage."
+    : "Scope is a county: the generator writes state bills, which apply in every county, so the statewide bill for these settings follows."));
   if (!pick.ok) { blocks.push(h2("No starter text for these settings"), p(...pick.why.split(/(Title 53)/).filter(Boolean).map((x): Seg => (x === "Title 53" ? lit("ref", x) : x)))); return docOf(c, "bill", blocks); }
   const vb = `/variants/${pick.id}`;
   const v = c.b.bills.variants[pick.id]!;
@@ -1195,7 +1238,9 @@ export function draftLegislation(c: Ctx): Doc {
   const blk = `/blocks/${esc(pick.leverRun)}/${esc(pick.scenario)}`;
   const area = c.v.geo.kind === "state" ? `${blk}/state/added_five_year/typical` : c.v.geo.kind === "county" ? `${blk}/counties/${c.v.geo.id}` : `${blk}/districts/${c.v.geo.kind}/${c.v.geo.id}/added`;
   const q = (ptr: string): Seg[] => (c.r.has("lv", `${ptr}/q/1`) ? [c.r.n("lv", `${ptr}/q/1`), " homes (range ", c.r.n("lv", `${ptr}/q/0`), " to ", c.r.n("lv", `${ptr}/q/2`), ")"] : [NA]);
-  blocks.push(p("Estimated effect over five years, typical economy, from stored run ", c.r.q("lv", `/runs/${esc(pick.leverRun)}/run_id`), pick.whatIf ? " (a what-if run, not the official one)" : "", ": ", ...c.name, " ", ...q(area), c.v.geo.kind === "state" ? "." : "; Pennsylvania ", ...(c.v.geo.kind === "state" ? [] : [...q(`${blk}/state/added_five_year/typical`), "."])));
+  const areaEffect: Seg[] = pick.id === "adu_default" && officialUncertain(c, "sb1346")
+    ? [uncertainReachText("sb1346")] : q(area);
+  blocks.push(p("Estimated effect over five years, typical economy, from stored run ", c.r.q("lv", `/runs/${esc(pick.leverRun)}/run_id`), pick.whatIf ? " (a what-if run, not the official one)" : "", ": ", ...c.name, " ", ...areaEffect, c.v.geo.kind === "state" ? "." : "; Pennsylvania ", ...(c.v.geo.kind === "state" ? [] : [...q(`${blk}/state/added_five_year/typical`), "."])));
   for (const n of pick.notes) blocks.push(p(...bills(n)));
   if (pick.narrower) blocks.push(...reachGapBlocks(c, blk, q));
   blocks.push(p("This bill's own model command: ", c.r.q("bills", `${vb}/model_command`)));

@@ -317,3 +317,16 @@ html:has(.ws) { scroll-padding-top: 3.8rem; }
   .ws .ws-intro { margin-top: .5rem; }
   .ws .ws-intro .ws-answer { padding-block: .75rem; }
 }
+
+/* Separate the warning from its supporting record without hiding the label. */
+.ws .ws-answer .result-label-likely_high {
+  padding: 0 0 0 12px; border-inline-start: 2px solid var(--atlas-clay);
+  border-radius: 0; background: none; line-height: 1.43; color: var(--hero-ink-soft);
+}
+.ws .ws-answer .result-verdict { color: var(--color-notice-fg); font-weight: 680; }
+.ws .ws-answer .result-label-why { color: var(--atlas-teal); text-underline-offset: 3px; }
+.ws .ws-answer .result-label-detail { display: block; margin-top: 4px; }
+@media screen and (max-width: 640px) {
+  .ws .ws-answer .result-label-likely_high { font-size: .87rem; margin-bottom: 10px; }
+  .ws .ws-answer .result-label-detail { display: inline; }
+}

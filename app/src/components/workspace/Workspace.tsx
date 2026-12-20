@@ -23,7 +23,7 @@ import { fetchReader, loadBundle } from "../../../lib/loader.ts";
 import { formatCount } from "../../../lib/stats.ts";
 import { DISTRICT_CAVEAT, DISTRICT_SPLIT_LINE, showDistrictCaveat, statFor } from "../../../lib/select.ts";
 import {
-  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, levelsFor, nhAreaRows, paAreaRows, panelSources, reachOf, stateRows, workspaceStates,
+  E191_NOTE, MAP_LEVELS, MEASURES, NOT_AVAILABLE, REACH_READINGS, UNCERTAIN_REACH, WORKSPACE_STATES, areaCsv, forecastReach, levelsFor, nhAreaRows, paAreaRows, panelSources, policyCsvRows, uncertainReachText, stateRows, workspaceStates,
   type AreaRow, type HeroFile, type MapLevel, type Measure, type Place, type StateAbbr,
 } from "../../../lib/scope.ts";
 import {
@@ -379,7 +379,12 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   // Paul (2026-11-30): no figure here (rail stop data missing): the reason in place of every number, never 0
   const na = choice ? forecast?.notAvailable ?? choice.not_available ?? null : null;
   // a place the bill does not reach: settled (0 homes) or a reading that is a question for counsel ("uncertain reach")
-  const reach = st === "PA" && choice && !na ? reachOf(view.policy, { reached: forecast?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(forecast?.addedFive ?? null) }) : null;
+  const reach = st === "PA" && choice && !na ? forecastReach(view.policy, view.geo, forecast) : null;
+  // The fiscal tables and the eligibility calculation always use the official, typical run.
+  const officialUncertain = st === "PA" && forecastReach(view.policy, view.geo, forecastFor(ws, view.geo, view.policy, "typical")) === "uncertain";
+  const chartForecast = reach === "uncertain" && forecast
+    ? { ...forecast, addedByYear: null, addedFive: null, notAvailable: uncertainReachText(view.policy) }
+    : forecast;
   const unreached = (what: string) => reach === "uncertain"
     ? <span data-reach="uncertain">{UNCERTAIN_REACH}: Glassbox reads {what} as not reaching {reachReading?.cities ?? "this place"}, so it counts no added homes here; a question for counsel</span>
     : <span>0 homes: {what} does not reach this {view.geo.kind === "county" ? "county" : "district"}</span>;
@@ -394,17 +399,15 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     return { current: base ? [base.p10, base.p50, base.p90] as Q : null, added: cond ? [cond.five_year.p10, cond.five_year.p50, cond.five_year.p90] as Q : null, addedWhy: "not in the run for this economy" };
   })();
   const yoursTag = yours ? " (your assumptions)" : "";
+  const allTypes = (resolved.kind === "official" ? choice?.scenario : "scenario" in resolved ? resolved.scenario : null) === "adu_all_types";
   const csvRows = st === "PA"
     ? [
-      { what: "Current path, five years", q: triple(forecast?.currentFive ?? null), src: citeSource(wsE, forecast?.currentFive ?? null) },
-      ...(choice ? [
-        { what: `With ${policyLabel}, five years${yoursTag}`, q: triple(forecast?.withPolicyFive ?? null), src: citeSource(wsE, forecast?.withPolicyFive ?? null) },
-        { what: `Added homes under ${policyLabel}, five years${yoursTag}`, q: triple(forecast?.addedFive ?? null), src: citeSource(wsE, forecast?.addedFive ?? null) },
-      ] : []),
+      { what: "Current path, five years", q: triple(forecast?.currentFive ?? null), src: citeSource(wsE, forecast?.currentFive ?? null), note: forecast?.currentFive ? "Current law. Census new construction permits, excluding conversions and junior ADUs." : null },
+      ...(choice && policyLabel ? policyCsvRows(wsE, forecast, view.geo, view.policy, policyLabel, yoursTag, allTypes) : []),
     ]
     : [
       { what: "Current path, five years", q: nhFig?.current ?? null, src: district ? "" : `bundles/${folder}/answers.json#/context/baseline_five_year`, note: district ? `no current path by district in the ${stName} bundle` : null },
-      ...(choice ? [{ what: `Added homes under ${policyLabel}, five years`, q: nhFig?.added ?? null, src: src.results, note: nhFig?.addedWhy ?? null }] : []),
+      ...(choice ? [{ what: `Added homes under ${policyLabel}, five years`, q: nhFig?.added ?? null, src: src.results, note: nhFig?.added ? null : nhFig?.addedWhy ?? null }] : []),
     ];
   const placeFile = st === "PA" ? `${BASE}bundles/pa/places/${view.geo.kind === "state" || !view.geo.id ? "state/42" : `${view.geo.kind}/${view.geo.id}`}.json` : null;
   const fileName = `glassbox-${st.toLowerCase()}-${view.geo.kind}${view.geo.id ? `-${view.geo.id}` : ""}-${view.policy}${yours ? "-yours" : ""}-${view.economy}.csv`;
@@ -480,6 +483,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
   const byEconomy = ECONOMIES.map((e) => {
     if (st !== "PA") { const c = choice?.conditions[e]; return { economy: e, q: c && !district ? [c.five_year.p10, c.five_year.p50, c.five_year.p90] as Q : null, src: src.results, note: district ? "typical economy only for districts" : "not in the run" }; }
     const f = forecastFor(wsE, view.geo, view.policy, e);
+    if (forecastReach(view.policy, view.geo, f) === "uncertain")
+      return { economy: e, q: null, src: citeSource(wsE, f?.addedFive ?? null), note: uncertainReachText(view.policy) };
     return { economy: e, q: triple(f?.addedFive ?? null), src: citeSource(wsE, f?.addedFive ?? null), note: f?.notAvailable ?? choice?.not_available ?? (yours && e !== "typical" && resolved.kind === "approximate" ? "no stored run between settings for this economy" : e === "downturn" && view.geo.kind !== "state" ? "not in the runs for this area" : "no figure in the runs for this setting") };
   });
   const compareOptions = (POLICIES_BY_STATE[st] ?? []).filter((p) => p !== "current" && p !== view.policy).map((p) => ({ id: p, label: plainText(billShort(answers.choices.find((c) => c.id === p)?.label ?? p)) }));
@@ -493,7 +498,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
     }
     const f = forecastFor(w, view.geo, p, view.economy);
     if (f?.notAvailable || c?.not_available) return { label, q: null, src: "", kind: k, note: f?.notAvailable ?? c!.not_available! };
-    const r = reachOf(p, { reached: f?.reached ?? null, county: view.geo.kind === "county" ? view.geo.id : null, q: triple(f?.addedFive ?? null) });
+    const r = forecastReach(p, view.geo, f);
     if (r === "uncertain") return { label, q: null, src: citeSource(w, f?.addedFive ?? null), kind: k, note: `${UNCERTAIN_REACH} (a question for counsel)` };
     return { label, q: f?.reached === false ? [0, 0, 0] : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), kind: k };
   };
@@ -749,7 +754,8 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
             <h2 id="ws-res-title" className="ws-h2">Results for {name}{policyLabel ? `: ${policyLabel}${yoursTag}` : ""}</h2>
             {yours && badge}
             {yours && evidenceLabels(view.policy, user).length > 0 && <p className="ws-caveat" data-evidence-label="1">Evidence for your changes: {evidenceLabels(view.policy, user).join("; ")}.</p>}
-            <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={forecast} w={st === "PA" ? wsE : null}
+            {reach === "uncertain" && <p className="ws-caveat">{unreached(policyLabel ?? "the bill")}.</p>}
+            <Results answers={answers} choice={choice} policyLabel={policyLabel} kind={resolved.kind} forecast={chartForecast} w={st === "PA" ? wsE : null}
               economy={view.economy} area={name} years={fy} lots={lots} byEconomy={byEconomy} compare={compare} compareOptions={compareOptions} compareId={cmpId} onCompare={setCmp}
               accuracy={acc} district={district} scopeNote={view.geo.kind === "state" ? null : "This area's figure is its share of the statewide run (by county; districts split by where homes were built)."} f5={f5r} />
           </section>
@@ -758,6 +764,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
         <Chapter title="Public budgets" detail="Review fiscal effects and the limits of the available estimates.">
           <section className="ws-card ws-fiscal" id="ws-fiscal" tabIndex={-1} aria-labelledby="ws-fiscal-title">
             <h2 id="ws-fiscal-title" className="ws-h2">Public budgets for {name}{policyLabel ? `: ${policyLabel}` : ": current law"}</h2>
+            {officialUncertain && <p className="ws-caveat">The budget calculation assumes the bill excludes this area. Its legal reach is uncertain and needs review by counsel.</p>}
             <FiscalPanel b={st === "PA" ? fiscal : nhFiscal} file={`app/public/bundles/${folder}/fiscal.json`} stateName={st === "PA" ? "Pennsylvania" : stName} policy={view.policy}
               geo={view.geo} yours={yours} economy={view.economy} loadError={st === "PA" ? fiscalErr : nhFiscalErr} areaName={name} textNote={pastedFiscalNote} />
             {st === "PA" && <FiscalNoteDownload policy={view.policy} answers={pa.answers} fiscal={fiscal} base={BASE} />}
@@ -782,6 +789,7 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           <section className="ws-card ws-funnel" aria-labelledby="ws-fun-title">
             <h2 id="ws-fun-title" className="ws-h2">Funnel: homes the bill allows to homes likely permitted</h2>
             {st === "PA" && na ? <p className="ws-na" data-not-available="figure">{na}</p> : st === "PA" ? <>
+              {officialUncertain && <p className="ws-caveat">The official figures below assume the bill excludes this area. Its legal reach is uncertain and needs review by counsel.</p>}
               <Funnel f5={f5} w={ws} wYours={wsE} runKey={runKey} yours={yours} geo={view.geo} policy={view.policy} areaName={name}
                 addedFive={forecastFor(ws, view.geo, view.policy, "typical")?.addedFive ?? null}
                 addedFiveYours={runKey ? forecastFor(wsE, view.geo, view.policy, "typical")?.addedFive ?? null : null} />

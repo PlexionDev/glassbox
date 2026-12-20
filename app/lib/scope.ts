@@ -21,8 +21,8 @@ import type { AnswersFile, Choice, Economy } from "./answers.ts";
 import type { Bundle, Chamber } from "./contract.ts";
 import { statFor } from "./select.ts";
 import { formatCount, formatWhole } from "./stats.ts";
-import type { Cite, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
-import { triple } from "./workspace.ts";
+import type { Cite, ForecastSeries, Geo, GeoKind, PolicyId, Q, WorkspaceFile } from "./workspace.ts";
+import { citeSource, triple } from "./workspace.ts";
 import type { Reach } from "./results.ts";
 
 export type Measure = "added" | "current" | "share";
@@ -95,6 +95,12 @@ export function reachOf(policy: PolicyId | string, o: { reached?: boolean | null
 export function uncertainReachText(policy: PolicyId | string): string {
   const r = REACH_READINGS[policy as PolicyId];
   return `${UNCERTAIN_REACH}: Glassbox reads the bill as not reaching ${r?.cities ?? "this place"}, so it counts no added homes here; a question for counsel`;
+}
+
+/** A district carries a reach flag. A county needs its identifier and the stored increment together. */
+export function forecastReach(policy: PolicyId, geo: Geo, f: ForecastSeries | null): Reach {
+  if (!f || f.notAvailable) return null;
+  return reachOf(policy, { reached: f.reached, county: geo.kind === "county" ? geo.id : null, q: triple(f.addedFive) });
 }
 
 /** One area's figure under the chosen measure: q is P10, P50, P90 as stored (null for the share, which has no range). */
@@ -338,11 +344,25 @@ export function panelSources(state: StateAbbr, geo: Geo, policy: PolicyId, econo
   };
 }
 
+/** Do not export a legal assumption as a measured zero. Preserve the source pointer even when withholding a range. */
+export function policyCsvRows(w: WorkspaceFile, f: ForecastSeries | null, geo: Geo, policy: PolicyId, label: string, tag = "", allTypes = false) {
+  const uncertain = forecastReach(policy, geo, f) === "uncertain";
+  const scope = allTypes
+    ? "The bill counts conversions and junior ADUs outside the Census baseline. The policy total is a broader measure. Do not add the change to the baseline."
+    : "Homes authorized by permits. Completion and affordability are outside the estimate.";
+  const note = [uncertain ? uncertainReachText(policy) + "." : f?.notAvailable, scope,
+    "The change is calculated within each simulation. The reported medians need not add up."].filter(Boolean).join(" ");
+  return [
+    { what: `With ${label}, five years${tag}`, q: triple(f?.withPolicyFive ?? null), src: citeSource(w, f?.withPolicyFive ?? null), note },
+    { what: `Added homes under ${label}, five years${tag}`, q: uncertain ? null : triple(f?.addedFive ?? null), src: citeSource(w, f?.addedFive ?? null), note },
+  ];
+}
+
 /** A CSV of the area's figures for the outputs panel: every number is a stored P10, P50 or P90 with its source. */
 export function areaCsv(area: string, rows: { what: string; q: Q | null; src: string; note?: string | null }[]): string {
   const esc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
   const out = ["area,figure,p10,p50,p90,source,note"];
-  for (const r of rows) out.push([area, r.what, r.q ? String(r.q[0]) : "", r.q ? String(r.q[1]) : "", r.q ? String(r.q[2]) : "", r.src, r.q ? "" : r.note ?? NOT_AVAILABLE].map(esc).join(","));
+  for (const r of rows) out.push([area, r.what, r.q ? String(r.q[0]) : "", r.q ? String(r.q[1]) : "", r.q ? String(r.q[2]) : "", r.src, r.note ?? (r.q ? "" : NOT_AVAILABLE)].map(esc).join(","));
   return `${out.join("\n")}\n`;
 }
 

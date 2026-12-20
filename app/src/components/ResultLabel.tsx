@@ -16,7 +16,12 @@ export function ResultLabel({ label, className, more, law }: { label: Label | nu
   const [open, setOpen] = useState(false);
   const id = useId();
   if (!label) return null;
-  const [lead, rest] = label.kind === "likely_high" ? splitLabel(label.text) : [label.text, ""];
+  const [first, rest] = label.kind === "likely_high" ? splitLabel(label.text) : [label.text, ""];
+  // Keep the entire published label before the estimate. Separate the verdict
+  // from its evidence so it can be read at a glance, including on small screens.
+  const lead = label.kind === "likely_high" && first.startsWith("Likely high:")
+    ? <><strong className="result-verdict">Likely high:</strong>{first.slice("Likely high:".length)}</>
+    : first;
   const fold = label.kind === "likely_high" ? foldedLaw(law) : null;
   // r6fix (D-557): an ADU "likely high" label carries the plain track-record line, behind the same "Why?" tap on a phone
   more ??= label.kind === "likely_high" && label.mechanism === "adu" ? <HeldOutLine inline /> : undefined;
@@ -28,7 +33,7 @@ export function ResultLabel({ label, className, more, law }: { label: Label | nu
       {rest && <span className="result-label-detail"> {rest}</span>}
       {!rest && more ? <>{" "}{more}</> : null}
       {rest && (more || fold) && <>{" "}<span className="result-label-rest" id={`rl-${id}`}>{more ? <>{" "}{more}</> : null}{fold ? <>{" "}<span className="result-label-more" data-law-cited="1">{fold.law}</span></> : null}</span>{" "}
-        <button type="button" className="result-label-why" aria-expanded={open} aria-controls={`rl-${id}`} onClick={() => setOpen((o) => !o)}>{open ? "Hide" : "Why?"}</button></>}
+        <button type="button" className="result-label-why" aria-label={open ? "Hide the test evidence" : "Why? Show the test evidence"} aria-expanded={open} aria-controls={`rl-${id}`} onClick={() => setOpen((o) => !o)}>{open ? "Hide" : "Why?"}</button></>}
     </p>
   );
 }

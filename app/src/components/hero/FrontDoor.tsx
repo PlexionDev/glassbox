@@ -46,6 +46,7 @@ import { fiscalFolderOf, statesWithPages } from "../../../lib/coverage.ts";
 import { FISCAL_STATES } from "../../../lib/fiscal.ts";
 import { readParam, stateQuery, writeParams } from "../url.ts";
 import { NationalMap } from "../NationalMap.tsx";
+import { MapGuide } from "./MapGuide.tsx";
 import { HeroPanel, RangeGraphic, type PanelContext } from "./HeroPanel.tsx";
 import { Budgets, Lenses } from "./HeroMore.tsx";
 import { FindDialog, HowDialog, type FindPlaces } from "./HeroDialogs.tsx";
@@ -721,7 +722,7 @@ export function FrontDoor() {
         (m.getSource("areas") as GeoJSONSource).setData(areaGeo[level]);
         shown.current = { ...shown.current, areas: areasKey };
       }
-      m.setPaintProperty("area-lines", "line-opacity", level === "counties" ? 0 : 0.7);
+      m.setPaintProperty("area-lines", "line-opacity", level === "counties" && sel === "PA" ? 0 : 0.7);
       if (sel === "PA") m.setPaintProperty("county-lines", "line-opacity", level === "counties" ? 0.95 : 0.45);
       if (!choice || !areas || !drawable || !anyAbove) {
         if (!(await surfaceTo(g, null, 0))) return;
@@ -810,10 +811,25 @@ export function FrontDoor() {
     // close enough to see the area, not so close that the smoothed surface reads as cliffs
     const z = level === "counties" ? 7.6 : level === "senate" ? 7.9 : 8.3;
     const go = () => { setLevel(level); setPicked(id); };
-    if (reduced()) { m.jumpTo({ center: [p.lon, p.lat], zoom: z }); go(); return; }
-    m.once("moveend", go);
     const pad = freePadding(el.current);
-    m.flyTo({ center: [p.lon, p.lat], zoom: z, duration: 900, easing: easeInOut, offset: [wide() ? (pad.left - pad.right) / 2 : 0, wide() ? (pad.top - pad.bottom) / 2 : 0] });
+    // Even without animation, center the place in the visible map, clear of the result panel.
+    const offset: [number, number] = wide() ? [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2] : [0, 0];
+    m.once("moveend", go);
+    m.flyTo({ center: [p.lon, p.lat], zoom: z, duration: reduced() ? 0 : 900, essential: true, easing: easeInOut, offset });
+  };
+  const fitState = () => {
+    const b = stateBounds.get(sel);
+    if (!b || !map.current) return;
+    setTip(null);
+    void flyTo(gen.current, b, wide() ? PITCH.state : PITCH.phone, wide() ? -4 : 0, freePadding(el.current));
+  };
+  const zoom = (step: number) => {
+    const m = map.current;
+    if (!m) return;
+    const pad = freePadding(el.current);
+    const center = m.unproject([(m.getContainer().clientWidth + pad.left - pad.right) / 2,
+      (m.getContainer().clientHeight + pad.top - pad.bottom) / 2]);
+    m.zoomTo(m.getZoom() + step, { around: center, duration: reduced() ? 0 : 220 });
   };
   // Keep the selected outline when the pointer leaves the area.
   useEffect(() => {
@@ -850,6 +866,7 @@ export function FrontDoor() {
     // sits whole on the screen
     document.querySelector('.hero-panel[data-shown="true"]')?.scrollIntoView({ block: "start", behavior: viaLink || reduced() ? "auto" : "smooth" });
   }, [panelShown, answer, flat]);
+  const pin = localView && picked ? points[level].get(picked) : null;
   const findNames = areaGeo[level].features.map((f) => ({ id: String(f.properties.id), name: String(f.properties.name) })).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
 
   // ---------------------------------------------------------------- render
@@ -876,6 +893,7 @@ export function FrontDoor() {
       <div className="local-context">
         <button className="local-back" type="button" onClick={() => {
           setPicked(null);
+          fitState();
           requestAnimationFrame(() => document.querySelector<HTMLElement>(".hero-panel[data-shown=true] .hero-actions button")?.focus({preventScroll:true}));
         }}>← {stateName}</button>
         <span>{choiceName(choice)}</span>
@@ -1015,6 +1033,9 @@ export function FrontDoor() {
         <div className="hero-stage" data-first={readParam("bill") || choice ? "answer" : "map"}>
           <div ref={el} className="hero-map" role="group"
             aria-label={sel === "US" ? "Map of the United States, its surface raised by each state's current-law five-year path per square mile." : `Map of ${stateName}${choice && drawable ? ` ${levelLabel.label.toLowerCase()}, its surface raised by the median added homes in each area under ${choiceName(choice)}. Find a ${levelLabel.one} lists every area with its figure` : ""}.`} />
+          {mapReady && map.current && sel !== "US" && panelShown && <MapGuide map={map.current}
+            counties={areaGeo.counties.features} points={points.counties} padding={freePadding}
+            selection={pin ? { point: pin, name: pickedName.replace(/^State /, "") } : null} />}
           {!mapReady && <p className="hero-loading" aria-hidden="true">Loading the map</p>}
           {tip && (
             <div ref={placeTip(tip)} className={`hero-tip${tip.pinned ? " hero-tip-pinned" : ""}`} role={tip.pinned ? "status" : undefined} aria-hidden={tip.pinned ? undefined : true}>
@@ -1040,8 +1061,13 @@ export function FrontDoor() {
           </div>}
           {sel !== "US" && <div className="hero-dock">
             <div className="hero-legend hero-card">
+              {mapReady && stateBounds.has(sel) && <div className="map-zoom" role="group" aria-label="Map controls">
+                <button type="button" onClick={() => zoom(-1)} aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" onClick={() => zoom(1)} aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" onClick={fitState} aria-label={`Fit ${stateName} on the map`}>Fit state</button>
+              </div>}
               {choice && drawable && anyAbove
-                ? <><div className="hero-legend-key"><p className="hero-legend-title">Added homes by {levelLabel.one}</p><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span></div><p className="hero-legend-line">Select a {levelLabel.one} to see its estimate and range. Darker, higher areas show more added homes.</p>
+                ? <><div className="hero-legend-key"><p className="hero-legend-title">Added homes by {levelLabel.one}</p><span className="hero-heat-ramp" aria-hidden="true"><span>Fewer</span><span>More</span></span></div><p className="hero-legend-line">Select a {levelLabel.one} to see its estimate and range. Very small or zero estimates are uncolored.</p>
                 <details className="hero-map-key"><summary>How to read the map</summary>
                   <p>{legendLine}</p>
                   {levelWhy && level === levelAsked && <p>{levelWhy}</p>}

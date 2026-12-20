@@ -1,7 +1,8 @@
 // D-461 (states lane; lead decision 2026-12-10): districts are split by the 2020 census block crosswalk (the model
 // change is the version 6 lane's); the share gap between the ACS district estimates and the crosswalk is a disclosed
-// cross-check, never a refusal, shown in the coverage note over five share points; the five states published before
-// it disclose that they were split by the ACS estimates.
+// cross-check, never a refusal, shown in the coverage note over five share points. Earlier releases identify
+// their adopted allocation if recorded and disclose the ACS method otherwise.
+import { ADOPTED_DISTRICT_SPLIT, DISTRICT_SPLIT_LINE } from "../../app/lib/select.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -58,12 +59,18 @@ test("the coverage text shows a gap over the limit; under it, nothing; published
   assert.equal(districtMethodNote(false, null), null);
 });
 
-test("the published five states keep their district bundles and disclose the ACS split", () => {
+test("the published district notes match each release’s own split method", () => {
   const index = JSON.parse(readFileSync(join(ROOT, "app/public/bundles/index.json"), "utf8")) as { states: { abbr: string; folder: string; districts: boolean; coverage: { districts_note: string | null } }[] };
   for (const s of index.states.filter((x) => ["PA", "NH", "IN", "KS", "OK"].includes(x.abbr) && x.districts)) {
     const m = JSON.parse(readFileSync(join(ROOT, "app/public/bundles", s.folder, "districts/manifest.json"), "utf8")) as Record<string, unknown>;
     if (m.share_check) continue; // rebuilt with the check: its own note applies
-    assert.match(s.coverage.districts_note ?? "", /ACS district population estimates/, s.abbr);
+    if (m.allocation_experiment === ADOPTED_DISTRICT_SPLIT && ADOPTED_DISTRICT_SPLIT) {
+      assert.equal(s.coverage.districts_note, DISTRICT_SPLIT_LINE);
+      assert.doesNotMatch(s.coverage.districts_note, /by the ACS district/);
+      assert.match(String(m.note), /where building happened before/);
+    } else {
+      assert.match(s.coverage.districts_note ?? "", /ACS district population estimates/, s.abbr);
+    }
   }
 });
 
