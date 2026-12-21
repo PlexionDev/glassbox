@@ -135,7 +135,7 @@ test("safeguards kept: no stored figure for a different bill, figures for Pennsy
   // another reviewed bill's text under HB 2186's number: no match, and the reading's own settings are SB 1346's or its own, never HB 2186's figure
   assert.equal(await matchStoredBill(`House Bill 2186\n${SOURCE("bills/sources/SB1346_PN1747.txt")}`, TEXTS), null);
   // the clause-only reading elsewhere never renders a figure
-  assert.match(UPLOAD, /<MappedBillView f=\{null\} mapping=\{m\} edits=\{\{\}\} onEdits=\{\(\) => undefined\} geo=\{noGeo\} areaName=\{stateName\} idPrefix="cr" stateName=\{stateName\} clausesOnly \/>/);
+  assert.match(UPLOAD, /<MappedBillView f=\{null\} mapping=\{m\} edits=\{\{\}\} onEdits=\{\(\) => undefined\} geo=\{noGeo\} areaName=\{stateName\} reviewNote=\{note\} idPrefix="cr" stateName=\{stateName\} clausesOnly \/>/);
   // the out-of-range and contradiction flags still render
   for (const g of ['data-out-of-range={p.lever}', 'data-contradiction={c.lever}', 'data-no-figure-why="out-of-range"']) assert.ok(UPLOAD.includes(g), g);
 });

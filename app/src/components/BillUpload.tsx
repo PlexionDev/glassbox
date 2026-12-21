@@ -542,14 +542,32 @@ export function UploadAvailability({ base = import.meta.env.BASE_URL, stateName 
 }
 
 /** The clause preview in every state shows only clauses and settings, never a figure. */
-export function ClauseReading({ stateName }: { stateName: string }) {
+export function ClauseReading({ stateName, base = import.meta.env.BASE_URL }: { stateName: string; base?: string }) {
   const [m, setM] = useState<Reading | null>(null);
   const noGeo: Geo = { kind: "state", id: null };
+  // a reviewed bill's own text (the "Try HB 2186" example included) is named as reviewed, never "not reviewed"
+  const [texts, setTexts] = useState<BillTextsFile | null>(null);
+  const [same, setSame] = useState<StoredBillText | null>(null);
+  const [checked, setChecked] = useState("");
+  const latest = useRef("");
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => setTexts(x as BillTextsFile)).catch(() => { setTexts(null); setFailed(true); }); }, [base]);
+  useEffect(() => {
+    const t = latest.current;
+    if (!t.trim() || (!texts && !failed)) return;
+    void matchStoredBill(t, texts).then((h) => { if (latest.current === t) { setSame(h); setChecked(t); } }).catch(() => { if (latest.current === t) { setSame(null); setChecked(t); } });
+  }, [texts, failed, m]);
+  const text = m?.previewText ?? "";
+  const named = m && !same ? namedStoredBill(text, texts) : null;
+  const note = same ? `This is ${same.number} as reviewed. This page shows how the written rules read its clauses; its estimate is in the Pennsylvania workspace.`
+    : named ? `This text names ${named.bill.number} but is not its reviewed printing word for word, so this reading is the written rules' own.` : null;
+  const pending = !!m && checked !== text;
   return (
     <div className="upl" data-clause-reading="1">
       {stateName !== "Pennsylvania" && <p className="ws-note">You can still paste a bill's text to see which clauses the written rules find in it and which levers they would set. It stays in this browser and is never sent anywhere. {CLAUSES_ONLY_NOTE}</p>}
-      <BillInput preview showExample={stateName === "Pennsylvania"} onText={(t) => setM(t.trim() ? { ...reviewDraft(t), previewText: t } : null)} hasValue={!!m} onClear={() => setM(null)} />
-      {m && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} idPrefix="cr" stateName={stateName} clausesOnly />}
+      <BillInput preview showExample={stateName === "Pennsylvania"} onText={(t) => { latest.current = t; setSame(null); setM(t.trim() ? { ...reviewDraft(t), previewText: t } : null); }} hasValue={!!m} onClear={() => { latest.current = ""; setSame(null); setM(null); }} />
+      {pending && <p className="ws-note" role="status" data-checking-reviewed="1">Checking this text against the reviewed bills.</p>}
+      {m && !pending && <MappedBillView f={null} mapping={m} edits={{}} onEdits={() => undefined} geo={noGeo} areaName={stateName} reviewNote={note} idPrefix="cr" stateName={stateName} clausesOnly />}
     </div>
   );
 }

@@ -18,3 +18,11 @@ test("a failed load of the reviewed texts is stated, not shown as a missing prin
   assert.match(src, /setTextsState\("failed"\)/);
   assert.match(src, /data-reviewed-texts-failed="1">The reviewed bill texts could not load/);
 });
+
+test("the clause-only bill page names a reviewed bill's own text as reviewed", () => {
+  const cr = src.slice(src.indexOf("export function ClauseReading"));
+  assert.match(cr, /matchStoredBill\(t, texts\)/);
+  assert.match(cr, /`This is \$\{same\.number\} as reviewed\./);
+  assert.match(cr, /reviewNote=\{note\}/);
+  assert.match(cr, /\(!texts && !failed\)\) return;/);
+});
