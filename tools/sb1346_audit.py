@@ -152,7 +152,7 @@ def extract(label: str, result: dict, change: dict) -> dict:
 
 
 def run(out: Path) -> list[dict]:
-    pin = json.loads((ROOT / "packages/law/model-pin.json").read_text())
+    pin = json.loads((ROOT / "packages" / "law" / "model-pin.json").read_text())
     require(digest(ROOT / "cli/run.ts")[:16] == pin["cli_run_sha256"], "CLI differs from the law package pin")
     require(not any(s["fips"] == "42" for s in json.loads((ROOT / "validation/no_inspection.json").read_text())["states"]),
             "Pennsylvania is masked")

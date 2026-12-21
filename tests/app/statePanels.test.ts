@@ -164,7 +164,7 @@ test("county counts say they count the counties the model fits, with the state's
   for (const s of PANEL_STATES) {
     const p = panel(s);
     const w = want[s]!;
-    const cc = p.data_mode.counties;
+    const cc = p.data_mode.counties as typeof p.data_mode.counties & { in_state: number };
     assert.equal(cc.in_state, w.state, s);
     assert.equal(cc.fitted, w.fitted, s);
     assert.equal(cc.fitted, p.baseline.counties.length, `${s}: fitted = the baseline's counties`);

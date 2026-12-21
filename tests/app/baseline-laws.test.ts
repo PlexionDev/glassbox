@@ -47,8 +47,8 @@ test("no decision or experiment code reaches the panel's sentences (the live che
   const shipped = readdirSync("app/public/bundles").map((d) => `app/public/bundles/${d}/baseline_laws.json`).filter((p) => existsSync(p));
   assert.ok(shipped.length > 20, `bundles checked: ${shipped.length}`);
   for (const x of [b, ...shipped.map((p) => parseBaselineLaws(JSON.parse(readFileSync(p, "utf8"))))]) {
-    const shown = [x.rule, x.not_validated, x.path.label, x.trend.label, ...x.laws.flatMap((l) => [l.law, l.citation, l.reach, l.reading, l.placement, l.reason ?? ""]),
-      ...Object.values(x.benchmarks).flatMap((r) => [r.label, r.note ?? "", ...[r.differs].flat()])];
+    const shown = [x.rule, x.not_validated, x.path.label, x.trend.label, ...x.laws.flatMap((l: any) => [l.law, l.citation, l.reach, l.reading, l.placement, l.reason ?? ""]),
+      ...Object.values(x.benchmarks).flatMap((r: any) => [r.label, r.note ?? "", ...[r.differs].flat()])];
     for (const s of shown) assert.ok(!hasCode(s) && !/\bsealed\b/.test(s), `${x.state}: ${s}`);
   }
 });

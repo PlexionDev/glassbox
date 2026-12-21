@@ -40,7 +40,7 @@ const folder = process.env.PA_ACS_DIR;
 if (folder) test("reproduce Pennsylvania observations from the seven Census summary files", () => {
   for (const field of fields) {
     const source = paSources[field];
-    const file = readFileSync(join(folder, basename(source.url)));
+    const file: Buffer = readFileSync(join(folder, basename(source.url)));
     assert.equal(createHash("sha256").update(file).digest("hex"), source.sha256, field);
     const text = file.toString("utf8");
     const header = text.slice(0, text.indexOf("\n")).trim().split("|");

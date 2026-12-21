@@ -81,7 +81,7 @@ test("Methods page mounts the spread section, and the section renders from the s
   assert.match(methods, /href="#choices"/, "listed in the page's contents");
   const { createRequire } = await import("node:module");
   const req = createRequire(join(ROOT, "app/package.json"));
-  const esbuild = req("esbuild") as typeof import("esbuild");
+  const esbuild = req("esbuild") as any; // esbuild lives in app/node_modules; the root type check cannot see its types
   const out = await esbuild.build({
     stdin: { contents: `import { renderToStaticMarkup } from "react-dom/server"; import { createElement } from "react"; import { SpreadView } from "./src/components/SpreadSection.tsx"; export const html = (f) => renderToStaticMarkup(createElement(SpreadView, { f, err: false, base: "/" }));`, resolveDir: join(ROOT, "app"), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic", define: { "import.meta.env.BASE_URL": '"/"' }, logLevel: "silent",

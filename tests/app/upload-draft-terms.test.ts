@@ -21,7 +21,7 @@ test("Changing HB 2186 clause (13) cannot inherit the reviewed figure or a match
     const draft = reviewDraft(text);
     assert.ok(draft.notModelled.some(n => /space shall be required/i.test(n.quote) && n.conflicts));
     const lever = draft.proposals.find(p => p.lever === "adu_per_lot")!;
-    for (const edits of [{}, { [lever.id]: "2" }, { [lever.id]: false }]) {
+    for (const edits of [{}, { [lever.id]: "2" }, { [lever.id]: false as const }]) {
       assert.equal(draftFigureGate(draft, edits).show, false);
       const gate = uploadFigureGate(draft, edits);
       assert.equal(gate.show, false);
