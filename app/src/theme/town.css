@@ -33,27 +33,43 @@
 .town-sources li { overflow-wrap: anywhere; }
 .town-novoice { margin: 0; flex-basis: 100%; }
 
-/* the street drawing: simple shapes, labelled as a drawing */
-.street { margin: var(--space-2) 0; }
-.street-svg { width: 100%; height: auto; display: block; border: 1px solid var(--hero-line); border-radius: 10px; }
-.street-sky { fill: var(--hero-card); }
-.street-lawn { fill: var(--hero-well); }
-.street-road { fill: var(--hero-line); }
-.street-road-line { stroke: var(--hero-card); stroke-width: 2; stroke-dasharray: 10 8; }
-.street-lot-line { stroke: var(--hero-muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.street-wall { fill: var(--hero-card-soft); stroke: var(--hero-ink-soft); stroke-width: 1.2; }
-.street-roof { fill: var(--hero-muted); stroke: var(--hero-ink-soft); stroke-width: 1.2; }
-.street-window { fill: var(--hero-well); stroke: var(--hero-ink-soft); stroke-width: 0.8; }
-.street-door { fill: var(--hero-ink-soft); }
-.street-new .street-wall { fill: var(--hero-cobalt-soft); stroke: var(--hero-cobalt); }
-.street-new .street-roof { fill: var(--hero-cobalt-track); stroke: var(--hero-cobalt); }
-.street-tag circle { fill: var(--hero-ink); }
-.street-tag text { fill: var(--hero-card); font-size: 11px; font-weight: 700; font-family: var(--font-body); }
-.street-badge rect { fill: var(--hero-ink); }
-.street-badge text { fill: var(--hero-card); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; font-family: var(--font-body); }
-.street-key { margin: var(--space-2) 0 var(--space-1); padding-left: 1.6em; line-height: 1.5; }
-.street-key-new { font-weight: 600; }
-.street-caption { font-size: 0.92rem; color: var(--hero-ink-soft); }
+/* A single plate, with labels kept beside each example in print and on small screens. */
+.street {
+  --lot-yard: #e7ecdf; --lot-edge: #b2c2b3; --lot-paving: #f8f6f0; --lot-shade: #c8d4c1;
+  --lot-tree: #7b9c8c; --lot-leaf: #a9c2a0; --lot-bark: #766e61; --lot-hedge: #93aa8c;
+  --lot-trim: #fffdf8; --lot-glass: #8099a1; --lot-line: #627379; --lot-door: #304e54;
+  --lot-wall: #fffef8; --lot-side: #d7dede; --lot-roof: #657a85; --lot-accent: #b65f48;
+  margin: var(--space-3) 0;
+  border-block: 1px solid var(--atlas-rule);
+  padding-block: .8rem;
+  container-type: inline-size;
+  color: var(--hero-ink-soft);
+}
+.lot-new {
+  --lot-roof: var(--lot-accent); --lot-wall: #f9d3b9; --lot-side: #e7aa87;
+  --lot-line: #874832; --lot-door: #713e31;
+}
+.street-legend, .street-legend span { display:flex; align-items:center; gap:.45rem; }
+.street-legend { flex-wrap:wrap; gap:.5rem 1.3rem; font-size:.85rem; }
+.street-legend span:first-child { margin-right:auto; font-weight:600; }
+.street-existing::before, .street-proposed::before { content:""; width:.85em; height:.85em; background:var(--lot-roof); border-radius:2px; }
+.street-proposed::before { background:var(--lot-accent); }
+.street-key { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.1rem; list-style:none; padding:0; margin:.6rem 0 1rem; }
+.street-key li { display:flex; flex-direction:column; align-items:center; text-align:center; line-height:1.35; }
+.street-key strong { color:var(--hero-ink); font-size:1rem; }
+.street-key span { font-size:.9rem; max-width:22ch; margin-top:.25rem; }
+.street-svg { width:100%; height:auto; display:block; margin-bottom:.4rem; }
+.street-caption { font-size:.82rem; line-height:1.45; text-align:center; }
+@container (max-width: 520px) {
+  .street-legend { gap:.45rem .8rem; font-size:.8rem; }
+  .street-legend span:first-child { flex-basis:100%; }
+  .street-key { grid-template-columns:1fr; gap:.6rem; }
+  .street-key li { display:grid; grid-template-columns:43% 1fr; column-gap:1rem; text-align:left; }
+  .street-svg { grid-row:1/3; margin:0; }
+  .street-key strong { align-self:end; }
+  .street-key span { align-self:start; max-width:none; }
+  .street-caption { text-align:left; }
+}
 
 /* QR code */
 .town-qr { width: 120px; height: 120px; display: block; }
@@ -92,6 +108,12 @@
 }
 
 @media print {
+  .town-handout .street { padding:4pt 0; margin:3pt 0; }
+  .town-handout .street-key { gap:2pt; margin:3pt 0; }
+  .town-handout .street-key strong, .town-handout .street-legend { font-size:9pt; }
+  .town-handout .street-legend { gap:3pt 9pt; }
+  .town-handout .street-key li { grid-template-columns:30% 1fr; column-gap:8pt; }
+  .town-handout .street-key span { font-size:8.5pt; margin:1pt 0; }
   @page { size: letter; margin: 0.45in; }
   html, body, .page-main { background: var(--hero-card) !important; }
   .skip-link, .site-nav, .site-footer, .town-screen { display: none !important; }

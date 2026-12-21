@@ -199,16 +199,16 @@ export function townView(o: ViewInput): TownView {
     : "Esta página buscó su pueblo en su propio aparato. No envió nada a ningún lugar y no guarda ningún registro." }] });
   if (!en) sections.unshift({ id: "review", heading: "Aviso", lines: [{ kind: "review", text: `${REVIEW_LABEL.es}. ${REVIEW_LABEL.en}.` }] });
 
-  const illustration = kind === "adu"
-    ? { heading: en ? "What these homes could look like on a street" : "Cómo se verían estas viviendas en una calle",
-        caption: en ? "Drawing only. It is not a picture of any real street, house or lot. It shows the kinds of homes the bill allows. Sizes are not to scale."
-          : "Solo es un dibujo. No es la imagen de ninguna calle, casa ni terreno real. Muestra los tipos de vivienda que permite el proyecto. Los tamaños no están a escala." }
-    : { heading: en ? "What these homes could look like on a street" : "Cómo se verían estas viviendas en una calle",
-        caption: en ? "Drawing only. It is not a picture of any real street, house or lot. It shows the kinds of buildings the bill allows. Sizes are not to scale."
-          : "Solo es un dibujo. No es la imagen de ninguna calle, casa ni terreno real. Muestra los tipos de edificio que permite el proyecto. Los tamaños no están a escala." };
+  const illustration = {
+    heading: kind === "adu"
+      ? (en ? "Three ways to add a home" : "Tres formas de añadir una vivienda")
+      : (en ? "How homes could share a lot" : "Cómo compartir un terreno entre varias viviendas"),
+    caption: en ? "These drawings are not to scale and do not show a real property."
+      : "Solo es un dibujo. Los ejemplos no representan un terreno real ni están a escala.",
+  };
   const parts: Record<IllustrationPart, string> = en
-    ? { house: "A house there today", cottage: "Backyard cottage", garage: "Garage made into a home", addition: "Home added to the house", duplex: "Duplex: two homes", fourplex: "Fourplex: four homes", street: "Street" }
-    : { house: "Una casa que ya existe", cottage: "Casita en el patio", garage: "Garaje convertido en vivienda", addition: "Vivienda unida a la casa", duplex: "Dúplex: dos viviendas", fourplex: "Cuádruplex: cuatro viviendas", street: "Calle" };
+    ? { house: "Existing house", cottage: "Backyard cottage", garage: "Garage conversion", addition: "Side addition", duplex: "Duplex", fourplex: "Fourplex", street: "Street" }
+    : { house: "Casa actual", cottage: "Casa en el patio", garage: "Garaje convertido", addition: "Ampliación", duplex: "Dúplex", fourplex: "Cuádruplex", street: "Calle" };
 
   const t = town?.b[bill];
   const sources = [
