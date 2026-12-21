@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parseAnswers } from "../../app/lib/answers.ts";
+import { districtBaseline } from "../../app/lib/districtBaselines.ts";
+import { districtBaselines } from "../../app/scripts/district-baselines.ts";
 import { loadBundle, type BundleReader } from "../../app/lib/loader.ts";
 import {
   areaCsv, classify, fixedBreaks, formatShare, nhAreaRows, paAreaRows, panelSources, rankRows, searchPlaces, stateRows, E191_NOTE,
@@ -63,12 +65,26 @@ test("selecting a county or district changes every panel's source path", () => {
 test("the workspace screen prints each panel's scoped source and wires the map, place list and ranked list to the scope", () => {
   const ui = readFileSync(join(ROOT, "app", "src", "components", "workspace", "Workspace.tsx"), "utf8");
   // Phase F (D-350): each panel's scoped source sits behind its "Show sources" toggle (hidden, not removed)
-  for (const p of PANELS) assert.match(ui, new RegExp(`read\\(src\\.${p}\\)`), p);
+  for (const p of PANELS.filter((p) => p !== "map")) assert.match(ui, new RegExp(`read\\(src\\.${p}\\)`), p);
+  // The map can use a different geography and measure from the answer card.
+  // Its own source must follow the layer, with a precise citation on each row.
+  const mapSource = ui.slice(ui.indexOf("const mappedSource ="), ui.indexOf("const context =", ui.indexOf("const mappedSource =")));
+  assert.ok(mapSource.includes('level === "states" ? "bundles/hero.json'));
+  assert.ok(mapSource.includes('st === "PA" ? `bundles/pa/workspace.json${yours ? " and bundles/pa/levers.json" : ""}, ${level}`'));
+  assert.ok(mapSource.includes('measure === "current" ? `bundles/${folder}/state_panel.json#/baseline/districts/${level}`'));
+  assert.ok(mapSource.includes(': `bundles/${folder}/districts/draws.json#/districts/${level}`'));
+  assert.ok(ui.includes('source={`${mappedSource}. Boundaries from the Census Bureau.`}'));
   assert.match(ui, /onPickArea=\{onPickArea\}/);
-  assert.match(ui, /onPickPlace=/);
+  assert.match(ui, /if \(level !== "states"\) \{ scopeTo\(\{ kind: level, id \}\)/);
+  assert.match(ui, /onPickPlace=\{[^\n]*scopeTo\(\{ kind: p.kind, id: p.id \}\)/);
   const sp = readFileSync(join(ROOT, "app", "src", "components", "workspace", "ScopePanel.tsx"), "utf8");
-  assert.match(sp, /onPickArea\(r\.id\)/, "ranked list rows scope the workspace");
-  assert.match(sp, /onPickPlace\(p\)/, "place list scopes the workspace");
+  assert.ok(sp.includes('<PanelSources panel="ranked" lines={[`Source: ${source}`]} />'));
+  assert.match(sp, /<td title=\{namedCodes\(r\.src\)\}/);
+  assert.match(sp, /<WorkspaceMap [^>]*onPick=\{pickArea\}/);
+  assert.match(sp, /onClick=\{\(\) => pickArea\(r\.id\)\}/);
+  assert.match(sp, /const pickArea = \(id: string\) => \{[^}]*onPickArea\(id\)/, "map and list share a single area selection");
+  assert.match(sp, /onClick=\{\(\) => pickPlace\(p\)\}/);
+  assert.match(sp, /const pickPlace = \(p: Place\) => \{[^}]*onPickPlace\(p\)/, "place list scopes the workspace");
   assert.match(sp, /ArrowDown/, "place list keyboard navigation");
   const css = readFileSync(join(ROOT, "app", "src", "theme", "workspace.css"), "utf8");
   assert.match(css, /:focus-visible \{ outline: 3px solid/, "visible focus state");
@@ -129,13 +145,33 @@ test("national view: current path from each published state run; added homes onl
   assert.ok(stateRows(hero, w, nh, "PA", "current", "downturn", "current").filter((r) => r.value !== null).every((r) => r.id === "PA" || r.id === "NH"));
 });
 
-test("New Hampshire districts: added homes from the district bundle; current path and other economies not available", async () => {
+test("New Hampshire districts: added homes use the district bundle, current law uses its own typical-economy panel", async () => {
   const b = await loadBundle(fileReader(join(PUB, "bundles", "nh", "districts")));
   const draws = read("bundles/nh/districts/draws.json") as { districts: Record<string, Record<string, Record<string, { p10: number; p50: number; p90: number }>>> };
   const rows = nhAreaRows(b, "house", "middle", "typical", "added");
   assert.equal(rows.length, Object.keys(draws.districts.house!).length);
   for (const r of rows) { const s = draws.districts.house![r.id]!.middle!; assert.deepEqual(r.q, [s.p10, s.p50, s.p90]); }
-  assert.ok(nhAreaRows(b, "senate", "middle", "typical", "current").every((r) => r.value === null && /no current path/.test(r.note!)));
+  const missing = nhAreaRows(b, "senate", "middle", "typical", "current");
+  assert.ok(missing.length > 0);
+  assert.ok(missing.every((r) => r.q === null && r.value === null && r.note === "No published district estimate"));
+  const table = districtBaselines(join(PUB, "bundles"));
+  const baseline = (id: string) => districtBaseline("NH", "senate", id, "typical", table);
+  const current = nhAreaRows(b, "senate", "middle", "typical", "current", undefined, baseline);
+  const panel = read("bundles/nh/state_panel.json");
+  assert.equal(current.length, panel.baseline.districts.senate.length);
+  for (const row of current) {
+    const idx = panel.baseline.districts.senate.findIndex((r: { district: string }) => r.district === row.id);
+    assert.ok(idx >= 0, row.id);
+    const q = panel.baseline.districts.senate[idx].five_year.q;
+    assert.deepEqual(row.q, q);
+    assert.equal(row.value, q[1]);
+    assert.equal(row.src, `bundles/nh/state_panel.json#/baseline/districts/senate/${idx}/five_year`);
+  }
+  for (const economy of ["downturn", "expansion"] as const) {
+    const unavailable = nhAreaRows(b, "senate", "middle", economy, "current", undefined, baseline);
+    assert.equal(unavailable.length, current.length);
+    assert.ok(unavailable.every((r) => r.q === null && r.value === null && r.note === "District estimates use the typical economy only"));
+  }
   // D-535: the district bundle carries all five benchmarks; a Pennsylvania bill has no New Hampshire district figure
   assert.ok(nhAreaRows(b, "senate", "parking", "typical", "added").every((r) => r.value !== null));
   assert.ok(nhAreaRows(b, "senate", "hb2186", "typical", "added").every((r) => r.value === null && /covers the ADU, Missing-middle, Parking, Transit-oriented and Fee benchmarks only/.test(r.note!)));

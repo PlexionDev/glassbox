@@ -54,7 +54,7 @@ export function PaPolicyContext() {
           {acts.map(act => (
             <div key={act.citation}>
               <dt><strong>{act.title}</strong></dt>
-              <dd style={{ margin: "0 0 1rem" }}>
+              <dd>
                 <div className="step-note">
                   <a href={act.url} target="_blank" rel="noopener noreferrer">{act.citation}</a> · Signed {act.signed}
                 </div>

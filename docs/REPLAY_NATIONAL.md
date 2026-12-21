@@ -4,10 +4,32 @@
 
 Start with `make national-tables check-current`. It requires no original data archive. It checks saved summaries and the published tables. The comparison in [national_replay.json](../tools/evidence/national_replay.json) carries the exact hashes of the full output files and run profiles measured in the original-input check. A public reference-only check validates the comparison against the published numbers. It can check the inventory and format of those hashes, but cannot confirm their contents in the absence of the original output files.
 
-After `make setup`, use the command below for a full offline run from an authorized local archive. The default output directory must be new. Set `VERIFY_OUT` to change it. One worker is the default. Large states need substantial memory. Multiple workers can exceed 10 GB. Keep the archive and run folders out of version control. A fresh source acquisition with `make data-live` can encounter source restrictions or different vintages and may not recover the exact inputs. The original archive is unpublished.
+## Download and verify the inputs
+
+[Download the original input archive and its SHA-256 checksum](https://glassbox-replication.pages.dev/). Save the files in Downloads or adjust the paths below. The v1.0.0 archive is separate from the repository. Its SHA-256 is `f1dcf93b2cfa1854cba05a5f06e48583f07ef3e54ce25ea11f47519d78a4e975`.
+
+Run the following with Python 3.11 or later. Stop if the checksum differs.
 
 ```sh
-make verify-release NATIONAL_ARCHIVE="/path/to/glassbox-replication-v1.0.0.tar.gz"
+python3 - <<'PYTHON'
+from hashlib import file_digest
+from pathlib import Path
+
+archive = Path.home() / "Downloads" / "glassbox-replication-v1.0.0.tar.gz"
+with archive.open("rb") as source:
+    digest = file_digest(source, "sha256").hexdigest()
+if digest != "f1dcf93b2cfa1854cba05a5f06e48583f07ef3e54ce25ea11f47519d78a4e975":
+    raise SystemExit("Archive checksum differs")
+print("Archive checksum matches")
+PYTHON
+```
+
+## Rerun all 53 simulations
+
+From the repository root, run `make setup` first. The command below reads the compressed archive directly. The default output directory must be new. Set `VERIFY_OUT` to change it. One worker is the default. Large states need substantial memory. Multiple workers can exceed 10 GB. Keep the archive and run folders out of version control. A fresh source acquisition with `make data-live` can encounter source restrictions or different vintages and may not recover the exact inputs.
+
+```sh
+make verify-release NATIONAL_ARCHIVE="$HOME/Downloads/glassbox-replication-v1.0.0.tar.gz"
 ```
 
 Inspect `outputs/verification/verification.json` for the final status and completed steps. The state and proposal subdirectories contain individual receipts. Only a passed check includes all of the following.

@@ -1,5 +1,5 @@
 // Search lane (round 5 judges): town and county names find their districts in every state and DC, not only in
-// Pennsylvania; DC is on the front page list; the data grade is a badge; the "likely high" label keeps its words with
+// Pennsylvania; DC is on the front page list; the local data count is a badge; the "likely high" label keeps its words with
 // the rest one tap away on a phone; the SB 1346 Philadelphia card reads in plain words with the other reading's figures.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -66,17 +66,21 @@ test("the front door and the workspace search places in every state", () => {
   assert.match(fd, /countyDistricts: otherPlaces\.countyDistricts/);
   const sp = read("app/src/components/workspace/ScopePanel.tsx");
   assert.match(sp, /json\("places\.json"\)\.then\(parsePlaces\)/);
-  assert.match(sp, /kindLabel: `\$\{p\.kindLabel\} covering \$\{h\.name\}`/);
+  assert.match(sp, /const county = h\.kind === "municipality" && h\.countyName \? `, \$\{h\.countyName\}` : "";/);
+  assert.match(sp, /const kindLabel = `\$\{p\.kindLabel\} covering \$\{h\.name\}\$\{county\}`;/);
+  assert.match(sp, /extra\.push\(\{ \.\.\.p, kindLabel \}\)/);
   assert.match(read("app/src/components/hero/HeroDialogs.tsx"), /matchPlaces\(q, places\.counties, places\.munis, places\.countyDistricts\)/);
 });
 
-test("front page: DC is in the state list, the data grade is a badge, the Pennsylvania-only note is out of the header", () => {
+test("front page: DC is in the state list, the local data count is a badge, the Pennsylvania-only note is out of the header", () => {
   const fd = read("app/src/components/hero/FrontDoor.tsx");
   assert.match(fd, /const withPages = rows\.filter\(\(r\) => r\.hasPages\);/);
   assert.doesNotMatch(fd, /abbr !== "DC" && r\.hasPages/);
   assert.doesNotMatch(fd, /\(data grade \$\{/, "the grade is not in the option text");
-  assert.match(fd, /<span className="hero-grade-badge" data-grade=\{row\.grade\.grade\}>Data grade \{row\.grade\.grade\}<\/span>/);
+  assert.match(fd, /row\?\.grade && sel !== "US" && <span className="hero-grade-badge" data-grade=\{row\.grade\.grade\}>Local data \{localTypes\(row\.grade\)\}<\/span>/);
+  assert.match(fd, /<StateOptions rows=\{withPages\} national \/>/);
   const header = fd.slice(fd.indexOf('className="hero-topbar hero-card"'), fd.indexOf("{flat ? ("));
+  assert.ok(header.length > 0);
   assert.doesNotMatch(header, /UploadAvailability|uploadNote/, "the note is not in the header");
   assert.match(fd, /\{uploadNote\}<\/>\}/);
   assert.match(fd, /hero\.style\.setProperty\("--hero-top"/);

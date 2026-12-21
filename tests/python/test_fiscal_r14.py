@@ -73,15 +73,21 @@ def test_a_sum_across_levels_or_a_changed_fiscal_figure_fails(tmp_path):
         (tmp_path / d).symlink_to(ROOT / d)
     (tmp_path / REPORT).parent.mkdir(parents=True, exist_ok=True)
     raw = (ROOT / REPORT).read_text()
-    # point one fiscal anchor at the stored sum across levels, and change another fiscal figure's text
-    m = re.search(r'data-src="fiscal" data-path="(/scenarios/hb2185/state/annual_revenue_at_build_out/county/total/p50)" data-rule="sig3">([^<]+)<', raw)
+    # Source titles may follow the rule. Change only the pointer, then only the visible figure.
+    m = re.search(r'data-src="fiscal" data-path="(/scenarios/hb2185/state/annual_revenue_at_build_out/county/total/p50)" data-rule="sig3"[^>]*>([^<]+)<', raw)
     assert m
-    bad = raw.replace(m.group(1), "/scenarios/hb2185/state/annual_revenue_at_build_out/sum_across_levels_not_a_budget_result/p50", 1)
+    total = "/scenarios/hb2185/state/annual_revenue_at_build_out/sum_across_levels_not_a_budget_result/p50"
+    bad = raw[:m.start(1)] + total + raw[m.end(1):]
     (tmp_path / REPORT).write_text(bad)
     cited: set = set()
     probs, _, _ = bc.check_text_file(tmp_path, tmp_path / REPORT, {}, cited=cited)
-    assert probs  # the shown text no longer matches the value at the new pointer
+    assert any(total in p and "is not" in p for p in probs)
     assert bc.no_all_levels_net(REPORT, cited)
+
+    # Changing the amount with the correct citation must also fail on its own.
+    (tmp_path / REPORT).write_text(raw[:m.start(2)] + "999" + raw[m.end(2):])
+    probs, _, _ = bc.check_text_file(tmp_path, tmp_path / REPORT, {})
+    assert any(m.group(1) in p and "is not" in p for p in probs)
 
 
 def test_gross_net_missing_or_unordered_caught(tmp_path):

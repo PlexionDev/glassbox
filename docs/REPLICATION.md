@@ -6,7 +6,7 @@ From the repository root with Python 3.11 or later, run `python3 -B -m tools.ver
 
 Run `make check-current` to compare the release with the dated record offline. It checks the tracked source files, including the command line tools. If it reports `CLI differs`, use a clean checkout of the release and check for extra or modified TypeScript files in `cli/`. Keep the recorded checksum intact.
 
-To repeat the original simulations, see [exact replay](REPLAY_NATIONAL.md). The original input archive is separate and unpublished. For a refresh, `make data-live` requests publisher data subject to [three documented download limits](../README.md#three-sources-marked-limited). A refresh can give different figures.
+To rerun the original simulations, [download the input archive and SHA-256 checksum](https://glassbox-replication.pages.dev/) and follow [the verification and replay instructions](REPLAY_NATIONAL.md#download-and-verify-the-inputs). For a refresh, `make data-live` requests publisher data subject to [three documented download limits](../README.md#three-sources-marked-limited). A refresh can give different figures.
 
 **After the contest**, test historical inputs as they were available at the time and independently evaluate the current model against reform outcomes. Neither question is answered by matching saved figures.
 
@@ -22,7 +22,7 @@ On another machine, extract the ZIP, open its folder and run `python3 -BS verify
 | Does each current-law range match the dated record? | `make check-current` | Rebuild national results and verify the [app evidence](../app/public/bundles/current_checks.json) with standard Python. |
 | Can I test today's trend on earlier data? | `make setup && make validate-current` | New sample inputs, three offline runs, 18 [historical trend checks](../tools/baseline_replay/README.md), two current trend comparisons and three independent fee-response calculations. Allow several minutes. |
 | Can I verify the comparison without the archive? | `python3 -B -m tools.replay_publication` | Rebuild expected figures and check the stored comparison. Does not run the model or authenticate the measured files. |
-| Can I check the original simulations? | `make verify-release NATIONAL_ARCHIVE=/path/to/archive.tar.gz` after setup | Requires the [original inputs](REPLAY_NATIONAL.md). Replays 50 state commands, three proposal commands, all table values and the historical trend. |
+| Can I check the original simulations? | `make verify-release NATIONAL_ARCHIVE="$HOME/Downloads/glassbox-replication-v1.0.0.tar.gz"` after setup | Requires the [original inputs](REPLAY_NATIONAL.md). Replays 50 state commands, three proposal commands, all table values and the historical trend. |
 | Can I check the historical calculations? | `make check-history` after setup | Arithmetic, weighting, geography and sample agreement using published records. Set GLASSBOX_ARCHIVE to an extracted archive directory to include the input-dependent test. |
 
 **What matches.** All 50 original state commands and website commands have matching sets of five-year figures in their stored summaries. The commands and run identifiers can differ. The comparison checks all figures before joining the state baseline P10, P50 and P90 to a single entry in the December 12 and 13 forecast record. The release pins the first 364 lines of that append-only file, so a subsequent score cannot silently replace this snapshot. The five-year results for 2027 to 2031 are due for review in June 2032. This record is distinct from a registered policy test.
@@ -72,7 +72,7 @@ Record `git rev-parse HEAD` before you begin. Keep the reference files unchanged
 
 **Senate scope.** In the smaller sample, the full district commands stop without the Census block assignment. The separate original archive includes this input. The separate check copies the sample tables into temporary storage and removes only the district rows of the household table. It checks the retained values and the original CLI fingerprint, keeps both city exclusions, and omits long-range reporting. Inspect the subset fingerprints and individual differences in `outputs/state-and-counties-only/`. The five-year ADU median is 7,235 in the sample versus 7,269 published. This comparison cannot substitute for an allocation to districts.
 
-**Open replication limits.** Exact national reruns need the processed archive described in the [README](../README.md). The archive is unpublished. Refreshing sources changes vintages and some downloads are restricted. In a Linux checkout of the relevant inputs, `make golden-ci` matched all three core hashes but differed on the separate report digests. A Kansas approval-clock reference test also differed on the same host with the original code. The cause is unresolved. Keep the reference values fixed and report failures separately from the five-year check.
+**Open replication limits.** Exact national reruns need the [processed inputs](https://glassbox-replication.pages.dev/) in addition to the repository. Refreshing sources changes vintages and some downloads are restricted. In a Linux checkout of the relevant inputs, `make golden-ci` matched all three core hashes but differed on the separate report digests. A Kansas approval-clock reference test also differed on the same host with the original code. The cause is unresolved. Keep the reference values fixed and report failures separately from the five-year check.
 
 ## Replicating the historical baseline benchmark
 
@@ -154,16 +154,22 @@ Every figure in those files cites its run file and JSON Pointer, and the Rules G
 
 ## Every state's published figures: the replication archive
 
-The table above replicates the baseline back-test from public downloads. The model's own published figures (current law and the five benchmarks, for 49 states and the District of Columbia; Montana is held back for a later test) rebuild offline from one archive. From a public clone, Pennsylvania and New Hampshire rebuild without it, from the committed extracts (the README's quick replication). Every other state needs the archive, which `make archive` builds from the processed input tables (`data/processed/`, which a clone does not have); the archive is not published.
+The historical baseline check above uses public downloads. To reproduce the original simulations for 49 states and the District of Columbia, [get the archived inputs and checksum](https://glassbox-replication.pages.dev/). Montana is outside coverage. Pennsylvania and New Hampshire also have sample checks that use the committed extracts alone. The [full replay](REPLAY_NATIONAL.md) reads the compressed file directly.
+
+### Rebuild one state
+
+For a single state, [verify the download](REPLAY_NATIONAL.md#download-and-verify-the-inputs) first. After `make setup`, run the following from the repository root with the file in Downloads. Use a new directory for the extracted files. Replace `oh` with the state abbreviation you need.
 
 ```sh
-make archive                  # outputs/replication/glassbox-replication-v<version>/ and its .tar.gz
-make rebuild-state STATE=oh   # any working state; prints PASS or FAIL
+mkdir -p outputs
+mkdir outputs/state-inputs
+tar -xzf "$HOME/Downloads/glassbox-replication-v1.0.0.tar.gz" -C outputs/state-inputs
+make rebuild-state STATE=oh ARCHIVE=outputs/state-inputs/glassbox-replication-v1.0.0
 ```
 
 - **What the archive holds.** The exact input tables every published state run reads (29 files including the district block assignment among 28 Parquet tables, plus a provenance record), byte for byte, found by tracing every working state's published run; the committed quantiles of every published state run; the citable table `glassbox_state_scenarios.csv` (every state by current law and every benchmark, P10, P50 and P90, and each scenario's plain label; also `make state-scenarios-csv`; its SHA-256 is pinned in the committed record) with its data dictionary ([`replication/DATA_DICTIONARY.md`](../replication/DATA_DICTIONARY.md)) and citation file; each table's sources and the terms that allow it to be redistributed (`LICENSES.md`); `MANIFEST.json` and `SHA256SUMS`. The register of tables, sources and terms is [`replication/tables.json`](../replication/tables.json); the committed record of every table's SHA-256 is [`replication/archive_manifest.json`](../replication/archive_manifest.json). Every table is public-domain U.S. Government data or carries terms that allow redistribution with credit; a table whose terms did not would be left out and listed with its fetch command, and this version leaves none out.
 - **What the rebuild does.** It checks every archive file against its checksums and the committed record, runs `node cli/run.ts` with the state's published command and `--data-dir` set to the archive's tables (no network), and compares every published figure, every quantile, state, county and district, with `validation/repro/quantiles/<state>.json`. **Stated tolerance: none.** Every quantile must be identical. A small state takes under a minute; Pennsylvania and New Hampshire also recompute their sensitivity panels and take longer. `make test` rebuilds Wyoming and Delaware this way whenever the machine holds the published tables.
-- **The archive is not published.** It is built locally under `outputs/` (git-ignored), from tables a public clone does not have, so a stranger with a clone alone cannot rebuild the states other than Pennsylvania and New Hampshire.
+- **Creating an archive.** Maintainers with the original processed tables can run `make archive` to build a copy under `outputs/replication/`. Reviewers can use the download above. A fresh data collection can produce a different file.
 
 ### The ADU hold-out list: published with the repository
 

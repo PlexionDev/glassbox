@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { stateGroups, stateOption, type MenuState } from "../../lib/stateMenu.ts";
-import "./StateOptions.css";
+import "../theme/state-options.css";
 
 declare const __GLASSBOX_STATE_MENU__: Record<string, string>;
 

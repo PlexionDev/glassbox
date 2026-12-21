@@ -11,12 +11,17 @@ import re
 import sys
 import polars as pl
 
+# The Node adapter launches this file by path, outside the package search path.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pipeline.sealed import PERMITS, assert_no_sealed
+
 ORIGINAL = "c0a3114c080f7701ae3f516e1a41db722aa81512163c2e7569a6f88570955a8d"
 RELEASE = "a3851580c99007d16f45803007907ac40398259843110c4b87096499a9c9f58a"
 REBUILD = ("From a checkout of the source commit: make setup, then "
            "make rebuild-state STATE=<abbr> ARCHIVE=<this folder>")
 PINS = {
-    "tables/permits_county_annual.parquet": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
+    f"tables/{PERMITS.name}": "94ed0d88d2034f8b03e625432ce63dc7a48e2c6e0e80206a10c48f87d98439ce",
     "tables/treasury_yields_annual.parquet": "c9711d5be5497e77f17ebba2b58f7cb0e6c165cb8d6027b8c13e4f06a387f9f3",
     "tables/county_land_area.parquet": "49fc08164d647bc4fd8d791e220fb05626f417852f11edb7f2111e67937b0fd9",
 }
@@ -71,6 +76,8 @@ def load(root):
     require(len(current) == len(set(current)), "Repeated Gazetteer keys")
     permits = scan("permits_county_annual").filter(eligible & pl.col("year").is_in(YEARS))
     keys = permits.select("state_fips", "geoid", "year").collect()
+    # Stop on a newly restricted key before requesting the count column.
+    assert_no_sealed(keys, "national permit history")
     years = defaultdict(list)
     for fips, county, year in keys.iter_rows():
         require(county[:2] == fips and fips in roster, "Unapproved permit key")

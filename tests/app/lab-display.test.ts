@@ -59,3 +59,10 @@ test("the full history coverage percentage is based on the same 282 test windows
   assert.equal(history.leaders[0]!.key, "lastYear");
   assert.deepEqual([history.inside, history.total, Math.round(100 * history.inside / history.total)], [181, 282, 64]);
 });
+
+test("National results round Kansas home counts for display and retain the exact record", () => {
+  const national = read("current_checks.json") as {national: {states: {name: string; q: {baseline: number[]}}[]}};
+  const raw = national.national.states.find(row => row.name === "Kansas")!.q.baseline;
+  assert.deepEqual(raw.map(formatCount), ["45,700", "56,300", "75,700"]);
+  assert.deepEqual(raw, [45683, 56330, 75660]);
+});

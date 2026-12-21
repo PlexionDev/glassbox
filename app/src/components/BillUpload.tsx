@@ -29,11 +29,12 @@ import { matchStoredBill, namedBillLine, namedStoredBill, nearBillLine, nearStor
 import { reviewDraft, draftFigureGate, uploadFigureGate, type DraftReading } from "../../lib/draftReview.ts";
 import { fetchReader } from "../../lib/loader.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { billExample } from "../../lib/billExample.ts";
+import { billExample, billReaderLabel } from "../../lib/billExample.ts";
 import reviewedPrinting from "../../../bills/sources/HB2186_PN3373.txt?raw";
 import exampleStyles from "../theme/bill-example.css?inline";
 
 const example = billExample(reviewedPrinting);
+export const readerTitle = (text?: string) => billReaderLabel(text, example);
 const exampleDownload = "data:text/plain;charset=utf-8," + encodeURIComponent(example.text);
 
 export type { Edits };

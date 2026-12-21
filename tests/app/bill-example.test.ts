@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { billExample } from "../../app/lib/billExample.ts";
+import { billExample, billReaderLabel } from "../../app/lib/billExample.ts";
 import { matchStoredBill, type BillTextsFile } from "../../app/lib/billText.ts";
 import { reviewDraft, uploadFigureGate } from "../../app/lib/draftReview.ts";
 
@@ -28,4 +28,13 @@ test("Changing parking in the example removes the reviewed match and withholds a
   assert.ok(draft.notModelled.some(n => n.conflicts === "adu_parking" && n.quote.includes("(13)")));
   assert.equal(uploadFigureGate(draft, {}).show, false);
   assert.equal(await matchStoredBill(text + "\nThis section applies to detached units only.", texts), null);
+});
+
+test("The toolbar labels the open reader without treating similar wording as a reviewed bill", () => {
+  const sample = billExample(source);
+  assert.equal(billReaderLabel(undefined, sample), "Test bill text");
+  assert.equal(billReaderLabel(sample.text, sample), "HB 2186 example");
+  assert.equal(billReaderLabel(sample.revised, sample), "HB 2186 (edited)");
+  assert.equal(billReaderLabel(sample.text + " More terms.", sample), "Your draft");
+  assert.equal(billReaderLabel("Private draft", sample), "Your draft");
 });

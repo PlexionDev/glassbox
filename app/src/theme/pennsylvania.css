@@ -20,3 +20,5 @@
 @media (max-width: 38rem) {
   .ws-pa-context .data-table tr > * { padding: .6rem .3rem; min-width: 4.2rem; font-size: .86rem; }
 }
+
+[data-pa-policy-context] dd { margin: 0 0 1rem; }

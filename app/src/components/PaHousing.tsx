@@ -1,5 +1,5 @@
 import { paCounty, paDisplay, paRows, paSources, type PaMetric, type PaRow } from "../../lib/paHousing.ts";
-import "./PaHousing.css";
+import "../theme/pa-housing.css";
 
 const labels: Record<PaMetric, string> = {
   rent: "Median monthly gross rent",

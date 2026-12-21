@@ -108,10 +108,13 @@ test("no automatic mapping from a signal to an economy (D-169)", () => {
   // the panel can show the chosen economy but has no way to set one
   const panel = src("app/src/components/workspace/MarketPanel.tsx");
   assert.doesNotMatch(panel, /setEconomy|onEconomy|set\(\{\s*economy|economy\s*:/);
-  // the workspace sets the economy only from the question bar's select, and passes the panel no setter
+  // Both economy changes require a deliberate user action. The map can only
+  // return to typical. It must never infer a setting from market data.
   const ws = src("app/src/components/workspace/Workspace.tsx");
-  assert.equal(ws.match(/economy: e\.target\.value/g)?.length, 1);
-  assert.equal(ws.match(/set\(\{[^}]*economy/g)?.length, 1);
+  assert.match(ws, /<select value=\{view\.economy\} onChange=\{\(e\) => set\(\{ economy: e\.target\.value as Economy \}\)\}>/);
+  assert.match(ws, /<button [^>]*onClick=\{\(\) => set\(\{ economy: "typical" \}\)\}>Use the typical economy<\/button>/);
+  assert.equal(ws.match(/set\(\{[^}]*economy/g)?.length, 2);
+  assert.equal(ws.match(/<MarketPanel\b/g)?.length, 1);
   const tag = ws.slice(ws.indexOf("<MarketPanel"), ws.indexOf("/>", ws.indexOf("<MarketPanel")));
   assert.doesNotMatch(tag, /=\{\s*(set|on)[A-Z]/);
   // the on-screen words never say what the model expects

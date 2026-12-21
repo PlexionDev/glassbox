@@ -3,7 +3,6 @@ import { StateOptions, CompactState } from "../StateOptions.tsx";
 import { PaHousing } from "../PaHousing.tsx";
 import { PaPolicyContext } from "../PaPolicyContext.tsx";
 import { PennsylvaniaNotices } from "../PennsylvaniaNotices.tsx";
-import "./Pennsylvania.css";
 /**
  * The workspace (docs/GLASSBOX-DASHBOARD-SPEC.md Sections 2 to 8), /workspace/: one live view with linked areas: the
  * question bar (State, Geography, Policy, Economy), the answer sentence, the timeline (Section 3), the policy levers
@@ -78,7 +77,7 @@ import { OwnScenario } from "../OwnScenario.tsx";
 import { AmendBench } from "../AmendBench.tsx";
 import { FiscalNoteDownload } from "../FiscalNote.tsx";
 import { OfflineStatus } from "../OfflineStatus.tsx";
-import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, type MappedBill } from "../BillUpload.tsx";
+import { BillUpload, ClauseReading, UploadAvailability, partsForFigure, readerTitle, type MappedBill } from "../BillUpload.tsx";
 import { ScenarioStack } from "../ScenarioStack.tsx";
 import { DistrictMembers, useMembers } from "../DistrictMembers.tsx";
 import { PARTIAL_LABEL, figureGate, mappedLabel } from "../../../lib/billMapper.ts";
@@ -316,6 +315,24 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
 
   const otherReady = st === "PA" || (!!nhA.answers && nhB !== undefined);
   const ready = !!(pa.answers && otherReady && answers && hist && ws && geo && hero && lv && acc);
+  // The text reader and the separate result card can both be open. Label the
+  // active section without changing the stored policy or putting a draft in the URL.
+  const [readerVisible, setReaderVisible] = useState(false);
+  const readerOpen = st === "PA" && uploadShown;
+  useEffect(() => {
+    const reader = ready && readerOpen ? document.getElementById("ws-upload") : null;
+    if (!reader || typeof IntersectionObserver === "undefined") {
+      setReaderVisible(false);
+      return;
+    }
+    const toolbar = document.querySelector(".ws-tools");
+    const top = Math.round(toolbar?.getBoundingClientRect().bottom ?? 0);
+    const observer = new IntersectionObserver(([entry]) => setReaderVisible(!!entry?.isIntersecting),
+      { rootMargin: `-${top}px 0px -32px 0px` });
+    observer.observe(reader);
+    return () => observer.disconnect();
+  }, [ready, readerOpen]);
+  const readingBill = readerOpen && readerVisible;
   useEffect(() => {
     if (!(testBill || uploadOpen) || !ready) return;
     const t = window.setTimeout(() => {
@@ -594,7 +611,12 @@ function WorkspaceView({ list, grades }: { list: typeof WORKSPACE_STATES; grades
           </label>
         )}
         <label className="ws-field ws-field-wide"><span>Policy</span>
-          <select value={view.policy} onChange={(e) => setPolicy(e.target.value as PolicyId)}>
+          <select value={readingBill ? "reader" : view.policy} onChange={(e) => {
+            if (e.target.value === "reader") return;
+            setPolicy(e.target.value as PolicyId);
+            if (readingBill) document.getElementById("ws-answer")?.scrollIntoView({ block: "start" });
+          }}>
+            {readingBill && <option value="reader" disabled>{readerTitle(mapped?.text)}</option>}
             {(POLICIES_BY_STATE[st] ?? ["current"]).map((p) => { const c = answers.choices.find((x) => x.id === p); return <option key={p} value={p}>{p === "current" ? "Current law" : `${plainText(c?.label ?? p)}${p === view.policy && yours ? ", your assumptions" : ""}`}</option>; })}
             {(watch?.states[st]?.new_bills.length ?? 0) > 0 && <optgroup label="New, not reviewed by Glassbox (see the list under the bar)">
               {watch!.states[st]!.new_bills.map((b) => <option key={b.official_url} disabled>{`${b.number ?? "Bill"}: ${billTitle(b).slice(0, 70)}`}</option>)}

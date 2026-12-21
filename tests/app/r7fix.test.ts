@@ -165,8 +165,19 @@ test("replication and status lines say what a stranger can do, before and after 
     assert.doesNotMatch(t, /public clone rebuilds every|anyone can rebuild every published run|private today|not in the repository yet/, n);
   }
   assert.match(readme, /From a public clone, Pennsylvania and New Hampshire rebuild offline from the committed extracts/);
-  assert.match(readme, /The archive is not published\./);
-  assert.match(rep, /The archive is not published\./);
+  const replay = SRC("docs/REPLAY_NATIONAL.md");
+  const ui = SRC("app/src/components/EconomicEvidence.tsx");
+  const archive = "https://glassbox-replication.pages.dev/";
+  for (const text of [readme, rep, disc, replay, ui]) {
+    assert.ok(text.includes(archive));
+    assert.doesNotMatch(text, /archive.{0,30}(not published|unpublished)|unpublished original input archive/i);
+  }
+  for (const text of [readme, rep, replay, ui]) {
+    assert.ok(text.includes("make national-tables"));
+    assert.ok(text.includes('make verify-release NATIONAL_ARCHIVE="$HOME/Downloads/glassbox-replication-v1.0.0.tar.gz"'));
+  }
+  assert.ok(ui.includes(`<a href="${archive}"`));
+  assert.ok(replay.includes("f1dcf93b2cfa1854cba05a5f06e48583f07ef3e54ce25ea11f47519d78a4e975"));
   assert.doesNotMatch(readme.split("\n")[6]!, /\d{4}-\d{2}-\d{2}/);
   assert.doesNotMatch(disc.split("\n")[10]!, /\d{4}-\d{2}-\d{2}/);
 });

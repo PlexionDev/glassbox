@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { fetchReader } from "../../lib/loader.ts";
 import type { Exhibit } from "../../lib/economicEvidence.ts";
 import { formatCount } from "../../lib/stats.ts";
-import { RANGE_CHANCE } from "../../lib/knownFacts.ts";
+import { RANGE_CHANCE, rangeBetween } from "../../lib/knownFacts.ts";
 import { TrendReview, type TrendData } from "./TrendReview.tsx";
 
 const base = import.meta.env.BASE_URL + "bundles/";
@@ -24,7 +24,7 @@ type LocalHistory = {
 type Region = {
   history?: LocalHistory;
   abbr: string; name: string; tier: keyof typeof levels; counties: number; districts: number;
-  replayed: number; official: string; run_id: string; fixed: string;
+  replayed: number; run_id: string; fixed: string;
   q: Partial<Record<keyof typeof label, Triplet>> & {baseline: Triplet};
 };
 type National = { full_quantiles: number;
@@ -75,7 +75,7 @@ function read(value: unknown, model: string) {
 }
 
 const n = (v: number) => v.toLocaleString("en-US");
-const band = (q: Triplet) => n(q[0]) + " to " + n(q[2]);
+const band = (q: Triplet) => formatCount(q[0]) + " to " + formatCount(q[2]);
 
 // Assemble the statewide spreadsheet on demand from the same validated numbers.
 // Only numeric cells and controlled identifiers are allowed in this export.
@@ -165,7 +165,7 @@ function NationalResults({ data, borrowed }: { data: National; borrowed: Exhibit
       <p data-src={ks.run_id}><strong>Kansas · Likely high.</strong> The median is {formatCount(ks.q.adu[1])} additional homes permitted over five years, between {formatCount(ks.q.adu[0])} and {formatCount(ks.q.adu[2])} {RANGE_CHANCE}. <a href={site + "workspace/?state=KS&policy=adu#ws-map-title"}>See all {n(ks.districts)} Kansas districts</a>.</p>
       <p data-src={borrowed.source}><strong>Which input is worth checking?</strong> Glassbox uses California permit data to estimate how much project returns vary in Kansas. Holding it fixed at five different values narrowed the simulated range by about {Math.round(100 * borrowed.measured_reduction)}% in the reruns. This tells staff where better data might help. It cannot establish the effect of passing the law. <a href={site + "data-value/"}>Review the sensitivity test</a>.</p>
     </details>}
-    <p className="ee-deck" aria-live="polite">Under current law, Glassbox estimates <strong>{band(total)} homes permitted</strong> in {r.name} from 2027 to 2031 {RANGE_CHANCE}. The median is {n(total[1])}. Permits are authorizations. Some homes may never be built.</p>
+    <p className="ee-deck" aria-live="polite">Under current law in {r.name} from 2027 to 2031, the number of homes permitted is <strong>{rangeBetween(formatCount(total[0]), formatCount(total[2]))}</strong>. The median is {formatCount(total[1])}. Permits are authorizations. Some homes may never be built.</p>
     <div className="ee-split">
       <div>
         <table className="ee-ranges" data-src={r.run_id}>
@@ -180,7 +180,7 @@ function NationalResults({ data, borrowed }: { data: National; borrowed: Exhibit
                   <line x1="7" x2="245" y1="12" y2="12" className="ee-axis" />
                   <line x1={x(q[0])} x2={x(q[2])} y1="12" y2="12" className="ee-run" />
                   <line x1={x(q[1])} x2={x(q[1])} y1="4" y2="20" className="ee-median" />
-                </svg></td><td>{n(q[1])}</td><td>{band(q)}</td>
+                </svg></td><td>{formatCount(q[1])}</td><td>{band(q)}</td>
               </> : <td colSpan={3} className="ee-gap">No estimate. Rail stop data are missing.</td>}
             </tr>;
           })}</tbody>
@@ -195,7 +195,7 @@ function NationalResults({ data, borrowed }: { data: National; borrowed: Exhibit
         <p>Accessory home and missing middle estimates may run high. Parking and transit effects lack direct tests. Fee estimates fell short of a research benchmark.</p>
         <h3>Can the result be traced?</h3>
         <p>A rerun with the original inputs matched all <strong>{n(r.replayed)} five-year values</strong> in the original command for {r.name}. The current-law range matches the forecast recorded on {fixed}. Its five-year outcome is due for review in June 2032.</p>
-        <dl><div><dt>Website run</dt><dd>{r.run_id}</dd></div><div><dt>State run</dt><dd>{r.official}</dd></div></dl>
+        <dl><div><dt>Published run</dt><dd>{r.run_id}</dd></div></dl>
       </aside>
     </div>
     <p className="ee-baseline"><strong>49 states and DC.</strong> {data.benchmarks} of 250 benchmark estimates are available. Montana is outside coverage. Colorado and Ohio lack transit results. <button type="button" className="ee-save" onClick={() => exportStates(data)}>Download state estimates (CSV)</button></p>

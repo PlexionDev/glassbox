@@ -330,7 +330,7 @@ def build(root: Path = ROOT) -> dict:
     card, runs, evidence, scorecard, spread = map(json.loads, raw.values())
     check(sources[CARD] == evidence["sources"][CARD] == scorecard["sources"]["card"]["sha256"],
           "Calibration card differs from the released evidence or scorecard")
-    check(sources[RUNS] == spread["source_sha256"], "Sensitivity runs differ from the released spread")
+    check(spread["source"] == RUNS and sources[RUNS] == spread["source_sha256"], "Sensitivity runs differ from the released spread")
     value = (root / VALUE).read_bytes()
     sources[VALUE] = hashlib.sha256(value).hexdigest()
     check("model-freeze-3" in card["register_v2_episodes"]["description"] and
@@ -358,7 +358,15 @@ def build(root: Path = ROOT) -> dict:
 
 
 def render(bundle: dict) -> bytes:
-    return (json.dumps(bundle, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+    # The offline verifier needs the full input list. Public reports cite the
+    # Methods sensitivity summary, which records the raw study and its digest.
+    # Verify both input chains before exporting that single public reference.
+    sources = bundle["sources"].copy()
+    reach_sources = bundle["reach"]["sources"].copy()
+    check(sources.pop(RUNS) == reach_sources.pop(RUNS), "Reach sensitivity source differs")
+    reach_sources[SPREAD] = sources[SPREAD]
+    report = {**bundle, "sources": sources, "reach": {**bundle["reach"], "sources": reach_sources}}
+    return (json.dumps(report, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
 
 
 def main() -> None:

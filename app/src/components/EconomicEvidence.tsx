@@ -224,16 +224,17 @@ function Replication({ f }: { f: Exhibit }) {
       <p>After setup, rebuild the sample data in a separate folder. Check the 18 sample windows, the current trend calculation and the fee response. The national historical study covers 282 windows. <a href="#current-model">See the limits</a>.</p>
       <h3>Rebuild the national tables</h3>
       <code>make national-tables</code>
-      <p>Recover state, county and district estimates from saved results. For the original simulations, see <code>docs/REPLAY_NATIONAL.md</code>.</p>
+      <p>Recover state, county and district estimates from saved results. This check needs no input archive and does not rerun the simulations.</p>
       <h3>Share an offline copy</h3>
       <code>make review-kit</code>
       <p>Get all three tables and the 282 historical comparisons in a ZIP. Unzip it and run <code>python3 -BS verify.py</code> to check the figures with Python alone. The kit excludes the original data archive.</p>
       <h3>Repeat all 53 simulations</h3>
-      <code>make verify-release</code>
-      <p>With the original input archive, check 49 states, DC and three Pennsylvania proposals against every published table. Then repeat the historical study. The archive is separate from the repository.</p>
+      <p><a href="https://glassbox-replication.pages.dev/" rel="noreferrer">Download the original inputs and SHA-256 checksum</a>. Check the file against <code>docs/REPLAY_NATIONAL.md</code>. After <code>make setup</code>, run this command from the repository root. Change the path if you saved the file outside Downloads.</p>
+      <code>make verify-release NATIONAL_ARCHIVE="$HOME/Downloads/glassbox-replication-v1.0.0.tar.gz"</code>
+      <p>Rerun 49 states, DC and three Pennsylvania proposals, check every published table and repeat the historical study.</p>
       <h3>Audit one state</h3>
       <code>python3 -m tools.verify_published --state WY</code>
-      <p>Wyoming is an example. This checks the reported values against saved results. Rerunning all states requires the full input archive, which is not published.</p>
+      <p>This checks Wyoming’s reported figures against saved results. Replace WY with another covered state’s abbreviation to check that state.</p>
     </div><aside>
       <div className="ee-kicker">What passes this check?</div>
       <p>For Pennsylvania and New Hampshire, a successful replay matches the saved five-year sample figures. Run IDs and complete files can differ. For reform scenarios the sample uses fewer inputs than the published run, and district estimates can move substantially.</p>

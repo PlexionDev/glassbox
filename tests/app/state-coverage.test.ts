@@ -58,7 +58,7 @@ test("the integrity failure path still fails as before: a covered state whose fi
   assert.match(gate, /<h2>This run bundle could not be used<\/h2>/);
 });
 
-test("every page, for an uncovered state (NJ): the availability panel, not an error box", () => {
+test("every page, for an uncovered state: the availability panel, not an error box", () => {
   const gate = read("app/src/components/BundleGate.tsx");
   // district map and chamber view (BundleGate): the state is looked up in the index before anything is fetched
   assert.match(gate, /const known = index \? covered\.some\(\(c\) => c\.abbr === abbr\)/);
@@ -68,10 +68,11 @@ test("every page, for an uncovered state (NJ): the availability panel, not an er
   // workspace: the State menu and the panel, instead of silently opening Pennsylvania
   const ws = read("app/src/components/workspace/Workspace.tsx");
   // D-535: the workspace's states are the site index's (workspaceStates), so "covered" is read from that list
-  assert.match(ws, /const list = workspaceStates\(index\);/);
+  assert.match(ws, /const list = index \? workspaceStates\(index\) : workspaceStates\(null\)\.slice\(\)\.sort/);
+  assert.match(ws, /if \(away && !index\) return <main .*Loading the workspace\./);
   assert.match(ws, /const away = asked && !list\.some\(\(s\) => s\.abbr === asked\) \? asked : null;/);
   assert.match(ws, /<NotCovered abbr=\{away\} page="The workspace"/);
-  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*\{list\.map/);
+  assert.match(ws, /<option value=\{away\} disabled>Choose a state<\/option>\s*<StateOptions rows=\{index\?\.states \?\? list\} \/>/);
   // compare and guided answer: the panel replaces the red "No results" box; their State menus stay
   for (const f of ["Compare.tsx", "GuidedAnswer.tsx"]) {
     const s = read(`app/src/components/${f}`);
@@ -127,7 +128,12 @@ test("state map file: counties, House and Senate read with their ids and names; 
 
 test("the map loads only the chosen state's file, hides tabs it has no shapes for and says which are not yet built", () => {
   const src = read("app/src/components/hero/FrontDoor.tsx");
-  assert.match(src, /if \(sel === "US" \|\| sel === "PA" \|\| !geo\) return;\s*let live = true;[\s\S]{0,200}?void loadStateMap\(sel, BASE, geo\.insets\)/, "no file on the United States view; Pennsylvania keeps hero/geo.json");
+  const build = read("app/vite.config.ts");
+  assert.match(build, /mapFiles = menuRows\.filter\(s => existsSync\(join\(root, "public", "bundles", s\.abbr\.toLowerCase\(\), "map\.json"\)\)\)/);
+  assert.match(build, /__GLASSBOX_MAP_FILES__: JSON\.stringify\(mapFiles\.map\(s => s\.abbr\)\)/);
+  for (const code of ["us", "pa", "mt"]) assert.equal(existsSync(join(ROOT, "app", "public", "bundles", code, "map.json")), false);
+  assert.ok(existsSync(join(ROOT, "app", "public", "hero", "geo.json")));
+  assert.match(src, /if \(!__GLASSBOX_MAP_FILES__\.includes\(sel\) \|\| NO_DISTRICTS\.has\(sel\) \|\| !geo\) return;\s*let live = true;[\s\S]{0,200}?void loadStateMap\(sel, BASE, geo\.insets\)/);
   assert.match(src, /\(\["counties", "house", "senate"\] as const\)\.filter\(\(l\) => areaGeo\[l\]\.features\.length > 0\)/);
   assert.match(src, /: not yet for this state\./);
   assert.match(src, /title = areaLabel\(level, raw, id, sel\)/, "hover names on the loaded layers");

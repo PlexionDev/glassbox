@@ -124,7 +124,11 @@ test("workspace source: no en or em dashes, no banned words, no parcel layer, bu
     const s = readFileSync(f, "utf8");
     assert.doesNotMatch(s, /[–—]/, f);
     assert.doesNotMatch(s, /\b(predict\w*|engine\w*|algorithm\w*|smart\w*|proprietary|guarantee\w*|magic\w*|black[- ]box)\b/i, f);
-    assert.doesNotMatch(s, /parcels?\b|builder view/i, f);
+    // The Kansas methods link describes missing records. Permit only this
+    // exact explanation, never a parcel layer, control or builder view.
+    const ksLink = '<a href={`${BASE}methods/?state=KS#national-results`}>How Glassbox estimates eligible lots without Kansas parcel counts</a>';
+    const outsideLink = f === join(dir, "Workspace.tsx") ? s.replace(ksLink, "") : s;
+    assert.doesNotMatch(outsideLink, /parcels?\b|builder view/i, f);
     // D-271: nothing in the workspace is back-tested as shown, so no odds wording ("19 in 20" and the like)
     assert.doesNotMatch(s, /\b(?:1|9|19) in (?:2|10|20)\b|\bodds\b|chance it/i, f);
   }

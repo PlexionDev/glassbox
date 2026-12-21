@@ -74,7 +74,10 @@ test("bill watch: every watched bill's part shows a reviewed bill's published fi
 
 test("the watch list and the stack receive the published extract from the workspace", () => {
   const ws = src("workspace/Workspace.tsx");
-  assert.match(ws, /<BillWatchList [^>]*published=\{st === "PA" \? ws : null\}/);
+  // The PA watch now lives in a disclosure. Other states must receive neither the PA
+  // assumptions nor the PA figures, even when a PA scenario was selected previously.
+  assert.equal(ws.match(/<BillWatchList\b/g)?.length, 2);
+  assert.match(ws, /\{st === "PA" \? <details[^>]*>\s*<summary>[^<]*<\/summary>\s*<BillWatchList [^>]*state=\{st\} f=\{lv\} published=\{ws\} geo=\{view\.geo\}[^>]*\/>\s*<\/details> : <BillWatchList [^>]*state=\{st\} f=\{null\} published=\{null\} geo=\{view\.geo\}[^>]*\/>\}/);
   assert.match(ws, /<ScenarioStack [^>]*published=\{ws\}/);
   const bw = src("BillWatchList.tsx");
   assert.match(bw, /<MappedBillView [^>]*published=\{published\}/);

@@ -151,6 +151,36 @@ VARIABLE_CMD = {
     "pipeline/briefs.py": "cmd = a local Chromium build printing a local HTML file to PDF, with background networking, "
                           "component updates and sync disabled (D-170)",
 }
+# Scope the replay exceptions to one use of each reviewed call. A second variable command in the same
+# file must still be reviewed. Whitespace and quote style do not affect the syntax comparison.
+OFFLINE_CALLS = {
+    # uv run --frozen with pipeline.run --fixtures or node cli/run.ts from COMMANDS. UV_OFFLINE and GLASSBOX_OFFLINE are set.
+    "tools/rehearse_offline.py": {
+        "subprocess.run(args, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT)",
+    },
+    # command(s) constructs node cli/run.ts with a checked state, local tables and output. environment() blocks network access.
+    "tools/replay_national.py": {
+        "subprocess.run(argv, cwd=work, env=environment(), stdout=log, stderr=subprocess.STDOUT)",
+    },
+    # plan() builds node cli/run.ts from BILLS and checks both references. national.environment() loads no-network.ts.
+    "tools/replay_proposals.py": {
+        "subprocess.run(state['model_command'].split(), env=national.environment(), cwd=work, stdout=log, stderr=subprocess.STDOUT)",
+    },
+    # node with no-network.ts, argv(label) from CASES, fixed report flags and local fixture folders.
+    "tools/sb1346_audit.py": {
+        "subprocess.run(cmd, cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)",
+    },
+    # cmd runs the local walk test and report under Node with no-network.ts and GLASSBOX_OFFLINE.
+    "tools/validate_current.py": {
+        "subprocess.run(cmd + ['--test', 'tools/baseline_replay/walk.test.mjs'], check=True, **args)",
+        "subprocess.check_output(cmd + ['tools/baseline_replay/walk.mjs'], **args)",
+    },
+    # node loads no-network.ts for both local trend scripts. The only variable operands are local file paths.
+    "tools/verify_release.py": {
+        "subprocess.run(node + ['tools/baseline_replay/national.mjs', str(archive)], cwd=ROOT, env=env, stdout=dest, check=True)",
+        "subprocess.check_output(node + ['tools/baseline_replay/national_report.mjs', str(out / 'history.json')], cwd=ROOT, env=env)",
+    },
+}
 # Shell, Makefile and CI: third-party tools that reach the network, and what they send (not ours to modify).
 SHELL_THIRD_PARTY = {
     "Makefile": "uv sync --frozen (PyPI, uv's agent) and npm ci (npm registry, npm's agent): pinned lockfiles; make sbom: uvx "
@@ -263,6 +293,7 @@ def _py_findings(rel: str, src: str) -> list[str]:
     al, consts = _aliases(tree), _consts(tree)
     found = []
     is_test = rel.startswith("tests/")
+    offline_calls = {ast.dump(ast.parse(call, mode="eval").body) for call in OFFLINE_CALLS.get(rel, ())}
     for n in ast.walk(tree):
         mods = []
         if isinstance(n, ast.Import):
@@ -291,7 +322,9 @@ def _py_findings(rel: str, src: str) -> list[str]:
                 words = _argv(arg0, consts)
                 prog = Path(words[0]).name if words and words[0] else None
                 if prog is None:
-                    if rel not in VARIABLE_CMD and not is_test:
+                    if offline_calls and (signature := ast.dump(n)) in offline_calls:
+                        offline_calls.remove(signature)
+                    elif rel not in VARIABLE_CMD and not is_test:
                         found.append(f"{rel}:{n.lineno}: {name} with a command that is not a literal (list it in VARIABLE_CMD with a reason)")
                 elif prog in NET_CLIS and (rel, prog) not in THIRD_PARTY:
                     found.append(f"{rel}:{n.lineno}: runs {prog} (outbound calls go through {HELPER}, or list a third-party client)")
@@ -331,6 +364,18 @@ def test_every_python_outbound_call_uses_the_shared_helper():
             continue
         found += _py_findings(rel, (ROOT / rel).read_text(errors="ignore"))
     assert not found, "\n".join(found)
+
+
+def test_offline_replay_exceptions_are_call_specific():
+    for rel, calls in OFFLINE_CALLS.items():
+        assert rel not in VARIABLE_CMD
+        for call in calls:
+            src = "import subprocess\n" + call + "\n"
+            assert not _py_findings(rel, src)
+            assert _py_findings(rel, src + call)
+            assert _py_findings(rel, src + "subprocess.run(other_command)")
+            assert _py_findings(rel, src + "subprocess.run(['curl', address])")
+            assert _py_findings(rel, "import subprocess\n" + call[:-1] + ", shell=True)")
 
 
 def test_the_helper_is_the_only_opener_and_always_sends_the_project_agent():

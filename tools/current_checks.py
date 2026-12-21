@@ -176,6 +176,13 @@ def check(*, write=False, fresh=None):
             result = proof["runs"][r["abbr"].lower()]
             require(result["app_id"] == r["run_id"] and result["command_id"] == r["official"],
                     "Simulation identities differ from publication")
+            # The committed extract has a separate command ID. Verify it above,
+            # then use the matched website ID wherever we display the same figures.
+            fee = fees["states"].get(r["abbr"].lower())
+            if fee is not None:
+                require(fee["published_run_id"] == r["official"], "Fee run differs from the state command")
+                fee["published_run_id"] = r["run_id"]
+            del r["official"]
             r["replayed"] = result["matched_quantiles"]
         coverage["full_quantiles"] = proof["full_quantiles"]
         coverage["consistency"] = proof["consistency"]

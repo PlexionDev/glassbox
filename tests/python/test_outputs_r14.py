@@ -41,12 +41,13 @@ def test_a_changed_figure_or_quote_fails(tmp_path):
     root = _tree(tmp_path)
     assert _check(root)[0] == []
     html = (root / SAMPLE).read_text()
-    i = html.index('data-rule="int">') + len('data-rule="int">')
+    # Locate the visible text even when a source title follows the rule.
+    i = html.index(">", html.index('data-rule="int"')) + 1
     j = html.index("<", i)
     bad = html[:i] + ("9" if html[i:j] != "9" else "8") + html[j:]
     (root / SAMPLE).write_text(bad)
     assert any("is not" in p for p in _check(root)[0])
-    i = html.index('data-rule="str_plain">') + len('data-rule="str_plain">')
+    i = html.index(">", html.index('data-rule="str_plain"')) + 1
     (root / SAMPLE).write_text(html[:i] + "Edited: " + html[i:])
     assert any("dashes in words" in p for p in _check(root)[0])
 
