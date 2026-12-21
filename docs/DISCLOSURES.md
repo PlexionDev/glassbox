@@ -40,7 +40,7 @@ The tool needs no API key, account or hosted service to run. The model and the a
 
 Every download goes through one opener with bandwidth limits (decision record "bandwidth protection") and a project User-Agent with no email address.
 
-Development services, not needed to run the tool: **GitHub** hosts the repository, runs CI on the project's self-hosted runner and runs Dependabot; `make setup` downloads the pinned packages from **PyPI** and the **npm registry** (and uv downloads the pinned Python build). CodeQL and secret scanning are GitHub services that the repository switches on at the public release (docs/GATE-DRY-RUN.md, decision record "gate dry run").
+Development services, not needed to run the tool: **GitHub** hosts the repository, runs CI on GitHub-hosted machines and runs Dependabot; `make setup` downloads the pinned packages from **PyPI** and the **npm registry** (and uv downloads the pinned Python build). CodeQL and secret scanning are GitHub services that the repository switches on at the public release (docs/GATE-DRY-RUN.md, decision record "gate dry run").
 
 # External Timestamping Tool (pre-registration only)
 

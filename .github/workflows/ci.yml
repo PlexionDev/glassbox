@@ -6,9 +6,8 @@
 #              dependency licenses, data/PII/provenance/strategy scans, R11 trailers
 #   sbom       CycloneDX SBOMs for Python and npm (artifact; GitHub's SPDX export once public)
 #
-# Runs on the project's self-hosted macOS runner (D-120) while hosted Actions minutes are exhausted and the
-# repository is private: full CI on pull requests, pushes to the integration branch, and manual runs only.
-# Jobs from forks or outside pull requests never run on it; no repository secrets are used.
+# Runs on GitHub-hosted machines (D-564): the project's own computer is not connected to CI. Full CI on pull requests,
+# pushes to the integration branch, and manual runs. No repository secrets are used.
 
 name: CI
 
@@ -30,9 +29,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: [self-hosted, macOS, glassbox]
+    runs-on: ubuntu-latest
     timeout-minutes: 150 # a hang fails with a time-limit message, not a 6-hour cancel (make test takes about 30 to 45 min on a quiet Mac, 45 min of CPU time; 63 min measured at load averages 47 to 333; D-445, D-460 (repro lane))
-    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    # Same-repository events only: never run code from a fork in this workflow.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
@@ -52,9 +51,9 @@ jobs:
         run: bash scripts/test.sh
 
   reproduce:
-    runs-on: [self-hosted, macOS, glassbox]
+    runs-on: ubuntu-latest
     timeout-minutes: 180 # a hang fails with a time-limit message, not a 6-hour cancel (make all runs make test, plus data, app and golden outputs; D-445)
-    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    # Same-repository events only: never run code from a fork in this workflow.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
@@ -85,9 +84,9 @@ jobs:
           make golden-ci
 
   rules:
-    runs-on: [self-hosted, macOS, glassbox]
+    runs-on: ubuntu-latest
     timeout-minutes: 90 # a hang fails with a time-limit message, not a 6-hour cancel (the Rules Gate took 25 to 50 min in the background band; D-445)
-    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    # Same-repository events only: never run code from a fork in this workflow.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
@@ -133,9 +132,9 @@ jobs:
           uv run --frozen python tools/rules_check.py --commits "$range"
 
   sbom:
-    runs-on: [self-hosted, macOS, glassbox]
+    runs-on: ubuntu-latest
     timeout-minutes: 30 # a hang fails with a time-limit message, not a 6-hour cancel (about 5 min; D-445)
-    # Same-repository events only: never run code from a fork on the self-hosted runner.
+    # Same-repository events only: never run code from a fork in this workflow.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
