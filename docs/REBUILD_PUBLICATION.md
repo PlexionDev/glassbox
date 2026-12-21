@@ -1,6 +1,6 @@
 # Rebuild state, county and district results offline
 
-Use Python 3.10 or newer at the repository root. These commands require only its standard library. The first command creates a new folder and refuses to overwrite an existing one. The second rebuilds in temporary storage and checks every file byte for byte.
+Use Python 3.11 or later at the repository root. These commands require only its standard library. The first command creates a new folder and refuses to overwrite an existing one. The second rebuilds in temporary storage and checks every file byte for byte.
 
 ```sh
 python3 -B tools/rebuild_publication.py --out outputs/national_tables

@@ -453,21 +453,29 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
   // r7fix: the reviewed printing a text is a near copy of, found by its sentences when the text names no bill number
   const [near, setNear] = useState<NearBill | null>(null);
   const latest = useRef("");
-  useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => setTexts(x as BillTextsFile)).catch(() => setTexts(null)); }, [base]);
+  // the reviewed texts load once; until a pasted text has been matched against them, no reading is shown (else a
+  // reviewed bill's own text would first show the "paste the complete reviewed text" caveat, then its figure)
+  const [textsState, setTextsState] = useState<"loading" | "ok" | "failed">("loading");
+  const [checked, setChecked] = useState("");
+  useEffect(() => { fetchReader(`${base}bundles/pa`).json("bill_texts.json").then((x) => { setTexts(x as BillTextsFile); setTextsState("ok"); }).catch(() => { setTexts(null); setTextsState("failed"); }); }, [base]);
   // a text pasted before the stored texts loaded is checked again once they are here (else a stored bill's own text
   // would keep the written rules' reading and its figure instead of the bill's reviewed answer)
   useEffect(() => {
     const t = latest.current;
     if (!texts || !t.trim()) return;
-    void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
-    void nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null));
+    void Promise.all([
+      matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null)),
+      nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null)),
+    ]).then(() => { if (latest.current === t) setChecked(t); });
   }, [texts]);
   const read = (t: string, n: string) => {
     latest.current = t;
     setSame(null);
     setNear(null);
-    if (t.trim()) void matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null));
-    if (t.trim()) void nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null));
+    if (t.trim()) void Promise.all([
+      matchStoredBill(t, texts).then((h) => { if (latest.current === t) setSame(h); }).catch(() => setSame(null)),
+      nearStoredBill(t, texts).then((h) => { if (latest.current === t) setNear(h); }).catch(() => setNear(null)),
+    ]).then(() => { if (texts && latest.current === t) setChecked(t); });
     if (!t.trim()) { onChange(null); return; }
     const mapping = reviewDraft(t);
     onChange({ name: n, mapping, edits: {}, parts: partsOf(mapping, {}), text: t });
@@ -478,13 +486,16 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
   const named = value && !same ? namedStoredBill(value.text ?? "", texts) : null;
   // r7fix (judging panel round 7): a near copy of a reviewed printing that names no bill number is weighed against that bill
   const nearBy = value && !same && !named && near ? near : null;
+  const pending = !!value && textsState !== "failed" && checked !== (value.text ?? "");
   const notWord = named?.bill.number ?? nearBy?.bill.number;
   const adu = useLockedAdu();
   return (
     <div className="upl" data-bill-upload="1">
       <p className="ws-note">Paste the text or upload a .txt file. For a PDF, copy and paste the text. Your draft stays in this browser.</p>
       <BillInput showExample onText={read} hasValue={!!value} onClear={() => { latest.current = ""; setSame(null); setNear(null); onChange(null); }} />
-      {value && same && (
+      {pending && <p className="ws-note" role="status" data-checking-reviewed="1">Checking this text against the reviewed bills.</p>}
+      {value && !pending && textsState === "failed" && <p className="ws-caveat" role="status" data-reviewed-texts-failed="1">The reviewed bill texts could not load, so this text cannot be matched to a reviewed bill. No reviewed figure is shown.</p>}
+      {value && !pending && same && (
         <div className="upl-same" data-same-bill={same.policy}>
           <p className="own-figure" data-matches-reviewed={same.policy}>{sameBillLine(same)}</p>
           {/* Paul's rulings: the ADU bills lead with "likely high"; a parking or missing-middle bill keeps its plain label first, as a scenario */}
@@ -497,7 +508,7 @@ export function BillUpload({ f, geo, areaName, value, onChange, onOpen, reviewed
           <UnreadSentences mapping={value.mapping} />
         </div>
       )}
-      {value && (same
+      {value && !pending && (same
         ? <details className="ws-table" data-same-bill-reading="1"><summary>How the written rules read this text (no figure of their own)</summary>
         <MappedBillView f={f} mapping={value.mapping} edits={value.edits} geo={geo} areaName={areaName} onOpen={open} idPrefix="upl" sameBill={same?.number ?? null} published={published}
           reviewNote={`This is ${same.number} as reviewed; below is how the written rules read the same text, for reference.`}

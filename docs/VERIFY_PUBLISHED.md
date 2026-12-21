@@ -1,6 +1,6 @@
 # Check the published five-year figures offline
 
-Run these commands at the repository root with Python 3.10 or later. This check uses the standard library alone. It needs no keys, network access, processed tables or setup step.
+Run these commands at the repository root with Python 3.11 or later. This check uses the standard library alone. It needs no keys, network access, processed tables or setup step.
 
 ```sh
 python3 -m tools.verify_published --state WY
