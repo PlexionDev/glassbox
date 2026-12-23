@@ -14,7 +14,7 @@
     "run": "node cli/run.ts"
   },
   "dependencies": {
-    "hyparquet": "1.32.0",
+    "hyparquet": "1.35.2",
     "yaml": "2.9.1"
   },
   "devDependencies": {
